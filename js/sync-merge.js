@@ -626,7 +626,8 @@ function mergeStates(local, cloud, opts = {}) {
     ["last", "cd"].forEach(k => { const v = [lc[k], cc[k]].filter(x => typeof x === "string").sort().pop(); if (v) K[k] = v; });
     // The days the course had nothing new: both sides' (the last 28).
     if (Array.isArray(lc.idle) || Array.isArray(cc.idle)) K.idle = [...new Set([...(Array.isArray(lc.idle) ? lc.idle : []), ...(Array.isArray(cc.idle) ? cc.idle : [])])].filter(d => typeof d === "string").sort().slice(-28);
-    // The monthly mocks (🎓 Exam): every month either side has — its result as
+    // The mocks (🎓 Exam, two a month — course-de.js; a key a mock, the monthly
+    // ones of before under their month): every one either side has — its result as
     // first taken (the earlier attempt counts), the day it opened (the earlier).
     if (syncIsObj(lc.mock) || syncIsObj(cc.mock)) {
       const hist = {}, open = {};

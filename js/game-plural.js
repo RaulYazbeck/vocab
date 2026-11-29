@@ -105,7 +105,7 @@ if (!IS_FRENCH_APP) registerGame({
       const pts = ctx.award(q.w, 10 + Math.min(combo - 1, 5) * 2);
       score += pts;
       floatScore(btn, "+" + pts, ctx.isGolden(q.w) ? "gold" : "");
-      if (combo >= 3) playCombo(combo); else playPop();
+      if (combo >= 3) playCombo(combo); else playRight();
       haptic("select");
       ctx.say(`Correct — ${q.item.np.full} → die ${q.item.pl}`);
       gTimeout(round, 1000);

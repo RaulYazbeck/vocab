@@ -82,7 +82,7 @@ registerGame({
       const nearVal = skip || typedCorrect(val, cur) ? "" : typedNear(val, cur);
       const res = skip ? false : typedCorrect(val, cur) ? true : nearVal ? "near" : false;
       if (res === "near") {
-        input.classList.add("near");
+        input.classList.add("near"); playNear();
         fbEl.innerHTML = `<span class="g-near">≈ Almost — ${diffHtml(nearVal, target(cur))}</span>`;
         gTimeout(() => { input.classList.remove("near"); input.select(); }, 700);
         return;
@@ -98,7 +98,7 @@ registerGame({
         input.classList.add("correct");
         fbEl.innerHTML = `<span class="bb-ok">✓ ${colorArticleHtml(target(cur))}${clean ? "" : " <small>(with help)</small>"}</span>`;
         floatScore(input, "+" + pts, ctx.isGolden(cur) ? "gold" : "");
-        if (combo >= 5) playCombo(combo); else playPop();
+        if (combo >= 5) playCombo(combo); else playRight();
         haptic("select");
         ctx.say(`Correct — ${target(cur)}`);
         gTimeout(next, 280);

@@ -6,7 +6,7 @@
 
 const A = {
   days: 400000,
-  events: 4,          // finished Today sessions + game rounds a day (each rolls 🍀 lucky)
+  right: 200,         // right answers a day (every 40 roll 🍀 lucky — LUCKY in js/quests.js)
   earlyCore: 0.10,    // days the "Core before noon" quest makes the daily chest Rare
   double: 0.25,       // ✨ double-reward quest (one quest a day pays a chest)
   flash: 0.20 * 0.8,  // ⚡ flash quest offered (20%) × finished in time
@@ -32,7 +32,7 @@ const R = ["common", "rare", "epic", "legendary"];
 // One simulated player. `onChest(rar, src)` sees every chest.
 function play(days, onChest, onDay = () => {}) {
   const C = { sinceRare: 0, sinceEpic: 0, sinceLeg: 0 };
-  let lucky = 0, keys = 0;
+  let lucky = 0, pts = 0, keys = 0;
   const roll = min => {
     const r = Math.random() * 100;
     let rar = r < ODDS.legendary ? "legendary" : r < ODDS.legendary + ODDS.epic ? "epic" : r < ODDS.legendary + ODDS.epic + ODDS.rare ? "rare" : "common";
@@ -59,7 +59,10 @@ function play(days, onChest, onDay = () => {}) {
     if (Math.random() < A.deckBoss) open("epic", "deck boss");
     if (Math.random() < A.rematch) open("common", "rematch");
     while (keys > 0) { keys--; if (Math.random() < A.keyWin) open("common", "key minion"); }
-    for (let e = 0; e < A.events; e++) { lucky++; if (lucky >= 7 || Math.random() < 0.1) { lucky = 0; open("common", "lucky"); } }
+    // 🍀 one roll per 40 right answers, 10 %, sure by the 7th roll, 2 a day at most (js/quests.js LUCKY)
+    pts = Math.min(pts, 40) + A.right; let today = 0;
+    while (pts >= 40 && today < 2) { pts -= 40; lucky++; if (lucky >= 7 || Math.random() < 0.1) { lucky = 0; today++; open("common", "lucky"); } }
+    if (today >= 2) pts = Math.min(pts, 39);
     if (onDay(d, wd) === "stop") return d + 1;
   }
   return days;

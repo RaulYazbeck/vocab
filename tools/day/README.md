@@ -57,6 +57,12 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node run-suite.mjs t-leave.mjs    # leaving a Today session: asked, Keep going by default
     node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
+    node run-suite.mjs t-sounds.mjs   # every game's answers have a sound a phone plays; the sound wakes after an iOS interruption
+    node run-suite.mjs t-scroll.mjs   # the page springs at its ends (overscroll contain), sheets inside themselves
+    node run-suite.mjs ../quests/t-lucky.mjs        # 🍀 lucky drops by the work: a roll per 40 right answers, 2 a day at most
+    node run-suite.mjs "../course/sim-app.mjs --days 12 --mix 0.4"   # the day's end: no session over its length,
+                                      # Regular = Long when the day fits, 🩹 0 · 📚 0 once nothing is left, slips missed
+                                      # again in a repair round asked the next day
 
 - `t-report` — game times: a game left open before the 10-minute cap counts
   10 min; days before times were logged don't thin the averages (no "active"

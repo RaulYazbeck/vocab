@@ -170,6 +170,7 @@ body[data-cardback="cb_prism"] .today-card { background-image:conic-gradient(fro
 .tc-stat-btn.tc-undo { color:var(--text-2); border-color:var(--border); background:rgba(255,255,255,0.05); }
 .tc-slow { margin-left:2px; }
 .tc-stat.warn { color:#FF9A3C; border-color:rgba(255,154,60,0.35); }
+.tc-stat.done { color:var(--text-3); }
 .tc-len { display:flex; gap:6px; margin-bottom:10px; }
 .tc-len-btn {
   flex:1; min-height:44px; border-radius:var(--r-sm); cursor:pointer; font-size:13px; font-weight:700;
@@ -817,7 +818,14 @@ button svg, button svg *, .chx-btn * { pointer-events:none; }
 @media (pointer:coarse) { input, select, textarea { font-size:max(16px, 1em) !important; } }
 .app { padding-top:max(1rem, env(safe-area-inset-top)); padding-left:max(1rem, env(safe-area-inset-left)); padding-right:max(1rem, env(safe-area-inset-right)); }
 @media (max-width:480px) { .app { padding-top:max(10px, env(safe-area-inset-top)); padding-left:max(10px, env(safe-area-inset-left)); padding-right:max(10px, env(safe-area-inset-right)); } }
-html, body { overscroll-behavior-y:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+/* Scrolling keeps the device's own spring at the top and the bottom —
+   iPhone's bounce, Android's stretch, a Mac trackpad's — and never turns
+   into a pull-to-refresh or a swipe that leaves the app mid-session:
+   contain, not none (none made every screen rigid — 29 Nov 2026). Sheets
+   and pop-ups spring inside themselves (overscroll-behavior:contain);
+   a game's drags never move the page (touch-action:none, games.css). The
+   colour behind the spring is the app's (body's background). */
+html, body { overscroll-behavior-y:contain; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 
 /* Quest rows are buttons: the row opens its sheet. */
 button.gm-quest { width:100%; font:inherit; color:inherit; text-align:left; cursor:pointer; transition:background 0.15s, transform 0.12s var(--ease), border-color 0.15s; }

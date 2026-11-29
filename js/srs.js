@@ -52,8 +52,17 @@ function isStruggling(ws) {
 function isDue(ws, now = Date.now()) {
   const st = stageOf(ws);
   if (!st) return false;
+  if (slipWaits(ws)) return false;
   if (ws.lrn || ws.rp || ws.fl) return true;
   return !!ws.dueAt && ws.dueAt <= now;
+}
+// A slip missed again in its repair round (Today, mode-path.js pathMissed)
+// waits for tomorrow: asked twice today already, the next try is best
+// after a night — it opens tomorrow's first session (a fix comes first)
+// and tomorrow's plan counts it. Today's numbers, sessions and plan don't
+// (ws.tmw: the study day it was missed again on).
+function slipWaits(ws, today = studyToday()) {
+  return !!ws && ws.tmw === today && !!(ws.lrn || ws.rp || ws.fl);
 }
 // ── REVIEW DATES AFTER A TIME-ZONE CHANGE ─────
 // A review is set for the start of a study day (studyDayStart: 4 AM on
@@ -210,6 +219,7 @@ function srsReview(ws, ok, kind = "recall", now = Date.now(), opts = {}) {
   }
 
   // ── correct ──
+  delete ws.tmw;
   if (ws.rp) {
     if (!recall) return res; // repairs need recall
     ws.rp = 0; ws.fl = 0; ws.lrn = 0;

@@ -545,7 +545,7 @@ function buildUsageReport(nDays = 0) {
   if (typeof cxReportLines === "function") lines.push(...cxReportLines());
   // One line per active day: the trend at a glance.
   const cxOnNow = typeof cxOn === "function" && cxOn();
-  lines.push(``, `Per day (date · minutes on screen/active · answers · typed ok · typed latency · path sessions started/finished/abandoned · games started/quit · new words met · words up/down${typeof vxOn === "function" && vxOn() ? " · verbs: 📖 sheets passed/failed, ↩ misses looked up in the sheet, 🏆 mastery passed/taken, 🎯 drill right/answers, 🧩 items started, 📒 ledger forms" : ""}${cxOnNow ? " · grammar course: answers right/all, 📖 sheets passed/failed, 🎓 test-outs passed/taken, 🎯 drills, 🏁 checkpoints passed/taken, 🗓️ the monthly mock (right/asked), ✍️ texts (words)" : ""}):`);
+  lines.push(``, `Per day (date · minutes on screen/active · answers · typed ok · typed latency · path sessions started/finished/abandoned · games started/quit · new words met · words up/down${typeof vxOn === "function" && vxOn() ? " · verbs: 📖 sheets passed/failed, ↩ misses looked up in the sheet, 🏆 mastery passed/taken, 🎯 drill right/answers, 🧩 items started, 📒 ledger forms" : ""}${cxOnNow ? " · grammar course: answers right/all, 📖 sheets passed/failed, 🎓 test-outs passed/taken, 🎯 drills, 🏁 checkpoints passed/taken, 🗓️ a mock (right/asked), ✍️ texts (words)" : ""}):`);
   activeDays.forEach(([d, v]) => {
     const t = (v.ans || {})["path:typed"] || [0, 0];
     const p = (v.ses || {}).path || [0, 0, 0];

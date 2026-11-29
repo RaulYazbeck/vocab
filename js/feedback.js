@@ -107,12 +107,25 @@ if (typeof document !== "undefined" && document.addEventListener) {
 // One shared AudioContext — creating a new one per answer leaks
 // resources and hits the browser's context limit.
 let audioCtx = null;
+// It can stop by itself: "suspended" until a tap, or on iPhone
+// "interrupted" by a call, Siri or another app's sound — then nothing
+// played until a reload. Any state but running is woken up (here, and on
+// every tap: a resume counts best inside a gesture); a closed one is made
+// again.
 function getAudioCtx() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
-  if (!audioCtx) audioCtx = new AC();
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!audioCtx || audioCtx.state === "closed") audioCtx = new AC();
+  audioWake();
   return audioCtx;
+}
+function audioWake() {
+  if (!audioCtx || audioCtx.state === "running" || audioCtx.state === "closed") return;
+  try { const p = audioCtx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("pointerdown", audioWake, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") audioWake(); });
 }
 // notes: [{ freq, at, dur }], volume 0–1, type: oscillator waveform
 function playNotes(notes, volume, type = "sine") {
@@ -172,25 +185,43 @@ function playAchievement() {
 
 // ── GAME SOUNDS & HAPTICS ─────────────────────
 // Short arcade effects for the minigames — the same 🔊 Sound
-// switch as the answer chimes above.
+// switch as the answer chimes above. Every answer in a game has its
+// sound: playRight (or playCombo on a streak, or playSuccess in the
+// slower games) when right, playMiss when wrong, playNear when close.
+// A phone's speaker plays little under ~300 Hz: the cues sit above it
+// (the miss used to be at 185–220 Hz — silent on a phone).
 function gameSfxOn() { return sfxOn(); }
+// A tap that isn't an answer (a tile picked, a letter placed).
 function playPop() {
   if (gameSfxOn()) playNotes([{ freq:880, at:0, dur:0.07 }, { freq:1320, at:0.05, dur:0.09 }], 0.14);
+}
+// A right answer: two quick rising notes — short enough for the speed games.
+function playRight() {
+  if (gameSfxOn()) playNotes([{ freq:784, at:0, dur:0.09 }, { freq:1175, at:0.07, dur:0.18 }], 0.22);
 }
 // Pitch climbs with the combo so a hot streak audibly "rises".
 function playCombo(n) {
   if (!gameSfxOn()) return;
   const f = 523 * Math.pow(2, Math.min(n, 24) / 24);
-  playNotes([{ freq:f, at:0, dur:0.09 }, { freq:f * 1.5, at:0.06, dur:0.16 }], 0.14);
+  playNotes([{ freq:f, at:0, dur:0.09 }, { freq:f * 1.5, at:0.06, dur:0.16 }], 0.2);
 }
 function playTick() {
   if (gameSfxOn()) playNotes([{ freq:1250, at:0, dur:0.035 }], 0.07);
 }
+// A miss: two falling notes, soft (triangle) with an octave above to carry them.
 function playMiss() {
-  if (gameSfxOn()) playNotes([{ freq:220, at:0, dur:0.16 }, { freq:185, at:0.08, dur:0.22 }], 0.12, "triangle");
+  if (!gameSfxOn()) return;
+  playNotes([{ freq:392, at:0, dur:0.13 }, { freq:311, at:0.1, dur:0.24 }], 0.18, "triangle");
+  playNotes([{ freq:784, at:0, dur:0.1 }, { freq:622, at:0.1, dur:0.18 }], 0.05);
+}
+// Close but not right (Timeline Drop's neighbouring tense): one mid note.
+function playNear() {
+  if (gameSfxOn()) playNotes([{ freq:659, at:0, dur:0.16 }], 0.16, "triangle");
 }
 function playBossHit() {
-  if (gameSfxOn()) playNotes([{ freq:130, at:0, dur:0.12 }, { freq:98, at:0.05, dur:0.2 }], 0.12, "square");
+  if (!gameSfxOn()) return;
+  playNotes([{ freq:196, at:0, dur:0.12 }, { freq:147, at:0.05, dur:0.2 }], 0.1, "square");
+  playNotes([{ freq:784, at:0, dur:0.08 }], 0.12);
 }
 function playGameOver() {
   if (gameSfxOn()) playNotes([

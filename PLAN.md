@@ -453,7 +453,7 @@ order moves on. If nothing built is ready, the break simply continues
   lit, then "Coming up" (the graph, a short legend).
 - **✍️ Writing:** a level (A1 · A2 · B1), a theme (13, one line per level,
   or 🎲) and one Write button; my texts below, kept forever, copied for Claude.
-- **🎓 Exam** (Session 9, built): fide countdown, monthly mock with its deadline (on Today while it's due), readiness hint, the mocks so far.
+- **🎓 Exam** (Session 9, built): fide countdown, the mock with its deadline — two a month since 29 Nov 2026 (on Today while it's due), readiness hint, the mocks so far.
 - **Plan settings:** the finish date (exists) sets the grammar pace.
 
 ---
@@ -1356,6 +1356,24 @@ sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
   started, never resetting a pair's watch); a pair is let go on both words when a word gets its 4th or a partner
   isn't asked any more (taken over by the verb track), and a start-up sweep lets go one left on one side by a sync.
   Checked over 40 simulated days × 3 seeds (sim-app --mix): ~320 pairs made, ~280 sorted, both words always, logs agree.
+- **29 Nov 2026 — my list from a lesson.** (1) *Mocks twice a month*, each named by its deadline: the **Mid-month**
+  mock (opens the 8th, due the 15th) and the **End-of-month** mock (opens 7 days before the last day — the 23rd of a
+  30-day month — due on it). Late until the next one opens, then missed. Same 20 questions. The monthly mocks
+  already taken go to the half they were taken in (synced devices on the old version too). A mock's answers still
+  move their rules, but count for **no quest** (the plan, "N right", flash, saga, Daily Grind, lucky drops): a mock
+  is extra. (2) *Sounds:* nine games played a right answer as a 70 ms tap, and every game's miss sat at 185–220 Hz —
+  silent on a phone's speaker. Now every answer in every game has a cue a phone plays (right, combo, miss, near);
+  the sound wakes up after an iPhone interruption (a call, Siri). (3) *A session never holds more than its length*
+  (it showed /64): mix-up partners take the padding's room, else the last plain reviews' (which stay due). (4) *Lucky
+  drops follow the work:* a roll per 40 right answers (10 %, sure by the 7th roll, 2 a day at most) — entering and
+  leaving a session earned a roll each time. (5) *The page springs* at its ends (overscroll contain, not none). (6) *The
+  day's end:* when what's left fits in the length, every length brings the same session (Medium 24 vs Long 26: quest
+  words, verb-quest forms and the backlog were sized by the length; now by what the plan still needs). (7) *🩹 and 📚
+  reach 0:* the card counts only what Today still asks today — not the backlog the plan spreads over the next days,
+  not grammar rules past the day's review block; a slip missed again in its repair round waits for the next day
+  (asked twice already: it opens tomorrow's first session, after the repairs, and tomorrow's plan counts it). (8) *The
+  pace and the date* don't change: the plan is made the same way. Checked: sim-app (12 days, mix-ups): every day ends
+  at 🩹 0 · 📚 0 with the plan met, no session over its length, Regular = Long whenever the day fits.
 
 ## 15. Parked — for later
 

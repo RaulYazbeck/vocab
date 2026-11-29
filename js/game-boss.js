@@ -421,7 +421,7 @@ registerGame({
       if (sayMode) document.getElementById("bb-say").innerHTML = "";
       ctx.busy = true;
       if (near) {
-        input.classList.add("near");
+        input.classList.add("near"); playNear();
         fb.innerHTML = `<span class="g-near">≈ Almost! ${diffHtml(near, gameForm(w))}</span>`;
         ctx.say("Almost — check the spelling and try again");
         gTimeout(() => { ctx.busy = false; input.classList.remove("near"); input.select(); }, 900);

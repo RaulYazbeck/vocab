@@ -104,7 +104,7 @@ registerGame({
       const pts = ctx.award(w, base + (replays === 0 ? 5 : 0));
       score += pts;
       floatScore(btn, "+" + pts, ctx.isGolden(w) ? "gold" : "");
-      playPop(); haptic("select");
+      playRight(); haptic("select");
       ctx.say("Correct!");
       gTimeout(round, 1000);
     };

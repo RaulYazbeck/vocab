@@ -523,7 +523,7 @@ registerGame({
       combo++; maxCombo = Math.max(maxCombo, combo);
       if (!peeked) noPeek++;
       award(btn, base + (peeked ? 0 : 5), count);
-      playPop(); haptic("select");
+      playRight(); haptic("select");
       ctx.say("Correct!");
     };
     const bad = btn => {
@@ -633,6 +633,7 @@ registerGame({
       ctx.hit(q.w);
       combo = before.combo + 1; maxCombo = Math.max(maxCombo, combo);
       score = before.score + ctx.award(q.w, 10);
+      playRight();
       if (btn) { btn.classList.remove("wrong"); btn.classList.add("right"); }
       el.outerHTML = `<div class="g-teach-sub">✓ Counted — ${escapeHtml(opt.text)} won't be offered for this sentence again.</div>`;
       ctx.say("Counted");
@@ -652,6 +653,7 @@ registerGame({
         else gTimeout(next, 1500);
       } else if (res === "near") {
         if (input) input.classList.add("near");
+        playNear();
         ctx.say("Almost — check the spelling");
         ctx.teach(`≈ Almost — ${diffHtml(v, q.typedAnswer)}`, "near");
         ctx.waitContinue(next);
@@ -666,6 +668,7 @@ registerGame({
           typedOk++; ctx.hit(q.w, "recall");
           if (input) input.classList.add("near");
           award(input, 5, false);
+          playNear(); haptic("miss");
           wrong++;
           if (st && st.kind === "case") tallyAdd(st.c, false);
           ctx.say(`Right word — here it's ${q.typedAnswer}`);
