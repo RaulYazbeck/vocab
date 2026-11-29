@@ -102,8 +102,12 @@ const r = await page.evaluate(() => {
   ];
   const cut = pathCapToBudget(items, 20);
   out.cap = { left: items.length, cut, fix: items.filter(x => x.fix).length, fresh: items.filter(x => x.fresh).length, mix: items.filter(x => x.mix).length, pad: items.filter(x => x.practice).length, plain: items.filter(x => !x.fix && !x.fresh && !x.mix && !x.practice).length };
+  // ── 5. new words: never more owed than the decks can give today ──
+  const sc = pathScan(true), q0 = pathNewQuota(sc);
+  out.quota = { left: pathNewQuota({ ...sc, avail: 2 }).left, none: pathNewQuota({ ...sc, avail: 0 }).left, normal: q0.left, avail: sc.avail };
   return out;
 });
+ok(r.quota.left <= 2 && r.quota.none === 0 && r.quota.normal <= r.quota.avail, "new words owed today: never more than the decks can give (2 left → at most 2, none → 0)", JSON.stringify(r.quota));
 ok(r.waits, "a word missed, then missed again in the repair round: it waits for the next day");
 ok(r.notDue && r.notCandidate, "…not due today, not among today's reviews");
 ok(r.notQueue, "…in no session today (Short, Regular, Long)");

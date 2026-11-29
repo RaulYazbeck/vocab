@@ -290,7 +290,10 @@ function pathNewQuota(scan = pathScan()) {
   // that gap and brings 4 (seen on 8 Nov 2026).
   const extras = Math.max(0, (P.extraToday || 0) - (P.extraUndo || 0));
   const quota = ((P.extraBtn || 0) > (P.extraUndo || 0) ? Math.max(base, P.extraAt || 0) : base) + extras;
-  return { quota, left: Math.max(0, quota - scan.metToday), reason, base, held };
+  // (never more than can really come today: words not met, not taken over by
+  // the verb track, not in a deck waiting for its lesson — scan.avail; a
+  // quota the decks can't fill would hold the day open for good)
+  return { quota, left: Math.max(0, Math.min(quota - scan.metToday, scan.avail == null ? Infinity : scan.avail)), reason, base, held };
 }
 // Today's plan in words. When the brake holds new words back, the room
 // they'd have taken (3 right answers each) goes to catching up, so the
