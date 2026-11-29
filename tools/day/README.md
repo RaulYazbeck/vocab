@@ -59,6 +59,9 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
     node run-suite.mjs t-sounds.mjs   # every game's answers have a sound a phone plays; the sound wakes after an iOS interruption
     node run-suite.mjs t-scroll.mjs   # the page springs at its ends (overscroll contain), sheets inside themselves
+    node run-suite.mjs t-dayend.mjs   # a slip missed again in its repair round waits for the next day (no count, session,
+                                      # practice or partner today; first after the repairs tomorrow); the card's 📚 is today's
+                                      # share; a session over its length loses padding, then plain reviews — nothing else
     node run-suite.mjs ../quests/t-lucky.mjs        # 🍀 lucky drops by the work: a roll per 40 right answers, 2 a day at most
     node run-suite.mjs "../course/sim-app.mjs --days 12 --mix 0.4"   # the day's end: no session over its length,
                                       # Regular = Long when the day fits, 🩹 0 · 📚 0 once nothing is left, slips missed

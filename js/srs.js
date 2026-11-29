@@ -219,7 +219,6 @@ function srsReview(ws, ok, kind = "recall", now = Date.now(), opts = {}) {
   }
 
   // ── correct ──
-  delete ws.tmw;
   if (ws.rp) {
     if (!recall) return res; // repairs need recall
     ws.rp = 0; ws.fl = 0; ws.lrn = 0;
@@ -307,6 +306,9 @@ function applyCorrect(ws, opts = {}) {
   // A conjugation card typed right fills its verb's cell in the ledger.
   if (opts.w && (opts.kind || "recall") === "recall" && typeof vxCardRight === "function") vxCardRight(opts.w);
   const res = srsReview(ws, true, opts.kind || "recall", Date.now(), { ms: opts.ms });
+  // (a slip that waited — slipWaits — is over once it's really put right:
+  // a recognition answer leaves it waiting)
+  if (ws.tmw && !(ws.lrn || ws.rp || ws.fl)) delete ws.tmw;
   res._w = opts.w || null;
   celebrateReview(res, opts.quiet);
   if (sessionConsecutive > (S.bestCombo || 0)) S.bestCombo = sessionConsecutive;

@@ -1331,14 +1331,15 @@ const CX_EXAM_STYLE = "--th:46";
 // ☰: the Exam row's line — the mock when it's due (in the accent), else the days to go.
 function cxExamMenuSub() {
   const s = cxMockState(), R = cxReadiness();
-  if (["open", "soon", "late"].includes(s.st)) return `<span class="accent">${escapeHtml(cxMockName(s.m))} mock ${escapeHtml(s.st === "late" ? "late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by))}</span>`;
+  // (a short line: the date says which mock — the full name is on the Exam page and Today)
+  if (["open", "soon", "late"].includes(s.st)) return `<span class="accent">Mock ${escapeHtml(s.st === "late" ? "late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by))}</span>`;
   return R && R.days !== null ? `fide · ${Math.max(0, R.days)} days` : "fide · set a date";
 }
 // A day as the mock says it: "Sun 29 Nov".
 function cxDayName(d) { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
 // When the mock is due, in words. (Late: open until the day before the next one opens.)
 function cxMockWhen(s) {
-  if (s.st === "late") return `${-s.left} day${s.left === -1 ? "" : "s"} late — still open until ${cxDayName(addDays(s.next, -1))}`;
+  if (s.st === "late") return `${-s.left} day${s.left === -1 ? "" : "s"} late · open until ${cxDayName(addDays(s.next, -1))}`;
   if (s.left === 0) return "due today";
   if (s.left === 1) return "due tomorrow";
   return `due ${cxDayName(s.by)} · ${s.left} days left`;
@@ -1355,7 +1356,8 @@ function cxExamRowHtml() {
   const R = cxReadiness(), s = cxMockState();
   if (!R) return "";
   const days = R.days !== null ? `${Math.max(0, R.days)} days to go` : "Set your exam date";
-  const mock = ["open", "soon", "late"].includes(s.st) ? `${cxMockName(s.m)} mock ${s.st === "late" ? "— late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by)}` : s.st === "done" ? `${cxMockName(s.m)} mock ${cxMockPct(s.res)}% · next opens ${cxDayName(s.next)}` : s.st === "wait" ? `first mock opens ${cxDayName(s.next)}` : "mocks after 3 lessons";
+  // (one short line at 360 px: the date says which mock)
+  const mock = ["open", "soon", "late"].includes(s.st) ? `Mock ${s.st === "late" ? "late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by)}` : s.st === "done" ? `Last mock ${cxMockPct(s.res)}% · next ${cxDayName(s.next)}` : s.st === "wait" ? `First mock ${cxDayName(s.next)}` : "Mocks after 3 lessons";
   return `<button class="gr-mastery cx-exam-row ${["soon", "late"].includes(s.st) ? "hot" : ""}" style="${CX_EXAM_STYLE}" onclick="window._cxExamFromCourse=true;renderExam()"><span class="gr-m-ico">🎓</span><span class="gr-m-t"><b>Exam · ${escapeHtml(days)}</b><small>${escapeHtml(mock)}</small></span><span class="set-chev">›</span></button>`;
 }
 // The parts of a mock, as bars: one per stage asked.

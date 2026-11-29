@@ -260,18 +260,20 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
       if (ks.length > 3) fail(`${today}: ${k} has ${ks.length} mix-up pairs`);
       ks.forEach(o => { const ow = S.words[o]; if (!ow || !ow.st || !ow.mix || !ow.mix[k]) fail(`${today}: mix-up ${k} → ${o} on one side only`); });
     });
-    const met = (S.quests.m.ok || 0) >= target;
+    // (the plan as it is now: a passed test-out trims it during the day — cxPlanTrim)
+    const planNow = S.path.plan && S.path.plan.day === today ? S.path.plan : plan, targetNow = planNow ? planNow.target : target;
+    const met = (S.quests.m.ok || 0) >= targetNow;
     if (met) stats.metDays++;
     if (allRight) {
       stats.perfectDays++;
       // The course's share of the plan, and what it credited (its parts all done)
-      const cxPlan = plan && plan.cx ? cxPlanTarget(plan.cx) : 0, cxGot = Object.values(S.course.dq || {}).reduce((a, b) => a + b, 0);
+      const cxPlan = planNow && planNow.cx ? cxPlanTarget(planNow.cx) : 0, cxGot = Object.values(S.course.dq || {}).reduce((a, b) => a + b, 0);
       const more = buildPathQueue("regular").items.filter(isQ).length;
       if (met) stats.perfectMet++;
-      else if (cxGot < cxPlan) fail(`${today}: every answer right, the plan not met (${S.quests.m.ok}/${target}) — the course credited ${cxGot} of its ${cxPlan} (the morning's parts: ${(plan.cx.parts || []).join(" ")}) — planned ${sizes0}${plan.cx.cut ? " (cut " + JSON.stringify(plan.cx.cut) + ")" : ""}; credited ${JSON.stringify(S.course.dq)} · ${trace.join(" · ")}`);
-      else { stats.wordShort++; log.push(`${today}: every answer right, ${S.quests.m.ok}/${target} — the course gave its ${cxGot}/${cxPlan}; the words side short after ${n - 1} sessions (${more} more cards in Today)`); }
+      else if (cxGot < cxPlan) fail(`${today}: every answer right, the plan not met (${S.quests.m.ok}/${targetNow}) — the course credited ${cxGot} of its ${cxPlan} (the morning's parts: ${(planNow.cx.parts || []).join(" ")}) — planned ${sizes0}${planNow.cx.cut ? " (cut " + JSON.stringify(planNow.cx.cut) + ")" : ""}; credited ${JSON.stringify(S.course.dq)} · ${trace.join(" · ")}`);
+      else { stats.wordShort++; log.push(`${today}: every answer right, ${S.quests.m.ok}/${targetNow} — the course gave its ${cxGot}/${cxPlan}; the words side short after ${n - 1} sessions (${more} more cards in Today)`); }
     }
-    days.push({ d: today, target, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
+    days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);
   }
   roundTrips("the end");

@@ -814,7 +814,9 @@ function focusWords(focus, param) {
     }
   }));
   const byDue = (a, b) => (b.due - a.due) || (a.ws.st - b.ws.st);
-  if (focus === "stale") out.sort((a, b) => (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0));
+  // (refresh: the words due first — the backlog the plan spreads over the
+  // coming days: real reviews — then the least recently seen)
+  if (focus === "stale") out.sort((a, b) => (b.due - a.due) || (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0));
   else if (focus === "oldest") out.sort((a, b) => (a.ws.sAt || 0) - (b.ws.sAt || 0));
   else if (focus === "spot") { const now2 = Date.now(); out.splice(0, out.length, ...pathWeightedOrder(out.map(x => ({ ...x, wt: pathSpotWeight(x.ws, now2) })))); }
   else out.sort(byDue);
