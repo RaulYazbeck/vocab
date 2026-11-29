@@ -1222,6 +1222,14 @@ function buildPathQueue(lenKey, opts = {}) {
     // the day brings the same session.
     const planLeft0 = dayPlan ? pathPlanLeft() : null;
     if (planLeft0 !== null) reviewBudget = Math.min(reviewBudget, wOwed + Math.max(0, planLeft0 - (nNew0 * 3 + gfit.q + spots.length + vxpN + wOwed)));
+    // …and after what the open quests still ask for: their verb forms
+    // (questPracticeNeed) and their words (questNudges) come first — the
+    // backlog is the coming days' anyway, a quest is today's.
+    if (dayPlan && reviewBudget > wOwed) {
+      const nq = questNudges(), qNeed = (typeof questPracticeNeed === "function" ? questPracticeNeed() : 0)
+        + Math.min(PATH_NUDGE_MAX, (nq.focus || []).reduce((n, x) => n + (x.need > 0 ? x.need : PATH_NUDGE_MAX), 0));
+      reviewBudget = Math.min(reviewBudget, wOwed + Math.max(0, room - vxpN - wOwed - qNeed));
+    }
     reviews = [...fix, ...due].slice(0, reviewBudget).map(x => pathItemFor(pathWord(x.d.id, x.i), x.ws, rng));
     // (Tense-drill misses wait for the end of the session: vxEnd.)
     if (vxp) { vxEnd = vxp.items.filter(ex => ex.end); vxp.items = vxp.items.filter(ex => !ex.end); }
