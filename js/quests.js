@@ -107,6 +107,7 @@ function freshQuestCounters() {
 function questEnsureToday() {
   migrateQuests();
   questRestoreDays();
+  questRefundWasted();
   const Q = S.quests, today = todayISO();
   if (Q.day === today && Q.list.length) { questSwapUnusedAnki(); questSwapForSpeak(); questSwapRetired(); questMarkKept(); return false; }
   if (Q.day > today) {
@@ -171,9 +172,32 @@ function questBackTo(today) {
   if (!back.length) return 0;
   Q.frozen = Q.frozen.filter(d => !back.includes(d));
   Q.freezes = Math.min(FREEZE_CAP, (Q.freezes || 0) + back.length);
-  Q.refunded = [...Q.refunded, ...back].sort().slice(-30);
+  Q.refunded = [...Q.refunded, ...back].sort().slice(-60);
   back.forEach(d => logEvent("freeze_refund", { d }));
   return back.length;
+}
+// A 🧊 freeze spent on a day that counts anyway (all quests done, or
+// kept) was never needed: it comes back. That happens when a device opens
+// on an old copy: it rolls the day over before the cloud's copy arrives,
+// sees a day another device studied as missed and spends a freeze on it.
+// If the other device had already started today, both copies are on the
+// same day, so the merge (sync-merge.js) keeps the rollover's freeze
+// count, and the union of frozen days keeps the day as well. Once per day
+// (refunded), like questBackTo: a copy the sync brings back with the day
+// still frozen doesn't pay out twice. Days in the last 30 only.
+function questRefundWasted() {
+  const Q = S.quests;
+  if (!Q || !Array.isArray(Q.frozen) || !Q.frozen.length) return 0;
+  if (!Array.isArray(Q.refunded)) Q.refunded = [];
+  const from = addDays(todayISO(), -30);
+  const counted = new Set([...(Q.qdays || []), ...(Q.kept || [])]);
+  const wasted = Q.frozen.filter(d => d >= from && counted.has(d) && !Q.refunded.includes(d));
+  if (!wasted.length) return 0;
+  Q.frozen = Q.frozen.filter(d => !wasted.includes(d));
+  Q.freezes = Math.min(FREEZE_CAP, (Q.freezes || 0) + wasted.length);
+  Q.refunded = [...Q.refunded, ...wasted].sort().slice(-60);
+  wasted.forEach(d => logEvent("freeze_refund", { d, why: "counted" }));
+  return wasted.length;
 }
 // A day short of all four quests still keeps the streak, without a
 // freeze, once 40% of the daily goal is reached or a Long session is
