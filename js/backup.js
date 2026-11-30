@@ -43,7 +43,15 @@ function _backupFileName(d) {
   return `vocab-backup-${typeof WORD_KEY === "string" ? WORD_KEY : "app"}-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
 }
 
+// A double tap makes one file, not two: ignore taps while the share
+// sheet is open and for a moment after.
+let _backupBusy = false, _backupEnd = 0;
 async function downloadBackup() {
+  if (_backupBusy || Date.now() - _backupEnd < 1500) return;
+  _backupBusy = true;
+  try { await _downloadBackup(); } finally { _backupBusy = false; _backupEnd = Date.now(); }
+}
+async function _downloadBackup() {
   let out;
   try {
     // The moment as it is now: progress is written locally a beat after
@@ -52,7 +60,7 @@ async function downloadBackup() {
     out = buildBackup();
   } catch (e) {
     console.warn("backup failed", e);
-    showCelebrateToast("⚠️", "Backup failed", String(e && e.message || e));
+    showCelebrateToast("⚠️", "Backup failed", escapeHtml(String(e && e.message || e)));
     return;
   }
   const name = _backupFileName(new Date());
@@ -63,7 +71,13 @@ async function downloadBackup() {
   const done = () => {
     try { localStorage.setItem(BACKUP_LAST_KEY, JSON.stringify({ at: Date.now(), keys, kb })); } catch (e) {}
     showCelebrateToast("💾", "Backup saved", `${name} · ${keys} keys · ${kb} KB`);
-    if (typeof renderSettingsPanel === "function") renderSettingsPanel();
+    // Show the new "Last backup" time, keeping "For developers" open.
+    const dev = document.querySelector("#settings-panel details.set-dev");
+    if (dev && dev.open && typeof renderSettingsPanel === "function") {
+      renderSettingsPanel();
+      const again = document.querySelector("#settings-panel details.set-dev");
+      if (again) again.open = true;
+    }
   };
   // Installed on the home screen (iPhone especially), a download link
   // often does nothing: hand the file to the share sheet instead
@@ -71,7 +85,7 @@ async function downloadBackup() {
   try {
     const file = typeof File === "function" ? new File([blob], name, { type: "application/json" }) : null;
     if (IS_STANDALONE && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: name });
+      await navigator.share({ files: [file] });
       done();
       return;
     }
