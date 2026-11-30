@@ -472,6 +472,24 @@ registerGame({
       if (!sayMode && !skip && !val.trim()) { shakeEl(input); return; }
       const ch = !forced && !skip && !sayMode ? conjChoice(val, cur) : null;
       if (ch) { gameUmlautAsk(ctx, ch, input, (ok, picked) => submit(false, false, { val: picked, res: ok })); return; }
+      // The right verb and person in another tense (ist umgezogen where
+      // the Präsens was asked): never graded — the tense is pointed out,
+      // one more try, as in Today and the verb drill.
+      if (!forced && !skip && !sayMode && typeof vxOtherTense === "function") {
+        const ex = conjEx(cur);
+        const other = ex ? (vxGrade(val, ex) !== true ? vxOtherTense(val, ex)
+          : vxUmlautOnly(val, ex.form.acc, vxIsCommand(ex)) ? vxOtherTense(val, ex, true) : null) : null;
+        if (other) {
+          const name = t => escapeHtml((typeof VX_TENSE_LABEL !== "undefined" && VX_TENSE_LABEL[t]) || t);
+          input.classList.add("near"); playNear();
+          fb.innerHTML = `<span class="g-near">${other === "k2w"
+            ? `↺ würde + infinitive is right too — this one asks for the verb's own ${name(cur.tense)}`
+            : `↺ That's the ${name(other)} — this one asks for the ${name(cur.tense)}. One more try.`}</span>`;
+          if (typeof logEvent === "function") logEvent("vx_tense_slip", { want: cur.tense, got: other, inf: cur.v.inf, src: "slots" });
+          gTimeout(() => { input.classList.remove("near"); input.select(); }, 700);
+          return;
+        }
+      }
       if (sayMode) {
         document.getElementById("cj-say").innerHTML = "";
         if (said && sayKind(shownAtMs, revealAtMs, helped) === "recognition") helped = true;
