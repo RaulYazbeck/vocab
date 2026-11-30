@@ -42,22 +42,30 @@ const r = await page.evaluate(async (GAMES) => {
         const p = ex.p === "Sie" && k !== "im" ? "sie" : ex.p;
         let f = null; try { f = vxForm(ex.x, k, p); } catch (e) {}
         if (!f || !f.acc) continue;
-        f.acc.forEach(a => { if (!ex.form.acc.some(b => vxEq(a, b))) tries.push([t, a]); });
+        // (Only an umlaut apart from the asked form — sahen for sähen —
+        // is the untimed umlaut question, by design: not this test's.)
+        const bare = s => normalize(s).replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u");
+        f.acc.forEach(a => { if (!ex.form.acc.some(b => vxEq(a, b) || bare(a) === bare(b))) tries.push([t, a]); });
       }
       const r0 = recs.length;
       for (const [t, a] of tries) {
         probes++;
         inp.value = a; key("Enter", inp); await wait(20);
+        for (let w = 0; w < 10 && activeGame.ctx.busy && recs.length === r0; w++) await wait(80); // an umlaut pick shows 350 ms
         if (activeGame.ctx.busy || activeGame.ctx.waiting || recs.length !== r0) { graded.push(`${ex.x.inf} ${ex.tense} ${ex.p}: "${a}" (${t}) was graded`); break; }
         const txt = fb.textContent;
         if (/^↺/.test(txt)) {
           flagged++;
-          const want = VX_TENSE_LABEL[t], asked = VX_TENSE_LABEL[ex.tense];
-          if (!txt.includes(asked) || !txt.includes(want)) wrongMsg.push(`${ex.x.inf} ${ex.p} "${a}": ${txt}`);
+          // Named: a tense this form belongs to (ihr macht auf is the
+          // Präsens and the Imperativ alike), and the asked one.
+          const asked = VX_TENSE_LABEL[ex.tense];
+          const fits = tries.filter(([, b]) => vxEq(a, b)).map(([tt]) => VX_TENSE_LABEL[tt]);
+          if (!txt.includes("asks for the " + asked) || !fits.some(n => txt.includes("That's the " + n + " "))) wrongMsg.push(`${ex.x.inf} ${ex.p} "${a}": ${txt}`);
         }
       }
       if (activeGame.ctx.busy || activeGame.ctx.waiting) continue;
       inp.value = ex.form.acc[0]; key("Enter", inp); await wait(30);
+      for (let w = 0; w < 10 && recs.length === r0; w++) await wait(80); // an umlaut pick shows 350 ms
       const mine = recs.slice(r0);
       if (mine.length !== 1 || mine[0][2] !== true) notRight.push(`${ex.x.inf} ${ex.tense} ${ex.p} "${ex.form.acc[0]}": ${JSON.stringify(mine)}`);
       await wait(50);
