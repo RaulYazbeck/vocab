@@ -1513,18 +1513,23 @@ function vxOtherTense(val, ex, exact = false) {
     const f = vxForm(ex.x, "k2w", ex.p), acc = f ? f.acc.filter(a => /^würd/.test(a)) : [];
     if (acc.length && vxGrade(val, { kind: "k2w", x: ex.x, p: ex.p, form: { ...f, acc } }) === true) return "k2w";
   }
-  for (const k of VX_OTHER_KINDS) {
-    const t = VX_KIND_TENSE[k];
-    if (!t || t === ex.tense) continue;
-    // German: the Sie of a command is the sie (they) form of the other tenses.
-    const p = !VX_FR && ex.p === "Sie" && !/^im/.test(k) ? "sie" : ex.p;
-    let f = null;
-    try { f = vxForm(ex.x, k, p); } catch (e) { f = null; }
-    if (!f || !f.acc || !f.acc.length) continue;
-    // The asked form itself is never "another tense" (Präsens wir = Imperativ wir…).
-    if (f.acc.some(a => ex.form.acc.some(b => vxEq(a, b)))) continue;
-    const oex = { kind: k, x: ex.x, p, form: f };
-    if (exact ? vxGradeTries(val, vxIsCommand(oex)).some(tr => f.acc.some(a => vxEq(a, tr))) : vxGrade(val, oex) === true) return t;
+  // Spelt exactly first, so an umlaut picks its own tense: hättest is the
+  // Konjunktiv II, not the Präteritum (hattest) with an umlaut forgiven.
+  // Then, unless exact is asked, with the umlauts forgiven as always.
+  for (const strict of exact ? [true] : [true, false]) {
+    for (const k of VX_OTHER_KINDS) {
+      const t = VX_KIND_TENSE[k];
+      if (!t || t === ex.tense) continue;
+      // German: the Sie of a command is the sie (they) form of the other tenses.
+      const p = !VX_FR && ex.p === "Sie" && !/^im/.test(k) ? "sie" : ex.p;
+      let f = null;
+      try { f = vxForm(ex.x, k, p); } catch (e) { f = null; }
+      if (!f || !f.acc || !f.acc.length) continue;
+      // The asked form itself is never "another tense" (Präsens wir = Imperativ wir…).
+      if (f.acc.some(a => ex.form.acc.some(b => vxEq(a, b)))) continue;
+      const oex = { kind: k, x: ex.x, p, form: f };
+      if (strict ? vxGradeTries(val, vxIsCommand(oex)).some(tr => f.acc.some(a => vxEq(a, tr))) : vxGrade(val, oex) === true) return t;
+    }
   }
   return null;
 }

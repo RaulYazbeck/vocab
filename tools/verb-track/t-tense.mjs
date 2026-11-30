@@ -20,7 +20,7 @@ const r = await page.evaluate((APP) => {
   const DE = [["kommen", "pf", "wir", "wir kommen", "pr"], ["kommen", "pf", "wir", "wir kamen", "pt"], ["gehen", "pr", "er", "er ist gegangen", "pf"],
     ["aufstehen", "im", "Sie", "Sie stehen auf", "pr"], ["aufstehen", "im", "du", "du stehst auf", "pr"], ["kommen", "pf", "er", "er wird kommen", "fu"],
     ["haben", "pt", "ich", "ich hätte", "k2"], ["werden", "pt", "wir", "wir würden", "k2"], ["sein", "k2o", "ich", "ich war", "pt"],
-    ["kommen", "k2s", "er", "er würde kommen", "k2w"], ["kommen", "k2s", "er", "er kam", "pt"], ["gehen", "k2s", "er", "er ging", "pt"], ["kommen", "pt", "er", "er käme", "k2"],
+    ["kommen", "k2s", "er", "er würde kommen", "k2w"], ["kommen", "k2s", "er", "er kam", "pt"], ["gehen", "k2s", "er", "er ging", "pt"], ["kommen", "pt", "er", "er käme", "k2"], ["haben", "pr", "du", "du hättest", "k2"], ["haben", "pr", "du", "du hattest", "pt"],
     ["kommen", "k2w", "er", "er käme", null], ["bringen", "pt", "er", "er brachte", null],
     ["fahren", "pr", "du", "du fahrst", null], ["machen", "pr", "wir", "wir mache", null], ["kommen", "pf", "wir", "wir kommten", null], ["kommen", "pf", "wir", "", null]];
   const FR = [["venir", "pc", "nous", "nous venons", "pr"], ["finir", "fu", "ils", "ils finissent", "pr"], ["parler", "pr", "je", "je parlais", "im"],
