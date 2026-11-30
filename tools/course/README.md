@@ -231,7 +231,7 @@ a later session that uploads its chapter.
                                       # with the course, twist rounds ranking up (never with Golden words)
     node t-fixes2.mjs                 # the fixes of 21 Oct: "+5" only once today's are met, its round brings
                                       # exactly 5 in deck order, its undo (and the undo through a sync), the
-                                      # count never going down, Shift+Enter 10 a day, no "rules to review"
+                                      # count never going down, Shift+Enter 15 a day, no "rules to review"
                                       # line, drag & drop on the tiles (phone + desktop, no listeners left)
     node t-stage1.mjs [--days 70 --acc 0.9 --seed 5 --partial]
                                       # Stage 1 in the real app, day by day on a fake clock, the lessons as built
