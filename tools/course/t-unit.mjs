@@ -423,7 +423,7 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   const j = C.cxLearnJson();
   ok(j && j.rules[r] && j.rules[r][3].length === 1 && j.sec, "and its JSON carries the rules and sections", J(j && j.rules[r]));
   const rep = C.cxReportLines();
-  ok(rep.length === 3 && /rule\(s\) due/.test(rep[2]) && /lesson clock: .*breaks ≈ [\d.]+ day/.test(rep[2]) && /^Monthly mock: /.test(rep[1]), "the usage report: sections, rules by tier, the monthly mock, today and the planner", J(rep));
+  ok(rep.length === 3 && /rule\(s\) due/.test(rep[2]) && /lesson clock: .*breaks ≈ [\d.]+ day/.test(rep[2]) && /^Mock: /.test(rep[1]), "the usage report: sections, rules by tier, the monthly mock, today and the planner", J(rep));
 }
 
 // ── the writing journal ──
@@ -1208,23 +1208,28 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   });
   ok(!!C.cxJournalPrompt("w.news") && C.cxJournalPrompt("w.news").sec === "s4.k1", "a writing prompt opens with the Konjunktiv I");
 
-  // ── the monthly mock ──
+  // ── the mocks, two a month: due the 15th (opens the 8th) · due the month's end (opens 7 days before) ──
   C.fmtShortDate = d => d; C.logEvent = () => {};
   const doneN = n => { C.CX.sections.filter(s => s.built && s.sheets.length && !s.checkpoint).slice(0, n).forEach(s => { C.S.course.sec[s.id] = { st: 3, at: "2026-10-01" }; }); };
+  ok(C.cxMockKeyAt("2026-12-07") === "2026-11-b" && C.cxMockKeyAt("2026-12-08") === "2026-12-a" && C.cxMockKeyAt("2026-12-23") === "2026-12-a" && C.cxMockKeyAt("2026-12-24") === "2026-12-b", "December: the 8th–23rd the Mid-month mock's time, from the 24th the End-of-month one's");
+  ok(C.cxMockOpens("2026-11-b") === "2026-11-23" && C.cxMockOpens("2027-02-b") === "2027-02-21" && C.cxMockOpens("2028-02-b") === "2028-02-22" && C.cxMockBy("2027-02-b") === "2027-02-28", "the End-of-month mock opens 7 days before the last day (23 Nov · 21 Feb · 22 Feb in a leap year)");
+  ok(C.cxMockName("2026-12-a") === "Mid-December" && C.cxMockName("2026-12-b") === "End-of-December" && C.cxMockName("2026-12-b", true) === "31 Dec" && C.cxMockName("2026-12") === "", "names: Mid-December · End-of-December (short: 31 Dec)");
   fresh(); C.__today = "2026-11-23";
   doneN(2);
   ok(C.cxMockState().st === "off" && C.cxMockState().lessons === 2 && !C.cxMockDue(), "two lessons done: no mock yet");
   doneN(3);
   let s = C.cxMockState();
-  ok(s.st === "open" && s.open === "2026-11-23" && s.by === "2026-11-29" && s.left === 6, "three done: the very first opens that day, due a week later", J(s));
+  ok(s.st === "open" && s.m === "2026-11-b" && s.open === "2026-11-23" && s.by === "2026-11-30" && s.left === 7, "three done: the very first opens that day — the End-of-November mock, due the 30th", J(s));
   C.cxMockTouch();
-  ok(C.S.course.mock.open["2026-11"] === "2026-11-23", "…the day it opened is kept (its deadline counts from it)");
-  C.__today = "2026-11-28"; ok(C.cxMockState().st === "soon" && C.cxMockState().left === 1, "the day before: due tomorrow");
-  C.__today = "2026-11-30"; s = C.cxMockState();
-  ok(s.st === "late" && s.left === -1 && !!C.cxMockDue(), "past its deadline: late, but still due until the month ends");
+  ok(C.S.course.mock.open["2026-11-b"] === "2026-11-23", "…the day it opened is kept");
+  C.__today = "2026-11-29"; ok(C.cxMockState().st === "soon" && C.cxMockState().left === 1, "the day before: due tomorrow");
+  C.__today = "2026-11-30"; ok(C.cxMockState().st === "soon" && C.cxMockState().left === 0, "its last day: due today");
   C.__today = "2026-12-01"; s = C.cxMockState();
-  ok(s.st === "open" && s.open === "2026-12-01" && s.by === "2026-12-07", "a new month: November's is missed, December's opens on the 1st", J(s));
-  ok(J(C.cxMockMissed()) === J(["2026-11"]) && C.cxMockHistory().some(h => h.m === "2026-11" && h.missed), "…November shows as missed");
+  ok(s.st === "late" && s.left === -1 && s.next === "2026-12-08" && !!C.cxMockDue(), "past its deadline: late, still open until the next one opens (8 Dec)", J(s));
+  C.__today = "2026-12-07"; ok(C.cxMockState().st === "late" && C.cxMockState().m === "2026-11-b", "…still late on the 7th");
+  C.__today = "2026-12-08"; s = C.cxMockState();
+  ok(s.st === "open" && s.m === "2026-12-a" && s.open === "2026-12-08" && s.by === "2026-12-15" && s.left === 7, "the 8th: November's is missed, the Mid-December mock opens, due the 15th", J(s));
+  ok(J(C.cxMockMissed()) === J(["2026-11-b"]) && C.cxMockHistory().some(h => h.m === "2026-11-b" && h.missed), "…the End-of-November mock shows as missed");
   // a mock run: the plan
   doneN(7);
   const plan = C.cxMockPlan();
@@ -1236,27 +1241,47 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   ok(plan.every((e, i) => !i || (C.CX_LADDER[plan[i - 1].k] || 0) <= (C.CX_LADDER[e.k] || 0)), "…easiest first: pick → type → build → produce");
   ok(new Set(plan.map(e => e.rule)).size >= 16, `…one rule each where it can (${new Set(plan.map(e => e.rule)).size} rules)`);
   ok(plan.every(e => C.cxSecDone(e.sec)), "…only from the lessons done");
-  // the result: kept once a month, the first try
+  // the result: kept once a mock, the first try
   const entries = plan.map((e, i) => ({ ...e, first: true, ok: i % 5 !== 0, res: { rule: e.rule } }));
+  C.__today = "2026-12-10";
   let rec = C.cxMockResult(entries, { min: 14 });
-  ok(rec.r === 16 && rec.n === 20 && C.cxMockPct(rec) === 80 && rec.min === 14 && !rec.late && rec.miss.length === 4, "the result: 16/20 = 80 %, its time, the four rules missed", J(rec));
-  ok(C.cxMockState().st === "done" && C.S.course.mock.hist["2026-12"].r === 16, "…kept as December's mock");
+  ok(rec.r === 16 && rec.n === 20 && C.cxMockPct(rec) === 80 && rec.min === 14 && !rec.late && rec.miss.length === 4 && rec.m === "2026-12-a", "the result: 16/20 = 80 %, its time, the four rules missed", J(rec));
+  ok(C.cxMockState().st === "done" && C.S.course.mock.hist["2026-12-a"].r === 16, "…kept as the Mid-December mock");
   rec = C.cxMockResult(entries.map(e => ({ ...e, ok: true })), {});
-  ok(rec.practice && C.S.course.mock.hist["2026-12"].r === 16, "a second try that month is practice: the first one stays");
-  ok(C.cxMockState().next === "2027-01-01", "the next opens on the 1st (two weeks after this one at the soonest)", C.cxMockState().next);
-  C.__today = "2027-01-01";
-  ok(C.cxMockState().st === "open" && C.cxMockState().by === "2027-01-07", "January's: open on the 1st, due the 7th");
-  // taken late in the month: the next one waits two weeks
-  fresh(); C.__today = "2026-11-23"; doneN(7);
-  C.S.course.mock = { open: { "2026-11": "2026-11-23" }, hist: { "2026-11": { d: "2026-11-27", r: 15, n: 20, st: { 0: [15, 20] } } } };
-  C.__today = "2026-12-01"; s = C.cxMockState();
-  ok(s.st === "wait" && s.next === "2026-12-11", "taken on 27 Nov: December's opens two weeks later, on the 11th", J(s));
-  C.__today = "2026-12-11"; s = C.cxMockState();
-  ok(s.st === "open" && s.by === "2026-12-17", "…and is due a week after that", J(s));
-  // the very first, too late in the month: it waits for the 1st
+  ok(rec.practice && C.S.course.mock.hist["2026-12-a"].r === 16, "a second try is practice: the first one stays");
+  ok(C.cxMockState().next === "2026-12-24", "the next opens on the 24th (7 days before the 31st)", C.cxMockState().next);
+  C.__today = "2026-12-24";
+  ok(C.cxMockState().st === "open" && C.cxMockState().by === "2026-12-31" && C.cxMockState().m === "2026-12-b", "the End-of-December mock: open on the 24th, due the 31st");
+  // late, then done: kept as late, under its own mock
+  C.__today = "2027-01-03"; s = C.cxMockState();
+  ok(s.st === "late" && s.m === "2026-12-b", "3 Jan: the End-of-December mock is late", J(s));
+  rec = C.cxMockResult(entries, {});
+  ok(rec.late && C.S.course.mock.hist["2026-12-b"] && C.S.course.mock.hist["2026-12-b"].late && C.cxMockState().st === "done" && C.cxMockState().next === "2027-01-08", "…done late: kept as late; the next opens on the 8th", J(C.cxMockState()));
+  // begun before the next one opened, finished after: still the one begun
+  fresh(); C.__today = "2027-01-07"; doneN(7);
+  C.S.course.mock = { open: { "2026-12-b": "2026-12-24" }, hist: {} };
+  C.__today = "2027-01-08";
+  rec = C.cxMockResult(entries, { m: "2026-12-b", by: "2026-12-31" });
+  ok(rec.late && C.S.course.mock.hist["2026-12-b"] && !C.S.course.mock.hist["2027-01-a"] && C.cxMockState().st === "open", "begun as the End-of-December mock, finished the next day: kept as that one, the Mid-January one still open", J(C.S.course.mock));
+  // the monthly mocks of before: each goes to the half it was taken in
   fresh(); C.__today = "2026-11-29"; doneN(7);
+  C.S.course.mock = { open: { "2026-11": "2026-11-23", "2026-10": "2026-10-01", "2026-09": "2026-09-01" }, hist: { "2026-11": { d: "2026-11-27", r: 15, n: 20, st: { 0: [15, 20] } }, "2026-09": { d: "2026-09-04", r: 12, n: 20, st: {} } } };
   s = C.cxMockState();
-  ok(s.st === "wait" && s.next === "2026-12-01", "ready on the 29th: the first mock waits for the 1st (no two-day deadline)", J(s));
+  ok(s.st === "done" && s.m === "2026-11-b" && s.res.r === 15 && s.next === "2026-12-08", "November's mock (taken the 27th) is the End-of-November mock: done, the next opens 8 Dec", J(s));
+  ok(J(Object.keys(C.S.course.mock.hist).sort()) === J(["2026-09-a", "2026-11-b"]) && J(Object.keys(C.S.course.mock.open).sort()) === J(["2026-09-a", "2026-10-a", "2026-11-b"]), "…every old month filed under its half, nothing lost", J(C.S.course.mock));
+  ok(J(C.cxMockMissed()) === J(["2026-10-a"]), "…October's missed one stays missed", J(C.cxMockMissed()));
+  const again = J(C.S.course.mock); C.cxMockData(); ok(J(C.S.course.mock) === again, "…and doing it again changes nothing");
+  // an old device's month arriving by sync next to its new key: the earlier attempt wins
+  C.S.course.mock.hist["2026-11"] = { d: "2026-11-25", r: 18, n: 20, st: {} };
+  ok(C.cxMockState().res.r === 18 && !C.S.course.mock.hist["2026-11"], "a month from a device not updated yet (taken earlier): it wins, filed under its half");
+  // the very first: not in a mock's late days, not with fewer than 3 days to go
+  fresh(); C.__today = "2026-12-17"; doneN(7);
+  s = C.cxMockState();
+  ok(s.st === "wait" && s.next === "2026-12-24", "ready on the 17th (the Mid-December mock's late days): the first waits for the 24th", J(s));
+  fresh(); C.__today = "2026-12-14"; doneN(7);
+  ok(C.cxMockState().st === "wait", "ready on the 14th, due the 15th: the first waits for the next (no two-day deadline)");
+  fresh(); C.__today = "2026-12-13"; doneN(7);
+  ok(C.cxMockState().st === "open" && C.cxMockState().left === 2, "ready on the 13th: three days to go — it opens");
   // the weakest part, and readiness
   ok(C.cxMockWeakest({ st: { 0: [8, 8], 1: [5, 8], 2: [1, 1] } }).stage === 1, "the weakest part: the lowest share right, two questions or more");
   ok(C.cxMockWeakest({ st: { 0: [8, 8] } }) === null, "…none when everything was right");
@@ -1268,10 +1293,10 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   let R = C.cxReadiness();
   ok(R.days === 265 && R.lessons.done === 7 && R.words.known === 800 && R.talk.total === 6, "readiness: the days to go, the lessons, the words, the conversation units", J({ d: R.days, l: R.lessons }));
   ok(R.level === "green", `on pace, no mock yet: green (${R.level}: ${R.title})`);
-  C.S.course.mock = { open: { "2026-11": "2026-11-23" }, hist: { "2026-11": { d: "2026-11-24", r: 13, n: 20, st: { 0: [9, 10], 1: [4, 10] } } } };
+  C.S.course.mock = { open: { "2026-11-b": "2026-11-23" }, hist: { "2026-11-b": { d: "2026-11-24", r: 13, n: 20, st: { 0: [9, 10], 1: [4, 10] } } } };
   R = C.cxReadiness();
   ok(R.level === "amber" && /65%/.test(R.hint) && /Building sentences/.test(R.hint), "a mock of 65 %: amber, its weakest part named", R.hint);
-  C.S.course.mock.hist["2026-11"].r = 9;
+  C.S.course.mock.hist["2026-11-b"].r = 9;
   ok(C.cxReadiness().level === "red", "under 60 %: red");
   C.pathDeadlineStatus = () => ({ ok: false, eta: "2027-10-01" });
   C.S.course.mock = {};
@@ -1284,15 +1309,15 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   C.cxPlanner = planner0;
   C.S.path.deadline = "";
   ok(C.cxReadiness().level === "none", "no finish date: it asks for one");
-  // (review round) a mock begun on the last evening and finished after midnight is that month's
-  fresh(); C.__today = "2026-11-30"; doneN(7);
-  C.S.course.mock = { open: { "2026-11": "2026-11-23" }, hist: {} };
+  // (review round) a mock begun on its last late evening and finished after the day's end is still that one's
+  fresh(); C.__today = "2026-12-07"; doneN(7);
+  C.S.course.mock = { open: { "2026-11-b": "2026-11-23" }, hist: {} };
   const late = C.cxMockState();
-  ok(late.st === "late" && late.m === "2026-11", "30 Nov, November's still open (late)");
-  C.__today = "2026-12-01";
+  ok(late.st === "late" && late.m === "2026-11-b", "7 Dec, the End-of-November mock still open (late)");
+  C.__today = "2026-12-08";
   const ent = C.cxMockPlan().map((e, i) => ({ ...e, first: true, ok: i % 2 === 0 }));
-  rec = C.cxMockResult(ent, { m: "2026-11", by: late.by });
-  ok(!rec.practice && C.S.course.mock.hist["2026-11"] && !C.S.course.mock.hist["2026-12"] && C.S.course.mock.hist["2026-11"].late === 1, "…finished on 1 Dec: kept as November's (late), December's still to do", J(C.S.course.mock.hist));
+  rec = C.cxMockResult(ent, { m: "2026-11-b", by: late.by });
+  ok(!rec.practice && C.S.course.mock.hist["2026-11-b"] && !C.S.course.mock.hist["2026-12-a"] && C.S.course.mock.hist["2026-11-b"].late === 1, "…finished on 8 Dec: kept as that one (late), the Mid-December one still to do", J(C.S.course.mock.hist));
   ok(C.cxMockState().st === "wait" || C.cxMockState().st === "open", "…and December's comes as usual");
   rec = C.cxMockResult(ent, { practice: true });
   ok(rec.practice && Object.keys(C.S.course.mock.hist).length === 1, "a practice mock is never kept");

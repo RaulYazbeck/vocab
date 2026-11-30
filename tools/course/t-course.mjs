@@ -281,15 +281,17 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   await page.evaluate(() => { cxSection("s4.ext").built = true; });
   // (Session 9) 🎓 Exam: before any mock, with the mock due, after it — and a mock's question and result
   await page.evaluate(() => { migrateCourse(); S.course.mock = {}; renderExam(); }); await noOverflow("Exam, nothing learned yet");
-  await page.evaluate(() => { CX.sections.filter(s => s.built && s.sheets.length && s.stage <= 2).slice(0, 8).forEach(s => { cxSecSet(s.id, { st: 3 }); cxIntroduceRules(s.id, 2); }); renderExam(); });
+  // (the mock whose time today is, opened today — any day of the month: a first mock never opens with two days to go)
+  await page.evaluate(() => { CX.sections.filter(s => s.built && s.sheets.length && s.stage <= 2).slice(0, 8).forEach(s => { cxSecSet(s.id, { st: 3 }); cxIntroduceRules(s.id, 2); }); S.course.mock = { open: { [cxMockKeyAt(studyToday())]: studyToday() }, hist: {} }; renderExam(); });
   await noOverflow("Exam, the mock due");
-  await page.evaluate(() => ok(/Start the \w+ mock/.test(document.getElementById("main-screen").innerText) && !!document.querySelector(".ex-hero .ex-days"), "Exam: the countdown and the month's mock to start"));
-  await page.evaluate(() => renderMock(false)); await noOverflow("a mock's question");
+  await page.evaluate(() => ok(/Start the (Mid|End-of)-\w+ mock/.test(document.getElementById("main-screen").innerText) && !!document.querySelector(".ex-hero .ex-days"), "Exam: the countdown and the month's mock to start"));
+  await page.evaluate(() => { questEnsureToday(); window._okBefore = [S.quests.m.ok || 0, S.quests.m.typed || 0, (S.quests.week || {}).ok || 0]; renderMock(false); }); await noOverflow("a mock's question");
   await page.evaluate(() => { let n = 0; while (_cx && !_cx.done && n++ < 60) { const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), k = cxItemKind(set, cur.item);
       if (k === "pick" || k === "respond") cxPick((cur.item.o || set.o).indexOf(cur.item.a[0])); else if (cur.mode === "place") { cur.at = cxPlace(cur.item, set).slots[0]; cxCheckCur(); } else { document.getElementById("cx-input").value = cur.item.a[0]; cxCheckCur(); }
       cxNext(); } });
   await noOverflow("a mock's result");
-  await page.evaluate(() => ok(/100/.test(document.querySelector(".ex-res-pct").textContent) && cxMockState().st === "done", "a mock answered right: 100 %, the month's mock done"));
+  await page.evaluate(() => ok(/100/.test(document.querySelector(".ex-res-pct").textContent) && cxMockState().st === "done", "a mock answered right: 100 %, the mock done"));
+  await page.evaluate(() => ok(JSON.stringify([S.quests.m.ok || 0, S.quests.m.typed || 0, (S.quests.week || {}).ok || 0]) === JSON.stringify(window._okBefore), "…its 20 answers count for no quest (the day's right answers, typed, the week's)", JSON.stringify([window._okBefore, S.quests.m.ok])));
   await page.evaluate(() => { cxFinish(); }); await noOverflow("Exam, the mock done");
   await page.evaluate(() => ok(!!document.querySelector(".ex-col") && /practice mock/i.test(document.getElementById("main-screen").innerText), "Exam: the month's column, a practice mock offered"));
   await page.evaluate(() => { S.course.mock = {}; CX.sections.forEach(s => { if (S.course.sec[s.id]) delete S.course.sec[s.id]; }); Object.keys(S.words).filter(k => /^cx_/.test(k)).forEach(k => delete S.words[k]); });

@@ -927,26 +927,30 @@ function renderHome() {
   // are new forms of verbs already met as words, so 🌱 stays the words
   // the Journey counts — Start still brings them.
   const vx = typeof vxTodayCounts === "function" ? vxTodayCounts() : { due: 0, fix: 0, fresh: 0 };
-  t.due += vx.due; t.fix += vx.fix;
   // …and so are the course's grammar rules and its lesson (course-de.js).
   const cx = typeof cxTodayCounts === "function" ? cxTodayCounts() : { due: 0, fix: 0, parts: 0 };
-  t.due += cx.due; t.fix += cx.fix;
+  // 🩹 / 📚: what Today still asks today, nothing else (29 Nov 2026 — they
+  // never reached 0): the words' fixes and today's share of their reviews
+  // (pathOwed: not the backlog the plan spreads over the coming days, not a
+  // slip missed again in its repair round — tomorrow's), the verbs', and
+  // the rules today's parts ask. 📚 counts the fixes too.
+  const ow = typeof pathOwed === "function" ? pathOwed(true) : { words: t.due, cells: 0, sheets: 0, total: 0 };
+  const later = Math.max(0, t.due - ow.words);
+  t.due = ow.words + vx.due + cx.due; t.fix += vx.fix + cx.fix;
   const CXON = typeof cxOn === "function" && cxOn();
   const extra = t.frontier && !t.newLeft && t.reason !== "autopaused";
   const stats = [];
   if (t.fix) stats.push(`<span class="tc-stat warn" title="${CXON ? "Words, verbs and grammar rules" : "Words and verbs"} you slipped on — Start fixes them first">🩹 ${t.fix} to fix</span>`);
-  stats.push(`<span class="tc-stat" title="${CXON ? "Reviews due today — words, verbs and grammar rules" : "Reviews due today"}">📚 ${t.due} due</span>`);
+  stats.push(`<span class="tc-stat ${t.due ? "" : "done"}" title="${CXON ? "Reviews due today — words, verbs and grammar rules" : "Reviews due today"}${later ? ` (${later} more are spread over the next days by your plan)` : ""}">📚 ${t.due} due</span>`);
   stats.push(!t.frontier ? `<span class="tc-stat">🏔️ all met</span>`
     : extra ? `<button class="tc-stat tc-stat-btn" onclick="pathStartExtra()" title="Today's new words are done — learn ${PATH.EXTRA_NEW} more">🌱 +${PATH.EXTRA_NEW} new</button>`
     : `<span class="tc-stat" ${t.reason === "slowed" ? `title="Fewer new words today while you catch up on ${t.overdue} reviews${pathDeadlineOn() ? " — finish today's plan to lift it" : ""}"` : ""}>🌱 ${t.newLeft} new${t.reason === "slowed" ? ` <span class="tc-slow" aria-label="slowed down while you catch up">🐢</span>` : ""}</span>`);
   // A "+5" pressed by mistake: take back the words not met yet.
   const undo = t.frontier && typeof pathExtraUndoable === "function" ? pathExtraUndoable() : 0;
   if (undo) stats.push(`<button class="tc-stat tc-stat-btn tc-undo" onclick="pathUndoExtra();renderHome()" title="Take back the extra new words you added — the ones not learnt yet">↶ Undo +${undo}</button>`);
-  // (the verb ledger's forms and sheets owed today keep Start a Start too)
-  const ow = typeof pathOwed === "function" ? pathOwed() : { cells: 0, sheets: 0 };
-  // (grammar rules due past the day's review block wait for the next days:
-  // they show in 📚 due, ✅ Due today brings them, but Start has none today)
-  const nothing = !(t.due - cx.due) && !t.newLeft && !vx.fresh && !cx.parts && !ow.cells && !ow.sheets;
+  // Nothing left to ask today (pathOwed: the words, the new ones, the
+  // verbs' items, forms and sheets, the course's parts): Start turns calm.
+  const nothing = ow.total === 0;
   // Everything done but today's plan short of its count: extra practice
   // brings exactly what it still needs (the plan's margin).
   const planLeft = nothing && typeof pathPlanLeft === "function" ? pathPlanLeft() || 0 : 0;
@@ -979,16 +983,15 @@ function renderHome() {
 function renderGrandmaHome(home) {
   const t = pathTodaySummary();
   const vx = typeof vxTodayCounts === "function" ? vxTodayCounts() : { due: 0, fix: 0, fresh: 0 };
-  t.due += vx.due; t.fix += vx.fix; // (new verb forms: not "new", as in renderHome)
   const cx = typeof cxTodayCounts === "function" ? cxTodayCounts() : { due: 0, fix: 0, parts: 0 };
-  t.due += cx.due; t.fix += cx.fix;
+  const ow = typeof pathOwed === "function" ? pathOwed(true) : { words: t.due, cells: 0, sheets: 0, total: 0 };
+  t.due = ow.words + vx.due + cx.due; t.fix += vx.fix + cx.fix; // (new verb forms: not "new", as in renderHome)
   const Q = S.quests;
   const len = S.path.sessionLen || "regular";
   const sg = sagaProgress();
   const scan = t.scan;
   const pct = scan.total ? Math.round(scan.known / scan.total * 100) : 0;
-  const ow = typeof pathOwed === "function" ? pathOwed() : { cells: 0, sheets: 0 };
-  const nothing = !(t.due - cx.due) && !t.newLeft && !vx.fresh && !cx.parts && !ow.cells && !ow.sheets;
+  const nothing = ow.total === 0;
   const banner = t.reason === "autopaused"
     ? `<div class="tc-note">⏸ New words paused after a few days away — they come back by themselves. <button class="tc-link" onclick="pathResume();renderHome()">Resume now</button></div>` : "";
   home.innerHTML = `

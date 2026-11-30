@@ -93,7 +93,7 @@ registerGame({
         if (collectAttr(cur, "g")) collected++;
         floatScore(bucket, "+" + pts, ctx.isGolden(cur) ? "gold" : "");
         popEl(bucket);
-        if (combo >= 5) playCombo(combo); else playPop();
+        if (combo >= 5) playCombo(combo); else playRight();
         if ([10, 20, 30].includes(combo)) showComboFlash(combo);
         haptic("select");
         ctx.say(`Correct — ${np.full}`);

@@ -374,6 +374,8 @@ function _usageTierSnapshot() {
       if (typeof pathOwedAny === "function" && !pathOwedAny()) day.owed0 = 1;
       // what was still owed at the day's last session, by kind (path.js pathOwed)
       if (typeof pathOwed === "function") { const o = pathOwed(true); day.end.owed = { w: o.words, n: o.fresh, vd: o.vxDue, vn: o.vxNew, c: o.cells, sh: o.sheets, cx: o.cx }; }
+      // slips missed again in a repair round, waiting for the next day (srs.js slipWaits)
+      if (typeof slipWaits === "function") { const sw = Object.values(S.words).filter(ws => slipWaits(ws)).length; if (sw) day.end.sw = sw; else delete day.end.sw; }
     } catch (e) {}
   }, 0);
 }
@@ -545,7 +547,7 @@ function buildUsageReport(nDays = 0) {
   if (typeof cxReportLines === "function") lines.push(...cxReportLines());
   // One line per active day: the trend at a glance.
   const cxOnNow = typeof cxOn === "function" && cxOn();
-  lines.push(``, `Per day (date · minutes on screen/active · answers · typed ok · typed latency · path sessions started/finished/abandoned · games started/quit · new words met · words up/down${typeof vxOn === "function" && vxOn() ? " · verbs: 📖 sheets passed/failed, ↩ misses looked up in the sheet, 🏆 mastery passed/taken, 🎯 drill right/answers, 🧩 items started, 📒 ledger forms" : ""}${cxOnNow ? " · grammar course: answers right/all, 📖 sheets passed/failed, 🎓 test-outs passed/taken, 🎯 drills, 🏁 checkpoints passed/taken, 🗓️ the monthly mock (right/asked), ✍️ texts (words)" : ""}):`);
+  lines.push(``, `Per day (date · minutes on screen/active · answers · typed ok · typed latency · path sessions started/finished/abandoned · games started/quit · new words met · words up/down${typeof vxOn === "function" && vxOn() ? " · verbs: 📖 sheets passed/failed, ↩ misses looked up in the sheet, 🏆 mastery passed/taken, 🎯 drill right/answers, 🧩 items started, 📒 ledger forms" : ""}${cxOnNow ? " · grammar course: answers right/all, 📖 sheets passed/failed, 🎓 test-outs passed/taken, 🎯 drills, 🏁 checkpoints passed/taken, 🗓️ a mock (right/asked), ✍️ texts (words)" : ""}):`);
   activeDays.forEach(([d, v]) => {
     const t = (v.ans || {})["path:typed"] || [0, 0];
     const p = (v.ses || {}).path || [0, 0, 0];
@@ -682,11 +684,11 @@ function usagePlanLines(activeDays) {
   if (!rows.length) return [];
   const done = v => v.planAt != null || !!(v.qt && v.qt.a_plan && v.qt.a_plan[1]);
   const kept = rows.filter(([, v]) => done(v)).length;
-  const out = [``, `Plan per day (date · morning due/overdue · plan reviews+new → target, left for later · right answers · due words reviewed · new met · brake morning→end (lifted at h) · plan done at h · at last session due/overdue · chests waiting · answers a word review / a verb item due took (kw/kv) · everything owed done · still owed at the last session (w words, n new, vd/vn verb items due/new, c forms, sh sheets, cx course) · sessions' split (w/due/fresh/cells) and padding planned · morning pace check · verbs met · right/answers by source — rv reviews, rf fixes, rr repair round, w warm-ups, new new words, vxd/vxn/cell/vxr verbs, q spot check / word of the day, xq for another quest, x extra practice): plan finished ${kept}/${rows.length} days`];
+  const out = [``, `Plan per day (date · morning due/overdue · plan reviews+new → target, left for later · right answers · due words reviewed · new met · brake morning→end (lifted at h) · plan done at h · at last session due/overdue · chests waiting · answers a word review / a verb item due took (kw/kv) · everything owed done · still owed at the last session (w words, n new, vd/vn verb items due/new, c forms, sh sheets, cx course; ⏭ slips missed again in a repair round, asked the next day) · sessions' split (w/due/fresh/cells) and padding planned · morning pace check · verbs met · right/answers by source — rv reviews, rf fixes, rr repair round, w warm-ups, new new words, vxd/vxn/cell/vxr verbs, q spot check / word of the day, xq for another quest, x extra practice): plan finished ${kept}/${rows.length} days`];
   rows.forEach(([d, v]) => {
     const p = v.plan || {}, b = v.brk, e = v.end || {};
     const f = x => x == null ? "—" : x;
-    out.push(`${d} · ${f(p.due)}/${f(p.od)} · ${p.rev != null ? `${p.rev}+${p.pace}${p.vx ? ` (verbs: ${p.vx.due} due, ${p.vx.items} new, ${p.vx.cells} drills, ${p.vx.sheets} sheets)` : ""} → ${p.tgt}, leave ${p.leave}` : "—"} · ${f(e.ok)} · ${f(e.rev)} · ${f(v.met)} · ${b ? `${b.am}→${b.now}${b.off != null ? ` (${b.off}h)` : ""}` : "—"} · ${v.planAt != null ? v.planAt + "h" : done(v) ? "done" : "not done"} · ${f(e.due)}/${f(e.od)} · ${f(e.pend)} · ${f(p.kw)}/${f(p.kv)} · ${v.owed0 ? "owed done" : "—"} · ${e.owed ? Object.entries(e.owed).filter(([, n]) => n).map(([k, n]) => k + n).join(" ") || "0" : "—"} · ${v.sh ? Object.entries(v.sh).map(([k, n]) => k + n).join(" ") : "—"}${v.padQ ? ` pad ${v.padQ}` : ""} · ${f(p.pc)} · ${p.snap && p.snap.v != null ? p.snap.v : "—"} · ${v.src ? Object.entries(v.src).map(([k, x]) => `${k} ${x[1]}/${x[0]}`).join(" ") : "—"}`);
+    out.push(`${d} · ${f(p.due)}/${f(p.od)} · ${p.rev != null ? `${p.rev}+${p.pace}${p.vx ? ` (verbs: ${p.vx.due} due, ${p.vx.items} new, ${p.vx.cells} drills, ${p.vx.sheets} sheets)` : ""} → ${p.tgt}, leave ${p.leave}` : "—"} · ${f(e.ok)} · ${f(e.rev)} · ${f(v.met)} · ${b ? `${b.am}→${b.now}${b.off != null ? ` (${b.off}h)` : ""}` : "—"} · ${v.planAt != null ? v.planAt + "h" : done(v) ? "done" : "not done"} · ${f(e.due)}/${f(e.od)} · ${f(e.pend)} · ${f(p.kw)}/${f(p.kv)} · ${v.owed0 ? "owed done" : "—"} · ${e.owed ? Object.entries(e.owed).filter(([, n]) => n).map(([k, n]) => k + n).join(" ") || "0" : "—"}${e.sw ? ` ⏭${e.sw}` : ""} · ${v.sh ? Object.entries(v.sh).map(([k, n]) => k + n).join(" ") : "—"}${v.padQ ? ` pad ${v.padQ}` : ""} · ${f(p.pc)} · ${p.snap && p.snap.v != null ? p.snap.v : "—"} · ${v.src ? Object.entries(v.src).map(([k, x]) => `${k} ${x[1]}/${x[0]}`).join(" ") : "—"}`);
   });
   return out;
 }

@@ -478,7 +478,7 @@ registerGame({
       }
       const res = forced ? forced.res : skip ? false : sayMode ? said : gradeConj(val, cur);
       if (res === "near" || res === "part" || res === "pron") {
-        input.classList.add("near");
+        input.classList.add("near"); playNear();
         const n = answersOf(cur)[0].trim().split(/\s+/).length, parts = cur.kind === "gen" ? wholeParts(cur) : [];
         fb.innerHTML = `<span class="g-near">${res === "part" ? `≈ Almost — type ${n === 2 ? "both" : "all " + (NUM_WORDS[n] || n)} words${parts.length ? ": don't leave out " + parts.join(" and ") : ""}`
           : res === "pron" ? `≈ Almost — a ${cur.person}-command takes no “${cur.person}”`

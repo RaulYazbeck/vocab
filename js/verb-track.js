@@ -1672,10 +1672,13 @@ function vxDueItems(now = Date.now()) {
   vxCatalog().forEach(it => {
     const ws = S.words[vxKey(it.id)];
     if (!ws || !ws.st) return;
+    if (typeof slipWaits === "function" && slipWaits(ws)) return; // (missed again in its repair round: tomorrow's — srs.js)
     if (ws.rp || ws.fl || ws.lrn) fix.push({ it, ws });
     else if (ws.dueAt && ws.dueAt <= now) due.push({ it, ws });
   });
-  fix.sort((a, b) => (b.ws.rp || 0) - (a.ws.rp || 0) || (a.ws.dueAt || 0) - (b.ws.dueAt || 0));
+  // (a slip that waited for today comes right after the repairs, as the words' — path.js)
+  const today = studyToday(), waited = ws => ws.tmw && ws.tmw < today ? 1 : 0;
+  fix.sort((a, b) => (b.ws.rp || 0) - (a.ws.rp || 0) || waited(b.ws) - waited(a.ws) || (a.ws.dueAt || 0) - (b.ws.dueAt || 0));
   due.sort((a, b) => a.ws.st - b.ws.st || a.ws.dueAt - b.ws.dueAt);
   return { fix, due };
 }

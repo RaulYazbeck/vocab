@@ -162,7 +162,7 @@ registerGame({
       splash(drop.el);
       floatScore(drop.el, "+" + pts, ctx.isGolden(target) ? "gold" : "");
       drops.filter(d => d !== drop).forEach(d => d.el.classList.add("fade"));
-      if (combo >= 5) playCombo(combo); else playPop();
+      if (combo >= 5) playCombo(combo); else playRight();
       haptic("select");
       if (correct % 5 === 0) { ctx.say("Faster!"); thunder(); } else ctx.say("Correct!");
       gTimeout(wave, 260);

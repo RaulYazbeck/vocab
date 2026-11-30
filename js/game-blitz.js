@@ -74,7 +74,7 @@ registerGame({
         score += pts;
         ctx.hit(q.w);
         floatScore(btn, "+" + pts, ctx.isGolden(q.w) ? "gold" : "");
-        if (combo >= 5) playCombo(combo); else playPop();
+        if (combo >= 5) playCombo(combo); else playRight();
         if ([5, 10, 20].includes(combo)) showComboFlash(combo);
         haptic("select");
         ctx.say("Correct!");

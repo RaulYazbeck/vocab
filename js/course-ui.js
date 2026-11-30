@@ -406,8 +406,10 @@ function cxAnswered(ok, given, res, typed, self = false) {
     const kk = cxItemKind(cxSet(cur.set), cur.item);
     const mv = cxRecordAnswer(cur, ok, res, { typed, given, where: o.kind, self, kind: kk === "pick" || kk === "respond" ? "recognition" : "recall", ms: cur.shownAt ? Date.now() - cur.shownAt : 0 });
     if (mv && mv.rule) { r.moves.push(mv); cur.mv = mv; }
+    // (a mock's answers are extra: they move their rules, never the day's
+    // quests — the plan, "N right answers", flash quests, the saga)
     if (typeof questEvent === "function" && (!o.partKey || cxPlanTake(o.partKey, r.n, ok)))
-      questEvent("answer", { mode: o.mode === "path" ? "path" : "grammar", ok: !!ok, typed: !!typed });
+      questEvent("answer", { mode: o.mode === "path" ? "path" : "grammar", ok: !!ok, typed: !!typed, ...(o.kind === "mock" ? { mock: true } : {}) });
     if (o.mode === "path" && typeof pathSession !== "undefined" && pathSession) {
       pathSession.stats.answered++;
       if (ok) { pathSession.stats.correct++; sessionCorrect++; sessionConsecutive++; addExp(3); } else { pathSession.stats.wrong++; sessionConsecutive = 0; }
@@ -1320,40 +1322,42 @@ function cxChapterExercisesHtml(ch) {
 }
 
 // ── 🎓 THE EXAM ───────────────────────────────
-// ☰ › 🎓 Exam (PLAN.md §10): the fide countdown, this month's mock with its
-// deadline, where I stand (readiness), my mocks so far, and what the test
-// asks. The mock also sits on the Today card while it's due — a small line
+// ☰ › 🎓 Exam (PLAN.md §10): the fide countdown, the mock with its
+// deadline (two a month — course-de.js CX_MOCK), where I stand (readiness),
+// my mocks so far, and what the test asks. The mock also sits on the Today card while it's due — a small line
 // under the lesson, its deadline on it — until it's done.
 // (the Exam's own colour: gold, a medal's)
 const CX_EXAM_STYLE = "--th:46";
 // ☰: the Exam row's line — the mock when it's due (in the accent), else the days to go.
 function cxExamMenuSub() {
   const s = cxMockState(), R = cxReadiness();
-  if (["open", "soon", "late"].includes(s.st)) return `<span class="accent">${escapeHtml(cxMonthName(s.m))} mock ${escapeHtml(s.st === "late" ? "late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by))}</span>`;
+  // (a short line: the date says which mock — the full name is on the Exam page and Today)
+  if (["open", "soon", "late"].includes(s.st)) return `<span class="accent">Mock ${escapeHtml(s.st === "late" ? "late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by))}</span>`;
   return R && R.days !== null ? `fide · ${Math.max(0, R.days)} days` : "fide · set a date";
 }
 // A day as the mock says it: "Sun 29 Nov".
 function cxDayName(d) { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
-// When the month's mock is due, in words.
+// When the mock is due, in words. (Late: open until the day before the next one opens.)
 function cxMockWhen(s) {
-  if (s.st === "late") return `${-s.left} day${s.left === -1 ? "" : "s"} late — still open until ${cxDayName(cxMonthEnd(s.m))}`;
+  if (s.st === "late") return `${-s.left} day${s.left === -1 ? "" : "s"} late · open until ${cxDayName(addDays(s.next, -1))}`;
   if (s.left === 0) return "due today";
   if (s.left === 1) return "due tomorrow";
   return `due ${cxDayName(s.by)} · ${s.left} days left`;
 }
-// Today: the month's mock while it's due — a small line under the lesson.
+// Today: the mock while it's due — a small line under the lesson.
 function cxMockTodayHtml() {
   if (typeof cxOn !== "function" || !cxOn()) return "";
   const s = cxMockTouch();
   if (!s) return "";
-  return `<button class="tc-vx tc-mock ${s.st}" style="${CX_EXAM_STYLE}" onclick="showScreen('exam')">🎓 <b>${escapeHtml(cxMonthName(s.m))} mock</b> — <span class="tc-mock-due">${escapeHtml(cxMockWhen(s))}</span></button>`;
+  return `<button class="tc-vx tc-mock ${s.st}" style="${CX_EXAM_STYLE}" onclick="showScreen('exam')">🎓 <b>${escapeHtml(cxMockName(s.m))} mock</b> — <span class="tc-mock-due">${escapeHtml(cxMockWhen(s))}</span></button>`;
 }
 // 📖 Course: one row to the Exam — the days to go and the mock.
 function cxExamRowHtml() {
   const R = cxReadiness(), s = cxMockState();
   if (!R) return "";
   const days = R.days !== null ? `${Math.max(0, R.days)} days to go` : "Set your exam date";
-  const mock = ["open", "soon", "late"].includes(s.st) ? `${cxMonthName(s.m)} mock ${s.st === "late" ? "— late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by)}` : s.st === "done" ? `${cxMonthName(s.m)} mock ${cxMockPct(s.res)}%` : s.st === "wait" ? `next mock ${cxDayName(s.next)}` : "mocks after 3 lessons";
+  // (one short line at 360 px: the date says which mock)
+  const mock = ["open", "soon", "late"].includes(s.st) ? `Mock ${s.st === "late" ? "late" : s.left <= 1 ? cxMockWhen(s) : "due " + cxDayName(s.by)}` : s.st === "done" ? `Last mock ${cxMockPct(s.res)}% · next ${cxDayName(s.next)}` : s.st === "wait" ? `First mock ${cxDayName(s.next)}` : "Mocks after 3 lessons";
   return `<button class="gr-mastery cx-exam-row ${["soon", "late"].includes(s.st) ? "hot" : ""}" style="${CX_EXAM_STYLE}" onclick="window._cxExamFromCourse=true;renderExam()"><span class="gr-m-ico">🎓</span><span class="gr-m-t"><b>Exam · ${escapeHtml(days)}</b><small>${escapeHtml(mock)}</small></span><span class="set-chev">›</span></button>`;
 }
 // The parts of a mock, as bars: one per stage asked.
@@ -1370,7 +1374,7 @@ function cxMockResultHtml(r) {
   const word = pct >= 80 ? "Exam-ready on what you've learned" : pct >= 60 ? "Nearly there" : "Work to do — and now you know where";
   const weak = cxMockWeakest(m), ws = weak && cxStage(weak.stage);
   const note = m.practice ? "A practice mock — not kept. Every answer still counts for its rule."
-    : `Your ${escapeHtml(cxMonthName(m.d.slice(0, 7)))} mock${m.late ? ", a few days late" : ""} — kept on your 🎓 Exam page.${weak && ws ? ` The weakest part: <b>${escapeHtml(ws.sign)} · ${escapeHtml(ws.name)}</b>.` : ""} The rules you missed come first in your reviews.`;
+    : `Your ${escapeHtml(cxMockName(m.m) || "")} mock${m.late ? ", done late" : ""} — kept on your 🎓 Exam page.${weak && ws ? ` The weakest part: <b>${escapeHtml(ws.sign)} · ${escapeHtml(ws.name)}</b>.` : ""} The rules you missed come first in your reviews.`;
   const prod = m.pr && m.pr[1] ? `<div class="ex-res-line">✍️ Building and translating: <b>${m.pr[0]}/${m.pr[1]}</b>${m.min ? ` · ⏱ ${m.min} min` : ""}</div>` : m.min ? `<div class="ex-res-line">⏱ ${m.min} min</div>` : "";
   const missed = r.missed.length ? `<div class="gs-missed"><b>To look at again</b>${r.missed.map(x => { const ru = cxRuleView((x.res && x.res.rule) || (x.item.r || [])[0]);
     return `<button class="gs-miss" ${ru ? `onclick="gsPeek('${ru.sheet}')"` : ""}><span>${cxQHtml(x.item.q ? x.item : { q: (x.item.w || []).join(" / ") })}</span><small>${ru ? escapeHtml(ru.title) + " ›" : ""}</small></button>`; }).join("")}</div>` : "";
@@ -1380,7 +1384,7 @@ function cxMockResultHtml(r) {
     <div class="gs-result-note">${note}</div>${missed}
     <div class="gs-result-act"><button class="g-big-btn" id="cx-done" onclick="cxFinish()">Done ✓</button></div></div>`;
 }
-// Run a mock: this month's (kept), or a practice one (not kept).
+// Run a mock: the one due (kept), or a practice one (not kept).
 function renderMock(practice = false) {
   if (typeof cxOn !== "function" || !cxOn()) return;
   const s = cxMockTouch();
@@ -1390,9 +1394,9 @@ function renderMock(practice = false) {
   showGameScreen();
   cxClose();
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen ex-run" style="${CX_EXAM_STYLE}">
-    <div class="screen-top"><div class="screen-label">🎓 ${practice ? "Practice mock" : "Monthly mock"}</div><button class="back-btn" onclick="cxMockLeave()">← Exam</button></div>
+    <div class="screen-top"><div class="screen-label">🎓 ${practice ? "Practice mock" : "Mock"}</div><button class="back-btn" onclick="cxMockLeave()">← Exam</button></div>
     <div id="cx-host"></div></div>`;
-  cxRun(document.getElementById("cx-host"), list, { mode: "menu", kind: "mock", practice, m: s && s.m, by: s && s.by, title: practice ? "Practice mock" : `${cxMonthName((s || cxMockState()).m)} mock`, sub: "", again: "", onDone: () => { cxClose(); renderExam(); } });
+  cxRun(document.getElementById("cx-host"), list, { mode: "menu", kind: "mock", practice, m: s && s.m, by: s && s.by, title: practice ? "Practice mock" : `${cxMockName((s || cxMockState()).m)} mock`, sub: "", again: "", onDone: () => { cxClose(); renderExam(); } });
   scrollPageTop();
   if (typeof logScreen === "function") logScreen("mock");
 }
@@ -1403,12 +1407,14 @@ function cxMockLeave() {
   appConfirm({ title: "Leave the mock?", body: r.opts.practice ? "This practice mock won't be finished." : "The answers so far count for your reviews, but the mock isn't kept — it stays open until you do it in one go.", ok: "Leave", cancel: "Keep going" })
     .then(yes => { if (yes) { cxClose(); renderExam(); } });
 }
-// The mocks so far: a column per month (missed ones hollow), the last twelve.
+// The mocks so far: a column a mock (missed ones hollow), the last twelve —
+// six months; each under its deadline (15 · 31, the month below).
 function cxExamHistHtml(rows) {
-  if (!rows.length) return `<div class="gr-unote ex-empty">Your scores will show here, one column a month, from your first mock.</div>`;
-  return `<div class="ex-hist" role="img" aria-label="${escapeHtml(rows.map(h => `${cxMonthName(h.m)} ${h.missed ? "missed" : cxMockPct(h) + "%"}`).join(", "))}">${rows.slice(-12).map(h => {
+  if (!rows.length) return `<div class="gr-unote ex-empty">Your scores will show here, one column a mock, from your first one.</div>`;
+  rows = rows.slice(-12);
+  return `<div class="ex-hist" role="img" aria-label="${escapeHtml(rows.map(h => `${cxMockName(h.m) || h.m} ${h.missed ? "missed" : cxMockPct(h) + "%"}`).join(", "))}">${rows.map(h => {
     const p = h.missed ? 0 : cxMockPct(h), cls = h.missed ? "missed" : p >= 80 ? "ok" : p >= 60 ? "mid" : "low";
-    return `<div class="ex-col ${cls}"><span class="ex-col-v">${h.missed ? "–" : p + "%"}</span><span class="ex-col-bar"><i style="height:${h.missed ? 100 : Math.max(p, 4)}%"></i></span><span class="ex-col-m">${escapeHtml(cxMonthName(h.m, false))}${h.late ? `<b title="taken after its deadline">·</b>` : ""}</span></div>`; }).join("")}
+    return `<div class="ex-col ${cls}"><span class="ex-col-v">${h.missed ? "–" : p + "%"}</span><span class="ex-col-bar"><i style="height:${h.missed ? 100 : Math.max(p, 4)}%"></i></span><span class="ex-col-m">${escapeHtml(String(+cxMockBy(h.m).slice(8, 10)))}${h.late ? `<b title="done after its deadline">·</b>` : ""}<small>${escapeHtml(cxMonthName(h.m.slice(0, 7), false))}</small></span></div>`; }).join("")}
 </div><div class="ex-hist-key"><span class="ex-key-line"></span> 80% — the mark to aim for</div>`;
 }
 // A readiness meter: icon, what, a bar, the numbers.
@@ -1433,21 +1439,21 @@ function renderExam() {
       <div class="ex-hero-bar" title="${gone}% of the way from your first lesson"><i style="width:${Math.max(gone, 1)}%"></i></div>
     </div>`
     : `<button class="ex-hero ex-hero-none" onclick="openSettings('plan')"><span>🗓️</span><span><b>Set your exam date</b><small>⚙️ Study plan › finish date — the countdown and the pace follow it</small></span><span class="set-chev">›</span></button>`;
-  // the month's mock
+  // the mock: the one due, done, or the next
   const due = ["open", "soon", "late"].includes(s.st);
   const pill = { open: ["Open", "open"], soon: [s.left === 0 ? "Due today" : "Due tomorrow", "soon"], late: ["Late", "late"], done: ["Done ✓", "done"], wait: ["Coming", "wait"], off: ["Not yet", "wait"] }[s.st] || ["", ""];
-  const mName = cxMonthName(s.m || today.slice(0, 7));
+  const mName = cxMockName(s.m), nextKey = cxMockNextKey(s.m), nName = cxMockName(nextKey);
   let mockBody = "";
   if (due) mockBody = `<p class="ex-mock-txt">${CX_MOCK.n} questions from everything you've learned, A1 to B1 — about 15 minutes, in one go. No sheet to peek at: what you miss goes back into your reviews.</p>
       <div class="ex-due ${s.st}">⏳ ${escapeHtml(s.st === "late" ? cxMockWhen(s) : s.left <= 1 ? cxMockWhen(s).replace(/^due/, "Due") : `Due ${cxDayName(s.by)} — ${s.left} days left`)}</div>
       <button class="g-big-btn ex-go" onclick="renderMock(false)">Start the ${escapeHtml(mName)} mock ▶</button>`;
   else if (s.st === "done") mockBody = `<div class="ex-done"><span class="ex-done-pct">${cxMockPct(s.res)}<small>%</small></span><span class="ex-done-t"><b>${s.res.r}/${s.res.n} right first time</b><small>${escapeHtml(cxDayName(s.res.d))}${s.res.late ? " · a few days late" : ""}${s.res.min ? ` · ${s.res.min} min` : ""}</small></span></div>
       <div class="ex-bars">${cxMockBarsHtml(s.res)}</div>
-      <div class="ex-next">Next mock opens <b>${escapeHtml(cxDayName(s.next))}</b>, due a week later.</div>
+      <div class="ex-next">Next: the ${escapeHtml(nName)} mock — opens <b>${escapeHtml(cxDayName(s.next))}</b>, due <b>${escapeHtml(cxDayName(cxMockBy(nextKey)))}</b>.</div>
       <button class="g-sec-btn ex-practice" onclick="renderMock(true)">🔁 A practice mock — not kept</button>`;
-  else if (s.st === "wait") mockBody = `<p class="ex-mock-txt">Opens <b>${escapeHtml(cxDayName(s.next))}</b>, then you have a week. It will show up on your Today card.</p>${cxMockReady() ? `<button class="g-sec-btn ex-practice" onclick="renderMock(true)">🔁 A practice mock — not kept</button>` : ""}`;
-  else mockBody = `<p class="ex-mock-txt">Your first mock opens once three lessons are done — <b>${s.lessons || 0}/${CX_MOCK.minSecs}</b> so far. Then one each month, with a week to do it.</p>`;
-  const mock = `<div class="ex-card ex-mock ${s.st}"><div class="ex-card-h"><span>🗓️ ${escapeHtml(mName)} mock</span><span class="ex-pill ${pill[1]}">${escapeHtml(pill[0])}</span></div>${mockBody}</div>`;
+  else if (s.st === "wait") mockBody = `<p class="ex-mock-txt">Your first mock, the ${escapeHtml(nName)} one, opens <b>${escapeHtml(cxDayName(s.next))}</b> — due <b>${escapeHtml(cxDayName(cxMockBy(nextKey)))}</b>. It will show up on your Today card.</p>${cxMockReady() ? `<button class="g-sec-btn ex-practice" onclick="renderMock(true)">🔁 A practice mock — not kept</button>` : ""}`;
+  else mockBody = `<p class="ex-mock-txt">Your first mock opens once three lessons are done — <b>${s.lessons || 0}/${CX_MOCK.minSecs}</b> so far. Then two a month — one due the 15th, one due the month's last day — each with a week to do it.</p>`;
+  const mock = `<div class="ex-card ex-mock ${s.st}"><div class="ex-card-h"><span>🗓️ ${escapeHtml(s.st === "wait" ? nName : mName)} mock</span><span class="ex-pill ${pill[1]}">${escapeHtml(pill[0])}</span></div>${mockBody}</div>`;
   // where I stand
   const dot = { green: "🟢", amber: "🟠", red: "🔴", start: "🌱", none: "⚪" }[R.level] || "⚪";
   const W = R.words, mp = R.mock.pct, trend = mp !== null && R.mock.prev !== null ? (mp > R.mock.prev ? ` <span class="ex-up">▲ ${mp - R.mock.prev}</span>` : mp < R.mock.prev ? ` <span class="ex-down">▼ ${R.mock.prev - mp}</span>` : " =") : "";
@@ -1471,8 +1477,8 @@ function renderExam() {
     <details class="gr-how ex-about"><summary>ℹ️ What the fide test asks</summary>
       <p><b>Speaking and understanding</b> — your goal: <b>B1</b>. Talking about yourself and your life here, everyday scenes in Switzerland (the doctor, the Gemeinde, a neighbour, the shop, work), describing a picture, a short role play, and understanding what you hear.</p>
       <p><b>Reading and writing</b> — your goal: <b>A1–A2</b>. Short everyday texts, a form, and a short message or email.</p>
-      <p><b>In the app:</b> 💬 the conversation units for the scenes, ✍️ Writing for the messages, and a mock every month to see where you stand. <b>Outside it:</b> speaking with a native, about three hours a week — that's what the oral test rewards most.</p>
-      <p><b>The mock:</b> it opens on the 1st and is due a week later; it shows on your Today card until it's done. If you miss the deadline, do it anyway before the month ends — it's marked late. Only your first try each month is kept.</p>
+      <p><b>In the app:</b> 💬 the conversation units for the scenes, ✍️ Writing for the messages, and a mock twice a month to see where you stand. <b>Outside it:</b> speaking with a native, about three hours a week — that's what the oral test rewards most.</p>
+      <p><b>The mocks:</b> two a month, each with a week to do it. The Mid-month mock opens on the 8th, due the 15th; the End-of-month mock opens a week before the month's last day, due on it. It shows on your Today card until it's done. Missed the deadline? Do it anyway — it's marked late — until the next one opens. Only your first try of each mock is kept.</p>
     </details>
   </div>`;
   scrollPageTop();

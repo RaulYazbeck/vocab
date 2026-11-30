@@ -115,7 +115,7 @@ registerGame({
         const pts = ctx.award(q.w, 10 * comboMult(combo));
         score += pts;
         floatScore(card, "+" + pts, ctx.isGolden(q.w) ? "gold" : "");
-        if (combo >= 5) playCombo(combo); else playPop();
+        if (combo >= 5) playCombo(combo); else playRight();
         haptic("select");
         ctx.say("Right!");
         gTimeout(next, REDUCED_MOTION ? 230 : 140);

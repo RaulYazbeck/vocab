@@ -22,6 +22,13 @@
 // Also every day: the writing plan (never two days running, 3 a week at
 // most), a verb card asked in a sentence grades its own form right, and
 // each session's bonus rounds follow pathBonusSlots (sessions with them).
+// The day's end (29 Nov 2026), every session and day: no length's session
+// holds more than its length (Short 15 · Regular 30 · Long 60, mix-up
+// partners included); when a day's work fits in Regular, Long brings the
+// same session; the learner plays until Today has nothing left to ask, and
+// then the card says 🩹 0 · 📚 0 (no backlog, no rules for later, no slip
+// missed again in its repair round — that one opens tomorrow's first
+// session, and is in no session before then).
 //   node sim-app.mjs [--days 45] [--acc 0.85] [--seed 3] [--skip 0.2] [--mix 0.4]
 //   (serve the repo root on :8765; npm install once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
@@ -165,6 +172,30 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     if (pathSession) { fail(`${studyToday()}: a session didn't end (${s.cur && s.cur.t})`); endPathSession(true); }
     return true;
   };
+  // ── the lengths and the card (29 Nov 2026) ──
+  const qOfL = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
+  const lenOf = len => {
+    const keep = [JSON.stringify(S.path), JSON.stringify(S.quests), seed];
+    const q = buildPathQueue(len);
+    S.path = JSON.parse(keep[0]); S.quests = JSON.parse(keep[1]); seed = keep[2]; invalidatePathScan();
+    return { n: q.items.reduce((a, x) => a + qOfL(x), 0), keys: q.items.filter(x => x.w).map(x => wordKey(x.w)) };
+  };
+  const lenStats = { checked: 0, sameAtEnd: 0, endsAtZero: 0, waited: 0, waitedFirst: 0 };
+  const checkLengths = tag => {
+    const L = { quick: lenOf("quick"), regular: lenOf("regular"), long: lenOf("long") };
+    lenStats.checked++;
+    Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k]) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]})`); });
+    if (L.regular.n < PATH.SESSION_LENGTHS.regular) { if (L.long.n !== L.regular.n) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}`); else lenStats.sameAtEnd++; }
+    // a slip missed again in its repair round: in no session today
+    const waits = Object.keys(S.words).filter(k => slipWaits(S.words[k]));
+    const asked = waits.filter(k => L.long.keys.includes(k));
+    if (asked.length) fail(`${tag}: ${asked.length} slip(s) missed again today asked again today (${asked.slice(0, 3).join(", ")})`);
+    return L;
+  };
+  const cardNow = () => {
+    const t = pathTodaySummary(), vx = vxTodayCounts(), cx = cxTodayCounts(), ow = pathOwed(true);
+    return { fix: t.fix + vx.fix + cx.fix, due: ow.words + vx.due + cx.due, owed: ow.total };
+  };
   const roundTrips = tag => {
     const j = JSON.parse(JSON.stringify(S));
     if (JSON.stringify(j.course) !== JSON.stringify(S.course) || JSON.stringify(j.writing) !== JSON.stringify(S.writing)) fail(`${tag}: the state doesn't survive a JSON round trip`);
@@ -194,11 +225,26 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     // Every 4th day everything right: the plan must be met by Today alone.
     const allRight = day % 4 === 3;
     perfect = allRight;
-    let n = 0;
-    while (n++ < 8) {
-      if (!playSession(allRight)) break;
-      if ((S.quests.m.ok || 0) >= target && !cxTodayParts().length) break;
+    // yesterday's slips missed again: in today's first session (a fix comes first)
+    const waited = Object.keys(S.words).filter(k => { const ws = S.words[k]; return ws && ws.tmw && ws.tmw < today && (ws.lrn || ws.rp || ws.fl) && !/^vx_cell/.test(k); });
+    if (waited.length) {
+      const first = lenOf("regular");
+      lenStats.waited += waited.length; lenStats.waitedFirst += waited.filter(k => first.keys.includes(k)).length;
+      // (they come right after the repairs: a fix asked before one of them that isn't there is wrong)
+      const missing = waited.filter(k => !first.keys.includes(k) && S.words[k] && !S.words[k].rt);
+      const before = first.keys.filter(k => { const ws = S.words[k]; return ws && (ws.lrn || ws.fl) && !ws.rp && !waited.includes(k); });
+      if (missing.length && before.length) fail(`${today}: yesterday's slips missed again (${missing.join(", ")}) wait behind other fixes (${before.slice(0, 3).join(", ")})`);
     }
+    let n = 0;
+    while (n++ < 10) {
+      if (!playSession(allRight)) break;
+      off += 20 * 60000; invalidatePathScan();
+      checkLengths(`${today} after session ${n}`);
+      // (the learner does the day: until the plan's count is reached and Today has nothing left)
+      if ((S.quests.m.ok || 0) >= target && !cxTodayParts().length && pathOwed(true).total === 0) break;
+    }
+    const c = cardNow();
+    if (c.owed === 0) { if (c.fix || c.due) fail(`${today}: nothing left to ask, but the card says 🩹 ${c.fix} · 📚 ${c.due}`); else lenStats.endsAtZero++; }
     const left = cxTodayParts();
     if (left.length) fail(`${today}: course parts left at the end of the day: ${left.map(p => p.part).join(", ")}`);
     const texts = cxJournalList().filter(e => !/^drill:/.test(e.p)).length - texts0;
@@ -214,18 +260,20 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
       if (ks.length > 3) fail(`${today}: ${k} has ${ks.length} mix-up pairs`);
       ks.forEach(o => { const ow = S.words[o]; if (!ow || !ow.st || !ow.mix || !ow.mix[k]) fail(`${today}: mix-up ${k} → ${o} on one side only`); });
     });
-    const met = (S.quests.m.ok || 0) >= target;
+    // (the plan as it is now: a passed test-out trims it during the day — cxPlanTrim)
+    const planNow = S.path.plan && S.path.plan.day === today ? S.path.plan : plan, targetNow = planNow ? planNow.target : target;
+    const met = (S.quests.m.ok || 0) >= targetNow;
     if (met) stats.metDays++;
     if (allRight) {
       stats.perfectDays++;
       // The course's share of the plan, and what it credited (its parts all done)
-      const cxPlan = plan && plan.cx ? cxPlanTarget(plan.cx) : 0, cxGot = Object.values(S.course.dq || {}).reduce((a, b) => a + b, 0);
+      const cxPlan = planNow && planNow.cx ? cxPlanTarget(planNow.cx) : 0, cxGot = Object.values(S.course.dq || {}).reduce((a, b) => a + b, 0);
       const more = buildPathQueue("regular").items.filter(isQ).length;
       if (met) stats.perfectMet++;
-      else if (cxGot < cxPlan) fail(`${today}: every answer right, the plan not met (${S.quests.m.ok}/${target}) — the course credited ${cxGot} of its ${cxPlan} (the morning's parts: ${(plan.cx.parts || []).join(" ")}) — planned ${sizes0}${plan.cx.cut ? " (cut " + JSON.stringify(plan.cx.cut) + ")" : ""}; credited ${JSON.stringify(S.course.dq)} · ${trace.join(" · ")}`);
-      else { stats.wordShort++; log.push(`${today}: every answer right, ${S.quests.m.ok}/${target} — the course gave its ${cxGot}/${cxPlan}; the words side short after ${n - 1} sessions (${more} more cards in Today)`); }
+      else if (cxGot < cxPlan) fail(`${today}: every answer right, the plan not met (${S.quests.m.ok}/${targetNow}) — the course credited ${cxGot} of its ${cxPlan} (the morning's parts: ${(planNow.cx.parts || []).join(" ")}) — planned ${sizes0}${planNow.cx.cut ? " (cut " + JSON.stringify(planNow.cx.cut) + ")" : ""}; credited ${JSON.stringify(S.course.dq)} · ${trace.join(" · ")}`);
+      else { stats.wordShort++; log.push(`${today}: every answer right, ${S.quests.m.ok}/${targetNow} — the course gave its ${cxGot}/${cxPlan}; the words side short after ${n - 1} sessions (${more} more cards in Today)`); }
     }
-    days.push({ d: today, target, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
+    days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);
   }
   roundTrips("the end");
@@ -241,6 +289,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
   const rules = Object.keys(S.words).filter(k => /^cx_/.test(k)).length, started = Object.keys(CX.rules).filter(r => (cxRuleWS(r) || {}).st).length;
   if (rules !== started) fail(`${rules} rule items, ${started} rules started`);
   const done = CX.sections.filter(s => s.built && (s.sheets.length || s.checkpoint) && cxSecDone(s.id)).length;
+  log.push(`lengths checked ${lenStats.checked} (the day's end in Regular = Long: ${lenStats.sameAtEnd}) · days ending at 🩹 0 · 📚 0: ${lenStats.endsAtZero} · slips missed again that waited for the next day: ${lenStats.waited} (in its first session: ${lenStats.waitedFirst})`);
   log.push(`sections done: ${done} · rules started ${started} · texts ${stats.texts} · gap now ${cxGap()} days · planner ${cxPlanner().status}`);
   if (MIX) {
     const made = mixEv.new, sorted = mixEv.sorted;

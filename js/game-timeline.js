@@ -188,7 +188,7 @@ registerGame({
         const pts = near ? 4 : -Math.round(4 * ctx.cost(s.w));
         score = Math.max(0, score + pts);
         floatScore(chip || cardEl, (pts > 0 ? "+" : "−") + Math.abs(pts), pts > 0 ? "" : "bad");
-        if (near) playPop(); else playMiss();
+        if (near) playNear(); else playMiss();
         haptic(near ? "select" : "miss");
         if (chip && !near) shakeEl(chip);
         retryT.push({ t: right, at: r + 3 });

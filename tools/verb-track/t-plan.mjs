@@ -56,7 +56,9 @@ const r = await page.evaluate(() => {
   renderHome();
   const chips = document.querySelector(".tc-stats").innerText;
   const due = +((chips.match(/(\d+) due/) || [])[1] || -1);
-  ok(due === words.due + vx.due, `📚 due = words ${words.due} + verbs ${vx.due} (${chips.replace(/\n/g, " ")})`);
+  // (29 Nov 2026: today's share — the backlog the plan spreads over the next days isn't today's)
+  const owedW = pathOwed(true).words;
+  ok(due === owedW + vx.due, `📚 due = today's words ${owedW} (of ${words.due} due, the rest spread over the next days) + verbs ${vx.due} (${chips.replace(/\n/g, " ")})`);
   const fresh = +((chips.match(/🌱 (\d+) new/) || [])[1] ?? -1);
   ok(!/🌱 \d+ new/.test(chips) || fresh === words.newLeft, `🌱 new = words only (${words.newLeft}), not their verbs' new forms (${vx.fresh})`);
   ok(/words and verbs/.test(deadlineLineHtml(pathScan())), "the plan line says words and verbs");

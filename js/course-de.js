@@ -1680,13 +1680,22 @@ function cxPartDone(p) {
   saveState();
 }
 // What the Today card counts: rules to fix / due, and the day's lesson.
+// The course's share of the Today card: the rules today's parts still ask
+// (the warm-up's slips, the review block) — due: all of them, fix: the
+// slips among them. Rules due past the day's review block, or slipped
+// after it was done, are the next days' (cxTodayParts): not in today's
+// numbers (29 Nov 2026 — they kept 📚 from ever reaching 0). dueAll /
+// fixAll: every rule due now (the ✅ Due today screen, the reports).
 function cxTodayCounts() {
-  if (!cxOn()) return { due: 0, fix: 0, lesson: null, parts: 0 };
+  if (!cxOn()) return { due: 0, fix: 0, dueAll: 0, fixAll: 0, lesson: null, parts: 0 };
   migrateCourse();
   const { fix, due } = cxDueRules();
   const parts = cxTodayParts();
   const lesson = parts.find(p => p.part === "sheet" || p.part === "testout" || p.part === "drill") || null;
-  return { due: due.length + fix.length, fix: fix.length, lesson, write: parts.some(p => p.part === "write"), parts: parts.length };
+  const asked = new Set(parts.filter(p => p.part === "warm" || p.part === "review").flatMap(p => p.rules || []));
+  const slips = new Set(fix);
+  return { due: asked.size, fix: [...asked].filter(r => slips.has(r)).length, dueAll: due.length + fix.length, fixAll: fix.length,
+    lesson, write: parts.some(p => p.part === "write"), parts: parts.length };
 }
 // The day's plan (made once in the morning, path.js): the right answers
 // the course adds to the target.
@@ -1903,58 +1912,97 @@ function cxCovCounts(exercises) {
 // The skeleton's sections that draw on a chapter.
 function cxSectionsOfChapter(ch) { return CX.sections.filter(s => (s.book || []).some(b => b[0] === ch)); }
 
-// ── 🎓 THE MONTHLY MOCK (PLAN.md §10, Session 9) ─
-// Once a month, a mixed checkpoint across everything learned so far — every
-// stage done, A1 to B1 (and the conversation units, the bonus once they're
-// done): CX_MOCK.n questions, one rule each, typed where it can, a few of
-// them production (build · translate · answer), easiest first. No hints of
-// a lesson's sheet; every answer counts for its rule as in a review, a miss
-// goes back to it. Its result is kept per month — the first attempt counts;
-// after it a practice mock can be run any time (not kept).
-//   The deadline: a month's mock opens on the 1st — never sooner than two
-// weeks after the last one was taken — and is due a week later (CX_MOCK.
-// window days, never past the month's end). The very first opens the day
-// three lessons are done (none when fewer than CX_MOCK.minLeft days of the
-// month are left: then on the 1st). Past its deadline it can still be done
-// until the month ends (late); a month without one is missed.
-//   S.course.mock (synced — sync-merge.js): { open: { "YYYY-MM": day opened },
-//   hist: { "YYYY-MM": { d, r, n, by, late?, st: { stage: [right, asked] },
-//   pr: [right, asked] (production), miss: [rules], min } } }
-const CX_MOCK = { n: 20, prod: 6, window: 7, gap: 14, minSecs: 3, minLeft: 3 };
+// ── 🎓 THE MOCKS, TWICE A MONTH (PLAN.md §10, Session 9) ─
+// A mixed checkpoint across everything learned so far — every stage done,
+// A1 to B1 (and the conversation units, once they're done): CX_MOCK.n
+// questions, one rule each, typed where it can, a few of them production
+// (build · translate · answer), easiest first. No hints of a lesson's
+// sheet; every answer counts for its rule as in a review, a miss goes back
+// to it — but not for the day's quests (course-ui.js: a mock is extra).
+// Each mock's result is kept — the first attempt counts; after it a
+// practice mock can be run any time (not kept).
+//   Two a month (29 Nov 2026, my wish — one a month was too few), each
+// named by its deadline: the Mid-month mock, due the 15th, and the
+// End-of-month mock, due the month's last day. Each opens CX_MOCK.lead days
+// before its deadline (the 8th · the 23rd of a 30-day month), a week to do
+// it on time. Past its deadline it can still be done, late, until the next
+// one opens; then it's missed. The very first opens the day three lessons
+// are done when that's in a mock's week with CX_MOCK.minLeft days or more
+// to go — else it waits for the next one to open.
+//   S.course.mock (synced — sync-merge.js): { open: { key: day opened },
+//   hist: { key: { d, r, n, by, late?, st: { stage: [right, asked] },
+//   pr: [right, asked] (production), miss: [rules], min } } }; a key is
+//   "YYYY-MM-a" (due the 15th) or "YYYY-MM-b" (due the month's end). The
+//   monthly mocks of before ("YYYY-MM") go to the half they were taken in
+//   (cxMockData).
+const CX_MOCK = { n: 20, prod: 6, mid: 15, lead: 7, minSecs: 3, minLeft: 3 };
 function cxMonthEnd(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return `${m}-${String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, "0")}`; }
 function cxMonthAfter(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`; }
+function cxMonthBefore(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`; }
 function cxMonthName(m, long = true) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15).toLocaleDateString("en-GB", { month: long ? "long" : "short" }); }
+// A mock's deadline, the day it opens, the next one and the one before.
+function cxMockBy(k) { const m = k.slice(0, 7); return k.endsWith("-a") ? `${m}-${String(CX_MOCK.mid).padStart(2, "0")}` : cxMonthEnd(m); }
+function cxMockOpens(k) { return addDays(cxMockBy(k), -CX_MOCK.lead); }
+function cxMockNextKey(k) { const m = k.slice(0, 7); return k.endsWith("-a") ? m + "-b" : cxMonthAfter(m) + "-a"; }
+function cxMockPrevKey(k) { const m = k.slice(0, 7); return k.endsWith("-b") ? m + "-a" : cxMonthBefore(m) + "-b"; }
+// The mock whose time a day is in: from the day it opens until the next one opens.
+function cxMockKeyAt(day) {
+  const m = day.slice(0, 7);
+  return day >= cxMockOpens(m + "-b") ? m + "-b" : day >= cxMockOpens(m + "-a") ? m + "-a" : cxMonthBefore(m) + "-b";
+}
+// Its name: "Mid-December" · "End-of-December" — short (a column): "15 Dec" · "31 Dec".
+function cxMockName(k, short = false) {
+  if (!/^\d{4}-\d{2}-[ab]$/.test(String(k || ""))) return "";
+  if (short) return `${+cxMockBy(k).slice(8, 10)} ${cxMonthName(k.slice(0, 7), false)}`;
+  return `${k.endsWith("-a") ? "Mid" : "End-of"}-${cxMonthName(k.slice(0, 7))}`;
+}
+// The mocks kept: { open, hist } — the monthly ones of before (key
+// "YYYY-MM", also when a sync brings one from a device not updated yet) go
+// to the half they were taken in (opened in, if never taken): up to the
+// 15th the Mid-month mock, after it the End-of-month one. Idempotent.
+function cxMockData() {
+  const M = S.course && S.course.mock;
+  if (!M || typeof M !== "object" || Array.isArray(M)) return { open: {}, hist: {} };
+  ["open", "hist"].forEach(k => { if (!M[k] || typeof M[k] !== "object" || Array.isArray(M[k])) M[k] = {}; });
+  const old = [...new Set([...Object.keys(M.open), ...Object.keys(M.hist)])].filter(k => /^\d{4}-\d{2}$/.test(k));
+  old.forEach(m => {
+    const h = M.hist[m], o = M.open[m];
+    const day = h && typeof h.d === "string" ? h.d : typeof o === "string" ? o : m + "-01";
+    const key = m + (day.slice(0, 7) === m && +day.slice(8, 10) <= CX_MOCK.mid ? "-a" : "-b");
+    if (h && typeof h === "object" && (!M.hist[key] || String(h.d || "") < String(M.hist[key].d || ""))) M.hist[key] = h;
+    if (typeof o === "string" && (!M.open[key] || o < M.open[key])) M.open[key] = o;
+    delete M.hist[m]; delete M.open[m];
+  });
+  return M;
+}
 function cxMockStore() {
   migrateCourse();
   const C = S.course;
   if (!C.mock || typeof C.mock !== "object" || Array.isArray(C.mock)) C.mock = {};
-  ["open", "hist"].forEach(k => { if (!C.mock[k] || typeof C.mock[k] !== "object" || Array.isArray(C.mock[k])) C.mock[k] = {}; });
-  return C.mock;
+  return cxMockData();
 }
 // Enough to make a mock of: three lessons done (their rules, their drills).
 function cxMockReady() { return cxOn() && cxMixSections().filter(s => s.prio !== "C").length >= CX_MOCK.minSecs; }
-// The month's mock as it stands today — nothing saved (cxMockTouch keeps
-// the day it opened). st: off (not enough learned yet) · wait (opens on
-// `next`) · open · soon (due today or tomorrow) · late (past `by`, the month
-// not over) · done (taken this month: `res`, the next one opens on `next`).
+// The mock as it stands today — nothing saved (cxMockTouch keeps the day
+// it opened). m: its key · by: its deadline · opens · next: the day the
+// next one opens. st: off (not enough learned yet) · wait (the first one
+// opens on `next`) · open · soon (due today or tomorrow) · late (past `by`,
+// the next one not open yet) · done (taken: `res`).
 function cxMockState(today = studyToday()) {
-  if (!cxOn()) return { st: "off", m: today.slice(0, 7), lessons: 0 };
-  const M = (S.course && S.course.mock) || {}, open = M.open || {}, hist = M.hist || {};
-  const m = today.slice(0, 7), end = cxMonthEnd(m);
-  const taken = Object.values(hist).map(h => h && h.d).filter(d => typeof d === "string").sort(), last = taken[taken.length - 1] || "";
-  const after = d => { const first = cxMonthAfter(d.slice(0, 7)) + "-01", gap = addDays(d, CX_MOCK.gap); return gap > first ? gap : first; };
-  if (hist[m]) return { st: "done", m, res: hist[m], next: after(hist[m].d) };
-  if (!cxMockReady()) return { st: "off", m, lessons: cxMixSections().filter(s => s.prio !== "C").length };
+  const m = cxMockKeyAt(today), by = cxMockBy(m), base = { m, by, opens: cxMockOpens(m), next: cxMockOpens(cxMockNextKey(m)) };
+  if (!cxOn()) return { st: "off", ...base, lessons: 0 };
+  const M = cxMockData(), open = M.open, hist = M.hist;
+  if (hist[m]) return { st: "done", ...base, res: hist[m] };
+  if (!cxMockReady()) return { st: "off", ...base, lessons: cxMixSections().filter(s => s.prio !== "C").length };
   let o = typeof open[m] === "string" ? open[m] : "";
   if (!o) {
-    const before = taken.length > 0 || Object.keys(open).length > 0;
-    // a learner who has had mocks: the 1st (two weeks after the last at the soonest) — the very first: today
-    o = before ? [m + "-01", last ? addDays(last, CX_MOCK.gap) : ""].sort().pop() : today;
-    if (o > today) return { st: "wait", m, next: o };
-    if (!before && daysBetween(o, end) + 1 < CX_MOCK.minLeft) return { st: "wait", m, next: cxMonthAfter(m) + "-01" };
+    const before = Object.keys(hist).length > 0 || Object.keys(open).length > 0;
+    // the very first: today, with its week still ahead — else the next one
+    if (!before && (today > by || daysBetween(today, by) + 1 < CX_MOCK.minLeft)) return { st: "wait", ...base };
+    o = before ? base.opens : today;
   }
-  const by = [addDays(o, CX_MOCK.window - 1), end].sort()[0], left = daysBetween(today, by);
-  return { st: left < 0 ? "late" : left <= 1 ? "soon" : "open", m, open: o, by, left };
+  const left = daysBetween(today, by);
+  return { st: left < 0 ? "late" : left <= 1 ? "soon" : "open", ...base, open: o, left };
 }
 // The mock is due (open, due soon or late): it shows on Today until it's done.
 function cxMockDue(today = studyToday()) { const s = cxMockState(today); return ["open", "soon", "late"].includes(s.st) ? s : null; }
@@ -1966,10 +2014,10 @@ function cxMockTouch(today = studyToday()) {
   if (M.open[s.m] !== s.open) { M.open[s.m] = s.open; saveState(); }
   return s;
 }
-// The months whose mock was missed (opened, never taken), oldest first.
+// The mocks missed (opened, not taken before the next one opened), oldest first.
 function cxMockMissed(today = studyToday()) {
-  const M = (S.course && S.course.mock) || {}, m = today.slice(0, 7);
-  return Object.keys(M.open || {}).filter(k => k < m && !(M.hist || {})[k]).sort();
+  const M = cxMockData(), m = cxMockKeyAt(today);
+  return Object.keys(M.open).filter(k => k < m && !M.hist[k]).sort();
 }
 // What a mock can ask: every item of the lessons done (and of the verb
 // lessons done whose book exercises have their drills), but your own writing
@@ -2019,14 +2067,14 @@ function cxMockPlan(n = CX_MOCK.n) {
   const lv = e => CX_LADDER[e.k] || 0;
   return out.slice(0, n).map(e => [e, Math.random()]).sort((a, b) => lv(a[0]) - lv(b[0]) || a[1] - b[1]).map(x => x[0]);
 }
-// A mock is over: the month's result (its first attempt) — or, for a
-// practice mock, nothing kept. entries: the runner's (each { stage, k, ok,
-// first, res }). → the result.
+// A mock is over: its result (the first attempt) — or, for a practice
+// mock, nothing kept. entries: the runner's (each { stage, k, ok, first,
+// res }). → the result, with its key (m).
 function cxMockResult(entries, opts = {}) {
   const today = studyToday();
-  // (the month it was started in: a mock begun on the 31st and finished after midnight is still that month's)
+  // (the mock it was started as: one begun the evening before the next opens and finished after the day's end is still that one's)
   let st = cxMockState(today);
-  if (opts.m && opts.m !== st.m) { const M0 = (S.course && S.course.mock) || {}; st = !(M0.hist || {})[opts.m] && (M0.open || {})[opts.m] ? { st: "late", m: opts.m, open: M0.open[opts.m], by: opts.by || today } : { st: "done", m: opts.m }; }
+  if (opts.m && opts.m !== st.m) { const M0 = cxMockData(); st = !M0.hist[opts.m] && M0.open[opts.m] ? { st: "late", m: opts.m, open: M0.open[opts.m], by: opts.by || today } : { st: "done", m: opts.m }; }
   const first = (entries || []).filter(e => e.first);
   const right = first.filter(e => e.ok).length;
   const by = {};
@@ -2038,11 +2086,11 @@ function cxMockResult(entries, opts = {}) {
   if (opts.min) rec.min = opts.min;
   const practice = !!opts.practice || !["open", "soon", "late"].includes(st.st);
   if (typeof logEvent === "function") logEvent("cx_mock", { right, n: first.length, practice, late: !!rec.late, m: st.m || "" });
-  if (practice) return { ...rec, practice: true };
+  if (practice) return { ...rec, practice: true, m: st.m };
   const M = cxMockStore();
   if (!M.hist[st.m]) { M.hist[st.m] = rec; if (!M.open[st.m]) M.open[st.m] = st.open || today; }
   saveState();
-  return rec;
+  return { ...rec, m: st.m };
 }
 // The weakest part of a mock: the stage with the lowest share right (two
 // questions or more), or null.
@@ -2053,10 +2101,10 @@ function cxMockWeakest(res) {
   return rows[0].p < 1 ? rows[0] : null;
 }
 function cxMockPct(res) { return res && res.n ? Math.round(res.r / res.n * 100) : null; }
-// The mocks taken, oldest first: [{ m, ...result }], the missed months among them (missed: true).
+// The mocks taken, oldest first: [{ m, ...result }], the missed ones among them (missed: true).
 function cxMockHistory(today = studyToday()) {
-  const M = (S.course && S.course.mock) || {};
-  const rows = Object.entries(M.hist || {}).map(([m, h]) => ({ m, ...h }));
+  const M = cxMockData();
+  const rows = Object.entries(M.hist).map(([m, h]) => ({ m, ...h }));
   cxMockMissed(today).forEach(m => rows.push({ m, missed: true }));
   return rows.sort((a, b) => (a.m < b.m ? -1 : a.m > b.m ? 1 : 0));
 }
@@ -2107,7 +2155,7 @@ function cxReadiness(today = studyToday()) {
   else if (red.includes("mock")) { title = "Your last mock was hard"; hint = `${mock.pct}%${weakName ? ` — the weakest part: ${weakName}` : ""}. The rules you missed come first in your reviews; the next mock will show the difference.`; }
   else if (amber.includes("mock")) { title = "Nearly there"; hint = `Your last mock: ${mock.pct}%${weakName ? ` — the weakest part: ${weakName}` : ""}. Its missed rules come first in your reviews. 80% is the mark to aim for.`; }
   else if (amber.includes("lessons")) { title = "Tight but on course"; hint = `The lessons come back to back to finish before ${date}. Studying every day keeps the date.`; }
-  else { title = "A mock was missed"; hint = "A month went by without its mock. The next one shows where you stand — do it before its deadline."; }
+  else { title = "A mock was missed"; hint = "A mock went by without being done. The next one shows where you stand — do it before its deadline."; }
   return { level, title, hint, deadline, days, lessons, rules, words, talk, mock, planner: P.status };
 }
 
@@ -2279,9 +2327,9 @@ function cxLearnLines() {
   if (rules.length) out.push(`Rules in my reviews: ` + rules.map(o => `${o.r.title} ${tierOfStage(o.ws.st).icon}${o.ws.rp ? "🩹" : o.ws.fl || o.ws.lrn ? "⚠️" : ""} ${o.ws.correct || 0}✓/${o.ws.wrong || 0}✗`).join(" · "));
   const weak = rules.filter(o => (o.ws.wrong || 0) >= 2 && (o.ws.wrong || 0) * 2 >= (o.ws.correct || 0));
   if (weak.length) out.push(`Grammar rules I slip on — please practise them with me: ${weak.map(o => `${o.r.title} (“${o.r.text.replace(/\*\*|~~/g, "").slice(0, 80)}”)`).join(" · ")}`);
-  // 🎓 the monthly mocks: each month's score, its weakest part, the rules it missed
+  // 🎓 the mocks (two a month): each one's score, its weakest part, the rules it missed
   const mocks = cxMockHistory();
-  if (mocks.length) out.push(`Monthly mocks (🎓 Exam): ` + mocks.map(h => h.missed ? `${h.m} missed` : `${h.m} ${cxMockPct(h)}% (${h.r}/${h.n}${h.pr && h.pr[1] ? `, production ${h.pr[0]}/${h.pr[1]}` : ""}${h.late ? ", late" : ""}${(h.miss || []).length ? `; missed: ${h.miss.map(r => (cxRule(r) || cxRuleView(r) || { title: r }).title).join(", ")}` : ""})`).join(" · "));
+  if (mocks.length) out.push(`Mocks (🎓 Exam, two a month): ` + mocks.map(h => h.missed ? `${cxMockName(h.m) || h.m} missed` : `${cxMockName(h.m) || h.m} ${cxMockPct(h)}% (${h.r}/${h.n}${h.pr && h.pr[1] ? `, production ${h.pr[0]}/${h.pr[1]}` : ""}${h.late ? ", late" : ""}${(h.miss || []).length ? `; missed: ${h.miss.map(r => (cxRule(r) || cxRuleView(r) || { title: r }).title).join(", ")}` : ""})`).join(" · "));
   out.push(...cxJournalLines());
   const miss = rules.filter(o => (o.ws.mh || []).length);
   if (miss.length) {
@@ -2300,8 +2348,8 @@ function cxReportLines() {
   Object.keys(CX.rules).forEach(r => { const ws = cxRuleWS(r); if (ws && ws.st) { const t = tierOfStage(ws.st).icon; tiers[t] = (tiers[t] || 0) + 1; } });
   const sets = Object.values(S.course.ds || {}).reduce((a, d) => [a[0] + (d[0] || 0), a[1] + (d[1] || 0)], [0, 0]);
   return [`Course: ${done.length} section(s) done${done.length ? " (" + done.join(", ") + ")" : ""} · rules ${learned} learned / ${started} started / ${Object.keys(CX.rules).length}${started ? " (" + Object.entries(tiers).map(([t, n]) => t + n).join(" ") + ")" : ""}`,
-    (() => { const m = cxMockState(), R = cxReadiness(); return `Monthly mock: ${m.st}${m.by ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : m.next ? ` (next ${m.next})` : ""}${m.res ? ` · this month ${cxMockPct(m.res)}%` : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
-    `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.due} rule(s) due${T.fix ? ` (${T.fix} to fix)` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`];
+    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
+    `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.dueAll} rule(s) due${T.fixAll ? ` (${T.fixAll} to fix)` : ""}${T.dueAll > T.due ? ` — ${T.due} of them in today's parts` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`];
 }
 // My writing not corrected yet, oldest first, for the tutor to correct.
 function cxJournalLines() {
@@ -2332,7 +2380,7 @@ function cxLearnJson() {
   if (!cxOn() || !S.course) return null;
   const rules = {};
   Object.keys(CX.rules).forEach(r => { const ws = cxRuleWS(r); if (ws && ws.st) rules[r] = [ws.st, ws.correct || 0, ws.wrong || 0, (ws.mh || []).map(h => [h[0], h[3], h[4]])]; });
-  return { sec: S.course.sec, rules, sets: S.course.ds, since: S.course.since || null, mock: (S.course.mock && S.course.mock.hist) || {}, writing: cxJournalList().map(e => e.c ? [e.d, e.p, e.w, e.c] : [e.d, e.p, e.w, e.t]) };
+  return { sec: S.course.sec, rules, sets: S.course.ds, since: S.course.since || null, mock: cxMockData().hist, writing: cxJournalList().map(e => e.c ? [e.d, e.p, e.w, e.c] : [e.d, e.p, e.w, e.t]) };
 }
 
 if (typeof module !== "undefined") module.exports = { CX, cxCheck, cxDefine, cxPack, cxCover };

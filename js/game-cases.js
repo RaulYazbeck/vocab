@@ -91,7 +91,7 @@ if (!IS_FRENCH_APP) registerGame({
         const pts = ctx.award(q.w, (q.typed ? 15 : 10) + Math.min(combo - 1, 5) * 2);
         score += pts;
         floatScore(btn, "+" + pts, ctx.isGolden(q.w) ? "gold" : "");
-        if (combo >= 3) playCombo(combo); else playPop();
+        if (combo >= 3) playCombo(combo); else playRight();
         haptic("select");
         ctx.say("Correct!");
         ctx.teach(`✓ ${q.ci.reason.html}`, "ok");

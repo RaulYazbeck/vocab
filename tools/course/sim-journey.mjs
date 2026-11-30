@@ -20,7 +20,7 @@
 //   REAL_STATE=state.json TZID=Europe/Berlin node sim-journey.mjs
 //     [--days 300] [--seed 7] [--skip 0] [--breaks 60:5,150:7] [--accScale 1]
 //     [--typed 0.86] [--choice 0.97] [--verb 0.8] [--course 0.88] [--sheetq 0.94]
-//     [--len long] [--out file.json]
+//     [--len long] [--minpace 15] [--out file.json]
 //   (serve the repo root on :8765 — BASE= for another — npm install once in
 //   tools/audio/tests)
 import fs from "node:fs";
@@ -32,6 +32,7 @@ const CFG = {
   acc: { typed: +arg("typed", 0.86), choice: +arg("choice", 0.97), verb: +arg("verb", 0.8), course: +arg("course", 0.88), sheetq: +arg("sheetq", 0.94), repair: +arg("repair", 0.9) },
   scale: +arg("accScale", 1),
   lean: arg("lean", ""), // PATH.VERB_LEAN for this run (compare with / without)
+  minPace: arg("minpace", ""), // PLAN.MIN_PACE for this run: new words a day at least (front-loading them)
 };
 const OUT = arg("out", "");
 const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, state: process.env.REAL_STATE || "" });
@@ -49,6 +50,7 @@ const r = await page.evaluate(async (CFG) => {
   const at = h => { const d = new RD(Date.now()); d.setHours(h, 0, 0, 0); off += d.getTime() - Date.now(); };
   const NEW = typeof pathOwedAny === "function"; // the code under test has pathOwed
   if (CFG.lean !== "" && PATH.VERB_LEAN !== undefined) PATH.VERB_LEAN = +CFG.lean;
+  if (CFG.minPace !== "") PLAN.MIN_PACE = +CFG.minPace;
   const owedAny = NEW ? () => pathOwedAny() : () => !questTodayExhausted();
   const planQ = () => (S.quests.list || []).find(q => q.tpl === "a_plan");
 

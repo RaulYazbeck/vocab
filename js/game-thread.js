@@ -262,7 +262,7 @@ registerGame({
       });
       exact[col] = ok;
       if (!ok && !firstBad) firstBad = rid;
-      if (ok) { haptic("select"); if (gameSfxOn()) playNotes([{ freq: [523, 659, 784][col] || 880, at: 0, dur: 0.11 }], 0.13); }
+      if (ok) { haptic("select"); if (gameSfxOn()) playNotes([{ freq: [659, 784, 988][col] || 1047, at: 0, dur: 0.12 }], 0.18); }
       else { haptic("miss"); playMiss(); }
       ctx.say(`${THREAD_ROW_LABEL[rid]} ${ok ? "right" : "— " + [...sets[rid]].map(v => rid === "p" ? vlPersonLabel(v, item.form) : rid === "t" ? vlTenseName(v) : v).join(", ")}`);
       col++;

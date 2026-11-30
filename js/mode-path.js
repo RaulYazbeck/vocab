@@ -884,6 +884,11 @@ function pathMixMiss(w, val) {
 function pathMissed(w) {
   const s = pathSession;
   if (!s.missed.some(x => sameWord(x, w))) s.missed.push(w);
+  // Missed again in the repair round: it waits for tomorrow (srs.js slipWaits).
+  if (s.repairPhase && s.cur && s.cur.repair && !pathIsDrill(w)) {
+    const ws = S.words[wordKey(w)];
+    if (ws && (ws.lrn || ws.rp || ws.fl)) ws.tmw = studyToday();
+  }
 }
 // A new word missed at its first multiple choice comes back as another
 // choice a few items later (at most twice) — a warm-up, not counted, so
@@ -993,7 +998,7 @@ function pathRepair(yes) {
     if (pathIsDrill(w)) { const ex = vxCellExercise({ x: w.vx.x, t: w.vx.tense }); s.items.push({ t: "typed", w: ex ? vxWord(ex) : w, fix: true, repair: true }); return; }
     const ws = S.words[wordKey(w)]; s.items.push({ t: "typed", w, fix: true, repair: true, practice: !(ws.lrn || ws.rp || ws.fl), ask: pathFixAsk(w, ws) });
     // 🔀 the word I mixed it up with, right after it (practice: nothing missed there)
-    (s.mixq || []).filter(x => x.after === wordKey(w)).forEach(x => s.items.push({ t: "typed", w: x.w, practice: true, mix: wordKey(w) }));
+    (s.mixq || []).filter(x => x.after === wordKey(w) && !slipWaits(S.words[wordKey(x.w)])).forEach(x => s.items.push({ t: "typed", w: x.w, practice: true, mix: wordKey(w) }));
   });
   pathSpace(s.items, start); // never the word you just missed first
   s.i = start - 1; // pathNext steps onto the first repair item

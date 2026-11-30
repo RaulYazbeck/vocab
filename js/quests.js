@@ -75,6 +75,8 @@ function migrateQuests() {
   if (!Array.isArray(Q.cos.owned)) Q.cos.owned = [];
   if (!Q.cos.on || typeof Q.cos.on !== "object") Q.cos.on = {};
   if (!(Q.luckySince >= 0)) Q.luckySince = 0;
+  if (!(Q.luckPts >= 0)) Q.luckPts = 0;
+  if (!(Q.luckyToday >= 0)) Q.luckyToday = 0;
   if (!Array.isArray(Q.missedYesterday)) Q.missedYesterday = [];
   if (!(Q.prevOk >= 0)) Q.prevOk = 0;
   if (!Q.saga || typeof Q.saga !== "object") Q.saga = null;
@@ -867,11 +869,11 @@ function questProgOf(q) {
 }
 function questAllDone() { return S.quests.list.length === 4 && S.quests.list.every(q => q.done); }
 // Today has nothing left to ask: the card says "All caught up".
+// (the same test as the card's: pathOwed — words, new words, verbs, the course)
 function questTodayExhausted() {
+  if (typeof pathOwed === "function") return pathOwed(true).total === 0;
   const t = pathTodaySummary();
-  const vx = typeof vxTodayCounts === "function" ? vxTodayCounts() : { due: 0, fresh: 0 };
-  const ow = typeof pathOwed === "function" ? pathOwed() : { cells: 0, sheets: 0 };
-  return !(t.due + vx.due) && !(t.newLeft + vx.fresh) && !ow.sheets && !ow.cells;
+  return !t.due && !t.newLeft;
 }
 // How many more answers the open verb quests (the ones extra practice can
 // top up) still need — the most any of them needs, as one answer counts
@@ -985,7 +987,8 @@ function questEvent(type, d = {}) {
   const m = S.quests.m;
   dayNoteStudy();
   switch (type) {
-    case "answer": questOnAnswer(m, d); break;
+    // (a mock's answers count as studying the day — dayNoteStudy above — and nothing else)
+    case "answer": if (!d.mock) questOnAnswer(m, d); break;
     case "srs": {
       const res = d; if (!res || !res.events) break;
       if (typeof invalidatePathScan === "function") invalidatePathScan();
@@ -1048,7 +1051,7 @@ function questEvent(type, d = {}) {
   questRecompute();
   questMarkKept();
   // 🏋️ Daily Grind (achievements.js): days the goal was reached without Anki.
-  if (type === "answer" && (S.quests.m.okV || 0) >= getDailyGoal()) {
+  if (type === "answer" && !d.mock && (S.quests.m.okV || 0) >= getDailyGoal()) {
     if (!Array.isArray(S.vocabGoalDates)) S.vocabGoalDates = [];
     if (!S.vocabGoalDates.includes(todayISO())) S.vocabGoalDates.push(todayISO());
   }
@@ -1069,7 +1072,7 @@ function questOnAnswer(m, d) {
   const key = w ? w.deckId + "_" + w.idx : "";
   if (d.mode === "path" && (d.ok === true || d.ok === false)) { m.pathAll++; if (ok) m.path++; }
   if (ok) {
-    if (!isGame) m.ok++;
+    if (!isGame) { m.ok++; questLuckEarn(1); }
     if (!isGame && d.mode !== "anki") m.okV = (m.okV || 0) + 1; // 🏋️ Daily Grind leaves Anki out
     if (d.typed) {
       m.typed++;
@@ -1123,6 +1126,7 @@ function questOnGame(m, d) {
   const g = (m.games[d.id] = m.games[d.id] || { plays: 0, stars: 0 });
   g.plays++;
   m.game += (r.goalCorrect ?? r.correct) || 0;
+  questLuckEarn((r.goalCorrect ?? r.correct) || 0);
   if (r.typedCorrect) { m.typed += r.typedCorrect; m.typedNoHint += r.typedCorrect; }
   g.stars = Math.max(g.stars, d.stars || 0); // (a full round's, or a bonus round's at your rank)
   m.maxCombo = Math.max(m.maxCombo, r.maxCombo || 0);
@@ -1181,16 +1185,35 @@ function questMaybeFlash() {
   Q.flash = { metric: k.metric, target: n, base: Q.m[k.metric] || 0, until: Date.now() + 30 * 60000, title: k.title(n), prog: 0, done: false };
   setTimeout(() => showCelebrateToast("⚡", "Flash quest!", `${k.title(n)} in 30 minutes`), 1200);
 }
-// 🍀 Lucky drop: 10% per finished session/round, guaranteed within 7.
+// 🍀 Lucky drop: luck follows the work, not the sessions (29 Nov 2026 —
+// a session left after two answers rolled like a whole one: enter, answer
+// twice, leave, seven times = a chest). Every LUCKY.per right answers
+// (Today, Drill, Timer, bosses, games' rounds — never a mock's) earn one
+// roll, made when a session or a game round ends, so the surprise still
+// comes at a natural moment: LUCKY.p a roll, sure by the LUCKY.pity-th,
+// at most LUCKY.day chests a day. A normal day (~200 right answers) has
+// about one.
+const LUCKY = { per: 40, p: 0.1, pity: 7, day: 2 };
+function questLuckEarn(n) {
+  const Q = S.quests;
+  if (Q && n > 0) Q.luckPts = (Q.luckPts || 0) + n;
+}
 function questMaybeLucky() {
   const Q = S.quests;
-  Q.luckySince = (Q.luckySince || 0) + 1;
-  const hit = Q.luckySince >= 7 || Math.random() < 0.1;
-  if (!hit) return;
-  Q.luckySince = 0; Q.lucky++;
-  questQueueChest("lucky", "common");
-  logEvent("event", { kind: "lucky", taken: true });
-  setTimeout(() => showCelebrateToast("🍀", "Lucky drop!", "A bonus chest appeared"), 1500);
+  // (a new day: today's count from 0; points carried over are one roll at most — no burst in the morning)
+  if (Q.luckyDay !== Q.day) { Q.luckyDay = Q.day; Q.luckyToday = 0; Q.luckPts = Math.min(Q.luckPts || 0, LUCKY.per); }
+  while ((Q.luckPts || 0) >= LUCKY.per && Q.luckyToday < LUCKY.day) {
+    Q.luckPts -= LUCKY.per;
+    Q.luckySince = (Q.luckySince || 0) + 1;
+    if (Q.luckySince < LUCKY.pity && Math.random() >= LUCKY.p) continue;
+    Q.luckySince = 0; Q.lucky++; Q.luckyToday++;
+    questQueueChest("lucky", "common");
+    logEvent("event", { kind: "lucky", taken: true });
+    setTimeout(() => showCelebrateToast("🍀", "Lucky drop!", "A bonus chest appeared"), 1500);
+    break; // (one chest at a time)
+  }
+  // (today's chests all found: the rest of the day's work earns nothing to roll)
+  if (Q.luckyToday >= LUCKY.day) Q.luckPts = Math.min(Q.luckPts || 0, LUCKY.per - 1);
 }
 // 🌟 Golden words: chance per session item (higher on treasure days).
 function goldenChance() {
@@ -1738,7 +1761,7 @@ function questCardsHtml(opts = {}) {
 // What a quest asks for, in plain words — by family, then by where it
 // is played. Shown on the quest's sheet.
 const QUEST_FAM_HOW = {
-  plan: "Right answers while studying today — Today sessions, Drill, Timer, bosses and new grammar sheets all count. Doing it keeps you on time for your finish date.",
+  plan: "Right answers while studying today — Today sessions, Drill, Timer, bosses and new grammar sheets all count (a mock doesn't: it's extra). Doing it keeps you on time for your finish date.",
   path: "Every answer in a Today session counts. Tap Start on the Today card.",
   typed: () => sayOr("Typed answers anywhere count: Today sessions, Drill, Timer.", "Words recalled out loud anywhere count: Today sessions, Drill, Timer."),
   clear: "Answer every review that's due today. Start takes them first.",

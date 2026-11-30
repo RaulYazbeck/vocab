@@ -51,18 +51,21 @@ exercises is covered (mirrored, generated or skipped with a reason):
 
     node coverage.mjs [--write] [--strict]   # the report, chapter by chapter (--write: COVERAGE.md)
 
-## 🎓 The Exam and the monthly mock (Session 9)
+## 🎓 The Exam and the mocks (Session 9; two a month since 29 Nov 2026)
 
-☰ › 🎓 Exam (`renderExam`, course-ui.js): the fide countdown to the finish date, the month's
-mock, where I stand (`cxReadiness`: the lesson clock, the rules learned, the words' own
-status, the conversation units, the last mock — one verdict and one hint), the mocks so
-far (a column a month) and what the test asks. The mock (`CX_MOCK`, course-de.js): 20
-questions across every lesson done — six of them production, one rule each, easiest
-first, typed (no tiles), no sheet to peek at; every answer counts for its rule. A month's
-mock opens on the 1st (two weeks after the last at the soonest; the very first, the day
-three lessons are done) and is due a week later; it shows on the Today card until it's
-done, late after its deadline, missed once the month ends. The first attempt of the month
-is kept in `S.course.mock` (synced: the earlier attempt wins), later ones are practice.
+☰ › 🎓 Exam (`renderExam`, course-ui.js): the fide countdown to the finish date, the mock due,
+where I stand (`cxReadiness`: the lesson clock, the rules learned, the words' own status, the
+conversation units, the last mock — one verdict and one hint), the mocks so far (a column a mock,
+under its deadline) and what the test asks. The mock (`CX_MOCK`, course-de.js): 20 questions across
+every lesson done — six of them production, one rule each, easiest first, typed (no tiles), no sheet
+to peek at; every answer counts for its rule, for no quest (course-ui.js `mock: true`). Two a month,
+named by their deadline (`cxMockName`): the **Mid-month** mock (key `YYYY-MM-a`) opens the 8th, due
+the 15th; the **End-of-month** mock (`YYYY-MM-b`) opens 7 days before the month's last day, due on it.
+It shows on the Today card until it's done; past its deadline it's late until the next one opens,
+then missed. The very first opens the day three lessons are done, when that's in a mock's week with 3
+days or more to go. The first attempt is kept in `S.course.mock` (synced: the earlier attempt wins);
+later ones are practice. The monthly mocks of before (`YYYY-MM`) are filed under the half they were
+taken in (`cxMockData`, at every read — a sync from a device not updated yet too).
 
 German app only (`de/index.html` loads them; the French app never does).
 

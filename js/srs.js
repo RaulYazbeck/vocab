@@ -52,8 +52,17 @@ function isStruggling(ws) {
 function isDue(ws, now = Date.now()) {
   const st = stageOf(ws);
   if (!st) return false;
+  if (slipWaits(ws)) return false;
   if (ws.lrn || ws.rp || ws.fl) return true;
   return !!ws.dueAt && ws.dueAt <= now;
+}
+// A slip missed again in its repair round (Today, mode-path.js pathMissed)
+// waits for tomorrow: asked twice today already, the next try is best
+// after a night — it opens tomorrow's first session (a fix comes first)
+// and tomorrow's plan counts it. Today's numbers, sessions and plan don't
+// (ws.tmw: the study day it was missed again on).
+function slipWaits(ws, today = studyToday()) {
+  return !!ws && ws.tmw === today && !!(ws.lrn || ws.rp || ws.fl);
 }
 // ── REVIEW DATES AFTER A TIME-ZONE CHANGE ─────
 // A review is set for the start of a study day (studyDayStart: 4 AM on
@@ -297,6 +306,9 @@ function applyCorrect(ws, opts = {}) {
   // A conjugation card typed right fills its verb's cell in the ledger.
   if (opts.w && (opts.kind || "recall") === "recall" && typeof vxCardRight === "function") vxCardRight(opts.w);
   const res = srsReview(ws, true, opts.kind || "recall", Date.now(), { ms: opts.ms });
+  // (a slip that waited — slipWaits — is over once it's really put right:
+  // a recognition answer leaves it waiting)
+  if (ws.tmw && !(ws.lrn || ws.rp || ws.fl)) delete ws.tmw;
   res._w = opts.w || null;
   celebrateReview(res, opts.quiet);
   if (sessionConsecutive > (S.bestCombo || 0)) S.bestCombo = sessionConsecutive;

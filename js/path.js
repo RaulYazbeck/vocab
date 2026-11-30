@@ -52,7 +52,7 @@ function pathScan(force = false) {
   const dayStart = studyDayStart(0, now);
   const res = {
     tiers: {}, total: 0, met: 0, known: 0, locked: 0,
-    due: 0, overdue: 0, fix: 0, repair: 0, flagged: 0, relearn: 0, metToday: 0,
+    due: 0, overdue: 0, fix: 0, fresh: 0, repair: 0, flagged: 0, relearn: 0, metToday: 0,
     groups: [], decks: {}, dueByDay: new Array(8).fill(0),
   };
   TIERS.forEach(t => res.tiers[t.id] = 0);
@@ -88,6 +88,7 @@ function pathScan(force = false) {
           if (isDue(ws, now)) {
             ds.due++; res.due++;
             if (ws.rp || ws.fl || (ws.lrn && ws.metOn !== today)) res.fix++;
+            else if (ws.lrn) res.fresh++; // (a word met today, missed: still being learnt — today's)
             else if (ws.dueAt && ws.dueAt < dayStart) res.overdue++;
           } else if (ws.dueAt) {
             const dd = Math.floor((ws.dueAt - dayStart) / 864e5);
@@ -289,7 +290,10 @@ function pathNewQuota(scan = pathScan()) {
   // that gap and brings 4 (seen on 8 Nov 2026).
   const extras = Math.max(0, (P.extraToday || 0) - (P.extraUndo || 0));
   const quota = ((P.extraBtn || 0) > (P.extraUndo || 0) ? Math.max(base, P.extraAt || 0) : base) + extras;
-  return { quota, left: Math.max(0, quota - scan.metToday), reason, base, held };
+  // (never more than can really come today: words not met, not taken over by
+  // the verb track, not in a deck waiting for its lesson — scan.avail; a
+  // quota the decks can't fill would hold the day open for good)
+  return { quota, left: Math.max(0, Math.min(quota - scan.metToday, scan.avail == null ? Infinity : scan.avail)), reason, base, held };
 }
 // Today's plan in words. When the brake holds new words back, the room
 // they'd have taken (3 right answers each) goes to catching up, so the
@@ -641,7 +645,7 @@ function pathReviewCandidates(now = Date.now()) {
   vocabGroups().forEach(g => g.decks.forEach(d => {
     for (let i = 0; i < d.words.length; i++) {
       const ws = S.words[d.id + "_" + i];
-      if (!ws || !ws.st || ws.rt) continue;
+      if (!ws || !ws.st || ws.rt || slipWaits(ws)) continue;
       // A watched plural comes back the next day, due or not (its check).
       const watch = ws.plw > 0 && ws.plDay !== studyToday() && pathHasPlural(pathWord(d.id, i));
       if (ws.st >= STAGE_LOCKED && !ws.rp && !ws.fl && !(ws.dueAt && ws.dueAt <= now) && !watch) continue;
@@ -649,7 +653,9 @@ function pathReviewCandidates(now = Date.now()) {
       else if ((ws.dueAt && ws.dueAt <= now) || watch) due.push({ d, i, ws });
     }
   }));
-  fix.sort((a, b) => (b.ws.rp || 0) - (a.ws.rp || 0) || (a.ws.dueAt || 0) - (b.ws.dueAt || 0));
+  // (a slip that waited for today — missed again in yesterday's repair round — comes right after the repairs)
+  const today = studyToday(), waited = ws => ws.tmw && ws.tmw < today ? 1 : 0;
+  fix.sort((a, b) => (b.ws.rp || 0) - (a.ws.rp || 0) || waited(b.ws) - waited(a.ws) || (a.ws.dueAt || 0) - (b.ws.dueAt || 0));
   due.sort((a, b) => a.ws.st - b.ws.st || a.ws.dueAt - b.ws.dueAt);
   return { fix, due };
 }
@@ -663,11 +669,8 @@ function pathDues(now = Date.now()) {
   const words = pathReviewCandidates(now);
   const plan = typeof pathEnsurePlan === "function" ? pathEnsurePlan() : null;
   const leave = plan && plan.leave ? plan.leave : 0;
-  if (leave) {
-    const keep = Math.max(0, words.fix.length + words.due.length - leave);
-    words.due = words.due.slice(0, Math.max(0, keep - words.fix.length));
-    if (keep < words.fix.length) words.fix = words.fix.slice(0, keep);
-  }
+  // (the backlog is cut from the plain reviews: a fix is always today's)
+  if (leave) words.due = words.due.slice(0, Math.max(0, words.due.length - leave));
   const verbs = typeof vxOn === "function" && vxOn() ? vxDueItems(now) : { fix: [], due: [] };
   const rules = typeof cxOn === "function" && cxOn() ? cxDueRules(now) : { fix: [], due: [] };
   const n = o => o.fix.length + o.due.length;
@@ -798,7 +801,8 @@ function focusWords(focus, param) {
     if (focus === "level" && g.id !== param) return;
     for (let i = 0; i < d.words.length; i++) {
       const ws = S.words[d.id + "_" + i];
-      if (!ws || !ws.st || ws.sk || ws.rt) continue;
+      // (a slip missed again in its repair round waits for tomorrow — srs.js slipWaits)
+      if (!ws || !ws.st || ws.sk || ws.rt || slipWaits(ws)) continue;
       let keep = true;
       if (focus === "pos") keep = posOf({ ...d.words[i], deckId: d.id, idx: i }) === param;
       else if (focus === "hard") keep = isStruggling(ws) || !!ws.rp || !!ws.fl;
@@ -813,7 +817,9 @@ function focusWords(focus, param) {
     }
   }));
   const byDue = (a, b) => (b.due - a.due) || (a.ws.st - b.ws.st);
-  if (focus === "stale") out.sort((a, b) => (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0));
+  // (refresh: the words due first — the backlog the plan spreads over the
+  // coming days: real reviews — then the least recently seen)
+  if (focus === "stale") out.sort((a, b) => (b.due - a.due) || (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0));
   else if (focus === "oldest") out.sort((a, b) => (a.ws.sAt || 0) - (b.ws.sAt || 0));
   else if (focus === "spot") { const now2 = Date.now(); out.splice(0, out.length, ...pathWeightedOrder(out.map(x => ({ ...x, wt: pathSpotWeight(x.ws, now2) })))); }
   else out.sort(byDue);
@@ -968,12 +974,37 @@ function mixInsertPartners(out) {
     const it = out[i];
     if (!it.w || it.w.vx || it.t === "learn" || it.t === "bonus" || it.mix) continue;
     for (const p of mixPartners(it.w)) {
-      if (n >= MIX_PER_SESSION || have.has(p.key)) continue;
+      if (n >= MIX_PER_SESSION || have.has(p.key) || slipWaits(p.ws)) continue;
       have.add(p.key); n++;
       out.splice(Math.min(out.length, i + 4), 0, { t: "typed", w: p.w, extra: true, mix: wordKey(it.w) });
     }
   }
   return n;
+}
+// A session holds at most its length's questions (a course card counts
+// its own): over it, cards come off from the end — the padding first, then
+// quest words and verb-quest forms, then plain reviews (they stay due for
+// the next session), then mix-up partners; never a fix, a new word, the
+// grammar, a verb item of the day, the word of the day or a spot check.
+// A warm-up choice goes with its word. → how many came off.
+const PATH_NUDGE_MAX = 10; // quest words a session brings at most (with a finish date)
+function pathCapToBudget(out, budget) {
+  const qOf = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
+  let over = out.reduce((n, x) => n + qOf(x), 0) - budget, cut = 0;
+  const plain = x => x.w && !x.w.vx && !x.fresh && !x.fix && !x.wotd && !x.mix && !x.nudge && !x.practice && !x.repair && !x.drillCheck && !["learn", "spot", "cx", "sheet", "bonus"].includes(x.t) && !x.warm
+    && !(S.words[wordKey(x.w)] && (S.words[wordKey(x.w)].rp || S.words[wordKey(x.w)].fl || S.words[wordKey(x.w)].lrn));
+  const tiers = [x => x.practice && !x.w.vx, x => x.nudge || x.questFill, plain, x => !!x.mix];
+  for (const tier of tiers) {
+    for (let i = out.length - 1; i >= 0 && over > 0; i--) {
+      const x = out[i];
+      if (!x.w || !qOf(x) || !tier(x)) continue;
+      out.splice(i, 1); over--; cut++;
+      // (its warm-up choice, a few cards before, goes too)
+      for (let j = i - 1; j >= Math.max(0, i - 4); j--) if (out[j].warm && out[j].w && sameWord(out[j].w, x.w)) { out.splice(j, 1); i--; break; }
+    }
+    if (over <= 0) break;
+  }
+  return cut;
 }
 // The two side by side: "mieten = to rent · vermieten = to let".
 function mixPairHtml(a, b) {
@@ -1006,7 +1037,8 @@ function questNudges() {
     const t = byId(q.tpl); if (!t || !t.go) return;
     let go = ""; try { go = typeof t.go === "function" ? t.go(q) : t.go; } catch (e) { return; }
     const [k, a, b] = String(go).split(":");
-    if (k === "focus" && a !== "new") { out.focus.push({ focus: a, param: b }); out.quests.push(q); }
+    // (need: what the quest still asks — the most quest words a session brings for it)
+    if (k === "focus" && a !== "new") { out.focus.push({ focus: a, param: b, need: q.target > 0 ? Math.max(0, q.target - (q.prog || 0)) : 0 }); out.quests.push(q); }
     else if (k === "game" && PATH_BONUS_IDS.includes(a)) { out.games.push(a); out.quests.push(q); }
     else if (k === "path") out.quests.push(q);
   });
@@ -1054,6 +1086,17 @@ function pathGrammarFit(room, scan) {
   return { cards, sheets, q };
 }
 
+// The word reviews owed today: every fix (a slip is always today's — or,
+// missed again in its repair round, tomorrow's: srs.js isDue) and the due
+// reviews less the backlog the plan spreads over the coming days
+// (plan.leave: it was cut from the plain reviews, never from the fixes).
+// (scan: pathScan's counts — its fixes and today's new words in relearning
+// are always today's, the rest of its due less the backlog)
+function pathWordsOwedScan(scan, plan) { return pathWordsOwed(scan.fix + (scan.fresh || 0), scan.due - scan.fix - (scan.fresh || 0), plan); }
+function pathWordsOwed(fixN, dueN, plan) {
+  const leave = plan ? Math.max(0, plan.leave || 0) : 0;
+  return fixN + Math.max(0, dueN - leave);
+}
 // Right answers today's plan quest still needs (finish date, quest open),
 // 0 once it's done; null without a plan.
 function pathPlanLeft() {
@@ -1136,7 +1179,7 @@ function buildPathQueue(lenKey, opts = {}) {
     const vxDueN = vxOnNow ? (d => d.fix.length + d.due.length)(vxDueItems(now)) : 0;
     const wDueN = fix.length + due.length;
     const dayPlan = pathDeadlineOn() ? pathEnsurePlan(scan) : null;
-    const wOwed = Math.max(0, wDueN - (dayPlan ? Math.max(0, dayPlan.leave || 0) : 0));
+    const wOwed = pathWordsOwed(fix.length, due.length, dayPlan);
     const reviewsAvail = wOwed + vxDueN;
     const newSlots = Math.max(Math.round(budget * 0.3), budget - Math.min(reviewsAvail, Math.round(budget * 0.7)));
     // Each new word costs ~3 counted items: a choice check and two
@@ -1175,7 +1218,23 @@ function buildPathQueue(lenKey, opts = {}) {
     if (vxp) vxp.sheets = gfit.sheets;
     grammarQ = gfit.q;
     // (the words take the rest: their share, then the backlog)
-    const reviewBudget = Math.min(wDueN, Math.max(0, room - (vxp ? vxp.items.filter(ex => !ex.end).length : 0)));
+    // (all the verb items, the tense drill's checks at the end among them: they're inside the length too)
+    const vxpN = vxp ? vxp.items.length : 0;
+    let reviewBudget = Math.min(wDueN, Math.max(0, room - vxpN));
+    // With a finish date the backlog the plan leaves for the coming days
+    // comes only as far as today's plan still needs (it's the best
+    // padding: words due) — so at the day's end every length that fits
+    // the day brings the same session.
+    const planLeft0 = dayPlan ? pathPlanLeft() : null;
+    if (planLeft0 !== null) reviewBudget = Math.min(reviewBudget, wOwed + Math.max(0, planLeft0 - (nNew0 * 3 + gfit.q + spots.length + vxpN + wOwed)));
+    // …and after what the open quests still ask for: their verb forms
+    // (questPracticeNeed) and their words (questNudges) come first — the
+    // backlog is the coming days' anyway, a quest is today's.
+    if (dayPlan && reviewBudget > wOwed) {
+      const nq = questNudges(), qNeed = (typeof questPracticeNeed === "function" ? questPracticeNeed() : 0)
+        + Math.min(PATH_NUDGE_MAX, (nq.focus || []).reduce((n, x) => n + (x.need > 0 ? x.need : PATH_NUDGE_MAX), 0));
+      reviewBudget = Math.min(reviewBudget, wOwed + Math.max(0, room - vxpN - wOwed - qNeed));
+    }
     reviews = [...fix, ...due].slice(0, reviewBudget).map(x => pathItemFor(pathWord(x.d.id, x.i), x.ws, rng));
     // (Tense-drill misses wait for the end of the session: vxEnd.)
     if (vxp) { vxEnd = vxp.items.filter(ex => ex.end); vxp.items = vxp.items.filter(ex => !ex.end); }
@@ -1197,14 +1256,20 @@ function buildPathQueue(lenKey, opts = {}) {
     const nudges = questNudges();
     if (nudges && nudges.focus.length) {
       // With a finish date, today's plan comes first: quest words only
-      // take room the plan's reviews and new words leave free.
-      const spare = budget - reviews.length - nNew0 * 3 - grammarQ - spots.length;
-      const room = pathDeadlineOn() ? Math.max(0, Math.min(Math.round(budget / 3), spare))
+      // take room the plan's reviews and new words leave free — no more
+      // than the quests still ask, PATH_NUDGE_MAX at most: the same
+      // whatever length is picked, when the day's work fits in it
+      // (2026-11-29: at the day's end Medium brought 24 cards, Long 26 — a
+      // third of the length was the room).
+      const asked = reviews.filter(r => r.t !== "learn").length + nNew0 * 3 + grammarQ + spots.length;
+      const spare = budget - asked;
+      const need = nudges.focus.reduce((n, x) => n + (x.need > 0 ? x.need : PATH_NUDGE_MAX), 0);
+      const room = pathDeadlineOn() ? Math.max(0, Math.min(PATH_NUDGE_MAX, spare, need))
         : Math.min(Math.round(budget / 3), Math.max(Math.round(budget / 5), spare));
-      const have = new Set([...reviews.map(r => r.w.deckId + "_" + r.w.idx), ...spots.map(w => w.deckId + "_" + w.idx)]);
+      const have = new Set([...reviews.filter(r => r.w).map(r => r.w.deckId + "_" + r.w.idx), ...spots.map(w => w.deckId + "_" + w.idx)]);
       const per = Math.ceil(room / nudges.focus.length), extra = [];
-      nudges.focus.forEach(({ focus: f, param }) => {
-        focusWords(f, param).filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, per).forEach(x => {
+      nudges.focus.forEach(({ focus: f, param, need: qn }) => {
+        focusWords(f, param).filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, pathDeadlineOn() && qn > 0 ? Math.min(per, qn) : per).forEach(x => {
           have.add(x.d.id + "_" + x.i); extra.push({ ...focusItem(x, f), nudge: true });
         });
       });
@@ -1221,7 +1286,7 @@ function buildPathQueue(lenKey, opts = {}) {
       const di = wk.lastIndexOf("_"), dId = wk.substring(0, di), idx = +wk.slice(di + 1);
       // (the spot check's word: the word of the day takes its place — its quest needs that card)
       if (spots.some(w => w.deckId === dId && w.idx === idx)) spots = [];
-      if (getDeck(dId) && isMet(dId, idx) && !reviews.some(r => r.w && r.w.deckId === dId && r.w.idx === idx)) {
+      if (getDeck(dId) && isMet(dId, idx) && !slipWaits(S.words[wk]) && !reviews.some(r => r.w && r.w.deckId === dId && r.w.idx === idx)) {
         const used = reviews.filter(r => !["learn", "sheet", "cx"].includes(r.t)).length + nNew0 * 3 + grammarQ + spots.length;
         let drop = -1;
         if (used >= budget) for (let i = reviews.length - 1; i >= 0 && drop < 0; i--) { const r = reviews[i]; if (r.t !== "learn" && r.t !== "sheet" && r.t !== "cx" && !r.fresh && !r.fix) drop = i; }
@@ -1297,14 +1362,21 @@ function buildPathQueue(lenKey, opts = {}) {
   // still needs — its count less the right answers given and this
   // session's own questions — so the padding is the plan's small margin
   // (planTarget), not a whole session's worth.
+  // 🔀 Mix-ups still open: their partners come along (mixInsertPartners) —
+  // inside the length: they take the padding's room, else the last plain
+  // reviews' (those stay due for the next session; pathCapToBudget).
+  if (!focus && !opts.extra && !grandmaOn()) mixInsertPartners(out);
   if (!focus) {
     const have = new Set(out.filter(x => x.w).map(x => x.w.deckId + "_" + x.w.idx));
-    let short = budget - counted() - grammarQ;
-    // Verb quests Today's quotas left short: verb forms come first.
+    let short = budget - counted() - grammarQ - vxEnd.length;
+    const left = pathPlanLeft();
+    // (with a finish date the padding is what today's plan still needs, whatever the length)
+    const planRoom = () => left === null ? Infinity : Math.max(0, left - counted() - grammarQ - vxEnd.length);
+    // Verb quests Today's quotas left short: verb forms come first (what
+    // the quest still asks — the same in every length it fits in).
     const vxNeed = short > 0 && typeof questPracticeNeed === "function" && typeof vxPracticeItems === "function" ? questPracticeNeed() : 0;
     if (vxNeed > 0) vxPracticeItems(Math.min(vxNeed, short)).forEach(ex => { out.push({ t: "typed", w: vxWord(vxWithSentence(ex)), practice: !!ex.practice, questFill: true }); short--; });
-    const left = pathPlanLeft();
-    if (left !== null) short = Math.min(short, Math.max(0, left - counted() - grammarQ));
+    short = Math.min(short, planRoom());
     if (short > 0) focusWords("stale").filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, short)
       .forEach(x => { out.push({ ...focusItem(x, "stale"), practice: true }); padN++; });
   }
@@ -1333,8 +1405,8 @@ function buildPathQueue(lenKey, opts = {}) {
     choiced.add(k);
     i++;
   }
-  // 🔀 Mix-ups still open: their partners come along (mixInsertPartners).
-  if (!focus && !opts.extra && !grandmaOn()) mixInsertPartners(out);
+  // Never more questions than the length picked (Short 15 · Regular 30 · Long 60).
+  if (!focus) pathCapToBudget(out, budget);
   // Bonus-round offers, by the questions the session really holds — not
   // the length picked (a Long session with 10 cards left is a 10-card
   // session): see pathBonusSlots (never in Grandma mode or a focus).
@@ -1552,8 +1624,7 @@ function pathOwed(force = false) {
   if (!force && _owedCache && now - _owedAt < 1500 && _owedCache.day === studyToday()) return _owedCache;
   const scan = pathScan(force);
   const plan = pathDeadlineOn() ? pathEnsurePlan(scan) : null;
-  const leave = plan ? Math.max(0, plan.leave || 0) : 0;
-  const out = { day: studyToday(), words: Math.max(0, scan.due - leave), fresh: Math.max(0, pathNewQuota(scan).left),
+  const out = { day: studyToday(), words: pathWordsOwedScan(scan, plan), fresh: Math.max(0, pathNewQuota(scan).left),
     vxDue: 0, vxNew: 0, cells: 0, sheets: 0, cx: 0 };
   if (typeof vxOn === "function" && vxOn()) {
     const d = vxDueItems(now);
@@ -1576,7 +1647,7 @@ function pathOwed(force = false) {
 function pathOwedAny() {
   const scan = pathScan(true);
   const plan = pathDeadlineOn() ? pathEnsurePlan(scan) : null;
-  if (scan.due - (plan ? Math.max(0, plan.leave || 0) : 0) > 0) return true;
+  if (pathWordsOwedScan(scan, plan) > 0) return true;
   if (pathNewQuota(scan).left > 0) return true;
   return pathOwed(true).total > 0;
 }
