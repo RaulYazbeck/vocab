@@ -218,7 +218,12 @@ command: `synth.py` simply carries on where it stopped when run again.
 ### Hearing German inside the exercises (German app)
 Once a question is answered — never before — the whole right sentence plays
 once (a gap filled in: "Wir haben ___ Hund." + keinen → "Wir haben keinen
-Hund."), most usefully after a miss; Next stops it. Every German word or
+Hund."), most usefully after a miss; Next stops it. A conversation put in
+order plays its lines one after another (`speakLines`, feedback.js; anything
+said meanwhile, or Next, ends it). Today's gap item says its whole sentence,
+a plural item its plural ("die Katzen"). ⌨️ Type Rush and ⏱️ Timer say the
+word after every answer, ✅ True or False after a miss (a right swipe moves on
+at once, and the next pair is judged by eye). Every German word or
 sentence the app has revealed carries `data-tap-say` (`sayTapAttrs`,
 ui-helpers.js) and plays again on a tap, from the pack or the phone's voice:
 the course's miss card, "Also right", models and conversation lines, the

@@ -566,13 +566,20 @@ function cxHeardHtml(cur) {
   if (!t || !cur.ok) return "";
   return `<div class="cx-heard"${sayTapAttrs(t)}>${escapeHtml(t)}</div>`;
 }
-// Plays it once, a moment after the chime; Next stops it (cxNext).
+// Plays it once, a moment after the chime; Next stops it (cxNext). A
+// conversation put in order: its lines, in the right order, one by one.
 function cxSayAfter(cur) {
   if (typeof sayTapOn !== "function" || !sayTapOn() || typeof speak !== "function") return;
-  const set = cxSet(cur.set), k = cxItemKind(set, cur.item);
-  if (k === "write" || k === "open" || k === "order") return;
-  const t = cxSayFor(cur), r = _cx;
-  if (t) setTimeout(() => { if (_cx === r && r.answered && r.list[r.i] === cur) speak(t); }, 300);
+  const set = cxSet(cur.set), k = cxItemKind(set, cur.item), r = _cx;
+  if (k === "write" || k === "open") return;
+  const still = () => _cx === r && r.answered && r.list[r.i] === cur;
+  if (k === "order") {
+    const lines = cxSayAll(cur.item, set);
+    if (lines.length && typeof speakLines === "function") setTimeout(() => { if (still()) speakLines(lines); }, 300);
+    return;
+  }
+  const t = cxSayFor(cur);
+  if (t) setTimeout(() => { if (still()) speak(t); }, 300);
 }
 // A right review: where its rule stands now.
 function cxMoveHtml(cur) {

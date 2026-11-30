@@ -766,6 +766,9 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   saveState();
   // Feedback
   const answerText = it.t === "cloze" ? it.cloze.answer : it.t === "reverse" ? gamePrompt(w) : it.plural || w[WORD_KEY];
+  // What plays once it is answered: a gap's whole sentence, a plural as
+  // asked ("die Katzen"), any other card its word.
+  const sayText = it.t === "cloze" ? (it.cloze.example && it.cloze.example[WORD_KEY]) || it.cloze.answer : it.plural || w[WORD_KEY];
   const evs = res ? res.events : [];
   // The German answer plays again on a tap (not the English of a reversed card).
   const ansTap = it.t === "reverse" ? "" : sayTapAttrs(it.t === "cloze" ? it.cloze.answer : it.plural || w[WORD_KEY]);
@@ -805,12 +808,12 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     ${examplesHtml(w, "first")}`;
   pathSetActions(`
     <button class="audio-btn" onclick="pathEditWord()" title="Edit this word">✏️</button>
-    ${audioOk() ? `<button class="audio-btn" ${speakBtnAttrs(w[WORD_KEY])}>🔊</button>` : ""}
+    ${audioOk() ? `<button class="audio-btn" ${speakBtnAttrs(sayText)}>🔊</button>` : ""}
     <button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
   pathPreventBlur();
   // The reversed item's mismatch screen already held; "I was wrong" moves on.
   if (ok !== true && !fromReverse) holdAfterMistake("p-go");
-  if (!it.revealed) speak(w[WORD_KEY]); // a Say-it reveal has just said it
+  if (!it.revealed) speak(sayText); // a Say-it reveal has just said it
   if (input) input.focus({ preventScroll: true });
 }
 function pathShieldBtnHtml() {

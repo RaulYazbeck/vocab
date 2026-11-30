@@ -80,6 +80,11 @@ function gameForm(word) {
   if (f === undefined) { f = formOf(raw); _formCache.set(raw, f); }
   return f;
 }
+// What a game says for a word once it is answered: a verb form as the
+// verb track says it (the lesson card's tap), any other word as shown.
+function gameSayText(word) {
+  return word && word.vx && typeof vxSayText === "function" ? vxSayText(word.vx) : gameForm(word);
+}
 function gamePrompt(word) { return String(word.en || "").trim(); }
 // A prompt's spaced " / " alternatives ("please / you're welcome" →
 // please, you're welcome). A distractor sharing one would be a second

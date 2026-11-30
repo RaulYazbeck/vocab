@@ -479,15 +479,17 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   if (!e) { if (!(opts && opts.quiet)) audioNoteMiss(text); return false; }
   if (!AUDIO.have.has(e[0])) return false;             // that shard isn't downloaded
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate));
+  const then = opts && typeof opts.then === "function" ? opts.then : null;
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then);
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }
 // Plays one clip on the shared element. `my` is the request number: if a
 // newer request has replaced it by the time the bytes are read, nothing
 // happens. onFail(reason) is called, once, if the clip can't be read or
-// played (reason = a DOMException name, e.g. NotAllowedError).
-function _audioPlayEntry(e, rate, my, onFail) {
+// played (reason = a DOMException name, e.g. NotAllowedError). onEnd, if
+// given, once the clip has played to its end (speakLines' next line).
+function _audioPlayEntry(e, rate, my, onFail, onEnd) {
   const m = AUDIO.manifest;
   const fail = why => { if (my === AUDIO.seq) onFail(why); };
   return _audioShardBytes(e[0]).then(buf => {
@@ -502,7 +504,7 @@ function _audioPlayEntry(e, rate, my, onFail) {
     el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true;
     el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE));
     el.onerror = () => fail(el.error && el.error.code === 4 ? "NotSupportedError" : "MediaError");
-    el.onended = () => _audioFlagHideSoon();
+    el.onended = () => { _audioFlagHideSoon(); if (onEnd && my === AUDIO.seq) onEnd(); };
     const p = el.play();
     if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText) _audioFlagShow(); }, () => {});
     if (p && p.catch) return p.catch(err => fail((err && err.name) || "PlayError"));
@@ -527,8 +529,8 @@ function audioSample() {
   });
 }
 // Recording failed at the last moment (evicted, blocked): system voice.
-function _audioFallback(text, rate) {
-  if (typeof speakSystem === "function") speakSystem(text, rate);
+function _audioFallback(text, rate, then) {
+  if (typeof speakSystem === "function") speakSystem(text, rate, then);
 }
 
 // ── THE VOICE LOG (synced) ────────────────────
