@@ -501,7 +501,7 @@ function cxTypoPress(windowMs) {
 function cxTypoOk() {
   const r = _cx, cur = r && !r.done && r.answered ? r.list[r.i] : null, u = cur && cur.undo;
   if (!u) return;
-  const cap = typeof SECRET_OK_PER_DAY !== "undefined" ? SECRET_OK_PER_DAY : 10, today = studyToday();
+  const cap = typeof SECRET_OK_PER_DAY !== "undefined" ? SECRET_OK_PER_DAY : 15, today = studyToday();
   const P = S.path || (S.path = {});
   if (!P.secretOk || P.secretOk.d !== today) P.secretOk = { d: today, n: 0 };
   if (P.secretOk.n >= cap) { shakeEl(document.getElementById("cx-fb")); return; }

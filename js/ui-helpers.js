@@ -276,7 +276,7 @@ function mistakeHeld(fbId) {
 // turns it into a right one — honour system. Today's cards (mode-path.js)
 // and the course drills (course-ui.js) have their own; every other screen
 // where you type uses this one. One daily allowance for all of them
-// (S.path.secretOk, 10 a day); an "≈ Almost" is never capped.
+// (S.path.secretOk, 15 a day); an "≈ Almost" is never capped.
 //   1. typoSnap() before a wrong answer's bookkeeping: what it can touch
 //      (word / rule progress, the course, the verb track, the learning
 //      log, quests, the day's mistakes, the session's counters).
@@ -285,7 +285,7 @@ function mistakeHeld(fbId) {
 //      own state first; the snapshot is already put back) · fb: the
 //      feedback's id (shaken when the allowance is spent).
 //   3. typoMark("✗") in the feedback: the tap target.
-const TYPO_PER_DAY = 10;
+const TYPO_PER_DAY = 15;
 let _typo = null, _typoTaps = [];
 function _typoJ(o) { return o === undefined ? null : JSON.stringify(o); }
 function typoSnap() {
