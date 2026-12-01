@@ -218,7 +218,10 @@ command: `synth.py` simply carries on where it stopped when run again.
 ### Hearing German inside the exercises (German app)
 Once a question is answered — never before — the whole right sentence plays
 once (a gap filled in: "Wir haben ___ Hund." + keinen → "Wir haben keinen
-Hund."), most usefully after a miss; Next stops it. A conversation put in
+Hund."), most usefully after a miss; Next stops it. It starts 0.1 s after
+Check (`SAY_AFTER_MS`): while a question is asked, the shard holding its
+answer is read ahead into memory (`audioWarm`; a cold German sentence shard
+is up to ~10 MB, slow to read on a phone), and nothing is played. A conversation put in
 order plays its lines one after another (`speakLines`, feedback.js; anything
 said meanwhile, or Next, ends it). Today's gap item says its whole sentence,
 a plural item its plural ("die Katzen"); a writing exercise, once saved, its

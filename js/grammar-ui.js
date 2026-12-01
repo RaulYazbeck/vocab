@@ -321,6 +321,8 @@ function gsQuizHtml() {
   if (!q) return "";
   if (q.done) return gsQuizResultHtml();
   const cur = q.list[q.i], Q = cur.q;
+  // (what the answer says: read ahead while it is asked)
+  if (!q.answered && typeof audioWarm === "function" && typeof cxQuizSayText === "function") { try { audioWarm(cxQuizSayText(Q)); } catch (e) {} }
   const from = _gs.mastery && Q.sid ? ` · ${escapeHtml((gsSheetOf(Q.sid) || {}).title || "")}` : "";
   const pos = `<div class="gs-qpos">${cur.first ? vxT("Question {0} of {1}", q.i + 1, q.n) : vxT("Once more — the one you missed")}${from}</div>`;
   let body = "";
@@ -526,7 +528,7 @@ function gsQuizShowAnswered() {
     fb.setAttribute("data-say-zone", "");
     const my = cur;
     // (once: not again when the question is redrawn after a look at the sheet)
-    if (!my.said) setTimeout(() => { if (_gs && _gs.quiz === q && q.answered && q.list[q.i] === my) speak(say); }, 300);
+    if (!my.said) setTimeout(() => { if (_gs && _gs.quiz === q && q.answered && q.list[q.i] === my) speak(say); }, SAY_AFTER_MS);
     my.said = true;
   }
   // Its English, under the German (German app: js/course/en.js).
