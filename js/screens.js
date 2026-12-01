@@ -816,6 +816,7 @@ function settingsAccountHtml() {
       ${typeof copyLearningReport !== "function" ? "" : setNavHtml("📚", "Copy learning log", "What you've learnt and where you slip — paste it into your German project in Claude for exercises made for you", "copyLearningReport()")}
       ${setNavHtml("📋", "Copy usage report", "Paste it to Claude for the next improvements", "copyUsageReport()")}
       ${typeof audioVoiceLogRowHtml === "function" ? audioVoiceLogRowHtml() : ""}
+      ${typeof backupRowHtml === "function" ? backupRowHtml() : ""}
     </details>`;
 }
 // Optional finish date: off by default. When set, new words/day and
