@@ -106,6 +106,7 @@ registerGame({
       floatScore(btn, "+" + pts, ctx.isGolden(w) ? "gold" : "");
       playRight(); haptic("select");
       ctx.say("Correct!");
+      speak(gameForm(w));
       gTimeout(round, 1000);
     };
     const bad = (w, btn, picked) => {
@@ -117,6 +118,7 @@ registerGame({
       playMiss(); haptic("miss");
       ctx.missed(w, picked && picked.text ? { type: "listening", given: picked.text } : {});
       ctx.say(`It was: ${gamePrompt(w)}`);
+      speak(gameForm(w));
       noteWrongPick(w, picked);
       ctx.teach(wordLessonHtml(w, picked, `<button class="g-link-btn" ${speakBtnAttrs(gameForm(w))}>🔊 Hear it again</button>`), "bad");
       ctx.waitContinue(ctx.sudden ? () => ctx.finish({ score, correct, wrong, maxCombo, typedCorrect: typedOk, stats: { noReplay } }) : round);

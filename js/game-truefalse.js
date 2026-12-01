@@ -118,6 +118,8 @@ registerGame({
         if (combo >= 5) playCombo(combo); else playRight();
         haptic("select");
         ctx.say("Right!");
+        // (silent on purpose: the next pair must be judged by eye)
+        if (typeof audioQuietOk === "function") audioQuietOk();
         gTimeout(next, REDUCED_MOTION ? 230 : 140);
       } else {
         wrong++;

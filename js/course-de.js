@@ -530,7 +530,9 @@ function cxSayFill(q, ans) {
   if (gp && /^([^:]*:\s*)?___$/.test(gp.trim())) { const full = others.filter(cxSaySentence); return full.length ? full.join(" ") : ans; }
   // The gap sits in English ("Every Sunday we call grandma. ___"): only an
   // answer that is a sentence of its own is said.
-  if (!gp || cxEnglish(gp.replace("___", " "))) return others.length ? others.join(" ") : cxSaySentence(ans) ? ans : "";
+  // (a gap inside a word — "Z___t (time)" — is judged by the word filled in: "Z t" alone reads as English)
+  const inWord = gp && /[A-Za-zÄÖÜäöüß]___|___[A-Za-zÄÖÜäöüß]/.test(gp);
+  if (!gp || cxEnglish(inWord ? gp.replace("___", ans) : gp.replace("___", " "))) return others.length ? others.join(" ") : cxSaySentence(ans) ? ans : "";
   const [p0, p1] = gp.split("___");
   // The answer may already hold the words around the gap ("Ich weiß, dass ___" + the whole sentence).
   const tk = x => x.toLowerCase().replace(/[.,!?;:]/g, " ").split(/\s+/).filter(Boolean);

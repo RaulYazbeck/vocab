@@ -78,6 +78,7 @@ registerGame({
         if ([5, 10, 20].includes(combo)) showComboFlash(combo);
         haptic("select");
         ctx.say("Correct!");
+        speak(gameSayText(q.w));
         gTimeout(next, 260);
       } else {
         wrong++;
@@ -90,6 +91,7 @@ registerGame({
         ctx.missed(q.w);
         noteWrongPick(q.w, opt);
         ctx.say(`Answer: ${gameForm(q.w)} = ${gamePrompt(q.w)}`);
+        speak(gameSayText(q.w));
         ctx.teach(wordLessonHtml(q.w, opt), "bad");
         ctx.waitContinue(ctx.sudden ? end : next, ctx.sudden ? "See results" : "Continue");
       }

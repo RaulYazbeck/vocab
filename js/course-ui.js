@@ -398,6 +398,10 @@ function cxAnswered(ok, given, res, typed, self = false) {
   const r = _cx, o = r.opts, cur = r.list[r.i];
   r.answered = true;
   cur.ok = ok; cur.given = given; cur.res = res;
+  if (typeof audioExpectSay === "function") {
+    const set = cxSet(cur.set);
+    audioExpectSay(`Course · ${set.title || set.id} · ${cxItemKind(set, cur.item)} · ${ok ? "right answer" : "miss"}`, (res && res.right) || (cur.item.a || [])[0] || "");
+  }
   if (ok && cur.first) r.firstRight++;
   if (!ok && cur.first && !self) { r.missed.push(cur); r.list.push({ ...cur, first: false, picked: [], bank: null, order: null, near: false, ok: undefined, mode: cur.mode }); }
   if (cur.first) {
@@ -568,11 +572,18 @@ function cxHeardHtml(cur) {
 }
 // Plays it once, a moment after the chime; Next stops it (cxNext). A
 // conversation put in order: its lines, in the right order, one by one.
+// Your own writing saved: its model (a model of loose endings — "…, um …
+// zu" — has nothing to say, silent on purpose).
 function cxSayAfter(cur) {
   if (typeof sayTapOn !== "function" || !sayTapOn() || typeof speak !== "function") return;
   const set = cxSet(cur.set), k = cxItemKind(set, cur.item), r = _cx;
-  if (k === "write" || k === "open") return;
   const still = () => _cx === r && r.answered && r.list[r.i] === cur;
+  if (k === "write" || k === "open") {
+    const m = cxSayText(cur.item, set);
+    if (m && cxSayAll(cur.item, set).includes(m)) setTimeout(() => { if (still()) speak(m); }, 300);
+    else if (typeof audioQuietOk === "function") audioQuietOk();
+    return;
+  }
   if (k === "order") {
     const lines = cxSayAll(cur.item, set);
     if (lines.length && typeof speakLines === "function") setTimeout(() => { if (still()) speakLines(lines); }, 300);
@@ -840,6 +851,8 @@ function cxJournalSubmit() {
   if (!e) return;
   cxJDraft(j.p.id, "");
   j.saved = e;
+  // (your own text: nothing to say — not a place that "said nothing")
+  if (typeof audioQuietOk === "function") audioQuietOk();
   // A text written is one right answer of the day (its card counts 1 in
   // Today's plan) — never graded, always right.
   if (typeof questEvent === "function" && (!j.opts.partKey || cxPlanTake(j.opts.partKey, 1, true)))

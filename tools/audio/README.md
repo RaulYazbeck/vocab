@@ -221,9 +221,12 @@ once (a gap filled in: "Wir haben ___ Hund." + keinen → "Wir haben keinen
 Hund."), most usefully after a miss; Next stops it. A conversation put in
 order plays its lines one after another (`speakLines`, feedback.js; anything
 said meanwhile, or Next, ends it). Today's gap item says its whole sentence,
-a plural item its plural ("die Katzen"). ⌨️ Type Rush and ⏱️ Timer say the
-word after every answer, ✅ True or False after a miss (a right swipe moves on
-at once, and the next pair is judged by eye). Every German word or
+a plural item its plural ("die Katzen"); a writing exercise, once saved, its
+model. ⌨️ Type Rush, ⏱️ Timer and ⚡ Speed Blitz say the word after every
+answer, 🎧 Listen & Pick says it again, ✅ True or False after a miss (a
+right swipe moves on at once, and the next pair is judged by eye). Silent on
+purpose: a wrong pair in Match Pairs (the pair is still to be found), the
+first step of a two-step Gap Fill (the sentence would give the second away). Every German word or
 sentence the app has revealed carries `data-tap-say` (`sayTapAttrs`,
 ui-helpers.js) and plays again on a tap, from the pack or the phone's voice:
 the course's miss card, "Also right", models and conversation lines, the
@@ -281,6 +284,21 @@ French app is unchanged. Tested by `tests/run.mjs say`.
 - **To hear chosen clips:** list them in a JSON file
   (`{"de": {"Abbreviations": ["z.B.", "d.h."]}}`) and run
   `node tools/audio/samples.mjs --check list.json --out check.html`.
+- **Places that said nothing** (detected by themselves): every answer,
+  anywhere — a game's hit or miss, a course or sheet-quiz item, a Today
+  card, the verb drill, a flashcard — expects the app to say something
+  within 1.5 s (Sound on). When nothing is said, the place goes in the same
+  voice log, third list "Exercises that said nothing:" — one line per place,
+  how often (up to ×20+) and the last example: `Type Rush · miss · ×3 · e.g.
+  der Hund`. The exercise names itself (`audioExpectSay` in games-core's
+  hit/missed, course-ui's `cxAnswered`, grammar-ui's `gsQuizAnswered`,
+  verb-drill's `vdGrade`); every other mode is caught by `questEvent("answer")`
+  ("Today · cloze · miss"). Silent on purpose, so not listed (`audioQuietOk`):
+  a right swipe in True or False, a wrong pair in Match Pairs, the first
+  step of a two-step Gap Fill, "That fits too", a "my typo" turned right,
+  your journal text, a writing model of loose endings, a sheet-quiz answer
+  in English. These lines are for deciding what
+  to make speak next; `extract` and `synth` ignore them.
 - **Phrases the app had to speak with the phone voice** (a verb form a game
   made up, say): they are in the same "Copy voice log"; save it as `log.txt`,
   then `node tools/audio/extract.mjs --lang de --extra log.txt` and run as above.

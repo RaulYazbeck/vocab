@@ -602,7 +602,8 @@ registerGame({
       if (opt.correct) {
         ctx.hit(q.w); good(btn, 10, !q.step);
         ctx.setScore(score); ctx.setCombo(combo);
-        if (q.step) { gTimeout(showStep2, 650); return; }
+        // (silent on purpose: the whole sentence would give its second step away)
+        if (q.step) { if (typeof audioQuietOk === "function") audioQuietOk(); gTimeout(showStep2, 650); return; }
         reveal(true);
         gTimeout(next, 1500);
         return;
@@ -631,6 +632,7 @@ registerGame({
       wrong--; correct++; q.failed = false;
       if (!before.missed) ctx.missedWords = ctx.missedWords.filter(x => !sameWord(x, q.w));
       ctx.hit(q.w);
+      if (typeof audioQuietOk === "function") audioQuietOk(); // (its sentence was said at the answer)
       combo = before.combo + 1; maxCombo = Math.max(maxCombo, combo);
       score = before.score + ctx.award(q.w, 10);
       playRight();

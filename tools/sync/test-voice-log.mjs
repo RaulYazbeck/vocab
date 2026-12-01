@@ -6,10 +6,13 @@
 // js/audio.js) with its own state and a clock that is off by up to ±30 s,
 // flag recordings (keeping the note, leaving it empty, or writing a new one
 // over the old), note phrases without a recording, copy the log out ("Copy
-// voice log") and sync with the cloud, at random, in any order. Checked:
+// voice log"), note places where an answer said nothing (the third list,
+// one entry per place, its newest 20 times counted) and sync with the
+// cloud, at random, in any order. Checked:
 //   • nothing is lost: every flagging and every noting is either in a copy
 //     that was made, or still in the log at the end; every note too, unless
-//     a device that had it replaced it on purpose (an edit);
+//     a device that had it replaced it on purpose (an edit); every place
+//     that said nothing is in a copy made after it, or still in the log;
 //   • a copy never marks anything done that it didn't show;
 //   • every device and the cloud agree once all have synced;
 //   • after a last copy and a sync, the log is empty on every device —
@@ -45,17 +48,21 @@ function device(name, clock, skew, rnd) {
 }
 // What "Copy voice log" put on the clipboard: flags (with notes) and phrases.
 function parseCopy(text) {
-  const out = { flags: new Map(), misses: new Set() };
+  const out = { flags: new Map(), misses: new Set(), quiet: new Set() };
   let part = "";
   text.split("\n").slice(1).forEach(l => {
     if (l === "Flagged recordings:") { part = "f"; return; }
     if (l === "Phrases without a recording:") { part = "m"; return; }
+    if (l === "Exercises that said nothing:") { part = "q"; return; }
     if (part === "f") { const [t, ns] = l.split(" | "); out.flags.set(t, ns ? ns.split(" / ") : []); }
     else if (part === "m") out.misses.add(l);
+    else if (part === "q") out.quiet.add(l.split(" · ")[0]);
   });
   return out;
 }
 const ids = log => new Set(log ? [...log.flags, ...log.misses].flatMap(e => e.ids) : []);
+const quietOf = log => (log && log.quiet) || [];
+const size = log => log ? log.flags.length + log.misses.length + quietOf(log).length : 0;
 
 for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.env.SEED : SEEDS) && !firstFail; seed++) {
   const rnd = rng(seed), pick = a => a[Math.floor(rnd() * a.length)];
@@ -98,12 +105,20 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
       const before = d.log(), had = before && before.misses.find(m => m.t === t);
       d.ctx.__t = t; d.ev(`audioNoteMiss(__t)`);
       if (!had) { const m = d.log().misses.find(x => x.t === t); events.push({ kind: "m", id: m.ids[0], t }); }
-    } else if (r < 0.62) {
+    } else if (r < 0.58) {
+      // a place where an answer said nothing ("Place 3", one word as its example)
+      const t = "Place " + Math.floor(rnd() * 6);
+      d.ctx.__t = t; d.ctx.__x = "Wort" + Math.floor(rnd() * 50);
+      d.ev(`audioNoteQuiet(__t, __x)`);
+      const q = quietOf(d.log()).find(x => x.t === t);
+      ok(!!q && q.ex === d.ctx.__x && q.ids.length <= 20, "a place that said nothing is noted, with its last example", JSON.stringify(q));
+      events.push({ kind: "q", t, step });
+    } else if (r < 0.66) {
       // "Copy voice log", the clipboard accepting it
       const snap = d.log();
-      if (!snap || !(snap.flags.length + snap.misses.length)) continue;
-      const text = d.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), text = audioLogText();
-        localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); _audioLogDone(f, m); return text; })()`);
+      if (!size(snap)) continue;
+      const text = d.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), q = _audioLogList("quiet").slice(), text = audioLogText();
+        localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); _audioLogDone(f, m, q); return text; })()`);
       const got = parseCopy(text);
       // a copy marks done only what it showed: every entry's text (and notes) is in it
       snap.flags.forEach(f => {
@@ -111,10 +126,12 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
         f.ns.forEach(x => ok((got.flags.get(f.t) || []).includes(x.n), `seed ${seed}: a copied note is in the copy`, x.n));
       });
       snap.misses.forEach(m => ok(got.misses.has(m.t), `seed ${seed}: a copied phrase is in the copy`, m.t));
+      quietOf(snap).forEach(q => ok(got.quiet.has(q.t), `seed ${seed}: a copied place is in the copy`, q.t));
+      got.step = step;
       ids(snap).forEach(x => copied.add(x));
       if (TRACE) tr(step, d.name, "COPY", JSON.stringify(snap.flags.find(x => x.t === TRACE)));
       shown.push(got); lastCopy = text;
-      ok(!d.log().flags.length && !d.log().misses.length, `seed ${seed}: copying empties the log here`);
+      ok(!size(d.log()), `seed ${seed}: copying empties the log here`);
     } else {
       const b = d.log(); sync(d);
       if (TRACE) tr(step, d.name, "sync", JSON.stringify(b && b.flags.find(x => x.t === TRACE)), "→", JSON.stringify(d.log().flags.find(x => x.t === TRACE)));
@@ -128,6 +145,11 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
   const finalIds = ids(final);
   const finalNotes = new Map(final ? final.flags.map(f => [f.t, f.ns.map(x => x.n)]) : []);
   events.forEach(e => {
+    if (e.kind === "q") {
+      const inCopy = shown.some(c => c.step > e.step && c.quiet.has(e.t)), still = quietOf(final).some(q => q.t === e.t);
+      ok(inCopy || still, `seed ${seed}: place ${e.t} (step ${e.step}) copied or still in the log`, JSON.stringify(final));
+      return;
+    }
     if (e.kind === "n") {
       if (editedAway.has(e.id)) return;
       const inCopy = shown.some(c => (c.flags.get(e.t) || []).includes(e.n)), still = (finalNotes.get(e.t) || []).includes(e.n);
@@ -139,14 +161,14 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
   ok(final === null || JSON.stringify(final).length < 300000, `seed ${seed}: the log stays far below its bound`);
   // a last copy, then everyone syncs: empty everywhere, nothing comes back
   const d0 = devs[seed % devs.length];
-  const text = d0.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), text = audioLogText();
-    if (f.length + m.length) { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); _audioLogDone(f, m); } return text; })()`);
-  if (final && final.flags.length + final.misses.length) lastCopy = text;
+  const text = d0.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), q = _audioLogList("quiet").slice(), text = audioLogText();
+    if (f.length + m.length + q.length) { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); _audioLogDone(f, m, q); } return text; })()`);
+  if (size(final)) lastCopy = text;
   for (let i = 0; i < 2; i++) devs.forEach(sync);
-  devs.forEach(d => { const l = d.log(); ok(!l || (!l.flags.length && !l.misses.length), `seed ${seed}: after the last copy, ${d.name}'s log is empty`, JSON.stringify(l)); });
+  devs.forEach(d => { const l = d.log(); ok(!size(l), `seed ${seed}: after the last copy, ${d.name}'s log is empty`, JSON.stringify(l)); });
   if (lastCopy) {
     const again = d0.ev(`JSON.parse(localStorage.getItem(AUDIO_LAST)).text`);
-    if (final && final.flags.length + final.misses.length) ok(again === lastCopy, `seed ${seed}: the last copy can be copied again`);
+    if (size(final)) ok(again === lastCopy, `seed ${seed}: the last copy can be copied again`);
   }
 }
 console.log(`voice log: ${pass} passed, ${fail} failed (${SEEDS} runs × ${STEPS} steps, 4 devices, clocks ±30 s)`);

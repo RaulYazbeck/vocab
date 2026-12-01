@@ -306,6 +306,11 @@ function syncWritingUnion(a, b) {
 //   misses  [{ t, at, ids }]  phrases the app said with the phone's voice
 //           because the pack has no recording: text, when first noted, the
 //           id of every time a device noted it
+//   quiet   [{ t, at, ids, ex, exAt }]  places where an answer was given
+//           and nothing was said ("Type Rush · right answer"): the place,
+//           when first noted, the id of every time (the newest
+//           SYNC_VL_QUIET_IDS: the count shown), the last example. Only
+//           present when it has entries (logs from before it stay as they were).
 //   done    [id]  every entry id a copy held ("Copy voice log")
 // Every flagging and every noting gets its own id where it happens (time +
 // random, audio.js) — so nothing below depends on any device's clock.
@@ -329,6 +334,7 @@ function syncWritingUnion(a, b) {
 const SYNC_VL_MAX_CHARS = 300000; // flags + misses as JSON (≤ ~600 KB stored)
 const SYNC_VL_DONE_MAX = 6000;
 const SYNC_VL_OV_MAX = 60;
+const SYNC_VL_QUIET_IDS = 20;     // = AUDIO_QUIET_IDS (audio.js)
 const syncVlStr = x => typeof x === "string" && x !== "";
 // An entry written before entries had ids: one made from what it holds
 // (the same on every device, so merges still agree).
@@ -368,6 +374,16 @@ function syncMergeVoiceLog(a, b) {
     m.at = Math.min(m.at, at);
     syncVlIds(e, "m").forEach(x => m.ids.add(x));
   }));
+  const quiet = new Map();
+  sides.forEach(o => list(o, "quiet").forEach(e => {
+    const t = e.t.trim(), at = syncNum(e.at);
+    let q = quiet.get(t);
+    if (!q) quiet.set(t, q = { t, at, ids: new Set(), ex: undefined, exAt: -1 });
+    q.at = Math.min(q.at, at);
+    syncVlIds(e, "q").forEach(x => q.ids.add(x));
+    const ex = typeof e.ex === "string" && e.ex !== "" ? e.ex : undefined, exAt = syncNum(e.exAt);
+    if (ex !== undefined && (exAt > q.exAt || (exAt === q.exAt && ex > q.ex))) { q.ex = ex; q.exAt = exAt; }
+  }));
   const allDone = ids => [...ids].every(x => done.has(x));
   const out = { flags: [], misses: [], done: [] };
   flags.forEach(f => {
@@ -381,14 +397,24 @@ function syncMergeVoiceLog(a, b) {
     out.flags.push(o);
   });
   misses.forEach(m => { if (!allDone(m.ids)) out.misses.push({ t: m.t, at: m.at, ids: syncVlSorted(m.ids) }); });
+  const qs = [];
+  quiet.forEach(q => {
+    const ids = syncVlSorted([...q.ids].filter(x => !done.has(x))).slice(-SYNC_VL_QUIET_IDS);
+    if (!ids.length) return;
+    const o = { t: q.t, at: q.at, ids };
+    if (q.ex !== undefined) { o.ex = q.ex; o.exAt = q.exAt; }
+    qs.push(o);
+  });
   const byTime = (x, y) => x.at - y.at || (x.t < y.t ? -1 : x.t > y.t ? 1 : 0);
-  out.flags.sort(byTime); out.misses.sort(byTime);
+  out.flags.sort(byTime); out.misses.sort(byTime); qs.sort(byTime);
   // the size bound: the oldest entries first (never reached in real use)
-  let size = [...out.flags, ...out.misses].reduce((n, e) => n + JSON.stringify(e).length + 1, 0);
-  while (size > SYNC_VL_MAX_CHARS && (out.flags.length || out.misses.length)) {
-    const fromFlags = out.flags.length && (!out.misses.length || out.flags[0].at <= out.misses[0].at);
-    size -= JSON.stringify((fromFlags ? out.flags : out.misses).shift()).length + 1;
+  const lists = [out.flags, out.misses, qs];
+  let size = lists.flat().reduce((n, e) => n + JSON.stringify(e).length + 1, 0);
+  while (size > SYNC_VL_MAX_CHARS && lists.some(l => l.length)) {
+    const from = lists.filter(l => l.length).reduce((a, l) => (l[0].at < a[0].at ? l : a));
+    size -= JSON.stringify(from.shift()).length + 1;
   }
+  if (qs.length) out.quiet = qs;
   // (ids start with their time in base 36: the newest sort last)
   out.done = syncVlSorted(done).slice(-SYNC_VL_DONE_MAX);
   return out;
@@ -396,7 +422,7 @@ function syncMergeVoiceLog(a, b) {
 // How full the log is (0…1 of SYNC_VL_MAX_CHARS): Settings asks for a copy.
 function syncVoiceLogFill(log) {
   if (!syncIsObj(log)) return 0;
-  const n = [...(Array.isArray(log.flags) ? log.flags : []), ...(Array.isArray(log.misses) ? log.misses : [])].reduce((a, e) => a + JSON.stringify(e).length + 1, 0);
+  const n = ["flags", "misses", "quiet"].flatMap(k => (Array.isArray(log[k]) ? log[k] : [])).reduce((a, e) => a + JSON.stringify(e).length + 1, 0);
   return n / SYNC_VL_MAX_CHARS;
 }
 

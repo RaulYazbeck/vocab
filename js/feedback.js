@@ -33,6 +33,7 @@ let _speakTok = 0;
 function speak(text, rate = 0.85, opts = {}) {
   const tok = ++_speakTok;
   if (!ttsOn()) return;
+  if (typeof audioSaid === "function") audioSaid();
   const o = opts && opts.then ? { ...opts, then: () => { if (tok === _speakTok) opts.then(); } } : opts;
   if (typeof audioSpeak === "function" && audioSpeak(text, rate, o)) return;
   speakSystem(text, rate, o && o.then);

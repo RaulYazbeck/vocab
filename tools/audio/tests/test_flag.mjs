@@ -88,6 +88,70 @@ ok(await page.evaluate(() => navigator.clipboard.readText()) === clip, "…which
 await page.evaluate(() => audioNoteMiss("der Vater"));
 ok(await page.evaluate(() => audioMissCount() === 0 && S.voiceLog.misses.length === 1), "a phrase this pack has recorded isn't listed as missing");
 ok(await page.evaluate(() => localStorage.getItem(AUDIO_FLAGS) === null && localStorage.getItem(AUDIO_MISS) === null), "the log lives in the synced state, not the old per-device keys");
+
+console.log("4. places where an answer said nothing");
+const quiet = () => page.evaluate(() => (S.voiceLog.quiet || []).map(q => ({ t: q.t, n: q.ids.length, ex: q.ex })));
+await page.evaluate(() => { if (typeof closeSettings === "function") closeSettings(); audioExpectSay("Test place · miss", "das Wort"); });
+await page.waitForTimeout(1800);
+let qs = await quiet();
+ok(qs.length === 1 && qs[0].t === "Test place · miss" && qs[0].ex === "das Wort", "an answer followed by no voice: its place is noted", JSON.stringify(qs));
+await page.evaluate(() => { audioExpectSay("Test place · miss", "der Hund"); });
+await page.waitForTimeout(1800);
+qs = await quiet();
+ok(qs.length === 1 && qs[0].n === 2 && qs[0].ex === "der Hund", "the same place again: one entry, counted twice, the last example", JSON.stringify(qs));
+// (each a separate answer: more than AUDIO_QUIET_SAME_MS apart)
+await page.evaluate(() => { audioExpectSay("Spoken place · right answer", "der Vater"); speak("der Vater"); });
+await page.waitForTimeout(400);
+await page.evaluate(() => { audioExpectSay("Delayed place · right answer", "der Vater"); setTimeout(() => speak("der Vater"), 300); });
+await page.waitForTimeout(1800);
+await page.evaluate(() => { audioExpectSay("Quiet on purpose", "x"); audioQuietOk(); });
+await page.waitForTimeout(400);
+await page.evaluate(() => { audioExpectSay("A game · right answer", "y"); questEvent("answer", { mode: "path", ok: true, typed: true }); });
+await page.waitForTimeout(1800);
+qs = await quiet();
+ok(qs.map(q => q.t).join("|") === "Test place · miss|A game · right answer", "said (at once or a moment later) or quiet on purpose: nothing noted; the exercise's own name wins over the general one", JSON.stringify(qs));
+const soundOffNoted = await page.evaluate(async () => {
+  const orig = window.ttsOn; window.ttsOn = () => false;
+  audioExpectSay("Sound off place", "z");
+  await new Promise(r => setTimeout(r, 1700));
+  window.ttsOn = orig;
+  return (S.voiceLog.quiet || []).some(q => q.t === "Sound off place");
+});
+ok(!soundOffNoted, "with Sound off, nothing is noted");
+// a real game: ⌨️ Type Rush says the word after a miss — so it never lands here
+await page.evaluate(() => {
+  window.__pool = ALL_GROUPS[0].decks.flatMap(d => d.words.map((w, i) => ({ ...w, deckId: d.id, deckName: d.name, idx: i, anki: false })));
+  window.__pool.forEach(w => { const ws = getWS(w.deckId, w.idx); ws.st = 3; ws.correct = 3; });
+  launchGame("typerush", { pool: window.__pool, size: "full" });
+});
+for (let i = 0; i < 10 && !(await page.$("#game-screen input:not([disabled])")); i++) {
+  await page.evaluate(() => { const go = [...document.querySelectorAll("#game-screen .g-big-btn")].find(x => /let.?s go|start|play/i.test(x.textContent)); if (go) go.click(); });
+  await page.waitForTimeout(300);
+}
+await page.fill("#game-screen input", "xq"); await page.keyboard.press("Enter");
+await page.waitForTimeout(1800);
+qs = await quiet();
+ok(!qs.some(q => /Type Rush/.test(q.t)), "a game that speaks after its answers isn't noted", JSON.stringify(qs));
+// …and a game made silent for the test is: its place, with the word
+await page.evaluate(() => { try { quitGame(); } catch (e) {} window.__speak = window.speak; window.speak = () => {}; launchGame("typerush", { pool: window.__pool, size: "full" }); });
+for (let i = 0; i < 10 && !(await page.$("#game-screen input:not([disabled])")); i++) {
+  await page.evaluate(() => { const go = [...document.querySelectorAll("#game-screen .g-big-btn")].find(x => /let.?s go|start|play/i.test(x.textContent)); if (go) go.click(); });
+  await page.waitForTimeout(300);
+}
+await page.fill("#game-screen input", "xq"); await page.keyboard.press("Enter");
+await page.waitForTimeout(1800);
+await page.evaluate(() => { window.speak = window.__speak; try { quitGame(); } catch (e) {} });
+qs = await quiet();
+ok(qs.some(q => q.t === "Type Rush · miss" && q.ex), "a game that said nothing after a miss is noted: Type Rush · miss, with the word", JSON.stringify(qs));
+const qText = await page.evaluate(() => audioLogText());
+console.log("   the log now:\n" + qText.split("\n").map(l => "     " + l).join("\n"));
+ok(/\nExercises that said nothing:\nTest place · miss · ×2 · e\.g\. der Hund\n/.test(qText), "the copy lists them under “Exercises that said nothing”, with the count and an example");
+await page.evaluate(() => { openSettings("account"); const d = document.querySelector(".set-dev"); if (d) d.open = true; });
+await page.waitForTimeout(300);
+const qRow = (await page.$$eval(".settings-item .set-label, .settings-item .set-sub, .settings-item", els => els.map(e => e.textContent))).find(t => /places? that said nothing/.test(t));
+ok(!!qRow, "Settings counts them in the Copy voice log row", JSON.stringify(qRow));
+await page.click("text=/Copy voice log · \\d+/"); await page.waitForTimeout(300);
+ok(await page.evaluate(() => audioQuietCount()) === 0, "copying empties them too");
 ok(errs.length === 0, "no page errors", errs.join(" | "));
 fs.writeFileSync(`${S}/flag-clip.txt`, clip);
 await browser.close();

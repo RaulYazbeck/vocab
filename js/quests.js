@@ -981,7 +981,17 @@ function questDayComplete() {
 // type: "answer" | "srs" | "session_end" | "game_end" | "timer_end" |
 //       "boss" | "met" | "golden" | "daily" | "mix" | "anki_done" |
 //       "collect" | "world"
+// Where an answer was given, for the voice log's "said nothing" list
+// (audio.js, audioExpectSay): "Today · cloze · miss".
+const QUEST_MODE_NAMES = { path: "Today", timer: "Timer drill", drill: "Drill", anki: "Flashcards", boss: "Boss", grammar: "Course / sheets" };
+function questAnswerPlace(d) {
+  const kind = d.it || (d.ear ? "listen" : d.typed === false && d.mode === "path" ? "choice" : "");
+  const res = d.ok === "near" ? "almost" : d.ok ? "right answer" : "miss";
+  return [QUEST_MODE_NAMES[d.mode] || d.mode || "?", kind, res].filter(Boolean).join(" · ");
+}
 function questEvent(type, d = {}) {
+  if (type === "answer" && typeof audioExpectSay === "function")
+    audioExpectSay(questAnswerPlace(d), d.w && typeof gameForm === "function" ? gameForm(d.w) : "", false);
   if (!S.quests || !S.quests.m) return;
   if (S.quests.day !== todayISO()) { questEnsureToday(); }
   const m = S.quests.m;
