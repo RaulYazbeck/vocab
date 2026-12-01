@@ -65,6 +65,9 @@ const CX_PART_LABEL = { mock: "A1 → B1, mixed", testout: "Test-out", checkpoin
 function cxRender() {
   const r = _cx;
   if (!r) return;
+  // (what this item says once answered: read ahead while it is asked)
+  const cw = !r.done && !r.answered && r.list[r.i];
+  if (cw && typeof audioWarm === "function") { try { audioWarm(cxSayAll(cw.item, cxSet(cw.set))); } catch (e) {} }
   const o = r.opts;
   // (the part's name only on its result: during the questions the pill
   // and the instruction say enough)
@@ -570,7 +573,7 @@ function cxHeardHtml(cur) {
   if (!t || !cur.ok) return "";
   return `<div class="cx-heard"${sayTapAttrs(t)}>${escapeHtml(t)}</div>`;
 }
-// Plays it once, a moment after the chime; Next stops it (cxNext). A
+// Plays it once, just after Check (SAY_AFTER_MS); Next stops it (cxNext). A
 // conversation put in order: its lines, in the right order, one by one.
 // Your own writing saved: its model (a model of loose endings — "…, um …
 // zu" — has nothing to say, silent on purpose).
@@ -580,17 +583,17 @@ function cxSayAfter(cur) {
   const still = () => _cx === r && r.answered && r.list[r.i] === cur;
   if (k === "write" || k === "open") {
     const m = cxSayText(cur.item, set);
-    if (m && cxSayAll(cur.item, set).includes(m)) setTimeout(() => { if (still()) speak(m); }, 300);
+    if (m && cxSayAll(cur.item, set).includes(m)) setTimeout(() => { if (still()) speak(m); }, SAY_AFTER_MS);
     else if (typeof audioQuietOk === "function") audioQuietOk();
     return;
   }
   if (k === "order") {
     const lines = cxSayAll(cur.item, set);
-    if (lines.length && typeof speakLines === "function") setTimeout(() => { if (still()) speakLines(lines); }, 300);
+    if (lines.length && typeof speakLines === "function") setTimeout(() => { if (still()) speakLines(lines); }, SAY_AFTER_MS);
     return;
   }
   const t = cxSayFor(cur);
-  if (t) setTimeout(() => { if (still()) speak(t); }, 300);
+  if (t) setTimeout(() => { if (still()) speak(t); }, SAY_AFTER_MS);
 }
 // A right review: where its rule stands now.
 function cxMoveHtml(cur) {

@@ -223,6 +223,8 @@ function pathNext() {
   // A spot check / review whose word changed meanwhile (e.g. a re-ask
   // already fixed it) is still fine to show — every answer is valid.
   s.cur = it; s.shownAt = Date.now();
+  // (what the card says once answered — its word, a gap's sentence: read ahead)
+  if (it.w && typeof audioWarm === "function") { const ex = it.w.examples && it.w.examples[0]; audioWarm([it.w[WORD_KEY], ex && ex[WORD_KEY]]); }
   if (it.golden === undefined) it.golden = !["learn", "bonus"].includes(it.t) && Math.random() < goldenChance();
   pathProgress();
   const card = document.getElementById("p-card");

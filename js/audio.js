@@ -457,6 +457,20 @@ function _audioShardBytes(i) {
   while (AUDIO.mem.size > AUDIO_MEM_SHARDS) AUDIO.mem.delete(AUDIO.mem.keys().next().value);
   return p;
 }
+// Reads ahead the shard holding what will be said once a question is
+// answered, while it is being asked: on Check its bytes are in memory and
+// the voice starts at once (a cold shard is read whole — up to ~10 MB, slow
+// on a phone). Plays nothing, so it gives nothing away. At most two shards
+// (a lesson's sentences share one), kept by the same LRU as playback.
+function audioWarm(texts) {
+  if (!audioReady() || !AUDIO.manifest) return;
+  const seen = new Set();
+  (Array.isArray(texts) ? texts : [texts]).forEach(t => {
+    if (!t || seen.size >= 2) return;
+    const e = audioFind(t);
+    if (e && AUDIO.have.has(e[0]) && !seen.has(e[0])) { seen.add(e[0]); _audioShardBytes(e[0]).catch(() => {}); }
+  });
+}
 // Where a text is in the pack: tries the text as given, then its clean
 // display form ("die Katze, -n" → "die Katze", via formOf in games-core).
 function audioFind(text) {
