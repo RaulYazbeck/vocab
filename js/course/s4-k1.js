@@ -261,7 +261,7 @@ cxPack({
           { q: "Gott ___ euch! (segnen)", a: ["segne"], r: ["kj.fixed"] },
           { q: "___ das neue Jahr dir viel Glück bringen! (mögen)", a: ["Möge"], r: ["kj.fixed"] },
           { q: "Wie dem auch ___, wir fahren morgen. (sein)", a: ["sei"], r: ["kj.fixed"] },
-          { q: "Koste es, was es ___: ich will diese Wohnung! (wollen)", a: ["wolle"], r: ["kj.fixed"] },
+          { q: "Koste es, was es ___: Ich will diese Wohnung! (wollen)", a: ["wolle"], r: ["kj.fixed"] },
           { q: "Wir gehen wandern, es ___ denn, es regnet. (sein)", a: ["sei"], r: ["kj.fixed"] },
           { q: "Ich helfe dir gern, es ___ denn, ich muss arbeiten. (sein)", a: ["sei"], r: ["kj.fixed"] },
         ] },

@@ -137,7 +137,7 @@ cxPack({
           { q: "(wir) Warum seid ihr gegen ___?", a: ["uns"], r: ["ap.pron"] },
           { q: "(ich) Warum seid ihr gegen ___?", a: ["mich"], r: ["ap.pron"] },
           { q: "(der Vorschlag) Warum seid ihr gegen ___?", a: ["den Vorschlag"], r: ["ap.list"] },
-          { q: "(Sie) Warum seid ihr gegen ___?", a: ["Sie"], r: ["ap.pron"] },
+          { q: "(Sie) Herr Graf, niemand ist gegen ___.", a: ["Sie"], r: ["ap.pron"] },
         ] },
         // ── Übung 13•1: the same frame, different nouns ──
         { id: "d13.1", ex: "13.1", t: "type", title: "Through, for, against…", how: "Put the words in brackets after the preposition. Only the masculine changes.", items: [
@@ -183,8 +183,8 @@ cxPack({
         ] },
         // ── Übung 13•3: the subject, or after the preposition? ──
         { id: "d13.3", ex: "13.3", t: "transform", title: "Subject or object?", how: "Put in the pronoun: as the subject (the verb changes too) or after the preposition (accusative).", items: [
-          { q: "(du) ___ wohnt in Basel.", a: ["Du wohnst in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "du"]] },
-          { q: "(wir) ___ wohnt in Basel.", a: ["Wir wohnen in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "wir"]] },
+          { q: "(du) ___ ___ in Basel. (wohnen)", a: ["Du wohnst in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "du"]] },
+          { q: "(wir) ___ ___ in Basel. (wohnen)", a: ["Wir wohnen in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "wir"]] },
           { q: "(ich) Lea spielt Tennis gegen ___.", a: ["Lea spielt Tennis gegen mich."], r: ["ap.pron"], cap: true },
           { q: "(er) Lea spielt Tennis gegen ___.", a: ["Lea spielt Tennis gegen ihn."], r: ["ap.pron"], cap: true },
           { q: "(ihr) Lea spielt Tennis gegen ___.", a: ["Lea spielt Tennis gegen euch."], r: ["ap.pron"], cap: true },

@@ -121,7 +121,7 @@ s	_course:s0.accpron	Die Lehrerin fragt den Schüler.
 s	_course:s0.accpron	Die Leute fahren hier sehr schnell.
 s	_course:s0.accpron	Die Leute sagen, das Restaurant ist gut.
 s	_course:s0.accpron	Die Leute sprechen hier Französisch.
-s	_course:s0.accpron	Die Suppe ist zu heiß ich esse sie später.
+s	_course:s0.accpron	Die Suppe ist zu heiß — ich esse sie später.
 s	_course:s0.accpron	Ein Mann und eine Frau warten am Gleis.
 s	_course:s0.accpron	Er holt Lisa und mich ab.
 s	_course:s0.accpron	Er holt uns ab.
@@ -171,7 +171,7 @@ s	_course:s0.accpron	Kennen Sie uns?
 s	_course:s0.accpron	Kennst du mich?
 s	_course:s0.accpron	Kinder, ich sehe euch!
 s	_course:s0.accpron	Lea kauft ein Geschenk.
-s	_course:s0.accpron	Lukas ist krank wir besuchen ihn heute.
+s	_course:s0.accpron	Lukas ist krank — wir besuchen ihn heute.
 s	_course:s0.accpron	Man arbeitet am Sonntag nicht.
 s	_course:s0.accpron	Man darf hier nicht parken.
 s	_course:s0.accpron	Man darf hier nicht parkieren.
@@ -218,7 +218,7 @@ s	_course:s0.accpron	Wir besuchen euch am Sonntag.
 s	_course:s0.accpron	Wir besuchen sie am Sonntag.
 s	_course:s0.accpron	Wir besuchen sie morgen.
 s	_course:s0.accpron	Wir besuchen unsere Großeltern am Sonntag.
-s	_course:s0.accpron	Wir haben euch gesehen habt ihr uns auch gesehen?
+s	_course:s0.accpron	Wir haben euch gesehen — habt ihr uns auch gesehen?
 s	_course:s0.accpron	Wir haben heute den Zug verpasst.
 s	_course:s0.accpron	Wir haben ihn heute verpasst.
 s	_course:s0.accpron	Wir laden euch zum Essen ein.
@@ -891,7 +891,6 @@ s	_course:s0.sounds	Wir sprechen mit der Schülerin.
 w	_course:s0.sounds	Spiel
 w	_course:s0.sounds	Stunde
 w	_course:s0.sounds	Zeitung
-w	_course:s0.sounds	schule
 s	_course:s0.v2q	Am Montag arbeite ich im Büro.
 s	_course:s0.v2q	Am Samstag fahre ich nach Bern.
 s	_course:s0.v2q	Am Samstag fahren wir nach Luzern.
@@ -1412,7 +1411,6 @@ s	_course:s0.verbs	Seien Sie bitte pünktlich!
 s	_course:s0.verbs	Seien Sie geduldig!
 s	_course:s0.verbs	Seien Sie nicht böse!
 s	_course:s0.verbs	Seien Sie pünktlich!
-s	_course:s0.verbs	Seien Sie!
 s	_course:s0.verbs	Setzen Sie sich bitte!
 s	_course:s0.verbs	Sie gibt mir das Salz.
 s	_course:s0.verbs	Sie haben den Film gesehen.
@@ -1831,7 +1829,7 @@ s	_course:s1.accprep	Die Nachbarn protestieren gegen den Lärm.
 s	_course:s1.accprep	Die Sitzung beginnt um neun Uhr.
 s	_course:s1.accprep	Diese Blumen sind für meine Mutter.
 s	_course:s1.accprep	Diese Blumen sind für meinen Vater.
-s	_course:s1.accprep	Du wohnst in Basel. wohnt in Basel.
+s	_course:s1.accprep	Du wohnst in Basel.
 s	_course:s1.accprep	Ein schöner Weg führt um den ganzen See herum.
 s	_course:s1.accprep	Er geht nicht gern durch den dunklen Wald.
 s	_course:s1.accprep	Er spart für ein neues Velo.
@@ -1843,6 +1841,7 @@ s	_course:s1.accprep	Gegen wen spielt Tom?
 s	_course:s1.accprep	Geh nicht ohne einen warmen Pullover raus!
 s	_course:s1.accprep	Gehst du ohne einen Schirm raus?
 s	_course:s1.accprep	Hast du etwas gegen uns?
+s	_course:s1.accprep	Herr Graf, niemand ist gegen Sie.
 s	_course:s1.accprep	Ich bin bis nächsten Montag in Italien.
 s	_course:s1.accprep	Ich bin gegen den neuen Parkplatz vor unserem Haus.
 s	_course:s1.accprep	Ich bin gegen die neue Regel.
@@ -1888,7 +1887,6 @@ s	_course:s1.accprep	Sind alle gegen den Chef?
 s	_course:s1.accprep	Tom spielt gegen seinen Bruder.
 s	_course:s1.accprep	Viele Nachbarn sind gegen den neuen Parkplatz.
 s	_course:s1.accprep	Warum ist er gegen seinen älteren Bruder?
-s	_course:s1.accprep	Warum seid ihr gegen Sie?
 s	_course:s1.accprep	Warum seid ihr gegen den Vorschlag?
 s	_course:s1.accprep	Warum seid ihr gegen mich?
 s	_course:s1.accprep	Warum seid ihr gegen uns?
@@ -1903,7 +1901,7 @@ s	_course:s1.accprep	Wir gehen durch den Garten.
 s	_course:s1.accprep	Wir sitzen alle um den Tisch herum.
 s	_course:s1.accprep	Wir spazieren durch die Altstadt.
 s	_course:s1.accprep	Wir spazieren durch die alte Stadt.
-s	_course:s1.accprep	Wir wohnen in Basel. wohnt in Basel.
+s	_course:s1.accprep	Wir wohnen in Basel.
 s	_course:s1.accprep	Wofür danken die Kinder der Oma?
 s	_course:s1.accprep	Wofür spart er?
 s	_course:s1.accprep	Wogegen ist die Gemeinde?
@@ -2114,7 +2112,7 @@ s	_course:s1.comp	Er spricht so schnell wie ein Radiomoderator.
 s	_course:s1.comp	Für mich ist der Zug am besten. Er ist schneller als der Bus und bequemer als das Velo.
 s	_course:s1.comp	Heute geht es mir schon besser.
 s	_course:s1.comp	Heute ist es wärmer als gestern.
-s	_course:s1.comp	Ich bleibe heute lieber zu Hause ich bin müde.
+s	_course:s1.comp	Ich bleibe heute lieber zu Hause — ich bin müde.
 s	_course:s1.comp	Ich esse sehr gern Pasta.
 s	_course:s1.comp	Ich esse sehr gerne Pasta.
 s	_course:s1.comp	Ich gehe jetzt öfter ins Fitnessstudio.
@@ -3278,7 +3276,7 @@ s	_course:s1.modal	Die Touristen können die Karte nicht lesen.
 s	_course:s1.modal	Dieses Jahr will ich die B1-Prüfung machen, und im Sommer möchte ich nach Portugal reisen.
 s	_course:s1.modal	Du darfst am Samstag ausgehen.
 s	_course:s1.modal	Du kannst am Freitag nicht kommen.
-s	_course:s1.modal	Du musst nicht kommen ich schaffe das allein.
+s	_course:s1.modal	Du musst nicht kommen — ich schaffe das allein.
 s	_course:s1.modal	Du musst nicht warten — ich komme allein.
 s	_course:s1.modal	Du musst nicht.
 s	_course:s1.modal	Du sollst nicht so viel Salz nehmen, sagt der Arzt.
@@ -3292,7 +3290,7 @@ s	_course:s1.modal	Herr Meier, warum verkaufen Sie Ihr Auto?
 s	_course:s1.modal	Ich darf heute länger bleiben.
 s	_course:s1.modal	Ich darf im Garten spielen.
 s	_course:s1.modal	Ich darf keinen Zucker essen.
-s	_course:s1.modal	Ich finde, sie sollen zum Italiener gehen da gibt es beides.
+s	_course:s1.modal	Ich finde, sie sollen zum Italiener gehen — da gibt es beides.
 s	_course:s1.modal	Ich gehe früh ins Bett, weil ich um fünf aufstehen muss.
 s	_course:s1.modal	Ich gehe früh ins Bett. Ich muss um fünf aufstehen.
 s	_course:s1.modal	Ich gehe heute früh nach Hause, weil ich noch einkaufen muss.
@@ -3430,7 +3428,7 @@ s	_course:s1.neg2	Der Bus ist noch nicht gekommen.
 s	_course:s1.neg2	Der Bus kommt noch nicht.
 s	_course:s1.neg2	Der Film ist nichts für Kinder.
 s	_course:s1.neg2	Der Film war gar nicht schlecht.
-s	_course:s1.neg2	Der Pullover ist gar nicht teuer nur zwanzig Franken!
+s	_course:s1.neg2	Der Pullover ist gar nicht teuer — nur zwanzig Franken!
 s	_course:s1.neg2	Der Weg ist gar nicht weit.
 s	_course:s1.neg2	Der Weg ist nicht weit.
 s	_course:s1.neg2	Der Weg ist überhaupt nicht weit.
@@ -3455,7 +3453,7 @@ s	_course:s1.neg2	Hat jemand meinen Schirm gesehen?
 s	_course:s1.neg2	Heute hat gar nichts geklappt. Der Bus ist nicht gekommen, und niemand hat mir geholfen.
 s	_course:s1.neg2	Ich bin noch nie geflogen. Ich habe noch nie Sushi gegessen. Ich war noch nie in Amerika.
 s	_course:s1.neg2	Ich bin noch nie in Genf gewesen.
-s	_course:s1.neg2	Ich habe Hunger ich habe heute noch nichts gegessen.
+s	_course:s1.neg2	Ich habe Hunger — ich habe heute noch nichts gegessen.
 s	_course:s1.neg2	Ich habe gar keine Zeit.
 s	_course:s1.neg2	Ich habe heute gar keine Lust auf Sport.
 s	_course:s1.neg2	Ich habe heute noch nichts gegessen.
@@ -3527,7 +3525,7 @@ s	_course:s1.neg2	Nichts ist in Ordnung.
 s	_course:s1.neg2	Niemand hat angerufen.
 s	_course:s1.neg2	Niemand hat die Vase kaputt gemacht.
 s	_course:s1.neg2	Niemand hat die Vase kaputtgemacht.
-s	_course:s1.neg2	Niemand hat mir geholfen ich habe alles allein gemacht.
+s	_course:s1.neg2	Niemand hat mir geholfen — ich habe alles allein gemacht.
 s	_course:s1.neg2	Niemand ist daheim.
 s	_course:s1.neg2	Niemand ist zu Hause.
 s	_course:s1.neg2	Niemand kommt heute mit.
@@ -4864,7 +4862,7 @@ s	_course:s1.wer	Welche Schuhe ziehst du an?
 s	_course:s1.wer	Welche von den zwei Jacken gefällt dir?
 s	_course:s1.wer	Welchen Bus nimmst du?
 s	_course:s1.wer	Welchen Pullover nimmst du?
-s	_course:s1.wer	Welchen Zug nimmst du den um sieben oder den um acht?
+s	_course:s1.wer	Welchen Zug nimmst du — den um sieben oder den um acht?
 s	_course:s1.wer	Welcher Schlüssel ist für die Haustür?
 s	_course:s1.wer	Welcher Zug fährt nach Zürich?
 s	_course:s1.wer	Welches Kind hat heute Geburtstag?
@@ -5484,7 +5482,7 @@ s	_course:s2.adv	Wir gehen manchmal am Sonntag wandern.
 s	_course:s2.adv	Wir haben früher in Luzern gewohnt.
 s	_course:s2.adv	Wir haben gar keine Zeit.
 s	_course:s2.adv	Wir haben überhaupt keine Zeit.
-s	_course:s2.adv	Wir kommen zu spät der Film hat schon angefangen.
+s	_course:s2.adv	Wir kommen zu spät — der Film hat schon angefangen.
 s	_course:s2.adv	Wir sehen uns hoffentlich bald wieder.
 s	_course:s2.adv	Wir treffen uns immer am Bahnhof.
 s	_course:s2.alswenn	Als der Film zu Ende war, sind alle sofort gegangen.
@@ -6595,8 +6593,8 @@ s	_course:s2.genprep	Wegen eines Unfalls ist der Zug verspätet.
 s	_course:s2.genprep	Wegen eines Unfalls ist der Zug zu spät.
 s	_course:s2.genprep	Wegen eines Unfalls ist die Straße gesperrt.
 s	_course:s2.genprep	Wegen eines Unfalls war die Straße gesperrt.
-s	_course:s2.genprep	Wegen ihm haben wir den Zug verpasst er war zu langsam.
-s	_course:s2.genprep	Wegen ihnen müssen wir immer leise sein sie schlafen früh.
+s	_course:s2.genprep	Wegen ihm haben wir den Zug verpasst — er war zu langsam.
+s	_course:s2.genprep	Wegen ihnen müssen wir immer leise sein — sie schlafen früh.
 s	_course:s2.genprep	Wegen meiner Erkältung bleibe ich zu Hause.
 s	_course:s2.genprep	Wegen meiner Erkältung bleiben wir zu Hause.
 s	_course:s2.genprep	Wegen seiner Krankheit kommt er nicht.
@@ -8976,7 +8974,7 @@ s	_course:s2.short	Du hast keine Zeit, oder?
 s	_course:s2.short	Du warst noch nie in Genf? — Doch, letztes Jahr!
 s	_course:s2.short	Er hat die Prüfung mit einer Sechs bestanden!
 s	_course:s2.short	Er hat kaum geschlafen und ist gar nicht müde.
-s	_course:s2.short	Er ist erst zwanzig und schon Chef? kaum zu glauben!
+s	_course:s2.short	Er ist erst zwanzig und schon Chef? Kaum zu glauben!
 s	_course:s2.short	Es regnet zwar, aber wir gehen spazieren.
 s	_course:s2.short	Es regnet zwar, aber wir gehen trotzdem spazieren.
 s	_course:s2.short	Es regnet. Wir gehen spazieren.
@@ -11146,7 +11144,7 @@ s	_course:s4.k1	Im Bericht steht, die Brücke müsse saniert werden.
 s	_course:s4.k1	Im Brief steht, Herr Meier habe das Formular noch nicht.
 s	_course:s4.k1	Ist die Passstraße wieder offen?
 s	_course:s4.k1	Kann man die Tickets auch online kaufen?
-s	_course:s4.k1	Koste es, was es wolle: ich will diese Wohnung!
+s	_course:s4.k1	Koste es, was es wolle: Ich will diese Wohnung!
 s	_course:s4.k1	Lea sagt, niemand wisse die Antwort.
 s	_course:s4.k1	Lea schreibt, dass sie mich am Bahnhof abholen werde.
 s	_course:s4.k1	Lea schreibt, sie komme erst am Montag zurück.
@@ -11850,7 +11848,6 @@ s	_sheet:cx.aw	Wann kommst du?
 s	_sheet:cx.aw	Wenn ich morgen Zeit habe, rufe ich dich an.
 s	_sheet:cx.bus1	Am Automaten dort.
 s	_sheet:cx.bus1	Der Zug fährt um acht ab.
-s	_sheet:cx.bus1	Every ten minutes: Das Tram kommt alle zehn Minuten.
 s	_sheet:cx.bus2	Im Spital.
 s	_sheet:cx.bus2	Sie ist Österreicherin.
 s	_sheet:cx.bus2	Tom ist Student.
@@ -11894,7 +11891,7 @@ s	_sheet:cx.cond1	Wenn es keinen Schnee gäbe, könnten wir nicht Ski fahren.
 s	_sheet:cx.cond1	Wenn es morgen schön ist, gehen wir an den See.
 s	_sheet:cx.cond1	Wenn ich Zeit hätte, …
 s	_sheet:cx.cond1	Wenn ich ein Auto hätte, würde ich dich abholen.
-s	_sheet:cx.cond1	Wenn ich reich wäre, würde ich eine Weltreise.
+s	_sheet:cx.cond1	Wenn ich reich wäre, würde ich eine Weltreise machen.
 s	_sheet:cx.cond2	Es wäre schön, wenn du mich besuchen würdest.
 s	_sheet:cx.cond2	Hätte ich doch Zeit!
 s	_sheet:cx.cond2	Hätte ich doch mehr Geld!
@@ -12125,7 +12122,7 @@ s	_sheet:cx.neg2a	Ich höre nichts.
 s	_sheet:cx.neg2a	Ich war noch nie in Rom.
 s	_sheet:cx.neg2a	Ist jemand da? Nein, niemand.
 s	_sheet:cx.neg2a	Niemand weiß es.
-s	_sheet:cx.neg2a	Sie ist nie pünktlich immer zu spät!
+s	_sheet:cx.neg2a	Sie ist nie pünktlich — immer zu spät!
 s	_sheet:cx.neg2a	Warst du schon mal in Paris? Nein, noch nie.
 s	_sheet:cx.neg2a	Was hast du gekauft? Nichts.
 s	_sheet:cx.neg2a	immer ↔ nie
@@ -12151,10 +12148,10 @@ s	_sheet:cx.num2	Im Juli fahren wir weg.
 s	_sheet:cx.num2	Viertel vor sieben
 s	_sheet:cx.num2	am ersten August
 s	_sheet:cx.num2	halb neun
+s	_sheet:cx.part	Du bist ja schon da!
 s	_sheet:cx.part	Du weißt ja, dass ich kein Auto habe.
 s	_sheet:cx.part	Ich habe es dir doch gesagt!
 s	_sheet:cx.part	Kannst du mal kurz warten?
-s	_sheet:cx.part	Surprised: Du bist ja schon da!
 s	_sheet:cx.pfx	Der Lehrer hat die Frage zweimal wiederholt.
 s	_sheet:cx.pfx	Er hat das Schild umgefahren.
 s	_sheet:cx.pfx	Hast du den Brief schon übersetzt?
@@ -12491,18 +12488,18 @@ s	_sheet:fu2	Sie wird wohl noch arbeiten.
 s	_sheet:fu2	Sie wird wohl noch im Büro sein.
 s	_sheet:im1	Komm doch mit!
 s	_sheet:im1	Sprechen Sie bitte langsamer!
-s	_sheet:im1	Warten sie bitte!
+s	_sheet:im1	Warten Sie bitte!
 s	_sheet:im1	Wartet auf mich!
 s	_sheet:im1	fahr!
 s	_sheet:im1	komm!
 s	_sheet:im1	macht!
 s	_sheet:im1	warte!
 s	_sheet:im1	wartet!
-s	_sheet:im2	Haben sie Geduld!
+s	_sheet:im2	Haben Sie Geduld!
 s	_sheet:im2	Lies mal den Text!
 s	_sheet:im2	Nimm dir ein Stück Kuchen!
 s	_sheet:im2	Sei nicht traurig!
-s	_sheet:im2	Seien sie!
+s	_sheet:im2	Seien Sie!
 s	_sheet:im2	gib!
 s	_sheet:im2	hab!
 s	_sheet:im2	habt!

@@ -504,6 +504,24 @@ function cxSayClean(s) {
     .replace(/[«»„“”]/g, "").replace(/\([^()]*\)/g, " ").replace(/\s+([.,!?;:])/g, "$1").replace(/\s+/g, " ").trim();
 }
 const cxSaySentence = s => /^[A-ZÄÖÜ]/.test(s) && /[.!?]$/.test(s) && s.split(" ").length > 1;
+// The German parts of a prompt said together: a space after a full stop,
+// ! or ? before a capital ("Wer ist das? Das ist …"); otherwise the dash
+// the prompt had ("Die Suppe ist zu heiß — ich esse sie später.").
+const cxSayJoin = parts => parts.reduce((acc, p) => !acc ? p : acc + (/[.!?]$/.test(acc) && /^[A-ZÄÖÜ0-9]/.test(p) ? " " : " — ") + p, "");
+// A noun the decks know, with its capital ("schule" → "Schule"), else "".
+let _cxNouns = null;
+function cxDeckNoun(w) {
+  if (!_cxNouns) {
+    _cxNouns = new Map();
+    try {
+      for (const g of ALL_GROUPS) for (const d of g.decks) for (const x of d.words || []) {
+        const m = String(x.de || "").match(/^(?:der|die|das)\s+([A-ZÄÖÜ][a-zäöüß]+)$/);
+        if (m) _cxNouns.set(m[1].toLowerCase(), m[1]);
+      }
+    } catch (e) {}
+  }
+  return _cxNouns.get(String(w || "").toLowerCase()) || "";
+}
 // A template with one ___ and the answer that fills it → the sentence, or "".
 function cxSayFill(q, ans) {
   ans = cxSayClean(ans);
@@ -527,12 +545,12 @@ function cxSayFill(q, ans) {
   // The gap stands alone after its cue ("mit — ein, alt, Freund: ___",
   // "Den Bus nehme ich nicht. — the object: ___"): the German sentence
   // beside it is said, else the answer alone (mit einem alten Freund).
-  if (gp && /^([^:]*:\s*)?___$/.test(gp.trim())) { const full = others.filter(cxSaySentence); return full.length ? full.join(" ") : ans; }
+  if (gp && /^([^:]*:\s*)?___$/.test(gp.trim())) { const full = others.filter(cxSaySentence); return full.length ? cxSayJoin(full) : ans; }
   // The gap sits in English ("Every Sunday we call grandma. ___"): only an
   // answer that is a sentence of its own is said.
   // (a gap inside a word — "Z___t (time)" — is judged by the word filled in: "Z t" alone reads as English)
   const inWord = gp && /[A-Za-zÄÖÜäöüß]___|___[A-Za-zÄÖÜäöüß]/.test(gp);
-  if (!gp || cxEnglish(inWord ? gp.replace("___", ans) : gp.replace("___", " "))) return others.length ? others.join(" ") : cxSaySentence(ans) ? ans : "";
+  if (!gp || cxEnglish(inWord ? gp.replace("___", ans) : gp.replace("___", " "))) return others.length ? cxSayJoin(others) : cxSaySentence(ans) ? ans : "";
   const [p0, p1] = gp.split("___");
   // The answer may already hold the words around the gap ("Ich weiß, dass ___" + the whole sentence).
   const tk = x => x.toLowerCase().replace(/[.,!?;:]/g, " ").split(/\s+/).filter(Boolean);
@@ -540,9 +558,13 @@ function cxSayFill(q, ans) {
   const whole = P0.length + P1.length > 0 && A.length > P0.length + P1.length
     && P0.every((x, i) => A[i] === x) && P1.every((x, i) => A[A.length - P1.length + i] === x);
   let s = (whole ? ans : p0 + ans + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
+  // (an answer that opens a new sentence after . ! ? takes the capital: "Chef? Kaum zu glauben!")
+  if (!whole && /[.!?]\s*$/.test(p0) && /^[a-zäöü]/.test(ans)) s = (p0 + ans.charAt(0).toUpperCase() + ans.slice(1) + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
   // A gap that opens a sentence: its first word takes the capital (am → Am Wochenende …).
   if (!p0.trim() && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1))) s = s.charAt(0).toUpperCase() + s.slice(1);
-  return parts.map(p => p === gp ? s : p).join(" ");
+  // (a noun built from its letters keeps its capital: ___ule + sch → Schule)
+  else if (!p0.trim() && /^[a-zäöü]+$/.test(s) && cxDeckNoun(s)) s = cxDeckNoun(s);
+  return cxSayJoin(parts.map(p => p === gp ? s : p));
 }
 // What the course says once an item is answered: the whole sentence of
 // `ans` (an accepted answer — default the first). Kinds: write / open say
@@ -648,6 +670,8 @@ function cxQuizSayText(Q) {
   const end = (String(Q.q || "").trim().match(/[.?!]$/) || ["."])[0];
   let s = Q.k === "order" ? cxSayClean(right).replace(/([^.?!])$/, "$1" + end) : cxSayFill(Q.q, right);
   s = s.replace(CX_SAY_LABEL, "");
+  // (an English label before the German — "Surprised: Du bist ja …" — is never said)
+  s = s.replace(/^([^:]{1,40}):\s+(?=[A-ZÄÖÜ])/, (m, l) => cxEnglish(l) || !cxGermanish(l.toLowerCase()) ? "" : m);
   if (/^[a-zäöü]/.test(s) && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1)) && Q.k !== "order") s = s.charAt(0).toUpperCase() + s.slice(1);
   // (an English option — "he works and he is working — both", "mixed" — says nothing)
   return s.replace(/[^A-Za-zÄÖÜäöüß]/g, "").length < 2 || !cxGermanish(s) ? "" : s;
