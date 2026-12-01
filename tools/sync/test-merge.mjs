@@ -275,4 +275,19 @@ ok(m.path.sessionLen === "long" && m.quests.tokens === 1, "nothing new in the cl
   ok(!("voiceLog" in m), "mergeStates: no log on either side — none made up");
 }
 
+// ── 🧊 the freezes' ledger (quests.js fzLedger): per entry, the higher —
+// two devices' chests both count, a day spent on both is spent once, a
+// freeze given back on one stays given back, whoever saved last ──
+{
+  const fz = (got, sp, rf, cut = 0) => ({ got, sp, rf, br: {}, cut });
+  const sh = { savedAt: 1, quests: quests("2026-11-30", 5, { fz: fz({ legacy: 2 }, { "2026-11-25": 1 }, {}) }), words: {} };
+  const ph = C(sh); ph.savedAt = 3; ph.quests.fz = fz({ legacy: 2, c1: 1 }, { "2026-11-25": 1, "2026-11-28": 1 }, {});
+  const lp = C(sh); lp.savedAt = 4; lp.quests.fz = fz({ legacy: 2, c2: 1 }, { "2026-11-25": 1, "2026-11-28": 1 }, { "2026-11-28": 1 }, 1);
+  for (const [l, c] of [[ph, lp], [lp, ph]]) {
+    const z = merge(l, c, { base: ctx.syncScalarsOf(sh) }).quests.fz;
+    ok(J(Object.keys(z.got).sort()) === J(["c1", "c2", "legacy"]) && z.got.legacy === 2, "ledger: both devices' freezes received", J(z.got));
+    ok(z.sp["2026-11-28"] === 1 && z.rf["2026-11-28"] === 1 && z.sp["2026-11-25"] === 1, "ledger: a day spent on both, once; given back on one, given back", J([z.sp, z.rf]));
+    ok(z.cut === 1, "ledger: the cut, the higher", z.cut);
+  }
+}
 console.log(`merge: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

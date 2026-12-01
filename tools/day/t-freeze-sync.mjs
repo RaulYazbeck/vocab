@@ -16,7 +16,7 @@ const r = await page.evaluate(() => {
   const T = todayISO(), D = n => addDays(T, n);
   const C = o => JSON.parse(JSON.stringify(o));
   const quests = (day, okN, extra) => Object.assign(C(S.quests), { day, m: Object.assign(freshQuestCounters(), { ok: okN }), dayDone: false,
-    qdays: [], kept: [], frozen: [], refunded: [], freezes: 1 }, extra);
+    qdays: [], kept: [], frozen: [], refunded: [], freezes: 1, fz: undefined }, extra);
   const streakDays = [D(-6), D(-5), D(-4), D(-3), D(-2)];
   // the state both devices last shared: two days ago, one freeze
   const base = C(S); base.quests = quests(D(-2), 120, { kept: streakDays.slice() });
@@ -36,13 +36,21 @@ const r = await page.evaluate(() => {
   const again = mergeStates(C(shared), C(S), { base: syncScalarsOf(shared), localWins: false });
   S = again; migrate(); questEnsureToday();
   const twice = { freezes: S.quests.freezes, frozen: S.quests.frozen.slice() };
-  // a day really missed keeps its freeze
-  S.quests.frozen = [D(-8)]; S.quests.freezes = 0; questEnsureToday();
+  // a day really missed keeps its freeze (spent on it, the way a rollover does)
+  fzLedger().sp[D(-8)] = 1; questEnsureToday();
   const missed = { freezes: S.quests.freezes, frozen: S.quests.frozen.slice() };
-  // a refund never takes the freezes past the cap
-  S.quests.freezes = FREEZE_CAP; S.quests.frozen = [D(-3)]; S.quests.refunded = []; questEnsureToday();
+  // a chest on each device before they sync, from 1: both freezes count;
+  // and never past the cap
+  fzReceive();
+  const one = C(S);
+  const p1 = C(one); S = p1; migrate(); fzReceive(); const p1s = C(S);
+  const p2 = C(one); S = p2; migrate(); fzReceive(); const p2s = C(S);
+  S = mergeStates(p1s, p2s, { base: syncScalarsOf(one), localWins: false }); migrate(); questEnsureToday();
+  const two = S.quests.freezes;
+    S = mergeStates(p1s, C(p2s), { base: syncScalarsOf(one) }); migrate(); fzLedger().got.extra = 1; questEnsureToday();
   const capped = S.quests.freezes;
-  return { T, y: D(-1), before, after, twice, missed, capped, cap: FREEZE_CAP };
+  const chests = { one: one.quests.freezes, two };
+  return { T, y: D(-1), m8: D(-8), before, after, twice, missed, capped, chests, cap: FREEZE_CAP };
 });
 
 ok(r.before.freezes === 0 && r.before.frozen.includes(r.y) && r.before.ok === 43, "merged: the phone's day, the laptop's spent freeze on a kept day (the bug's state)", r.before);
@@ -50,9 +58,35 @@ ok(r.after.freezes === 1 && !r.after.frozen.includes(r.y) && r.after.refunded.in
 ok(r.after.streak >= 6, "the streak still runs through yesterday (it was kept)", r.after.streak);
 ok(r.after.log.includes(r.y), "the refund is in the usage log", r.after.log);
 ok(r.twice.freezes === 1, "a sync bringing the frozen day back doesn't pay it twice", r.twice);
-ok(r.missed.freezes === 0 && r.missed.frozen.length === 1, "a freeze on a day nobody studied stays spent", r.missed);
+ok(r.missed.freezes === 0 && r.missed.frozen.includes(r.m8), "a freeze on a day nobody studied stays spent", r.missed);
+ok(r.chests.one === 1 && r.chests.two === 2, "a chest on each device before they sync: both freezes count", r.chests);
 ok(r.capped === r.cap, "never past the cap", r.capped);
 ok(!errors.length, "no errors", errors.slice(0, 3));
+// ── the freeze lost on 2026-11-30, given back once (quests.js questFreezeGift) ──
+const g = await page.evaluate(() => {
+  const C = o => JSON.parse(JSON.stringify(o));
+  const mine = (frozen, extra = {}) => { const st = C(S); st.loginDates = ["2026-09-27", "2026-11-30"];
+    st.quests = Object.assign(C(S.quests), { fz: undefined, freezes: 0, frozen, refunded: [],
+      kept: ["2026-11-24", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"] }, extra); return st; };
+  const run = st => { S = st; migrate(); questEnsureToday(); return { f: S.quests.freezes, frozen: S.quests.frozen.slice() }; };
+  // the waste is still on the books (29th frozen and kept): it comes back — once, not twice
+  const a = run(mine(["2026-11-25", "2026-11-29"]));
+  // it isn't (the freeze count alone went down): the gift
+  const b = run(mine(["2026-11-25"]));
+  const bAgain = run(C(S));
+  // the gift on both devices before they sync: still one
+  const base = mine(["2026-11-25"]);
+  const p = run(C(base)) && C(S), l = run(C(base)) && C(S);
+  S = mergeStates(p, l, { base: syncScalarsOf(base) }); migrate(); questEnsureToday();
+  const both = S.quests.freezes;
+  // someone else (no 2026-09-27), or the French app: nothing
+  const other = run(Object.assign(mine(["2026-11-25"]), { loginDates: ["2026-11-30"] }));
+  return { a, b, bAgain, both, other };
+});
+ok(g.a.f === 1 && !g.a.frozen.includes("2026-11-29") && g.a.frozen.includes("2026-11-25"), "lost freeze: the 29th's waste comes back (and only that)", g.a);
+ok(g.b.f === 1 && g.bAgain.f === 1, "lost freeze, nothing on the books: given back once", [g.b, g.bAgain]);
+ok(g.both === 1, "…on two devices before they sync: still one", g.both);
+ok(g.other.f === 0, "…and only for this learner", g.other);
 await browser.close();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

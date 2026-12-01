@@ -15,7 +15,9 @@
 //   • Counters that add up (XP, total correct, game plays, gold) — the
 //     gains of both devices since their last common sync are added
 //     (base + mine + theirs). Without a known common base, the higher.
-//   • Bests, levels, stars, unlocks — the higher.
+//   • Bests, levels, stars, unlocks — the higher. 🧊 Freezes too: their
+//     ledger (freezes received, days spent and given back — quests.js
+//     fzLedger), per entry; how many you hold is worked out from it.
 //   • Earned collections (badges, login/goal days, owned cosmetics) and
 //     the streak's days (all-quests, kept and frozen days) — the union.
 //   • Day counters (today's drill/game/timer count) — the later day's;
@@ -54,11 +56,15 @@ const SYNC_ADD_PATHS = [
 const SYNC_MAX_PATHS = [
   "bestCombo", "bestDayCorrect", "bestTimerSecondsLeft",
   "games.bestGenderStreak", "games.collect.g", "games.collect.p",
+  "quests.fz.cut",
 ];
 // Per-key "higher wins" maps.
 const SYNC_MAX_MAPS = [
   "unlocked", "achLevels", "ach", "games.best", "games.stars", "games.rank", "games.twistBest",
   "games.plays", "games.lastPlayed", "games.rankStars", "games.rankBest", "games.bestiary",
+  // 🧊 the freezes' ledger (quests.js fzLedger): freezes received, and per
+  // day spent / given back — the count is worked out from them
+  "quests.fz.got", "quests.fz.sp", "quests.fz.rf", "quests.fz.br",
 ];
 // Sets (arrays of unique values) — union.
 const SYNC_SET_PATHS = [
