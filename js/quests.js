@@ -107,7 +107,7 @@ function freshQuestCounters() {
 function questEnsureToday() {
   migrateQuests();
   questRestoreDays();
-  questRefundWasted();
+  questFreezeSync();
   questFreezeGift();
   const Q = S.quests, today = todayISO();
   if (Q.day === today && Q.list.length) { questSwapUnusedAnki(); questSwapForSpeak(); questSwapRetired(); questMarkKept(); return false; }
@@ -144,170 +144,103 @@ function questCloseDay(prevDay, today) {
   Q.prevOk = gap === 1 ? (Q.m.ok || 0) : 0;
   Q.history.push({ day: prevDay, tpls: Q.list.map(q => q.tpl) });
   if (Q.history.length > 21) Q.history = Q.history.slice(-21);
-  // Streak freezes: missed days since the last counted day are covered
-  // while freezes last (only when there is a streak to protect). A kept
-  // day (see questMarkKept) needs no freeze.
-  questFreezeSync();
-  const counted = d => Q.qdays.includes(d) || Q.kept.includes(d) || Q.frozen.includes(d);
-  if (questStreak(prevDay) > 0) {
-    for (let d = prevDay; d < today; d = addDays(d, 1)) {
-      if (counted(d)) continue;
-      if (Q.freezes > 0) {
-        const z = fzLedger();
-        z.sp[d] = (z.rf[d] || 0) + 1; // (a day given back before is spent again)
-        Q.freezes--; Q.frozen.push(d); logEvent("freeze_used", { d });
-      }
-      else {
-        // out of freezes: the days left uncovered are noted — if a freeze
-        // spent before them comes back, they get it (fzCatchUp)
-        for (let e = d; e < today; e = addDays(e, 1)) if (!counted(e)) fzLedger().br[e] = 1;
-        break;
-      }
-    }
-  }
-  if (Q.kept.length > 60) Q.kept = Q.kept.slice(-60);
+  // Streak freezes: missed days are covered while freezes last, worked
+  // out again from the ledger (questFreezeSync).
+  questFreezeSync(); // (kept days are never trimmed: the ledger replays from them)
 }
 
 // ── 🧊 FREEZES: THE LEDGER ────────────────────
-// How many freezes you hold is worked out from records that two devices
-// can't lose when they sync (sync-merge.js: per entry, the higher):
-//   got  one entry per freeze received (a chest's has its own key), so
-//        two devices' chests add up and one chest never counts twice
-//   sp   per day, how many times a freeze was spent on it
-//   rf   per day, how many of those were given back: a day is covered
-//        while sp > rf — two devices spending on the same day spend once
-//   cut  freezes that went past the cap (two devices' chests at once)
-//   br   days a rollover found uncovered with no freeze left
-// Q.freezes and Q.frozen are kept in step with it (questFreezeSync).
-// It used to be the number itself, from whichever device saved last: a
-// freeze spent on one device and one spent or earned on the other before
-// they synced came out as one change, and a device opening on an old copy
-// spent a freeze on a day the other had studied (2026-11-30).
-// The first time: everything held so far = the freezes left + the days
-// already covered, each of those days spent once.
-const FZ_GIFT = "gift-2026-11-30", FZ_GIFT_DAYS = ["2026-11-20", "2026-11-30"];
+// Which missed days a freeze covers, and how many you hold, are worked out
+// by replaying the days in order — the way one device that saw everything
+// would have spent them: a day nobody studied (not all quests, not kept)
+// takes a freeze while the streak runs up to it and one is left; with
+// none left the streak breaks, and later missed days stay uncovered until
+// a studied day starts it again. The replay starts from facts two devices
+// can't lose when they sync (sync-merge.js: per entry):
+//   mig  "m:<day>" → the freezes held when the ledger began on a device
+//        (the earliest counts)
+//   got  one entry per freeze received → the day it came (a chest's has
+//        its own key: two devices' chests both count, one never twice)
+// and the studied days (qdays, kept — synced as the union, never trimmed).
+// A ledger begun under a wrong clock (a day ahead of today) replays
+// nothing until today reaches it.
+// It used to be the number itself, from whichever device saved last, with
+// freezes spent at each rollover from that device's copy: a device opening
+// on an old copy spent a freeze on a day another device had studied
+// (2026-11-30), and a freeze spent or received on one device before the
+// other's synced was lost. Days before the ledger began keep their freezes
+// as they were.
+const FZ_GIFT = "gift-2026-11-30";
 function fzLedger() {
   const Q = S.quests;
-  if (!Q.fz || typeof Q.fz !== "object") {
-    const days = [...new Set((Q.frozen || []).filter(d => typeof d === "string"))];
-    Q.fz = { got: { legacy: (Q.freezes || 0) + days.length }, sp: {}, rf: {}, br: {}, cut: 0 };
-    days.forEach(d => { Q.fz.sp[d] = 1; });
-  }
-  const z = Q.fz;
-  ["got", "sp", "rf", "br"].forEach(k => { if (!z[k] || typeof z[k] !== "object") z[k] = {}; });
-  if (!(z.cut >= 0)) z.cut = 0;
-  return z;
+  if (!Q.fz || typeof Q.fz !== "object" || !Q.fz.mig || typeof Q.fz.mig !== "object" || !Object.keys(Q.fz.mig).some(k => k.startsWith("m:")))
+    Q.fz = { mig: { ["m:" + todayISO()]: Math.min(FREEZE_CAP, Math.max(0, Q.freezes || 0)) }, got: {} };
+  if (!Q.fz.got || typeof Q.fz.got !== "object") Q.fz.got = {};
+  return Q.fz;
 }
-function fzSpent(d) { const z = fzLedger(); return (z.sp[d] || 0) > (z.rf[d] || 0); }
-function fzHeld() {
-  const z = fzLedger();
-  let n = 0;
-  Object.entries(z.got).forEach(([k, v]) => { if (k !== FZ_GIFT && v > 0) n += v; });
-  // the freeze lost on 2026-11-30, given back by hand — unless the ledger
-  // already gave one back for those days by itself
-  if (z.got[FZ_GIFT] > 0 && !Object.keys(z.rf).some(d => d >= FZ_GIFT_DAYS[0] && d <= FZ_GIFT_DAYS[1])) n++;
-  return n - Object.keys(z.sp).filter(fzSpent).length - z.cut;
+// Replay: { covered: days a freeze covers, held: freezes held now, start }.
+function fzReplay() {
+  const today = todayISO();
+  const Q = S.quests, z = fzLedger();
+  const from = Object.keys(z.mig).filter(k => /^m:\d{4}-\d\d-\d\d$/.test(k) && z.mig[k] >= 0).sort()[0];
+  const start = from.slice(2) < today ? from.slice(2) : today;
+  const counted = new Set([...(Q.qdays || []), ...(Q.kept || [])]);
+  const before = new Set((Q.frozen || []).filter(d => typeof d === "string" && d < start)); // (as they were)
+  const came = {};
+  // (received before the ledger began — the 2026-11-30 freeze: at its start)
+  Object.values(z.got).forEach(d => { if (typeof d !== "string") return; const k = d < start ? start : d; came[k] = (came[k] || 0) + 1; });
+  let held = Math.min(FREEZE_CAP, z.mig[from]), alive = counted.has(addDays(start, -1)) || before.has(addDays(start, -1));
+  const covered = [];
+  for (let d = start; d < today; d = addDays(d, 1)) {
+    held = Math.min(FREEZE_CAP, held + (came[d] || 0));
+    if (counted.has(d)) { alive = true; continue; }
+    if (alive && held > 0) { held--; covered.push(d); continue; }
+    alive = false;
+  }
+  Object.keys(came).forEach(d => { if (d >= today) held = Math.min(FREEZE_CAP, held + came[d]); });
+  return { covered, held, start, before };
+}
+// Q.freezes and Q.frozen from the replay; a freeze newly spent or given
+// back goes in the usage log.
+function questFreezeSync() {
+  const Q = S.quests;
+  if (!Q || typeof Q !== "object") return;
+  const z = fzLedger(), r = fzReplay(), old = new Set(Q.frozen || []), now = new Set([...r.before, ...r.covered]);
+  r.covered.forEach(d => { if (!old.has(d)) logEvent("freeze_used", { d }); });
+  const back = [...old].filter(d => typeof d === "string" && d >= r.start && !now.has(d));
+  back.forEach(d => logEvent("freeze_refund", { d }));
+  if (back.length) Q.refunded = [...new Set([...(Array.isArray(Q.refunded) ? Q.refunded : []), ...back])].sort().slice(-60);
+  Q.frozen = [...now].sort();
+  Q.freezes = r.held;
 }
 // A freeze received (a chest): false when the freezes are full.
 function fzReceive() {
   questFreezeSync();
   if (S.quests.freezes >= FREEZE_CAP) return false;
-  fzLedger().got["c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)] = 1;
+  fzLedger().got["c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)] = todayISO();
   questFreezeSync();
   return true;
-}
-function fzGiveBack(d, why) {
-  const Q = S.quests, z = fzLedger();
-  if (!fzSpent(d)) return false;
-  z.rf[d] = z.sp[d];
-  Q.frozen = Q.frozen.filter(x => x !== d);
-  if (!Array.isArray(Q.refunded)) Q.refunded = [];
-  Q.refunded = [...new Set([...Q.refunded, d])].sort().slice(-60);
-  logEvent("freeze_refund", why ? { d, why } : { d });
-  return true;
-}
-// Q.freezes and Q.frozen from the ledger. More spent than held (two
-// devices, offline, each spent the last one on a different day): a day
-// that counts anyway gives its freeze back first, then the latest day — the streak breaks there, as it would
-// have on one device. Past the cap: the extra is cut.
-function questFreezeSync() {
-  const Q = S.quests, z = fzLedger();
-  let n = fzHeld();
-  if (n < 0) {
-    // (a day that counts anyway first — it never needed one — then the latest)
-    const counted = new Set([...(Q.qdays || []), ...(Q.kept || [])]);
-    Object.keys(z.sp).filter(fzSpent).sort().reverse().sort((a, b) => counted.has(b) - counted.has(a))
-      .slice(0, -n).forEach(d => fzGiveBack(d, counted.has(d) ? "counted" : "over"));
-    n = fzHeld();
-  }
-  if (n > FREEZE_CAP) { z.cut += n - FREEZE_CAP; n = FREEZE_CAP; }
-  Q.freezes = Math.max(0, n);
-  // the days covered: those the ledger has spent, and any covered before
-  // it began that a sync or the log brings back (never charged)
-  const covered = new Set((Q.frozen || []).filter(d => typeof d === "string" && !(d in z.sp)));
-  Object.keys(z.sp).filter(fzSpent).forEach(d => covered.add(d));
-  Q.frozen = [...covered].sort();
 }
 // The clock turned back to `today` (a time-zone change — config.js, THE
 // STUDY DAY): a 🧊 freeze spent on a day that isn't over yet — today, or
-// a later day — comes back. Once: a copy of the old frozen list a sync
-// brings back doesn't pay it twice (the ledger has it given back).
+// a later day — comes back (the replay only covers days before today).
 function questBackTo(today) {
   const Q = S.quests;
   if (!Q || !Array.isArray(Q.frozen)) return 0;
+  const n = Q.frozen.filter(d => d >= today).length;
   questFreezeSync();
-  const back = Object.keys(fzLedger().sp).filter(d => d >= today && fzSpent(d));
-  back.forEach(d => fzGiveBack(d));
-  questFreezeSync();
-  return back.length;
-}
-// A 🧊 freeze spent on a day that counts anyway (all quests done, or
-// kept) was never needed: it comes back. That happens when a device opens
-// on an old copy: it rolls the day over before the cloud's copy arrives
-// and sees a day another device studied as missed. Days in the last 30.
-function questRefundWasted() {
-  const Q = S.quests;
-  if (!Q || !Array.isArray(Q.frozen)) return 0;
-  questFreezeSync();
-  const from = addDays(todayISO(), -30);
-  const counted = new Set([...(Q.qdays || []), ...(Q.kept || [])]);
-  const wasted = Object.keys(fzLedger().sp).filter(d => d >= from && counted.has(d) && fzSpent(d));
-  wasted.forEach(d => fzGiveBack(d, "counted"));
-  questFreezeSync();
-  fzCatchUp();
-  return wasted.length;
-}
-// A stale copy that spent its last freeze on a day studied elsewhere
-// then found a day nobody studied and had none left: the streak broke
-// there. Once that wasted freeze is back, the days after it the rollover
-// left uncovered get it, in order, while the streak runs up to them.
-function fzCatchUp() {
-  const Q = S.quests, z = fzLedger(), today = todayISO(), from = addDays(today, -30);
-  const countedNow = new Set([...(Q.qdays || []), ...(Q.kept || [])]);
-  const wasted = Object.keys(z.rf).filter(w => z.rf[w] > 0 && countedNow.has(w)).sort();
-  if (!wasted.length) return 0;
-  let n = 0;
-  Object.keys(z.br).filter(d => d >= from && d < today && d > wasted[0]).sort().forEach(d => {
-    const days = questStreakDays();
-    if (days.has(d) || Q.freezes <= 0 || !days.has(addDays(d, -1))) return;
-    z.sp[d] = (z.rf[d] || 0) + 1;
-    Q.freezes--; Q.frozen.push(d); n++;
-    logEvent("freeze_used", { d, why: "catchup" });
-  });
-  if (n) questFreezeSync();
-  return n;
+  return n - Q.frozen.filter(d => d >= today).length;
 }
 // The freeze a stale laptop spent on 2026-11-30 (the phone had studied
-// the day before), given back once, on this learner's German app only.
-// The same entry on every device, so it can't be given twice; and it
-// counts only if the ledger hasn't given one back for those days already.
+// the day before), given back once, on this learner's German app only:
+// the same entry on every device, so it can't be given twice.
 function questFreezeGift() {
   if (typeof IS_FRENCH_APP !== "undefined" && IS_FRENCH_APP) return;
   const Q = S.quests, z = fzLedger();
   if (z.got[FZ_GIFT] || todayISO() > "2027-01-31") return;
   if (!(S.loginDates || []).includes("2026-09-27")) return;
   if (![...(Q.kept || []), ...(Q.qdays || [])].includes("2026-11-30")) return;
-  z.got[FZ_GIFT] = 1;
+  z.got[FZ_GIFT] = "2026-11-30";
   logEvent("freeze_gift", { d: "2026-11-30" });
   questFreezeSync();
 }
@@ -1095,7 +1028,7 @@ function questDayComplete() {
   Q.dayDone = true;
   const today = todayISO();
   if (!Q.qdays.includes(today)) Q.qdays.push(today);
-  if (Q.qdays.length > 400) Q.qdays = Q.qdays.slice(-400);
+  // (never trimmed: the 🧊 freezes' ledger replays from the studied days)
   if (!S.goalDates) S.goalDates = [];
   if (!S.goalDates.includes(today)) S.goalDates.push(today);
   const early = Q.list.some(q => q.tpl === "d_earlycore" && q.done);

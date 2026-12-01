@@ -10,6 +10,7 @@
 // day both counted and frozen, both devices alike.
 //   node t-freeze-fuzz.mjs              SEED=7 RUNS=200 node t-freeze-fuzz.mjs
 //   EARN=1 …  a chest may also hand out a freeze on a device
+//   LONG=1 …  130–170 days
 // Needs playwright-core: `npm install` once in tools/audio/tests.
 import fs from "node:fs";
 import path from "node:path";
@@ -21,7 +22,7 @@ const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
 const PORT = +(process.env.PORT || 8782);
 const BASE = `http://127.0.0.1:${PORT}`;
-const RUNS = +(process.env.RUNS || 60), SEED0 = +(process.env.SEED || 1), EARN = process.env.EARN === "1";
+const RUNS = +(process.env.RUNS || 60), SEED0 = +(process.env.SEED || 1), EARN = process.env.EARN === "1", LONG = process.env.LONG === "1";
 const server = await serveRepo(PORT);
 function chrome() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
@@ -70,7 +71,8 @@ const study = d => d.ev(() => {
   if (!Q.kept.includes(t) && !Q.qdays.includes(t)) { Q.kept.push(t); logEvent("day_kept", { d: t }); }
   S.savedAt = Date.now(); saveLocalOnly();
 });
-const earn = d => d.ev(() => { const Q = S.quests; Q.freezes = Math.min(FREEZE_CAP, Q.freezes + 1); S.savedAt = Date.now(); saveLocalOnly(); });
+// a chest with a freeze in it (false: the freezes were full, it went to XP)
+const earn = d => d.ev(() => { const got = fzReceive(); S.savedAt = Date.now(); saveLocalOnly(); return got; });
 // Sync the way sync.js does: the cloud changed since this device last
 // saw it → merge (3-way, against the last shared copy), roll the day on
 // the merged copy, and that goes up; else this copy goes up.
@@ -106,7 +108,7 @@ let pass = 0, fail = 0;
 const bad = [];
 for (let run = 0; run < RUNS; run++) {
   const seed = SEED0 + run, R = rng(seed * 7919);
-  const f0 = Math.floor(R() * 3), days = 12 + Math.floor(R() * 10);
+  const f0 = Math.floor(R() * 3), days = LONG ? 130 + Math.floor(R() * 40) : 12 + Math.floor(R() * 10);
   const streak = Array.from({ length: 5 }, (_, i) => addDays(START, i - 5));
   const state = await A.ev(([src, f0, streak, start]) => {
     eval(src + "\nwindow.vxTestProfile = vxTestProfile;");
@@ -129,7 +131,7 @@ for (let run = 0; run < RUNS; run++) {
       await open(d); log.push(`${day} ${d.name} open`);
       if (R() < p.online) { await sync(d, cloud); log.push(`${day} ${d.name} sync`); }
       if (R() < p.study) { await study(d); studied.add(day); log.push(`${day} ${d.name} study`); }
-      if (EARN && R() < 0.08) { await earn(d); earned[day] = (earned[day] || 0) + 1; log.push(`${day} ${d.name} +freeze`); }
+      if (EARN && R() < 0.08 && await earn(d)) { earned[day] = (earned[day] || 0) + 1; log.push(`${day} ${d.name} +freeze`); }
       if (R() < p.online) { await sync(d, cloud); log.push(`${day} ${d.name} sync`); }
     }
   }
@@ -151,6 +153,6 @@ for (let run = 0; run < RUNS; run++) {
   if (good) pass++; else { fail++; bad.push({ seed, f0, want, wantStreak, phone: a, laptop: b, errs: errs.slice(0, 2), log }); }
 }
 for (const b of bad.slice(0, 3)) console.log("  ✗ seed", b.seed, JSON.stringify({ ...b, log: undefined }), "\n    " + b.log.join("\n    "));
-console.log(`freeze fuzz (${RUNS} runs from seed ${SEED0}${EARN ? ", chests" : ""}): ${pass} passed, ${fail} failed` + (fail ? " — seeds " + bad.map(b => b.seed).join(",") : ""));
+console.log(`freeze fuzz (${RUNS} runs from seed ${SEED0}${EARN ? ", chests" : ""}${LONG ? ", long" : ""}): ${pass} passed, ${fail} failed` + (fail ? " — seeds " + bad.map(b => b.seed).join(",") : ""));
 await browser.close(); server.close();
 process.exit(fail ? 1 : 0);
