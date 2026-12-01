@@ -607,6 +607,29 @@ function cxGermanish(s) {
   const num = t => /^(ein|eins|zwei|drei|vier|fünf|sechs|sieben|sieb|acht|neun|zehn|elf|zwölf|zwan|dreißig|zig|hundert|tausend|und)+(s?te[nrms]?|ste[nrms]?)?$/.test(t);
   return !cxEnglish(s) && toks.filter(t => _cxDeWords.has(t) || num(t)).length * 2 >= toks.length;
 }
+// ── IN ENGLISH ──
+// Once a question is answered, its right sentence comes with its English
+// (js/course/en.js, CX_EN: the German exactly as cxSayText / cxQuizSayText
+// give it → its English). Shown under the German, never before the answer.
+// A verb form the track makes ("er geht") gets its verb's meaning instead.
+function cxEnOf(de) { return (de && typeof CX_EN !== "undefined" && CX_EN[de]) || ""; }
+function cxVerbEn(inf) {
+  const x = inf && typeof vxVerb === "function" ? vxVerb(inf) : null, m = x && typeof vxMeaningCue === "function" ? vxMeaningCue(x) : "";
+  return m ? `${x.inf} · ${m}` : "";
+}
+// An answered course item: the English of the answer it was checked
+// against, else of its first answer (the accepted answers mean the same).
+function cxItemEn(item, set, ans) {
+  if (item.gen) return cxVerbEn(item.inf);
+  return (ans != null && cxEnOf(cxSayText(item, set, ans))) || cxEnOf(cxSayText(item, set));
+}
+// An answered sheet-quiz question (grammar-ui.js).
+function cxQuizEn(Q) {
+  if (!Q) return "";
+  if (!Q.cx && Q.inf && Q.t && Q.p) return cxVerbEn(Q.inf);
+  return cxEnOf(cxQuizSayText(Q));
+}
+function cxEnHtml(en) { return en ? `<div class="tr-en" lang="en">${escapeHtml(en)}</div>` : ""; }
 // "Advice: An deiner Stelle …", "Plusquamperfekt: wir waren …": the label goes.
 const CX_SAY_LABEL = /^(advice|example|note|tip|answer|polite|formal|informal|spoken|written|präsens|präteritum|perfekt|plusquamperfekt|futur|imperativ|konjunktiv|passiv|nominativ|akkusativ|dativ|genitiv)\s*:\s+/i;
 // The sheet quiz (grammar-ui.js): the whole right sentence, or "".

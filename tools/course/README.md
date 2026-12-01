@@ -45,6 +45,8 @@ the 📖 Course / 🧩 Practise / 📚 By chapter / ✍️ Writing screens) and 
                                exercises (s4-k2p) · Futur II (s4-fu2) · sein … zu and -bar (s4-pvx) · prefixes both ways
                                (s4-prefix) · extended participle modifiers (s4-ext)
     js/course/writing.js       the writing themes (cxJournalThemes) and prompts (cxJournal)
+    js/course/en.js            the English of every answered sentence (CX_EN: the German as said → its English),
+                               shown quietly under the German once a drill or sheet-quiz question is answered
 
 Every lesson of plan.js is built since Session 9, and every one of the book's 445
 exercises is covered (mirrored, generated or skipped with a reason):
@@ -207,6 +209,9 @@ a later session that uploads its chapter.
     node validate.mjs                 # the format, rules ↔ sheets, coverage (every exercise has a status and a session,
                                       # every line of the book's contents a lesson), the checker on every
                                       # answer, tiles, diagnosis, engine forms, one name per global
+                                      # + every answered sentence has its English (js/course/en.js)
+    node en.mjs [--tsv out.tsv]       # the sentences still missing their English (a new item needs one)
+    node en.mjs --merge in.tsv        # add "German<TAB>English" lines to js/course/en.js (in course order)
     BOOK=<dir> node validate.mjs      # + none of our sentences of 5+ words is a sentence of the book (a short simple one is anyone's German) — the items,
                                       #   the sheets' examples and quizzes, and every whole sentence in
                                       #   their rules, tables and traps (<dir>: pdftotext -layout of the

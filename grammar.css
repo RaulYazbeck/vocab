@@ -435,6 +435,11 @@
 .cx-also, .cx-note, .cx-move { font-size:13px; color:var(--text-2); margin-top:6px; }
 .cx-heard { font-size:15px; color:var(--text); margin-top:8px; line-height:1.45; overflow-wrap:anywhere; }
 .cx-heard-lines > div { margin-top:4px; }
+/* the English of an answered sentence: a quiet line right under its German */
+.tr-en { font-size:14px; font-weight:400; font-style:normal; color:var(--text-2); line-height:1.4; margin-top:3px; overflow-wrap:anywhere; }
+.gs-qfb > .tr-en { margin-top:-2px; }
+.gs-qfb > .tr-en + .gs-qwhy { margin-top:6px; }
+.cx-heard-lines > .tr-en, .cx-miss-ans > .tr-en { margin-top:0; margin-bottom:2px; }
 .cx-move { color:var(--teal-hi); }
 .cx-plan { padding:11px 13px; border-radius:var(--r-sm); margin-bottom:14px; border:1px solid var(--border); background:rgba(255,255,255,0.04); font-size:13.5px; line-height:1.45; display:flex; flex-direction:column; gap:5px; }
 .cx-plan small { color:var(--text-3); font-size:12px; }
