@@ -15,7 +15,10 @@
 //   • Counters that add up (XP, total correct, game plays, gold) — the
 //     gains of both devices since their last common sync are added
 //     (base + mine + theirs). Without a known common base, the higher.
-//   • Bests, levels, stars, unlocks — the higher.
+//   • Bests, levels, stars, unlocks — the higher. 🧊 Freezes too: their
+//     ledger (where it starts, each freeze received — quests.js
+//     fzLedger), per entry; the days they cover and how many you hold
+//     are worked out from it and the studied days.
 //   • Earned collections (badges, login/goal days, owned cosmetics) and
 //     the streak's days (all-quests, kept and frozen days) — the union.
 //   • Day counters (today's drill/game/timer count) — the later day's;
@@ -59,6 +62,9 @@ const SYNC_MAX_PATHS = [
 const SYNC_MAX_MAPS = [
   "unlocked", "achLevels", "ach", "games.best", "games.stars", "games.rank", "games.twistBest",
   "games.plays", "games.lastPlayed", "games.rankStars", "games.rankBest", "games.bestiary",
+  // 🧊 the freezes' ledger (quests.js fzLedger): where the replay starts,
+  // and each freeze received — the count is worked out from them
+  "quests.fz.mig", "quests.fz.got",
 ];
 // Sets (arrays of unique values) — union.
 const SYNC_SET_PATHS = [
@@ -521,7 +527,7 @@ function mergeStates(local, cloud, opts = {}) {
     if (resetSide) { syncSet(out, p, syncClone(syncGet(resetSide, p))); return; }
     const all = [...new Set([...(Array.isArray(l) ? l : []), ...(Array.isArray(c) ? c : [])])];
     if (all.every(x => typeof x === "string")) all.sort();
-    syncSet(out, p, p === "quests.qdays" ? all.slice(-400) : all);
+    syncSet(out, p, all); // (studied days never trimmed: quests.js replays the 🧊 freezes from them)
   });
   if (local.lastLoginDate || cloud.lastLoginDate)
     out.lastLoginDate = [local.lastLoginDate || "", cloud.lastLoginDate || ""].sort().pop();

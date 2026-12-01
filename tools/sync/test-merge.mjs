@@ -275,4 +275,16 @@ ok(m.path.sessionLen === "long" && m.quests.tokens === 1, "nothing new in the cl
   ok(!("voiceLog" in m), "mergeStates: no log on either side — none made up");
 }
 
+// ── 🧊 the freezes' ledger (quests.js fzLedger): per entry — where the
+// replay starts on each device, and both devices' freezes received ──
+{
+  const sh = { savedAt: 1, quests: quests("2026-11-30", 5, { fz: { mig: { "m:2026-11-20": 1 }, got: {} } }), words: {} };
+  const ph = C(sh); ph.savedAt = 3; ph.quests.fz.got.c1 = "2026-11-28";
+  const lp = C(sh); lp.savedAt = 4; lp.quests.fz.got.c2 = "2026-11-29"; lp.quests.fz.mig["m:2026-11-29"] = 0;
+  for (const [l, c] of [[ph, lp], [lp, ph]]) {
+    const z = merge(l, c, { base: ctx.syncScalarsOf(sh) }).quests.fz;
+    ok(J(z.got) === J({ c1: "2026-11-28", c2: "2026-11-29" }) || J(z.got) === J({ c2: "2026-11-29", c1: "2026-11-28" }), "ledger: both devices' freezes received", J(z.got));
+    ok(z.mig["m:2026-11-20"] === 1 && z.mig["m:2026-11-29"] === 0, "ledger: both starts kept (the replay takes the earliest)", J(z.mig));
+  }
+}
 console.log(`merge: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
