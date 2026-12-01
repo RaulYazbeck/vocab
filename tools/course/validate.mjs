@@ -854,6 +854,17 @@ if (neg && neg.built) {
   ok(alt && C.cxItemEn(alt[1], alt[0], alt[1].a[1]) === C.cxItemEn(alt[1], alt[0]), "an alternative answer shows the item's English");
 }
 
+// ── a verb form slip names the form, not an unrelated rule ──
+{
+  const set = CX.sets["d13.3"], sec = C.cxSection(set.sec);
+  const r = C.cxCheck(set.items[0], "Du wohnt in Basel.", sec);
+  ok(!r.ok && r.verb && /wohnst/.test(r.msg), `du wohnt → the verb form is named («${r.msg}»)`);
+  const r2 = C.cxCheck(set.items[5], "Ihr bestellst eine Pizza.", sec);
+  ok(r2.verb && /bestellt/.test(r2.msg), `ihr bestellst → the verb, never an adjective ending («${r2.msg}»)`);
+  const r3 = C.cxCheck(set.items[0], "Dich wohnst in Basel.", sec);
+  ok(!r3.verb, "a wrong pronoun is still the pronoun's mistake");
+}
+
 // ── no book text ──
 // The rule: no book text in the repo — our sheets, sentences and stories
 // are our own. But the book doesn't own the German language: a simple,

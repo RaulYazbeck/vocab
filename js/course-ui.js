@@ -438,7 +438,9 @@ function cxShowAnswered() {
   // A miss: your answer with the fix marked (it holds the right answer),
   // why in one line, and the rule's name — a tap opens its sheet.
   // (no message for this mistake: the rule's first sentence — it says the rule on its own; the link opens the whole sheet)
-  const why = rule ? `<div class="cx-why">${gsMd(res.msg || cxFirstSentence(rule.text))}</div><button class="tc-link cx-see" onclick="gsPeek('${rule.sheet}')">📏 ${escapeHtml(rule.title)} ›</button>` : "";
+  // (a verb form slip: the form itself — the rule's sheet is about something else)
+  const why = res.verb && res.msg ? `<div class="cx-why">${gsMd(res.msg)}</div>`
+    : rule ? `<div class="cx-why">${gsMd(res.msg || cxFirstSentence(rule.text))}</div><button class="tc-link cx-see" onclick="gsPeek('${rule.sheet}')">📏 ${escapeHtml(rule.title)} ›</button>` : "";
   let html;
   // (the whole sentence to hear: a right answer shows it under ✓ Right, its English under it)
   const heard = cxHeardHtml(cur);

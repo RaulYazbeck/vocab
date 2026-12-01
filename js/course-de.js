@@ -724,9 +724,43 @@ function cxCheck(item, typed, sec) {
   const miss = cxMinus(A, T), extra = cxMinus(T, A);
   if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !CX_GRAMMAR_TOK.test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
   const d = cxDiagnose(item, T, A, sec, String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  // Only the verb form is off (du wohnt for du wohnst): say so — the item's
+  // rule is about something else (a pronoun, the word order) and was right.
+  // (a lesson's own diagnosis comes first: it names the rule behind the slip)
+  const v = d ? "" : cxVerbSlip(item, T, A);
   if (d) { res.rule = d.rule; res.msg = d.msg; if (d.hard) delete res.near; }
+  else if (v) { res.msg = v; res.verb = true; delete res.near; }
   if (!res.rule) res.rule = (item.r || [])[0] || null;
   return res;
+}
+// A miss whose only wrong words are the verb form an item checks (vf, or a
+// generated item's inf): the message naming the right form, else "".
+// The words you wrote instead must be forms of the same verb (another
+// person or tense) — a different word is a different mistake.
+function cxVerbSlip(item, T, A) {
+  if (typeof vxVerb !== "function" || typeof vxForm !== "function") return "";
+  const vf = item.inf ? [[item.inf, item.t || "pr", item.p || "er"]] : item.vf || [];
+  const miss = cxMinus(A, T), extra = cxMinus(T, A);
+  if (!miss.length || !extra.length) return "";
+  const persons = typeof VX_PERSONS !== "undefined" && VX_PERSONS.length ? VX_PERSONS : ["ich", "du", "er", "wir", "ihr", "sie"];
+  for (const [inf, t, p] of vf) {
+    const x = vxVerb(inf); let f = null;
+    try { f = x && vxForm(x, t, p); } catch (e) {}
+    if (!f) continue;
+    const want = new Set((f.acc || [f.ans]).flatMap(a => cxToks(a)));
+    if (!miss.every(w => want.has(w))) continue;
+    // every form of the verb in this tense, and the stem it shares
+    const forms = new Set();
+    persons.forEach(pp => { try { const g = vxForm(x, t, pp); if (g) (g.acc || [g.ans]).forEach(a => cxToks(a).forEach(w => forms.add(w))); } catch (e) {} });
+    const stem = cxLoose(x.inf).replace(/^sich /, "").replace(/(e?n)$/, "");
+    const isForm = w => forms.has(w) || (stem.length >= 3 && w.startsWith(stem.slice(0, Math.max(3, stem.length - 1))));
+    if (!extra.every(isForm)) continue;
+    const right = (f.acc || [f.ans])[0], typed = extra.join(" ");
+    // (ich, du, wir, ihr name the subject; er and sie can stand for many)
+    return ["ich", "du", "wir", "ihr"].includes(p) ? `With **${p}**, the verb is **${right}**, not ${typed}.`
+      : `The verb form here is **${right}**, not ${typed}.`;
+  }
+  return "";
 }
 // ── UMLAUTS: NEVER TYPED (agreed) ─────────────
 // The learner never has to type an umlaut (or ß): a missing one is never

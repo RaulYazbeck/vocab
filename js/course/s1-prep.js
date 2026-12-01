@@ -108,7 +108,7 @@ cxPack({
         { t: "swap", from: "^(am|im|an|in)$", to: "^um$", rule: "ap.time", msg: "The clock time takes **um**: um acht Uhr." },
         { t: "swap", from: "^(seit|um|fur|zu)$", to: "^bis$", rule: "ap.time", msg: "Until or as far as is **bis**." },
         { t: "ending", stem: "(k?ein|dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "ap.adj", msg: "Right word, wrong ending: **{right}**. A masculine noun in the accusative needs -en." },
-        { t: "ending", stem: "(alt|neu|lang|klein|warm|dunkl|best|schon|gross|alter|nachst)", rule: "ap.adj", msg: "The adjective needs -en too: **{right}**." },
+        { t: "ending", stem: "(alt|neu|lang|klein|warm|dunkl|best(?!ell)|schon|gross|alter|nachst)", rule: "ap.adj", msg: "The adjective needs -en too: **{right}**." },
       ],
       drills: [
         // ── our own: which form? ──
@@ -353,7 +353,7 @@ cxPack({
         { t: "extra", tok: "^ge\\w+t$", rule: "dpr.from", msg: "With **seit**, German uses the present because it is still going on: Ich **wohne** seit …" },
         { t: "pos", tok: "^gegenuber$", rule: "dpr.gegen", msg: "With a pronoun, **gegenüber** comes after it: it goes {where}." },
         { t: "ending", stem: "(k?ein|dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "dpr.list", msg: "Right word, wrong ending: **{right}**. The dative endings are -em, -er, -em, -en." },
-        { t: "ending", stem: "(alt|neu|jung|nett|freundlich|klein|best|junger|lang|kurz)", rule: "dpr.list", msg: "In the dative, an adjective after an article ends in **-en**: {right}." },
+        { t: "ending", stem: "(alt|neu|jung|nett|freundlich|klein|best(?!ell)|junger|lang|kurz)", rule: "dpr.list", msg: "In the dative, an adjective after an article ends in **-en**: {right}." },
       ],
       drills: [
         // ── our own: which form? ──

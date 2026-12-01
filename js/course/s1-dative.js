@@ -93,7 +93,7 @@ cxPack({
         { t: "swap", from: "^(die|das)$", to: "^(dem|den)$", rule: "dat.art", msg: "The person who gets something is in the dative: **{right}**." },
         { t: "ending", stem: "k?ein", rule: "dat.art", msg: "Right word, wrong ending: **{right}**. In the dative: einem (m, n), einer (f), keinen (plural)." },
         { t: "ending", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "dat.words", msg: "Right word, wrong ending: **{right}**. Dative endings: -em (m, n), -er (f), -en (plural)." },
-        { t: "ending", stem: "(alt|neu|klein|nett|jung|gross|lieb|best|freundlich|krank|italienisch)", rule: "dat.adj", msg: "After an article in the dative, the adjective ends in **-en**: {right}." },
+        { t: "ending", stem: "(alt|neu|klein|nett|jung|gross|lieb|best(?!ell)|freundlich|krank|italienisch)", rule: "dat.adj", msg: "After an article in the dative, the adjective ends in **-en**: {right}." },
       ],
       drills: [
         // ── our own: recognise the dative ──
