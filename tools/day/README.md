@@ -54,6 +54,8 @@ seeded randomness) is byte-for-byte the same as before this change:
 Two more browser tests (served by `run-suite.mjs`, below):
 
     node run-suite.mjs t-report.mjs   # the usage report's game times and quest counts
+    node run-suite.mjs t-freeze-sync.mjs  # a 🧊 freeze a stale device spent on a day another device studied comes back, once; chests on two devices both count
+    node t-freeze-fuzz.mjs            # 🧊 two devices at random (opens, study, offline days; EARN=1 chests too, LONG=1 ~5 months) vs one device that saw everything
     node run-suite.mjs t-leave.mjs    # leaving a Today session: asked, Keep going by default
     node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
