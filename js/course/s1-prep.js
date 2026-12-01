@@ -108,7 +108,7 @@ cxPack({
         { t: "swap", from: "^(am|im|an|in)$", to: "^um$", rule: "ap.time", msg: "The clock time takes **um**: um acht Uhr." },
         { t: "swap", from: "^(seit|um|fur|zu)$", to: "^bis$", rule: "ap.time", msg: "Until or as far as is **bis**." },
         { t: "ending", stem: "(k?ein|dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "ap.adj", msg: "Right word, wrong ending: **{right}**. A masculine noun in the accusative needs -en." },
-        { t: "ending", stem: "(alt|neu|lang|klein|warm|dunkl|best|schon|gross|alter|nachst)", rule: "ap.adj", msg: "The adjective needs -en too: **{right}**." },
+        { t: "ending", stem: "(alt|neu|lang|klein|warm|dunkl|best(?!ell)|schon|gross|alter|nachst)", rule: "ap.adj", msg: "The adjective needs -en too: **{right}**." },
       ],
       drills: [
         // ── our own: which form? ──
@@ -137,7 +137,7 @@ cxPack({
           { q: "(wir) Warum seid ihr gegen ___?", a: ["uns"], r: ["ap.pron"] },
           { q: "(ich) Warum seid ihr gegen ___?", a: ["mich"], r: ["ap.pron"] },
           { q: "(der Vorschlag) Warum seid ihr gegen ___?", a: ["den Vorschlag"], r: ["ap.list"] },
-          { q: "(Sie) Warum seid ihr gegen ___?", a: ["Sie"], r: ["ap.pron"] },
+          { q: "(Sie) Herr Graf, niemand ist gegen ___.", a: ["Sie"], r: ["ap.pron"] },
         ] },
         // ── Übung 13•1: the same frame, different nouns ──
         { id: "d13.1", ex: "13.1", t: "type", title: "Through, for, against…", how: "Put the words in brackets after the preposition. Only the masculine changes.", items: [
@@ -183,8 +183,8 @@ cxPack({
         ] },
         // ── Übung 13•3: the subject, or after the preposition? ──
         { id: "d13.3", ex: "13.3", t: "transform", title: "Subject or object?", how: "Put in the pronoun: as the subject (the verb changes too) or after the preposition (accusative).", items: [
-          { q: "(du) ___ wohnt in Basel.", a: ["Du wohnst in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "du"]] },
-          { q: "(wir) ___ wohnt in Basel.", a: ["Wir wohnen in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "wir"]] },
+          { q: "(du) ___ ___ in Basel. (wohnen)", a: ["Du wohnst in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "du"]] },
+          { q: "(wir) ___ ___ in Basel. (wohnen)", a: ["Wir wohnen in Basel."], r: ["ap.pron"], vf: [["wohnen", "pr", "wir"]] },
           { q: "(ich) Lea spielt Tennis gegen ___.", a: ["Lea spielt Tennis gegen mich."], r: ["ap.pron"], cap: true },
           { q: "(er) Lea spielt Tennis gegen ___.", a: ["Lea spielt Tennis gegen ihn."], r: ["ap.pron"], cap: true },
           { q: "(ihr) Lea spielt Tennis gegen ___.", a: ["Lea spielt Tennis gegen euch."], r: ["ap.pron"], cap: true },
@@ -353,7 +353,7 @@ cxPack({
         { t: "extra", tok: "^ge\\w+t$", rule: "dpr.from", msg: "With **seit**, German uses the present because it is still going on: Ich **wohne** seit …" },
         { t: "pos", tok: "^gegenuber$", rule: "dpr.gegen", msg: "With a pronoun, **gegenüber** comes after it: it goes {where}." },
         { t: "ending", stem: "(k?ein|dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "dpr.list", msg: "Right word, wrong ending: **{right}**. The dative endings are -em, -er, -em, -en." },
-        { t: "ending", stem: "(alt|neu|jung|nett|freundlich|klein|best|junger|lang|kurz)", rule: "dpr.list", msg: "In the dative, an adjective after an article ends in **-en**: {right}." },
+        { t: "ending", stem: "(alt|neu|jung|nett|freundlich|klein|best(?!ell)|junger|lang|kurz)", rule: "dpr.list", msg: "In the dative, an adjective after an article ends in **-en**: {right}." },
       ],
       drills: [
         // ── our own: which form? ──

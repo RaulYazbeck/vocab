@@ -504,6 +504,24 @@ function cxSayClean(s) {
     .replace(/[«»„“”]/g, "").replace(/\([^()]*\)/g, " ").replace(/\s+([.,!?;:])/g, "$1").replace(/\s+/g, " ").trim();
 }
 const cxSaySentence = s => /^[A-ZÄÖÜ]/.test(s) && /[.!?]$/.test(s) && s.split(" ").length > 1;
+// The German parts of a prompt said together: a space after a full stop,
+// ! or ? before a capital ("Wer ist das? Das ist …"); otherwise the dash
+// the prompt had ("Die Suppe ist zu heiß — ich esse sie später.").
+const cxSayJoin = parts => parts.reduce((acc, p) => !acc ? p : acc + (/[.!?]$/.test(acc) && /^[A-ZÄÖÜ0-9]/.test(p) ? " " : " — ") + p, "");
+// A noun the decks know, with its capital ("schule" → "Schule"), else "".
+let _cxNouns = null;
+function cxDeckNoun(w) {
+  if (!_cxNouns) {
+    _cxNouns = new Map();
+    try {
+      for (const g of ALL_GROUPS) for (const d of g.decks) for (const x of d.words || []) {
+        const m = String(x.de || "").match(/^(?:der|die|das)\s+([A-ZÄÖÜ][a-zäöüß]+)$/);
+        if (m) _cxNouns.set(m[1].toLowerCase(), m[1]);
+      }
+    } catch (e) {}
+  }
+  return _cxNouns.get(String(w || "").toLowerCase()) || "";
+}
 // A template with one ___ and the answer that fills it → the sentence, or "".
 function cxSayFill(q, ans) {
   ans = cxSayClean(ans);
@@ -527,12 +545,12 @@ function cxSayFill(q, ans) {
   // The gap stands alone after its cue ("mit — ein, alt, Freund: ___",
   // "Den Bus nehme ich nicht. — the object: ___"): the German sentence
   // beside it is said, else the answer alone (mit einem alten Freund).
-  if (gp && /^([^:]*:\s*)?___$/.test(gp.trim())) { const full = others.filter(cxSaySentence); return full.length ? full.join(" ") : ans; }
+  if (gp && /^([^:]*:\s*)?___$/.test(gp.trim())) { const full = others.filter(cxSaySentence); return full.length ? cxSayJoin(full) : ans; }
   // The gap sits in English ("Every Sunday we call grandma. ___"): only an
   // answer that is a sentence of its own is said.
   // (a gap inside a word — "Z___t (time)" — is judged by the word filled in: "Z t" alone reads as English)
   const inWord = gp && /[A-Za-zÄÖÜäöüß]___|___[A-Za-zÄÖÜäöüß]/.test(gp);
-  if (!gp || cxEnglish(inWord ? gp.replace("___", ans) : gp.replace("___", " "))) return others.length ? others.join(" ") : cxSaySentence(ans) ? ans : "";
+  if (!gp || cxEnglish(inWord ? gp.replace("___", ans) : gp.replace("___", " "))) return others.length ? cxSayJoin(others) : cxSaySentence(ans) ? ans : "";
   const [p0, p1] = gp.split("___");
   // The answer may already hold the words around the gap ("Ich weiß, dass ___" + the whole sentence).
   const tk = x => x.toLowerCase().replace(/[.,!?;:]/g, " ").split(/\s+/).filter(Boolean);
@@ -540,9 +558,13 @@ function cxSayFill(q, ans) {
   const whole = P0.length + P1.length > 0 && A.length > P0.length + P1.length
     && P0.every((x, i) => A[i] === x) && P1.every((x, i) => A[A.length - P1.length + i] === x);
   let s = (whole ? ans : p0 + ans + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
+  // (an answer that opens a new sentence after . ! ? takes the capital: "Chef? Kaum zu glauben!")
+  if (!whole && /[.!?]\s*$/.test(p0) && /^[a-zäöü]/.test(ans)) s = (p0 + ans.charAt(0).toUpperCase() + ans.slice(1) + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
   // A gap that opens a sentence: its first word takes the capital (am → Am Wochenende …).
   if (!p0.trim() && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1))) s = s.charAt(0).toUpperCase() + s.slice(1);
-  return parts.map(p => p === gp ? s : p).join(" ");
+  // (a noun built from its letters keeps its capital: ___ule + sch → Schule)
+  else if (!p0.trim() && /^[a-zäöü]+$/.test(s) && cxDeckNoun(s)) s = cxDeckNoun(s);
+  return cxSayJoin(parts.map(p => p === gp ? s : p));
 }
 // What the course says once an item is answered: the whole sentence of
 // `ans` (an accepted answer — default the first). Kinds: write / open say
@@ -607,6 +629,29 @@ function cxGermanish(s) {
   const num = t => /^(ein|eins|zwei|drei|vier|fünf|sechs|sieben|sieb|acht|neun|zehn|elf|zwölf|zwan|dreißig|zig|hundert|tausend|und)+(s?te[nrms]?|ste[nrms]?)?$/.test(t);
   return !cxEnglish(s) && toks.filter(t => _cxDeWords.has(t) || num(t)).length * 2 >= toks.length;
 }
+// ── IN ENGLISH ──
+// Once a question is answered, its right sentence comes with its English
+// (js/course/en.js, CX_EN: the German exactly as cxSayText / cxQuizSayText
+// give it → its English). Shown under the German, never before the answer.
+// A verb form the track makes ("er geht") gets its verb's meaning instead.
+function cxEnOf(de) { return (de && typeof CX_EN !== "undefined" && CX_EN[de]) || ""; }
+function cxVerbEn(inf) {
+  const x = inf && typeof vxVerb === "function" ? vxVerb(inf) : null, m = x && typeof vxMeaningCue === "function" ? vxMeaningCue(x) : "";
+  return m ? `${x.inf} · ${m}` : "";
+}
+// An answered course item: the English of the answer it was checked
+// against, else of its first answer (the accepted answers mean the same).
+function cxItemEn(item, set, ans) {
+  if (item.gen) return cxVerbEn(item.inf);
+  return (ans != null && cxEnOf(cxSayText(item, set, ans))) || cxEnOf(cxSayText(item, set));
+}
+// An answered sheet-quiz question (grammar-ui.js).
+function cxQuizEn(Q) {
+  if (!Q) return "";
+  if (!Q.cx && Q.inf && Q.t && Q.p) return cxVerbEn(Q.inf);
+  return cxEnOf(cxQuizSayText(Q));
+}
+function cxEnHtml(en) { return en ? `<div class="tr-en" lang="en">${escapeHtml(en)}</div>` : ""; }
 // "Advice: An deiner Stelle …", "Plusquamperfekt: wir waren …": the label goes.
 const CX_SAY_LABEL = /^(advice|example|note|tip|answer|polite|formal|informal|spoken|written|präsens|präteritum|perfekt|plusquamperfekt|futur|imperativ|konjunktiv|passiv|nominativ|akkusativ|dativ|genitiv)\s*:\s+/i;
 // The sheet quiz (grammar-ui.js): the whole right sentence, or "".
@@ -625,6 +670,8 @@ function cxQuizSayText(Q) {
   const end = (String(Q.q || "").trim().match(/[.?!]$/) || ["."])[0];
   let s = Q.k === "order" ? cxSayClean(right).replace(/([^.?!])$/, "$1" + end) : cxSayFill(Q.q, right);
   s = s.replace(CX_SAY_LABEL, "");
+  // (an English label before the German — "Surprised: Du bist ja …" — is never said)
+  s = s.replace(/^([^:]{1,40}):\s+(?=[A-ZÄÖÜ])/, (m, l) => cxEnglish(l) || !cxGermanish(l.toLowerCase()) ? "" : m);
   if (/^[a-zäöü]/.test(s) && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1)) && Q.k !== "order") s = s.charAt(0).toUpperCase() + s.slice(1);
   // (an English option — "he works and he is working — both", "mixed" — says nothing)
   return s.replace(/[^A-Za-zÄÖÜäöüß]/g, "").length < 2 || !cxGermanish(s) ? "" : s;
@@ -677,9 +724,43 @@ function cxCheck(item, typed, sec) {
   const miss = cxMinus(A, T), extra = cxMinus(T, A);
   if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !CX_GRAMMAR_TOK.test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
   const d = cxDiagnose(item, T, A, sec, String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  // Only the verb form is off (du wohnt for du wohnst): say so — the item's
+  // rule is about something else (a pronoun, the word order) and was right.
+  // (a lesson's own diagnosis comes first: it names the rule behind the slip)
+  const v = d ? "" : cxVerbSlip(item, T, A);
   if (d) { res.rule = d.rule; res.msg = d.msg; if (d.hard) delete res.near; }
+  else if (v) { res.msg = v; res.verb = true; delete res.near; }
   if (!res.rule) res.rule = (item.r || [])[0] || null;
   return res;
+}
+// A miss whose only wrong words are the verb form an item checks (vf, or a
+// generated item's inf): the message naming the right form, else "".
+// The words you wrote instead must be forms of the same verb (another
+// person or tense) — a different word is a different mistake.
+function cxVerbSlip(item, T, A) {
+  if (typeof vxVerb !== "function" || typeof vxForm !== "function") return "";
+  const vf = item.inf ? [[item.inf, item.t || "pr", item.p || "er"]] : item.vf || [];
+  const miss = cxMinus(A, T), extra = cxMinus(T, A);
+  if (!miss.length || !extra.length) return "";
+  const persons = typeof VX_PERSONS !== "undefined" && VX_PERSONS.length ? VX_PERSONS : ["ich", "du", "er", "wir", "ihr", "sie"];
+  for (const [inf, t, p] of vf) {
+    const x = vxVerb(inf); let f = null;
+    try { f = x && vxForm(x, t, p); } catch (e) {}
+    if (!f) continue;
+    const want = new Set((f.acc || [f.ans]).flatMap(a => cxToks(a)));
+    if (!miss.every(w => want.has(w))) continue;
+    // every form of the verb in this tense, and the stem it shares
+    const forms = new Set();
+    persons.forEach(pp => { try { const g = vxForm(x, t, pp); if (g) (g.acc || [g.ans]).forEach(a => cxToks(a).forEach(w => forms.add(w))); } catch (e) {} });
+    const stem = cxLoose(x.inf).replace(/^sich /, "").replace(/(e?n)$/, "");
+    const isForm = w => forms.has(w) || (stem.length >= 3 && w.startsWith(stem.slice(0, Math.max(3, stem.length - 1))));
+    if (!extra.every(isForm)) continue;
+    const right = (f.acc || [f.ans])[0], typed = extra.join(" ");
+    // (ich, du, wir, ihr name the subject; er and sie can stand for many)
+    return ["ich", "du", "wir", "ihr"].includes(p) ? `With **${p}**, the verb is **${right}**, not ${typed}.`
+      : `The verb form here is **${right}**, not ${typed}.`;
+  }
+  return "";
 }
 // ── UMLAUTS: NEVER TYPED (agreed) ─────────────
 // The learner never has to type an umlaut (or ß): a missing one is never

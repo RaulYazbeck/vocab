@@ -531,6 +531,9 @@ function gsQuizShowAnswered() {
     if (!my.said) setTimeout(() => { if (_gs && _gs.quiz === q && q.answered && q.list[q.i] === my) speak(say); }, SAY_AFTER_MS);
     my.said = true;
   }
+  // Its English, under the German (German app: js/course/en.js).
+  const en = fb && typeof cxQuizEn === "function" ? cxQuizEn(Q) : "";
+  if (en) (fb.querySelector(".cx-heard") || fb.querySelector(".p-ok, .p-bad")).insertAdjacentHTML("afterend", cxEnHtml(en));
   const act = document.getElementById("gs-qact");
   if (act) act.innerHTML = `<button class="g-big-btn" id="gs-qnext" onclick="gsQuizNext()">${q.i + 1 >= q.list.length ? vxT("See result") : vxT("Next ›")}</button>`;
 }

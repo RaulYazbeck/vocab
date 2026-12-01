@@ -436,32 +436,37 @@ function cxShowAnswered() {
   const rule = cxRuleView(res.rule || (item.r || [])[0]);
   const fb = document.getElementById("cx-fb");
   const self = k === "write" || k === "open";
-  const also = (item.a || []).filter(a => a !== res.right);
+  // (a conversation put in order has one answer: its lines, shown under ✓ Right)
+  const also = k === "order" ? [] : (item.a || []).filter(a => a !== res.right);
   // A miss: your answer with the fix marked (it holds the right answer),
   // why in one line, and the rule's name — a tap opens its sheet.
   // (no message for this mistake: the rule's first sentence — it says the rule on its own; the link opens the whole sheet)
-  const why = rule ? `<div class="cx-why">${gsMd(res.msg || cxFirstSentence(rule.text))}</div><button class="tc-link cx-see" onclick="gsPeek('${rule.sheet}')">📏 ${escapeHtml(rule.title)} ›</button>` : "";
+  // (a verb form slip: the form itself — the rule's sheet is about something else)
+  const why = res.verb && res.msg ? `<div class="cx-why">${gsMd(res.msg)}</div>`
+    : rule ? `<div class="cx-why">${gsMd(res.msg || cxFirstSentence(rule.text))}</div><button class="tc-link cx-see" onclick="gsPeek('${rule.sheet}')">📏 ${escapeHtml(rule.title)} ›</button>` : "";
   let html;
+  // (the whole sentence to hear: a right answer shows it under ✓ Right, its English under it)
+  const heard = cxHeardHtml(cur);
   const tap = a => typeof sayTapAttrs === "function" ? sayTapAttrs(cxSayText(item, set, a)) : "";
-  if (self) html = `<div class="p-ok">✓ Saved for Claude to correct</div>${(item.model || []).length ? `<div class="cx-also">A model: <i${sayTapAttrs(cxSayText(item, set))}>${escapeHtml(item.model[0])}</i></div>` : ""}`;
-  else if (ok) html = `<div class="p-ok">✓ Right${res.soft && res.soft.length ? ` <span class="vx-uml">— ${res.soft.map(s => CX_SOFT[s]).join(", ")}: <b>${escapeHtml(res.right)}</b></span>` : ""}</div>${also.length ? `<div class="cx-also">Also right: ${also.map(a => `<i${tap(a)}>${escapeHtml(a)}</i>`).join(" · ")}</div>` : ""}${cxMoveHtml(cur)}`;
+  if (self) html = `<div class="p-ok">✓ Saved for Claude to correct</div>${(item.model || []).length ? `<div class="cx-also">A model: <i${sayTapAttrs(cxSayText(item, set))}>${escapeHtml(item.model[0])}</i></div>${cxEnHtml(cxEnOf(cxSayText(item, set)))}` : ""}`;
+  else if (ok) html = `<div class="p-ok">✓ Right${res.soft && res.soft.length ? ` <span class="vx-uml">— ${res.soft.map(s => CX_SOFT[s]).join(", ")}: <b>${escapeHtml(res.right)}</b></span>` : ""}</div>${heard}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}${also.length ? `<div class="cx-also">Also right: ${also.map(a => `<i${tap(a)}>${escapeHtml(a)}</i>`).join(" · ")}</div>` : ""}${cxMoveHtml(cur)}`;
   else {
     // A miss: one card — the right answer, big, with what to fix marked;
     // under it what you wrote, its wrong words marked; then why.
     const right = res.right || (item.a || [])[0] || "";
     const shown = k !== "pick" && k !== "respond" && k !== "order" && cur.given;
     const d = shown ? wordDiffHtml(cur.given, right) : null;
-    const ansHtml = k === "order" ? (item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>`).join("") : d ? d.ans : escapeHtml(right);
+    const ansHtml = k === "order" ? (item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>${cxEnHtml(cxEnOf(cxSayClean(l)))}`).join("") : d ? d.ans : escapeHtml(right);
     // (the answer plays on a tap; a gap's answer plays its whole sentence, shown under the card)
     const say = k === "order" ? "" : cxSayFor(cur);
     const x = cur.undo ? `<span class="p-typo" onpointerdown="event.preventDefault();cxTypoPress(1200)">✗</span>` : "✗";
     html = `<div class="cx-miss"><div class="cx-miss-head">${x} Not quite</div>
       <div class="cx-miss-lbl">Answer</div><div class="cx-miss-ans"${say ? sayTapAttrs(say) : ""}>${ansHtml}</div>
-      ${say && cxLoose(say) !== cxLoose(right) ? `<div class="cx-heard"${sayTapAttrs(say)}>${escapeHtml(say)}</div>` : ""}
+      ${say && cxLoose(say) !== cxLoose(right) ? `<div class="cx-heard"${sayTapAttrs(say)}>${escapeHtml(say)}</div>` : ""}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}
       ${d ? `<div class="cx-miss-lbl">You wrote</div><div class="cx-miss-you">${d.typed}</div>` : ""}
       ${item.note ? `<div class="cx-note">${gsMd(item.note)}</div>` : ""}${why ? `<div class="cx-miss-why">${why}</div>` : ""}</div>`;
   }
-  if (fb) { fb.innerHTML = html + cxHeardHtml(cur); if (typeof sayZoneAttr === "function" && sayZoneAttr()) fb.setAttribute("data-say-zone", ""); }
+  if (fb) { fb.innerHTML = html; if (typeof sayZoneAttr === "function" && sayZoneAttr()) fb.setAttribute("data-say-zone", ""); }
   cxSayAfter(cur);
   const act = document.getElementById("cx-act");
   if (act) act.innerHTML = `<button class="g-big-btn" id="cx-next" onclick="cxNext()">${r.i + 1 >= r.list.length ? "See result" : "Next ›"}</button>`;
@@ -566,7 +571,7 @@ function cxHeardHtml(cur) {
   const set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
   const q = document.querySelector("#cx-run .gs-qtext");
   if (q && (k === "respond" || k === "answer" || k === "transform")) { const qt = cxSayClean(item.q); if (cxSayAll(item, set).includes(qt)) { q.setAttribute("data-tap-say", qt); q.title = "Tap to hear"; } }
-  if (k === "order") return cur.ok ? `<div class="cx-heard cx-heard-lines">${(item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>`).join("")}</div>` : "";
+  if (k === "order") return cur.ok ? `<div class="cx-heard cx-heard-lines">${(item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>${cxEnHtml(cxEnOf(cxSayClean(l)))}`).join("")}</div>` : "";
   if (k === "write" || k === "open") return "";
   const t = cxSayFor(cur), right = (cur.res && cur.res.right) || "";
   // (a miss shows it inside its card, under the answer)

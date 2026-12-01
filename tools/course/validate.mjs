@@ -837,6 +837,34 @@ if (neg && neg.built) {
   ok(n > 5000, `the course says ${n} texts`);
 }
 
+// ── in English (js/course/en.js) ──
+// Every right sentence a drill or a sheet quiz shows once answered comes
+// with its English: a new item without one fails here (tools/course/en.mjs
+// lists the missing ones and merges them in).
+{
+  const { enTexts } = await import("./en.mjs");
+  const texts = enTexts(C), missing = texts.filter(t => !C.cxEnOf(t));
+  ok(!missing.length, `every answered sentence has its English (${missing.length} missing: ${missing.slice(0, 5).map(t => `«${t}»`).join(" ")} — node tools/course/en.mjs)`);
+  ok(Object.values(C.CX_EN).every(e => typeof e === "string" && e.trim() && !/^\s|\s$/.test(e)), "every English line is plain text, trimmed");
+  // a verb form the engine makes shows its verb's meaning
+  const gen = Object.values(CX.sets).find(s => s.gen), it = gen && C.cxSayItems(gen)[0];
+  ok(it && /^\S+ · \S/.test(C.cxItemEn(it, gen)), `a generated verb form shows its meaning («${it && C.cxItemEn(it, gen)}»)`);
+  // an alternative answer shows the English of the item (they mean the same)
+  const alt = Object.values(CX.sets).flatMap(s => (s.items || []).map(i => [s, i])).find(([s, i]) => C.cxItemKind(s, i) === "transform" && (i.a || []).length > 1);
+  ok(alt && C.cxItemEn(alt[1], alt[0], alt[1].a[1]) === C.cxItemEn(alt[1], alt[0]), "an alternative answer shows the item's English");
+}
+
+// ── a verb form slip names the form, not an unrelated rule ──
+{
+  const set = CX.sets["d13.3"], sec = C.cxSection(set.sec);
+  const r = C.cxCheck(set.items[0], "Du wohnt in Basel.", sec);
+  ok(!r.ok && r.verb && /wohnst/.test(r.msg), `du wohnt → the verb form is named («${r.msg}»)`);
+  const r2 = C.cxCheck(set.items[5], "Ihr bestellst eine Pizza.", sec);
+  ok(r2.verb && /bestellt/.test(r2.msg), `ihr bestellst → the verb, never an adjective ending («${r2.msg}»)`);
+  const r3 = C.cxCheck(set.items[0], "Dich wohnst in Basel.", sec);
+  ok(!r3.verb, "a wrong pronoun is still the pronoun's mistake");
+}
+
 // ── no book text ──
 // The rule: no book text in the repo — our sheets, sentences and stories
 // are our own. But the book doesn't own the German language: a simple,

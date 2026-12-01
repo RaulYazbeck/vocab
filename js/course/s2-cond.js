@@ -59,7 +59,7 @@ cxPack({
             { at: "r2", k: "pick", q: "Wenn ich du ___, würde ich das nicht machen.", o: ["wäre", "bin", "war"], a: 0, why: "I am not you — imagined: **wäre**." },
             { at: "r3", k: "pick", q: "Wenn du mir ___, wäre ich schneller fertig.", o: ["helfen würdest", "würdest helfen", "hilfst"], a: 0, why: "In the wenn-part, würde goes to the very end: helfen **würdest**." },
             { at: "r3", k: "type", cx: true, q: "Wenn ich Zeit ___, würde ich mitkommen. (haben)", a: ["hätte"], r: ["cond.forms"], why: "haben has its own form: **hätte**." },
-            { at: "r4", k: "pick", q: "Wenn ich reich wäre, ___ eine Weltreise.", o: ["würde ich", "ich würde"], a: 0, why: "The wenn-part comes first, so the verb comes next: **würde ich**." },
+            { at: "r4", k: "pick", q: "Wenn ich reich wäre, ___ eine Weltreise machen.", o: ["würde ich", "ich würde"], a: 0, why: "The wenn-part comes first, so the verb comes next: **würde ich**." },
             { at: "r4", k: "order", q: "Build it: I would come if I had time.", a: ["Ich", "würde", "kommen,", "wenn ich Zeit hätte."], why: "The main part first, as usual; the wenn-part after the comma." },
             { at: "table", k: "pick", q: "Wenn es keinen Schnee ___, könnten wir nicht Ski fahren.", o: ["gäbe", "gibt", "gab"], a: 0, why: "Imagined: es **gäbe**." },
             { at: "trap", k: "pick", q: "Which is better?", o: ["Wenn ich Zeit hätte, …", "Wenn ich Zeit haben würde, …"], a: 0, why: "haben has its own form: Wenn ich Zeit **hätte**." },
