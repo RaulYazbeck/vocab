@@ -30,6 +30,9 @@ function ttsAvailable() {
 // opts.then: called once it has been said to the end — unless anything
 // else has been said (or stopped) meanwhile (speakLines' next line).
 let _speakTok = 0;
+// After Check: how long the answer's sentence waits before it is said (the
+// chime has begun; its recording was read ahead while asked — audioWarm).
+const SAY_AFTER_MS = 100;
 function speak(text, rate = 0.85, opts = {}) {
   const tok = ++_speakTok;
   if (!ttsOn()) return;
