@@ -143,6 +143,8 @@ registerGame({
       mistakes++; penalty += 30 * cost; combo = ctx.comboAfterMiss(combo, w);
       ctx.setScore(live()); ctx.setCombo(combo);
       ctx.missed(w);
+      // (silent on purpose: the pair is still to be found — its word would give it away)
+      if (typeof audioQuietOk === "function") audioQuietOk();
       [a, t].forEach(x => { x.classList.add("bad"); shakeEl(x); });
       gTimeout(() => [a, t].forEach(x => { x.classList.remove("bad"); if (memory && x.dataset.side === "R") { x.classList.remove("peek"); x.classList.add("hidden-face"); } }), 450);
       playMiss(); haptic("miss");

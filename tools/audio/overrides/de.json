@@ -1,5 +1,5 @@
 {
- "_note": "Very short single words: Google returned near-silence for the bare word, so it is sent with a full stop. Texts with a placeholder are sent as they should be read. \"je … desto\", \"um … zu\" and \"ohne … zu\" also carry IPA sound hints (\"sounds\"): without them Google read a French \"je\", an English \"um\" and \"zu\" as \"su\". (Every \"…\" is sent as \"...\": see synth.py.) \"circa\" is sent as \"zirka\" (the German spelling of the same word): read as \"circa\" it sounded Spanish. \"verdiene\" carries an IPA sound hint: flagged in the voice log as not sounding German. \"lies\" (imperative of lesen) carries an IPA sound hint: flagged in the voice log as read in English.",
+ "_note": "Very short single words: Google returned near-silence for the bare word, so it is sent with a full stop. Texts with a placeholder are sent as they should be read. \"je … desto\", \"um … zu\" and \"ohne … zu\" also carry IPA sound hints (\"sounds\"): without them Google read a French \"je\", an English \"um\" and \"zu\" as \"su\". (Every \"…\" is sent as \"...\": see synth.py.) \"circa\" is sent as \"zirka\" (the German spelling of the same word): read as \"circa\" it sounded Spanish. \"verdiene\" carries an IPA sound hint: flagged in the voice log as not sounding German. \"lies\" (imperative of lesen) carries an IPA sound hint: flagged in the voice log as read in English. From the voice log of pack 5b6fa7c32c63: \"das Geschirr\" (a stray -e at the end), \"streng\" (English accent), \"sauber\" (not German), \"rufen\" (barely a word) and \"ist geblieben\" (a stray sound) carry IPA sound hints.",
  "ja": "Ja.",
  "machen": "Machen.",
  "es": "es.",
@@ -44,6 +44,37 @@
   "say": "lies",
   "sounds": {
    "lies": "liːs"
+  }
+ },
+ "das Geschirr": {
+  "say": "das Geschirr",
+  "sounds": {
+   "Geschirr": "ɡəˈʃɪʁ"
+  }
+ },
+ "streng": {
+  "say": "streng",
+  "sounds": {
+   "streng": "ʃtʁɛŋ"
+  }
+ },
+ "sauber": {
+  "say": "sauber",
+  "sounds": {
+   "sauber": "ˈzaʊbɐ"
+  }
+ },
+ "rufen": {
+  "say": "rufen",
+  "sounds": {
+   "rufen": "ˈʁufən"
+  }
+ },
+ "ist geblieben": {
+  "say": "ist geblieben",
+  "sounds": {
+   "ist": "ɪst",
+   "geblieben": "ɡəˈbliːbən"
   }
  }
 }

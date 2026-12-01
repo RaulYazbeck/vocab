@@ -121,6 +121,7 @@ registerGame({
         if (combo >= 5) playCombo(combo); else playRight();
         haptic("select");
         ctx.say(`Correct — ${target(cur)}`);
+        speak(gameSayText(cur));
         ctx.setScore(score); ctx.setCombo(combo);
         if (ctx.size === "bonus" && correct >= bonusGoal("timer")) { gTimeout(() => end(true), 300); return; }
         gTimeout(next, 280);
@@ -150,6 +151,7 @@ registerGame({
         fbEl.innerHTML = `<span class="bb-bad">${val.trim() ? `<s>${escapeHtml(val.trim())}</s> → ` : ""}<strong>${colorArticleHtml(target(cur))}</strong></span>`;
         playMiss(); haptic("miss");
         ctx.say(`It was ${target(cur)}`);
+        speak(gameSayText(cur));
         // A real form of the verb, wrong person or tense: say which.
         const owner = cur.vx && val.trim() && typeof vxFormOwner === "function" ? vxFormOwner(val, cur.vx) : "";
         ctx.teach(wordLessonHtml(cur, null, owner ? `<div class="g-teach-sub">✗ <s>${escapeHtml(val.trim())}</s> is ${escapeHtml(owner)}</div>` : ""), "bad");

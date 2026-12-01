@@ -173,6 +173,7 @@ function vdGrade(val, ok, said = false) {
   if (!v || v.answered) return;
   v.answered = true;
   const ex = v.ex, R = v.review, right = ok === true;
+  if (typeof audioExpectSay === "function") audioExpectSay(`Verb drill · ${right ? "right answer" : ok === "near" ? "almost" : "miss"}`, ex && ex.form ? ex.form.ans : "");
   const input = document.getElementById("vd-input");
   if (input) input.classList.remove("retry");
   // A wrong (or "≈ Almost") typed answer can be turned around ("my typo",

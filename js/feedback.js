@@ -27,12 +27,18 @@ function ttsAvailable() {
 // is the "🐢 Slower" button.
 // opts.quiet: a phrase picked by the learner (a selection) that has no
 // recording isn't noted in the voice log (it's no phrase the app says).
+// opts.then: called once it has been said to the end — unless anything
+// else has been said (or stopped) meanwhile (speakLines' next line).
+let _speakTok = 0;
 function speak(text, rate = 0.85, opts = {}) {
+  const tok = ++_speakTok;
   if (!ttsOn()) return;
-  if (typeof audioSpeak === "function" && audioSpeak(text, rate, opts)) return;
-  speakSystem(text, rate);
+  if (typeof audioSaid === "function") audioSaid();
+  const o = opts && opts.then ? { ...opts, then: () => { if (tok === _speakTok) opts.then(); } } : opts;
+  if (typeof audioSpeak === "function" && audioSpeak(text, rate, o)) return;
+  speakSystem(text, rate, o && o.then);
 }
-function speakSystem(text, rate = 0.85) {
+function speakSystem(text, rate = 0.85, then) {
   if (typeof audioStop === "function") audioStop();
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -40,12 +46,21 @@ function speakSystem(text, rate = 0.85) {
   u.lang = APP_CONFIG.speechLang;
   u.rate = rate;
   if (targetVoice) u.voice = targetVoice;
+  if (then) u.onend = () => then();
   speechSynthesis.speak(u);
+}
+// Several lines one after another, with a short pause between them (a
+// conversation put in order). Anything else said, or Next, ends it.
+function speakLines(lines, rate = 0.85) {
+  const list = (lines || []).filter(Boolean);
+  const step = i => { if (i < list.length) speak(list[i], rate, { then: () => { const t = _speakTok; setTimeout(() => { if (t === _speakTok) step(i + 1); }, 350); } }); };
+  step(0);
 }
 
 
 // Silences whatever is being said (moving on to the next question).
 function speakStop() {
+  _speakTok++;
   if (typeof audioStop === "function") audioStop();
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }

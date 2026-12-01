@@ -461,6 +461,7 @@ function gsQuizAnswered(ok, given) {
   // snapshot before its bookkeeping, open once it's shown.
   const typo = !ok && Q.k === "type" && String(given || "").trim() ? { snap: typoSnap(), missed: q.missed.slice(), list: q.list.slice() } : null;
   q.answered = true;
+  if (typeof audioExpectSay === "function") audioExpectSay(`Sheet quiz · ${(g.mastery && Q.sid ? (gsSheetOf(Q.sid) || {}).title : g.sh && g.sh.title) || "?"} · ${Q.k || "pick"} · ${ok ? "right answer" : "miss"}`, String(Q.q || "").slice(0, 80));
   cur.ok = ok; cur.given = given;
   if (ok && cur.first) q.firstRight++;
   // A miss comes back once at the end, after you've seen why.
@@ -514,6 +515,8 @@ function gsQuizShowAnswered() {
   });
   // The whole right sentence, once answered: shown to tap, said once (German app).
   const say = typeof sayTapOn === "function" && sayTapOn() && typeof cxQuizSayText === "function" ? cxQuizSayText(Q) : "";
+  // (an English answer has nothing German to say: silent on purpose, not a gap)
+  if (!say && typeof cxEnglish === "function" && cxEnglish(String(right || "")) && typeof audioQuietOk === "function") audioQuietOk();
   // (a miss whose answer already is that sentence: the answer itself is tapped — not shown twice)
   const same = say && !ok && gsSayText(right).replace(/\s+/g, " ").trim() === say;
   const strong = same && fb && fb.querySelector(".p-bad strong");

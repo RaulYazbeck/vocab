@@ -118,6 +118,8 @@ registerGame({
         if (combo >= 5) playCombo(combo); else playRight();
         haptic("select");
         ctx.say("Right!");
+        // (silent on purpose: the next pair must be judged by eye)
+        if (typeof audioQuietOk === "function") audioQuietOk();
         gTimeout(next, REDUCED_MOTION ? 230 : 140);
       } else {
         wrong++;
@@ -128,6 +130,9 @@ registerGame({
         floatScore(card, `−${(pen / 1000).toFixed(1)}s`, "bad");
         playMiss(); haptic("miss");
         ctx.say(`${gamePrompt(q.w)} = ${gameForm(q.w)}`);
+        // (only on a miss, while the review waits: a right swipe moves on
+        // at once, and the next pair must be judged by eye, not by ear)
+        speak(gameSayText(q.w));
         // The card comes back with what you judged: the pair exactly as
         // it was shown (struck through when it was false) and the fix.
         const shown = `<span class="tf-target">${colorArticleHtml(q.shownForm)}</span>`;

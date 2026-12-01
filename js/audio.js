@@ -479,15 +479,17 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   if (!e) { if (!(opts && opts.quiet)) audioNoteMiss(text); return false; }
   if (!AUDIO.have.has(e[0])) return false;             // that shard isn't downloaded
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate));
+  const then = opts && typeof opts.then === "function" ? opts.then : null;
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then);
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }
 // Plays one clip on the shared element. `my` is the request number: if a
 // newer request has replaced it by the time the bytes are read, nothing
 // happens. onFail(reason) is called, once, if the clip can't be read or
-// played (reason = a DOMException name, e.g. NotAllowedError).
-function _audioPlayEntry(e, rate, my, onFail) {
+// played (reason = a DOMException name, e.g. NotAllowedError). onEnd, if
+// given, once the clip has played to its end (speakLines' next line).
+function _audioPlayEntry(e, rate, my, onFail, onEnd) {
   const m = AUDIO.manifest;
   const fail = why => { if (my === AUDIO.seq) onFail(why); };
   return _audioShardBytes(e[0]).then(buf => {
@@ -502,7 +504,7 @@ function _audioPlayEntry(e, rate, my, onFail) {
     el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true;
     el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE));
     el.onerror = () => fail(el.error && el.error.code === 4 ? "NotSupportedError" : "MediaError");
-    el.onended = () => _audioFlagHideSoon();
+    el.onended = () => { _audioFlagHideSoon(); if (onEnd && my === AUDIO.seq) onEnd(); };
     const p = el.play();
     if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText) _audioFlagShow(); }, () => {});
     if (p && p.catch) return p.catch(err => fail((err && err.name) || "PlayError"));
@@ -527,8 +529,8 @@ function audioSample() {
   });
 }
 // Recording failed at the last moment (evicted, blocked): system voice.
-function _audioFallback(text, rate) {
-  if (typeof speakSystem === "function") speakSystem(text, rate);
+function _audioFallback(text, rate, then) {
+  if (typeof speakSystem === "function") speakSystem(text, rate, then);
 }
 
 // ── THE VOICE LOG (synced) ────────────────────
@@ -633,6 +635,65 @@ function audioNoteMiss(text) {
 function audioMissCount() { return _audioOpenMisses().length; }
 function audioMissText() { return _audioOpenMisses().map(e => e.t).join("\n"); }
 
+// ── PLACES THAT SAID NOTHING ──────────────────
+// Every answer, anywhere — a game's hit or miss, a course or sheet-quiz
+// item, a Today card, a drill, a flashcard — expects the app to say
+// something within AUDIO_QUIET_MS (Sound on). When nothing is said, the
+// place is noted in the voice log's third list, `quiet` ("Exercises that
+// said nothing": where, how often, the last example), so a place with no
+// voice shows up by itself. One entry per place; its ids (one per time,
+// the newest AUDIO_QUIET_IDS kept) give the count, and copying empties it
+// like the other lists. Places silent on purpose call audioQuietOk().
+// audioExpectSay(place, ex, strong): strong comes from the exercise
+// itself and names it exactly; a weak one (questEvent's "answer", every
+// mode) only stands when no exercise named the answer.
+const AUDIO_QUIET_MS = 1500, AUDIO_QUIET_SAME_MS = 150, AUDIO_QUIET_IDS = 20; // (= SYNC_VL_QUIET_IDS)
+let _aQuiet = null, _aSaidAt = 0;
+function audioSaid() { _aSaidAt = Date.now(); }
+function audioExpectSay(place, ex, strong = true) {
+  if (typeof ttsOn === "function" && !ttsOn()) return;
+  const now = Date.now(), p = _aQuiet;
+  // (the same answer told twice: a game's hit and its quest event)
+  if (p && now - p.at < AUDIO_QUIET_SAME_MS) {
+    if (strong && !p.strong) Object.assign(p, { place, ex, strong: true });
+    return;
+  }
+  if (p) _audioQuietCheck();
+  const me = _aQuiet = { place, ex, at: now, strong };
+  setTimeout(() => { if (_aQuiet === me) _audioQuietCheck(); }, AUDIO_QUIET_MS);
+}
+// This answer is silent on purpose (a right swipe in True or False, your
+// own writing, a "my typo" turned right): nothing is noted for it.
+function audioQuietOk() {
+  const now = Date.now();
+  if (_aQuiet && now - _aQuiet.at < AUDIO_QUIET_SAME_MS) _aQuiet.ok = true;
+  else _aQuiet = { at: now, ok: true, strong: true };
+}
+function _audioQuietCheck() {
+  const p = _aQuiet; _aQuiet = null;
+  if (!p || p.ok || !p.place || _aSaidAt >= p.at - AUDIO_QUIET_SAME_MS) return;
+  audioNoteQuiet(p.place, p.ex);
+}
+function audioNoteQuiet(place, ex) {
+  const t = String(place == null ? "" : place).replace(/\s+/g, " ").trim().slice(0, 120);
+  if (!t) return;
+  const x = String(ex == null ? "" : ex).replace(/\s+/g, " ").trim().slice(0, 80);
+  const at = _audioLogStamp(), id = _audioLogId(at);
+  _audioLogWrite(log => {
+    if (!log.quiet) log.quiet = [];
+    const e = log.quiet.find(q => q.t === t);
+    if (e) { e.ids = e.ids.concat([id]).slice(-AUDIO_QUIET_IDS); if (x) { e.ex = x; e.exAt = at; } }
+    else log.quiet.push(x ? { t, at, ids: [id], ex: x, exAt: at } : { t, at, ids: [id] });
+  });
+}
+function audioQuietCount() { return _audioLogList("quiet").length; }
+function audioQuietText() {
+  return _audioLogList("quiet").map(e => {
+    const n = (e.ids || []).length;
+    return e.t + (n > 1 ? ` · ×${n}${n >= AUDIO_QUIET_IDS ? "+" : ""}` : "") + (e.ex ? ` · e.g. ${e.ex}` : "");
+  }).join("\n");
+}
+
 // Flags a recording, or flags it again. The note box shows the notes it
 // has (every device's, " / " between them): left as it is, or left empty,
 // they stay; changed, the new text replaces them — and the old ones are
@@ -659,10 +720,10 @@ function audioFlagText() { return _audioLogList("flags").map(f => { const n = _a
 // Marks these entries copied out — every id they hold: gone from the log
 // here and, once synced, everywhere. Anything written after them (a new
 // id) stays.
-function _audioLogDone(flags, misses) {
-  if (!flags.length && !misses.length) return;
+function _audioLogDone(flags, misses, quiet = []) {
+  if (!flags.length && !misses.length && !quiet.length) return;
   _audioLogWrite(log => {
-    flags.concat(misses).forEach(e => (e.ids || []).forEach(id => log.done.push(id)));
+    flags.concat(misses, quiet).forEach(e => (e.ids || []).forEach(id => log.done.push(id)));
   });
 }
 function audioClearFlags() { _audioLogDone(_audioLogList("flags").slice(), []); }
@@ -874,10 +935,10 @@ function audioSettingsHtml() {
 // before it was pasted, say) — kept on the device that copied it.
 function audioVoiceLogRowHtml() {
   if (!AUDIO.ready || !audioSupported()) return "";
-  const flags = audioFlagCount(), misses = audioInstalledKinds().length ? audioMissCount() : 0;
-  if (flags + misses) {
+  const flags = audioFlagCount(), misses = audioInstalledKinds().length ? audioMissCount() : 0, quiet = audioQuietCount();
+  if (flags + misses + quiet) {
     const full = audioLogNearlyFull() ? " The log is nearly full: copy it now." : "";
-    return setNavHtml("📝", `Copy voice log · ${flags + misses}`, [flags ? `${flags} flagged` : "", misses ? `${misses} without a recording` : ""].filter(Boolean).join(", ") + ". Paste it to Claude." + full, "audioCopyLog()");
+    return setNavHtml("📝", `Copy voice log · ${flags + misses + quiet}`, [flags ? `${flags} flagged` : "", misses ? `${misses} without a recording` : "", quiet ? `${quiet} ${quiet === 1 ? "place" : "places"} that said nothing` : ""].filter(Boolean).join(", ") + ". Paste it to Claude." + full, "audioCopyLog()");
   }
   const last = _audioLastCopy();
   return last ? setNavHtml("📝", "Copy the last voice log again", `Copied ${new Date(last.at).toLocaleString()}.`, "audioCopyLastAgain()") : "";
@@ -905,6 +966,7 @@ function audioLogText() {
   const out = [`Voice log (${lang}${AUDIO.manifest ? ", pack " + AUDIO.manifest.v : ""}):`];
   if (audioFlagCount()) out.push("Flagged recordings:", audioFlagText());
   if (audioMissCount()) out.push("Phrases without a recording:", audioMissText());
+  if (audioQuietCount()) out.push("Exercises that said nothing:", audioQuietText());
   return out.join("\n");
 }
 // Copying marks exactly what was copied as done (on every device, once
@@ -912,11 +974,11 @@ function audioLogText() {
 // newer pack has recorded since they were noted are left out of the copy
 // and marked done with the rest.
 function audioCopyLog() {
-  const flags = _audioLogList("flags").slice(), misses = _audioLogList("misses").slice();
+  const flags = _audioLogList("flags").slice(), misses = _audioLogList("misses").slice(), quiet = _audioLogList("quiet").slice();
   const text = audioLogText();
   const done = () => {
     try { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); } catch (e) {}
-    _audioLogDone(flags, misses);
+    _audioLogDone(flags, misses, quiet);
     if (typeof showCelebrateToast === "function") showCelebrateToast("📝", "Copied", "Paste it to Claude");
     if (typeof renderSettingsPanel === "function") renderSettingsPanel();
   };

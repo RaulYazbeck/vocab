@@ -358,6 +358,8 @@ function typoFire() {
   if (!t.near) P.secretOk.n++;
   if (typeof logEvent === "function") logEvent("secretOk", { m: t.m || "", n: P.secretOk.n, near: !!t.near });
   t.ok();
+  // ("my typo": the miss was already answered and said — this is no new answer)
+  if (typeof audioQuietOk === "function") audioQuietOk();
   _mistakeHoldUntil = 0; // a success now: Next must not wait on the old miss
   if (typeof saveState === "function") saveState();
 }

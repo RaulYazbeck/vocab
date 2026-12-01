@@ -401,7 +401,7 @@ def main():
         if lines and lines[0].startswith("Voice log ("):
             part, keep = None, []
             for l in lines[1:]:
-                if l in ("Flagged recordings:", "Phrases without a recording:"):
+                if l in ("Flagged recordings:", "Phrases without a recording:", "Exercises that said nothing:"):
                     part = l
                 elif part == "Flagged recordings:":
                     keep.append(l)

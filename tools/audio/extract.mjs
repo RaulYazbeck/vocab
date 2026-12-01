@@ -34,7 +34,7 @@ let extra = extraFile ? fs.readFileSync(extraFile, "utf8").split(/\r?\n/).map(l 
 if (extra.length && extra[0].startsWith("Voice log (")) {
   let part = null; const keep = [];
   for (const l of extra.slice(1)) {
-    if (l === "Flagged recordings:" || l === "Phrases without a recording:") part = l;
+    if (l === "Flagged recordings:" || l === "Phrases without a recording:" || l === "Exercises that said nothing:") part = l;
     else if (part === "Phrases without a recording:") keep.push(l);
   }
   extra = keep;

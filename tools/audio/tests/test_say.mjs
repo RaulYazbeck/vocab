@@ -133,6 +133,65 @@ await page.evaluate(() => document.getElementById("tt-card").addEventListener("c
 await page.click("#tt [data-tap-say]");
 moved = await page.evaluate(() => !!window.__moved);
 ok((await said()).includes("der Vater") && !moved, "a tap says it and never also moves a game on");
+console.log("5b. a conversation put in order: its lines, one after another");
+await clear();
+await page.evaluate(() => { const t = document.getElementById("tt"); if (t) t.remove(); });
+const conv = await page.evaluate(() => {
+  const host = document.getElementById("game-screen") || document.body;
+  const set = cxSet("dresp.o"), item = set.items[0];
+  cxRun(host, [{ set: set.id, item, i: 0 }], { mode: "menu", kind: "practice", sec: set.sec, title: "Test" });
+  return item.a.slice();
+});
+await page.waitForSelector("#cx-bank .gs-tok");
+for (let j = 0; j < conv.length; j++) await page.evaluate(j => { const c = _cx.list[0]; const bi = c.bank.findIndex(b => b.i === j); document.querySelector(`#cx-bank [data-b="${bi}"]`).click(); }, j);
+ok((await said()).length === 0, "nothing said while the lines are put in order");
+await page.evaluate(() => cxCheckCur());
+await page.waitForFunction(n => window.__said.length >= n, conv.length, { timeout: 20000 }).catch(() => {});
+ok(JSON.stringify(await said()) === JSON.stringify(conv), "after Check: every line, in order", JSON.stringify(await said()));
+ok(await page.evaluate(lines => lines.every(l => audioFind(l)), conv), "every line has its recording");
+await page.evaluate(() => { try { cxNext(); } catch (e) {} speakStop(); });
+
+console.log("5c. Type Rush, Timer and True/False say the word once answered");
+for (const id of ["typerush", "timer", "truefalse"]) {
+  const gp = await ctx.newPage(); gp.on("pageerror", e => errs.push(e.message));
+  await gp.addInitScript(() => { speechSynthesis.speak = u => {}; });
+  await gp.goto(`${B}/de/index.html`);
+  await gp.waitForFunction(() => typeof AUDIO !== "undefined" && AUDIO.ready && typeof launchGame === "function", null, { timeout: 20000 });
+  await gp.evaluate(() => { const o = document.getElementById("audio-offer"); if (o) o.remove(); });
+  await gp.evaluate(() => audioDownload(["w", "s"]));
+  await gp.evaluate(() => {
+    window.__said = []; const o = window.speak; window.speak = (t, r, opts) => { window.__said.push(t); return o(t, r, opts); };
+    window.__pool = ALL_GROUPS[0].decks.flatMap(d => d.words.map((w, i) => ({ ...w, deckId: d.id, deckName: d.name, idx: i, anki: false })));
+    window.__pool.forEach(w => { const ws = getWS(w.deckId, w.idx); ws.st = 3; ws.correct = 3; });
+  });
+  await gp.evaluate(id => launchGame(id, { pool: window.__pool, size: "full" }), id);
+  const ready = id === "truefalse" ? "#game-screen .tf-card" : "#game-screen input:not([disabled])";
+  for (let i = 0; i < 10 && !(await gp.$(ready)); i++) {
+    await gp.evaluate(() => { const go = [...document.querySelectorAll("#game-screen .g-big-btn")].find(x => /let.?s go|start|play/i.test(x.textContent)); if (go) go.click(); });
+    await gp.waitForTimeout(300);
+  }
+  await gp.waitForTimeout(300);
+  await gp.evaluate(() => { window.__said = []; });
+  if (id === "truefalse") {
+    ok((await gp.evaluate(() => window.__said.length)) === 0, "truefalse: nothing said while a pair is judged");
+    // press left, right, … until one is wrong (a right swipe says nothing)
+    for (let k = 0; k < 8; k++) {
+      const n = await gp.evaluate(() => window.__said.length);
+      if (n) break;
+      await gp.keyboard.press(k % 2 ? "ArrowRight" : "ArrowLeft");
+      await gp.waitForTimeout(500);
+      if (await gp.evaluate(() => window.__said.length)) break;
+      await gp.evaluate(() => { const c = [...document.querySelectorAll("#game-screen button")].find(x => /continue/i.test(x.textContent)); if (c) c.click(); });
+    }
+  } else {
+    await gp.fill("#game-screen input", "xq");
+    await gp.keyboard.press("Enter");
+    await gp.waitForTimeout(500);
+  }
+  const s = await gp.evaluate(() => window.__said.slice());
+  ok(s.length === 1 && (await gp.evaluate(t => !!audioFind(t), s[0])), `${id}: a miss says the right word (recorded)`, JSON.stringify(s));
+  await gp.close();
+}
 ok(errs.length === 0, "no page errors (German)", errs.join(" | "));
 
 console.log("6. the French app is left as it was");

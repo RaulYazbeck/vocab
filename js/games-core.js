@@ -80,6 +80,11 @@ function gameForm(word) {
   if (f === undefined) { f = formOf(raw); _formCache.set(raw, f); }
   return f;
 }
+// What a game says for a word once it is answered: a verb form as the
+// verb track says it (the lesson card's tap), any other word as shown.
+function gameSayText(word) {
+  return word && word.vx && typeof vxSayText === "function" ? vxSayText(word.vx) : gameForm(word);
+}
 function gamePrompt(word) { return String(word.en || "").trim(); }
 // A prompt's spaced " / " alternatives ("please / you're welcome" →
 // please, you're welcome). A distractor sharing one would be a second
@@ -1110,6 +1115,7 @@ function makeCtx(def, pool, size, opts) {
     // Record a correct answer on a specific word (credit at the end).
     hit(w, kind = "recognition") {
       if (!w) return;
+      if (typeof audioExpectSay === "function") audioExpectSay(`${def.name} · right answer`, gameForm(w));
       ctx.typoPend = null;
       const k = wordKey(w), prev = ctx.hits.get(k);
       if (!prev || (prev.kind !== "recall" && kind === "recall")) ctx.hits.set(k, { w, kind });
@@ -1230,6 +1236,7 @@ function makeCtx(def, pool, size, opts) {
     // info (optional, for the learning log): { given, type, expected }.
     // A typed answer is picked up from gradeTyped by itself.
     missed(word, info = {}) {
+      if (word && typeof audioExpectSay === "function") audioExpectSay(`${def.name} · miss`, gameForm(word));
       if (word && ctx.typoPend && !ctx.typoPend.word) ctx.typoPend.word = word;
       if (word && !ctx.missedWords.some(w => sameWord(w, word))) ctx.missedWords.push(word);
       // What was missed, per word: "plural" when only its plural was —
