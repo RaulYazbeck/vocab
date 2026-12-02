@@ -58,11 +58,7 @@ registerGame({
     { twins: true, ear: 0.5 },
   ],
   twists: ["golden", "sudden"],
-  howTo: () => [
-    "Drag each sentence onto the timeline — or tap the tense where it belongs.",
-    "Right time but the other tense of that time counts as close — the card says what tells them apart.",
-    "Sentences from the cards you've met, tenses of your level.",
-  ],
+  howTo: () => ["Drag each sentence to its tense on the timeline — or tap the tense."],
   requirement(pool) {
     const s = timelineSentencesMemo(pool);
     const ts = new Set(s.map(x => x.r.t));

@@ -17,7 +17,7 @@ registerGame({
     { words: 30, per: 3000 },
   ],
   twists: ["golden", "turbo", "sudden"],
-  howTo: ["Type every word before the clock runs out.", "A miss sends the word to the back of the line — you win only when each one is right.", "No mistakes at all = ★★★."],
+  howTo: ["Type every word before the clock runs out — a miss comes back later."],
   requirement(pool) {
     const n = distinctCount(pool);
     return n >= 6 ? { ok: true } : { ok: false, reason: `Needs 6 words — you have ${n}` };

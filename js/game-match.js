@@ -22,7 +22,7 @@ const MATCH_MIN = 6;
 registerGame({
   id: "match", name: "Match Pairs", icon: "🧩", skill: "Recognition", timed: true,
   ranks: MATCH_RANKS, twists: ["mirror", "golden", "turbo", "sudden"], credit: "recognition",
-  howTo: ["Tap each word, then its translation.", "Each board sticks to one kind of word where it can — all nouns, all verbs… — so look closely."],
+  howTo: ["Tap each word, then its translation."],
   requirement(pool) {
     const need = MATCH_MIN, n = distinctCount(pool);
     return n >= need ? { ok: true } : { ok: false, reason: `Needs ${need} words — you have ${n}` };

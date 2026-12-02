@@ -51,12 +51,7 @@ registerGame({
     { tOpts: 7, mOpts: 4, twins: true, ear: 0.5 },
   ],
   twists: ["golden", "sudden"],
-  howTo: () => [
-    "A verb form appears. In each column — Who? · When? · Means — tap EVERY option that fits, then ⏎ Check (Enter on a keyboard).",
-    "A column counts only with all the right ones and nothing else: \"liest\" is du and er/sie/es.",
-    "Then the form splits into colours: the person ending, the tense marker. Read any form by its pieces.",
-    `Verbs you've met, tenses of your level. The meanings are in ${VL_FR ? "Spanish" : "English"}.`,
-  ],
+  howTo: () => ["In each column, tap every option that fits the verb form, then Check."],
   requirement(pool) {
     const n = threadVerbs(pool).length;
     return n >= 4 ? { ok: true } : { ok: false, reason: `Needs 4 verbs you've met — you have ${n}` };
