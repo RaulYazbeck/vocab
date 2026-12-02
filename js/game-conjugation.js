@@ -173,9 +173,8 @@ registerGame({
     { clock: 0 }, { clock: 45000 }, { clock: 35000, meaning: true }, { clock: 30000, meaning: true }, { clock: 25000, meaning: true },
   ],
   twists: ["golden", "turbo", "sudden"],
-  howTo: () => [(speakOn() ? "Say" : "Type") + " the verb form for the person and tense shown" + (speakOn() ? ", then tap Show." : "."),
-    ...(IS_FRENCH_APP ? [] : ["Type the whole verb: a separable prefix, a reflexive pronoun and a Sie command's Sie are part of the answer (schalten Sie ein). The pronoun on the reel is optional. The line under the reels says how many words."]),
-    "Only verbs you've met, in the tenses of your level. In the Games hub, a clock per spin from 🥈 Silver."],
+  howTo: () => [(speakOn() ? "Say" : "Type") + " the verb form for the person and tense shown"
+    + (IS_FRENCH_APP ? "" : " — prefix and reflexive pronoun included") + (speakOn() ? ", then tap Show." : ".")],
   requirement(pool) {
     // Only with 4 verbs you've met (or 4 deck cards) — never a machine
     // full of verbs you've never seen.
