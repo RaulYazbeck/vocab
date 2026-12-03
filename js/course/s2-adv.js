@@ -89,7 +89,7 @@ cxPack({
             { at: "r1", k: "pick", q: "Which one says *how often*?", o: ["manchmal", "dort", "leider"], a: 0, why: "**manchmal** (sometimes) says how often." },
             { at: "r1", k: "pick", q: "Ich habe ___ keine Zeit. (unfortunately)", o: ["leider", "hoffentlich", "vielleicht"], a: 0, why: "*unfortunately* is **leider**." },
             { at: "r2", k: "pick", q: "Vielleicht ___ morgen.", o: ["kommt er", "er kommt"], a: 0, why: "The adverb comes first, so the verb comes next: **kommt er**." },
-            { at: "r2", k: "order", q: "Build it: Hopefully it won't rain.", a: ["Hoffentlich", "regnet", "es", "nicht."], why: "Adverb, then verb, then subject." },
+            { at: "r2", k: "order", q: "Build it — *hoffentlich* first: Hopefully it won't rain.", a: ["Hoffentlich", "regnet", "es", "nicht."], why: "Adverb, then verb, then subject." },
             { at: "r3", k: "pick", q: "I often see him:", o: ["Ich sehe ihn oft.", "Ich oft sehe ihn.", "Ich sehe oft ihn."], a: 0, why: "After the verb and the pronoun: ihn **oft**." },
             { at: "r3", k: "pick", q: "I often drink tea:", o: ["Ich trinke oft Tee.", "Ich oft trinke Tee.", "Oft ich trinke Tee."], a: 0, why: "After the verb, before the noun: **oft** Tee." },
             { at: "r4", k: "pick", q: "Die Kinder spielen ___.", o: ["draußen", "raus"], a: 0, why: "Where they are: **draußen**." },

@@ -54,7 +54,7 @@ cxPack({
             { at: "r2", k: "pick", q: "Tom sieht ___ im Spiegel. (himself)", o: ["sich", "ihn"], a: 0, why: "It is the same person: **sich**." },
             { at: "r2", k: "pick", q: "Lea sieht ihre Freundin und ruft ___. (her friend)", o: ["sie", "sich"], a: 0, why: "It is another person: **sie**." },
             { at: "r3", k: "pick", q: "Darf ich ___ vorstellen? Ich bin Tom.", o: ["mich", "mir", "sich"], a: 0, why: "With ich: **mich**." },
-            { at: "r3", k: "order", q: "Build it: Today I'm looking forward to the film.", a: ["Heute", "freue", "ich", "mich", "auf den Film."], why: "The verb, then the subject, then the reflexive right after." },
+            { at: "r3", k: "order", q: "Build it — *heute* first: Today I'm looking forward to the film.", a: ["Heute", "freue", "ich", "mich", "auf den Film."], why: "The verb, then the subject, then the reflexive right after." },
             { at: "table", k: "pick", q: "Ihr seht ___ im Spiegel.", o: ["euch", "sich", "uns"], a: 0, why: "With ihr: **euch**." },
             { at: "trap", k: "pick", q: "Which is right?", o: ["Wir waschen uns.", "Wir waschen sich."], a: 0, why: "With wir: **uns**. sich is only for er, sie, es and Sie." },
           ] },

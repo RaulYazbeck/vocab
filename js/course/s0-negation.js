@@ -50,7 +50,7 @@ cxPack({
             { at: "r1", k: "why", q: "Why **kein** in *Er ist kein Lehrer*?", o: ["A job said without an article is negated with kein", "Lehrer is masculine", "kein always goes before a person"], a: 0, why: "*Er ist Lehrer* has no article, so it becomes kein Lehrer." },
             { at: "r2", k: "pick", q: "Wir haben ___ Hund. (der Hund · einen Hund)", o: ["keinen", "kein", "keine"], a: 0, why: "ein would be einen here, so kein becomes **keinen**." },
             { at: "r2", k: "type", cx: true, q: "Sie hat Geschwister. → Sie hat ___ Geschwister.", a: ["keine"], r: ["neg.kein-end"], why: "A plural with no ein takes **keine**." },
-            { at: "r3", k: "order", q: "Build it: I'm not working today.", a: ["Heute", "arbeite", "ich", "nicht"], why: "To negate the whole action, nicht goes at the end." },
+            { at: "r3", k: "order", q: "Build it: I'm not working today.", a: ["Heute", "arbeite", "ich", "nicht"], also: ["Ich arbeite heute nicht"], why: "To negate the whole action, nicht goes at the end." },
             { at: "r3", k: "pick", q: "Which is right?", o: ["Wir sind heute nicht zu Hause.", "Wir sind heute zu Hause nicht."], a: 0, why: "nicht goes **before** a place: nicht zu Hause." },
             { at: "r3", k: "pick", q: "Which is right?", o: ["Ich habe den Film nicht gesehen.", "Ich habe nicht den Film gesehen."], a: 0, why: "nicht goes after the object, before gesehen. *nicht den Film* needs sondern." },
             { at: "r4", k: "pick", q: "Ich fahre ___ nach Bern, sondern nach Basel.", o: ["nicht", "kein", "keinen"], a: 0, why: "nicht goes right before the part you correct." },
