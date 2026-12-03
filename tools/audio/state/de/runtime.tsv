@@ -175,7 +175,6 @@ s	_course:s0.accpron	Lukas ist krank — wir besuchen ihn heute.
 s	_course:s0.accpron	Man arbeitet am Sonntag nicht.
 s	_course:s0.accpron	Man darf hier nicht parken.
 s	_course:s0.accpron	Man darf hier nicht parkieren.
-s	_course:s0.accpron	Man darf hier nicht rauchen.
 s	_course:s0.accpron	Man darf im Museum nichts anfassen.
 s	_course:s0.accpron	Man darf nach zehn Uhr nicht laut sein. Man muss den Abfall trennen.
 s	_course:s0.accpron	Man fährt hier sehr schnell.
@@ -1023,7 +1022,6 @@ s	_course:s0.v2q	Meine Eltern wohnen in Spanien.
 s	_course:s0.v2q	Meine Mutter wohnt in Porto. Mein Bruder wohnt in Lyon.
 s	_course:s0.v2q	Meine Schwester wohnt in Lausanne.
 s	_course:s0.v2q	Morgen kann ich nicht kommen.
-s	_course:s0.v2q	Morgen rufe ich dich an.
 s	_course:s0.v2q	Morgens trinke ich keinen Kaffee.
 s	_course:s0.v2q	Musst du morgen arbeiten?
 s	_course:s0.v2q	Möchten Sie mitkommen?
@@ -11966,8 +11964,11 @@ s	_sheet:cx.front1	Ich bin müde, trotzdem komme ich mit.
 s	_sheet:cx.front1	Jeden Morgen um sieben trinke ich einen Kaffee.
 s	_sheet:cx.front1	Zeit habe ich heute leider nicht.
 s	_sheet:cx.front2	Er muss heute allein im Büro arbeiten.
+s	_sheet:cx.front2	Heute Abend essen wir mit Freunden zu Hause.
 s	_sheet:cx.front2	Ich fahre jeden Tag mit dem Bus zur Arbeit.
 s	_sheet:cx.front2	Ich fahre morgen mit dem Velo zur Arbeit.
+s	_sheet:cx.front2	Mit Freunden essen wir heute Abend zu Hause.
+s	_sheet:cx.front2	Mit dem Zug fahre ich morgen nach Basel.
 s	_sheet:cx.front2	Nach Bern fahre ich morgen mit dem Zug.
 s	_sheet:cx.front2	Wir essen heute Abend mit Freunden zu Hause.
 s	_sheet:cx.front2	Wir wollen am Sonntag zu Hause bleiben.
@@ -12107,6 +12108,7 @@ s	_sheet:cx.neg1	Das ist nicht der Bus nach Zürich.
 s	_sheet:cx.neg1	Das ist nicht teuer.
 s	_sheet:cx.neg1	Er kommt morgen nicht.
 s	_sheet:cx.neg1	Heute arbeite ich nicht.
+s	_sheet:cx.neg1	Ich arbeite heute nicht.
 s	_sheet:cx.neg1	Ich fahre nicht nach Bern, sondern nach Basel.
 s	_sheet:cx.neg1	Ich habe den Film nicht gesehen.
 s	_sheet:cx.neg1	Ich habe nicht geschlafen.
@@ -12162,6 +12164,7 @@ s	_sheet:cx.pfx	Wir sind letztes Jahr nach Basel umgezogen.
 s	_sheet:cx.pl1	die Lehrerinnen
 s	_sheet:cx.pl2	drei Stunden
 s	_sheet:cx.pl2	zwei Kinder
+s	_sheet:cx.pman	Ein Schlüssel wurde uns gegeben.
 s	_sheet:cx.pman	Es wird viel getanzt.
 s	_sheet:cx.pman	Ich werde gefragt.
 s	_sheet:cx.pman	Man feiert den 1. August mit Feuerwerk.
@@ -12475,6 +12478,7 @@ s	_sheet:cx.zu2	Warum fährst du Velo? Um Geld zu sparen.
 s	_sheet:cx.zu2	anstatt fernzusehen
 s	_sheet:cx.zu2	…, um Geld zu sparen.
 s	_sheet:fu1	Es wird morgen regnen.
+s	_sheet:fu1	Morgen werde ich kommen.
 s	_sheet:fu1	Wir werden bald umziehen.
 s	_sheet:fu2	Das wird bestimmt klappen.
 s	_sheet:fu2	Er wird wohl schlafen.
@@ -12512,8 +12516,11 @@ s	_sheet:im3	Beeilen Sie sich!
 s	_sheet:im3	Komm doch mal her!
 s	_sheet:im3	Komm doch mal vorbei!
 s	_sheet:im3	Mach bitte die Tür zu!
+s	_sheet:im3	Mach die Tür bitte zu!
 s	_sheet:im3	Ruf mich morgen an!
 s	_sheet:im3	Setzen Sie sich!
+s	_sheet:k21	Gern würde ich kommen.
+s	_sheet:k21	Gern würden wir reisen.
 s	_sheet:k21	Ich würde es kaufen.
 s	_sheet:k21	Ich würde gern kommen.
 s	_sheet:k21	Ich würde gern mehr reisen.
@@ -12567,6 +12574,7 @@ w	_sheet:k25	ich bliebe
 w	_sheet:k25	ich fände
 w	_sheet:k25	ihr fändet
 w	_sheet:k25	wir kämen
+s	_sheet:k2p1	Gern wäre ich mitgekommen.
 s	_sheet:k2p1	Ich hätte dich gern gesehen.
 s	_sheet:k2p1	Ich hätte geholfen.
 s	_sheet:k2p1	Ich wäre fast hingefallen.
@@ -12591,6 +12599,8 @@ s	_sheet:k2p2	dass ich hätte kommen müssen.
 s	_sheet:k2p2	weil ich hätte arbeiten müssen.
 s	_sheet:k2p2	…, dass er hätte warten müssen.
 w	_sheet:mine	sich verhalten
+s	_sheet:pf1	Gestern habe ich Pizza gegessen.
+s	_sheet:pf1	Gestern haben wir Oma besucht.
 s	_sheet:pf1	Ich habe es gestern vergessen.
 s	_sheet:pf1	Ich habe es vergessen.
 s	_sheet:pf1	Ich habe gestern Pizza gegessen.
@@ -12781,6 +12791,8 @@ s	_sheet:pf6	Gestern habe ich lange gearbeitet.
 s	_sheet:pf6	Gestern war ich müde.
 s	_sheet:pf6	Heute habe ich viel gegessen.
 s	_sheet:pf6	Ich bin nicht gekommen, weil ich krank gewesen bin.
+s	_sheet:pf6	Ich habe am Montag ein Auto gekauft.
+s	_sheet:pf6	Ich habe heute viel gegessen.
 s	_sheet:pf6	Ich war krank.
 s	_sheet:pf6	dass er gekommen ist.
 s	_sheet:pf6	ob sie angerufen hat.
@@ -12815,8 +12827,11 @@ s	_sheet:pr4	Er spricht drei Sprachen.
 s	_sheet:pr4	Fährst du mit dem Bus?
 s	_sheet:pr4	Sie liest gern Krimis.
 s	_sheet:pr4	sie sieht
+s	_sheet:pr5	Heute muss ich arbeiten.
 s	_sheet:pr5	Ich muss heute arbeiten.
 s	_sheet:pr5	Ich möchte einen Kaffee.
+s	_sheet:pr5	Jetzt wollen wir essen.
+s	_sheet:pr5	Man darf hier nicht rauchen.
 s	_sheet:pr5	Wir müssen jetzt gehen.
 s	_sheet:pr5	Wir wollen jetzt essen.
 s	_sheet:pr6	Der Zug kommt um acht an.
@@ -12826,6 +12841,7 @@ s	_sheet:pr6	Ich muss früh aufstehen.
 s	_sheet:pr6	Ich rufe dich morgen an.
 s	_sheet:pr6	Ich will heute einkaufen.
 s	_sheet:pr6	Kannst du mich abholen?
+s	_sheet:pr6	Morgen rufe ich dich an.
 s	_sheet:pr6	Wann stehst du auf?
 s	_sheet:pr6	dass der Zug um acht ankommt.
 s	_sheet:pr6	weil ich dich anrufe.
@@ -12880,6 +12896,7 @@ s	_sheet:pv3	Das muss erledigt werden.
 s	_sheet:pv3	Das muss heute erledigt werden.
 s	_sheet:pv3	Der Brief ist geschickt worden.
 s	_sheet:pv3	Der Brief ist geschrieben worden.
+s	_sheet:pv3	Heute muss das erledigt werden.
 s	_sheet:pv3	Ich bin eingeladen worden.
 s	_sheet:pv3	Ich bin zur Party eingeladen worden.
 s	_sheet:pv4	Das Bild wurde von Picasso gemalt.

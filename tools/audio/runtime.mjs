@@ -129,7 +129,8 @@ const found = await page.evaluate(() => {
   // your verbs — g — is a verb form, listed with the verb cards below).
   const tables = sh => ((sh.table && sh.table.rows) || []).forEach(r => r.slice(1).forEach(c => typeof gsCellSays === "function" && gsCellSays(c).forEach(([, t]) => add(t, "s", "_sheet:" + sh.id, "", "tables"))));
   const quiz = sh => typeof cxQuizSayText === "function" && (sh.quiz || []).forEach(Q => {
-    if (!Q.g) return add(cxQuizSayText(Q), "s", "_sheet:" + sh.id, "", "quiz");
+    // (an order question's other right sentences too: one built that way is said as built)
+    if (!Q.g) { (Q.also || []).forEach(s => add(cxQuizSayText({ ...Q, a: [s] }), "s", "_sheet:" + sh.id, "", "quiz")); return add(cxQuizSayText(Q), "s", "_sheet:" + sh.id, "", "quiz"); }
     // A question made from your verbs (gqResolve): any verb of its set, any of its persons
     // (and, in the modal passive, any modal) — said as the verb track says the form.
     if (typeof GQ_SETS === "undefined" || typeof gqPersons !== "function") return;
