@@ -89,7 +89,7 @@ cxPack({
             { at: "r1", k: "type", cx: true, q: "Ich warte ___, dass er anruft.", a: ["darauf"], r: ["wd.dass"], why: "warten auf, before a sentence: **darauf**, dass …" },
             { at: "r2", k: "pick", q: "Morgen ist Feiertag. — ___ habe ich nicht gedacht.", o: ["Daran", "An es", "Woran"], a: 0, why: "It points back, and the verb is denken an: **daran**." },
             { at: "r2", k: "pick", q: "Er ist immer unpünktlich. ___ ärgere ich mich.", o: ["Darüber", "Über es", "Worüber"], a: 0, why: "sich ärgern über, pointing back: **darüber**." },
-            { at: "r2", k: "order", q: "Build it: I have no time for that.", a: ["Dafür", "habe", "ich", "keine Zeit."], why: "The da-word first, then the verb: Dafür **habe** ich …" },
+            { at: "r2", k: "order", q: "Build it — the da-word first: I have no time for that.", a: ["Dafür", "habe", "ich", "keine Zeit."], why: "The da-word first, then the verb: Dafür **habe** ich …" },
             { at: "table", k: "pick", q: "Die Prüfung ist morgen. ___ habe ich Angst.", o: ["Davor", "Darvor", "Vor es"], a: 0, why: "Angst haben vor: **davor**, with no r." },
             { at: "trap", k: "pick", q: "Which is right?", o: ["Ich freue mich darauf, dass ihr kommt.", "Ich freue mich auf, dass ihr kommt."], a: 0, why: "Before a dass-sentence, the preposition goes inside a da-word: **darauf**." },
           ] },

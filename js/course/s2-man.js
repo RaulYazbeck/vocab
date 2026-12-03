@@ -48,7 +48,7 @@ cxPack({
             { at: "r2", k: "pick", q: "There is a lot of dancing:", o: ["Es wird viel getanzt.", "Es ist viel getanzt.", "Er wird viel getanzt."], a: 0, why: "No subject: **es** fills the first place, then **wird** + Partizip II." },
             { at: "r2", k: "pick", q: "Am Sonntag ___ nicht gearbeitet.", o: ["wird", "werden", "ist"], a: 0, why: "No subject: the verb stays in the er-form, **wird**." },
             { at: "r3", k: "pick", q: "Man hilft mir. →", o: ["Mir wird geholfen.", "Ich werde geholfen.", "Mich wird geholfen."], a: 0, why: "helfen takes the dative, and the dative stays: **Mir** wird geholfen." },
-            { at: "r3", k: "order", q: "Build it: We were given a key.", a: ["Uns", "wurde", "ein Schlüssel", "gegeben."], why: "uns stays dative; ein Schlüssel is the subject." },
+            { at: "r3", k: "order", q: "Build it: We were given a key.", a: ["Uns", "wurde", "ein Schlüssel", "gegeben."], also: ["Ein Schlüssel wurde uns gegeben."], why: "uns stays dative; ein Schlüssel is the subject." },
             { at: "r4", k: "pick", q: "People in general:", o: ["Man feiert den 1. August mit Feuerwerk.", "Der 1. August feiert mit Feuerwerk."], a: 0, why: "For people in general, use **man**." },
             { at: "r4", k: "pick", q: "It matters who did it:", o: ["Meine Nachbarin hat das Paket angenommen.", "Das Paket ist angenommen worden."], a: 0, why: "To say **who**, use the active." },
             { at: "table", k: "pick", q: "Man fragt mich. → ___ gefragt.", o: ["Ich werde", "Mich wird", "Mir wird"], a: 0, why: "fragen takes the accusative, so mich becomes the subject: **ich werde** gefragt. Only a dative stays (mir wird geholfen)." },

@@ -42,7 +42,7 @@ cxPack({
             { at: "r1", k: "pick", q: "Which is right?", o: ["Mein Bruder wohnt in Bern.", "Mein wohnt Bruder in Bern.", "Mein Bruder in Bern wohnt."], a: 0, why: "[Mein Bruder] is one element, so the verb comes right after it." },
             { at: "r1", k: "order", q: "Build it: My colleague is from Chur.", a: ["Meine Kollegin", "kommt", "aus Chur."], why: "The subject first, then the verb." },
             { at: "r2", k: "pick", q: "Which is right?", o: ["Morgen fahre ich nach Bern.", "Morgen ich fahre nach Bern."], a: 0, why: "Morgen comes first, so the verb follows, then ich." },
-            { at: "r2", k: "order", q: "Build it: On Sunday we sleep in.", a: ["Am Sonntag", "schlafen", "wir", "lange."], why: "The time first, the verb second, then the subject." },
+            { at: "r2", k: "order", q: "Build it — the time first: On Sunday we sleep in.", a: ["Am Sonntag", "schlafen", "wir", "lange."], why: "The time first, the verb second, then the subject." },
             { at: "r3", k: "pick", q: "Which is right?", o: ["Ich kann heute nicht kommen.", "Ich kann kommen heute nicht."], a: 0, why: "kommen, the second verb part, goes to the end." },
             { at: "r3", k: "type", cx: true, q: "Ich rufe dich morgen ___. (anrufen)", a: ["an"], r: ["v2.end"], why: "The prefix an goes to the end: Ich rufe dich morgen an." },
             { at: "table", k: "pick", q: "Morgen ___ ich nach Bern.", o: ["fahre", "fahren", "ich fahre"], a: 0, why: "The verb takes second place: Morgen fahre ich." },

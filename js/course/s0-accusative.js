@@ -76,7 +76,7 @@ cxPack({
             { at: "r2", k: "pick", q: "Hier gibt es ___ Supermarkt.", o: ["einen", "ein", "eine"], a: 0, why: "es gibt takes the accusative: einen Supermarkt." },
             { at: "r2", k: "pick", q: "Ich habe ___ Hund. (kein)", o: ["keinen", "kein", "keine"], a: 0, why: "haben takes the accusative: keinen Hund." },
             { at: "r3", k: "pick", q: "Which is right?", o: ["Den Film kenne ich schon.", "Der Film kenne ich schon."], a: 0, why: "Even in first place it's the object, so it's den." },
-            { at: "r3", k: "order", q: "Build it: The coffee I drink black.", a: ["Den Kaffee", "trinke", "ich", "schwarz."], why: "The object first, then the verb, then the subject." },
+            { at: "r3", k: "order", q: "Build it — the coffee first: The coffee I drink black.", a: ["Den Kaffee", "trinke", "ich", "schwarz."], why: "The object first, then the verb, then the subject." },
             { at: "table", k: "pick", q: "Ich besuche ___ Onkel. (unser)", o: ["unseren", "unser", "unsere"], a: 0, why: "Before a masculine object, unser becomes unseren." },
             { at: "trap", k: "pick", q: "Ich treffe heute ___ (Herr Meier).", o: ["Herrn Meier", "Herr Meier", "Herren Meier"], a: 0, why: "As an object, Herr adds -n: Herrn Meier." },
           ] },

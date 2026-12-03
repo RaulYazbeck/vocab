@@ -681,7 +681,7 @@ const VXF_ES = {
   "Back": "Atrás", "Back to the exercise": "Volver al ejercicio", "Quiz ▶": "Quiz ▶", "Next ›": "Siguiente ›", "back to the sheet": "de vuelta a la ficha",
   "Previous part": "Parte anterior", "Next part": "Parte siguiente", "Back to the quiz ▶": "Volver al quiz ▶", "🏆 optional": "🏆 opcional",
   "Question {0} of {1}": "Pregunta {0} de {1}", "Once more — the one you missed": "Otra vez — la que fallaste", "type it…": "escríbelo…",
-  "tap the words in order": "toca las palabras en orden", "Your sentence": "Tu oración", "Check": "Revisar",
+  "tap the words in order": "toca las palabras en orden", "Also right:": "También correcto:", "Your sentence": "Tu oración", "Check": "Revisar",
   "check the spelling": "revisa la ortografía",
   "≈ Almost — {0} — try again": "≈ Casi — {0} — inténtalo otra vez", "≈ Same answer — change it first: {0}": "≈ La misma respuesta — cámbiala primero: {0}", "✓ Right": "✓ Correcto", "✗ Answer:": "✗ Respuesta:",
   "📖 See it in the sheet — {0}": "📖 Verlo en la ficha — {0}", "This question comes back once at the end.": "Esta pregunta vuelve una vez al final.",

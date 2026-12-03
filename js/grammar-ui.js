@@ -316,6 +316,23 @@ function gsOrderOf(q) {
   for (let t = 0; t < 8; t++) { shuffle(idx); if (q.k !== "order" || idx.some((v, i) => q.a[v] !== q.a[i])) break; }
   return idx;
 }
+// An order question's block as it shows. In the bank the first one waits
+// small — a capital there would say which block starts (as the course's
+// tiles, cxTileShow); in your sentence the block in first place takes it.
+// Only where the answer is a sentence («das frisch gebackene Brot» stays
+// small); cap: true keeps a first word that is a noun or a name.
+function gsTokShow(Q, bi, j) {
+  const w = String(Q.a[bi]);
+  if (!/^\p{Lu}/u.test(String(Q.a[0] || ""))) return w;
+  if (j === 0) return w.charAt(0).toUpperCase() + w.slice(1);
+  return bi === 0 && !Q.cap ? w.charAt(0).toLowerCase() + w.slice(1) : w;
+}
+// The sentences an order question takes: its blocks in order, and any
+// other right order (also: ["Ich fahre morgen mit dem Zug nach Basel."]).
+function gsOrderAnswers(Q) {
+  const sp = x => String(x).replace(/\s+/g, " ").trim();
+  return [sp(Q.a.join(" ")), ...(Q.also || []).map(sp)];
+}
 function gsQuizHtml() {
   const q = _gs.quiz;
   if (!q) return "";
@@ -332,8 +349,8 @@ function gsQuizHtml() {
       ${typeof accentBarHtml === "function" ? accentBarHtml("gs-input") : ""}`;
   } else if (Q.k === "order") {
     body = `<div class="gs-qtext">${gsMd(Q.q)}</div>
-      <div class="gs-built" id="gs-built" aria-label="${vxT("Your sentence")}">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(Q.a[bi])}</button>`).join("") || `<span class="gs-built-ph">${vxT("tap the words in order")}</span>`}</div>
-      <div class="gs-bank" id="gs-bank">${cur.order.map(bi => `<button class="gs-tok" data-b="${bi}" ${cur.picked.includes(bi) ? "disabled" : ""}>${escapeHtml(Q.a[bi])}</button>`).join("")}</div>`;
+      <div class="gs-built" id="gs-built" aria-label="${vxT("Your sentence")}">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(gsTokShow(Q, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${vxT("tap the words in order")}</span>`}</div>
+      <div class="gs-bank" id="gs-bank">${cur.order.map(bi => `<button class="gs-tok" data-b="${bi}" ${cur.picked.includes(bi) ? "disabled" : ""}>${escapeHtml(gsTokShow(Q, bi, -1))}</button>`).join("")}</div>`;
   } else {
     body = `<div class="gs-qtext">${gsMd(Q.q)}</div>
       <div class="gs-opts">${cur.order.map((oi, j) => `<button class="g-opt gs-opt" data-o="${oi}"><span class="g-key">${j + 1}</span><span class="g-opt-text">${gsMd(Q.o[oi])}</span></button>`).join("")}</div>`;
@@ -451,10 +468,12 @@ function gsQuizCheck() {
     gsQuizAnswered(ok, val);
   } else if (Q.k === "order") {
     if (cur.picked.length < Q.a.length) { shakeEl(document.getElementById("gs-built")); return; }
-    const ok = cur.picked.every((bi, j) => Q.a[bi] === Q.a[j]);
+    // (as shown: the first block with its capital — any right order counts)
+    const built = cur.picked.map((bi, j) => gsTokShow(Q, bi, j)).join(" ").replace(/\s+/g, " ").trim();
+    const ok = gsOrderAnswers(Q).includes(built);
     document.querySelectorAll("#gs-built .gs-tok").forEach(b => { b.disabled = true; });
     document.getElementById("gs-built").classList.add(ok ? "ok" : "bad");
-    gsQuizAnswered(ok, cur.picked.map(bi => Q.a[bi]).join(" "));
+    gsQuizAnswered(ok, built);
   }
 }
 function gsQuizAnswered(ok, given) {
@@ -498,12 +517,16 @@ function gsQuizShowAnswered() {
   if (!q || !q.answered) return;
   const cur = q.list[q.i], Q = cur.q, ok = cur.ok;
   const right = Q.k === "type" ? Q.a[0] : Q.k === "order" ? Q.a.join(" ") : Q.o[Q.a];
+  // (an order question: another right order is named — after yours if you
+  // built one, under the answer after a miss)
+  const others = Q.k === "order" ? gsOrderAnswers(Q).filter(a => a !== cur.given) : [];
+  const alsoHtml = others.length && (!ok || Q.also) ? `<div class="cx-also">${vxT("Also right:")} ${others.map(a => `<i>${escapeHtml(a)}</i>`).join(" · ")}</div>` : "";
   const why = `<div class="gs-qwhy">${gsMd(Q.why)}${Q.whyHtml ? `<div class="gs-qrule">${Q.whyHtml}</div>` : ""}</div>`;
   const sh = gsSheetOf(Q.sid);
   const where = sh ? `${gqPointName(Q.at, false, sh)}${g.mastery ? ` ${VX_FR ? "de" : "of"} “${escapeHtml(sh.title)}”` : ""}` : "";
   const fb = document.getElementById("gs-qfb");
-  if (fb) fb.innerHTML = ok ? `<div class="p-ok">${vxT("✓ Right")}${cur.uml ? ` <span class="vx-uml">${vxT("— spelt {0}", `<b>${escapeHtml(right)}</b>`)}</span>` : ""}${cur.extra ? ` <span class="vx-uml">${vxT("— only the verb was needed")}</span>` : ""}</div>${why}`
-    : `<div class="p-bad">${vxT("✗ Answer:").replace("✗", typoMark("✗"))} <strong>${escapeHtml(right)}</strong></div>${why}
+  if (fb) fb.innerHTML = ok ? `<div class="p-ok">${vxT("✓ Right")}${cur.uml ? ` <span class="vx-uml">${vxT("— spelt {0}", `<b>${escapeHtml(right)}</b>`)}</span>` : ""}${cur.extra ? ` <span class="vx-uml">${vxT("— only the verb was needed")}</span>` : ""}</div>${alsoHtml}${why}`
+    : `<div class="p-bad">${vxT("✗ Answer:").replace("✗", typoMark("✗"))} <strong>${escapeHtml(right)}</strong></div>${Q.also ? alsoHtml : ""}${why}
       ${sh ? `<button class="gs-qsee" onclick="gsQuizReview()">${vxT("📖 See it in the sheet — {0}", where)}</button>` : ""}
       ${cur.first ? `<div class="gs-qback">${vxT("This question comes back once at the end.")}</div>` : ""}`;
   // Show the inputs as answered (after a review the question is redrawn).
@@ -516,7 +539,9 @@ function gsQuizShowAnswered() {
     if (o === Q.a) b.classList.add("right"); else if (!ok && Q.o[o] === cur.given) b.classList.add("wrong");
   });
   // The whole right sentence, once answered: shown to tap, said once (German app).
-  const say = typeof sayTapOn === "function" && sayTapOn() && typeof cxQuizSayText === "function" ? cxQuizSayText(Q) : "";
+  // (an order built right: the sentence as you built it)
+  const sayQ = ok && Q.k === "order" && cur.picked.length === Q.a.length ? { ...Q, a: cur.picked.map((bi, j) => gsTokShow(Q, bi, j)) } : Q;
+  const say = typeof sayTapOn === "function" && sayTapOn() && typeof cxQuizSayText === "function" ? cxQuizSayText(sayQ) : "";
   // (an English answer has nothing German to say: silent on purpose, not a gap)
   if (!say && typeof cxEnglish === "function" && cxEnglish(String(right || "")) && typeof audioQuietOk === "function") audioQuietOk();
   // (a miss whose answer already is that sentence: the answer itself is tapped — not shown twice)
