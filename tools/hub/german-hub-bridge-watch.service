@@ -1,0 +1,30 @@
+# OPTIONAL: the bridge always on (--watch: an app save reaches the Hub in ~20 s). The default is the twice-a-day timer
+# (german-hub-bridge.timer); use this one instead only if corrections should flow all day.
+#   1. put the secrets in ~/.config/german-hub-bridge.env (chmod 600), never in this repo:
+#        HUB_API_URL=https://personal-hub.<you>.workers.dev
+#        HUB_AGENT_TOKEN=<AGENT_API_TOKEN>
+#        HUB_AGENT_NAME=tutor
+#        GERMAN_UID=<Firebase uid>
+#        GOOGLE_APPLICATION_CREDENTIALS=/home/<you>/.config/german-hub-sa.json
+#   2. cp tools/hub/german-hub-bridge-watch.service ~/.config/systemd/user/ && edit WorkingDirectory below
+#   3. systemctl --user daemon-reload && systemctl --user enable --now german-hub-bridge-watch
+#   4. journalctl --user -u german-hub-bridge-watch -f      (one JSON line per run: what it pushed / ticked, or the error)
+[Unit]
+Description=German app <-> Personal Hub bridge (watch)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/vocab
+EnvironmentFile=%h/.config/german-hub-bridge.env
+ExecStart=/usr/bin/python3 tools/hub/bridge.py --watch
+# a lost connection or a Firestore hiccup: start again after 30 s (the state file makes a restart cheap)
+Restart=always
+RestartSec=30
+# it only needs the network and its own files
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

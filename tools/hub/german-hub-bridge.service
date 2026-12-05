@@ -1,29 +1,25 @@
-# systemd unit for the German app ↔ Hub bridge in --watch mode (event-driven: an app save reaches the Hub in ~20 s).
-#   1. put the secrets in ~/.config/german-hub-bridge.env (chmod 600), never in this repo:
+# One bridge run (systemd user service, started by german-hub-bridge.timer: twice a day + a tick pass).
+#   1. secrets in ~/.config/german-hub-bridge.env (chmod 600), never in this repo:
 #        HUB_API_URL=https://personal-hub.<you>.workers.dev
 #        HUB_AGENT_TOKEN=<AGENT_API_TOKEN>
 #        HUB_AGENT_NAME=tutor
 #        GERMAN_UID=<Firebase uid>
 #        GOOGLE_APPLICATION_CREDENTIALS=/home/<you>/.config/german-hub-sa.json
-#   2. cp tools/hub/german-hub-bridge.service ~/.config/systemd/user/ && edit WorkingDirectory below
-#   3. systemctl --user daemon-reload && systemctl --user enable --now german-hub-bridge
-#   4. journalctl --user -u german-hub-bridge -f      (one JSON line per run: what it pushed / ticked, or the error)
+#   2. cp tools/hub/german-hub-bridge.{service,timer} ~/.config/systemd/user/   (edit WorkingDirectory if needed)
+#   3. systemctl --user daemon-reload && systemctl --user enable --now german-hub-bridge.timer
+#   4. systemctl --user list-timers german-hub-bridge.timer          (next runs)
+#      journalctl --user -u german-hub-bridge                        (one JSON line per run)
+#      systemctl --user start german-hub-bridge                      (run it now, e.g. right after a long session)
 [Unit]
-Description=German app <-> Personal Hub bridge (watch)
+Description=German app <-> Personal Hub bridge (one run)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-Type=simple
+Type=oneshot
 WorkingDirectory=%h/vocab
 EnvironmentFile=%h/.config/german-hub-bridge.env
-ExecStart=/usr/bin/python3 tools/hub/bridge.py --watch
-# a lost connection or a Firestore hiccup: start again after 30 s (the state file makes a restart cheap)
-Restart=always
-RestartSec=30
-# it only needs the network and its own files
+ExecStart=/usr/bin/python3 tools/hub/bridge.py
+TimeoutStartSec=300
 NoNewPrivileges=true
 PrivateTmp=true
-
-[Install]
-WantedBy=default.target

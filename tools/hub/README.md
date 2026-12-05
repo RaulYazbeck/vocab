@@ -22,11 +22,12 @@ python3 tools/hub/bridge.py --dry-run   # what it would push / tick
 python3 tools/hub/bridge.py             # one run; prints one JSON line
 # cron: */10 * * * *  cd ~/vocab && python3 tools/hub/bridge.py >> ~/logs/german-bridge.log 2>&1
 ```
-**Recommended: `--watch` as a service** (`tools/hub/german-hub-bridge.service`, a systemd user unit — the steps are
-in the file). Firestore pushes every change of the app's hub doc to the bridge, so a save reaches the Hub within about
-20 seconds (`--debounce`: a study session's burst of saves becomes one run); a run every 10 minutes anyway
-(`--interval`) writes the ticks for what the tutor corrected. It restarts itself after a crash or a lost connection.
-Plain cron (`*/10 * * * * python3 tools/hub/bridge.py`) works too, with up to 10 minutes of delay.
+**Twice a day** (I don't study around the clock): `tools/hub/german-hub-bridge.timer` + `.service` (systemd user units —
+the steps are in the service file). 07:30 and 19:30 bring the day's texts and stats to the Hub, just before the tutor's
+run (07:35 / 19:35); 08:00 and 20:00 write back the ticks for what it corrected. `Persistent=true`: a run missed while
+the box slept happens when it wakes. `systemctl --user start german-hub-bridge` runs it now. The Hub calls the data
+"late" only after 14 hours. Always on instead (`--watch`, a save reaches the Hub in ~20 s):
+`tools/hub/german-hub-bridge-watch.service`.
 
 **What it costs** (Firebase free tier: 50k reads / 20k writes a day): a run reads 2 docs (the hub doc and the marks);
 the writing docs only when the app saved since the last run (its hub doc's `at` moved), and at least every 6 hours.
