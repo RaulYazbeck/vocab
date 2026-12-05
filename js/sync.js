@@ -90,6 +90,7 @@ let commitInFlight = null;     // promise of the running commit
 let commitAgain = false;       // commit asked for while one was running
 let commitAfterLoad = false;   // commit asked for while a load was running
 let commitFailures = 0;
+let lastSaveError = "";  // why the last cloud save failed (shown with ⚠️ Retrying…)
 let commitTimeouts = 0;        // commits timed out in a row
 let commitRetryT = 0;
 let commitPendingSince = 0;    // first save of the current debounce burst
@@ -816,6 +817,7 @@ async function sendCommit(user, changed, c) {
     if (typeof hubAfterSync === "function") hubAfterSync(user).catch(() => {});
   } catch (e) {
     console.error("Cloud save failed:", e.message);
+    if (!/doc write\(s\) failed/.test(e.message || "")) lastSaveError = syncShortError(e);
     if (currentUser && currentUser.uid === user.uid) scheduleCommitRetry();
   }
 }
@@ -824,9 +826,10 @@ async function sendCommit(user, changed, c) {
 // save, reconnecting, or returning to the tab tries again.
 function scheduleCommitRetry() {
   clearTimeout(commitRetryT); commitRetryT = 0;
-  if (commitFailures >= COMMIT_RETRY_MS.length) { setStatus("⚠️ Sync failed"); return; }
+  const why = lastSaveError ? ` (${lastSaveError})` : "";
+  if (commitFailures >= COMMIT_RETRY_MS.length) { setStatus("⚠️ Sync failed" + why); return; }
   const ms = COMMIT_RETRY_MS[commitFailures++];
-  setStatus("⚠️ Retrying…");
+  setStatus("⚠️ Retrying…" + why);
   commitRetryT = setTimeout(() => { commitRetryT = 0; commitToFirestore(); }, ms);
 }
 
@@ -840,6 +843,7 @@ async function writeDocs(user, changed, signal, landed, ident) {
     else await commitViaBatch(user, changed, ident);
   } catch (e) {
     console.error("Cloud save failed:", e && e.message);
+    if (ident) lastSaveError = syncShortError(e);
     return changed.map(([id]) => id);
   }
   changed.forEach(([id, json]) => landed(id, json));
@@ -889,7 +893,19 @@ async function commitViaREST(user, changed, signal, ident) {
   let r = await send(await user.getIdToken());
   // 401 = the ID token went stale (common after an iOS resume): refresh it once.
   if (r.status === 401) r = await send(await user.getIdToken(true));
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    // Firestore says why (too big, quota, rules…): keep its words for the status line.
+    let why = "";
+    try { const j = await r.json(); why = (j && j.error && (j.error.message || j.error.status)) || ""; } catch (e) {}
+    throw new Error(`HTTP ${r.status}${why ? " " + why : ""}`);
+  }
+}
+// One short reason for the status line: "timed out", "HTTP 400 INVALID_ARGUMENT", "offline"…
+function syncShortError(e) {
+  const m = String((e && e.message) || e || "");
+  if (e && e.timedOut) return "timed out";
+  if (/failed to fetch|load failed|network/i.test(m)) return "no connection";
+  return m.replace(/\s+/g, " ").slice(0, 60);
 }
 
 // Write to localStorage only — no Firestore, no debounce.
