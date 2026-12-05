@@ -28,7 +28,7 @@ instead of Firestore — for tests, or if the agent fetches the docs another way
 
 ## The summary (v1)
 `day`, `sv` (the save it describes), `streak`, `words` (met, total, known, due, fix, overdue, tiers, next 7 days, by
-level), `dueWords` (≤ 40, to fix first, then the longest waiting), `hardWords` (≤ 15), `mistakes` (types: 14 days · all),
+level), `dueWords` (≤ 40, to fix first, then the longest waiting), `hardWords` (≤ 25 words that need most attention: the learning log's score, recent misses weigh more, a Strong word with no miss for 3 weeks drops out; each with its kinds of mistakes, last wrong answers, flags, due, plural), `mistakes` (types: 14 days · all),
 `verbs` (accuracy by tense, weakest forms, last misses, verb track), `rules` (learned / started / total, ≤ 25 to fix or
 due with their text and last misses, lessons done), `exam` (the 🎓 Exam screen's verdict), `writing` (total, open, this
 week, and `prompts`: title, task, level, kind, theme for every text, so old texts get their titles too), `days`

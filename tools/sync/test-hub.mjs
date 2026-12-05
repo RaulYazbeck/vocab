@@ -102,6 +102,15 @@ for (const sc of SCENARIOS) {
       cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich. Ich arbeite in einem Büro.");
       // an old text, corrected long ago (ticked by hand): the Hub must still learn what it was about
       cxWritingStore()["2025"] = [{ id: "old1", d: "2025-06-01", p: "wb.a1.03", t: "Im Kühlschrank ist Milch.", w: 5, c: "2025-06-03" }];
+      // a word I keep getting wrong (recently): gender, three times
+      const today = studyToday();
+      const key = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && _learnWord(k) && /^(der|die|das) /.test(gameForm(_learnWord(k))));
+      Object.assign(S.words[key], { wrong: 6, correct: 2, mx: { gender: 3, spelling: 1 }, mh: [[addDays(today, -9), "path", "spelling", "x"], [addDays(today, -2), "path", "gender", "die falsch"], [today, "drill", "gender", "der falsch"]] });
+      window.__attnKey = key;
+      // and one that was hard long ago but is Strong now, nothing missed for months: solved
+      const old = Object.keys(S.words).find(k => k !== key && /^a1_/.test(k) && S.words[k].st === 6);
+      Object.assign(S.words[old], { wrong: 9, correct: 30, mx: { gender: 5 }, mh: [["2026-01-05", "path", "gender", "das alt"]] });
+      window.__solvedKey = old;
       saveState();
     });
     await settle(p);
@@ -121,7 +130,13 @@ for (const sc of SCENARIOS) {
       const fixIdx = j.dueWords.map(x => x.fix);
       ok(fixIdx.indexOf(false) === -1 || fixIdx.lastIndexOf(true) < fixIdx.indexOf(false), "due words: the ones to fix first");
       ok(j.dueWords.every(x => !/^cx/.test(x.w)), "due words: no course rules among them");
-      ok(Array.isArray(j.hardWords) && j.hardWords.length <= 15 && new Set(j.hardWords.map(x => x.w)).size === j.hardWords.length, `hard words: ≤ 15, each once (${j.hardWords.length})`);
+      ok(Array.isArray(j.hardWords) && j.hardWords.length <= 25 && new Set(j.hardWords.map(x => x.w)).size === j.hardWords.length, `needs attention: ≤ 25, each once (${j.hardWords.length})`);
+      const forms = await p.evaluate(() => [gameForm(_learnWord(window.__attnKey)), gameForm(_learnWord(window.__solvedKey))]);
+      const attn = j.hardWords.find(x => x.w === forms[0]);
+      ok(attn && j.hardWords.indexOf(attn) < 5, `needs attention: a word missed 3× lately is near the top (#${attn ? j.hardWords.indexOf(attn) + 1 : "–"})`);
+      ok(attn && attn.last.length === 3 && attn.last[0].gave === "der falsch" && /gender/.test(attn.last[0].type) && attn.last[0].d === j.day, "needs attention: the last wrong answers, newest first, with their kind", JSON.stringify(attn && attn.last));
+      ok(attn && attn.types[0].label && attn.types[0].n === 3 && attn.lastMiss === j.day && typeof attn.due === "boolean" && Array.isArray(attn.flags), "needs attention: mistake types, last miss, due, flags", JSON.stringify(attn && { types: attn.types, flags: attn.flags }));
+      ok(!j.hardWords.some(x => x.w === forms[1]), "needs attention: a Strong word with no miss for weeks is not listed (solved)");
       ok(j.verbs && Array.isArray(j.verbs.tenses) && j.verbs.tenses.every(t => t.name && t.n > 0), `verbs: accuracy by tense (${j.verbs && j.verbs.tenses.map(t => t.name).join(", ")})`);
       ok(j.verbs && Array.isArray(j.verbs.weak) && Array.isArray(j.verbs.misses), "verbs: weak cells and recent misses (lists)");
       ok(j.rules && j.rules.total > 0 && Array.isArray(j.rules.list) && j.rules.sections && j.rules.sections.total > 0, `rules: ${j.rules && j.rules.learned} learned / ${j.rules && j.rules.total}, ${j.rules && j.rules.sections.total} sections`);

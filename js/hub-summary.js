@@ -28,7 +28,7 @@ const HUB_MARKS_DOC = typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY + "_hubma
 const HUB_V = 1;
 const HUB_WRITE_GAP_MS = 60e3;    // the summary: at most once a minute
 const HUB_MARKS_GAP_MS = 120e3;   // the agent's ticks: read at most every 2 minutes
-const HUB_N = { due: 40, hard: 15, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14 };
+const HUB_N = { due: 40, hard: 25, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14 };
 
 let _hubLastJ = null, _hubLastWriteAt = 0, _hubWriting = false, _hubMarksAt = 0, _hubAgain = false, _hubTimer = 0;
 
@@ -75,11 +75,24 @@ function hubSummary() {
       const fix = !!(ws.rp || ws.fl || (ws.lrn && ws.metOn !== today));
       due.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), fix, late: ws.dueAt && ws.dueAt < dayStart ? Math.max(1, Math.floor((dayStart - ws.dueAt) / 864e5) + 1) : 0, _at: ws.dueAt || 0 });
     }
+    // Needs attention: the learning log's own "hardest words right now" score (_wscore: misses, mistake types,
+    // slips, ease, repair flags), with two human corrections — a miss in the last 14 days weighs more, and a word
+    // that is Strong again with no miss for 3 weeks no longer counts (an old problem, solved).
     const score = typeof _wscore === "function" ? _wscore(ws) : 0;
-    if (score > 1) {
-      const top = Object.entries(ws.mx || {}).sort((a, b) => b[1] - a[1])[0];
+    const hist = (ws.mh || []).filter(h => Array.isArray(h) && h[0]);
+    const lastMiss = hist.length ? hist.map(h => String(h[0])).sort().pop() : "";
+    const solved = ws.st >= STAGE_STRONG && (!lastMiss || lastMiss < addDays(today, -21));
+    if (score > 1 && !solved) {
+      const types = Object.entries(ws.mx || {}).sort((a, b) => b[1] - a[1]);
+      const recent = lastMiss && lastMiss >= addDays(today, -13);
+      const flags = [ws.rp && "repair", ws.fl && "flagged", (ws.k || 1) < EASE.HARD_K && "hard"].filter(Boolean);
       hard.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad: (ws.wrong || 0) + (ws.g ? ws.g[1] : 0),
-        mx: top ? (MISTAKE_LABEL[top[0]] || top[0]) : "", _s: score });
+        mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
+        types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
+        // the last wrong answers, newest first: what I wrote, when, and what kind of mistake
+        last: hist.slice(-4).reverse().map(h => ({ d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "" })),
+        lastMiss, flags, due: isDue(ws, now), ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
+        _s: score + (recent ? 2 : 0) });
     }
   });
   // To fix first, then the longest waiting.
