@@ -1,0 +1,238 @@
+// ── HUB SUMMARY ───────────────────────────────
+// The Personal Hub (a separate private app) shows my German: stats, the
+// words to review, verbs, rules, and my written texts with a tutor's
+// corrections. The Hub never talks to Firebase itself: my box agent reads
+// two docs here and pushes them to the Hub.
+//
+//   users/{uid}/apps/gv5_de_hub       written by THIS app: a compact
+//       summary made with the app's own logic (so the Hub's numbers are
+//       the app's numbers). { v: 1, j: "<JSON>", at: ms }
+//       j is a JSON string on purpose: no nested lists for Firestore to
+//       refuse, and the agent reads one field. Shape: hubSummary() below.
+//   users/{uid}/apps/gv5_de_hubmarks  written by the AGENT only: the texts
+//       it has corrected in the Hub. { c: { <entry id>: "YYYY-MM-DD" } }
+//       This app reads it and ticks those texts (cxJournalMark), so the
+//       tick goes through the normal sync to every device. (The agent
+//       never edits the writing docs: a copy of the app would write its
+//       own list back over them and the tick would be lost.)
+//
+// Neither doc is part of the sync protocol (sync.js): no _dev/_seen
+// stamps, never merged, never in the diff cache. The summary is written
+// after a save lands or a load completes, at most once a minute and only
+// when it changed; a failed write is simply tried again next time.
+// German app only (nothing runs in the French app).
+// ─────────────────────────────────────────────
+
+const HUB_DOC = typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY + "_hub" : "gv5_de_hub";
+const HUB_MARKS_DOC = typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY + "_hubmarks" : "gv5_de_hubmarks";
+const HUB_V = 1;
+const HUB_WRITE_GAP_MS = 60e3;    // the summary: at most once a minute
+const HUB_MARKS_GAP_MS = 120e3;   // the agent's ticks: read at most every 2 minutes
+const HUB_N = { due: 40, hard: 15, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14, promptDays: 120 };
+
+let _hubLastJ = null, _hubLastWriteAt = 0, _hubWriting = false, _hubMarksAt = 0, _hubAgain = false, _hubTimer = 0;
+
+function hubOn() {
+  return typeof IS_FRENCH_APP !== "undefined" ? !IS_FRENCH_APP : (typeof WORD_KEY === "undefined" || WORD_KEY !== "fr");
+}
+// Markup of the sheets' texts, kept: **bold** (the Hub shows it). The rest
+// (cloze brackets, strike-through…) dropped.
+function hubPlain(s) { return String(s || "").replace(/\{\{|\}\}|\(\(|\)\)|\[\[|\]\]|~~/g, "").replace(/\s+/g, " ").trim(); }
+function hubTierId(st) { return typeof tierOfStage === "function" ? tierOfStage(st || 0).id : "new"; }
+function hubTense(id) {
+  return typeof TENSE_BY_ID !== "undefined" && TENSE_BY_ID[id] ? TENSE_BY_ID[id].name : id;
+}
+function hubSafe(fn, fallback = null) { try { return fn(); } catch (e) { console.warn("[hub]", e && e.message); return fallback; } }
+
+// ── THE SUMMARY ───────────────────────────────
+function hubSummary() {
+  if (!hubOn() || !S || !S.words) return null;
+  const today = studyToday(), now = Date.now();
+  if (typeof migrateLearn === "function") migrateLearn();
+  const out = { v: HUB_V, app: STORAGE_KEY, day: today, sv: S.savedAt || 0 };
+
+  out.streak = hubSafe(() => ({ days: getDailyStreak(), safe: !!streakSafeToday() }), { days: 0, safe: false });
+
+  // ── words
+  const scan = hubSafe(() => typeof pathScan === "function" ? pathScan(true) : null);
+  if (scan) {
+    const tiers = {};
+    TIERS.forEach(t => { if (t.id !== "new") tiers[t.id] = scan.tiers[t.id] || 0; });
+    out.words = {
+      met: scan.met, total: scan.total, known: scan.known, due: scan.due, fix: scan.fix, overdue: scan.overdue,
+      tiers, next7: scan.dueByDay.slice(0, 7),
+      groups: scan.groups.map(g => ({ name: g.name, met: g.met, total: g.total, known: g.known })),
+    };
+  }
+  const form = w => typeof gameForm === "function" ? gameForm(w) : w[WORD_KEY];
+  const dayStart = hubSafe(() => studyDayStart(0, now), now);
+  const due = [], hard = [];
+  Object.entries(S.words).forEach(([k, ws]) => {
+    if (!ws || ws.rt || !ws.st || k.startsWith("cx_")) return; // rt: a retired card's mirror; cx_: the course's rules
+    const w = typeof _learnWord === "function" ? _learnWord(k) : null;
+    if (!w || w.anki) return;
+    if (isDue(ws, now)) {
+      const fix = !!(ws.rp || ws.fl || (ws.lrn && ws.metOn !== today));
+      due.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), fix, late: ws.dueAt && ws.dueAt < dayStart ? Math.max(1, Math.floor((dayStart - ws.dueAt) / 864e5) + 1) : 0, _at: ws.dueAt || 0 });
+    }
+    const score = typeof _wscore === "function" ? _wscore(ws) : 0;
+    if (score > 1) {
+      const top = Object.entries(ws.mx || {}).sort((a, b) => b[1] - a[1])[0];
+      hard.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad: (ws.wrong || 0) + (ws.g ? ws.g[1] : 0),
+        mx: top ? (MISTAKE_LABEL[top[0]] || top[0]) : "", _s: score });
+    }
+  });
+  // To fix first, then the longest waiting.
+  due.sort((a, b) => (b.fix - a.fix) || (a._at - b._at) || a.w.localeCompare(b.w));
+  out.dueWords = due.slice(0, HUB_N.due).map(({ _at, ...x }) => x);
+  // One entry per written form (the same word can sit in two decks).
+  const seenHard = new Set();
+  out.hardWords = hard.sort((a, b) => b._s - a._s).filter(x => !seenHard.has(x.w) && seenHard.add(x.w)).slice(0, HUB_N.hard).map(({ _s, ...x }) => x);
+
+  // ── mistakes by type (the usage log's days)
+  out.mistakes = hubSafe(() => {
+    const all = {}, recent = {}, from = addDays(today, -13);
+    usageAllDays().forEach(([d, v]) => Object.entries(v.mk || {}).forEach(([t, n]) => { all[t] = (all[t] || 0) + n; if (d >= from) recent[t] = (recent[t] || 0) + n; }));
+    return Object.entries(all).sort((a, b) => (recent[b[0]] || 0) - (recent[a[0]] || 0) || b[1] - a[1]).slice(0, HUB_N.mistakes)
+      .map(([t, n]) => ({ t, label: MISTAKE_LABEL[t] || t, all: n, recent: recent[t] || 0 }));
+  }, []);
+
+  // ── verbs
+  out.verbs = hubSafe(() => {
+    const V = (S.learn && S.learn.verbs) || {};
+    const tAcc = {};
+    Object.values(V).forEach(v => Object.entries(v.t || {}).forEach(([t, a]) => { const r = tAcc[t] || (tAcc[t] = [0, 0]); r[0] += a[0] || 0; r[1] += a[1] || 0; }));
+    const tenses = Object.entries(tAcc).filter(([, a]) => a[0] + a[1] > 0)
+      .map(([id, a]) => ({ id, name: hubTense(id), ok: a[0], n: a[0] + a[1] }))
+      .sort((a, b) => a.ok / a.n - b.ok / b.n);
+    // Verb × tense levels from the conjugation game (0–5); 0 only with a recorded miss.
+    const vf = (S.games && S.games.vf) || {}, ids = typeof CONJ_TENSE_IDS === "function" ? CONJ_TENSE_IDS() : [];
+    const weak = [];
+    Object.entries(vf).forEach(([inf, r]) => {
+      const l = String((r && r.l) || ""), lv = V[inf];
+      ids.forEach((t, i) => { const n = +l[i] || 0; if ((n >= 1 && n <= 2) || (n === 0 && lv && lv.t && lv.t[t] && lv.t[t][1])) weak.push({ inf, tense: hubTense(t), lv: n }); });
+    });
+    weak.sort((a, b) => a.lv - b.lv || a.inf.localeCompare(b.inf));
+    const misses = [];
+    Object.entries(V).forEach(([inf, v]) => (v.mh || []).forEach(h => misses.push({ d: h[0] || "", inf, tense: hubTense(h[1]), person: h[2] || "", gave: h[3] || "", right: h[4] || "", kind: MISTAKE_LABEL[h[5]] || h[5] || "" })));
+    misses.sort((a, b) => String(b.d).localeCompare(String(a.d)));
+    const track = typeof vxOn === "function" && vxOn() ? {
+      sheets: Object.values((S.verb && S.verb.sh) || {}).filter(x => x > 0).length,
+      levels: hubSafe(() => vxLedger().levels.map(L => ({ id: L.id, verbs: L.verbs, done: L.done })), []),
+      weakPoints: hubSafe(() => vxQuizWeakPoints(HUB_N.sheetWeak).map(p => ({ title: p.title, text: hubPlain(p.text), missed: p.missed, right: p.right })), []),
+    } : null;
+    return { tenses, weak: weak.slice(0, HUB_N.verbWeak), misses: misses.slice(0, HUB_N.verbMiss), track };
+  }, null);
+
+  // ── the grammar course's rules
+  out.rules = hubSafe(() => {
+    if (typeof cxOn !== "function" || !cxOn() || !S.course) return null;
+    const ids = Object.keys(CX.rules);
+    const { fix, due: dueR } = cxDueRules(now);
+    const list = [...fix.map(r => [r, "fix"]), ...dueR.map(r => [r, "due"])].slice(0, HUB_N.rules).map(([r, why]) => {
+      const R = cxRule(r) || {}, ws = cxRuleWS(r) || {}, sec = R.sec && cxSection(R.sec);
+      return { id: r, title: R.title || r, text: hubPlain(R.text), section: sec ? sec.title : "", tier: hubTierId(ws.st), ok: ws.correct || 0, bad: ws.wrong || 0, why,
+        misses: (ws.mh || []).slice(-3).map(h => ({ gave: h[3] || "", right: h[4] || "" })) };
+    });
+    const built = CX.sections.filter(s => s.built);
+    return { learned: ids.filter(cxRuleLearned).length, started: ids.filter(r => (cxRuleWS(r) || {}).st).length, total: ids.length,
+      fix: fix.length, due: dueR.length, list,
+      sections: { done: built.filter(s => cxSecDone(s.id)).length, total: built.length } };
+  }, null);
+
+  // ── exam readiness (the 🎓 Exam screen's verdict)
+  out.exam = hubSafe(() => {
+    if (typeof cxReadiness !== "function") return null;
+    const R = cxReadiness(today);
+    if (!R) return null;
+    const date = typeof pathDeadlineOn === "function" && pathDeadlineOn() ? S.path.deadline : null;
+    return { date, days: R.days, level: R.level, title: R.title || "", hint: R.hint || "" };
+  }, null);
+
+  // ── writing: counts, and what each text was about (the prompts live in
+  // the app's code, not in the writing docs the agent reads).
+  out.writing = hubSafe(() => {
+    if (typeof cxJournalList !== "function" || typeof cxOn !== "function" || !cxOn()) return null;
+    const all = cxJournalList(), from = addDays(today, -HUB_N.promptDays), prompts = {};
+    all.forEach(e => {
+      if (!e || !e.p || prompts[e.p] || (e.c && e.d < from)) return;
+      const p = cxJournalPrompt(e.p), drill = /^drill:/.test(e.p);
+      const th = p && p.th ? cxJournalTheme(p.th) : null;
+      prompts[e.p] = { title: cxJournalTitle(e), task: p ? p.t || "" : e.q || "", lv: p ? p.lv || "" : "", kind: drill ? "drill" : p && p.k ? p.k : "theme", theme: th ? th.name : "" };
+    });
+    return { total: all.length, open: all.filter(e => !e.c).length, week: cxWriteWeek(), weekTarget: typeof CX_WRITE_WEEK !== "undefined" ? CX_WRITE_WEEK : 3, prompts };
+  }, null);
+
+  // ── the last 14 days: active minutes, answers, accuracy
+  out.days = hubSafe(() => {
+    const by = Object.fromEntries(usageAllDays());
+    const res = [];
+    for (let i = HUB_N.days - 1; i >= 0; i--) {
+      const d = addDays(today, -i), v = by[d];
+      let n = 0, ok = 0;
+      if (v) Object.values(v.ans || {}).forEach(a => { n += (a && a[0]) || 0; ok += (a && a[1]) || 0; });
+      res.push({ d, min: v ? Math.round(v.act != null ? v.act : v.min || 0) : 0, ans: n, ok });
+    }
+    return res;
+  }, []);
+  return out;
+}
+
+// ── WRITING THE SUMMARY ───────────────────────
+// After a save landed (sync.js sendCommit) or a load completed. `force`:
+// skip the once-a-minute gap (a text was just saved).
+async function hubAfterSync(user, force = false) {
+  if (!hubOn() || !user || typeof db === "undefined" || !db) return;
+  // The agent's ticks first: they change the writing counts below.
+  await hubReadMarks(user).catch(e => console.warn("[hub] marks:", e && e.message));
+  if (_hubWriting) { _hubAgain = true; return; }
+  const wait = HUB_WRITE_GAP_MS - (Date.now() - _hubLastWriteAt);
+  if (!force && wait > 0) {
+    // Too soon after the last one: once, when the gap is over.
+    if (!_hubTimer) _hubTimer = setTimeout(() => { _hubTimer = 0; if (typeof currentUser !== "undefined" && currentUser) hubAfterSync(currentUser).catch(() => {}); }, wait + 50);
+    return;
+  }
+  const sum = hubSafe(hubSummary);
+  if (!sum) return;
+  const j = JSON.stringify(sum);
+  if (j === _hubLastJ) return;
+  _hubWriting = true;
+  try {
+    // Not a sync doc: no stamps, no diff cache (writeDocs with no ident).
+    const failed = await writeDocs(user, [[HUB_DOC, JSON.stringify({ v: HUB_V, j, at: Date.now() })]], null, () => {}, null);
+    if (!failed.length) { _hubLastJ = j; _hubLastWriteAt = Date.now(); }
+  } finally {
+    _hubWriting = false;
+  }
+  // A call that came while this one wrote: once more, after the gap.
+  if (_hubAgain) { _hubAgain = false; hubAfterSync(user).catch(() => {}); }
+}
+
+// ── THE AGENT'S TICKS ─────────────────────────
+// { c: { id: day } } → each text not ticked yet is ticked (then saved and
+// synced like a tick made by hand). A text ticked by hand stays as it is;
+// an id this copy doesn't have yet is tried again on a later read. Each
+// text takes the agent's tick once (e.hm, kept by the writing merge), so a
+// tick taken back by hand is never put back.
+async function hubReadMarks(user) {
+  if (Date.now() - _hubMarksAt < HUB_MARKS_GAP_MS) return 0;
+  _hubMarksAt = Date.now();
+  const snap = await withTimeout(db.collection("users").doc(user.uid).collection("apps").doc(HUB_MARKS_DOC).get({ source: "server" }), 8000, "Hub marks");
+  if (!snap || !snap.exists) return 0;
+  return hubApplyMarks(snap.data());
+}
+function hubApplyMarks(data) {
+  const c = data && typeof data.c === "object" && data.c ? data.c : null;
+  if (!c || typeof cxJournalList !== "function") return 0;
+  let n = 0;
+  cxJournalList().forEach(e => {
+    const day = c[e.id];
+    // hm: this text already took the agent's tick once — untick it by hand and it stays unticked.
+    if (!e.c && !e.hm && typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)) { e.c = day; e.hm = 1; n++; }
+  });
+  if (n) {
+    if (typeof logEvent === "function") logEvent("hub_marks", { n });
+    saveState();
+  }
+  return n;
+}

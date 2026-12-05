@@ -2446,7 +2446,7 @@ function cxJournalLines() {
     open.forEach(e => out.push(``, head(e), e.t));
   }
   if (done.length) out.push(``, `Already corrected (date · topic · words · corrected on): ` + done.map(e => { const p = cxJournalPrompt(e.p); return `${e.d} ${p ? p.de : cxJournalTitle(e)} ${e.w}w ✓${e.c}`; }).join(" · "));
-  out.push(``, `(I tick a text once it's corrected, in 📖 Course › ✍️ Writing. Every text stays saved there.)`);
+  out.push(``, `(A text is ticked once it's corrected: by my tutor in the Hub, or by hand in 📖 Course › ✍️ Writing. Every text stays saved there.)`);
   return out;
 }
 // ✍️ Writing › Copy: every text in full, with its date — for a tutor.

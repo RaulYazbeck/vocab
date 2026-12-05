@@ -1,0 +1,231 @@
+// The Personal Hub's two docs (js/hub-summary.js), in the real app against
+// an in-memory Firestore (the same fake as sim-two-devices.mjs):
+//
+//   summary   after the first load and a save, gv5_de_hub holds the
+//             summary (JSON in `j`): words, due words, verbs, rules,
+//             exam, writing (with what each text was about), 14 days —
+//             and none of the sync protocol's stamps; the sync's own docs
+//             never mention it
+//   quiet     a burst of saves writes the summary at most once a minute,
+//             and nothing when it didn't change
+//   broken    a summary that throws never stops a save from landing
+//   marks     the agent ticks a text in gv5_de_hubmarks: the app ticks it,
+//             the writing doc in the cloud gets the tick, the summary's
+//             "open" count drops — and a second device gets the tick
+//             through the normal sync; bad dates and unknown ids change
+//             nothing, a tick made by hand stays as it was
+//   french    the French app writes no Hub doc
+//
+// DUMP=<dir> node test-hub.mjs summary  also writes the cloud's Hub + writing docs to <dir>, so
+// tools/hub/bridge.py --from-dir <dir> can push the app's real output to a local Hub.
+// Serve the repo root (python3 -m http.server 8765), `npm install` once in
+// ../audio/tests (playwright-core), then: node test-hub.mjs [scenario…]
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(path.join(here, "../audio/tests/package.json"));
+const { chromium } = require("playwright-core");
+const BASE = process.env.BASE || "http://localhost:8765";
+const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["summary", "quiet", "broken", "marks", "french"];
+function chrome() {
+  const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
+  for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
+    const p = path.join(root, d, "chrome-linux", "chrome");
+    if (fs.existsSync(p)) return p;
+  }
+}
+const STUB = `(function(){
+  const user = { uid: "u1", displayName: "Test", getIdToken: async () => "t" };
+  const auth = { currentUser: user, onAuthStateChanged(cb){ setTimeout(() => cb(user), 30); }, signOut(){}, signInWithPopup(){} };
+  const snapOf = (id, d) => ({ id, exists: d != null, data: () => d == null ? undefined : JSON.parse(JSON.stringify(d)) });
+  const apps = {
+    doc: id => ({ id, get: async () => snapOf(id, await window.__fs("get", id)) }),
+    get: async () => { const all = await window.__fs("all"); return { forEach(fn){ Object.entries(all).forEach(([id, d]) => fn(snapOf(id, d))); } }; },
+  };
+  const db = { collection: () => ({ doc: () => ({ collection: () => apps }) }),
+    batch(){ const ops = []; return { set(ref, data){ ops.push([ref.id, JSON.parse(JSON.stringify(data))]); }, commit: () => window.__fs("commit", ops) }; } };
+  window.firebase = { initializeApp(){}, firestore: () => db, auth: () => auth };
+  window.firebase.auth.GoogleAuthProvider = function(){};
+})();`;
+
+let pass = 0, fail = 0;
+const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
+const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
+const profileSrc = fs.readFileSync(path.join(here, "../verb-track/profile.js"), "utf8");
+
+async function device(cloud, name) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const dev = { name, ctx, page: null, writes: [] };
+  await ctx.exposeFunction("__fs", async (op, arg) => {
+    if (op === "get") return cloud[arg] ? JSON.parse(cloud[arg]) : null;
+    if (op === "all") return Object.fromEntries(Object.entries(cloud).map(([k, v]) => [k, JSON.parse(v)]));
+    if (op === "commit") { arg.forEach(([id, d]) => { cloud[id] = JSON.stringify(d); dev.writes.push(id); }); return true; }
+  });
+  await ctx.route(/gstatic\.com|googleapis\.com/, r => r.abort());
+  await ctx.route(/firebase-app-compat/, r => r.fulfill({ contentType: "text/javascript", body: STUB }));
+  return dev;
+}
+async function open(dev, { seed, app = "de" } = {}) {
+  if (dev.page) await dev.page.close({ runBeforeUnload: true });
+  const page = await dev.ctx.newPage();
+  page.on("pageerror", e => { fail++; console.log(`  ✗ [${dev.name}] page error`, String(e).slice(0, 200)); });
+  await page.goto(`${BASE}/${app}/index.html`);
+  if (seed) { await page.evaluate(seed); await page.goto(`${BASE}/${app}/index.html`); }
+  await page.waitForFunction(() => initialLoadComplete && !loadInFlight, null, { timeout: 60000 });
+  await page.waitForTimeout(300);
+  dev.page = page;
+  return page;
+}
+const settle = p => p.evaluate(async () => {
+  if (initialLoadComplete) await commitToFirestore();
+  while (commitInFlight || loadInFlight || syncTimeout || (typeof _hubWriting !== "undefined" && _hubWriting)) await new Promise(r => setTimeout(r, 100));
+});
+const seedProfile = new Function(`${profileSrc}; const st = vxTestProfile(); st.lvCurve = 2;
+  localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(st)); localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] }));`);
+const hubOf = cloud => { const d = cloud.gv5_de_hub && JSON.parse(cloud.gv5_de_hub); return d ? { doc: d, j: JSON.parse(d.j) } : null; };
+const waitHub = async (p, cloud, pred = () => true, ms = 8000) => {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) { const h = hubOf(cloud); if (h && pred(h)) return h; await p.waitForTimeout(150); }
+  return hubOf(cloud);
+};
+
+for (const sc of SCENARIOS) {
+  console.log(`\n== ${sc}`);
+  const cloud = {};
+  if (sc === "summary") {
+    const dev = await device(cloud, "web");
+    const p = await open(dev, { seed: seedProfile });
+    await settle(p);
+    await p.evaluate(() => { cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich. Ich arbeite in einem Büro."); saveState(); });
+    await settle(p);
+    await p.evaluate(() => { _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
+    const h = await waitHub(p, cloud, h => h.j.writing && h.j.writing.total === 1);
+    ok(!!h, "the summary doc is written", Object.keys(cloud).join(", "));
+    if (h) {
+      const j = h.j;
+      ok(h.doc.v === 1 && typeof h.doc.j === "string" && typeof h.doc.at === "number", "doc shape { v: 1, j: string, at }", Object.keys(h.doc).join(","));
+      ok(!("_dev" in h.doc) && !("_seen" in h.doc) && !("_at" in h.doc) && !("_p" in h.doc), "no sync stamps on it", Object.keys(h.doc).join(","));
+      ok(j.v === 1 && j.app === "gv5_de" && /^\d{4}-\d{2}-\d{2}$/.test(j.day), "v, app, day", `${j.v} ${j.app} ${j.day}`);
+      const inPage = await p.evaluate(() => { const s = pathScan(true); let met = 0; Object.values(S.words).forEach(ws => { if (ws && ws.st) met++; }); return { met: s.met, due: s.due, total: s.total }; });
+      ok(j.words && j.words.met === inPage.met && j.words.total === inPage.total, `words: the app's own numbers (met ${j.words && j.words.met} of ${j.words && j.words.total})`, JSON.stringify(inPage));
+      ok(j.words && Object.keys(j.words.tiers).join() === "learning,familiar,known,strong,locked", "words: the five tiers", JSON.stringify(j.words && j.words.tiers));
+      ok(Array.isArray(j.dueWords) && j.dueWords.length > 0 && j.dueWords.length <= 40, `due words: listed, at most 40 (${j.dueWords.length}; ${j.words.due} due in all)`);
+      ok(j.dueWords.every(x => x.w && typeof x.en === "string" && x.tier && typeof x.fix === "boolean" && typeof x.late === "number"), "due words: word, meaning, tier, fix, days late", JSON.stringify(j.dueWords[0]));
+      const fixIdx = j.dueWords.map(x => x.fix);
+      ok(fixIdx.indexOf(false) === -1 || fixIdx.lastIndexOf(true) < fixIdx.indexOf(false), "due words: the ones to fix first");
+      ok(j.dueWords.every(x => !/^cx/.test(x.w)), "due words: no course rules among them");
+      ok(Array.isArray(j.hardWords) && j.hardWords.length <= 15 && new Set(j.hardWords.map(x => x.w)).size === j.hardWords.length, `hard words: ≤ 15, each once (${j.hardWords.length})`);
+      ok(j.verbs && Array.isArray(j.verbs.tenses) && j.verbs.tenses.every(t => t.name && t.n > 0), `verbs: accuracy by tense (${j.verbs && j.verbs.tenses.map(t => t.name).join(", ")})`);
+      ok(j.verbs && Array.isArray(j.verbs.weak) && Array.isArray(j.verbs.misses), "verbs: weak cells and recent misses (lists)");
+      ok(j.rules && j.rules.total > 0 && Array.isArray(j.rules.list) && j.rules.sections && j.rules.sections.total > 0, `rules: ${j.rules && j.rules.learned} learned / ${j.rules && j.rules.total}, ${j.rules && j.rules.sections.total} sections`);
+      ok(j.writing && j.writing.total === 1 && j.writing.open === 1, "writing: one text, open", JSON.stringify(j.writing));
+      const pr = j.writing && j.writing.prompts["w.me"];
+      ok(pr && pr.title && pr.task && pr.lv && pr.kind, `writing: what the text was about (${pr && pr.title} · ${pr && pr.lv} · ${pr && pr.kind})`, JSON.stringify(pr));
+      ok(Array.isArray(j.days) && j.days.length === 14 && j.days[13].d === j.day, "days: the last 14, today last");
+      ok(j.exam && j.exam.date === "2027-08-15" && typeof j.exam.days === "number", `exam: ${j.exam && j.exam.date}, ${j.exam && j.exam.days} days`, JSON.stringify(j.exam));
+      ok(h.doc.j.length < 60000, `small (${h.doc.j.length} characters)`);
+      ok(!/Hub|hub/.test(Object.keys(JSON.parse(cloud.gv5_de)).join()), "the main doc doesn't mention it");
+      const cache = await p.evaluate(() => Object.keys(syncedDocCache));
+      ok(!cache.includes("gv5_de_hub"), "not in the sync's diff cache");
+      ok(!(await p.evaluate(() => Object.keys(buildSyncDocs()).includes(HUB_DOC))), "not one of the sync's docs");
+    }
+    // DUMP=<dir>: the cloud docs as files, for tools/hub/bridge.py --from-dir (the real chain: app → bridge → Hub).
+    if (process.env.DUMP) {
+      fs.mkdirSync(process.env.DUMP, { recursive: true });
+      for (const [id, v] of Object.entries(cloud)) if (/_hub$|_writing_/.test(id)) fs.writeFileSync(path.join(process.env.DUMP, `${id}.json`), v);
+      console.log(`  (docs written to ${process.env.DUMP})`);
+    }
+    await dev.ctx.close();
+  } else if (sc === "quiet") {
+    const dev = await device(cloud, "web");
+    const p = await open(dev, { seed: seedProfile });
+    await settle(p);
+    await p.evaluate(() => { _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
+    await settle(p);
+    await p.evaluate(() => { _hubLastWriteAt = Date.now(); }); // a summary was just written
+    dev.writes.length = 0;
+    // five saves, each landing (each changes the summary: its sv)
+    for (let i = 0; i < 5; i++) { await p.evaluate(i => { S.dailyGoal = 100 + i; saveState(); }, i); await settle(p); }
+    ok(dev.writes.filter(id => id === "gv5_de_hub").length === 0, "five saves within a minute: no summary write", dev.writes.join(","));
+    ok(dev.writes.filter(id => id === "gv5_de").length >= 1, "… while the saves themselves land");
+    const pend = await p.evaluate(() => !!_hubTimer);
+    ok(pend, "… one write waits for the end of the minute");
+    // the minute is over: one write
+    dev.writes.length = 0;
+    await p.evaluate(() => { clearTimeout(_hubTimer); _hubTimer = 0; _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
+    ok(dev.writes.filter(id => id === "gv5_de_hub").length === 1, "then one write, with the last save in it", dev.writes.join(","));
+    ok(hubOf(cloud).j.sv === JSON.parse(cloud.gv5_de).savedAt, "… the summary describes the save in the cloud");
+    dev.writes.length = 0;
+    await p.evaluate(() => { _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
+    ok(dev.writes.filter(id => id === "gv5_de_hub").length === 0, "unchanged: nothing written", dev.writes.join(","));
+    await dev.ctx.close();
+  } else if (sc === "broken") {
+    const dev = await device(cloud, "web");
+    const p = await open(dev, { seed: seedProfile });
+    await settle(p);
+    await p.evaluate(() => { window.hubSummary = () => { throw new Error("boom"); }; _hubLastWriteAt = 0; S.dailyGoal = 77; saveState(); });
+    await settle(p);
+    await p.waitForTimeout(300);
+    ok(JSON.parse(cloud.gv5_de).dailyGoal === 77, "the save landed all the same");
+    await dev.ctx.close();
+  } else if (sc === "marks") {
+    const web = await device(cloud, "web"), phone = await device(cloud, "phone");
+    let p = await open(web, { seed: seedProfile });
+    await settle(p);
+    const ids = await p.evaluate(() => {
+      cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich.");
+      cxJournalSave("w.day", "Am Morgen trinke ich Kaffee.");
+      cxJournalSave("w.home", "Meine Wohnung ist klein.");
+      const l = cxJournalList(); l[2].c = "2026-11-30"; // ticked by hand
+      saveState();
+      return l.map(e => e.id);
+    });
+    await settle(p);
+    const ph = await open(phone, { seed: () => localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })) });
+    await settle(ph);
+    ok((await ph.evaluate(() => cxJournalList().length)) === 3, "phone: has the three texts");
+    await ph.close(); phone.page = null;
+    // The agent corrected text 1, and sends junk for the others.
+    cloud.gv5_de_hubmarks = JSON.stringify({ c: { [ids[0]]: "2026-12-04", [ids[1]]: "yesterday", [ids[2]]: "2026-12-04", nope: "2026-12-04" } });
+    await p.evaluate(() => { _hubMarksAt = 0; _hubLastWriteAt = 0; return resumeSync(true); });
+    await p.waitForFunction(() => !loadInFlight, null, { timeout: 30000 });
+    await p.waitForTimeout(500);
+    await settle(p);
+    const byId = q => q.evaluate(ids => { const m = Object.fromEntries(cxJournalList().map(e => [e.id, e.c || null])); return ids.map(id => m[id]); }, ids);
+    const after = await byId(p);
+    ok(after[0] === "2026-12-04", "the agent's tick is applied", JSON.stringify(after));
+    ok(after[1] === null, "a bad date changes nothing", JSON.stringify(after));
+    ok(after[2] === "2026-11-30", "a tick made by hand stays as it was", JSON.stringify(after));
+    const wr = Object.entries(cloud).filter(([k]) => k.startsWith("gv5_de_writing_")).flatMap(([, v]) => JSON.parse(v).wr);
+    ok(wr.find(e => e.id === ids[0] && e.c === "2026-12-04"), "the writing doc in the cloud has the tick", JSON.stringify(wr.map(e => e.c)));
+    await p.evaluate(() => { _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
+    const h = await waitHub(p, cloud, h => h.j.writing && h.j.writing.open === 1);
+    ok(h && h.j.writing.open === 1 && h.j.writing.total === 3, "the summary: 1 text open of 3", JSON.stringify(h && h.j.writing && { open: h.j.writing.open, total: h.j.writing.total }));
+    const again = await p.evaluate(id => hubApplyMarks({ c: { [id]: "2026-12-05" } }), ids[0]);
+    ok(again === 0, "a text already ticked isn't ticked again");
+    const untick = await p.evaluate(id => { cxJournalMark(id, false); return hubApplyMarks({ c: { [id]: "2026-12-04" } }); }, ids[0]);
+    ok(untick === 0 && (await p.evaluate(id => !cxJournalList().find(e => e.id === id).c, ids[0])), "a tick taken back by hand isn't put back by the agent's mark");
+    await p.evaluate(id => cxJournalMark(id, true), ids[0]); // ticked again by hand
+    await settle(p);
+    await p.close(); web.page = null;
+    const ph2 = await open(phone);
+    await settle(ph2);
+    const onPhone = await byId(ph2);
+    ok(!!onPhone[0] && onPhone[2] === "2026-11-30", "the phone gets the tick through the sync", JSON.stringify(onPhone));
+    await web.ctx.close(); await phone.ctx.close();
+  } else if (sc === "french") {
+    const dev = await device(cloud, "fr");
+    const p = await open(dev, { app: "fr", seed: () => localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })) });
+    await p.evaluate(() => { S.dailyGoal = 90; saveState(); });
+    await settle(p);
+    await p.waitForTimeout(500);
+    ok(Object.keys(cloud).length > 0 && !Object.keys(cloud).some(k => /_hub/.test(k)), "no Hub doc", Object.keys(cloud).join(", "));
+    ok(await p.evaluate(() => typeof hubAfterSync === "undefined"), "the Hub's file isn't even loaded");
+    await dev.ctx.close();
+  }
+}
+await browser.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
