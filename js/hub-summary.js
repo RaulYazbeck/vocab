@@ -28,7 +28,7 @@ const HUB_MARKS_DOC = typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY + "_hubma
 const HUB_V = 1;
 const HUB_WRITE_GAP_MS = 60e3;    // the summary: at most once a minute
 const HUB_MARKS_GAP_MS = 120e3;   // the agent's ticks: read at most every 2 minutes
-const HUB_N = { due: 40, hard: 15, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14, promptDays: 120 };
+const HUB_N = { due: 40, hard: 15, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14 };
 
 let _hubLastJ = null, _hubLastWriteAt = 0, _hubWriting = false, _hubMarksAt = 0, _hubAgain = false, _hubTimer = 0;
 
@@ -153,9 +153,11 @@ function hubSummary() {
   // the app's code, not in the writing docs the agent reads).
   out.writing = hubSafe(() => {
     if (typeof cxJournalList !== "function" || typeof cxOn !== "function" || !cxOn()) return null;
-    const all = cxJournalList(), from = addDays(today, -HUB_N.promptDays), prompts = {};
+    // Every text, however old: the bridge may meet an old text for the first time (a first sync months from now),
+    // and the Hub only learns its title from here. One entry per prompt, so it stays small (≈ 200 bytes each).
+    const all = cxJournalList(), prompts = {};
     all.forEach(e => {
-      if (!e || !e.p || prompts[e.p] || (e.c && e.d < from)) return;
+      if (!e || !e.p || prompts[e.p]) return;
       const p = cxJournalPrompt(e.p), drill = /^drill:/.test(e.p);
       const th = p && p.th ? cxJournalTheme(p.th) : null;
       prompts[e.p] = { title: cxJournalTitle(e), task: p ? p.t || "" : e.q || "", lv: p ? p.lv || "" : "", kind: drill ? "drill" : p && p.k ? p.k : "theme", theme: th ? th.name : "" };

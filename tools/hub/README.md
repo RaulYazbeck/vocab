@@ -8,7 +8,7 @@ The Hub never talks to Firebase. Three pieces make the link:
 
 | Where | What |
 |---|---|
-| `js/hub-summary.js` (this app, German only) | After a save lands or a load completes (at most once a minute, only when it changed) the app writes `users/<uid>/apps/gv5_de_hub` = `{ v: 1, j: "<JSON>", at }`: its summary made with its own logic (`hubSummary()`), plus what each recent text was about. It also reads `gv5_de_hubmarks` (at most every 2 minutes) and ticks the texts the tutor corrected (`cxJournalMark`'s field `c`), once per text (`hm`), so a tick taken back by hand stays off. Both docs are outside the sync protocol: no stamps, never merged, never in the diff cache. |
+| `js/hub-summary.js` (this app, German only) | After a save lands or a load completes (at most once a minute, only when it changed) the app writes `users/<uid>/apps/gv5_de_hub` = `{ v: 1, j: "<JSON>", at }`: its summary made with its own logic (`hubSummary()`), plus what each text was about. It also reads `gv5_de_hubmarks` (at most every 2 minutes) and ticks the texts the tutor corrected (`cxJournalMark`'s field `c`), once per text (`hm`), so a tick taken back by hand stays off. Both docs are outside the sync protocol: no stamps, never merged, never in the diff cache. |
 | `tools/hub/bridge.py` (run by the box agent, e.g. every 10 min) | Reads `gv5_de_hub` and `gv5_de_writing_<year>`, pushes the summary and new / changed texts to the Hub (`/api/german`), else a heartbeat; writes a tick into `gv5_de_hubmarks` for every text the Hub shows as corrected. It never edits the writing docs: a copy of the app would write its own list back over them and the tick would be lost. |
 | The Hub (`personal-hub` repo) | `/api/german` (agent pushes, the tutor's queue, the thread), the German tab, and the tutor's guide `docs/agents/german-tutor.md`. |
 
@@ -31,7 +31,7 @@ instead of Firestore — for tests, or if the agent fetches the docs another way
 level), `dueWords` (≤ 40, to fix first, then the longest waiting), `hardWords` (≤ 15), `mistakes` (types: 14 days · all),
 `verbs` (accuracy by tense, weakest forms, last misses, verb track), `rules` (learned / started / total, ≤ 25 to fix or
 due with their text and last misses, lessons done), `exam` (the 🎓 Exam screen's verdict), `writing` (total, open, this
-week, and `prompts`: title, task, level, kind, theme for each text of the last 120 days and every open one), `days`
+week, and `prompts`: title, task, level, kind, theme for every text, so old texts get their titles too), `days`
 (the last 14: active minutes, answers, right). The Hub validates it (`GermanSummary` in its `shared/schemas.ts`); add
 fields as optional, and bump `v` only for a breaking change.
 

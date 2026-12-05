@@ -98,10 +98,15 @@ for (const sc of SCENARIOS) {
     const dev = await device(cloud, "web");
     const p = await open(dev, { seed: seedProfile });
     await settle(p);
-    await p.evaluate(() => { cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich. Ich arbeite in einem Büro."); saveState(); });
+    await p.evaluate(() => {
+      cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich. Ich arbeite in einem Büro.");
+      // an old text, corrected long ago (ticked by hand): the Hub must still learn what it was about
+      cxWritingStore()["2025"] = [{ id: "old1", d: "2025-06-01", p: "wb.a1.03", t: "Im Kühlschrank ist Milch.", w: 5, c: "2025-06-03" }];
+      saveState();
+    });
     await settle(p);
     await p.evaluate(() => { _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
-    const h = await waitHub(p, cloud, h => h.j.writing && h.j.writing.total === 1);
+    const h = await waitHub(p, cloud, h => h.j.writing && h.j.writing.total === 2);
     ok(!!h, "the summary doc is written", Object.keys(cloud).join(", "));
     if (h) {
       const j = h.j;
@@ -120,7 +125,9 @@ for (const sc of SCENARIOS) {
       ok(j.verbs && Array.isArray(j.verbs.tenses) && j.verbs.tenses.every(t => t.name && t.n > 0), `verbs: accuracy by tense (${j.verbs && j.verbs.tenses.map(t => t.name).join(", ")})`);
       ok(j.verbs && Array.isArray(j.verbs.weak) && Array.isArray(j.verbs.misses), "verbs: weak cells and recent misses (lists)");
       ok(j.rules && j.rules.total > 0 && Array.isArray(j.rules.list) && j.rules.sections && j.rules.sections.total > 0, `rules: ${j.rules && j.rules.learned} learned / ${j.rules && j.rules.total}, ${j.rules && j.rules.sections.total} sections`);
-      ok(j.writing && j.writing.total === 1 && j.writing.open === 1, "writing: one text, open", JSON.stringify(j.writing));
+      ok(j.writing && j.writing.total === 2 && j.writing.open === 1, "writing: two texts, one open", JSON.stringify(j.writing && { total: j.writing.total, open: j.writing.open }));
+      const old = j.writing && j.writing.prompts["wb.a1.03"];
+      ok(old && old.title === "Mein Kühlschrank" && old.lv === "A1", "writing: an old, long-corrected text is described too (retroactive)", JSON.stringify(old));
       const pr = j.writing && j.writing.prompts["w.me"];
       ok(pr && pr.title && pr.task && pr.lv && pr.kind, `writing: what the text was about (${pr && pr.title} · ${pr && pr.lv} · ${pr && pr.kind})`, JSON.stringify(pr));
       ok(Array.isArray(j.days) && j.days.length === 14 && j.days[13].d === j.day, "days: the last 14, today last");
