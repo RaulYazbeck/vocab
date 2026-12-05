@@ -28,7 +28,7 @@ const HUB_MARKS_DOC = typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY + "_hubma
 const HUB_V = 1;
 const HUB_WRITE_GAP_MS = 60e3;    // the summary: at most once a minute
 const HUB_MARKS_GAP_MS = 120e3;   // the agent's ticks: read at most every 2 minutes
-const HUB_N = { due: 40, hard: 25, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14 };
+const HUB_N = { due: 40, hard: 25, mix: 12, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14 };
 
 let _hubLastJ = null, _hubLastWriteAt = 0, _hubWriting = false, _hubMarksAt = 0, _hubAgain = false, _hubTimer = 0;
 
@@ -41,6 +41,27 @@ function hubPlain(s) { return String(s || "").replace(/\{\{|\}\}|\(\(|\)\)|\[\[|
 function hubTierId(st) { return typeof tierOfStage === "function" ? tierOfStage(st || 0).id : "new"; }
 function hubTense(id) {
   return typeof TENSE_BY_ID !== "undefined" && TENSE_BY_ID[id] ? TENSE_BY_ID[id].name : id;
+}
+// Accents and ß never count (I type without them, on purpose): a miss of that kind — "umlaut" in the learning
+// log (ä/ö/ü/ß or accents) — is taken out before anything is judged: no attention, no mistake type, no wrong
+// answer shown, no mix-up between two words that only differ by them. (The app's own grading is unchanged.)
+const HUB_SOFT_TYPES = new Set(["umlaut"]);
+function hubFold(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase().trim(); }
+// right: the word's form — a recorded wrong answer that is the right form once accents, ß and capitals are set aside
+// (older records may call it "spelling": Gebaude for Gebäude) is dropped too, with its count.
+function hubCleanWS(ws, right) {
+  const mx = { ...(ws.mx || {}) };
+  let soft = 0;
+  HUB_SOFT_TYPES.forEach(t => { soft += mx[t] || 0; delete mx[t]; });
+  const R = right ? hubFold(right) : null;
+  const mh = (ws.mh || []).filter(h => {
+    if (!Array.isArray(h) || HUB_SOFT_TYPES.has(h[2])) return false;
+    if (R && h[3] && hubFold(h[3]) === R) { if (mx[h[2]] > 0) { mx[h[2]]--; soft++; } return false; }
+    return true;
+  });
+  const c = { ...ws, mx, wrong: Math.max(0, (ws.wrong || 0) - soft), mh };
+  delete c.sf; // soft slips (no umlaut, lower-case noun) were accepted anyway
+  return c;
 }
 function hubSafe(fn, fallback = null) { try { return fn(); } catch (e) { console.warn("[hub]", e && e.message); return fallback; } }
 
@@ -78,15 +99,16 @@ function hubSummary() {
     // Needs attention: the learning log's own "hardest words right now" score (_wscore: misses, mistake types,
     // slips, ease, repair flags), with two human corrections — a miss in the last 14 days weighs more, and a word
     // that is Strong again with no miss for 3 weeks no longer counts (an old problem, solved).
-    const score = typeof _wscore === "function" ? _wscore(ws) : 0;
-    const hist = (ws.mh || []).filter(h => Array.isArray(h) && h[0]);
+    const cw = hubCleanWS(ws, form(w));
+    const score = typeof _wscore === "function" ? _wscore(cw) : 0;
+    const hist = cw.mh.filter(h => h[0]);
     const lastMiss = hist.length ? hist.map(h => String(h[0])).sort().pop() : "";
     const solved = ws.st >= STAGE_STRONG && (!lastMiss || lastMiss < addDays(today, -21));
     if (score > 1 && !solved) {
-      const types = Object.entries(ws.mx || {}).sort((a, b) => b[1] - a[1]);
+      const types = Object.entries(cw.mx).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const recent = lastMiss && lastMiss >= addDays(today, -13);
       const flags = [ws.rp && "repair", ws.fl && "flagged", (ws.k || 1) < EASE.HARD_K && "hard"].filter(Boolean);
-      hard.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad: (ws.wrong || 0) + (ws.g ? ws.g[1] : 0),
+      hard.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad: cw.wrong + (ws.g ? ws.g[1] : 0),
         mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
         types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
         // the last wrong answers, newest first: what I wrote, when, and what kind of mistake
@@ -102,10 +124,56 @@ function hubSummary() {
   const seenHard = new Set();
   out.hardWords = hard.sort((a, b) => b._s - a._s).filter(x => !seenHard.has(x.w) && seenHard.add(x.w)).slice(0, HUB_N.hard).map(({ _s, ...x }) => x);
 
+  // ── mix-ups: two words I take for each other. Three signals, all the app's own:
+  //   open pairs Today is practising (ws.mix, path.js MIX-UPS) · typed answers that were the other word
+  //   (learning log "confused" / "recognition" / "listening": the word I wrote, found by _learnFind) · wrong picks
+  //   in games (S.games.confuse). Two words that only differ by accents / ß are no mix-up (see above).
+  out.mixups = hubSafe(() => {
+    const pairs = new Map(), wk = k => (typeof _learnWord === "function" ? _learnWord(k) : null);
+    const pair = (a, b) => {
+      const [x, y] = a < b ? [a, b] : [b, a], id = x + "|" + y;
+      if (!pairs.has(id)) pairs.set(id, { x, y, n: 0, games: 0, last: "", open: null, wrote: null });
+      return pairs.get(id);
+    };
+    Object.entries(S.words).forEach(([k, ws]) => {
+      if (!ws || !ws.st || ws.rt || k.startsWith("cx_")) return;
+      Object.entries(ws.mix || {}).forEach(([o, m]) => {
+        const p = pair(k, o);
+        p.open = p.open || { since: (m && m.s) || "", right: {} };
+        p.open.right[k] = ((m && m.d) || []).length;
+      });
+      const w = wk(k);
+      (ws.mh || []).forEach(h => {
+        if (!Array.isArray(h) || !["confused", "recognition", "listening"].includes(h[2]) || typeof _learnFind !== "function") return;
+        const o = _learnFind(h[3], w);
+        if (!o || o === k) return;
+        const p = pair(k, o), d = String(h[0] || "").slice(0, 10);
+        p.n++;
+        if (d >= p.last) { p.last = d; p.wrote = { asked: k, gave: String(h[3] || "").slice(0, 120), d }; }
+      });
+    });
+    Object.entries((S.games && S.games.confuse) || {}).forEach(([k, list]) => (list || []).forEach(o => { if (o !== k) pair(k, o).games++; }));
+    const need = typeof MIX_WATCH !== "undefined" ? MIX_WATCH : 2, recentFrom = addDays(today, -13);
+    const res = [];
+    pairs.forEach(p => {
+      const a = wk(p.x), b = wk(p.y);
+      if (!a || !b || a.anki || b.anki) return;
+      const fa = form(a), fb = form(b);
+      if (hubFold(fa) === hubFold(fb)) return;
+      const right = p.open ? Math.min(p.open.right[p.x] || 0, p.open.right[p.y] || 0) : null;
+      res.push({ a: fa, aEn: a.en || "", b: fb, bEn: b.en || "", n: p.n, games: p.games, last: p.last,
+        open: !!p.open, right: right === null ? 0 : Math.min(right, need), need,
+        wrote: p.wrote ? { asked: p.wrote.asked === p.x ? fa : fb, gave: p.wrote.gave, d: p.wrote.d } : null,
+        _s: p.n * 2 + p.games + (p.open ? 3 : 0) + (p.last && p.last >= recentFrom ? 3 : 0) });
+    });
+    return res.sort((a, b) => b._s - a._s || String(b.last).localeCompare(String(a.last))).slice(0, HUB_N.mix).map(({ _s, ...x }) => x);
+  }, []);
+
   // ── mistakes by type (the usage log's days)
   out.mistakes = hubSafe(() => {
     const all = {}, recent = {}, from = addDays(today, -13);
     usageAllDays().forEach(([d, v]) => Object.entries(v.mk || {}).forEach(([t, n]) => { all[t] = (all[t] || 0) + n; if (d >= from) recent[t] = (recent[t] || 0) + n; }));
+    HUB_SOFT_TYPES.forEach(t => { delete all[t]; delete recent[t]; });
     return Object.entries(all).sort((a, b) => (recent[b[0]] || 0) - (recent[a[0]] || 0) || b[1] - a[1]).slice(0, HUB_N.mistakes)
       .map(([t, n]) => ({ t, label: MISTAKE_LABEL[t] || t, all: n, recent: recent[t] || 0 }));
   }, []);

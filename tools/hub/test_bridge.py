@@ -133,6 +133,7 @@ class BridgeTest(unittest.TestCase):
         doc = json.loads((self.dir / "gv5_de_writing_2026.json").read_text())
         doc["wr"][0]["c"] = "2026-12-05"
         write(self.dir, "gv5_de_writing_2026", doc)
+        write(self.dir, "gv5_de_hub", {"v": 1, "j": json.dumps(SUMMARY), "at": 2})  # (the app's save rewrites its hub doc)
         r = bridge.run(self.src, self.client, self.state)
         self.assertEqual(r["texts"]["sent"], 1)
         self.assertEqual(self.hub.texts["a1"]["app_corrected_on"], "2026-12-05")
@@ -160,6 +161,45 @@ class BridgeTest(unittest.TestCase):
         self.assertNotIn("/api/german/texts/sync", self.hub.paths("POST"))
         self.assertFalse((self.dir / "gv5_de_hubmarks.json").exists())
         self.assertEqual(self.state.get("texts"), {})
+
+    def test_unchanged_app_skips_the_writing_docs(self):
+        reads = []
+        orig = self.src.writing_docs
+        self.src.writing_docs = lambda: (reads.append(1), orig())[1]
+        bridge.run(self.src, self.client, self.state)
+        self.assertEqual(len(reads), 1)
+        r = bridge.run(self.src, self.client, self.state)  # the hub doc's `at` didn't move: nothing new in the app
+        self.assertEqual((len(reads), r["writing_read"]), (1, False))
+        # the app saved (its hub doc's `at` moved) → read again
+        write(self.dir, "gv5_de_hub", {"v": 1, "j": json.dumps(SUMMARY), "at": 2})
+        r = bridge.run(self.src, self.client, self.state)
+        self.assertEqual((len(reads), r["writing_read"]), (2, True))
+        # and at least every 6 hours anyway
+        self.state["writing_read_at"] -= 7 * 3600
+        r = bridge.run(self.src, self.client, self.state)
+        self.assertTrue(r["writing_read"])
+        # ticks still work on a run that skipped the writing docs (the ids it sent before)
+        self.hub.corrected |= {"a1"}
+        r = bridge.run(self.src, self.client, self.state)
+        self.assertEqual((r["writing_read"], r["tick_ids"]), (False, ["a1"]))
+
+    def test_watch_pushes_within_seconds_of_a_change(self):
+        import threading, time as _t
+        saved = []
+        t = threading.Thread(target=bridge.watch, args=(self.src, self.client, self.state, saved.append, 60, 0.3), kwargs={"max_runs": 2}, daemon=True)
+        t.start()
+        deadline = _t.time() + 5
+        while _t.time() < deadline and len(saved) < 1:
+            _t.sleep(0.05)
+        self.assertEqual(len(saved), 1)  # the start run
+        _t.sleep(1.2)  # (the folder watch compares file times)
+        doc = json.loads((self.dir / "gv5_de_writing_2026.json").read_text())
+        doc["wr"].append({"id": "a9", "d": "2026-12-05", "p": "wb.a2.05", "t": "Ein neuer Text.", "w": 3})
+        write(self.dir, "gv5_de_writing_2026", doc)
+        write(self.dir, "gv5_de_hub", {"v": 1, "j": json.dumps(SUMMARY), "at": 3})
+        t.join(timeout=8)
+        self.assertFalse(t.is_alive(), "the watch should have run again after the change")
+        self.assertIn("a9", self.hub.texts)  # well before the 60 s interval
 
     def test_decode_and_bad_summary(self):
         self.assertEqual(bridge.decode({"x": [{"__arr": [1, 2]}, {"__arr": []}]}), {"x": [[1, 2], []]})

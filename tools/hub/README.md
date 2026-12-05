@@ -22,13 +22,33 @@ python3 tools/hub/bridge.py --dry-run   # what it would push / tick
 python3 tools/hub/bridge.py             # one run; prints one JSON line
 # cron: */10 * * * *  cd ~/vocab && python3 tools/hub/bridge.py >> ~/logs/german-bridge.log 2>&1
 ```
+**Recommended: `--watch` as a service** (`tools/hub/german-hub-bridge.service`, a systemd user unit — the steps are
+in the file). Firestore pushes every change of the app's hub doc to the bridge, so a save reaches the Hub within about
+20 seconds (`--debounce`: a study session's burst of saves becomes one run); a run every 10 minutes anyway
+(`--interval`) writes the ticks for what the tutor corrected. It restarts itself after a crash or a lost connection.
+Plain cron (`*/10 * * * * python3 tools/hub/bridge.py`) works too, with up to 10 minutes of delay.
+
+**What it costs** (Firebase free tier: 50k reads / 20k writes a day): a run reads 2 docs (the hub doc and the marks);
+the writing docs only when the app saved since the last run (its hub doc's `at` moved), and at least every 6 hours.
+In watch mode a change costs 1 read per changed doc. A busy day is well under 1'000 reads. The app writes its hub doc
+at most once a minute while I study (≈ 60 writes for an hour), the agent's marks doc once per corrected text.
+
+**Accents and ß never count**: I type without them on purpose. The summary leaves out every miss that is only about
+ä / ö / ü / ß or accents (the learning log's "umlaut" type, and older records whose answer is the right form without
+them): no attention, no mistake type, no wrong answer shown, no mix-up between two words that only differ by them. The
+Hub refuses a correction mark of that kind too. The app's own grading is unchanged.
+
+**Mix-ups**: pairs of words I take for each other — Today's open pairs (`ws.mix`), typed answers that were the other
+word (the learning log's confused / recognition / listening misses), wrong picks in games (`S.games.confuse`); up to 12,
+most mixed up first, each with what I typed last and the pair's progress in Today.
+
 State (what was pushed) is kept in `~/.cache/german-hub-bridge.json` (`HUB_BRIDGE_STATE`); `--full` pushes everything
 again (the Hub stays change-only, so that costs nothing). `--from-dir DIR` reads the docs from `DIR/<doc id>.json`
 instead of Firestore — for tests, or if the agent fetches the docs another way.
 
 ## The summary (v1)
 `day`, `sv` (the save it describes), `streak`, `words` (met, total, known, due, fix, overdue, tiers, next 7 days, by
-level), `dueWords` (≤ 40, to fix first, then the longest waiting), `hardWords` (≤ 25 words that need most attention: the learning log's score, recent misses weigh more, a Strong word with no miss for 3 weeks drops out; each with its kinds of mistakes, last wrong answers, flags, due, plural), `mistakes` (types: 14 days · all),
+level), `dueWords` (≤ 40, to fix first, then the longest waiting), `mixups` (≤ 12 pairs), `hardWords` (≤ 25 words that need most attention: the learning log's score, recent misses weigh more, a Strong word with no miss for 3 weeks drops out; each with its kinds of mistakes, last wrong answers, flags, due, plural), `mistakes` (types: 14 days · all),
 `verbs` (accuracy by tense, weakest forms, last misses, verb track), `rules` (learned / started / total, ≤ 25 to fix or
 due with their text and last misses, lessons done), `exam` (the 🎓 Exam screen's verdict), `writing` (total, open, this
 week, and `prompts`: title, task, level, kind, theme for every text, so old texts get their titles too), `days`

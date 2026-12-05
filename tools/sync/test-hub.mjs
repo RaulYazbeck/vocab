@@ -111,6 +111,25 @@ for (const sc of SCENARIOS) {
       const old = Object.keys(S.words).find(k => k !== key && /^a1_/.test(k) && S.words[k].st === 6);
       Object.assign(S.words[old], { wrong: 9, correct: 30, mx: { gender: 5 }, mh: [["2026-01-05", "path", "gender", "das alt"]] });
       window.__solvedKey = old;
+      // accents / ß never count: a word missed only by leaving out ä/ö/ü/ß — as "umlaut", and as an older
+      // "spelling" record whose answer is the right form without its accents
+      // (words that exist once: a copy of the same word in another deck carries its own record)
+      const formCount = {};
+      Object.keys(S.words).forEach(k => { const x = _learnWord(k); if (x && S.words[k].st) { const f = gameForm(x); formCount[f] = (formCount[f] || 0) + 1; } });
+      const ks = Object.keys(S.words).filter(k => /^a1_/.test(k) && S.words[k].st === 3 && k !== key && /[äöüß]/i.test(gameForm(_learnWord(k))) && formCount[gameForm(_learnWord(k))] === 1);
+      const fold = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+      Object.assign(S.words[ks[0]], { wrong: 7, correct: 1, mx: { umlaut: 7 }, mh: [[today, "path", "umlaut", fold(gameForm(_learnWord(ks[0])))]] });
+      const plain = fold(gameForm(_learnWord(ks[1]))).toLowerCase();
+      Object.assign(S.words[ks[1]], { wrong: 5, correct: 1, mx: { spelling: 5 }, mh: [1, 2, 3, 4, 5].map(i => [addDays(today, -i), "path", "spelling", plain]) });
+      window.__accentKeys = ks.slice(0, 2);
+      // a mix-up: I typed the other word (twice), and Today is practising them as a pair
+      const pk = Object.keys(S.words).filter(k => /^a1_/.test(k) && S.words[k].st >= 3 && ![key, old, ...ks.slice(0, 2)].includes(k)).slice(0, 2);
+      const [wa, wb] = pk.map(k => _learnWord(k));
+      S.words[pk[0]].mh = [[addDays(today, -3), "path", "confused", gameForm(wb)], [addDays(today, -1), "path", "confused", wb.de || gameForm(wb)]];
+      S.words[pk[0]].mx = { confused: 2 };
+      S.words[pk[0]].mix = { [pk[1]]: { s: addDays(today, -1), d: [today] } };
+      S.words[pk[1]].mix = { [pk[0]]: { s: addDays(today, -1), d: [] } };
+      window.__pairForms = [gameForm(wa), gameForm(wb)];
       saveState();
     });
     await settle(p);
@@ -137,6 +156,15 @@ for (const sc of SCENARIOS) {
       ok(attn && attn.last.length === 3 && attn.last[0].gave === "der falsch" && /gender/.test(attn.last[0].type) && attn.last[0].d === j.day, "needs attention: the last wrong answers, newest first, with their kind", JSON.stringify(attn && attn.last));
       ok(attn && attn.types[0].label && attn.types[0].n === 3 && attn.lastMiss === j.day && typeof attn.due === "boolean" && Array.isArray(attn.flags), "needs attention: mistake types, last miss, due, flags", JSON.stringify(attn && { types: attn.types, flags: attn.flags }));
       ok(!j.hardWords.some(x => x.w === forms[1]), "needs attention: a Strong word with no miss for weeks is not listed (solved)");
+      const accentForms = await p.evaluate(() => window.__accentKeys.map(k => gameForm(_learnWord(k))));
+      ok(!j.hardWords.some(x => accentForms.includes(x.w)), "accents / ß never count: a word missed only without its ä/ö/ü/ß is not listed", JSON.stringify(accentForms));
+      ok(!j.hardWords.some(x => x.last.some(l => /umlaut|ä\/ö\/ü\/ß/.test(l.type)) || x.types.some(t => /ä\/ö\/ü\/ß/.test(t.label))), "accents / ß never count: no such wrong answer or kind on any word");
+      ok(!j.mistakes.some(m => m.t === "umlaut"), "accents / ß never count: not among the mistake types");
+      const pf = await p.evaluate(() => window.__pairForms);
+      const mix = (j.mixups || []).find(x => [x.a, x.b].sort().join("|") === [...pf].sort().join("|"));
+      ok(mix && mix.n === 2 && mix.open === true && mix.need === 2 && mix.right === 0, "mix-ups: the pair, typed twice, practised as a pair (0 of 2 days on both)", JSON.stringify(mix));
+      ok(mix && mix.wrote && mix.wrote.asked === pf[0] && mix.wrote.d === j.day.slice(0, 10) || (mix && mix.wrote && mix.wrote.asked === pf[0]), "mix-ups: what I wrote last, for which word", JSON.stringify(mix && mix.wrote));
+      ok(j.mixups && j.mixups[0] && [j.mixups[0].a, j.mixups[0].b].sort().join("|") === [...pf].sort().join("|"), "mix-ups: the most confused pair comes first");
       ok(j.verbs && Array.isArray(j.verbs.tenses) && j.verbs.tenses.every(t => t.name && t.n > 0), `verbs: accuracy by tense (${j.verbs && j.verbs.tenses.map(t => t.name).join(", ")})`);
       ok(j.verbs && Array.isArray(j.verbs.weak) && Array.isArray(j.verbs.misses), "verbs: weak cells and recent misses (lists)");
       ok(j.rules && j.rules.total > 0 && Array.isArray(j.rules.list) && j.rules.sections && j.rules.sections.total > 0, `rules: ${j.rules && j.rules.learned} learned / ${j.rules && j.rules.total}, ${j.rules && j.rules.sections.total} sections`);

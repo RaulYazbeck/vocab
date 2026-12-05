@@ -24,6 +24,8 @@ Usage:
   python3 bridge.py --from-dir DIR  # read the app's docs from DIR/<doc id>.json (tests, or another way to fetch them);
                                     # ticks are written to DIR/gv5_de_hubmarks.json
   python3 bridge.py --full          # push every text again (ignores the state file; the Hub stays change-only)
+  python3 bridge.py --watch         # keep running (systemd / tmux): Firestore pushes each app save → the Hub within
+                                    # ~20 s (--debounce); a run every 10 min anyway (--interval) for the tutor's ticks
 Prints one JSON line with what it did. Exit codes: 0 ok · 1 setup error · 2 Hub error · 3 Firestore error.
 """
 from __future__ import annotations
@@ -50,6 +52,7 @@ ZRH = ZoneInfo("Europe/Zurich")
 LEVELS = {"A1", "A2", "B1", "B2"}
 KINDS = {"task", "me", "theme", "drill"}
 CHUNK = 200
+FULL_READ_EVERY_S = 6 * 3600
 VERSION = "1.0.0"
 
 
@@ -84,6 +87,26 @@ class DirSource:
     def writing_docs(self) -> dict[str, dict]:
         return {f.stem: decode(json.loads(f.read_text(encoding="utf-8"))) for f in sorted(self.dir.glob(f"{WRITING_PREFIX}*.json"))}
 
+    def watch(self, on_change, poll_s: float = 1.0):
+        """Poll the folder's files (tests, or docs fetched another way): any new / changed file → on_change()."""
+        import threading
+
+        stop = threading.Event()
+
+        def stamp():
+            return {f.name: f.stat().st_mtime_ns for f in self.dir.glob("*.json") if f.name != f"{MARKS_DOC}.json"}
+
+        def loop():
+            last = stamp()
+            while not stop.wait(poll_s):
+                now = stamp()
+                if now != last:
+                    last = now
+                    on_change()
+
+        threading.Thread(target=loop, daemon=True).start()
+        return stop.set
+
     def add_marks(self, marks: dict[str, str]) -> None:
         f = self.dir / f"{MARKS_DOC}.json"
         cur = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
@@ -116,6 +139,13 @@ class FirestoreSource:
             if doc is not None:
                 out[f"{WRITING_PREFIX}{year}"] = doc
         return out
+
+    def watch(self, on_change):
+        """Firestore pushes every change of the hub doc (each app save that changes anything) and of this year's
+        writing doc (an older app copy that writes no hub doc): event-driven, no polling, no reads in between."""
+        year = datetime.now(ZRH).year
+        watches = [self.col.document(d).on_snapshot(lambda *_: on_change()) for d in (HUB_DOC, f"{WRITING_PREFIX}{year}")]
+        return lambda: [w.unsubscribe() for w in watches]
 
     def add_marks(self, marks: dict[str, str]) -> None:
         # merge=True merges the nested map: ticks already there stay.
@@ -206,7 +236,8 @@ def digest(x: Any) -> str:
 def run(src, hub: Hub, state: dict, dry: bool = False, full: bool = False, marks: bool = True) -> dict:
     report: dict[str, Any] = {"snapshot": "missing", "texts": {"sent": 0, "new": 0, "changed": 0}, "ticks": 0, "heartbeat": False}
 
-    summary = summary_of(src.get(HUB_DOC))
+    hub_doc = src.get(HUB_DOC)
+    summary = summary_of(hub_doc)
     if summary:
         h = digest(summary)
         if full or state.get("snapshot") != h:
@@ -217,7 +248,13 @@ def run(src, hub: Hub, state: dict, dry: bool = False, full: bool = False, marks
         else:
             report["snapshot"] = "unchanged"
 
-    texts = texts_of(src.writing_docs(), summary)
+    # The writing docs are read only when the app has saved since the last run (its hub doc's `at` moved: every save
+    # that adds or ticks a text changes the summary) — else nothing in them can have changed. A full read at least
+    # every 6 hours covers an app copy too old to write the hub doc. Typical run: 2 Firestore reads (hub + marks).
+    hub_at = (hub_doc or {}).get("at")
+    read_writing = full or hub_at is None or state.get("hub_at") != hub_at or time.time() - float(state.get("writing_read_at") or 0) > FULL_READ_EVERY_S
+    report["writing_read"] = read_writing
+    texts = texts_of(src.writing_docs(), summary) if read_writing else []
     sent = state.setdefault("texts", {})
     todo = [t for t in texts if full or sent.get(t["id"]) != digest(t)]
     report["texts"]["sent"] = len(todo)
@@ -236,7 +273,7 @@ def run(src, hub: Hub, state: dict, dry: bool = False, full: bool = False, marks
 
     # Ticks: corrected in the Hub, not ticked in the app (and not already waiting in the marks doc).
     if marks:
-        app_ids = {t["id"] for t in texts}
+        app_ids = {t["id"] for t in texts} if read_writing else set(sent)
         rows = hub.call("GET", "/german/texts").get("items", [])
         have = ((src.get(MARKS_DOC) or {}).get("c") or {}) if rows else {}
         today = datetime.now(ZRH).date().isoformat()
@@ -245,8 +282,47 @@ def run(src, hub: Hub, state: dict, dry: bool = False, full: bool = False, marks
             src.add_marks(new)
         report["ticks"] = len(new)
         report["tick_ids"] = sorted(new)
+    if not dry:
+        state["hub_at"] = hub_at
+        if read_writing:
+            state["writing_read_at"] = time.time()
     state["last_run"] = datetime.now(ZRH).isoformat(timespec="seconds")
     return report
+
+
+def watch(src, hub: Hub, state: dict, save, interval_s: float, debounce_s: float, marks: bool = True, max_runs: int | None = None) -> None:
+    """Run once now, then on every change Firestore pushes (after `debounce_s` of quiet, so a study session's burst
+    of saves is one run), and at least every `interval_s` (the Hub's corrections → ticks: the Hub can't push here).
+    A failing run is logged and retried on the next trigger — the watch never dies on a network blip."""
+    import threading
+
+    changed = threading.Event()
+    stop_watch = src.watch(changed.set)
+    runs = 0
+    try:
+        while True:
+            try:
+                trigger = "start" if not runs else "change" if changed.is_set() else "timer"
+                report = {"ok": True, "trigger": trigger, **run(src, hub, state, marks=marks)}
+                save(state)
+            except HubError as e:
+                report = {"ok": False, "error": str(e)}
+            except Exception as e:  # Firestore / IO
+                report = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+            print(json.dumps(report, ensure_ascii=False), flush=True)
+            runs += 1
+            if max_runs is not None and runs >= max_runs:
+                return
+            changed.clear()
+            if changed.wait(timeout=interval_s):
+                # a change: wait until the app has been quiet for debounce_s (a session saves many times)
+                while True:
+                    changed.clear()
+                    if not changed.wait(timeout=debounce_s):
+                        break
+                changed.set()
+    finally:
+        stop_watch()
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -255,6 +331,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--from-dir")
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--no-ticks", action="store_true", help="don't write the corrected ticks back to the app")
+    ap.add_argument("--watch", action="store_true", help="keep running: push within seconds of each app save, and every --interval for ticks")
+    ap.add_argument("--interval", type=float, default=600, help="--watch: seconds between runs without a change (default 600)")
+    ap.add_argument("--debounce", type=float, default=20, help="--watch: seconds of quiet after a change before a run (default 20)")
+    ap.add_argument("--max-runs", type=int, help=argparse.SUPPRESS)  # tests
     a = ap.parse_args(argv)
 
     url, token = os.environ.get("HUB_API_URL", "").strip(), os.environ.get("HUB_AGENT_TOKEN", "").strip()
@@ -273,6 +353,20 @@ def main(argv: list[str] | None = None) -> None:
         state = json.loads(state_file.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         state = {}
+    def save(st: dict) -> None:
+        state_file.parent.mkdir(parents=True, exist_ok=True)
+        tmp = state_file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(st), encoding="utf-8")
+        os.replace(tmp, state_file)
+
+    if a.watch:
+        if a.dry_run:
+            sys.exit("error: --watch and --dry-run don't mix")
+        try:
+            watch(src, hub, state, save, a.interval, a.debounce, marks=not a.no_ticks, max_runs=a.max_runs)
+        except KeyboardInterrupt:
+            pass
+        return
     try:
         report = run(src, hub, state, dry=a.dry_run, full=a.full, marks=not a.no_ticks)
     except HubError as e:
@@ -282,10 +376,7 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps({"ok": False, "error": f"{type(e).__name__}: {e}"}))
         sys.exit(3)
     if not a.dry_run:
-        state_file.parent.mkdir(parents=True, exist_ok=True)
-        tmp = state_file.with_suffix(".tmp")
-        tmp.write_text(json.dumps(state), encoding="utf-8")
-        os.replace(tmp, state_file)
+        save(state)
     print(json.dumps({"ok": True, "dry_run": a.dry_run, **report}, ensure_ascii=False))
 
 
