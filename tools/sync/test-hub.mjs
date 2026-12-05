@@ -27,7 +27,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
-const BASE = process.env.BASE || "http://localhost:8765";
+import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
+const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["summary", "quiet", "broken", "marks", "deletes", "french"];
 function chrome() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
@@ -57,6 +58,7 @@ const profileSrc = fs.readFileSync(path.join(here, "../verb-track/profile.js"), 
 
 async function device(cloud, name) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await serveFromDisk(ctx);
   const dev = { name, ctx, page: null, writes: [] };
   await ctx.exposeFunction("__fs", async (op, arg) => {
     if (op === "get") return cloud[arg] ? JSON.parse(cloud[arg]) : null;
