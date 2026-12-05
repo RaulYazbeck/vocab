@@ -38,7 +38,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
-const BASE = process.env.BASE || "http://localhost:8765";
+import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
+const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["plain", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
 const DAY = 864e5;
 function chrome() {
@@ -72,6 +73,7 @@ const today10 = new Date(new Date().toDateString()).getTime() + 10 * 3600e3;
 
 async function device(cloud, name) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await serveFromDisk(ctx);
   const dev = { name, ctx, page: null, delay: 0, failReads: false, hang: 0 };
   await ctx.exposeFunction("__fs", async (op, arg) => {
     if (op !== "commit") {

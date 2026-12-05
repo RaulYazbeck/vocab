@@ -74,6 +74,14 @@ const LOAD_META_TIMEOUT_MS = 20000;
 const LOAD_ALL_TIMEOUT_MS  = 45000;
 const COMMIT_TIMEOUT_MS    = 30000;
 const COMMIT_RETRY_MS = [3000, 10000, 30000, 60000];
+// A Firestore doc holds at most 1 MiB. Past this size a doc is named in
+// the status line after the save, long before it would be refused (a doc
+// over a Firestore limit was refused silently for three days in Dec 2026).
+// Measured on the JSON: Firestore counts ~1.2–1.4× that (8 bytes for
+// every number), so 700 KB of JSON is ~85–95% of the real limit. Today:
+// the meta doc ~300 KB at its full 90 days, a month of usage ~95 KB.
+const SYNC_DOC_WARN_BYTES = 700 * 1024;
+let syncSizeWarning = "";
 // Each timeout in a row doubles the next one (up to 4×): a hung request
 // is still caught, a very slow connection still gets through.
 const growTimeout = (ms, timeoutsInARow) => ms * 2 ** Math.min(timeoutsInARow, 2);
@@ -470,9 +478,11 @@ function buildSyncDocs(state = S) {
     if (Array.isArray(wr)) docs[STORAGE_KEY + "_writing_" + year] = { wr };
   });
   // Usage days older than the meta doc keeps (usage-log.js): one doc
-  // per year, rewritten only when a day moves into it.
-  Object.entries(usageArchive || {}).forEach(([year, days]) => {
-    docs[STORAGE_KEY + "_usage_" + year] = { days };
+  // per month (gv5_de_usage_2026-11), rewritten only when a day moves
+  // into it. (A year doc from the first layout is still read on load,
+  // and its days are moved into their months.)
+  Object.entries(usageArchive || {}).forEach(([month, days]) => {
+    docs[STORAGE_KEY + "_usage_" + month] = { days };
   });
   return docs;
 }
@@ -729,6 +739,9 @@ async function commitToFirestore() {
     .map(([id, payload]) => [id, JSON.stringify(payload)])
     .filter(([id, json]) => syncedDocCache[id] !== json);
   if (!changed.length) { commitFailures = 0; setStatus("☁️ Saved", 2000); return; }
+  const big = changed.filter(([, json]) => json.length > SYNC_DOC_WARN_BYTES).sort((a, b) => b[1].length - a[1].length)[0];
+  syncSizeWarning = big ? `⚠️ Saved, but ${big[0]} is ${Math.round(big[1].length / 1024)} KB of 1024 — nearly full` : "";
+  if (big) console.warn("[sync]", syncSizeWarning);
 
   const run = sendCommit(user, changed, { savedAt: S.savedAt || 0, scal: syncScalarsOf(S), wc: syncWordCounts(S), urgent });
   commitInFlight = run;
@@ -811,7 +824,7 @@ async function sendCommit(user, changed, c) {
     commitTimeouts = 0;
     if (failedIds.length) throw new Error(failedIds.length + " doc write(s) failed");
     commitFailures = 0;
-    setStatus("☁️ Saved", 2000);
+    setStatus(syncSizeWarning || "☁️ Saved", syncSizeWarning ? 8000 : 2000);
     // The Personal Hub's summary (hub-summary.js): its own doc, outside
     // the sync protocol — never awaited, never fails the save.
     if (typeof hubAfterSync === "function") hubAfterSync(user).catch(() => {});

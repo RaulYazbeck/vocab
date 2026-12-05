@@ -5,6 +5,7 @@ merge and write). These scripts check them.
 
     node test-merge.mjs        # streak days, today's quests, the path's day, piece-by-piece (3-way), old saves, the voice log, deleted texts (no browser)
     node test-hub-marks.mjs    # the Hub's marks doc applied: ticks (c) and texts deleted in the Hub (x → a tombstone) (no browser)
+    node test-usage-archive.mjs  # usage days past 90 → one archive doc per month (never near Firestore's 1 MB); old year buckets split (no browser)
     node test-hub.mjs          # the Personal Hub's docs (js/hub-summary.js), in the real app: the summary, written quietly,
                                # never stopping a save; the agent's ticks applied once and synced (../hub/README.md)
     node test-voice-log.mjs    # the voice log on 4 devices (the app's own code, clocks ±30 s), random flags,
@@ -12,7 +13,9 @@ merge and write). These scripts check them.
                                # (SEED=13 TRACE="Satz 3" node test-voice-log.mjs follows one run and one phrase)
 
 In the real app (Chromium via playwright-core from `../audio/tests`; run
-`npm install` there once, and serve the repo root: `python3 -m http.server 8765`):
+`npm install` there once, and serve the repo root: `python3 -m http.server 8765`
+— or skip the server: `BASE=disk node test-hub.mjs` loads the app straight
+from this checkout, see `serve-disk.mjs`):
 
     node sim-two-devices.mjs   # web + phone on one fake Firestore, every scenario
     node sim-two-devices.mjs tap timeout   # just some

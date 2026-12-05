@@ -10,8 +10,12 @@
 //   • Daily aggregates — one small record per day, kept forever and
 //     synced, so every device contributes to one picture. The last
 //     USAGE_DAYS days live in S.usage.days (the synced meta doc); older
-//     days move to S.usageArchive[year][date], which sync.js stores as
-//     one Firestore doc per year (a doc holds 1 MB, a year is ~0.5 MB).
+//     days move to S.usageArchive[month][date] ("2026-11"), which sync.js
+//     stores as one Firestore doc per month. A doc holds at most 1 MB and
+//     a day is ~2.5 KB and growing: a year (the first layout, until Dec
+//     2026) would have reached that limit within a year, a month (~75 KB)
+//     never will. A year bucket left by an older build or an older copy
+//     of the app (through the sync) is split into its months on load.
 //     Nothing is ever deleted.
 //   • Settings → "Copy usage report" turns the whole history into a
 //     readable summary plus JSON, ready to paste into a conversation.
@@ -20,6 +24,8 @@
 const USAGE_LOG_KEY = "gv_log_" + STORAGE_KEY;
 const USAGE_LOG_MAX = 5000;
 const USAGE_DAYS = 90;
+const USAGE_MONTH_RE = /^\d{4}-\d{2}$/, USAGE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const usageMonthOf = date => String(date).slice(0, 7);
 let _usageBuf = null, _usageSaveT = null;
 // Active time: the app can sit open on screen while you are elsewhere, so
 // besides the minutes it is visible we count the ones with a touch, key
@@ -35,12 +41,26 @@ function _usageNoteInput() { _usageLastInput = Date.now(); }
 function migrateUsage() {
   if (!S.usage || typeof S.usage !== "object") S.usage = {};
   if (!S.usage.days || typeof S.usage.days !== "object") S.usage.days = {};
-  if (!S.usageArchive || typeof S.usageArchive !== "object") S.usageArchive = {};
+  if (!S.usageArchive || typeof S.usageArchive !== "object" || Array.isArray(S.usageArchive)) S.usageArchive = {};
+  const A = S.usageArchive;
+  // A day into its month's bucket — merged (higher counts kept) if the
+  // month already holds it, as when an old year bucket and a month bucket
+  // both came through the sync.
+  const put = (d, v) => {
+    const m = usageMonthOf(d);
+    if (!A[m] || typeof A[m] !== "object") A[m] = {};
+    A[m][d] = A[m][d] && typeof syncDeepMax === "function" ? syncDeepMax(A[m][d], v) : (A[m][d] || v);
+  };
+  // Year buckets ("2026", the first layout) → their months.
+  Object.keys(A).forEach(k => {
+    if (USAGE_MONTH_RE.test(k)) return;
+    const bucket = A[k];
+    delete A[k];
+    if (bucket && typeof bucket === "object") Object.entries(bucket).forEach(([d, v]) => { if (USAGE_DATE_RE.test(d)) put(d, v); });
+  });
   const keys = Object.keys(S.usage.days).sort();
   if (keys.length > USAGE_DAYS) keys.slice(0, keys.length - USAGE_DAYS).forEach(k => {
-    const y = k.slice(0, 4);
-    if (!S.usageArchive[y] || typeof S.usageArchive[y] !== "object") S.usageArchive[y] = {};
-    S.usageArchive[y][k] = S.usage.days[k];
+    put(k, S.usage.days[k]);
     delete S.usage.days[k];
   });
 }
@@ -82,7 +102,7 @@ function _usagePersist() {
 function usageDay(date = todayISO()) {
   if (!S.usage) migrateUsage();
   let d = S.usage.days[date];
-  if (!d && S.usageArchive) { const y = S.usageArchive[date.slice(0, 4)]; if (y && y[date]) d = y[date]; }
+  if (!d && S.usageArchive) { const m = S.usageArchive[usageMonthOf(date)]; if (m && m[date]) d = m[date]; }
   if (!d) {
     d = S.usage.days[date] = { min: 0, open: 0, ans: {}, lat: [0, 0], voice: 0, near: 0, hint: 0,
       gp: {}, q: [0, 0, 0, 0], ev: {}, hr: new Array(24).fill(0), ses: {}, drag: [0, 0], bonus: [0, 0], twist: [0, 0] };
