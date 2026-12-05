@@ -2275,8 +2275,15 @@ function cxWritingStore() {
   }
   return S.writing;
 }
-// All my texts, oldest first.
+// All my texts, oldest first — without the ones I deleted (in the Hub:
+// js/hub-summary.js hubApplyMarks). A deleted text stays as a tombstone
+// { id, d, p, x: day, t: "" } so another device's copy can't bring it
+// back (sync-merge.js syncWritingUnion); nothing here counts it.
 function cxJournalList() {
+  return cxJournalAll().filter(e => e && !e.x);
+}
+// Every entry, tombstones included (only for applying deletes).
+function cxJournalAll() {
   const W = cxWritingStore();
   return Object.keys(W).sort().flatMap(y => Array.isArray(W[y]) ? W[y] : []);
 }

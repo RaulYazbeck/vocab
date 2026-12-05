@@ -304,18 +304,26 @@ async function hubReadMarks(user) {
   if (!snap || !snap.exists) return 0;
   return hubApplyMarks(snap.data());
 }
+// The marks doc: c = { id: day } corrected in the Hub (a tick, applied
+// once), x = { id: day } deleted in the Hub (a text written just to pass
+// the exercise): the entry becomes a tombstone — its words wiped, kept
+// only so no other copy brings it back; nothing counts it any more.
 function hubApplyMarks(data) {
-  const c = data && typeof data.c === "object" && data.c ? data.c : null;
-  if (!c || typeof cxJournalList !== "function") return 0;
-  let n = 0;
-  cxJournalList().forEach(e => {
-    const day = c[e.id];
+  const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : null);
+  const c = obj(data && data.c), x = obj(data && data.x);
+  if ((!c && !x) || typeof cxJournalList !== "function") return 0;
+  const isDay = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  let n = 0, nx = 0;
+  (typeof cxJournalAll === "function" ? cxJournalAll() : cxJournalList()).forEach(e => {
+    if (!e || e.x) return;
+    if (x && isDay(x[e.id])) { e.x = x[e.id]; e.t = ""; e.w = 0; delete e.q; nx++; return; }
+    const day = c && c[e.id];
     // hm: this text already took the agent's tick once — untick it by hand and it stays unticked.
-    if (!e.c && !e.hm && typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)) { e.c = day; e.hm = 1; n++; }
+    if (!e.c && !e.hm && isDay(day)) { e.c = day; e.hm = 1; n++; }
   });
-  if (n) {
-    if (typeof logEvent === "function") logEvent("hub_marks", { n });
+  if (n || nx) {
+    if (typeof logEvent === "function") logEvent("hub_marks", nx ? { n, x: nx } : { n });
     saveState();
   }
-  return n;
+  return n + nx;
 }

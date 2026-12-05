@@ -5,7 +5,8 @@
 
 Covers: the summary pushed once then skipped (heartbeat), texts mapped with what they were about (from the summary's
 prompts) and only changed ones re-sent, unknown metadata sent as null, list-in-list decoding, ticks written for texts
-the Hub corrected (once; never for texts the app already ticked or doesn't have), dry runs change nothing.
+the Hub corrected (once; never for texts the app already ticked or doesn't have), texts deleted in the Hub passed on
+(once, x; a tombstone in the app is never sent again; an older Hub without the route is fine), dry runs change nothing.
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ class FakeHub:
         self.corrected: set[str] = set()
         self.app_ticked: set[str] = set()
         self.texts: dict[str, dict] = {}
+        self.deleted: list[str] | None = None  # None: an older Hub without the route (404)
         hub = self
 
         class H(BaseHTTPRequestHandler):
@@ -51,6 +53,8 @@ class FakeHub:
                 if self.path == "/api/german/texts":
                     items = [{"id": i, "corrected": i in hub.corrected, "app_corrected_on": "2026-12-01" if i in hub.app_ticked else None} for i in hub.texts]
                     return self._send(200, {"items": items})
+                if self.path == "/api/german/texts/deleted" and hub.deleted is not None:
+                    return self._send(200, {"items": [{"id": i, "deleted_at": "2026-12-05T08:00:00.000Z"} for i in hub.deleted]})
                 self._send(404, {"error": "not_found"})
 
             def do_PUT(self):
@@ -151,6 +155,25 @@ class BridgeTest(unittest.TestCase):
         # already waiting in the marks doc: not written again
         r = bridge.run(self.src, self.client, self.state)
         self.assertEqual(r["ticks"], 0)
+
+    def test_texts_deleted_in_the_hub_go_to_the_app_once_and_never_come_back(self):
+        bridge.run(self.src, self.client, self.state)
+        # an older Hub (no route): nothing to do, no error
+        self.assertEqual(bridge.run(self.src, self.client, self.state)["deletes"], 0)
+        self.hub.deleted = ["a2", "ghost"]  # ghost: not in this app copy
+        r = bridge.run(self.src, self.client, self.state)
+        self.assertEqual(r["delete_ids"], ["a2"])
+        marks = json.loads((self.dir / "gv5_de_hubmarks.json").read_text())
+        self.assertEqual(list(marks["x"]), ["a2"])
+        self.assertNotIn("c", marks)
+        self.assertEqual(bridge.run(self.src, self.client, self.state)["deletes"], 0)  # already waiting
+        # the app applies it: a tombstone (x, no words) — the bridge never sends it again
+        doc = json.loads((self.dir / "gv5_de_writing_2026.json").read_text())
+        doc["wr"][1].update({"x": "2026-12-05", "t": ""})
+        write(self.dir, "gv5_de_writing_2026", doc)
+        self.assertEqual([t["id"] for t in bridge.texts_of(self.src.writing_docs(), SUMMARY)], ["a1", "a3"])
+        write(self.dir, "gv5_de_writing_2026", {"wr": [{"id": "z", "d": "2026-12-05", "p": "x", "t": "Hallo", "x": "2026-12-05"}]})
+        self.assertEqual(bridge.texts_of(self.src.writing_docs(), SUMMARY), [])  # x wins even with words left
 
     def test_dry_run_changes_nothing(self):
         self.hub.corrected |= {"a1"}

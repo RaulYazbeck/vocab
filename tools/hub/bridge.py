@@ -4,10 +4,11 @@
   app's Firestore (users/<uid>/apps/…)                    Personal Hub (/api/german)
     gv5_de_hub          the app's own summary   ───────►   PUT  /german/snapshot      (only when it changed)
     gv5_de_writing_<y>  every written text      ───────►   POST /german/texts/sync    (only new / changed texts)
-    gv5_de_hubmarks     "corrected" ticks       ◄───────   GET  /german/texts         (corrected in the Hub, not ticked in the app)
+    gv5_de_hubmarks     "corrected" ticks  (c)  ◄───────   GET  /german/texts         (corrected in the Hub, not ticked in the app)
+                        deleted texts      (x)  ◄───────   GET  /german/texts/deleted (deleted in the Hub, once Undo is over)
 
-Nothing changed → a heartbeat, so the Hub's status line stays honest. The app applies the ticks itself on its next
-sync (js/hub-summary.js); the bridge never edits the app's writing docs (a copy of the app would write its own list
+Nothing changed → a heartbeat, so the Hub's status line stays honest. The app applies the ticks and the deletes itself
+on its next sync (js/hub-summary.js); the bridge never edits the app's writing docs (a copy of the app would write its own list
 back over them and the tick would be lost). The Hub never talks to Firestore: this script is the only link.
 
 Environment:
@@ -107,10 +108,10 @@ class DirSource:
         threading.Thread(target=loop, daemon=True).start()
         return stop.set
 
-    def add_marks(self, marks: dict[str, str]) -> None:
+    def add_marks(self, marks: dict[str, str], key: str = "c") -> None:
         f = self.dir / f"{MARKS_DOC}.json"
         cur = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        cur.setdefault("c", {}).update(marks)
+        cur.setdefault(key, {}).update(marks)
         f.write_text(json.dumps(cur, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -147,9 +148,9 @@ class FirestoreSource:
         watches = [self.col.document(d).on_snapshot(lambda *_: on_change()) for d in (HUB_DOC, f"{WRITING_PREFIX}{year}")]
         return lambda: [w.unsubscribe() for w in watches]
 
-    def add_marks(self, marks: dict[str, str]) -> None:
-        # merge=True merges the nested map: ticks already there stay.
-        self.col.document(MARKS_DOC).set({"c": marks}, merge=True)
+    def add_marks(self, marks: dict[str, str], key: str = "c") -> None:
+        # merge=True merges the nested map: ticks (c) and deletes (x) already there stay.
+        self.col.document(MARKS_DOC).set({key: marks}, merge=True)
 
 
 # ───────────────────────────── the Hub ─────────────────────────────
@@ -206,7 +207,8 @@ def texts_of(writing: dict[str, dict], summary: dict | None) -> list[dict]:
     out, seen = [], set()
     for _doc_id, doc in sorted(writing.items()):
         for e in doc.get("wr") or []:
-            if not isinstance(e, dict) or not e.get("id") or not str(e.get("t") or "").strip() or e["id"] in seen:
+            # (x: deleted — in the Hub, passed on through the marks doc; the app keeps only a tombstone)
+            if not isinstance(e, dict) or not e.get("id") or e.get("x") or not str(e.get("t") or "").strip() or e["id"] in seen:
                 continue
             seen.add(e["id"])
             p = prompts.get(e.get("p")) or {}
@@ -226,6 +228,16 @@ def texts_of(writing: dict[str, dict], summary: dict | None) -> list[dict]:
                 "app_corrected_on": e.get("c") if isinstance(e.get("c"), str) and len(e["c"]) == 10 else None,
             })
     return out
+
+
+def deleted_in_hub(hub: "Hub") -> list[str]:
+    """The texts I deleted in the Hub (once Undo is over). An older Hub without the route answers 404: nothing to do."""
+    try:
+        return [str(x["id"]) for x in hub.call("GET", "/german/texts/deleted").get("items", []) if x.get("id")]
+    except HubError as e:
+        if e.status == 404:
+            return []
+        raise
 
 
 def digest(x: Any) -> str:
@@ -275,13 +287,22 @@ def run(src, hub: Hub, state: dict, dry: bool = False, full: bool = False, marks
     if marks:
         app_ids = {t["id"] for t in texts} if read_writing else set(sent)
         rows = hub.call("GET", "/german/texts").get("items", [])
-        have = ((src.get(MARKS_DOC) or {}).get("c") or {}) if rows else {}
+        gone = deleted_in_hub(hub)
+        # (the marks doc is read only when there is something to compare with: a typical run costs no read for it)
+        doc = (src.get(MARKS_DOC) or {}) if rows or gone else {}
+        have, have_x = doc.get("c") or {}, doc.get("x") or {}
         today = datetime.now(ZRH).date().isoformat()
         new = {r["id"]: today for r in rows if r.get("corrected") and not r.get("app_corrected_on") and r["id"] in app_ids and r["id"] not in have}
         if new and not dry:
             src.add_marks(new)
         report["ticks"] = len(new)
         report["tick_ids"] = sorted(new)
+        # Deletes: deleted in the Hub (Undo over), still in the app, not already waiting in the marks doc.
+        dels = {i: today for i in gone if i in app_ids and i not in have_x}
+        if dels and not dry:
+            src.add_marks(dels, key="x")
+        report["deletes"] = len(dels)
+        report["delete_ids"] = sorted(dels)
     if not dry:
         state["hub_at"] = hub_at
         if read_writing:

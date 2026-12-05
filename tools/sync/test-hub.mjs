@@ -28,7 +28,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
 const BASE = process.env.BASE || "http://localhost:8765";
-const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["summary", "quiet", "broken", "marks", "french"];
+const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["summary", "quiet", "broken", "marks", "deletes", "french"];
 function chrome() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
   for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
@@ -264,6 +264,49 @@ for (const sc of SCENARIOS) {
     await settle(ph2);
     const onPhone = await byId(ph2);
     ok(!!onPhone[0] && onPhone[2] === "2026-11-30", "the phone gets the tick through the sync", JSON.stringify(onPhone));
+    await web.ctx.close(); await phone.ctx.close();
+  } else if (sc === "deletes") {
+    // A text deleted in the Hub (x in the marks doc): a tombstone here, on every device, never back from an old copy.
+    const web = await device(cloud, "web"), phone = await device(cloud, "phone");
+    let p = await open(web, { seed: seedProfile });
+    await settle(p);
+    const ids = await p.evaluate(() => {
+      cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich.");
+      cxJournalSave("w.day", "asdf asdf asdf asdf");
+      cxJournalSave("w.home", "Meine Wohnung ist klein.");
+      saveState();
+      return cxJournalList().map(e => e.id);
+    });
+    await settle(p);
+    const ph = await open(phone, { seed: () => localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })) });
+    await settle(ph);
+    ok((await ph.evaluate(() => cxJournalList().length)) === 3, "phone: has the three texts (its own copy keeps the words)");
+    await ph.close(); phone.page = null;
+    cloud.gv5_de_hubmarks = JSON.stringify({ x: { [ids[1]]: "2026-12-05", [ids[2]]: "soon", nope: "2026-12-05" } });
+    await p.evaluate(() => { _hubMarksAt = 0; _hubLastWriteAt = 0; return resumeSync(true); });
+    await p.waitForFunction(() => !loadInFlight, null, { timeout: 30000 });
+    await p.waitForTimeout(500);
+    await settle(p);
+    const left = await p.evaluate(() => cxJournalList().map(e => e.id));
+    ok(JSON.stringify(left) === JSON.stringify([ids[0], ids[2]]), "the deleted text is gone; a bad date deletes nothing", JSON.stringify(left));
+    const tomb = await p.evaluate(id => cxJournalAll().find(e => e.id === id), ids[1]);
+    ok(tomb && tomb.x === "2026-12-05" && tomb.t === "" && tomb.w === 0, "a tombstone stays: no words", JSON.stringify(tomb));
+    const wr = () => Object.entries(cloud).filter(([k]) => k.startsWith("gv5_de_writing_")).flatMap(([, v]) => JSON.parse(v).wr);
+    ok(wr().some(e => e.id === ids[1] && e.x && e.t === "") && !JSON.stringify(wr()).includes("asdf"), "the cloud's writing doc holds the tombstone, not the words", JSON.stringify(wr()));
+    ok((await p.evaluate(id => hubApplyMarks({ x: { [id]: "2026-12-06" } }), ids[1])) === 0, "deleting it again changes nothing");
+    await p.evaluate(() => { _hubLastWriteAt = 0; return hubAfterSync(currentUser); });
+    const h = await waitHub(p, cloud, h => h.j.writing && h.j.writing.total === 2);
+    ok(h && h.j.writing.total === 2, "the summary counts 2 texts", JSON.stringify(h && h.j.writing && h.j.writing.total));
+    await p.close(); web.page = null;
+    // The phone's own copy still has the words: the sync merges them away, and its next save keeps the tombstone.
+    const ph2 = await open(phone);
+    await settle(ph2);
+    const onPhone = await ph2.evaluate(id => ({ n: cxJournalList().length, t: (cxJournalAll().find(e => e.id === id) || {}).t }), ids[1]);
+    ok(onPhone.n === 2 && onPhone.t === "", "the phone drops it too", JSON.stringify(onPhone));
+    await ph2.evaluate(() => { S.dailyGoal = 66; saveState(); });
+    await settle(ph2);
+    await ph2.waitForTimeout(300);
+    ok(!JSON.stringify(wr()).includes("asdf") && wr().some(e => e.id === ids[1] && e.x), "the phone's save doesn't bring it back");
     await web.ctx.close(); await phone.ctx.close();
   } else if (sc === "french") {
     const dev = await device(cloud, "fr");

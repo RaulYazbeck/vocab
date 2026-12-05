@@ -287,4 +287,24 @@ ok(m.path.sessionLen === "long" && m.quests.tokens === 1, "nothing new in the cl
     ok(z.mig["m:2026-11-20"] === 1 && z.mig["m:2026-11-29"] === 0, "ledger: both starts kept (the replay takes the earliest)", J(z.mig));
   }
 }
+// ── ✍️ the writing journal: a text deleted in the Hub (x) stays deleted,
+// its words gone — whichever side still has them, in either order ──
+{
+  const wr = (...es) => ({ savedAt: 1, words: {}, writing: { 2026: es } });
+  const live = { id: "w1", d: "2026-12-01", p: "w.me", t: "asdf asdf", w: 2 };
+  const tomb = { id: "w1", d: "2026-12-01", p: "w.me", t: "", w: 0, x: "2026-12-05" };
+  const other = { id: "w2", d: "2026-12-02", p: "w.day", t: "Ich bin hier.", w: 3, c: "2026-12-03" };
+  for (const [l, c] of [[wr(live, other), wr(tomb)], [wr(tomb), wr(live, other)]]) {
+    const out = merge(l, c).writing[2026];
+    const w1 = out.find(e => e.id === "w1");
+    ok(w1 && w1.x === "2026-12-05" && w1.t === "" && w1.w === 0, "writing: a deleted text stays deleted, no words", J(w1));
+    ok(J(out.find(e => e.id === "w2")) === J(other), "writing: the other texts as they were", J(out));
+  }
+  // an older copy that wrote the words back over the tombstone (it keeps x): wiped again
+  const back = merge(wr({ ...tomb, t: "asdf asdf", w: 2 }), wr(live)).writing[2026][0];
+  ok(back.x && back.t === "" && back.w === 0, "writing: words an old copy put back are wiped", J(back));
+  // ticks still merge as before
+  const tick = merge(wr({ ...live, c: "2026-12-04" }), wr(live)).writing[2026][0];
+  ok(tick.c === "2026-12-04" && !("x" in tick) && tick.t === "asdf asdf", "writing: a tick merges; no x appears", J(tick));
+}
 console.log(`merge: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
