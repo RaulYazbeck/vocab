@@ -509,6 +509,10 @@ function loadFromCloud() {
   // Let a running commit land first, so the load reads a settled cloud.
   const run = Promise.resolve(commitInFlight).then(() => runCloudLoad(uid)).finally(() => {
     if (loadInFlight === run) loadInFlight = null;
+    // A load that got through: the agent's ticks and the Hub's summary
+    // (hub-summary.js; outside the sync protocol, never awaited).
+    if (cloudLoadedOnce && lastCloudCheckAt >= lastCloudLoadAt && currentUser && currentUser.uid === uid &&
+        typeof hubAfterSync === "function") hubAfterSync(currentUser).catch(() => {});
     // Push local up if the load asked for it, or a commit was held back.
     if (commitAfterLoad && currentUser && currentUser.uid === uid && initialLoadComplete) {
       commitAfterLoad = false;
@@ -807,6 +811,9 @@ async function sendCommit(user, changed, c) {
     if (failedIds.length) throw new Error(failedIds.length + " doc write(s) failed");
     commitFailures = 0;
     setStatus("☁️ Saved", 2000);
+    // The Personal Hub's summary (hub-summary.js): its own doc, outside
+    // the sync protocol — never awaited, never fails the save.
+    if (typeof hubAfterSync === "function") hubAfterSync(user).catch(() => {});
   } catch (e) {
     console.error("Cloud save failed:", e.message);
     if (currentUser && currentUser.uid === user.uid) scheduleCommitRetry();

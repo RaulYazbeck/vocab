@@ -784,7 +784,7 @@ function cxJournalRender() {
     j.host.innerHTML = `<div class="gs-viewer cx-run cx-journal" style="${cxStyle(0)}" id="cx-journal">${head}
       <div class="gs-result ok"><div class="gs-result-icon">🌟</div><div class="gs-result-title">Good job — ${j.saved.w} words!</div>
         <div class="gs-result-note">${wk >= CX_WRITE_WEEK ? `That's ${wk} texts this week — the week's writing is done.` : `Text ${wk} of ${CX_WRITE_WEEK} this week.`}${next ? ` The next one comes ${escapeHtml(cxDayWord(next))}.` : ""}</div>
-        <div class="gs-result-note">Saved for correction. It's in your learning log${n > 1 ? ` with ${n - 1} other text${n > 2 ? "s" : ""}` : ""}: copy the log into your German project in Claude and ask for corrections.</div>
+        <div class="gs-result-note">Saved for correction. It goes to your Hub (German › Corrections)${n > 1 ? ` with ${n - 1} other text${n > 2 ? "s" : ""} waiting` : ""}, where your tutor corrects it; it's ticked here once corrected.</div>
         <div class="gs-result-act">${j.opts.mode === "path" ? `<button class="g-big-btn" id="cx-jdone" onclick="cxJournalDone()">Continue ▶</button>` : `<button class="g-big-btn" id="cx-jdone" onclick="cxJournalDone()">Done ✓</button>`}</div></div></div>`;
     setTimeout(() => { const b = document.getElementById("cx-jdone"); if (b && j.opts.mode !== "path") try { b.focus({ preventScroll: true }); } catch (e) {} }, 30);
     return;
@@ -792,7 +792,7 @@ function cxJournalRender() {
   const draft = cxJDraft(p.id);
   j.host.innerHTML = `<div class="gs-viewer cx-run cx-journal" style="${cxStyle(0)}" id="cx-journal">${head}
     <div class="gs-quiz">
-      <div class="gs-qpos">${min}+ words · ${cxWriteDays().includes(studyToday()) ? "another text today" : `text ${Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1)} of ${CX_WRITE_WEEK} this week`} · for Claude to correct</div>
+      <div class="gs-qpos">${min}+ words · ${cxWriteDays().includes(studyToday()) ? "another text today" : `text ${Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1)} of ${CX_WRITE_WEEK} this week`} · corrected in your Hub</div>
       <div class="gs-qtext cx-en">${escapeHtml(p.t)}</div>
       ${(p.help || []).length ? `<div class="cx-cue cx-starters">${p.help.map((h, i) => `<button type="button" class="gs-chip" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="cxJournalStarter(${i})" aria-label="Type: ${escapeHtml(h)}">${escapeHtml(h)}</button>`).join("")}</div>` : ""}
       <textarea class="german-input cx-text cx-jtext" id="cx-jtext" rows="6" placeholder="Schreib hier…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="de">${escapeHtml(draft)}</textarea>
@@ -936,7 +936,7 @@ function renderJournal() {
     ${list.length ? `<div class="cx-jlist">${list.map(e => `<details name="cxj" class="cx-jentry ${e.c ? "done" : ""}"><summary><span class="cx-jd">${escapeHtml(fmtShortDate(e.d))}</span><span class="cx-jt">${escapeHtml(cxJournalTitle(e))}<small>${e.w} words · ${e.c ? "corrected ✓" : "to correct"}</small></span></summary>
         <div class="cx-jbody">${escapeHtml(e.t)}</div>
         <button class="g-sec-btn" onclick="cxJournalMark('${e.id}', ${e.c ? "false" : "true"});renderJournal()">${e.c ? "↺ Not corrected yet" : "✓ Corrected with Claude"}</button></details>`).join("")}</div>`
-      : `<div class="gr-unote">Nothing yet. Each text is kept with its date and goes into your learning log for Claude to correct.</div>`}
+      : `<div class="gr-unote">Nothing yet. Each text is kept with its date and goes to your Hub, where your tutor corrects it.</div>`}
   </div>`;
   if (typeof logScreen === "function") logScreen("writing");
 }

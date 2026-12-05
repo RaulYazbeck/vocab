@@ -1,0 +1,25 @@
+# One bridge run (systemd user service, started by german-hub-bridge.timer: twice a day + a tick pass).
+#   1. secrets in ~/.config/german-hub-bridge.env (chmod 600), never in this repo:
+#        HUB_API_URL=https://personal-hub.<you>.workers.dev
+#        HUB_AGENT_TOKEN=<AGENT_API_TOKEN>
+#        HUB_AGENT_NAME=tutor
+#        GERMAN_UID=<Firebase uid>
+#        GOOGLE_APPLICATION_CREDENTIALS=/home/<you>/.config/german-hub-sa.json
+#   2. cp tools/hub/german-hub-bridge.{service,timer} ~/.config/systemd/user/   (edit WorkingDirectory if needed)
+#   3. systemctl --user daemon-reload && systemctl --user enable --now german-hub-bridge.timer
+#   4. systemctl --user list-timers german-hub-bridge.timer          (next runs)
+#      journalctl --user -u german-hub-bridge                        (one JSON line per run)
+#      systemctl --user start german-hub-bridge                      (run it now, e.g. right after a long session)
+[Unit]
+Description=German app <-> Personal Hub bridge (one run)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/vocab
+EnvironmentFile=%h/.config/german-hub-bridge.env
+ExecStart=/usr/bin/python3 tools/hub/bridge.py
+TimeoutStartSec=300
+NoNewPrivileges=true
+PrivateTmp=true

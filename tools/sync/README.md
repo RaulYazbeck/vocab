@@ -3,7 +3,10 @@
 `js/sync-merge.js` (the merge rules, pure) and `js/sync.js` (when to read,
 merge and write). These scripts check them.
 
-    node test-merge.mjs        # streak days, today's quests, the path's day, piece-by-piece (3-way), old saves, the voice log (no browser)
+    node test-merge.mjs        # streak days, today's quests, the path's day, piece-by-piece (3-way), old saves, the voice log, deleted texts (no browser)
+    node test-hub-marks.mjs    # the Hub's marks doc applied: ticks (c) and texts deleted in the Hub (x → a tombstone) (no browser)
+    node test-hub.mjs          # the Personal Hub's docs (js/hub-summary.js), in the real app: the summary, written quietly,
+                               # never stopping a save; the agent's ticks applied once and synced (../hub/README.md)
     node test-voice-log.mjs    # the voice log on 4 devices (the app's own code, clocks ±30 s), random flags,
                                # notes, edits, copies and syncs: nothing written is lost, nothing copied comes back
                                # (SEED=13 TRACE="Satz 3" node test-voice-log.mjs follows one run and one phrase)

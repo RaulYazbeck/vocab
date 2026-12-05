@@ -293,14 +293,18 @@ function syncTake(out, p, src) {
 }
 
 // Two lists of writing-journal texts → every text once (by id), the
-// corrected day if either side has one, by day.
+// corrected day if either side has one, by day. A text deleted on either
+// side (x: the day, from the Hub) stays deleted, its words wiped — a
+// copy that still has them can't bring them back.
 function syncWritingUnion(a, b) {
   const by = {};
   [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].forEach(e => {
     if (!syncIsObj(e) || !e.id) return;
     const x = by[e.id];
-    by[e.id] = x ? { ...x, ...e, c: [x.c, e.c].filter(Boolean).sort().pop() } : syncClone(e);
-    if (!by[e.id].c) delete by[e.id].c;
+    const m = by[e.id] = x ? { ...x, ...e, c: [x.c, e.c].filter(Boolean).sort().pop(), x: [x.x, e.x].filter(Boolean).sort().pop() } : syncClone(e);
+    if (!m.c) delete m.c;
+    if (!m.x) delete m.x;
+    else { m.t = ""; m.w = 0; delete m.q; }
   });
   return Object.values(by).sort((p, q) => String(p.d).localeCompare(String(q.d)) || String(p.id).localeCompare(String(q.id)));
 }

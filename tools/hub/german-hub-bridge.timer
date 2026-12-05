@@ -1,0 +1,14 @@
+# Twice a day (I don't study around the clock): 07:30 and 19:30 bring the day's texts and stats to the Hub before the
+# tutor's run at 07:35 / 19:35; 08:00 and 20:00 write back the ticks for what it corrected.
+# Change the times here, then: systemctl --user daemon-reload
+[Unit]
+Description=German app <-> Personal Hub bridge, twice a day
+
+[Timer]
+OnCalendar=*-*-* 07:30,19:30,08:00,20:00
+# the box was asleep at a run time: run once it's back
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target
