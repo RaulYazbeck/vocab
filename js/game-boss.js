@@ -400,7 +400,7 @@ registerGame({
       document.getElementById("bb-actions").style.display = "none";
       document.getElementById("bb-steps").innerHTML = "";
       document.getElementById("bb-say").innerHTML = sayRevealHtml(w, { noSentence: true, ask: "short" }) + sayGradeHtml("bossSayGrade", { close: false });
-      speak(gameForm(w));
+      speak(gameSayText(w));
     };
     _bossSayGrade = v => { if (sayMode && revealed && !ctx.busy && !ctx.finished) attack(v !== true, v === true); };
     // said: true = ✓ Got it (the answer counts as right, no typing).
@@ -450,6 +450,11 @@ registerGame({
         playBossHit(); haptic("select");
         ctx.setCombo(combo); ctx.setScore(correct * 10);
         ctx.say(`Hit! ${w[WORD_KEY]}`);
+        // The word is said after every hit — in 🗣️ say-it mode it was said
+        // at "Show", so the hit is silent on purpose (the voice log's "said
+        // nothing" list would flag it otherwise).
+        if (revealed) { if (typeof audioQuietOk === "function") audioQuietOk(); }
+        else speak(gameSayText(w));
         updateHp();
         if (hp <= 0) {
           bossEl.classList.add("defeated");
@@ -494,7 +499,8 @@ registerGame({
         input.classList.add("wrong");
         fb.innerHTML = `<span class="bb-bad">${skip || sayMode ? "✗" : `<s>${escapeHtml(val.trim())}</s> →`} <strong>${colorArticleHtml(w[WORD_KEY])}</strong></span>
           <button class="audio-btn" ${speakBtnAttrs(w[WORD_KEY])} aria-label="Listen">🔊</button>`;
-        if (!revealed) speak(w[WORD_KEY]);
+        if (!revealed) speak(gameSayText(w));
+        else if (typeof audioQuietOk === "function") audioQuietOk(); // (said at "Show")
         const arena = document.getElementById("bb-arena");
         arena.classList.remove("hurt"); void arena.offsetWidth; arena.classList.add("hurt");
         shakeEl(document.getElementById("game-screen"));

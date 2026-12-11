@@ -64,6 +64,8 @@ function speakLines(lines, rate = 0.85) {
 // Silences whatever is being said (moving on to the next question).
 function speakStop() {
   _speakTok++;
+  // (moved on before the answer was said: the learner's choice, not a silent place)
+  if (typeof audioQuietLeft === "function") audioQuietLeft();
   if (typeof audioStop === "function") audioStop();
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
