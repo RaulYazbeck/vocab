@@ -226,7 +226,9 @@ order plays its lines one after another (`speakLines`, feedback.js; anything
 said meanwhile, or Next, ends it). Today's gap item says its whole sentence,
 a plural item its plural ("die Katzen"); a writing exercise, once saved, its
 model. ⌨️ Type Rush, ⏱️ Timer and ⚡ Speed Blitz say the word after every
-answer, 🎧 Listen & Pick says it again, ✅ True or False after a miss (a
+answer, 👾 Boss Battle (and Today's minions) after a hit or a miss (in 🗣️
+say-it mode it was said at Show), 🎧 Listen & Pick says it again, ✅ True or
+False after a miss (a
 right swipe moves on at once, and the next pair is judged by eye). Silent on
 purpose: a wrong pair in Match Pairs (the pair is still to be found), the
 first step of a two-step Gap Fill (the sentence would give the second away). Every German word or
@@ -300,7 +302,10 @@ French app is unchanged. Tested by `tests/run.mjs say`.
   a right swipe in True or False, a wrong pair in Match Pairs, the first
   step of a two-step Gap Fill, "That fits too", a "my typo" turned right,
   your journal text, a writing model of loose endings, a sheet-quiz answer
-  in English. These lines are for deciding what
+  in English. Nor is an answer left before it
+  was said: Next within SAY_AFTER_MS of Check (a quick "pick, then Next")
+  ends it unsaid — the learner moved on (`audioQuietLeft`, from
+  `speakStop`). These lines are for deciding what
   to make speak next; `extract` and `synth` ignore them.
 - **Phrases the app had to speak with the phone voice** (a verb form a game
   made up, say): they are in the same "Copy voice log"; save it as `log.txt`,

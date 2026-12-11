@@ -118,6 +118,11 @@ const soundOffNoted = await page.evaluate(async () => {
   return (S.voiceLog.quiet || []).some(q => q.t === "Sound off place");
 });
 ok(!soundOffNoted, "with Sound off, nothing is noted");
+// Next before the answer was said (it waits SAY_AFTER_MS): the learner moved on — not noted
+await page.evaluate(() => { audioExpectSay("Left place · right answer", "w"); setTimeout(() => speakStop(), 40); });
+await page.waitForTimeout(1800);
+qs = await quiet();
+ok(!qs.some(q => q.t === "Left place · right answer"), "moved on (Next) before the answer was said: nothing noted", JSON.stringify(qs));
 // a real game: ⌨️ Type Rush says the word after a miss — so it never lands here
 await page.evaluate(() => {
   window.__pool = ALL_GROUPS[0].decks.flatMap(d => d.words.map((w, i) => ({ ...w, deckId: d.id, deckName: d.name, idx: i, anki: false })));
@@ -143,6 +148,20 @@ await page.waitForTimeout(1800);
 await page.evaluate(() => { window.speak = window.__speak; try { quitGame(); } catch (e) {} });
 qs = await quiet();
 ok(qs.some(q => q.t === "Type Rush · miss" && q.ex), "a game that said nothing after a miss is noted: Type Rush · miss, with the word", JSON.stringify(qs));
+// 👾 Boss Battle (and Today's minions): a typed hit says the word
+await page.evaluate(() => { launchGame("boss", { pool: window.__pool.slice(0, 12), size: "full" }); });
+for (let i = 0; i < 10 && !(await page.$("#bb-input")); i++) {
+  await page.evaluate(() => { const go = [...document.querySelectorAll("#game-screen .g-big-btn")].find(x => /let.?s go|start|play|fight/i.test(x.textContent)); if (go) go.click(); });
+  await page.waitForTimeout(300);
+}
+await page.evaluate(() => {
+  const t = document.getElementById("bb-en").firstChild.textContent.trim(), w = window.__pool.find(x => gamePrompt(x) === t);
+  document.getElementById("bb-input").value = gameForm(w); document.getElementById("bb-attack").click();
+});
+await page.waitForTimeout(1800);
+await page.evaluate(() => { try { quitGame(); } catch (e) {} });
+qs = await quiet();
+ok(!qs.some(q => /^Boss/.test(q.t)), "a Boss Battle hit says its word: not noted", JSON.stringify(qs));
 const qText = await page.evaluate(() => audioLogText());
 console.log("   the log now:\n" + qText.split("\n").map(l => "     " + l).join("\n"));
 ok(/\nExercises that said nothing:\nTest place · miss · ×2 · e\.g\. der Hund\n/.test(qText), "the copy lists them under “Exercises that said nothing”, with the count and an example");

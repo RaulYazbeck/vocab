@@ -783,7 +783,7 @@ const DECKS_A2 = {
         { en:"to try / taste", de:"probieren", hint:"verb regular", examples:[{de:"Möchten Sie den Käse probieren?",en:"Would you like to try the cheese?"}] },
         { en:"to check / test (verify)", de:"prüfen", hint:"verb regular", examples:[{de:"Bitte prüfen Sie die Rechnung sofort.",en:"Please check the invoice immediately."}] },
         { en:"to clean", de:"putzen", hint:"verb regular", examples:[{de:"Ich muss heute noch das Bad putzen.",en:"I still have to clean the bathroom today."}] },
-        { en:"to guess / advise (someone)", de:"raten", hint:"verb irregular (rät)", examples:[{de:"Rate mal, wen ich heute gesehen habe!",en:"Guess who I saw today!"}] },
+        { en:"to guess / advise (someone)", de:"raten", hint:"verb irregular", examples:[{de:"Rate mal, wen ich heute gesehen habe!",en:"Guess who I saw today!"}] },
         { en:"to calculate", de:"rechnen", hint:"verb regular", examples:[{de:"Sarah kann gut rechnen.",en:"Sarah can calculate well."}] },
         { en:"to talk / chat", de:"reden", hint:"verb regular", examples:[{de:"Mit meiner Freundin kann ich über alles reden.",en:"I can talk about everything with my girlfriend."}] },
         { en:"to ride (a horse)", de:"reiten", hint:"verb irregular (sein)", examples:[{de:"Möchtest du reiten lernen?",en:"Would you like to learn to ride?"}] },

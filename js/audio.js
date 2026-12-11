@@ -683,6 +683,13 @@ function audioQuietOk() {
   if (_aQuiet && now - _aQuiet.at < AUDIO_QUIET_SAME_MS) _aQuiet.ok = true;
   else _aQuiet = { at: now, ok: true, strong: true };
 }
+// Next before the answer could be said (it starts SAY_AFTER_MS after
+// Check; a quick "pick, then Next" can beat it): the learner moved on, so
+// the place didn't fail to speak — nothing is noted for it. (speakStop)
+function audioQuietLeft() {
+  const p = _aQuiet;
+  if (p && !p.ok && _aSaidAt < p.at - AUDIO_QUIET_SAME_MS && Date.now() - p.at < AUDIO_QUIET_MS) p.ok = true;
+}
 function _audioQuietCheck() {
   const p = _aQuiet; _aQuiet = null;
   if (!p || p.ok || !p.place || _aSaidAt >= p.at - AUDIO_QUIET_SAME_MS) return;
