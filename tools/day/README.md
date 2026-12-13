@@ -34,6 +34,14 @@ Each one serves the repo itself, so there's no server to start.
   spread such a "backlog" over a week: a smaller target while the sessions kept
   serving the words); a relearning step keeps its moment; back home they are
   on 4 AM Zurich again, same days
+- `frankfurt` — Mexico City → Frankfurt (13 Dec 2026): studied on the plane
+  past 4 AM Frankfurt time (still the day before on the Mexico clock), the
+  app opened afresh in Frankfurt that afternoon. The new day starts after the
+  plane session, not at 4 AM Frankfurt: the plane's reviews are the day
+  before's, never "already reviewed today" in the new day's plan (it added
+  them: 380 right answers for ~225). And the repair of a copy that rolled
+  over before the fix: its day start moves past the plane session, its plan
+  and the plan quest drop the plane's reviews
 - `wrongonly` — a single wrong answer, or a word answered anywhere, is enough
   to keep the day
 - `tokyo` — flying east: the next day starts, nothing is skipped or repeated,
