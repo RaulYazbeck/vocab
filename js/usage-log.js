@@ -26,7 +26,7 @@ const USAGE_LOG_MAX = 5000;
 const USAGE_DAYS = 90;
 const USAGE_MONTH_RE = /^\d{4}-\d{2}$/, USAGE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const usageMonthOf = date => String(date).slice(0, 7);
-let _usageBuf = null, _usageSaveT = null;
+let _usageBuf = null, _usageSaveT = null, _usageStoredSig = null; // (sig: see _usageSig)
 // Active time: the app can sit open on screen while you are elsewhere, so
 // besides the minutes it is visible we count the ones with a touch, key
 // or answer in the previous USAGE_IDLE_MS. _usageActMs is the running
@@ -85,17 +85,37 @@ function usageDateOf(t) {
 }
 function _usageLog() {
   if (_usageBuf) return _usageBuf;
-  try { _usageBuf = JSON.parse(localStorage.getItem(USAGE_LOG_KEY) || "[]"); } catch (e) { _usageBuf = []; }
+  try { const raw = localStorage.getItem(USAGE_LOG_KEY); _usageStoredSig = _usageSig(raw); _usageBuf = JSON.parse(raw || "[]"); } catch (e) { _usageBuf = []; }
   if (!Array.isArray(_usageBuf)) _usageBuf = [];
   return _usageBuf;
+}
+// The stored log as this page last read or wrote it (length and tail —
+// enough to tell another writer's: a second tab, a restore).
+function _usageSig(raw) { return raw ? raw.length + ":" + raw.slice(-80) : "0:"; }
+function _usageWrite(list) {
+  const raw = JSON.stringify(list);
+  localStorage.setItem(USAGE_LOG_KEY, raw);
+  _usageStoredSig = _usageSig(raw);
+}
+// Now, not in 1.5 s: the app is being hidden or closed (a phone may
+// suspend or kill it before the timer — a plane session's answers gone
+// from the log the day's rollover reads).
+// Never over a log someone else wrote since (this page's copy is then
+// the stale one): that is left to the timer, as before.
+function _usageFlush() {
+  if (!_usageSaveT) return;
+  try { if (_usageSig(localStorage.getItem(USAGE_LOG_KEY)) !== _usageStoredSig) return; } catch (e) { return; }
+  clearTimeout(_usageSaveT); _usageSaveT = 0;
+  try { _usageWrite(_usageLog()); } catch (e) { _usagePersist(); }
 }
 function _usagePersist() {
   clearTimeout(_usageSaveT);
   _usageSaveT = setTimeout(() => {
-    try { localStorage.setItem(USAGE_LOG_KEY, JSON.stringify(_usageLog())); } catch (e) {
+    _usageSaveT = 0;
+    try { _usageWrite(_usageLog()); } catch (e) {
       // Storage full: keep the newer half and try once more.
       _usageBuf = _usageLog().slice(-Math.floor(USAGE_LOG_MAX / 2));
-      try { localStorage.setItem(USAGE_LOG_KEY, JSON.stringify(_usageBuf)); } catch (e2) {}
+      try { _usageWrite(_usageBuf); } catch (e2) {}
     }
   }, 1500);
 }
@@ -417,7 +437,9 @@ function startUsageClock() {
   }, 30000);
   document.addEventListener("visibilitychange", () => {
     logEvent(document.visibilityState === "visible" ? "app_show" : "app_hide", { scr: currentScreenName() });
+    if (document.visibilityState === "hidden") _usageFlush();
   });
+  window.addEventListener("pagehide", _usageFlush);
 }
 function currentScreenName() {
   const ms = document.getElementById("main-screen");

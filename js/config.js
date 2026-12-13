@@ -321,9 +321,13 @@ function dayRollForward(clock, now) {
   const dc = S.dayClock;
   let pieces = null;
   try { pieces = dayPiecesCapture(); } catch (e) {}
-  dayUndoWrite(pieces ? { from: dc.day, to: clock, at: now, clock: { day: dc.day, start: dc.start, act: dc.act || 0 }, pieces } : null);
+  dayUndoWrite(pieces ? { from: dc.day, to: clock, at: now, clock: { day: dc.day, start: dc.start, act: dc.act || 0, ...(dc.last ? { last: dc.last } : {}) }, pieces } : null);
   const seen = _daySeen.day === dc.day && _daySeen.t < now ? _daySeen.t + 1 : 0;
-  const last = dayLastAnswer(dayStartOk(dc.start, now) ? dc.start : 0, now);
+  const from = dayStartOk(dc.start, now) ? dc.start : 0;
+  // dc.last: the old day's last study moment, kept with the day (saved
+  // with the answers themselves); the log covers copies from before it.
+  const kept = typeof dc.last === "number" && dc.last >= from && dc.last < now ? dc.last : 0;
+  const last = Math.max(kept, dayLastAnswer(from, now));
   S.dayClock = { day: clock, start: Math.max(clockDayStart(0, now), seen, last ? last + 1 : 0) };
   _dayTouchedMemo = null;
 }
@@ -381,7 +385,7 @@ function dayStartRepair(now = Date.now()) {
 function dayRollBack(clock, now) {
   const from = S.dayClock.day, u = dayUndoRead();
   const back = !!(u && u.to === from && u.from === clock && u.clock && Array.isArray(u.pieces));
-  S.dayClock = back ? { day: clock, start: dayStartOk(u.clock.start, now) ? u.clock.start : clockDayStart(0, now), act: u.clock.act || 0 }
+  S.dayClock = back ? { day: clock, start: dayStartOk(u.clock.start, now) ? u.clock.start : clockDayStart(0, now), act: u.clock.act || 0, ...(typeof u.clock.last === "number" && u.clock.last < now ? { last: u.clock.last } : {}) }
     : { day: clock, start: clockDayStart(0, now) };
   _dayTouchedMemo = null;
   if (back) { try { dayPiecesRestore(u.pieces, clock); } catch (e) { console.warn("day undo failed", e); } }
@@ -403,7 +407,7 @@ function dayRollBack(clock, now) {
 function dayNoteStudy() {
   if (typeof S === "undefined" || !S) return;
   const today = ankiToday(), dc = S.dayClock;
-  if (dc && dc.day === today) dc.act = (dc.act || 0) + 1;
+  if (dc && dc.day === today) { dc.act = (dc.act || 0) + 1; dc.last = Date.now(); }
 }
 // Was anything done on the day in progress? dayNoteStudy counts it
 // (dayClock.act); the quests, the counters and the words' last answers
