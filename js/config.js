@@ -327,13 +327,21 @@ function dayRollForward(clock, now) {
   S.dayClock = { day: clock, start: Math.max(clockDayStart(0, now), seen, last ? last + 1 : 0) };
   _dayTouchedMemo = null;
 }
-// The last answer (a word's, an Anki card's) from `from` up to, not
+// The last answer THIS device gave (its usage log: every answer, of any
+// kind, and every session or game begun) from `from` up to, not
 // including, `before` — 0 if none. When a day rolls over, every answer
-// this device holds before that moment was given on the old day: the
-// new day had not begun here yet (a sync bringing another device's work
-// on the new day comes after the rollover, or brings its day clock too).
+// given here before that moment was given on the old day: the new day
+// had not begun here yet. Not the synced words: another device's
+// answers in them may well be the new day's (a laptop used at 6 AM
+// Sunday, its day clock lost to a blind save, the phone rolling over
+// from Saturday at 9: Sunday would start after the laptop's reviews).
+// Without the log (never, in the app): the words.
 function dayLastAnswer(from, before) {
   let last = 0;
+  if (typeof _usageLog === "function" && typeof USAGE_STUDY_EVENTS !== "undefined") {
+    for (const e of _usageLog()) if (e && typeof e.t === "number" && e.t >= from && e.t < before && e.t > last && USAGE_STUDY_EVENTS.has(e.e)) last = e.t;
+    return last;
+  }
   for (const ws of Object.values(S.words || {})) {
     if (!ws) continue;
     const a = ws.lastAnsweredAt, b = ws.anki && ws.anki.at;
@@ -358,8 +366,7 @@ function dayStartRepair(now = Date.now()) {
     const dc = S.dayClock, u = dayUndoRead();
     if (!dc || !u || u.to !== dc.day || typeof u.at !== "number" || u.at > now || !dayStartOk(dc.start, now) || dc.start >= u.at) return 0;
     if (typeof _usageLog !== "function" || typeof USAGE_STUDY_EVENTS === "undefined") return 0;
-    let last = 0;
-    for (const e of _usageLog()) if (e && typeof e.t === "number" && e.t >= dc.start && e.t < u.at && e.t > last && USAGE_STUDY_EVENTS.has(e.e)) last = e.t;
+    const last = dayLastAnswer(dc.start, u.at);
     if (!last || last + 1 <= dc.start) return 0;
     const was = dc.start;
     dc.start = last + 1;

@@ -96,9 +96,13 @@ days after landing), `west` (back to Mexico: the day is held), `home2`
 phone, the day began at 4 AM), `flip` (the phone's clock switches zone
 mid-flight). Each checks the day, its start, that no answer counts on
 another day, that the plan took nothing as "already done today" that
-wasn't, and that the plan quest is the plan's count. `home2` is flaky
-(~2 runs in 3 the laptop's answers don't reach the phone at all — under
-investigation; the day start is right in every run).
+wasn't, and that the plan quest is the plan's count. `home2` found two
+bugs: the phone's page, left open, saved on closing without looking at
+the cloud ("blind", `js/sync.js`) over the laptop's newer save, and the
+next load took the cloud for its own (no merge: the laptop's reviews
+gone from the phone, and pushed over in the cloud); and once merged,
+Sunday's start went after the laptop's 6 AM reviews (the rollover read
+the synced words, not this device's own answers).
 
 The older browser suites expect the repo served on :8765; `run-suite.mjs` serves
 it and runs them in turn:
