@@ -73,6 +73,10 @@ const ANSWER = ({ n = 3, right = true }) => {
     const deckId = key.slice(0, key.lastIndexOf("_")), idx = +key.slice(key.lastIndexOf("_") + 1);
     const w = { deckId, idx }, ws = S.words[key];
     if (right) applyCorrect(ws, { w, quiet: true }); else applyWrong(ws, { w });
+    // the day it was answered on (fuzz) — and the usage log files it there
+    const A = JSON.parse(localStorage.getItem("__ansDay") || "{}"); A[key] = todayISO();
+    localStorage.setItem("__ansDay", JSON.stringify(A));
+    if (usageDateOf(Date.now()) !== todayISO()) localStorage.setItem("__logWrong", todayISO() + " filed " + usageDateOf(Date.now()));
     logEvent("answer", { m: "drill", ok: right });
     questEvent("answer", { w, ok: right, mode: "drill", typed: true });
   }
@@ -344,6 +348,57 @@ const scenarios = {
     await d.close();
   },
 
+  // ── Mexico City → Frankfurt, studied on the plane (13 Dec 2026): Saturday
+  // begun at 4 AM in Mexico; the plane session runs past 4 AM Frankfurt
+  // time (still Saturday on the phone's Mexico clock); the app is opened
+  // again that afternoon in Frankfurt, a fresh page. Sunday starts after
+  // the plane session, not at 4 AM Frankfurt: the words reviewed on the
+  // plane are Saturday's, never "already reviewed today", and Sunday's plan
+  // doesn't add them to its reviews (it did: 380 right answers for ~225).
+  // Then the repair of a copy that rolled over before this fix: its day
+  // start moves past the plane session and its plan is made right again.
+  async frankfurt() {
+    const d = await device({ tz: "America/Mexico_City", at: Z("2026-12-12T16:00:00Z"), setup: STREAK });
+    await d.ev(() => { S.path.deadline = "2027-08-15"; S.path.plan = null; saveLocalOnly(); });
+    await d.ev(ANSWER, { n: 5 });
+    // on the plane: 00:30 Sunday in Mexico (still Saturday's study day) = 07:30 in Frankfurt
+    const plane = Z("2026-12-13T06:30:00Z");
+    await d.setTime(plane); await d.wake();
+    await d.ev(ANSWER, { n: 40 });
+    const sat = await d.ev(SNAP);
+    ok(sat.today === "2026-12-12", "on the plane (00:30 on the Mexico clock): still Saturday", sat.today);
+    // landed: 4 PM in Frankfurt, the app opened afresh
+    const land = Z("2026-12-13T15:03:00Z");
+    await d.setTz("Europe/Berlin"); await d.setTime(land); await d.reload();
+    const sun = await d.ev(planeT => {
+      const plan = pathEnsurePlan(pathScan(true));
+      const e = _usageLog().find(x => x.e === "plan" && x.at === plan.at && !x.same);
+      return { today: todayISO(), start: studyDayStart(0), rt: pathReviewedToday(), took: e.reviews - e.due + (e.leave || 0) - ((e.vx && e.vx.due) || 0),
+        planeDay: usageDateOf(planeT), v: plan.v };
+    }, plane);
+    ok(sun.today === "2026-12-13", "landed in Frankfurt: Sunday", sun.today);
+    ok(sun.start > plane, "…which began after the plane session, not at 4 AM Frankfurt time", new Date(sun.start).toISOString());
+    ok(sun.rt === 0 && sun.took === 0, "…no plane review counts as reviewed today, in the plan neither", sun);
+    ok(sun.planeDay === "2026-12-12", "…the plane session is Saturday's in the log", sun.planeDay);
+    // a copy that rolled over before the fix: the day began at 4 AM Frankfurt, the plan took the plane reviews
+    await d.setTime(land + 1000);
+    const fix = await d.ev(() => {
+      S.dayClock.start = clockDayStart(0); S.path.plan = null;
+      const bad = pathEnsurePlan(pathScan(true));
+      const before = { reviews: bad.reviews, target: bad.target, rt: pathReviewedToday() };
+      bad.v = 5; _dayStartCheckedFor = null; invalidatePathScan();
+      const good = pathEnsurePlan(pathScan(true));
+      return { before, after: { reviews: good.reviews, target: good.target, v: good.v, rt: pathReviewedToday(), start: S.dayClock.start },
+        quest: (S.quests.list.find(q => q.tpl === "a_plan") || {}).target };
+    });
+    ok(fix.before.rt >= 10, "the old copy counted the plane reviews as today's", fix.before);
+    ok(fix.after.start > plane && fix.after.rt === 0, "repaired: the day starts after the plane session", fix.after);
+    ok(fix.after.v === 6 && fix.after.reviews === fix.before.reviews - fix.before.rt && fix.after.target < fix.before.target, "…and the plan drops the plane reviews", fix);
+    ok(fix.quest === fix.after.target, "…and the plan quest follows", fix.quest);
+    ok(!d.errors.length, "frankfurt: no errors", d.errors);
+    await d.close();
+  },
+
   // ── Random trips: hours pass, the time zone hops around the world,
   // sometimes study. Always: the study day is never behind the clock nor
   // more than 2 days ahead; a day studied on never goes back; the quests
@@ -363,10 +418,22 @@ const scenarios = {
         await d.wake();
         if (rnd() < 0.4) await d.ev(ANSWER, { n: 1 + Math.floor(rnd() * 3), right: rnd() < 0.8 });
         if (rnd() < 0.1) await d.reload();
-        const s = await d.ev(() => { questEnsureToday(); return { today: todayISO(), clock: clockDayOf(), q: S.quests.day, act: S.dayClock.act || 0, fr: S.quests.freezes,
-          future: [...S.quests.qdays, ...S.quests.kept, ...S.quests.frozen].filter(x => x > todayISO()), start: S.dayClock.start, now: Date.now() }; });
+        const s = await d.ev(() => {
+          questEnsureToday();
+          // every answer is on the day it was given: "reviewed today" holds
+          // only today's, the log files each under its own day
+          const today = todayISO(), t0 = studyDayStart(0), A = JSON.parse(localStorage.getItem("__ansDay") || "{}"), wrong = [];
+          for (const [k, day] of Object.entries(A)) {
+            const ws = S.words[k];
+            if (!ws || typeof ws.lastAnsweredAt !== "number") continue;
+            if ((ws.lastAnsweredAt >= t0) !== (day === today)) wrong.push([k, day, "today?" + (ws.lastAnsweredAt >= t0)]);
+          }
+          if (localStorage.getItem("__logWrong")) wrong.push(["log", localStorage.getItem("__logWrong")]);
+          return { today, clock: clockDayOf(), q: S.quests.day, act: S.dayClock.act || 0, fr: S.quests.freezes,
+            future: [...S.quests.qdays, ...S.quests.kept, ...S.quests.frozen].filter(x => x > todayISO()), start: S.dayClock.start, now: Date.now(), wrong: wrong.slice(0, 3) };
+        });
         const behind = s.today < s.clock, ahead = (Date.parse(s.today) - Date.parse(s.clock)) / 864e5;
-        if (behind || ahead > 2 || s.q !== s.today || !(s.fr >= 0 && s.fr <= 2) || s.future.length || s.start > s.now) bad.push([step, d.tz, s]);
+        if (behind || ahead > 2 || s.q !== s.today || !(s.fr >= 0 && s.fr <= 2) || s.future.length || s.start > s.now || s.wrong.length) bad.push([step, d.tz, s]);
         if (prev && prev.act > 0 && s.today < prev.today) bad.push([step, "studied day went back", d.tz, prev, s]);
         prev = s;
       }

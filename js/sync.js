@@ -265,6 +265,13 @@ function syncDocSeen(doc) {
 // had: an older app version re-saving our _dev/_at with its own changes
 // would differ in savedAt from every save we made — see syncSvOf.
 function syncClassify(meta) {
+  // Our save written blind (closing / hidden: no look at the cloud first)
+  // may have gone over another device's newer save, whose deck docs are
+  // still there under it: read everything and merge — never "mine".
+  const bb = syncRec.base;
+  if (bb && bb.blind && bb.id === syncStateId(meta)) return "changed";
+  const bp = syncTrusted(meta) && meta._dev === syncRec.dev && syncRec.pend.find(x => x.at === meta._at);
+  if (bp && bp.blind) return "changed";
   if (syncTrusted(meta) && meta._dev === syncRec.dev && meta._at <= (syncRec.lastAt || 0) &&
       (meta.savedAt || 0) === syncSvOf(meta._at)) return "mine";
   if (syncRec.base && syncStateId(meta) === syncRec.base.id && (meta.savedAt || 0) === syncRec.base.sv) return "known";
@@ -344,7 +351,7 @@ function syncAdoptLanded(meta) {
     if (wc) Object.entries(hit.wcd || {}).forEach(([k, v]) => { if (v) wc[k] = v; else delete wc[k]; });
   }
   syncRec.pend = syncRec.pend.filter(p => p.at > mine);
-  syncAdvanceBase({ id: hit.id, sv: hit.sv, seen: hit.seen, scal: hit.scal, wc });
+  syncAdvanceBase({ id: hit.id, sv: hit.sv, seen: hit.seen, scal: hit.scal, wc, ...(hit.blind ? { blind: 1 } : {}) });
 }
 // The latest state both this copy and a cloud save descend from — the
 // base, or an older one from the history — but only if its saves are
@@ -773,7 +780,7 @@ async function sendCommit(user, changed, c) {
     lastCloudCheckAt = Date.now();
     syncAdoptLanded({ _dev: syncRec.dev, _seen: ident._seen, _at: ident._at, _sv: c.savedAt, savedAt: c.savedAt });
   };
-  let ident = null;
+  let ident = null, checked = false;
   try {
     // Pre-check: has another device saved since we last looked? Then
     // merge first instead of writing over it. Skipped when the page is
@@ -795,8 +802,8 @@ async function sendCommit(user, changed, c) {
         // cache describes: merge / re-read first, then save.
         if (syncClassify(meta) === "changed" || (meta.savedAt || 0) !== syncedMetaSavedAt) return "conflict";
       }
-      if (meta !== undefined) lastCloudCheckAt = Date.now();
-    }
+      if (meta !== undefined) { lastCloudCheckAt = Date.now(); checked = true; }
+    } else checked = !c.urgent && cloudLoadedOnce; // looked within the last few seconds
     // Who wrote this save, and every save it includes.
     const at = syncNextAt();
     ident = { _dev: syncRec.dev, _at: at, _sv: c.savedAt, _p: SYNC_PROTOCOL, _seen: { ...syncRec.know, [syncRec.dev]: at } };
@@ -810,7 +817,7 @@ async function sendCommit(user, changed, c) {
       });
     }
     syncRec.pend = syncRec.pend
-      .concat([{ at, id: syncRec.dev + ":" + at, sv: c.savedAt, seen: ident._seen, scal: c.scal, baseId: b ? b.id : null, wcd, full }]).slice(-8);
+      .concat([{ at, id: syncRec.dev + ":" + at, sv: c.savedAt, seen: ident._seen, scal: c.scal, baseId: b ? b.id : null, wcd, full, ...(checked ? {} : { blind: 1 }) }]).slice(-8);
     syncSaveRec();
     let failedIds;
     try {

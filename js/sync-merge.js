@@ -517,7 +517,11 @@ function mergeStates(local, cloud, opts = {}) {
     const dcA = (useLocal ? local : cloud).dayClock, dcB = (useLocal ? cloud : local).dayClock;
     const dc = syncIsObj(dcA) ? syncClone(dcA) : syncIsObj(dcB) ? syncClone(dcB) : null;
     // (the same day on both: whatever either did on it counts)
-    if (dc && syncIsObj(dcA) && syncIsObj(dcB) && dcA.day === dcB.day) dc.act = Math.max(syncNum(dcA.act), syncNum(dcB.act));
+    if (dc && syncIsObj(dcA) && syncIsObj(dcB) && dcA.day === dcB.day) {
+      dc.act = Math.max(syncNum(dcA.act), syncNum(dcB.act));
+      const last = Math.max(syncNum(dcA.last), syncNum(dcB.last)); // the day's last study moment, on either
+      if (last) dc.last = last;
+    }
     if (dc) out.dayClock = dc; else delete out.dayClock;
   }
   if (syncIsObj(local.path) && syncIsObj(cloud.path)) {

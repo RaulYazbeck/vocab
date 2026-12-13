@@ -481,7 +481,8 @@ function pathEnsurePlan(scan) {
   const today = studyToday();
   const prev = P.plan && P.plan.day === today ? P.plan : null;
   if (prev && prev.deadline === P.deadline) {
-    if (prev.v >= 5) return prev;
+    if (prev.v >= 6) return prev;
+    if (prev.v === 5) { planFixReviewedToday(prev); prev.v = 6; return prev; }
     // One-time repair (v5): a plan a device made from its own old copy,
     // before a sync brought in the days studied elsewhere, saw that
     // progress as a backlog. Nothing answered yet today: made again from
@@ -490,13 +491,13 @@ function pathEnsurePlan(scan) {
       P.plan = null;
       return pathEnsurePlan(scan);
     }
-    if (prev.v >= 4) { prev.v = 5; return prev; }
+    if (prev.v >= 4) { prev.v = 6; return prev; }
     // One-time repair: earlier versions rebuilt today's plan mid-day.
     // Go back to this morning's reviews and pace.
     const first = morningPlanEvent();
     if (first) { prev.reviews = first.reviews; prev.pace = first.pace; }
     prev.target = prev.goal = planTargetOf(prev);
-    prev.v = 5;
+    prev.v = 6;
     planSyncQuest(prev);
     return prev;
   }
@@ -533,7 +534,7 @@ function pathEnsurePlan(scan) {
   // at: when this day's plan was made (kept through a finish-date change):
   // the usage log keeps the morning numbers of the plan in force by it.
   const at = prev && prev.at ? prev.at : Date.now();
-  const plan = { v: 5, day: today, deadline: P.deadline, at, pace, reviews, leave, kw, kv, ...(vx ? { vx } : {}), ...(cx ? { cx } : {}) };
+  const plan = { v: 6, day: today, deadline: P.deadline, at, pace, reviews, leave, kw, kv, ...(vx ? { vx } : {}), ...(cx ? { cx } : {}) };
   plan.target = plan.goal = planTargetOf(plan);
   const target = plan.target;
   P.plan = plan;
@@ -566,13 +567,42 @@ function pathAfterSync(merged) {
 }
 // Reviews already done today: words that were due and got answered and
 // rescheduled today (not today's new words, not ones still being fixed).
-function pathReviewedToday() {
+function pathReviewedToday(before = Infinity) {
   const t0 = studyDayStart(0), today = studyToday();
   let n = 0;
   for (const ws of Object.values(S.words)) {
-    if (ws && ws.st && ws.sAt >= t0 && ws.lastAnsweredAt >= t0 && ws.metOn !== today && !ws.lrn && !ws.rp) n++;
+    if (ws && ws.st && ws.sAt >= t0 && ws.lastAnsweredAt >= t0 && ws.lastAnsweredAt < before && ws.metOn !== today && !ws.lrn && !ws.rp) n++;
   }
   return n;
+}
+// One-time repair (v6) of a plan made the moment a day rolled over on a
+// day that started too early (config.js dayRollForward, dayStartRepair:
+// 13 Dec 2026, the plane session). It took the old day's reviews for
+// reviews "already done today" and added them to today's: 273 reviews,
+// 380 right answers, where 129 and ~225 were due. Its morning event in the
+// usage log gives how many it took (reviews = due − leave + done today +
+// the verbs' due); counted again from today's real start, only reviews
+// answered between that start and the plan's making are today's — none
+// when the plan was made as the day began here. Plans made any other way
+// (mid-day, on another device, the event gone) are left as they are.
+function planFixReviewedToday(plan) {
+  try {
+    const u = typeof dayUndoRead === "function" ? dayUndoRead() : null;
+    if (!u || u.to !== plan.day || typeof plan.at !== "number" || plan.at < u.at || plan.at - u.at > 120000) return 0;
+    const e = _usageLog().find(x => x.e === "plan" && x.at === plan.at && !x.same && typeof x.due === "number");
+    if (!e) return 0;
+    const vxDue = (e.vx && e.vx.due) || 0;
+    const took = e.reviews - e.due + (e.leave || 0) - vxDue;
+    const real = pathReviewedToday(plan.at);
+    if (!(took > real) || e.reviews !== plan.reviews) return 0;
+    const was = { reviews: plan.reviews, target: plan.target };
+    plan.reviews -= took - real;
+    plan.target = plan.goal = planTargetOf(plan);
+    planSyncQuest(plan);
+    invalidatePathScan();
+    logEvent("plan", { at: plan.at, same: 1, pace: plan.pace, reviews: plan.reviews, target: plan.target, leave: plan.leave, kw: plan.kw, kv: plan.kv, ...(plan.vx ? { vx: plan.vx } : {}), fix: { reviews: was.reviews, target: was.target } });
+    return took - real;
+  } catch (err) { return 0; }
 }
 // The morning's picture for pathPaceCheck: words met, the verb ledger's
 // forms filled (cells) and verb items started.

@@ -221,6 +221,7 @@ function clockDayStart(offset = 0, now = Date.now()) {
 }
 const ISO_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 let _daySeen = { day: "", t: 0 }; // the last moment this page was on the day in progress
+let _dayStartCheckedFor = null; // the state dayStartRepair last looked at (a sync brings a new one)
 function ankiToday() {
   const now = Date.now(), clock = clockDayOf(now);
   if (typeof S === "undefined" || !S || typeof S !== "object") return clock;
@@ -233,6 +234,7 @@ function ankiToday() {
     if (daysBetween(clock, dc.day) <= DAY_HOLD_MAX && dayTouched(dc)) { _daySeen = { day: dc.day, t: now }; return dc.day; }
     dayRollBack(clock, now);
   }
+  if (_dayStartCheckedFor !== S) { _dayStartCheckedFor = S; dayStartRepair(now); }
   _daySeen = { day: clock, t: now };
   return clock;
 }
@@ -305,17 +307,77 @@ function dayUndoWrite(u) {
   try { if (u) localStorage.setItem(DAY_UNDO_KEY, JSON.stringify(u)); else localStorage.removeItem(DAY_UNDO_KEY); } catch (e) {}
 }
 // The clock reached a later day: the new day starts now (at its 4 AM, or
-// later if this page was still on the old day after that — a day begun
-// in another time zone ran until then), and the old day is kept, one
-// step, in case the clock turns back to it.
+// later if the old day was still going after that — a day begun in
+// another time zone ran until then), and the old day is kept, one step,
+// in case the clock turns back to it.
+// "Still going": this page was on it (seen), or an answer was given on it
+// (dayLastAnswer) — the page may have been closed since. 13 Dec 2026: a
+// day begun at 4 AM in Mexico City, studied on the plane until 7:50 AM
+// Frankfurt time, phone opened again in Frankfurt that afternoon. The new
+// day started at 4 AM Frankfurt time, before the plane session, so the
+// 144 words reviewed on the plane counted as "already reviewed today"
+// and the plan added them to today's reviews: 380 instead of ~225.
 function dayRollForward(clock, now) {
   const dc = S.dayClock;
   let pieces = null;
   try { pieces = dayPiecesCapture(); } catch (e) {}
-  dayUndoWrite(pieces ? { from: dc.day, to: clock, at: now, clock: { day: dc.day, start: dc.start, act: dc.act || 0 }, pieces } : null);
+  dayUndoWrite(pieces ? { from: dc.day, to: clock, at: now, clock: { day: dc.day, start: dc.start, act: dc.act || 0, ...(dc.last ? { last: dc.last } : {}) }, pieces } : null);
   const seen = _daySeen.day === dc.day && _daySeen.t < now ? _daySeen.t + 1 : 0;
-  S.dayClock = { day: clock, start: Math.max(clockDayStart(0, now), seen) };
+  const from = dayStartOk(dc.start, now) ? dc.start : 0;
+  // dc.last: the old day's last study moment, kept with the day (saved
+  // with the answers themselves); the log covers copies from before it.
+  const kept = typeof dc.last === "number" && dc.last >= from && dc.last < now ? dc.last : 0;
+  const last = Math.max(kept, dayLastAnswer(from, now));
+  S.dayClock = { day: clock, start: Math.max(clockDayStart(0, now), seen, last ? last + 1 : 0) };
   _dayTouchedMemo = null;
+}
+// The last answer THIS device gave (its usage log: every answer, of any
+// kind, and every session or game begun) from `from` up to, not
+// including, `before` — 0 if none. When a day rolls over, every answer
+// given here before that moment was given on the old day: the new day
+// had not begun here yet. Not the synced words: another device's
+// answers in them may well be the new day's (a laptop used at 6 AM
+// Sunday, its day clock lost to a blind save, the phone rolling over
+// from Saturday at 9: Sunday would start after the laptop's reviews).
+// Without the log (never, in the app): the words.
+function dayLastAnswer(from, before) {
+  let last = 0;
+  if (typeof _usageLog === "function" && typeof USAGE_STUDY_EVENTS !== "undefined") {
+    for (const e of _usageLog()) if (e && typeof e.t === "number" && e.t >= from && e.t < before && e.t > last && USAGE_STUDY_EVENTS.has(e.e)) last = e.t;
+    return last;
+  }
+  for (const ws of Object.values(S.words || {})) {
+    if (!ws) continue;
+    const a = ws.lastAnsweredAt, b = ws.anki && ws.anki.at;
+    if (typeof a === "number" && a >= from && a < before && a > last) last = a;
+    if (typeof b === "number" && b >= from && b < before && b > last) last = b;
+  }
+  return last;
+}
+// Repair, at each load and sync: a day that rolled over before
+// dayRollForward looked at the old day's answers may have started too
+// early (at the clock's 4 AM, before answers the old day still held —
+// the plane session above). The rollover is in this device's day undo
+// (from → to, at): what THIS device answered between the day's start and
+// that moment was the old day's (it was still on it), so the day starts
+// after it. Only this device's own answers (its usage log): another
+// device's, synced in after the rollover, may well be the new day's — a
+// laptop used at 6 AM, the phone opened at 9. At home nothing is in that
+// window (the rollover comes before any answer of the new day here):
+// nothing moves.
+function dayStartRepair(now = Date.now()) {
+  try {
+    const dc = S.dayClock, u = dayUndoRead();
+    if (!dc || !u || u.to !== dc.day || typeof u.at !== "number" || u.at > now || !dayStartOk(dc.start, now) || dc.start >= u.at) return 0;
+    if (typeof _usageLog !== "function" || typeof USAGE_STUDY_EVENTS === "undefined") return 0;
+    const last = dayLastAnswer(dc.start, u.at);
+    if (!last || last + 1 <= dc.start) return 0;
+    const was = dc.start;
+    dc.start = last + 1;
+    _dayTouchedMemo = null;
+    if (typeof logEvent === "function") setTimeout(() => logEvent("day_start_fix", { day: dc.day, from: was, to: dc.start }), 0);
+    return dc.start - was;
+  } catch (e) { return 0; }
 }
 // The clock turned back to an earlier day and the day in progress has
 // nothing in it: back to the clock's day — as it was when it ended, if
@@ -323,7 +385,7 @@ function dayRollForward(clock, now) {
 function dayRollBack(clock, now) {
   const from = S.dayClock.day, u = dayUndoRead();
   const back = !!(u && u.to === from && u.from === clock && u.clock && Array.isArray(u.pieces));
-  S.dayClock = back ? { day: clock, start: dayStartOk(u.clock.start, now) ? u.clock.start : clockDayStart(0, now), act: u.clock.act || 0 }
+  S.dayClock = back ? { day: clock, start: dayStartOk(u.clock.start, now) ? u.clock.start : clockDayStart(0, now), act: u.clock.act || 0, ...(typeof u.clock.last === "number" && u.clock.last < now ? { last: u.clock.last } : {}) }
     : { day: clock, start: clockDayStart(0, now) };
   _dayTouchedMemo = null;
   if (back) { try { dayPiecesRestore(u.pieces, clock); } catch (e) { console.warn("day undo failed", e); } }
@@ -345,7 +407,7 @@ function dayRollBack(clock, now) {
 function dayNoteStudy() {
   if (typeof S === "undefined" || !S) return;
   const today = ankiToday(), dc = S.dayClock;
-  if (dc && dc.day === today) dc.act = (dc.act || 0) + 1;
+  if (dc && dc.day === today) { dc.act = (dc.act || 0) + 1; dc.last = Date.now(); }
 }
 // Was anything done on the day in progress? dayNoteStudy counts it
 // (dayClock.act); the quests, the counters and the words' last answers

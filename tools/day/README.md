@@ -34,6 +34,14 @@ Each one serves the repo itself, so there's no server to start.
   spread such a "backlog" over a week: a smaller target while the sessions kept
   serving the words); a relearning step keeps its moment; back home they are
   on 4 AM Zurich again, same days
+- `frankfurt` — Mexico City → Frankfurt (13 Dec 2026): studied on the plane
+  past 4 AM Frankfurt time (still the day before on the Mexico clock), the
+  app opened afresh in Frankfurt that afternoon. The new day starts after the
+  plane session, not at 4 AM Frankfurt: the plane's reviews are the day
+  before's, never "already reviewed today" in the new day's plan (it added
+  them: 380 right answers for ~225). And the repair of a copy that rolled
+  over before the fix: its day start moves past the plane session, its plan
+  and the plan quest drop the plane's reviews
 - `wrongonly` — a single wrong answer, or a word answered anywhere, is enough
   to keep the day
 - `tokyo` — flying east: the next day starts, nothing is skipped or repeated,
@@ -79,6 +87,22 @@ Two more browser tests (served by `run-suite.mjs`, below):
   before leaving (they ended the session without a word); Enter = Keep going;
   an Esc that closes the accent picker isn't a Leave; the usage log and
   report say how each session was left
+
+`t-trips.mjs` — two devices (phone and laptop) on one fake cloud, Mexico
+City ↔ Frankfurt: `east` (plane session offline, the app reopened after
+landing), `wifi` (plane wifi: synced in the air), `offline` (offline for
+days after landing), `west` (back to Mexico: the day is held), `home2`
+(laptop at 6 AM, phone at 9 AM: the laptop's reviews are today's on the
+phone, the day began at 4 AM), `flip` (the phone's clock switches zone
+mid-flight). Each checks the day, its start, that no answer counts on
+another day, that the plan took nothing as "already done today" that
+wasn't, and that the plan quest is the plan's count. `home2` found two
+bugs: the phone's page, left open, saved on closing without looking at
+the cloud ("blind", `js/sync.js`) over the laptop's newer save, and the
+next load took the cloud for its own (no merge: the laptop's reviews
+gone from the phone, and pushed over in the cloud); and once merged,
+Sunday's start went after the laptop's 6 AM reviews (the rollover read
+the synced words, not this device's own answers).
 
 The older browser suites expect the repo served on :8765; `run-suite.mjs` serves
 it and runs them in turn:
