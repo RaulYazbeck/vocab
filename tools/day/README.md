@@ -88,6 +88,18 @@ Two more browser tests (served by `run-suite.mjs`, below):
   an Esc that closes the accent picker isn't a Leave; the usage log and
   report say how each session was left
 
+`t-trips.mjs` — two devices (phone and laptop) on one fake cloud, Mexico
+City ↔ Frankfurt: `east` (plane session offline, the app reopened after
+landing), `wifi` (plane wifi: synced in the air), `offline` (offline for
+days after landing), `west` (back to Mexico: the day is held), `home2`
+(laptop at 6 AM, phone at 9 AM: the laptop's reviews are today's on the
+phone, the day began at 4 AM), `flip` (the phone's clock switches zone
+mid-flight). Each checks the day, its start, that no answer counts on
+another day, that the plan took nothing as "already done today" that
+wasn't, and that the plan quest is the plan's count. `home2` is flaky
+(~2 runs in 3 the laptop's answers don't reach the phone at all — under
+investigation; the day start is right in every run).
+
 The older browser suites expect the repo served on :8765; `run-suite.mjs` serves
 it and runs them in turn:
 

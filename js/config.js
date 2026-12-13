@@ -221,7 +221,7 @@ function clockDayStart(offset = 0, now = Date.now()) {
 }
 const ISO_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 let _daySeen = { day: "", t: 0 }; // the last moment this page was on the day in progress
-let _dayStartCheckedFor = null; // the state dayStartRepair last looked at
+let _dayStartCheckedFor = null; // the state dayStartRepair last looked at (a sync brings a new one)
 function ankiToday() {
   const now = Date.now(), clock = clockDayOf(now);
   if (typeof S === "undefined" || !S || typeof S !== "object") return clock;
@@ -342,19 +342,24 @@ function dayLastAnswer(from, before) {
   }
   return last;
 }
-// One-time repair, once per loaded state: a day that rolled over before
+// Repair, at each load and sync: a day that rolled over before
 // dayRollForward looked at the old day's answers may have started too
 // early (at the clock's 4 AM, before answers the old day still held —
 // the plane session above). The rollover is in this device's day undo
-// (from → to, at): what was answered between the day's start and that
-// moment was the old day's, so the day starts after it. At home there is
-// nothing in that window (the rollover comes before any answer of the
-// new day): nothing moves.
+// (from → to, at): what THIS device answered between the day's start and
+// that moment was the old day's (it was still on it), so the day starts
+// after it. Only this device's own answers (its usage log): another
+// device's, synced in after the rollover, may well be the new day's — a
+// laptop used at 6 AM, the phone opened at 9. At home nothing is in that
+// window (the rollover comes before any answer of the new day here):
+// nothing moves.
 function dayStartRepair(now = Date.now()) {
   try {
     const dc = S.dayClock, u = dayUndoRead();
     if (!dc || !u || u.to !== dc.day || typeof u.at !== "number" || u.at > now || !dayStartOk(dc.start, now) || dc.start >= u.at) return 0;
-    const last = dayLastAnswer(dc.start, u.at);
+    if (typeof _usageLog !== "function" || typeof USAGE_STUDY_EVENTS === "undefined") return 0;
+    let last = 0;
+    for (const e of _usageLog()) if (e && typeof e.t === "number" && e.t >= dc.start && e.t < u.at && e.t > last && USAGE_STUDY_EVENTS.has(e.e)) last = e.t;
     if (!last || last + 1 <= dc.start) return 0;
     const was = dc.start;
     dc.start = last + 1;

@@ -73,6 +73,10 @@ const ANSWER = ({ n = 3, right = true }) => {
     const deckId = key.slice(0, key.lastIndexOf("_")), idx = +key.slice(key.lastIndexOf("_") + 1);
     const w = { deckId, idx }, ws = S.words[key];
     if (right) applyCorrect(ws, { w, quiet: true }); else applyWrong(ws, { w });
+    // the day it was answered on (fuzz) — and the usage log files it there
+    const A = JSON.parse(localStorage.getItem("__ansDay") || "{}"); A[key] = todayISO();
+    localStorage.setItem("__ansDay", JSON.stringify(A));
+    if (usageDateOf(Date.now()) !== todayISO()) localStorage.setItem("__logWrong", todayISO() + " filed " + usageDateOf(Date.now()));
     logEvent("answer", { m: "drill", ok: right });
     questEvent("answer", { w, ok: right, mode: "drill", typed: true });
   }
@@ -414,10 +418,22 @@ const scenarios = {
         await d.wake();
         if (rnd() < 0.4) await d.ev(ANSWER, { n: 1 + Math.floor(rnd() * 3), right: rnd() < 0.8 });
         if (rnd() < 0.1) await d.reload();
-        const s = await d.ev(() => { questEnsureToday(); return { today: todayISO(), clock: clockDayOf(), q: S.quests.day, act: S.dayClock.act || 0, fr: S.quests.freezes,
-          future: [...S.quests.qdays, ...S.quests.kept, ...S.quests.frozen].filter(x => x > todayISO()), start: S.dayClock.start, now: Date.now() }; });
+        const s = await d.ev(() => {
+          questEnsureToday();
+          // every answer is on the day it was given: "reviewed today" holds
+          // only today's, the log files each under its own day
+          const today = todayISO(), t0 = studyDayStart(0), A = JSON.parse(localStorage.getItem("__ansDay") || "{}"), wrong = [];
+          for (const [k, day] of Object.entries(A)) {
+            const ws = S.words[k];
+            if (!ws || typeof ws.lastAnsweredAt !== "number") continue;
+            if ((ws.lastAnsweredAt >= t0) !== (day === today)) wrong.push([k, day, "today?" + (ws.lastAnsweredAt >= t0)]);
+          }
+          if (localStorage.getItem("__logWrong")) wrong.push(["log", localStorage.getItem("__logWrong")]);
+          return { today, clock: clockDayOf(), q: S.quests.day, act: S.dayClock.act || 0, fr: S.quests.freezes,
+            future: [...S.quests.qdays, ...S.quests.kept, ...S.quests.frozen].filter(x => x > todayISO()), start: S.dayClock.start, now: Date.now(), wrong: wrong.slice(0, 3) };
+        });
         const behind = s.today < s.clock, ahead = (Date.parse(s.today) - Date.parse(s.clock)) / 864e5;
-        if (behind || ahead > 2 || s.q !== s.today || !(s.fr >= 0 && s.fr <= 2) || s.future.length || s.start > s.now) bad.push([step, d.tz, s]);
+        if (behind || ahead > 2 || s.q !== s.today || !(s.fr >= 0 && s.fr <= 2) || s.future.length || s.start > s.now || s.wrong.length) bad.push([step, d.tz, s]);
         if (prev && prev.act > 0 && s.today < prev.today) bad.push([step, "studied day went back", d.tz, prev, s]);
         prev = s;
       }
