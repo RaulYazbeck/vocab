@@ -588,8 +588,7 @@ where the count reaches its mark, never after the session's last card — so
 when the last card is a big course drill that crosses the mark (5 word
 cards + a 14-question drill), the session's one bonus round is dropped. The
 German app has the same code; not changed here (the German app must not
-change) → a decision for Session 2 (item 11, the sweep): place the mark
-before such a card instead.
+change) → Session 2 fixes it for both apps (decided: §11).
 
 ### Voice: what's left (French)
 
@@ -644,3 +643,7 @@ before such a card instead.
 - 14 Dec 2026 (audit) — `sim-app`'s «Regular = Long» check counts a lesson
   that waits whole for the next session as designed; its usage-report check
   expects no sentence line when there were none.
+- 14 Dec 2026 — **The bonus-round edge is fixed for both apps** (the
+  learner's decision): in Session 2, `buildPathQueue` places a bonus
+  round's mark before a last card that crosses it, in German too — the one
+  approved change to the German app's behaviour (`S02-app-parity.md` item 11).

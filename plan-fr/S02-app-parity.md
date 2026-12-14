@@ -80,11 +80,14 @@ for the gates: `grep -n 'WORD_KEY === "de"\|WORD_KEY !== "fr"\|!IS_FRENCH_APP\|G
     §11. `tools/course/sim-app.mjs --lang fr --mix 0.3` then shows a number
     above 0 for «verb cards in a sentence».
 11. **Sweep**: anything else the grep finds — and, from the audit of
-    14 Dec 2026, a shared edge to decide with the learner (it changes the
-    German app too): `buildPathQueue`'s bonus-round marks are never placed
-    after the session's last card, so a short session ending in a big course
-    drill (≈ 19 questions: 5 words + a 14-question drill) loses its one bonus
-    round. Fix: place the mark before that card. The rest of the sweep
+    14 Dec 2026, a shared edge: `buildPathQueue`'s bonus-round marks are
+    never placed after the session's last card, so a short session ending
+    in a big course drill (≈ 19 questions: 5 words + a 14-question drill)
+    loses its one bonus round. **Decided (14 Dec 2026): fix it for both
+    apps** — place the mark before that card. The one approved change to
+    the German app in this session: its tests must show the German results
+    unchanged except that such sessions now get their bonus round (say so
+    in §10, with the German tests that moved). The rest of the sweep
     (e.g. `game-builder.js` `GR_DE`,
     `game-truefalse.js` gender rule, `screens.js`), each decided: French
     version, or "German-only on purpose" with the reason in `PLAN-FR.md` §11.
