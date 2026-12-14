@@ -444,7 +444,14 @@ target, every rule Known) · `sim-app --lang fr --days 45` passed ·
 of the course» check became two — «the French app loads none of the German
 packs», «the German app loads nothing of the French course»); t-unit 945;
 `session.mjs` output byte-identical; `en.mjs` 7,330/7,330; the German runtime
-phrase list identical to before. CHECKALL
+phrase list identical to before.
+**`node tools/check-all.mjs`** (35 checks): **same pass / fail as the baseline**
+taken before any change — 32 passed, the 5 French checks new and green; the 3
+reds are the pre-existing ones below, failing the same way. (Counts that differ
+run to run by their random draws, also on the plan commit: `vt.test-content`
+26,437–26,511, `vt.test-content-fr` 47,853–47,935, `vt.t-buttons` 192–194 —
+0 failed in every run. `sync.sim-two-devices` 126, one more than the baseline:
+the new «writing docs are the app's own» check.)
 
 **Voice.** 426 new French clips, **9,078 characters** (December: 11,044 of the
 900,000 guard): the pilot's sentences, its sheet and quiz, and the French
