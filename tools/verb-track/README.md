@@ -65,6 +65,9 @@ In the real app (Chromium via playwright-core from `../audio/tests`; run
                             # the verb quests, quests / bosses never on a taken-over deck, the new ladders
     node t-typing.mjs       # what a typed answer may differ in (accents, ß, œ, ae/oe/ue, apostrophes,
                             # hyphens, elision), word answers and verb forms, both apps
+    node t-strays.mjs       # the B1 verbs that came in before their word (streiten, unterhalten, sich verhalten,
+                            # 14 Dec 2026): their items and drill marks taken back at load and after a sync merge
+                            # while the word is unmet; the sich verbs, a met word, a met form card: kept
     node t-switch.mjs       # what switching on does to the test profile (numbers, first session)
     OUT=/tmp/shots node t-ui.mjs   # walks every new screen, phone + desktop screenshots
     node sim.mjs            # the whole journey to the finish date, verb track on vs off

@@ -745,6 +745,7 @@ const DECKS_A2 = {
         { en:"llorar", fr:"pleurer", hint:"verbo regular", examples:[{fr:"Pourquoi le bébé pleure ?",en:"¿Por qué llora el bebé?"}] },
         { en:"desear", fr:"souhaiter", hint:"verbo regular", examples:[{fr:"Je vous souhaite bonne chance !",en:"¡Le deseo buena suerte!"}] },
         { en:"llevar puesto", fr:"porter", hint:"verbo regular", examples:[{fr:"Il porte un costume bleu aujourd'hui.",en:"Hoy lleva puesto un traje azul."}] },
+        { en:"poner / ponerse (ropa)", fr:"mettre", hint:"verbo irregular — je mets, nous mettons · j'ai mis", examples:[{fr:"Il fait froid : mets ton manteau !",en:"Hace frío: ¡ponte el abrigo!"}] },
       ]
     },
 

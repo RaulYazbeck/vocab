@@ -1326,6 +1326,7 @@ const DECKS_B1 = {
         { en:"to be surprised (+ über)", de:"sich wundern", hint:"wunderte sich · hat sich gewundert", examples:[{de:"Ich wundere mich, dass das Essen hier so günstig ist.",en:"I am surprised that the food here is so cheap."}] },
         { en:"to get used to (+ an)", de:"sich gewöhnen", hint:"gewöhnte sich · hat sich gewöhnt", examples:[{de:"Wir haben uns an das Leben hier gewöhnt.",en:"We have got used to life here."}] },
         { en:"to get divorced", de:"sich scheiden lassen", hint:"ließ sich scheiden · the Perfekt keeps the bare infinitive, not gelassen", examples:[{de:"Meine Nachbarn haben sich scheiden lassen.",en:"My neighbours got divorced."}] },
+        { en:"to behave oneself", de:"sich verhalten", hint:"verhielt sich · hat sich verhalten", examples:[{de:"Die Kinder haben sich im Museum sehr gut verhalten.",en:"The children behaved very well in the museum."}] },
       ]
     },
 
@@ -1533,6 +1534,7 @@ const DECKS_B1 = {
         { en:"to persuade", de:"überreden", hint:"überredete · hat überredet", examples:[{de:"Zuerst wollte ich nicht, aber mein Bruder hat mich überredet, einen Englischkurs zu machen.",en:"At first I did not want to, but my brother persuaded me to do an English course."}] },
         { en:"to exaggerate", de:"übertreiben", hint:"übertrieb · hat übertrieben", examples:[{de:"Ein bisschen Sport ist gesund. Aber man sollte es nicht übertreiben.",en:"A little sport is healthy. But you should not overdo it."}] },
         { en:"to convince", de:"überzeugen", hint:"überzeugte · hat überzeugt", examples:[{de:"Ihr Vorschlag überzeugt mich gar nicht.",en:"Your suggestion does not convince me at all."}] },
+        { en:"to entertain / to keep (no sich)", de:"unterhalten", hint:"unterhielt · hat unterhalten", examples:[{de:"Der Clown hat die Kinder den ganzen Nachmittag unterhalten.",en:"The clown entertained the children all afternoon."}] },
       ]
     },
 
@@ -1580,6 +1582,7 @@ const DECKS_B1 = {
         { en:"to run (at speed)", de:"rennen", hint:"mixed verb · rannte · ist gerannt", examples:[{de:"Ich bin sehr schnell gerannt, aber der Bus war schon weg.",en:"I ran very fast, but the bus had already gone."}] },
         { en:"to broadcast / to send (formal)", de:"senden", hint:"mixed verb · sendete (auch sandte) · hat gesendet", examples:[{de:"Bitte senden Sie uns die Unterlagen per E-Mail.",en:"Please send us the documents by email."}] },
         { en:"to water (plants) / to pour", de:"gießen", hint:"goss · hat gegossen", examples:[{de:"Es hat nicht geregnet. Ich muss meine Blumen gießen.",en:"It has not rained. I have to water my flowers."}] },
+        { en:"to fight / to dispute (no sich)", de:"streiten", hint:"stritt · hat gestritten", examples:[{de:"Die beiden Firmen streiten seit Jahren um das Grundstück.",en:"The two companies have been fighting over the plot of land for years."}] },
       ]
     },
 
