@@ -37,6 +37,10 @@ lessons and *what* each must teach; this file says *how*.
   where both fit, *est-ce que* and inversion where the drill doesn't fix the
   form, with and without optional words). Missing a right answer is the most
   common bug of the German course: think about it item by item.
+- **Prompts said aloud** must be sentences a French speaker would say (a
+  transform's prompt is French too: «J'espère être en retard» is right
+  grammar and a strange thing to say). Prompts wrong on purpose («Corrige el
+  error») go in a set marked `fix: true`.
 - **Diagnosis:** `diag` detectors for the lesson's typical Spanish-speaker
   mistakes; add each to the validator's French "typical mistakes" list.
 - **Glosses:** every answered sentence's Spanish in `js/course/fr/es.js`
@@ -67,6 +71,18 @@ If building shows it must move (it needs something taught later), move it and
 say so in `PLAN-FR.md` §11. Remove the `n` estimate once built (the built
 lesson counts its real sheets).
 
+**The sheet budget (audit of 14 Dec 2026, `PLAN-FR.md` §7).** The French
+course has 204 days to its target for 139 paced sheets (Must + Should: built
+sheets, estimates, verb sheets, checkpoints) — a break of 0.9 study day after
+each lesson, against 2.1 in the German course. Every extra sheet is a day of
+that runway. The validator holds the total at **140** at most
+(`CXF_SHEET_BUDGET` in `tools/course-fr/validate-fr.mjs`) and the break at
+the start at 0.85 or more: a lesson that needs more sheets than its estimate
+takes them from another lesson's estimate (or a point moves to a Could
+lesson), never from the runway. Raising the budget is a decision for the
+learner, logged in §11. Prefer **one rich sheet** over two thin ones; put a
+second sheet only where the rules can't fit four to a sheet.
+
 ## 4. Tests
 
 - `node tools/course/validate.mjs --lang fr` (format, rules, glosses, verb
@@ -77,7 +93,16 @@ lesson counts its real sheets).
   📖 Curso, in 📚 Por tema; a whole lesson played on phone + desktop; tables
   fit 360 px.
 - `node tools/course/sim.mjs --app fr --on` and `--arrive --grow 1.3`: every
-  rule Known by the date; the planner still lands.
+  rule Known by the date; the planner still lands. (The estimates are 1–2
+  sheets, so `--grow` below 1 rounds back to them: the budget guard is the
+  real limit.) `--matrix` once at the end: compare with the audit's 39/54
+  (`PLAN-FR.md` §10) — no scenario that passed may fail.
+- `node tools/course-fr/t-edge-fr.mjs` — the keyboard, «Casi», ✕ and resume,
+  HTML typed in, a damaged state, Grandma / Speak, another device, the day
+  rolling over, a peek (in `check-all` as `fr.t-edge`).
+- `node tools/course-fr/strings.mjs` — every new English string of the
+  screens has its Spanish (placeholders included: they are attributes, the
+  screens' text checks never see them).
 - `node tools/check-all.mjs` — everything, German identical to its baseline.
 - Progress: both test profiles load unchanged.
 

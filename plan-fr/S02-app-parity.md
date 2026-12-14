@@ -63,8 +63,29 @@ for the gates: `grep -n 'WORD_KEY === "de"\|WORD_KEY !== "fr"\|!IS_FRENCH_APP\|G
    posts to `/api/french`), tests in `tools/hub/test_bridge.py` and
    `tools/sync/test-hub.mjs`. The Hub's own French tab is in the
    `personal-hub` repo: say so and stop there unless the user adds that repo.
+   (Audit of 14 Dec 2026: the summary's `exam` block is `cxReadiness()`'s
+   English verdict, which talks about mocks the French app doesn't have
+   until Session 11 — for French, leave `exam` out while
+   `CXF.exam.screen` is false.)
    If no — leave a one-line note in `PLAN-FR.md` §11.
-10. **Sweep**: anything else the grep finds (e.g. `game-builder.js` `GR_DE`,
+10. **A verb exercise in an old card's sentence** (found by the audit of
+    14 Dec 2026): in German, Today now and then asks a verb form inside a
+    sentence of a word card I already know (`verb-track.js` `vxWithSentence`,
+    `VX_SENT_SHARE`; the usage report's «Verb exercises asked in an old card's
+    sentence» line). The French verb track opts out (`if (VX_FR …) return ex`),
+    so the French app never asks one. Bring it to French —
+    `vxSentenceFits` needs the French decks' sentences, elision (*j'ai*,
+    *n'est*), the subject pronoun before the form, and `VXF.eq` for grading
+    — or mark it "German-only on purpose" with the reason in `PLAN-FR.md`
+    §11. `tools/course/sim-app.mjs --lang fr --mix 0.3` then shows a number
+    above 0 for «verb cards in a sentence».
+11. **Sweep**: anything else the grep finds — and, from the audit of
+    14 Dec 2026, a shared edge to decide with the learner (it changes the
+    German app too): `buildPathQueue`'s bonus-round marks are never placed
+    after the session's last card, so a short session ending in a big course
+    drill (≈ 19 questions: 5 words + a 14-question drill) loses its one bonus
+    round. Fix: place the mark before that card. The rest of the sweep
+    (e.g. `game-builder.js` `GR_DE`,
     `game-truefalse.js` gender rule, `screens.js`), each decided: French
     version, or "German-only on purpose" with the reason in `PLAN-FR.md` §11.
 

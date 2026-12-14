@@ -40,6 +40,19 @@ every inventory exercise built, generated or skipped with a reason; the
 validator fails on any without a status. `parity.json`: every German section
 carried or dropped with a reason.
 
+## The readiness verdict in Spanish (audit of 14 Dec 2026)
+
+`cxReadiness()` (js/course-de.js) writes its `title` and `hint` in English
+(«Tight but on course», «Your first mock opens once three lessons are done…»).
+While the Exam is hidden in French nobody sees them on a screen, but the Hub
+summary (`hub-summary.js` → `out.exam`) carries them, mocks included. When the
+Exam goes live: every title and hint through `cxT()` with its Spanish in
+`CXF_ES` (strings.mjs must list them: they are assignments, not `cxT(…)`
+calls — teach it to read them, as it reads the `ph` placeholders), the
+«days to go» / «Set your exam date» of `cxExamRowHtml`, and the Exam screen's
+own lines; the dates through `cxShortDate` (already). The usage report's
+`Mock:` line stays English (a report, like the rest of it).
+
 ## Tests
 
 The Session 9 German tests' French twins: the bonus waits for everything

@@ -2071,6 +2071,12 @@ const CX_MOCK = { n: 20, prod: 6, mid: 15, lead: 7, minSecs: 3, minLeft: 3 };
 function cxMonthEnd(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return `${m}-${String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, "0")}`; }
 function cxMonthAfter(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`; }
 function cxMonthBefore(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`; }
+// A day as the course writes it: the app's own format in German; in French
+// the learner's locale (es-MX: «18 ene 2027»).
+function cxShortDate(d) {
+  if (CX_FR) { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString(CXF.locale, { day: "numeric", month: "short", year: "numeric" }).replace(/\.(?= |$)/g, ""); }
+  return typeof fmtShortDate === "function" ? fmtShortDate(d) : d;
+}
 function cxMonthName(m, long = true) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15).toLocaleDateString(CX_FR ? CXF.locale : "en-GB", { month: long ? "long" : "short" }); }
 // A mock's deadline, the day it opens, the next one and the one before.
 function cxMockBy(k) { const m = k.slice(0, 7); return k.endsWith("-a") ? `${m}-${String(CX_MOCK.mid).padStart(2, "0")}` : cxMonthEnd(m); }
@@ -2276,7 +2282,7 @@ function cxReadiness(today = studyToday()) {
   if (mock.missed && !red.length) amber.push("missed");
   const level = !deadline ? "none" : red.length ? "red" : amber.length ? "amber" : lessons.done + (mock.count ? 1 : 0) === 0 ? "start" : "green";
   const weakName = mock.weak ? [(cxStage(mock.weak.stage) || {}).sign, (cxStage(mock.weak.stage) || {}).name].filter(Boolean).join(" · ") : "";
-  const fd = d => (typeof fmtShortDate === "function" ? fmtShortDate(d) : d);
+  const fd = d => cxShortDate(d);
   const date = deadline ? fd(deadline) : "";
   let title = "", hint = "";
   if (level === "none") { title = "No exam date yet"; hint = "Set your finish date in ⚙️ Study plan: the countdown, the pace and the mocks all follow it."; }

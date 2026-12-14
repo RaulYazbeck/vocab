@@ -935,7 +935,7 @@ function renderJournal() {
     ${p ? `<div class="cx-jnext"><b>${escapeHtml(p.de)}</b>${escapeHtml(p.t)}</div>
     <button class="g-big-btn cx-jgo" onclick="cxJournalStart()">✍️ ${cxT("Write")}</button>` : CX_FR && !CX.journal.length ? `<div class="set-note">⏳ ${cxT("The writing topics come with a later update.")}</div>` : ""}
     <div class="gr-h cx-jh"><span>${cxT("My texts")}${open ? cxT(" · {0} to correct", open) : ""}</span>${list.length ? `<button class="tc-link" onclick="cxJournalCopy()">📋 ${cxT("Copy for Claude")}</button>` : ""}</div>
-    ${list.length ? `<div class="cx-jlist">${list.map(e => `<details name="cxj" class="cx-jentry ${e.c ? "done" : ""}"><summary><span class="cx-jd">${escapeHtml(fmtShortDate(e.d))}</span><span class="cx-jt">${escapeHtml(cxJournalTitle(e))}<small>${cxT("{0} words", e.w)} · ${cxT(e.c ? "corrected ✓" : "to correct")}</small></span></summary>
+    ${list.length ? `<div class="cx-jlist">${list.map(e => `<details name="cxj" class="cx-jentry ${e.c ? "done" : ""}"><summary><span class="cx-jd">${escapeHtml(cxShortDate(e.d))}</span><span class="cx-jt">${escapeHtml(cxJournalTitle(e))}<small>${cxT("{0} words", e.w)} · ${cxT(e.c ? "corrected ✓" : "to correct")}</small></span></summary>
         <div class="cx-jbody">${escapeHtml(e.t)}</div>
         <button class="g-sec-btn" onclick="cxJournalMark('${e.id}', ${e.c ? "false" : "true"});renderJournal()">${cxT(e.c ? "↺ Not corrected yet" : "✓ Corrected with Claude")}</button></details>`).join("")}</div>`
       : `<div class="gr-unote">${cxT(CX_FR ? "Nothing yet. Each text is kept with its date, for Claude to correct." : "Nothing yet. Each text is kept with its date and goes to your Hub, where your tutor corrects it.")}</div>`}
@@ -970,7 +970,7 @@ function cxSecStatus(s) {
     if (n === s.verb.length) return { k: "done", txt: cxT("Done · in your verb track") };
     // the lesson clock's verb lesson: when its sheets come
     const nx = typeof cxClockLesson === "function" ? cxClockLesson() : null, on = nx === s ? cxNextLessonDay() : "";
-    return { k: "verb", n, txt: cxT("In your verb track · {0}/{1} sheets", n, s.verb.length) + (on ? on <= studyToday() ? cxT(" · comes in Today") : cxT(" · in Today on {0}", fmtShortDate(on)) : "") };
+    return { k: "verb", n, txt: cxT("In your verb track · {0}/{1} sheets", n, s.verb.length) + (on ? on <= studyToday() ? cxT(" · comes in Today") : cxT(" · in Today on {0}", cxShortDate(on)) : "") };
   }
   if (!cxLearnable(s)) return { k: "coming", txt: cxT("Coming soon") };
   const st = cxSecState(s.id) || {};
@@ -979,7 +979,7 @@ function cxSecStatus(s) {
   if (st.st === 2) return { k: "now", txt: cxT("Sheet passed · its drill next") };
   if (cxNextSections(1)[0] !== s) return { k: "now", txt: cxLessonReady(s) ? cxT("Ready") : cxWaitsFor(s) };
   const on = cxNextLessonDay();
-  return { k: "now", txt: on <= studyToday() ? cxT("Next · comes in Today") : cxT("Next · in Today on {0}", fmtShortDate(on)) };
+  return { k: "now", txt: on <= studyToday() ? cxT("Next · comes in Today") : cxT("Next · in Today on {0}", cxShortDate(on)) };
 }
 // What a lesson still waits for, in words: the lesson it builds on that comes
 // last in the course (the one that decides when it opens) — "After Dative
@@ -1002,9 +1002,9 @@ function cxPlannerHtml() {
   const P = cxPlanner();
   const dot = { green: "🟢", amber: "🟠", red: "🔴", none: "⚪" }[P.status];
   const line = P.status === "none" ? cxT("Set a finish date (⚙️ Study plan) and the course spreads its lessons to it")
-    : P.status === "green" ? cxT("On track · each lesson's sheets on days in a row, then {0} · all done by <b>{1}</b>", cxBreakWords(P.G), fmtShortDate(P.target))
-    : P.status === "amber" ? cxT("Tight · lessons back to back to finish by <b>{0}</b>", fmtShortDate(P.target))
-    : cxT("Behind · {0} days to <b>{1}</b> — a second sheet on some days", Math.max(0, P.days), fmtShortDate(P.target)) + (P.need > 1.5 ? cxT(", and still short: a later finish date") : "");
+    : P.status === "green" ? cxT("On track · each lesson's sheets on days in a row, then {0} · all done by <b>{1}</b>", cxBreakWords(P.G), cxShortDate(P.target))
+    : P.status === "amber" ? cxT("Tight · lessons back to back to finish by <b>{0}</b>", cxShortDate(P.target))
+    : cxT("Behind · {0} days to <b>{1}</b> — a second sheet on some days", Math.max(0, P.days), cxShortDate(P.target)) + (P.need > 1.5 ? cxT(", and still short: a later finish date") : "");
   const wait = P.waiting ? `<small>${cxT("Everything built so far is done — the next lessons arrive with the next update (already counted in the plan).")}</small>` : "";
   return `<div class="cx-plan ${P.status}">${dot} ${line}${wait}</div>`;
 }
@@ -1031,7 +1031,7 @@ function cxPartRowHtml(st) {
   const chip = done === secs.length ? `<span class="gr-st solid">✅ ${cxT("Done")}</span>`
     : now || done ? `<span class="gr-st lesson">📖 ${cxT("{0}/{1} done", done, secs.length)}</span>`
     : st.id === 4 ? `<span class="gr-st lock">✦ ${cxT("if time allows")}</span>`
-    : `<span class="gr-st lock">🔒 ≈ ${fmtShortDate(cxPartEta(st.id))}</span>`;
+    : `<span class="gr-st lock">🔒 ≈ ${cxShortDate(cxPartEta(st.id))}</span>`;
   const open = window._cxOpenPart === st.id;
   return `<div class="cx-part ${open ? "open" : ""}" id="cx-part-${st.id}" style="${cxStyle(st.id)}">
     <button class="gr-unit ${now || done ? "s1" : "s0"}" aria-expanded="${open}" onclick="cxPartToggle(${st.id})">
@@ -1070,7 +1070,7 @@ function renderCourse() {
   const doneN = CX.sections.filter(s => cxSecStatus(s).k === "done").length;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
     <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${backBtnHtml()}</div>
-    ${next ? `<button class="gr-next" onclick="renderCourseSection('${next.id}')" style="${cxStyle(next.stage)}"><span class="gr-next-k">📖 ${cxT("Your next lesson — {0}", nextOn <= studyToday() ? cxT("comes in Today") : cxT("in Today on {0}, or open it now", escapeHtml(fmtShortDate(nextOn))))}</span><span class="gr-next-t">${escapeHtml(cxStage(next.stage).sign)} · ${escapeHtml(next.title)}</span></button>` : ""}
+    ${next ? `<button class="gr-next" onclick="renderCourseSection('${next.id}')" style="${cxStyle(next.stage)}"><span class="gr-next-k">📖 ${cxT("Your next lesson — {0}", nextOn <= studyToday() ? cxT("comes in Today") : cxT("in Today on {0}, or open it now", escapeHtml(cxShortDate(nextOn))))}</span><span class="gr-next-t">${escapeHtml(cxStage(next.stage).sign)} · ${escapeHtml(next.title)}</span></button>` : ""}
     ${cxPlannerHtml()}
     ${cxExamRowHtml()}
     <div class="gr-unote cx-stat">${cxT("{0} of {1} lessons done", doneN, CX.sections.length)}${inRev ? cxT(" · {0} rules in your reviews, {1} learned", inRev, learned) + (fix.length + due.length ? cxT(", {0} due", fix.length + due.length) : "") : ""}</div>
@@ -1501,7 +1501,7 @@ function renderExam() {
       <div class="ex-meters">
         ${cxExamMeter("📖", "Lessons", R.lessons.done, R.lessons.total, R.planner === "green" ? "on pace" : R.planner === "amber" ? "tight" : R.planner === "red" ? "behind" : "", R.planner)}
         ${cxExamMeter("📏", "Rules learned", R.rules.learned, R.rules.total, `${R.rules.started} in your reviews`)}
-        ${W ? cxExamMeter("🌱", "Words known", W.known, W.total, W.ok ? "on pace" : `at this pace ${fmtShortDate(W.eta)}`, W.ok ? "green" : "red") : ""}
+        ${W ? cxExamMeter("🌱", "Words known", W.known, W.total, W.ok ? "on pace" : `at this pace ${cxShortDate(W.eta)}`, W.ok ? "green" : "red") : ""}
         ${cxExamMeter("💬", "Conversation units", R.talk.done, R.talk.total, "the oral test's scenes")}
       </div>
       ${s.st === "done" && !trend && !R.mock.missed ? "" : `<div class="ex-last">🎓 Last mock: ${mp !== null ? `<b>${mp}%</b>${trend}` : "<b>none yet</b>"}${R.mock.missed ? ` · <span class="ex-down">${R.mock.missed} missed</span>` : ""}</div>`}</div>`;
@@ -1531,6 +1531,6 @@ function cxSettingsHtml() {
   migrateCourse();
   const P = cxPlanner(), dot = { green: "🟢", amber: "🟠", red: "🔴", none: "⚪" }[P.status];
   const pace = P.status === "none" ? cxT("lesson after lesson — set a finish date to spread them out")
-    : cxT("each lesson, then {0} · {1} {2} · all done by {3}", cxBreakWords(P.G), dot, cxT(P.status === "green" ? "on track" : P.status === "amber" ? "tight" : "behind"), fmtShortDate(P.target));
+    : cxT("each lesson, then {0} · {1} {2} · all done by {3}", cxBreakWords(P.G), dot, cxT(P.status === "green" ? "on track" : P.status === "amber" ? "tight" : "behind"), cxShortDate(P.target));
   return setNavHtml("📖", cxT("Grammar course"), cxT("Auto · {0} — set by your finish date", pace), "closeSettings();showScreen('course')");
 }

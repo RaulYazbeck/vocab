@@ -33,8 +33,8 @@ s	_course:s0.neg	Elle ne parle pas anglais.
 s	_course:s0.neg	Elle travaille aujourd'hui?
 s	_course:s0.neg	Fumer ici.
 s	_course:s0.neg	Il a un frère.
-s	_course:s0.neg	Il essaie de ne pas trop manger.
-s	_course:s0.neg	Il essaie de trop manger.
+s	_course:s0.neg	Il essaie de ne pas penser au travail.
+s	_course:s0.neg	Il essaie de penser au travail.
 s	_course:s0.neg	Il est français?
 s	_course:s0.neg	Il mange de la viande.
 s	_course:s0.neg	Il n'a pas de frère.
@@ -67,8 +67,6 @@ s	_course:s0.neg	J'ai de l'argent sur moi.
 s	_course:s0.neg	J'ai mangé.
 s	_course:s0.neg	J'ai une voiture.
 s	_course:s0.neg	J'aime la viande.
-s	_course:s0.neg	J'espère ne pas être en retard.
-s	_course:s0.neg	J'espère être en retard.
 s	_course:s0.neg	Je mange de la viande.
 s	_course:s0.neg	Je n'ai pas d'argent sur moi.
 s	_course:s0.neg	Je n'ai pas de problème.
@@ -88,6 +86,8 @@ s	_course:s0.neg	Je ne veux pas de pain.
 s	_course:s0.neg	Je ne veux pas de sucre et pas de lait, merci.
 s	_course:s0.neg	Je ne veux pas sortir.
 s	_course:s0.neg	Je parle allemand.
+s	_course:s0.neg	Je promets de ne pas rentrer tard.
+s	_course:s0.neg	Je promets de rentrer tard.
 s	_course:s0.neg	Je préfère ne pas sortir ce soir.
 s	_course:s0.neg	Je préfère ne pas sortir.
 s	_course:s0.neg	Je préfère sortir ce soir.

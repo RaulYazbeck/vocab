@@ -111,6 +111,8 @@ const HELP = () => {
           while (_gs.step < _gs.steps.length) { steps.push(document.getElementById("main-screen").innerText); gsGo(1); }
           const shText = steps.join("\n");
           ok(/ne … pas|ne\b.*\bpas\b/.test(shText) && /verbo/.test(shText), "the sheet speaks Spanish about French (verbo, ne … pas)");
+          ok(!ENGLISH.test(shText), `the sheet's steps: no English (${(shText.match(ENGLISH) || [""])[0]})`);
+          ok(!/\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b/.test(shText), "the sheet's steps: no English dates");
           while (!_gs.quiz.done) { tick(); gsAnswerCur(true); gsQuizNext(); }
           ok(cxSheetPassed(sh0), "sheet passed in Today");
           ok(cxSheet(sh0).rid.every(rr => S.words["cx_" + rr] && S.words["cx_" + rr].st === 1 && S.words["cx_" + rr].lrn), `its ${cxSheet(sh0).rid.length} rules are introduced (stage 1)`);
@@ -125,6 +127,8 @@ const HELP = () => {
           if (!cur.first) reaskSeen = true;
           const card = document.getElementById("cx-run").innerText;
           if (ENGLISH.test(card) && !cardEnglish) cardEnglish = card.match(ENGLISH)[0] + " in «" + card.replace(/\s+/g, " ").slice(0, 80) + "»";
+          // (the placeholder is an attribute: innerText never shows it)
+          document.querySelectorAll("#cx-run [placeholder]").forEach(el => { if (/\b(the|type|your|word|sentence|answer|German|missing)\b/i.test(el.placeholder) && !cardEnglish) cardEnglish = "placeholder «" + el.placeholder + "»"; });
           // test-out: miss two (it fails) · drill: miss a typed one once
           const typed = !["pick", "respond", "write", "open", "order"].includes(cxItemKind(cxSet(cur.set), cur.item)) && cur.mode !== "tiles" && cur.mode !== "place";
           const right = kind === "testout" ? !(cur.first && k < 2) : !(cur.first && typed && !drillMissSeen && k >= 2);

@@ -40,3 +40,20 @@ Check the writing days in Today and the ✍️ Escritura screen in Spanish.
 
 ≈ 14 lessons, ≈ 24 sheets, ≈ 60 rules, ≈ 110 drill sets — the German Stage 0
 had about the same. Quality over count.
+
+**The sheet budget** (audit of 14 Dec 2026): the estimates in `plan.js` are
+the budget — the validator holds the whole course at 140 paced sheets
+(`plan-fr/CONTENT-RECIPE.md` §3). A lesson marked 2 sheets that fits in one
+gives a sheet back to the runway; one that needs 3 takes it from another.
+
+**A Stage 0 day in a Regular session:** a test-out lesson is ≈ 25 questions
+(test-out 8 + sheet 3 + drill 14) and comes whole or waits for the next
+session (`pathGrammarFit`); while the day's new words take their 30 %, a
+Regular session's grammar room is ≈ 21, so the lesson comes once the day's
+new words are in — measured on the pilot with the French profile (Regular,
+10 new words a day): the **5th Regular session** (or the first Long one).
+The German engine does the same (shared code, not changed for French); the
+day's plan (≈ 180 right answers ≈ 6 Regular sessions) gets there. Keep
+Stage 0 test-outs at 8 and drills ≤ 14 so it doesn't come later still, and
+check it: one Stage 0 day played in Regular sessions only gets its lesson
+the same day.

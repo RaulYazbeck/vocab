@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/screens.js"];
+export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/screens.js", "js/grammar-ui.js"];
 
 // The first argument of every cxT( … ) in a source text.
 function firstArgs(src, fn = "cxT") {
@@ -54,6 +54,8 @@ export function cxtKeys(files = CXT_FILES) {
     if (f === "js/course-ui.js") {
       for (const a of firstArgs(src, "input")) for (const k of literals(a)) if (!keys.has(k)) keys.set(k, f);
       const def = src.match(/const input = \(ph = "([^"]+)"/); if (def && !keys.has(def[1])) keys.set(def[1], f);
+      // …and the placeholder picked into a variable first (const ph = a ? "…" : "…"; input(ph))
+      for (const m of src.matchAll(/const ph = ([^\n]*);/g)) for (const k of literals(m[1])) if (/…$/.test(k) && !keys.has(k)) keys.set(k, f);
     }
     // the label tables cxT() reads through a variable
     for (const t of ["CX_PART_LABEL", "CX_SOFT"]) {

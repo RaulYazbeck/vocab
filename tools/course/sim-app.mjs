@@ -184,12 +184,19 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP]) => {
     S.path = JSON.parse(keep[0]); S.quests = JSON.parse(keep[1]); seed = keep[2]; invalidatePathScan();
     return { n: q.items.reduce((a, x) => a + qOfL(x), 0), keys: q.items.filter(x => x.w).map(x => wordKey(x.w)) };
   };
-  const lenStats = { checked: 0, sameAtEnd: 0, endsAtZero: 0, waited: 0, waitedFirst: 0 };
+  const lenStats = { checked: 0, sameAtEnd: 0, lessonWaits: 0, endsAtZero: 0, waited: 0, waitedFirst: 0 };
   const checkLengths = tag => {
     const L = { quick: lenOf("quick"), regular: lenOf("regular"), long: lenOf("long") };
     lenStats.checked++;
     Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k]) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]})`); });
-    if (L.regular.n < PATH.SESSION_LENGTHS.regular) { if (L.long.n !== L.regular.n) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}`); else lenStats.sameAtEnd++; }
+    // (what Long adds must not have fit Regular's spare room: a lesson comes
+    // whole or waits for the next session — pathGrammarFit — so a lesson
+    // bigger than the room left waits, and Long, with room, brings it)
+    if (L.regular.n < PATH.SESSION_LENGTHS.regular) {
+      const spare = PATH.SESSION_LENGTHS.regular - L.regular.n, extra = L.long.n - L.regular.n;
+      if (extra > 0 && extra <= spare) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}`);
+      else if (!extra) lenStats.sameAtEnd++; else lenStats.lessonWaits++;
+    }
     // a slip missed again in its repair round: in no session today
     const waits = Object.keys(S.words).filter(k => slipWaits(S.words[k]));
     const asked = waits.filter(k => L.long.keys.includes(k));
@@ -293,7 +300,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP]) => {
   const rules = Object.keys(S.words).filter(k => /^cx_/.test(k)).length, started = Object.keys(CX.rules).filter(r => (cxRuleWS(r) || {}).st).length;
   if (rules !== started) fail(`${rules} rule items, ${started} rules started`);
   const done = CX.sections.filter(s => s.built && (s.sheets.length || s.checkpoint) && cxSecDone(s.id)).length;
-  log.push(`lengths checked ${lenStats.checked} (the day's end in Regular = Long: ${lenStats.sameAtEnd}) · days ending at 🩹 0 · 📚 0: ${lenStats.endsAtZero} · slips missed again that waited for the next day: ${lenStats.waited} (in its first session: ${lenStats.waitedFirst})`);
+  log.push(`lengths checked ${lenStats.checked} (the day's end in Regular = Long: ${lenStats.sameAtEnd}; a lesson bigger than Regular's room left, waiting for the next session: ${lenStats.lessonWaits}) · days ending at 🩹 0 · 📚 0: ${lenStats.endsAtZero} · slips missed again that waited for the next day: ${lenStats.waited} (in its first session: ${lenStats.waitedFirst})`);
   log.push(`sections done: ${done} · rules started ${started} · texts ${stats.texts} · gap now ${cxGap()} days · planner ${cxPlanner().status}`);
   if (MIX) {
     const made = mixEv.new, sorted = mixEv.sorted;
@@ -305,7 +312,8 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP]) => {
     // the usage log agrees: verb cards in a sentence, bonus rounds offered; the learning log lists open pairs
     const vs = days2.reduce((a, [, v]) => a + ((v.vsent || [])[0] || 0), 0), bo = days2.reduce((a, [, v]) => a + (v.bonus ? v.bonus[0] + v.bonus[1] : 0), 0);
     if (vs !== mixStats.sentence) fail(`usage log: ${vs} verb answers in a sentence, asked ${mixStats.sentence}`);
-    if (!U.includes(`Verb exercises asked in an old card's sentence: ${vs} `)) fail("usage report: the sentence line doesn't say " + vs);
+    // (the report has the line only when there were some — the French verb track asks none yet: PLAN-FR.md §10)
+    if (vs ? !U.includes(`Verb exercises asked in an old card's sentence: ${vs} `) : U.includes("asked in an old card's sentence")) fail("usage report: the sentence line doesn't say " + vs);
     if (bo !== mixStats.bonusSeen) fail(`usage log: ${bo} bonus rounds offered, seen ${mixStats.bonusSeen}`);
     if (open && !/Being practised as pairs in Today now: /.test(L)) fail("the learning log doesn't list the open pairs");
     if (DAYS >= 20 && made && !sorted) fail("no mix-up pair sorted in " + DAYS + " days");

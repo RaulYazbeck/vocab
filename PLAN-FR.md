@@ -28,6 +28,7 @@ French app gets and why.
 | Personal Hub link | `hub-summary.js` + `tools/hub/bridge.py` (German tab) | none (`hubOn()` German-only) | decision D4 |
 | Voice packs | 70,554 texts (decks, verb forms **A1–B1**, sheets, course) | 18,520 texts (decks, verb forms **A1 only**, idioms) | A2/B1 verb forms, sheet tables/quizzes, course |
 | Tap-to-hear / select-to-hear | yes (`sayTapOn()`) | **off** ("left as it is") | full |
+| A verb form asked in an old card's sentence (`vxWithSentence`) | yes | off (`VX_FR` opts out) | Session 2 (found by the Session 1 audit) |
 | Hints masked while asking (`askHintText`) | yes | off | full |
 | Gender clue on a miss (`genderRuleHtml`) | yes | none | French endings rules |
 | Word-order rule in 🧱 Builder (`wordOrderRuleHtml`) | yes | none | French rules |
@@ -297,6 +298,36 @@ review · writing inside the session length; the lesson clock (one lesson at a
 time, a break of G study days between, paced to the French finish date − 40
 days); test-outs in Stage 0; contrast days; stage checkpoints at 80 %.
 
+**Pacing — the runway (audit of 14 Dec 2026).** The French course starts on
+14 Dec 2026 with **204 days** to its target (6 Jul 2027 = 15 Aug − 40) for
+**139 paced sheets** (74 Must/Should lessons: their estimates, the pilot's
+real sheet, the verb lessons' verb sheets, 3 checkpoints): a break of
+**G = 0.9** study day after each lesson — status 🟠 *justo* from day one. The
+German course had 261 days for 132 (G = 2.1). Same engine, same clock: it
+adapts to my rhythm (`cxAttend`: the share of days I opened the app over 4
+weeks scales the days left), to my date (G recomputed every day from it), and
+when behind it brings a second sheet every other day and lets Should lessons
+give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
+
+| My rhythm | Every lesson done | Rules 🌳 Known by 15 Aug |
+|---|---|---|
+| every day · 20 % · 30 % · 35 % of days skipped | 2–5 Jul ✓ (target 6 Jul) | all |
+| 40–45 % skipped | 10 Jul – 7 Aug | 85–99 % |
+| half the days skipped | 8–9 Aug, or 69/74 lessons | 81–85 % |
+| a 30-day break in December | ✓ on target | all |
+| a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
+
+Full matrix: **39/54** (German 54/54); the 15 misses are the rows above plus
+«starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
+139 sheets (German's absolute dates, not a French case). **So:** keep the app
+open about two days in three and the course lands on time; less and it still
+ends before the exam, with fewer rules Known. To keep it so, the content
+sessions hold the paced sheets at **140 at most** (`CXF_SHEET_BUDGET`,
+checked by the validator — `plan-fr/CONTENT-RECIPE.md` §3). If the runway must
+grow, the levers (each a decision for §11, none taken): a later finish date;
+`CX_LAG` 40 → 30 days for French (+10 days, less exam-prep margin); more
+lessons as Should (they give way when behind) or Could (after B1).
+
 Screens: **📖 Curso**, **🧩 Practicar** (Para hoy · Puntos débiles · Mezcla),
 **📚 Por tema** (the inventory's themes in place of the book's chapters),
 **✍️ Escritura** (A1 · A2 · B1, themes, 🎲), **🎓 Examen** (DELF B1
@@ -468,12 +499,106 @@ grammar-sheet quiz sentences the course engine now says. `status.mjs --lang fr
   (`CX_ES` holds the course's own); the sessions that build each lesson add
   them.
 
+### Session 1 audit — 14 Dec 2026 · content, screens, logs, tracking, pacing, edge cases
+
+A second pass over Session 1, before Session 2 (asked: verify content and
+scalability, simulations and edge cases, style, logs, tracking, drills,
+pacing to my rhythm and date). What it found and what changed:
+
+**Bugs fixed.**
+- **English on the Spanish screens:** dates («18 Jan 2027», «6 Jul 2027») —
+  now `cxShortDate()` (course-de.js): the app's format in German, es-MX in
+  French («18 ene 2027»); every course screen's `fmtShortDate` goes through
+  it. The sheet's chip «📖 Course · Lo básico» → «📖 Curso · …»
+  (grammar-ui.js, `cxT`). The runner's placeholders «the whole sentence…» /
+  «the missing word…» → «la oración completa…» / «la palabra que falta…».
+  `strings.mjs` now also reads grammar-ui.js and the `ph` placeholder picked
+  into a variable (255 keys, 0 missing); `t-course-fr` now checks the sheet's
+  steps (words and dates) and the placeholders (attributes: the text checks
+  never saw them).
+- **Two prompts that are odd French** (said aloud by the transform drill):
+  «J'espère être en retard» → «Je promets de rentrer tard» (→ *Je promets de
+  ne pas rentrer tard*); «Il essaie de trop manger» → «Il essaie de penser au
+  travail» (→ *Il essaie de ne pas penser au travail*); their Spanish and
+  voice (4 clips, 130 characters).
+- **Simulators:** `sim-app` failed a French 150-day run on two checks that
+  were wrong, not the app: «the day fits in Regular but Long brings more»
+  (a lesson bigger than Regular's room left waits whole for the next session
+  — designed, `pathGrammarFit`; the check now fails only when what Long adds
+  would have fit), and «the usage report's sentence line doesn't say 0» (the
+  report has no line when there were none). German results unchanged.
+
+**New checks.** `tools/course-fr/t-edge-fr.mjs` (`fr.t-edge` in check-all;
+36 checks now): the real keyboard, «Casi» and a double Enter, ✕ mid-test-out
+and resume, HTML typed into an answer, a damaged `S.course`, 👵 Grandma and
+🗣️ Speak, the sheet passed on another device, the day rolling over
+mid-drill, a peek and back, **a day of Regular sessions only** (the lesson
+comes whole the same day: session 5 on the French profile). The validator's
+**sheet budget** (§7): ≤ 140 paced sheets, a break ≥ 0.85 at the start.
+
+**Verified, nothing to change.**
+- *Content:* the pilot's French (agreement, elision, *ne* placement, *pas de*
+  vs *pas un* with *être*), its Spanish (natural Mexican: «¿No vas a trabajar
+  hoy en la noche?»), the diag messages, the accepted answers.
+- *Style:* phone 390 px screenshots of 📖 Curso, the lesson, the sheet, every
+  drill kind right and wrong, 🧩 Practicar, 📚 Por tema, Today, the Journey —
+  the German app's look, no new chrome, nothing cut off. The app's own chrome
+  (Today, Journey, Quick / Regular / Long) stays English by D1.
+- *Logs:* a 150-day French app run (`sim-app --lang fr --days 150 --skip 0.2
+  --mix 0.3`, 1,001 sessions, 28,509 answers, 3,063 course answers): the
+  usage log's course line, ✍️ texts and words, mix-ups, bonus rounds and the
+  learning log's course misses agree with what was done every 10 days; the
+  state survives JSON and the cloud docs; no word record lost.
+- *Tracking:* the course's answers count in the quests and today's plan, XP
+  grows, the rules enter review (`cx_neg.*`) and come back the next day, the
+  Journey's «📖 Gramática 1/81 · 🟠 justo» and its 📖 days, 🧩 Practicar's
+  «Para hoy» count, a backup and gv5_fr carry `S.course`.
+- *Drills:* tiles → typed (⌨️), pick, order, place, write; a miss shows the
+  answer, what I wrote, why and the rule in Spanish, its sheet a tap away,
+  and comes back once at the end; the counter never grows.
+- *Rhythm and date:* §7's table (the clock adapts; the French runway is half
+  the German one).
+
+**Found, for later sessions.**
+- The runway (§7): the sheet budget for Sessions 4–11, the levers if it must
+  grow (a decision, none taken).
+- A verb form asked in an old card's sentence is German-only today
+  (`vxWithSentence` opts out in French) → Session 2, item 10.
+- The readiness verdict and the exam row are English (hidden in French until
+  Session 11) → `S11-bonus-exam.md`; the Hub summary's exam block →
+  `S02-app-parity.md` item 9.
+- A Stage 0 test-out lesson comes in the day's 5th Regular session (shared
+  engine, as in German) → `S04-stage0.md`.
+
+**Tests.** `node tools/check-all.mjs`: 33 / 36 passed — every French check
+green (`fr.validate` 8,244 · `fr.t-unit` 77 · `fr.t-course` · `fr.t-edge` ·
+`fr.sim` · `fr.sim-app` · `vt.test-content-fr` 47,926 · `day.t-travel-fr` 135 ·
+`quests.t-quests-fr` · `sync.sim-two-devices-fr` 25); the 3 reds are the
+pre-existing ones of Session 1, failing the same way (`de.t-course` ×2,
+`quests.t-quests` seed 3 set 4, `audio.tests` the German `runtime.tsv`).
+German: `de.validate` 107,049 (one more than Session 1: the new
+`cxShortDate` declared once), `de.t-unit` 945, `de.t-edge`, `de.sim-app`, the
+rest as before. `sim.mjs --app fr --on --matrix` 39/54 (§7; German 54/54).
+A 150-day French app run (`sim-app --lang fr --days 150 --skip 0.2 --mix
+0.3`, 981 sessions, 27,574 answers, 3,048 course answers): logs, state,
+cloud docs, lengths and the writing plan all agree; one miss — on one day a
+19-question session offered no bonus round (want 1). Cause, by reading
+`buildPathQueue` (path.js, shared): a bonus round is placed after the card
+where the count reaches its mark, never after the session's last card — so
+when the last card is a big course drill that crosses the mark (5 word
+cards + a 14-question drill), the session's one bonus round is dropped. The
+German app has the same code; not changed here (the German app must not
+change) → a decision for Session 2 (item 11, the sweep): place the mark
+before such a card instead.
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
 
 - 14 Dec 2026 (Session 1): nothing — every text the French app can say has its
   recording (18,946). Each content session records its own lessons.
+- 14 Dec 2026 (audit): 4 clips re-recorded for the two new f5.5 prompts (130
+  characters; December 11,174); still 18,946 / 18,946.
 
 ---
 
@@ -506,3 +631,16 @@ grammar-sheet quiz sentences the course engine now says. `status.mjs --lang fr
   none of the French one): the French course is now meant to be there.
 - 14 Dec 2026 — `sim.mjs --app fr` starts on 14 Dec 2026, with no verb sheets
   passed (the French profile's own), so the whole skeleton is paced from today.
+- 14 Dec 2026 (audit) — **The French sheet budget: 140 paced sheets** (139
+  today), checked by the validator: the French runway is 204 days, half the
+  German one per lesson (G 0.9 vs 2.1). Raising it — or a later finish date,
+  or `CX_LAG` 30 for French, or more Should / Could lessons — is the
+  learner's decision; none taken.
+- 14 Dec 2026 (audit) — Course dates in French use the learner's locale
+  (`cxShortDate`: es-MX); German keeps `fmtShortDate`.
+- 14 Dec 2026 (audit) — The shared engine is not changed for French pacing
+  (the second sheet when behind, the Regular session's room): the German app
+  must not change. French-only levers are listed in §7.
+- 14 Dec 2026 (audit) — `sim-app`'s «Regular = Long» check counts a lesson
+  that waits whole for the next session as designed; its usage-report check
+  expects no sentence line when there were none.

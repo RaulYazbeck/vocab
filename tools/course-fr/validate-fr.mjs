@@ -223,6 +223,22 @@ Object.values(CX.sets).forEach(set => {
   });
 });
 
+// ── the sheet budget (PLAN-FR.md §5, pacing) ──
+// The French course starts on 14 Dec 2026 with 204 days to its target
+// (6 Jul 2027), two months fewer than the German one had for a course of
+// the same size: every sheet the clock paces (Must and Should — a built
+// lesson its own sheets, one not built yet its estimate, a verb lesson its
+// verb sheets, a checkpoint 1) is a day of that runway. A session may
+// build a lesson with more sheets than its estimate only by taking them
+// from another lesson's: the total stays within the budget.
+const CXF_SHEET_BUDGET = 140;
+{
+  const paced = CX.sections.filter(s => s.prio !== "C"), sheets = paced.reduce((a, s) => a + C.cxLessonSize(s), 0);
+  ok(sheets <= CXF_SHEET_BUDGET, `the paced sheets (${sheets}) stay within the budget of ${CXF_SHEET_BUDGET} (PLAN-FR.md §5): take the extra from another lesson's estimate`);
+  const G = (204 - sheets) / paced.length;
+  ok(G >= 0.85, `a break of ${G.toFixed(2)} study days after each lesson at the start (at least 0.85)`);
+}
+
 // ── sections ──
 CX.sections.filter(s => s.built).forEach(s => ok(s.sheets.length > 0 || !!s.checkpoint || (s.verb && s.verb.length), `${s.id}: built as a lesson, a checkpoint or a verb section`));
 CX.sections.filter(s => s.built).forEach(s => ok(s.ses <= DONE_FR, `${s.id}: built by session ${s.ses}, done (DONE_FR ${DONE_FR})`));

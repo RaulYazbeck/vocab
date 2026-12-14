@@ -582,6 +582,8 @@ const CXF_ES = {
   "nouns and Sie take a capital": "los sustantivos y Sie van con mayúscula",
   // the runner's placeholders
   "type it…": "escríbelo…",
+  "the whole sentence…": "la oración completa…",
+  "the missing word…": "la palabra que falta…",
   "your sentence…": "tu oración…",
   "in German…": "en francés…",
   "your answer…": "tu respuesta…",
