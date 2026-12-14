@@ -195,5 +195,13 @@ console.log(`  (${drawn} drawn questions checked)`);
   ok(G.vxMeaningCue(by("se promener")) === "pasear · se", "se promener: pasear · se", G.vxMeaningCue(by("se promener")));
   ok(G.vxMeaningCue(by("se débrouiller")) === "arreglárselas", "se débrouiller: arreglárselas says it", G.vxMeaningCue(by("se débrouiller")));
 }
+// A verb with only retired conjugation cards counts as met as soon as the
+// Path reaches its level (vxLemma): past A1, every verb has a word card.
+{
+  const cardless = G.vxVerbs().filter(x => x.lv > 0 && !(x.v.words && x.v.words.length)).map(x => x.inf);
+  ok(!cardless.length, "every verb past A1 has a word card", cardless.join(", "));
+  const m = G.vxVerbs().find(x => x.inf === "mettre");
+  ok(m && m.level === "a2" && m.v.words.some(w => w.deckId === "a2_verbos") && (m.v.cards || []).length === 6, "mettre: its own A2 word card, its 6 conjugation cards kept");
+}
 console.log(`content-fr: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

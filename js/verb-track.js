@@ -106,9 +106,35 @@ function migrateVerb() {
     // Seeding learned to read more of your cards: run it again once.
     // It only fills what hasn't started (or lifts what you never missed).
     if ((V.seedV || 1) < VX_SEED_V) { V.seedV = VX_SEED_V; const n = vxSeed(false, true); if (typeof logEvent === "function") logEvent("vx_reseed", n); }
+    vxDropStrays();
     vxMirror();
     vxAchCatchUp();
   }
+}
+// Until 14 Dec 2026 three B1 verbs had no word card of their own, so they
+// counted as met the day A2's last word was — before any B1 word — and
+// came into Today as verb items and coverage drills. They have word cards
+// now; what they brought in before is taken back while that word is still
+// unmet (here, at every load and after every sync merge, so an older copy
+// can't bring it back). Kept: anything once the word is met, and an item
+// that could hold an old form card's record (a card of the verb you met).
+const VX_STRAY_VERBS = VX_FR ? [] : ["streiten", "unterhalten", "sich verhalten"];
+function vxDropStrays() {
+  let n = 0;
+  VX_STRAY_VERBS.forEach(inf => {
+    const x = vxVerb(inf);
+    if (!x || x.refOnly || vxVerbReady(x)) return;
+    const metCard = vxRefs(x).some(r => { const ws = S.words[r.deckId + "_" + r.idx]; return ws && ((ws.st && !ws.rt) || (ws.rtWas && ws.rtWas.st)); });
+    if (metCard) return;
+    Object.keys(VX_ITEM_KINDS).forEach(kind => {
+      const id = kind + ":" + inf;
+      if (S.words[vxKey(id)]) { delete S.words[vxKey(id)]; n++; }
+      if (S.verb.dm && S.verb.dm[id]) delete S.verb.dm[id];
+    });
+    if (S.verb.cov && S.verb.cov[inf]) { delete S.verb.cov[inf]; n++; }
+  });
+  if (n) { _vxQueueCache = null; if (typeof invalidatePathScan === "function") invalidatePathScan(); if (typeof logEvent === "function") logEvent("vx_strays", n); }
+  return n;
 }
 // Version of vxSeed's reading of your cards (2: rule evidence by person).
 const VX_SEED_V = 2;
