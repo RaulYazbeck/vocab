@@ -1,4 +1,154 @@
 # levels=a1	skip=thread-ear
+s	_course:s0.neg	C'est loin.
+s	_course:s0.neg	C'est mon vélo.
+s	_course:s0.neg	C'est ton téléphone?
+s	_course:s0.neg	C'est un problème?
+s	_course:s0.neg	C'est une voiture française.
+s	_course:s0.neg	Ce n'est pas de la bière.
+s	_course:s0.neg	Ce n'est pas du vin.
+s	_course:s0.neg	Ce n'est pas loin.
+s	_course:s0.neg	Ce n'est pas mon téléphone.
+s	_course:s0.neg	Ce n'est pas mon vélo.
+s	_course:s0.neg	Ce n'est pas un chat.
+s	_course:s0.neg	Ce n'est pas un problème.
+s	_course:s0.neg	Ce n'est pas une bonne idée.
+s	_course:s0.neg	Ce n'est pas une voiture française.
+s	_course:s0.neg	Ce ne sont pas des touristes.
+s	_course:s0.neg	Ce sont des touristes.
+s	_course:s0.neg	Ce week-end, je ne travaille pas et je ne sors pas.
+s	_course:s0.neg	Dans ma rue, il y a une boulangerie, mais il n'y a pas de pharmacie et pas de parc.
+s	_course:s0.neg	Elle a des frères.
+s	_course:s0.neg	Elle aime le fromage.
+s	_course:s0.neg	Elle boit de l'eau.
+s	_course:s0.neg	Elle décide de ne pas partir.
+s	_course:s0.neg	Elle décide de partir.
+s	_course:s0.neg	Elle est partie.
+s	_course:s0.neg	Elle n'a pas de chats.
+s	_course:s0.neg	Elle n'a pas de frères.
+s	_course:s0.neg	Elle n'a pas mangé.
+s	_course:s0.neg	Elle n'aime pas le fromage.
+s	_course:s0.neg	Elle n'est pas partie.
+s	_course:s0.neg	Elle ne boit pas d'eau.
+s	_course:s0.neg	Elle ne parle pas anglais.
+s	_course:s0.neg	Elle travaille aujourd'hui?
+s	_course:s0.neg	Fumer ici.
+s	_course:s0.neg	Il a un frère.
+s	_course:s0.neg	Il essaie de ne pas penser au travail.
+s	_course:s0.neg	Il essaie de penser au travail.
+s	_course:s0.neg	Il est français?
+s	_course:s0.neg	Il mange de la viande.
+s	_course:s0.neg	Il n'a pas de frère.
+s	_course:s0.neg	Il n'a pas faim.
+s	_course:s0.neg	Il n'habite pas ici.
+s	_course:s0.neg	Il n'y a pas d'œufs.
+s	_course:s0.neg	Il n'y a pas de jardin.
+s	_course:s0.neg	Il n'y a pas de lait.
+s	_course:s0.neg	Il n'y a pas de pain à la maison.
+s	_course:s0.neg	Il n'y a pas de pain.
+s	_course:s0.neg	Il n'y a pas de pharmacie ici.
+s	_course:s0.neg	Il ne boit pas de vin.
+s	_course:s0.neg	Il ne mange pas de viande.
+s	_course:s0.neg	Il ne peut pas venir demain.
+s	_course:s0.neg	Il ne travaille pas le samedi.
+s	_course:s0.neg	Il ne veut pas sortir ce soir.
+s	_course:s0.neg	Il peut venir demain.
+s	_course:s0.neg	Il travaille le samedi.
+s	_course:s0.neg	Il vaut mieux manger tard.
+s	_course:s0.neg	Il vaut mieux ne pas manger tard.
+s	_course:s0.neg	Il y a du lait?
+s	_course:s0.neg	Il y a du pain.
+s	_course:s0.neg	Il y a un jardin.
+s	_course:s0.neg	Il y a une pharmacie ici.
+s	_course:s0.neg	Ils n'écoutent pas la radio.
+s	_course:s0.neg	Ils ne sont pas venus.
+s	_course:s0.neg	Ils sont venus.
+s	_course:s0.neg	Ils écoutent la radio.
+s	_course:s0.neg	J'ai de l'argent sur moi.
+s	_course:s0.neg	J'ai mangé.
+s	_course:s0.neg	J'ai une voiture.
+s	_course:s0.neg	J'aime la viande.
+s	_course:s0.neg	Je mange de la viande.
+s	_course:s0.neg	Je n'ai pas d'argent sur moi.
+s	_course:s0.neg	Je n'ai pas de problème.
+s	_course:s0.neg	Je n'ai pas de temps aujourd'hui.
+s	_course:s0.neg	Je n'ai pas de télé, pas de jardin et pas de chat.
+s	_course:s0.neg	Je n'ai pas de voiture — je prends le métro.
+s	_course:s0.neg	Je n'ai pas de voiture.
+s	_course:s0.neg	Je n'ai pas le temps aujourd'hui.
+s	_course:s0.neg	Je n'aime pas la viande.
+s	_course:s0.neg	Je ne comprends pas la question.
+s	_course:s0.neg	Je ne parle pas allemand.
+s	_course:s0.neg	Je ne parle pas anglais.
+s	_course:s0.neg	Je ne parle pas français.
+s	_course:s0.neg	Je ne sais pas nager.
+s	_course:s0.neg	Je ne travaille pas aujourd'hui.
+s	_course:s0.neg	Je ne veux pas de pain.
+s	_course:s0.neg	Je ne veux pas de sucre et pas de lait, merci.
+s	_course:s0.neg	Je ne veux pas sortir.
+s	_course:s0.neg	Je parle allemand.
+s	_course:s0.neg	Je promets de ne pas rentrer tard.
+s	_course:s0.neg	Je promets de rentrer tard.
+s	_course:s0.neg	Je préfère ne pas sortir ce soir.
+s	_course:s0.neg	Je préfère ne pas sortir.
+s	_course:s0.neg	Je préfère sortir ce soir.
+s	_course:s0.neg	Je sais.
+s	_course:s0.neg	Je te demande de ne pas parler fort.
+s	_course:s0.neg	Je te demande de parler fort.
+s	_course:s0.neg	Je veux sortir.
+s	_course:s0.neg	Le dimanche, je ne travaille pas.
+s	_course:s0.neg	Le magasin n'ouvre pas le dimanche.
+s	_course:s0.neg	Le magasin ouvre le dimanche.
+s	_course:s0.neg	Mon frère ne mange pas de viande.
+s	_course:s0.neg	Ne pas fumer ici.
+s	_course:s0.neg	Ne pas fumer.
+s	_course:s0.neg	Ne pas fumer. Ne pas ouvrir la fenêtre.
+s	_course:s0.neg	Ne pas ouvrir la fenêtre.
+s	_course:s0.neg	Ne pas toucher.
+s	_course:s0.neg	Non, ce n'est pas mon téléphone.
+s	_course:s0.neg	Non, ce n'est pas un problème.
+s	_course:s0.neg	Non, elle ne travaille pas aujourd'hui.
+s	_course:s0.neg	Non, il n'est pas français.
+s	_course:s0.neg	Non, il n'y a pas de lait.
+s	_course:s0.neg	Non, je n'ai pas de chien.
+s	_course:s0.neg	Non, je n'ai pas de voiture.
+s	_course:s0.neg	Non, je n'aime pas le fromage.
+s	_course:s0.neg	Non, je ne parle pas anglais.
+s	_course:s0.neg	Non, je ne suis pas français: je suis mexicain.
+s	_course:s0.neg	Non, nous n'avons pas de chien.
+s	_course:s0.neg	Non, nous ne parlons pas anglais.
+s	_course:s0.neg	Nous avons compris.
+s	_course:s0.neg	Nous avons le temps.
+s	_course:s0.neg	Nous habitons à Paris.
+s	_course:s0.neg	Nous n'avons pas compris.
+s	_course:s0.neg	Nous n'avons pas de chien.
+s	_course:s0.neg	Nous n'avons pas le temps.
+s	_course:s0.neg	Nous n'habitons pas à Paris.
+s	_course:s0.neg	Nous ne mangeons pas de viande.
+s	_course:s0.neg	On a vu le film.
+s	_course:s0.neg	On achète des légumes.
+s	_course:s0.neg	On mange à huit heures.
+s	_course:s0.neg	On n'a pas de voiture.
+s	_course:s0.neg	On n'a pas vu le film.
+s	_course:s0.neg	On n'achète pas de légumes.
+s	_course:s0.neg	On ne mange pas à huit heures.
+s	_course:s0.neg	Ouvrir la fenêtre.
+s	_course:s0.neg	Toucher.
+s	_course:s0.neg	Tu aimes le fromage?
+s	_course:s0.neg	Tu as un vélo?
+s	_course:s0.neg	Tu as une voiture?
+s	_course:s0.neg	Tu comprends?
+s	_course:s0.neg	Tu n'as pas de vélo?
+s	_course:s0.neg	Tu ne bois pas de lait?
+s	_course:s0.neg	Tu ne comprends pas?
+s	_course:s0.neg	Tu ne prends pas de sucre?
+s	_course:s0.neg	Tu ne vas pas travailler ce soir?
+s	_course:s0.neg	Tu prends du sucre?
+s	_course:s0.neg	Tu vas travailler ce soir?
+s	_course:s0.neg	Vendredi, je ne peux pas venir, mais samedi, je suis libre.
+s	_course:s0.neg	Vous avez un chien?
+s	_course:s0.neg	Vous devez payer.
+s	_course:s0.neg	Vous ne devez pas payer.
+s	_course:s0.neg	Vous parlez anglais?
 s	_idioms	Acheter la robe avant la bague ? C'est mettre la charrue avant les bœufs.
 s	_idioms	Allez, deux pages à lire, ce n'est pas la mer à boire.
 s	_idioms	Appelons un chat un chat : c'est un échec.
@@ -160,104 +310,380 @@ w	_idioms	Être soupe au lait
 w	_idioms	Être sur son trente-et-un
 w	_idioms	Être une bonne poire
 s	_sheet:co1	Ce serait super !
+s	_sheet:co1	Je parlerais.
+s	_sheet:co1	Nous parlerions.
+s	_sheet:co1	Nous parlions.
 s	_sheet:co1	Nous pourrions manger ensemble.
+s	_sheet:co1	on irait
+s	_sheet:co2	Je voudrais une baguette, s'il vous plaît.
 s	_sheet:co2	Je voudrais une table pour deux.
+s	_sheet:co2	On pourrait aller au cinéma.
+s	_sheet:co2	Pourriez-vous fermer la porte?
+s	_sheet:co2	Pourriez-vous m'aider?
 s	_sheet:co2	Pourriez-vous répéter ?
 s	_sheet:co2	Tu devrais te reposer.
+s	_sheet:co2	Vous devriez vous reposer.
+s	_sheet:co2	on pourrait
+s	_sheet:co3	Ils viendraient s'ils avaient le temps.
+s	_sheet:co3	J'achèterais une voiture si j'avais de l'argent.
+s	_sheet:co3	Je t'aiderais si je pouvais.
 s	_sheet:co3	Que ferais-tu si tu gagnais à la loterie ?
+s	_sheet:co3	Si elle était là, elle serait contente.
+s	_sheet:co3	Si j'avais le temps, je voyagerais.
+s	_sheet:co3	Si j'étais riche, j'achèterais une maison.
+s	_sheet:co3	Si j'étais toi…
+s	_sheet:co3	Si je pouvais, j'irais.
+s	_sheet:co3	Si nous avions le temps, nous voyagerions ensemble.
+s	_sheet:co3	Si tu travaillais plus, tu réussirais.
 s	_sheet:co3	Si tu venais, on serait contents.
 s	_sheet:cp1	Elle serait venue avec plaisir.
 s	_sheet:cp1	J'aurais aimé te voir.
+s	_sheet:cp1	J'aurais dû étudier plus.
+s	_sheet:cp1	Nous aurions pu gagner.
 s	_sheet:cp1	Tu aurais dû me le dire.
+s	_sheet:cp1	Tu aurais pu me prévenir.
 s	_sheet:cp2	On aurait gagné si on avait mieux joué.
+s	_sheet:cp2	S'il avait plu, nous serions restés à la maison.
+s	_sheet:cp2	Si elle m'avait appelé, je l'aurais aidée.
 s	_sheet:cp2	Si j'avais su, je serais venu.
+s	_sheet:cp2	Si nous étions partis plus tôt, nous aurions vu le début.
+s	_sheet:cp2	Si on avait mieux joué, on aurait gagné.
 s	_sheet:cp2	Si tu avais pris le métro, tu serais arrivé à l'heure.
+s	_sheet:cp2	Si tu avais travaillé, tu aurais réussi.
+s	_sheet:cp2	si j'avais su
+s	_sheet:cp2	si tu étais venu
+s	_sheet:cxf.neg1	C'est un problème? Non, ce n'est pas un problème.
+s	_sheet:cxf.neg1	Il n'habite pas à Paris.
+s	_sheet:cxf.neg1	Il ne boit pas d'eau.
+s	_sheet:cxf.neg1	Il y a de l'eau? Non, il n'y a pas d'eau.
+s	_sheet:cxf.neg1	Je n'ai pas de vélo.
+s	_sheet:cxf.neg1	Je n'aime pas le thé.
+s	_sheet:fp1	Il va aller chez le médecin.
 s	_sheet:fp1	Il va pleuvoir.
+s	_sheet:fp1	Ils ne vont pas sortir.
+s	_sheet:fp1	Je ne vais pas venir.
 s	_sheet:fp1	Je vais appeler ma mère.
+s	_sheet:fp1	Je vais manger.
+s	_sheet:fp1	Je vais visiter Monterrey.
+s	_sheet:fp1	Je vais à Monterrey.
+s	_sheet:fp1	Nous allons voir.
+s	_sheet:fp1	Nous n'allons pas manger ici.
 s	_sheet:fp1	On va se voir demain ?
+s	_sheet:fp2	Il va appeler.
+s	_sheet:fp2	Il vient d'appeler.
+s	_sheet:fp2	Je viens d'écouter la nouvelle.
 s	_sheet:fp2	Je viens de finir.
+s	_sheet:fp2	Je viens de manger.
 s	_sheet:fp2	Le train vient d'arriver.
+s	_sheet:fp2	Nous venons d'arriver.
 s	_sheet:fp2	Nous venons de manger.
 s	_sheet:fu1	Demain, je travaillerai à la maison.
+s	_sheet:fu1	Je parlerai avec lui.
+s	_sheet:fu1	Je parlerais avec lui.
 s	_sheet:fu1	Nous partirons à six heures.
 s	_sheet:fu1	Tu comprendras plus tard.
+s	_sheet:fu1	elle dormira
 s	_sheet:fu2	Il fera chaud demain.
+s	_sheet:fu2	Je serai heureux.
 s	_sheet:fu2	Je serai là à huit heures.
 s	_sheet:fu2	On ira à la plage.
+s	_sheet:fu2	elle saura
 s	_sheet:fu3	Je t'appellerai ce soir.
+s	_sheet:fu3	Je t'écrirai quand je serai à Lyon.
 s	_sheet:fu3	Nous paierons en ligne.
+s	_sheet:fu3	Quand il aura 18 ans, il votera.
+s	_sheet:fu3	Quand j'aurai de l'argent, je voyagerai.
+s	_sheet:fu3	Quand j'aurai le temps, je viendrai.
+s	_sheet:fu3	Quand je serai grand, je serai médecin.
 s	_sheet:fu3	Quand tu seras à Paris, écris-moi !
+s	_sheet:fu3	ils nettoieront
+s	_sheet:fu3	nous espérerons
+s	_sheet:fu3	tu essaieras
+s	_sheet:fu3	vous jetterez
 s	_sheet:ge1	En sortant, ferme la porte.
 s	_sheet:ge2	Elle parle en mangeant.
 s	_sheet:ge2	En arrivant à l'aéroport, j'ai perdu mon passeport.
+s	_sheet:ge2	En arrivant, j'ai appelé ma mère.
+s	_sheet:ge2	En entrant j'ai vu Paul.
+s	_sheet:ge2	En sortant, éteins la lumière.
+s	_sheet:ge2	Il a appris le français en lisant.
+s	_sheet:ge2	Il écoute de la musique en travaillant.
+s	_sheet:ge2	Je chante en cuisinant.
+s	_sheet:ge2	Je mange. / Je suis en train de manger.
+s	_sheet:ge2	Ne parle pas en mangeant.
+s	_sheet:ge2	Nous sommes en train de travailler.
+s	_sheet:ge2	On apprend en pratiquant.
 s	_sheet:ge2	Tu vas réussir en travaillant beaucoup.
 s	_sheet:im1	Il faisait beau.
 s	_sheet:im1	Nous prenions le bus tous les jours.
 s	_sheet:im1	Quand j'étais petit, j'habitais à Oaxaca.
+s	_sheet:im2	Avant, j'allais souvent au cinéma.
 s	_sheet:im2	Avant, on allait à la plage chaque été.
+s	_sheet:im2	En 2020, ils ont déménagé à Montréal.
+s	_sheet:im2	Hier, j'ai acheté une voiture.
 s	_sheet:im2	Hier, j'ai vu Marie.
+s	_sheet:im2	Il faisait beau ce jour-là.
+s	_sheet:im2	Il pleuvait quand je suis sorti.
 s	_sheet:im2	Je dormais quand tu as appelé.
+s	_sheet:im2	Je lisais quand tu es arrivé.
+s	_sheet:im2	Le samedi, nous jouions au foot.
+s	_sheet:im2	Soudain, le téléphone a sonné.
+s	_sheet:im2	Tous les jours, elle se levait à 7 h.
+s	_sheet:im2	Un jour, il a trouvé un chat dans la rue.
 s	_sheet:im3	Je mangeais chez ma grand-mère le dimanche.
 s	_sheet:im3	Le film commençait à 20 h.
 s	_sheet:im3	Nous étudiions ensemble.
+s	_sheet:im3	nous essayions
+s	_sheet:im3	vous criiez
 s	_sheet:ip1	Allons au parc !
 s	_sheet:ip1	Attendez ici !
+s	_sheet:ip1	Mangeons!
+s	_sheet:ip1	N'attendez pas!
+s	_sheet:ip1	Ne parle pas!
+s	_sheet:ip1	Ne touche pas!
 s	_sheet:ip1	Parle plus fort, s'il te plaît !
+s	_sheet:ip1	Partons!
+s	_sheet:ip1	attendons!
+s	_sheet:ip1	attends!
+s	_sheet:ip1	dansons!
+s	_sheet:ip1	finis!
+s	_sheet:ip1	finissez!
+s	_sheet:ip1	prenez!
+s	_sheet:ip1	regarde!
+s	_sheet:ip1	va!
+s	_sheet:ip1	viens!
+s	_sheet:ip1	écoute!
+s	_sheet:ip2	N'aie pas peur!
 s	_sheet:ip2	N'ayez pas peur !
+s	_sheet:ip2	Sois gentil!
 s	_sheet:ip2	Sois patient !
+s	_sheet:ip2	Sois patient!
+s	_sheet:ip2	Sois sage!
+s	_sheet:ip2	Soyez prudents!
 s	_sheet:ip2	Veuillez patienter.
+s	_sheet:ip2	ayez!
+s	_sheet:ip2	ayons!
+s	_sheet:ip2	sois!
+s	_sheet:ip2	soyez!
+s	_sheet:ip2	soyons!
+s	_sheet:ip2	veuillez!
 s	_sheet:ip3	Asseyez-vous, s'il vous plaît.
+s	_sheet:ip3	Assieds-toi!
+s	_sheet:ip3	Dépêche-toi!
 s	_sheet:ip3	Dépêche-toi, on est en retard !
+s	_sheet:ip3	Lève-toi!
+s	_sheet:ip3	Ne t'habille pas!
 s	_sheet:ip3	Ne t'inquiète pas !
+s	_sheet:ip3	Ne te couche pas tard!
+s	_sheet:ip3	Ne te lève pas!
+s	_sheet:ip3	Ne vous inquiétez pas!
+s	_sheet:ip3	asseyez-vous!
+s	_sheet:ip3	dépêchons-nous!
+s	_sheet:ip3	levez-vous!
+s	_sheet:ip3	lève-toi!
+s	_sheet:ip3	repose-toi!
+s	_sheet:pc1	Il a mangé une pizza.
+s	_sheet:pc1	Ils n'ont pas fini.
 s	_sheet:pc1	Ils ont vendu leur voiture.
 s	_sheet:pc1	J'ai mangé des tacos hier.
+s	_sheet:pc1	J'ai parlé avec lui.
+s	_sheet:pc1	Je n'ai pas mangé.
+s	_sheet:pc1	Je n'ai rien vu.
+s	_sheet:pc1	Nous avons acheté du pain.
+s	_sheet:pc1	Nous avons dansé toute la nuit.
 s	_sheet:pc1	Tu as fini ?
+w	_sheet:pc1	accroché
+w	_sheet:pc1	acheté
+w	_sheet:pc1	aidé
+w	_sheet:pc1	aimé
+w	_sheet:pc1	allumé
+w	_sheet:pc1	appelé
+w	_sheet:pc1	apporté
+w	_sheet:pc1	arrêté
+w	_sheet:pc1	brillé
+w	_sheet:pc1	cherché
+w	_sheet:pc1	coché
+w	_sheet:pc1	commandé
+w	_sheet:pc1	commencé
+w	_sheet:pc1	coûté
+w	_sheet:pc1	cuisiné
+w	_sheet:pc1	dansé
+w	_sheet:pc1	demandé
+w	_sheet:pc1	donné
+w	_sheet:pc1	duré
+w	_sheet:pc1	déménagé
+w	_sheet:pc1	envoyé
+w	_sheet:pc1	expliqué
+w	_sheet:pc1	fumé
+w	_sheet:pc1	félicité
+w	_sheet:pc1	fêté
+w	_sheet:pc1	gagné
+w	_sheet:pc1	habité
+w	_sheet:pc1	imprimé
+w	_sheet:pc1	invité
+w	_sheet:pc1	joué
+w	_sheet:pc1	lavé
+w	_sheet:pc1	loué
+w	_sheet:pc1	mangé
+w	_sheet:pc1	manqué
+w	_sheet:pc1	montré
+w	_sheet:pc1	nagé
+w	_sheet:pc1	parlé
+w	_sheet:pc1	payé
+w	_sheet:pc1	pensé
+w	_sheet:pc1	placé
+w	_sheet:pc1	posé
+w	_sheet:pc1	pédalé
+w	_sheet:pc1	raconté
+w	_sheet:pc1	recommandé
+w	_sheet:pc1	rempli
+w	_sheet:pc1	récupéré
+w	_sheet:pc1	réparé
+w	_sheet:pc1	répété
+w	_sheet:pc1	signifié
+w	_sheet:pc1	signé
+w	_sheet:pc1	séjourné
+w	_sheet:pc1	travaillé
+w	_sheet:pc1	trouvé
+w	_sheet:pc1	téléphoné
+w	_sheet:pc1	utilisé
+w	_sheet:pc1	visité
+w	_sheet:pc1	voyagé
+w	_sheet:pc1	écouté
+w	_sheet:pc1	épelé
+w	_sheet:pc1	étudié
 s	_sheet:pc2	J'ai pris le métro.
+s	_sheet:pc2	J'ai été malade.
+s	_sheet:pc2	Nous avons été à Paris.
 s	_sheet:pc2	Qu'est-ce que vous avez fait ce week-end ?
 s	_sheet:pc2	Tu as vu mes clés ?
+w	_sheet:pc2	appartenu
+s	_sheet:pc3	Il est tombé.
+s	_sheet:pc3	Ils sont restés à la maison.
 s	_sheet:pc3	Mes grands-parents sont nés à Puebla.
 s	_sheet:pc3	Nous sommes allés à la plage.
+s	_sheet:pc3	ai couru
+s	_sheet:pc3	suis arrivé
 s	_sheet:pc4	Elle s'est habillée vite.
+s	_sheet:pc4	Il s'est douché.
+s	_sheet:pc4	Ils ne se sont pas amusés.
+s	_sheet:pc4	Je me suis levé.
 s	_sheet:pc4	Je me suis réveillé tard.
+s	_sheet:pc4	Je ne me suis pas levé.
+s	_sheet:pc4	Je ne me suis pas réveillé.
 s	_sheet:pc4	Nous nous sommes bien amusés !
+s	_sheet:pc4	Nous nous sommes dépêchés.
+s	_sheet:pc4	nous sommes promenés
 s	_sheet:pq1	Elle était partie avant midi.
 s	_sheet:pq1	J'avais déjà mangé.
 s	_sheet:pq1	Nous ne l'avions jamais vu.
+s	_sheet:pq1	Nous nous étions perdus.
+s	_sheet:pq2	Elle a lu le livre que je lui avais donné.
+s	_sheet:pq2	Elle avait déjà fini.
+s	_sheet:pq2	Il avait oublié ses clés.
+s	_sheet:pq2	Il ne savait pas que tu étais arrivé.
 s	_sheet:pq2	Il était fatigué parce qu'il avait mal dormi.
+s	_sheet:pq2	Ils avaient déjà mangé.
+s	_sheet:pq2	J'avais faim parce que je n'avais pas pris de petit-déjeuner.
+s	_sheet:pq2	Je me suis levé, puis je me suis douché.
 s	_sheet:pq2	Je n'avais jamais vu la mer.
+s	_sheet:pq2	Je n'avais pas encore fini.
+s	_sheet:pq2	Je suis rentré et j'ai mangé.
 s	_sheet:pq2	Quand je suis arrivé, le film avait commencé.
+s	_sheet:pq2	Quand je suis arrivé, le train était déjà parti.
 s	_sheet:pr1	Ils travaillent le samedi.
+s	_sheet:pr1	J'habite à Guadalajara.
+s	_sheet:pr1	J'étudie le français.
 s	_sheet:pr1	Vous habitez où ?
+s	_sheet:pr1	ils jouent au foot
+s	_sheet:pr1	nous chantons
 s	_sheet:pr2	Je m'appelle Sofía.
 s	_sheet:pr2	Nous mangeons à deux heures.
 s	_sheet:pr2	Tu répètes, s'il te plaît ?
+s	_sheet:pr2	il espère
+s	_sheet:pr2	ils nettoient
+s	_sheet:pr2	nous essayons
+s	_sheet:pr3	Ils ont un chien.
+s	_sheet:pr3	Ils sont à la maison.
+s	_sheet:pr3	J'ai 25 ans.
+s	_sheet:pr3	J'ai faim.
 s	_sheet:pr3	Je suis mexicaine.
+s	_sheet:pr3	Nous avons froid.
 s	_sheet:pr3	Nous sommes fatigués.
 s	_sheet:pr3	Tu as quel âge ?
 s	_sheet:pr4	Ils prennent le bus.
 s	_sheet:pr4	On va au cinéma ce soir ?
 s	_sheet:pr5	Je finis à six heures.
 s	_sheet:pr5	Les enfants dorment.
+s	_sheet:pr5	il souffre
+s	_sheet:pr5	ils choisissent
+s	_sheet:pr5	nous sortons
+s	_sheet:pr5	vous sortez
 s	_sheet:pr6	Il vend des fruits au marché.
 s	_sheet:pr6	Vous répondez vite !
+s	_sheet:pr6	elle attend
+s	_sheet:pr6	perd
+s	_sheet:pr7	Est-ce que tu peux venir?
+s	_sheet:pr7	Je dois travailler aujourd'hui.
+s	_sheet:pr7	Je ne sais pas où il est.
+s	_sheet:pr7	Je peux entrer?
 s	_sheet:pr7	Je peux t'aider ?
+s	_sheet:pr7	Je sais nager.
+s	_sheet:pr7	Je veux manger.
 s	_sheet:pr7	Nous devons partir.
+s	_sheet:pr8	Il ne se couche pas tard.
 s	_sheet:pr8	Je me lève à sept heures.
+s	_sheet:pr8	Je ne me lève pas tôt.
+s	_sheet:pr8	Nous ne nous dépêchons pas.
 s	_sheet:pr8	Nous nous promenons au parc.
+s	_sheet:pr8	elle s'occupe de son fils
+s	_sheet:pr8	nous promenons
+s	_sheet:pr8	nous reposons
+s	_sheet:pv1	Ici, on parle français.
+s	_sheet:pv1	La porte est fermée.
 s	_sheet:pv1	La salle est décorée pour la fête.
+s	_sheet:pv1	Les lettres sont écrites
+s	_sheet:pv1	Les étudiants sont invités.
+s	_sheet:pv1	On vend des maisons.
 s	_sheet:pv2	La lettre a été envoyée hier.
+s	_sheet:pv2	La maison sera vendue
+s	_sheet:pv2	La ville était protégée par des murs.
+s	_sheet:pv2	Le pont a été construit.
+s	_sheet:pv2	Les règles étaient respectées.
 s	_sheet:pv2	Les résultats seront publiés demain.
 s	_sheet:pv3	Ce tableau a été peint par Frida Kahlo.
 s	_sheet:pv3	Elle est aimée de tous.
+s	_sheet:pv3	Ici, on parle espagnol.
+s	_sheet:pv3	Il a été peint par Diego Rivera.
+s	_sheet:pv3	La table est couverte de livres.
+s	_sheet:pv3	Le livre a été écrit par Victor Hugo.
+s	_sheet:pv3	Le village est entouré de montagnes.
+s	_sheet:pv3	On a frappé à la porte.
+s	_sheet:pv3	On cherche un serveur.
 s	_sheet:pv3	On m'a volé mon portefeuille.
+s	_sheet:pv3	On m'a volé mon vélo.
 s	_sheet:sj1	Il faut que nous partions.
 s	_sheet:sj1	Il faut que tu finisses tes devoirs.
 s	_sheet:sj1	Je veux que vous veniez.
+s	_sheet:sj2	Il est important qu'il ait de la patience.
 s	_sheet:sj2	Il faut qu'on y aille.
+s	_sheet:sj2	Je veux que tu aies raison.
 s	_sheet:sj2	Je veux que tu fasses attention.
+s	_sheet:sj3	Avant que tu partes…
+s	_sheet:sj3	Bien que je sois fatigué, je vais sortir.
 s	_sheet:sj3	Il faut que tu viennes.
+s	_sheet:sj3	J'ai peur qu'il pleuve.
+s	_sheet:sj3	J'aimerais y aller.
+s	_sheet:sj3	J'espère qu'il va bien.
+s	_sheet:sj3	J'espère que tu viendras.
+s	_sheet:sj3	Je doute qu'il ait raison.
+s	_sheet:sj3	Je suis content que tu sois là.
 s	_sheet:sj3	Je suis contente que vous soyez là.
 s	_sheet:sj3	Je t'explique pour que tu comprennes.
+s	_sheet:sj3	Je te le dis pour que tu le saches.
+s	_sheet:sj3	Je veux partir.
+s	_sheet:sj3	Je veux que tu partes.
+s	_sheet:sj3	Je veux que vous partiez.
 w	_v:accrocher	accroche !
 w	_v:accrocher	accrochez !
 w	_v:accrocher	accrochons !

@@ -1,0 +1,354 @@
+// The French course in the real app (Chromium; serve the repo root on :8765,
+// as for tools/course/t-course.mjs). Run through `node tools/course/t-course.mjs --lang fr`.
+//
+//   • progress intact: the French test profile loads with every word record,
+//     verb sheet and tense exactly as saved; the course adds nothing until a
+//     lesson is learned (its rules live under their own key, cx_…)
+//   • Today: the pilot (ne … pas · pas de) — the test-out (missed) → the
+//     sheet → its drill; a miss names its rule in Spanish (title, why, the
+//     sheet a tap away) and comes back once at the end; the lesson done, its
+//     rules in review; the count never changes; the next day they come back
+//   • the reports: the usage log's course line, the learning log's course
+//     misses; S.course and S.writing saved under gv5_fr and in a backup
+//   • the screens in Spanish, on a phone and a desktop with nothing cut off:
+//     📖 Curso, a lesson, the sheet, every drill set of the pilot right and
+//     wrong, 📚 Por tema and its theme, ✍️ (coming), no exam row
+import { openApp } from "../verb-track/browser.mjs";
+
+let fails = 0;
+const say = (r, tag) => { console.log(`== ${tag}`); r.log.forEach(l => console.log(l)); r.fails.forEach(l => console.log(l)); fails += r.fails.length; };
+
+// English the French screens must not show (the course's own words, in Spanish now)
+const ENGLISH = /\b(Lesson|Lessons|Drill it|Drills|right first time|Coming soon|Course|Answer|You wrote|Check|Next|Sheet|Practise|Practice|Rules|Start|Continue|By chapter|Chapter)\b/;
+
+const HELP = () => {
+  window.mistakeHeld = () => false;
+  if (typeof cxJournalSave === "function") { const d = addDays(studyToday(), -1); S.writing = { [d.slice(0, 4)]: [{ id: "t0", d, p: "w.me", t: "Je m'appelle Test et j'habite à Mexico.", w: 8 }] }; }
+  window.__log = [], window.__fails = [];
+  window.ok = (c, m) => { (c ? __log : __fails).push((c ? "✓ " : "✗ ") + m); };
+  // a wrong French answer: the typical slips of the pilot
+  window.cxWrong = a => {
+    let w = a;
+    if (/\bpas de\b/.test(w)) w = w.replace(/\bpas de\b/, "pas un");
+    else if (/\bpas d'/.test(w)) w = w.replace(/\bpas d'/, "pas un ");
+    else if (/\bne pas\b/.test(w)) w = w.replace(/\bne pas\b/, "pas");
+    else if (/\bpas\b/.test(w)) w = w.replace(/\bpas ?/, "");
+    return w === a || !w.trim() ? "C'est faux" : w;
+  };
+  window.cxAnswerCur = right => {
+    const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
+    if (k === "pick" || k === "respond") {
+      const opts = item.o || set.o, want = right ? item.a[0] : opts.find(o => o !== item.a[0]);
+      return cxPick(opts.indexOf(want));
+    }
+    if (k === "write" || k === "open") { document.getElementById("cx-text").value = "Je n'ai pas de voiture et je ne fume pas."; return cxCheckCur(); }
+    if (k === "order") { cur.picked = cur.bank.map((b, bi) => [b.i, bi]).sort((x, y) => x[0] - y[0]).map(x => x[1]); if (!right) cur.picked.reverse(); return cxCheckCur(); }
+    if (cur.mode === "place") {
+      const pl = cxPlace(item, set);
+      cur.at = right ? pl.slots[0] : [...Array(pl.words.length + 1).keys()].find(a => !cxCheck(item, cxPlaceText(pl, a), cxSection(set.sec)).ok);
+      return cxCheckCur();
+    }
+    if (cur.mode === "tiles") {
+      if (right) { const words = cxTiles(set, item).tiles; const used = new Set(); cur.picked = words.map(w => { const bi = cur.bank.findIndex((t, i) => t.w === w && !used.has(i)); used.add(bi); return bi; }); }
+      else { const w0 = cxTiles(set, item).tiles[0]; cur.picked = [cur.bank.findIndex(t => t.w === w0)]; }
+      return cxCheckCur();
+    }
+    const inp = document.getElementById("cx-input");
+    inp.value = right ? item.a[0] : cxWrong(item.a[0]);
+    cxCheckCur();
+    if (!r.answered) { inp.value = "C'est faux"; cxCheckCur(); }
+  };
+  window.gsAnswerCur = right => {
+    const g = _gs, cur = g.quiz.list[g.quiz.i], Q = cur.q;
+    if (Q.k === "type") { document.getElementById("gs-input").value = right ? Q.a[0] : "xyz"; gsQuizCheck(); }
+    else if (Q.k === "order") { cur.picked = Q.a.map((_, i) => i); if (!right) cur.picked.reverse(); gsQuizCheck(); }
+    else gsQuizPick(right ? Q.a : (Q.a + 1) % Q.o.length);
+  };
+  window.wordsSnap = () => JSON.stringify(Object.keys(S.words).filter(k => !/^cx_/.test(k)).sort().map(k => [k, S.words[k].st, S.words[k].dueAt, S.words[k].correct, S.words[k].wrong]));
+};
+
+// ── 1 · progress intact, Today with the pilot ──
+{
+  const { browser, page, errors } = await openApp({ app: "fr", course: true });
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem(APP_CONFIG.storageKey)));
+  await page.evaluate(HELP);
+  const r = await page.evaluate(([saved, EN]) => {
+    const ENGLISH = new RegExp(EN);
+    ok(APP_CONFIG.storageKey === "gv5_fr" && CX_FR === true, `the French app, its own key (${APP_CONFIG.storageKey})`);
+    const keys = Object.keys(saved.words);
+    const same = keys.every(k => S.words[k] && S.words[k].st === saved.words[k].st && S.words[k].dueAt === saved.words[k].dueAt && S.words[k].correct === saved.words[k].correct && S.words[k].wrong === saved.words[k].wrong);
+    ok(same, `every saved word record loads with its stage, due date and counts (${keys.length})`);
+    ok(JSON.stringify(saved.verb ? [saved.verb.sh, saved.verb.tu] : null) === JSON.stringify(saved.verb ? [S.verb.sh, S.verb.tu] : null), "verb sheets and tenses load as saved");
+    ok(!Object.keys(S.words).some(k => /^cx_/.test(k)), "the course adds no review items until a lesson is learned");
+    ok(S.course && S.course.v === 1 && Object.keys(S.course.sec).length === 0, "S.course starts empty");
+    const verb0 = JSON.stringify([S.verb.sh, S.verb.tu]);
+    const before = wordsSnap();
+    const parts = cxTodayParts().map(p => p.part);
+    ok(parts.join() === "testout,sheet,drill", `today's course parts: ${parts}`);
+    const L = cxClockLesson(), sh0 = L.sheets[0];
+    renderHome();
+    const line0 = ((document.querySelector(".cx-today") || {}).innerText || "").replace(/\s+/g, " ");
+    ok(line0.length > 0 && !ENGLISH.test(line0) && /ne … pas|lecci/i.test(line0), `Today's grammar line, in Spanish («${line0}»)`);
+    const jl = (renderJourney(), document.getElementById("main-screen").innerText);
+    ok(/Curso|lecci/i.test(jl) && !/\bCourse\b/.test(jl), `the Journey: its course line in Spanish («${(jl.match(/.*(Curso|lecci).*/i) || [""])[0].slice(0, 90)}»)`);
+    backToMenu();
+    ok(L.id === "s0.neg" && sh0 === "cxf.neg1", `the clock gives the pilot first (${L.id} · ${sh0})`);
+    startPathSession("long", { noBonus: true });
+    const s = pathSession, cnt = () => (document.getElementById("p-count") || {}).textContent;
+    const cx = s.items.filter(x => x.t === "cx");
+    ok(cx.length === 3, `3 course cards in Today (${cx.map(x => x.part + ":" + x.qn)})`);
+    const total0 = +cnt().split("/")[1];
+    let guard = 0, totals = new Set([total0]), last = 0, mono = true;
+    const tick = () => { const c = cnt(); totals.add(+c.split("/")[1]); const pos = +c.split("/")[0]; if (pos < last) mono = false; last = pos; return c; };
+    let toMissed = 0, ruleBox = "", ruleTitle = "", peeked = false, drillMissSeen = false, reaskSeen = false, cardEnglish = "";
+    while (pathSession && s.cur && guard++ < 600) {
+      const it = s.cur;
+      if (it.t === "repairOffer" || s.repairPhase) break;
+      if (it.t === "cx") {
+        if (it.part === "sheet") {
+          ok(_gs && _gs.mode === "path" && _gs.sh.cx, "the sheet opens in the viewer, in Today");
+          const steps = [];
+          while (_gs.step < _gs.steps.length) { steps.push(document.getElementById("main-screen").innerText); gsGo(1); }
+          const shText = steps.join("\n");
+          ok(/ne … pas|ne\b.*\bpas\b/.test(shText) && /verbo/.test(shText), "the sheet speaks Spanish about French (verbo, ne … pas)");
+          ok(!ENGLISH.test(shText), `the sheet's steps: no English (${(shText.match(ENGLISH) || [""])[0]})`);
+          ok(!/\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b/.test(shText), "the sheet's steps: no English dates");
+          while (!_gs.quiz.done) { tick(); gsAnswerCur(true); gsQuizNext(); }
+          ok(cxSheetPassed(sh0), "sheet passed in Today");
+          ok(cxSheet(sh0).rid.every(rr => S.words["cx_" + rr] && S.words["cx_" + rr].st === 1 && S.words["cx_" + rr].lrn), `its ${cxSheet(sh0).rid.length} rules are introduced (stage 1)`);
+          gsQuizFinish(); continue;
+        }
+        if (!_cx) { pathNext(); continue; }
+        const kind = _cx.opts.kind;
+        let k = 0;
+        while (!_cx.done) {
+          tick();
+          const cur = _cx.list[_cx.i];
+          if (!cur.first) reaskSeen = true;
+          const card = document.getElementById("cx-run").innerText;
+          if (ENGLISH.test(card) && !cardEnglish) cardEnglish = card.match(ENGLISH)[0] + " in «" + card.replace(/\s+/g, " ").slice(0, 80) + "»";
+          // (the placeholder is an attribute: innerText never shows it)
+          document.querySelectorAll("#cx-run [placeholder]").forEach(el => { if (/\b(the|type|your|word|sentence|answer|German|missing)\b/i.test(el.placeholder) && !cardEnglish) cardEnglish = "placeholder «" + el.placeholder + "»"; });
+          // test-out: miss two (it fails) · drill: miss a typed one once
+          const typed = !["pick", "respond", "write", "open", "order"].includes(cxItemKind(cxSet(cur.set), cur.item)) && cur.mode !== "tiles" && cur.mode !== "place";
+          const right = kind === "testout" ? !(cur.first && k < 2) : !(cur.first && typed && !drillMissSeen && k >= 2);
+          cxAnswerCur(right);
+          if (!right && kind === "testout") toMissed++;
+          if (!right && kind === "drill" && cur.first) {
+            const fb = document.getElementById("cx-fb");
+            ruleBox = fb ? fb.innerText : "";
+            const rid = (cur.item.r || [])[0];
+            ruleTitle = rid ? cxRule(rid).title : "";
+            drillMissSeen = /✗/.test(ruleBox) && /📏/.test(ruleBox) && !!fb.querySelector(".cx-why") && !!fb.querySelector(".cx-miss-ans");
+            const btn = fb && fb.querySelector(".cx-see");
+            if (btn) { btn.click(); peeked = !!document.getElementById("gs-peek") && _gs && _gs.mode === "peek" && _gs.sh.cx; gsPeekClose(); }
+          }
+          k++;
+          cxNext();
+        }
+        if (kind === "testout") ok(!cxSecDone(L.id) && S.course.sec[L.id].to < 100, `test-out with 2 misses: not passed (${S.course.sec[L.id].to}%) → the sheet is next`);
+        if (kind === "drill") ok(cxSecDone(L.id), "after its drill the lesson is done");
+        cxFinish(); continue;
+      }
+      tick();
+      if (it.t === "learn") { pathNext(); continue; }
+      if (it.t === "bonus") { pathBonus(false); continue; }
+      pathNext();
+    }
+    ok(toMissed === 2, "the test-out was missed twice");
+    ok(drillMissSeen, `a drill miss, one card: the answer, what you wrote, why, the rule — «${ruleBox.replace(/\n+/g, " · ").slice(0, 200)}»`);
+    const ruleShown = ruleBox.replace(/\s+/g, " ");
+    ok(!!ruleTitle && ruleShown.includes(ruleTitle.replace(/\*+/g, "")) && !ENGLISH.test(ruleShown), `the miss names its rule in Spanish («${ruleTitle}»), no English on the card`);
+    ok(peeked, "📏 the rule's name opens the course sheet over the exercise");
+    ok(reaskSeen, "the missed item came back once at the end");
+    ok(!cardEnglish, `the runner's cards: no English (${cardEnglish})`);
+    ok(totals.size === 1, `counter total never changed (${[...totals]})`);
+    ok(mono, "counter only moves forward");
+    ok(JSON.stringify([S.verb.sh, S.verb.tu]) === verb0, "verb sheets and tenses unchanged");
+    const b = JSON.parse(before), a = new Map(JSON.parse(wordsSnap()).map(x => [x[0], x]));
+    ok(b.every(x => a.has(x[0]) && (a.get(x[0])[1] || 0) >= (x[1] || 0) && a.get(x[0])[3] === x[3] && a.get(x[0])[4] === x[4]), `no word record lost or lowered by the course's cards (${b.length})`);
+    // ── the reports ──
+    const rep = buildUsageReport(), ll = buildLearningReport();
+    ok(/Course: 1 section\(s\) done/.test(rep) && rep.includes(L.title), `the usage report has the course line (${(rep.match(/Course:.*/) || [""])[0].slice(0, 90)})`);
+    ok(/## GRAMMAR COURSE/.test(ll) && ll.includes(cxRule(L.rules[0]).title) && /grammar course: broke a rule/.test(ll), "the learning log has the course, its rules (in Spanish) and the course misses");
+    // ── saved under gv5_fr, and in a backup ──
+    saveState(); saveLocalOnly();
+    const st = JSON.parse(localStorage.getItem("gv5_fr"));
+    ok(st.course && st.course.sec && st.course.sec[L.id] && st.writing && Object.keys(st.writing).length > 0, "S.course and S.writing are saved under gv5_fr");
+    ok(Object.keys(st.words).some(k => /^cx_neg\./.test(k)), "the pilot's rules are saved as review items (cx_neg.…)");
+    ok(!localStorage.getItem("gv5") || !(JSON.parse(localStorage.getItem("gv5")).course || { sec: {} }).sec[L.id], "nothing written to the German key");
+    // ── the Today line, the Journey ──
+    backToMenu(); renderHome();
+    const line = (document.querySelector(".cx-today") || {}).innerText || "";
+    ok(!/\b0 (rules?|reglas?)\b/.test(line) && !ENGLISH.test(line), `the Today line, in Spanish («${line.replace(/\s+/g, " ")}»)`);
+    renderJourney();
+    const jt = document.getElementById("main-screen").innerText;
+    ok(!!document.querySelector(".jl-cx, .jf-cx, .cx-jl") || /lecci[oó]n|gramática/i.test(jt), "the Journey shows the course");
+    // ── a second session today: nothing new ──
+    const parts2 = cxTodayParts().map(p => p.part);
+    ok(!parts2.includes("sheet") && !parts2.includes("drill") && !parts2.includes("testout"), `a second session today: no new lesson (${parts2})`);
+    // ── the next day ──
+    Object.keys(CX.rules).forEach(r => { const ws = S.words["cx_" + r]; if (ws && ws.dueAt && ws.dueAt < Date.now() + 864e5 * 1.5) ws.dueAt = Date.now() - 1000; });
+    S.course.day = "2000-01-01"; cxRollDay();
+    const d = cxDueRules(), parts3 = cxTodayParts();
+    ok(d.fix.length + d.due.length > 0 && parts3.some(p => p.part === "warm" || p.part === "review"), `the next day its rules come back (${parts3.map(p => p.part + ":" + (p.rules || []).length)})`);
+    return { log: __log, fails: __fails };
+  }, [saved, ENGLISH.source]);
+  say(r, "Today: progress intact, the pilot test-out → sheet → drill");
+  if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
+  // a backup carries the course
+  const bk = await page.evaluate(() => {
+    saveLocalOnly();
+    const fn = "buildBackup", b = buildBackup(), st = JSON.parse(b.data.gv5_fr || "{}");
+    return { fn, has: !!(st.course && st.course.sec && st.course.sec["s0.neg"] && st.writing && Object.keys(st.writing).length) };
+  });
+  say({ log: bk.has ? [`✓ a backup (${bk.fn}) carries S.course and S.writing`] : [], fails: bk.has ? [] : [`✗ a backup (${bk.fn}) carries S.course and S.writing`] }, "backup");
+  await browser.close();
+}
+
+// ── 2 · a test-out passed ──
+{
+  const { browser, page, errors } = await openApp({ app: "fr", course: true });
+  await page.evaluate(HELP);
+  const r = await page.evaluate(() => {
+    startPathSession("long", { noBonus: true });
+    const s = pathSession, L = cxClockLesson();
+    let guard = 0;
+    while (pathSession && s.cur && guard++ < 600) {
+      const it = s.cur;
+      if (it.t === "repairOffer" || s.repairPhase) break;
+      if (it.t === "cx") {
+        if (it.part === "sheet") { ok(false, "the sheet came though the test-out passed"); while (_gs.step < _gs.steps.length) gsGo(1); while (!_gs.quiz.done) { gsAnswerCur(true); gsQuizNext(); } gsQuizFinish(); continue; }
+        if (!_cx) { pathNext(); continue; }
+        while (!_cx.done) { cxAnswerCur(true); cxNext(); }
+        cxFinish(); continue;
+      }
+      if (it.t === "bonus") { pathBonus(false); continue; }
+      pathNext();
+    }
+    ok(cxSecDone(L.id) && S.course.sec[L.id].to === 100, `the test-out passed: the lesson is done (${JSON.stringify(S.course.sec[L.id])})`);
+    ok(L.rules.every(r => S.words["cx_" + r] && S.words["cx_" + r].st === 3), "its rules in light review (stage 3)");
+    return { log: __log, fails: __fails };
+  });
+  say(r, "a test-out passed");
+  if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
+  await browser.close();
+}
+
+// ── 3 · the screens in Spanish (phone + desktop) ──
+for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
+  const { browser, page, errors } = await openApp({ app: "fr", course: true, width: w, height: h });
+  await page.evaluate(HELP);
+  const noOverflow = async name => {
+    const o = await page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll("#main-screen *")].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.right > W + 1; }).map(e => e.className || e.tagName).slice(0, 3); });
+    await page.evaluate(([n, o]) => ok(!o.length, `${n}: nothing sticks out (${o})`), [`${tag} ${name}`, o]);
+  };
+  const spanish = async name => {
+    await page.evaluate(([n, EN]) => { const t = document.getElementById("main-screen").innerText, m = t.match(new RegExp(EN)); ok(!m, `${n}: in Spanish${m ? ` — «${m[0]}» in «${t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}»` : ""}`); }, [`${tag} ${name}`, ENGLISH.source]);
+  };
+  await page.evaluate(() => {
+    const menu = settingsMenuHtml().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    ok(/📖 Curso/.test(menu) && !/🎓/.test(menu), `☰: 📖 Curso, no exam row (${(menu.match(/📖[^›]*/) || [""])[0]})`);
+    renderCourse();
+  });
+  await noOverflow("Curso"); await spanish("Curso");
+  await page.evaluate(() => {
+    const t = document.getElementById("main-screen").innerText;
+    ok(/Lo básico/.test(t) && /Construir oraciones/.test(t) && /Después del B1/.test(t), "📖 Curso: the five parts, in Spanish");
+    ok(!/🎓|DELF|simulacro/i.test(t), "no exam on the Course screen (until Session 11)");
+    document.querySelector("#cx-part-0 .gr-unit").click();
+    ok(/Negación|ne … pas/.test(document.getElementById("cx-part-0").innerText), "Lo básico opens in place: the pilot is in it");
+    ok(document.querySelectorAll(".cx-sec.coming").length > 0 && !document.querySelector("button.cx-sec.coming"), "lessons not built yet: quiet rows");
+    renderCourseSection("s0.neg");
+  });
+  await noOverflow("lesson"); await spanish("lesson");
+  await page.evaluate(() => { renderCourseSection("s0.art"); });
+  await noOverflow("a coming lesson"); await spanish("a coming lesson");
+  await page.evaluate(() => { renderCourseSheet("cxf.neg1"); });
+  await noOverflow("the sheet");
+  await page.evaluate(() => { let k = 0; while (_gs.step < _gs.steps.length && k++ < 12) gsGo(1); });
+  await noOverflow("the sheet's quiz");
+  await page.evaluate(() => {
+    while (!_gs.quiz.done) { gsAnswerCur(true); gsQuizNext(); }
+    ok(cxSheetPassed("cxf.neg1"), "the sheet passed in ☰ › Curso");
+    renderDrills();
+  });
+  await noOverflow("Drills"); await spanish("Drills");
+  // every drill set of the pilot through the runner, right then wrong
+  await page.evaluate(EN => {
+    const ENGLISH = new RegExp(EN), seen = new Set(), english = [];
+    CX.sections.filter(s => s.built).forEach(sec => sec.sets.forEach(id => {
+      renderCourseDrill(sec.id, id);
+      let k = 0;
+      while (!_cx.done && k < 40) {
+        const cur = _cx.list[_cx.i];
+        seen.add(cxItemKind(cxSet(cur.set), cur.item) + ":" + cur.mode);
+        const html = document.getElementById("cx-run").innerHTML, txt = document.getElementById("cx-run").innerText;
+        if (/undefined|NaN|\[object/.test(html)) ok(false, `${id}: broken text in the card`);
+        if (ENGLISH.test(txt)) english.push(`${id}: «${txt.match(ENGLISH)[0]}»`);
+        cxAnswerCur(k % 3 !== 1);
+        const fb = (document.getElementById("cx-fb") || {}).innerText || "";
+        if (ENGLISH.test(fb)) english.push(`${id} feedback: «${fb.match(ENGLISH)[0]}» in «${fb.replace(/\s+/g, " ").slice(0, 80)}»`);
+        cxNext(); k++;
+      }
+      const end = document.getElementById("cx-run").innerText;
+      ok(_cx.done, `${id}: runs to its result`);
+      if (ENGLISH.test(end)) english.push(`${id} result: «${end.match(ENGLISH)[0]}»`);
+    }));
+    ok(!english.length, `the pilot's drills in Spanish (${english.slice(0, 4).join(" · ")})`);
+    ok(["pick:typed", "type:typed", "transform:tiles", "answer:typed", "translate:typed", "write:typed"].every(k => seen.has(k)), `formats met: ${[...seen].sort()}`);
+    renderCourseDrill(null, null, "weak"); ok(_cx.list.length > 0, `weak rules drill: ${_cx.list.length} items`);
+    renderCourseDrill(null, null, "mixed"); ok(_cx.list.length > 0, `mixed drill: ${_cx.list.length} items`);
+    cxClose();
+  }, ENGLISH.source);
+  await noOverflow("runner");
+  // a spoken "j'ai pas de" is right, with a note; a missing apostrophe a soft slip
+  await page.evaluate(() => {
+    renderCourseDrill("s0.neg", "f5.3");
+    const cur = _cx.list[_cx.i], a = cur.item.a[0];
+    if (cur.mode === "tiles") { cur.mode = "typed"; cxRender(); }
+    const spoken = a.replace(/\bne /, "").replace(/\bn'/, "");
+    document.getElementById("cx-input").value = spoken; cxCheckCur();
+    const fb = document.getElementById("cx-fb").innerText;
+    ok(spoken === a || (_cx.answered && cur.ok !== false && /por escrito lleva «ne»/.test(fb)), `spoken French without ne («${spoken}»): right, with the note (${fb.replace(/\s+/g, " ").slice(0, 100)})`);
+    cxClose();
+  });
+  await page.evaluate(() => { renderCourseBook(); });
+  await noOverflow("Por tema"); await spanish("Por tema");
+  await page.evaluate(() => {
+    const t = document.getElementById("main-screen").innerText;
+    ok(/Negación/.test(t) && /Artículos/.test(t) && !/Übung|mirrored|generated|planned|exercises/.test(t), "📚 Por tema: the themes and their lessons, no build labels");
+    renderCourseChapter("t5");
+    const exs = [...document.querySelectorAll(".cx-ex .gr-stt")].map(b => b.innerText.split(" · ")[0]);
+    ok(exs.length >= 6 && exs.every(x => /^5\.\d+$/.test(x)), `tema 5: its built exercises (${exs})`);
+    const b = [...document.querySelectorAll(".cx-ex")][0];
+    if (b) { b.click(); ok(_cx && _cx.list.length > 0, "an exercise runs on its own"); cxClose(); }
+  });
+  await noOverflow("tema 5"); await spanish("tema 5");
+  await page.evaluate(() => {
+    showScreen("writing");
+    const t = document.getElementById("main-screen").innerText;
+    ok(t.trim().length > 0 && !/undefined|NaN/.test(t), `✍️ the writing screen opens (${t.replace(/\s+/g, " ").slice(0, 80)})`);
+  });
+  const r = await page.evaluate(() => ({ log: __log, fails: __fails }));
+  say(r, `screens · ${tag}`);
+  if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
+  await browser.close();
+}
+
+// ── 4 · the German app: nothing of the French course ──
+{
+  const { browser, page, errors } = await openApp({ course: true });
+  const r = await page.evaluate(() => {
+    const log = [], f = [];
+    const ok = (c, m) => (c ? log : f).push((c ? "✓ " : "✗ ") + m);
+    ok(typeof CXF === "undefined" && !CX_FR, "no French adapter in the German app");
+    ok(!Object.keys(CX.sheets).some(k => /^cxf\./.test(k)), "none of the French sheets");
+    return { log, fails: f };
+  });
+  say(r, "German app");
+  if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
+  await browser.close();
+}
+console.log(fails ? `t-course --lang fr: ${fails} FAILED` : "t-course --lang fr: all passed");
+process.exit(fails ? 1 : 0);

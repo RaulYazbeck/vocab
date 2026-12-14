@@ -31,6 +31,8 @@
 //
 // Serve the repo root (python3 -m http.server 8765), run `npm install`
 // once in ../audio/tests (playwright-core), then: node sim-two-devices.mjs [scenario…]
+// APP=fr: the French app (its test profile, its key gv5_fr) — plain and
+// course by default: its course's pilot (ne … pas) and two French texts.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -40,7 +42,8 @@ const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
 import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
 const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
-const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["plain", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
+const APP = process.env.APP === "fr" ? "fr" : "de", KEY = "gv5_" + APP;
+const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : APP === "fr" ? ["plain", "course"] : ["plain", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
 const DAY = 864e5;
 function chrome() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
@@ -68,7 +71,7 @@ const STUB = `(function(){
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
 const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
-const profileSrc = fs.readFileSync(path.join(here, "../verb-track/profile.js"), "utf8");
+const profileSrc = fs.readFileSync(path.join(here, APP === "fr" ? "../verb-track/profile-fr.js" : "../verb-track/profile.js"), "utf8");
 const today10 = new Date(new Date().toDateString()).getTime() + 10 * 3600e3;
 
 async function device(cloud, name) {
@@ -97,8 +100,8 @@ async function open(dev, t, { seed, during, waitLoad = true } = {}) {
   await page.clock.install({ time: t });
   await page.clock.resume();
   page.on("pageerror", e => { fail++; console.log(`  ✗ [${dev.name}] page error`, String(e).slice(0, 200)); });
-  await page.goto(BASE + "/de/index.html");
-  if (seed) { await page.evaluate(seed); await page.goto(BASE + "/de/index.html"); }
+  await page.goto(BASE + `/${APP}/index.html`);
+  if (seed) { await page.evaluate(seed); await page.goto(BASE + `/${APP}/index.html`); }
   if (during) await during(page);
   if (waitLoad) await page.waitForFunction(() => initialLoadComplete && !loadInFlight, null, { timeout: 60000 });
   await page.waitForTimeout(300);
@@ -253,28 +256,31 @@ for (const sc of SCENARIOS) {
     await s.web.ctx.close(); await s.phone.ctx.close();
   } else if (sc === "course") {
     await open(s.web, today10 - DAY + 10800e3);
-    await s.web.page.evaluate(() => {
+    const TX = APP === "fr" ? ["J'habite à Mexico et je ne parle pas allemand.", "Le matin, je ne bois pas de café, je prends le bus."] : ["Ich heiße Raul und wohne in Zürich.", "Am Morgen trinke ich Kaffee und fahre mit dem Tram."];
+    const RX = APP === "fr" ? [/Mexico/, /le bus/] : [/Zürich/, /Tram/];
+    await s.web.page.evaluate(([sh, t]) => {
       cxPartBegin({ part: "testout", sec: "s0.neg" }); cxTestoutResult("s0.neg", 4, 8);
-      cxSheetResult("cx.neg1", 1, true, "path"); cxDrillDone("s0.neg", 10, 12);
-      cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich."); saveState();
-    });
+      cxSheetResult(sh, 1, true, "path"); cxDrillDone("s0.neg", 10, 12);
+      cxJournalSave("w.me", t); saveState();
+    }, [APP === "fr" ? "cxf.neg1" : "cx.neg1", TX[0]]);
     await settle(s.web.page); await s.web.page.close(); s.web.page = null;
     s.phone.failReads = true;
     await open(s.phone, today10, { waitLoad: false, during: pg => pg.waitForFunction(() => typeof cxJournalSave === "function") });
     await s.phone.page.waitForTimeout(1500);
-    await s.phone.page.evaluate(() => { cxJournalSave("w.day", "Am Morgen trinke ich Kaffee und fahre mit dem Tram."); saveState(); });
+    await s.phone.page.evaluate(t => { cxJournalSave("w.day", t); saveState(); }, TX[1]);
     s.phone.failReads = false;
     await s.phone.page.evaluate(() => resumeSync(true));
     await s.phone.page.waitForFunction(() => initialLoadComplete && !loadInFlight, null, { timeout: 60000 });
     await checkBoth(sc, s, (ph, wb) => {
       for (const [who, x] of [["phone", ph], ["web", wb]]) {
-        ok(x.course && x.course.texts.length === 2 && x.course.texts.some(t => /Zürich/.test(t)) && x.course.texts.some(t => /Tram/.test(t)), `course: ${who} has both texts`, JSON.stringify(x.course));
+        ok(x.course && x.course.texts.length === 2 && x.course.texts.some(t => RX[0].test(t)) && x.course.texts.some(t => RX[1].test(t)), `course: ${who} has both texts`, JSON.stringify(x.course));
         ok(x.course && x.course.done && x.course.rules === 4, `course: ${who} has the section done and its 4 rules`, JSON.stringify(x.course));
       }
       const docs = Object.keys(s.cloud).filter(k => /_writing_/.test(k));
       const n = docs.reduce((a, k) => a + JSON.parse(s.cloud[k]).wr.length, 0);
       ok(docs.length >= 1 && n === 2, `course: the cloud holds both texts in the writing doc(s) (${docs.join(", ")})`);
-      ok(!/Zürich|Tram/.test(s.cloud.gv5_de), "course: no text in the main doc");
+      ok(!RX.some(r => r.test(s.cloud[KEY])), `course: no text in the main doc (${KEY})`);
+      ok(docs.every(k => k.startsWith(KEY + "_")), `course: the writing docs are the ${APP} app's own`, docs.join());
     });
   } else if (sc.startsWith("resume")) {
     const pg = s.phone.page, touched = sc === "resume-touched";

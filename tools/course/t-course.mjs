@@ -18,10 +18,16 @@
 //   • every format of the runner in ☰ › 📖 Course (tiles, typed, pick,
 //     answer, compose, translate, write with its checklist), the screens
 //     on a phone and a desktop with nothing cut off, the 📚 book map
-//   • the French app: nothing of the course anywhere
+//   • the French app: its own course only (French Session 1) — none of the
+//     German packs, rules or sheets; its test is t-course.mjs --lang fr
 //
 //   node t-course.mjs            (REAL_STATE=… to run it on a real backup)
+//   node t-course.mjs --lang fr  the French course (tools/course-fr/t-course-fr.mjs)
 import { openApp } from "../verb-track/browser.mjs";
+if (process.argv.includes("--lang") && process.argv[process.argv.indexOf("--lang") + 1] === "fr" || process.argv.includes("--app") && process.argv[process.argv.indexOf("--app") + 1] === "fr") {
+  await import("../course-fr/t-course-fr.mjs");
+  await new Promise(() => {}); // (the French test exits by itself)
+}
 
 let fails = 0;
 const say = (r, tag) => { console.log(`== ${tag}`); r.log.forEach(l => console.log(l)); r.fails.forEach(l => console.log(l)); fails += r.fails.length; };
@@ -634,22 +640,20 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   await browser.close();
 }
 
-// ── 4 · the French app: nothing of the course ──
+// ── 4 · the French app: its own course, nothing of the German one ──
+// (Until French Session 1 the French app had no course at all; now it has
+// its own — tested by t-course.mjs --lang fr. Here: none of the German one.)
 {
   const { browser, page, errors } = await openApp({ app: "fr", course: true });
   const r = await page.evaluate(() => {
     const log = [], f = [];
     const ok = (c, m) => (c ? log : f).push((c ? "✓ " : "✗ ") + m);
-    ok(typeof cxOn === "undefined" && typeof renderCourse === "undefined" && typeof CX === "undefined", "no course code loaded");
-    ok(!S.course, "no S.course");
-    ok(settingsMenuHtml().includes("Grammar") && !settingsMenuHtml().includes("Course"), "☰ keeps 📐 Grammar");
-    startPathSession("regular", { noBonus: true });
-    ok(!pathSession.items.some(x => x.t === "cx"), "no course cards in Today");
-    endPathSession(true);
-    ok(!Object.keys(S.words).some(k => /^cx_/.test(k)), "no cx_ items");
-    renderJourney(); ok(!document.querySelector(".jl-cx, .jf-cx") && !/grammar/i.test(document.getElementById("main-screen").innerText.replace(/Grammar/g, "")), "Journey: no course block or course days");
-    renderHome(); ok(!/grammar rules|✅ Due today/i.test(document.getElementById("today-card").innerHTML), "Today: nothing about grammar rules");
-    ok(pathDues().rules.due.length === 0 && pathDues().rules.fix.length === 0, "Due today counts no rules");
+    ok(typeof CX_FR !== "undefined" && CX_FR === true && typeof CXF !== "undefined", "the French course is loaded (its own adapter)");
+    ok(Object.keys(CX.sheets).every(k => /^cxf\./.test(k)) && Object.keys(CX.sets).every(k => /^f/.test(k)), "none of the German sheets or drill sets");
+    ok(Object.keys(CX.rules).every(k => Object.keys(CX.sheets).some(sh => cxSheet(sh).rid.includes(k))), `every rule belongs to a French sheet — none of the German rules (${Object.keys(CX.rules).length})`);
+    ok(!Object.keys(S.words).some(k => /^cx_/.test(k)), "no cx_ items before a lesson is learned");
+    const menu = settingsMenuHtml().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    ok(!menu.includes("📖 Course") && menu.includes("📖 Curso"), "☰ says 📖 Curso, in Spanish");
     return { log, fails: f };
   });
   say(r, "French app");

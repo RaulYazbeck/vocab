@@ -1,0 +1,336 @@
+// The French course validator — `node tools/course/validate.mjs --lang fr`
+// (validate.mjs hands over to this file; the German checks stay as they are).
+//
+// Checks: every French course file is loaded by fr/index.html, in order, and
+// nothing French by the German app (nor anything German by the French one) ·
+// the skeleton (PLAN-FR.md §5): stages, themes, sessions, verb sheets of the
+// French verb track · the inventory (tools/course-fr/inventory.json, the
+// blueprint's shape) and the parity map (every German section) · the format
+// of every sheet, rule, drill set and item · every item's rules exist and
+// every rule belongs to a sheet · every built lesson ends in production and
+// every inventory exercise of it has a status · planned exercises point at a
+// later session · every accepted answer passes the checker, tiles rebuild
+// it, no distractor is a right answer · `vf` forms agree with the French
+// engine · what is said is clean French · every answered sentence has its
+// Spanish (CX_ES) · every visible string has its Spanish (CXF_ES) · the
+// checker on the typical mistakes of a Spanish speaker.
+import fs from "node:fs";
+import path from "node:path";
+import { loadCourse, courseFiles, ROOT } from "../course/load.mjs";
+import { DONE_FR, blueprintOf } from "../course/session.mjs";
+import { enTexts } from "../course/en.mjs";
+import { cxtKeys } from "./strings.mjs";
+
+let pass = 0, fail = 0;
+const bad = [];
+function ok(c, msg) { if (c) pass++; else { fail++; bad.push(msg); } }
+
+const C = loadCourse({ lang: "fr" });
+const { CX } = C;
+const inv = blueprintOf("fr");
+const parity = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/course-fr/parity.json"), "utf8"));
+
+// ── files ──
+{
+  const listed = courseFiles("fr"), de = courseFiles("de");
+  const onDisk = ["js/course-fr.js", "js/course-de.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course/fr")).filter(f => f.endsWith(".js")).map(f => "js/course/fr/" + f)];
+  onDisk.forEach(f => ok(listed.includes(f), `fr/index.html loads ${f}`));
+  ok(listed[0] === "js/course-fr.js" && listed[1] === "js/course-de.js" && listed[2] === "js/course/fr/plan.js" && listed[listed.length - 1] === "js/course-ui.js", "the French side first, then the engine and the skeleton, the screens last");
+  ok(listed.indexOf("js/course/fr/es.js") === listed.length - 2, "the Spanish (es.js) right before the screens");
+  ok(listed.every(f => !/^js\/course\/[^/]+\.js$/.test(f)), "the French app loads none of the German packs");
+  ok(de.every(f => f !== "js/course-fr.js" && !f.startsWith("js/course/fr/")), "the German app loads nothing French");
+  ok(!CX.orphans, `packs only fill sections of the skeleton (${(CX.orphans || []).join(", ")})`);
+  ok(!CX.dups, `every sheet, rule and drill-set id is used once (${(CX.dups || []).join(", ")})`);
+  // Every script of the French app shares one global scope: a name declared twice replaces the first.
+  const html = fs.readFileSync(path.join(ROOT, "fr/index.html"), "utf8"), seen = new Map();
+  [...html.matchAll(/<script src="\.\.\/(js\/[^"]+\.js)"/g)].map(m => m[1]).forEach(f => {
+    for (const m of fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/^(?:async )?function (\w+)\s*\(|^(?:const|let|var) (\w+)\b/gm)) {
+      const n = m[1] || m[2];
+      ok(!seen.has(n), `${n} is declared once (${seen.get(n) || ""} ${f})`);
+      seen.set(n, f);
+    }
+  });
+  ok(C.cxOn(), "cxOn() is true in the French app");
+  ok(C.CX_FR === true && C.CX_LANG === "fr", "the engine knows it runs in French");
+}
+
+// ── skeleton (PLAN-FR.md §5) ──
+const ids = new Set();
+ok(JSON.stringify(CX.stages.map(s => s.name)) === JSON.stringify(["Lo básico", "Construir oraciones", "Oraciones largas", "Conversación", "Después del B1"]), "the stages, in Spanish");
+ok(Object.keys(CX.chapters).length >= 18 && Object.keys(CX.chapters).every(t => /^t\d+$/.test(t) && !!inv[t]), "the themes: t1… each one of the inventory's");
+ok(Object.keys(inv).every(t => !!CX.chapters[t]), "every theme of the inventory is in the skeleton");
+CX.sections.forEach(s => {
+  ok(!ids.has(s.id), `section ${s.id} once`); ids.add(s.id);
+  ok(/^s\d\.[a-z0-9]+$/.test(s.id), `section id ${s.id}`);
+  ok(CX.stages.some(st => st.id === s.stage), `${s.id}: its stage exists`);
+  ok(["M", "S", "C"].includes(s.prio), `${s.id}: prio M/S/C`);
+  ok(/^(A1|A2|B1|B2|C1)$/.test(s.level), `${s.id}: level`);
+  ok(!!s.title, `${s.id}: title`);
+  ok(Number.isInteger(s.ses) && s.ses >= 1 && s.ses <= 11, `${s.id}: its build session (1–11)`);
+  ok(Number.isInteger(s.n) && s.n >= 1 && s.n <= 10, `${s.id}: n (its estimated sheets) 1–10`);
+  (s.after || []).forEach(a => ok(!!CX.byId[a] && CX.sections.indexOf(CX.byId[a]) < CX.sections.indexOf(s), `${s.id}: after ${a} — an earlier lesson`));
+  (s.book || []).forEach(([t, point]) => {
+    ok(!!inv[t], `${s.id}: theme ${t} is in the inventory`);
+    if (inv[t]) ok(inv[t].sections.includes(point), `${s.id}: "${point}" is a point of ${t}`);
+  });
+  (s.verb || []).forEach(v => ok(!!C.GS_SHEET_BY_ID[v], `${s.id}: French verb sheet ${v} exists`));
+  if (s.kind === "verb") ok((s.verb || []).length > 0, `${s.id}: a verb lesson names its verb sheets`);
+  if (s.kind !== "recap") ok((s.book || []).length > 0, `${s.id}: teaches a point of the inventory`);
+});
+// every French verb sheet is taught by exactly one verb lesson
+{
+  const all = CX.sections.flatMap(s => s.verb || []);
+  ok(all.length === new Set(all).size, "no verb sheet in two lessons");
+  (C.GS_SHEETS || []).forEach(sh => ok(all.includes(sh.id), `verb sheet ${sh.id} belongs to a verb lesson`));
+}
+ok(CX.sections.length >= 75, `the whole skeleton (${CX.sections.length} lessons)`);
+
+// ── the inventory (tools/course-fr/inventory.json) ──
+const TYPES = ["fill", "transform", "question", "answer", "write-own", "other", "negate", "translate", "compose", "read", "combine", "order"];
+const PRODT = new Set(["compose", "translate", "write-own", "answer"]);
+Object.entries(inv).forEach(([t, th]) => {
+  ok(Array.isArray(th.sections) && Array.isArray(th.exercises), `inventory ${t}: sections and exercises`);
+  th.exercises.forEach((e, i) => {
+    ok(e.id === `${t.slice(1)}.${i + 1}`, `inventory ${t}: exercise ${e.id} numbered in order`);
+    ok(TYPES.includes(e.type), `inventory ${e.id}: type ${e.type}`);
+    ok(Number.isInteger(e.items) && e.items >= 4, `inventory ${e.id}: items`);
+    ok(th.sections.includes(e.section), `inventory ${e.id}: its point "${e.section}" is one of ${t}'s`);
+  });
+  th.sections.forEach(p => ok(CX.sections.some(s => (s.book || []).some(b => b[0] === t && b[1] === p)), `inventory ${t}: "${p}" is taught by a lesson`));
+});
+// each lesson: 4–8 planned exercises, ending in production
+CX.sections.filter(s => (s.book || []).length).forEach(s => {
+  const ex = s.book.flatMap(([t, p]) => (inv[t] ? inv[t].exercises : []).filter(e => e.section === p));
+  ok(ex.length >= 4 && ex.length <= 8, `${s.id}: 4–8 exercises in the inventory (${ex.length})`);
+  ok(ex.length && PRODT.has(ex[ex.length - 1].type), `${s.id}: its exercises end in production`);
+});
+
+// ── the parity map: every German section, carried or dropped with its reason ──
+{
+  const deIds = [...fs.readFileSync(path.join(ROOT, "js/course/plan.js"), "utf8").matchAll(/\{ id: "(s\d\.[a-z0-9]+)"/g)].map(m => m[1]);
+  ok(deIds.length >= 70, `the German skeleton read (${deIds.length} sections)`);
+  deIds.forEach(id => {
+    const p = parity[id];
+    ok(p !== undefined, `parity: German ${id} is listed`);
+    if (Array.isArray(p)) ok(p.length > 0 && p.every(f => !!CX.byId[f]), `parity: ${id} → ${p.join(", ")} (French lessons that exist)`);
+    else if (p) ok(typeof p.drop === "string" && p.drop.length > 10 && (p.slot || []).every(f => !!CX.byId[f]), `parity: ${id} dropped with its reason`);
+  });
+  Object.keys(parity).filter(k => k !== "_").forEach(k => ok(deIds.includes(k), `parity: ${k} is a German section`));
+}
+
+// ── rules and sheets ──
+Object.values(CX.rules).forEach(r => {
+  ok(!/_/.test(r.id), `rule id ${r.id}: no "_" (S.words keys are deck_id)`);
+  ok(/^[a-z0-9]+(\.[a-z0-9-]+)+$/.test(r.id), `rule id ${r.id}: shape area.name`);
+  ok(!!CX.sheets[r.sheet] && CX.sheets[r.sheet].rid.includes(r.id), `rule ${r.id} belongs to a sheet`);
+  ok(r.title && r.title !== r.id, `rule ${r.id}: a short title`);
+});
+Object.values(CX.sheets).forEach(sh => {
+  ok(/^cxf\.[a-z0-9]+$/.test(sh.id), `${sh.id}: a French course sheet id (cxf.…)`);
+  ok(Array.isArray(sh.struct) && sh.struct.length >= 2, `${sh.id}: struct`);
+  ok(!!sh.why && !!sh.trap && (sh.ex || []).length >= 3, `${sh.id}: why, trap, 3+ examples`);
+  (sh.ex || []).forEach(e => ok(Array.isArray(e) && e.length === 2 && C.CXF.frenchish(C.cxSayClean(e[0])) && C.CXF.foreign(e[1]), `${sh.id}: an example in French with its Spanish («${e[0]}»)`));
+  ok((sh.rules || []).length >= 2 && sh.rules.length <= 4 && sh.rid.length === sh.rules.length, `${sh.id}: 2–4 rules, each with an id`);
+  const pts = C.gqPoints(sh);
+  pts.forEach(at => ok(sh.quiz.some(q => q.at === at), `${sh.id}: a quiz question on ${at}`));
+  ok(sh.quiz.length >= 5, `${sh.id}: quiz pool 5+`);
+  sh.quiz.forEach((q, i) => {
+    ok(pts.includes(q.at), `${sh.id} quiz ${i}: point ${q.at}`);
+    ok(["pick", "odd", "why", "type", "order"].includes(q.k), `${sh.id} quiz ${i}: kind`);
+    if (q.k === "type") { ok(Array.isArray(q.a) && q.a.length, `${sh.id} quiz ${i}: answers`); ok(q.cx === true, `${sh.id} quiz ${i}: typed course questions use the course checker (cx: true)`); }
+    if (["pick", "odd", "why"].includes(q.k)) ok(Array.isArray(q.o) && q.a >= 0 && q.a < q.o.length && new Set(q.o).size === q.o.length, `${sh.id} quiz ${i}: options`);
+    if (q.k === "order") ok(Array.isArray(q.a) && q.a.length >= 3, `${sh.id} quiz ${i}: blocks`);
+    ok(!!q.why, `${sh.id} quiz ${i}: why`);
+  });
+  for (let k = 0; k < 40; k++) { const qz = C.gqSheetQuiz(sh); ok(qz.length === C.gqSheetSize(sh) && new Set(qz.map(q => q.at)).size === qz.length, `${sh.id}: a drawn quiz has ${C.gqSheetSize(sh)} questions on different points`); }
+});
+
+// ── drill sets and items ──
+const ruleOk = r => {
+  if (CX.rules[r]) return true;
+  const m = /^gs:(\w+)\.(\w+)$/.exec(r);
+  return !!m && !!C.GS_SHEET_BY_ID[m[1]] && C.gqPoints(C.GS_SHEET_BY_ID[m[1]]).includes(m[2]);
+};
+const exOf = id => { const t = "t" + String(id).split(".")[0]; return inv[t] && inv[t].exercises.find(e => e.id === id); };
+const PROD = new Set(["compose", "write", "translate", "answer", "open"]);
+Object.values(CX.sets).forEach(set => {
+  const tag = set.id;
+  ok(/^f[a-z]?[\w.]+$/.test(set.id) && !/_/.test(set.id), `${tag}: id (f…)`);
+  ok(C.CX_KINDS.includes(set.t), `${tag}: kind ${set.t}`);
+  ok(!!set.title && !!set.how, `${tag}: title and how`);
+  if (set.ex) {
+    ok(!!exOf(set.ex), `${tag}: exercise ${set.ex} is in the inventory`);
+    const cov = C.cxCovOf(set.ex);
+    ok(cov.set === set.id && ["mirrored", "generated"].includes(cov.st), `${tag}: the coverage of ${set.ex} points to it`);
+  }
+  if (set.gen) {
+    const items = C.cxGenItems(set, set.n || 10);
+    ok(items.length >= 8, `${tag}: the generator gives 8+ items (${items.length})`);
+    (set.r || []).forEach(r => ok(ruleOk(r), `${tag}: rule ${r}`));
+    const tense = set.gen.tense || "pr";
+    ok(["pr", "pc", "im", "fu", "co", "fp", "pq", "cp", "sj", "ip", "ge", "pv"].includes(tense), `${tag}: tense ${tense}`);
+    items.forEach(it => {
+      const f = C.cxGenForm(C.vxVerb(it.inf), tense, it.p);
+      ok(f && it.a.includes(f.ans) && C.cxCheck(it, f.ans).ok && it.t === tense, `${tag}: "${it.q}" = the engine's ${f && f.ans}`);
+    });
+    return;
+  }
+  ok((set.items || []).length >= 8, `${tag}: 8+ items (${(set.items || []).length})`);
+  // a set whose prompts hold the mistake to fix is marked fix: its prompts are never said
+  if (/^corrige/i.test(set.title || "")) ok(set.fix === true && (set.items || []).every(it => !C.cxSayAll(it, set).includes(C.cxSayClean(it.q))), `${tag}: «${set.title}» is marked fix — its wrong sentences are never said`);
+  const qs = new Set();
+  (set.items || []).forEach((it, i) => {
+    const t = `${tag}#${i}`, k = C.cxItemKind(set, it), sec = C.cxSection(set.sec);
+    ok(C.CX_KINDS.includes(k), `${t}: kind ${k}`);
+    ok((it.r || []).length > 0 && it.r.every(ruleOk), `${t}: rules ${it.r}`);
+    ok((it.r || []).every(r => !CX.rules[r] || CX.rules[r].sec === set.sec), `${t}: its rules are its section's`);
+    const key = it.q || (it.w || []).join("/");
+    ok(!!key && !qs.has(key), `${t}: a question, once`); qs.add(key);
+    if (k === "write" || k === "open") { ok((it.model || []).length > 0 && C.CXF.foreign(it.q), `${t}: a model answer, the task in Spanish`); return; }
+    if (k === "translate") ok(C.CXF.foreign(it.q) || /[¿¡]/.test(it.q), `${t}: translate from Spanish («${it.q}»)`);
+    ok(Array.isArray(it.a) && it.a.length > 0, `${t}: answers`);
+    it.a.forEach(a => {
+      const r = C.cxCheck(it, a, sec);
+      ok(r.ok && !r.soft.length, `${t}: "${a}" passes the checker`);
+      ok(C.cxCheck(it, a.toLowerCase().replace(/[.,!?]/g, ""), sec).ok, `${t}: "${a}" without capitals/punctuation passes`);
+      ok(C.cxCheck(it, a.replace(/'/g, "’"), sec).ok, `${t}: "${a}" with curly apostrophes passes`);
+      ok(C.cxCheck(it, a.replace(/\s*([?!:;])/g, " $1"), sec).ok, `${t}: "${a}" with a space before ? ! : ; passes`);
+      // a missing accent is a soft slip — unless it makes another word (à / a …: the 1 / 2 choice)
+      const plain = a.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
+      if (plain !== a && !C.CXF.choice(it, plain, [a])) { const r2 = C.cxCheck(it, plain, sec); ok(r2.ok && r2.soft.includes("accent"), `${t}: "${plain}" (no accents) is right, a soft slip`); }
+    });
+    if (k === "pick") {
+      const o = it.o || set.o;
+      ok(Array.isArray(o) && o.includes(it.a[0]), `${t}: the answer is an option`);
+      ok(/___/.test(it.q) || !!it.o, `${t}: a gap (or its own options)`);
+      // no other option is right too
+      (o || []).filter(x => !it.a.includes(x)).forEach(x => ok(!C.cxCheck(it, x, sec).ok, `${t}: option «${x}» is wrong`));
+    }
+    if (k === "type") ok(/___/.test(it.q), `${t}: a gap`);
+    if (k === "transform" || k === "compose") {
+      const { tiles, extra } = C.cxTiles(set, it);
+      ok(C.cxCheck(it, tiles.join(" "), sec).ok, `${t}: its tiles rebuild the answer`);
+      extra.forEach(x => ok(!tiles.map(w => w.toLowerCase()).includes(String(x).toLowerCase()), `${t}: distractor "${x}" isn't one of the tiles`));
+      if (it.hl) ok(it.q.includes(it.hl), `${t}: the highlight "${it.hl}" is in the sentence`);
+      if (k === "compose") ok((it.w || []).length >= 3, `${t}: cue words`);
+    }
+    // vf: [[inf, tense, person]] — every accepted answer holds the French engine's form
+    if ((it.vf || []).length) it.vf.forEach(([inf, tense, p]) => {
+      const f = C.vxVerb(inf) && C.vxForm(C.vxVerb(inf), tense, p);
+      const has = (a, x) => { const A = C.cxToks(a); let i = 0; return C.cxToks(x).every(w => { while (i < A.length && A[i] !== w) i++; return i++ < A.length; }); };
+      ok(f && it.a.every(a => f.acc.some(x => has(a, x))), `${t}: ${inf} ${tense} ${p} = the engine's ${f && f.ans}`);
+    });
+  });
+});
+
+// ── the sheet budget (PLAN-FR.md §5, pacing) ──
+// The French course starts on 14 Dec 2026 with 204 days to its target
+// (6 Jul 2027), two months fewer than the German one had for a course of
+// the same size: every sheet the clock paces (Must and Should — a built
+// lesson its own sheets, one not built yet its estimate, a verb lesson its
+// verb sheets, a checkpoint 1) is a day of that runway. A session may
+// build a lesson with more sheets than its estimate only by taking them
+// from another lesson's: the total stays within the budget.
+const CXF_SHEET_BUDGET = 140;
+{
+  const paced = CX.sections.filter(s => s.prio !== "C"), sheets = paced.reduce((a, s) => a + C.cxLessonSize(s), 0);
+  ok(sheets <= CXF_SHEET_BUDGET, `the paced sheets (${sheets}) stay within the budget of ${CXF_SHEET_BUDGET} (PLAN-FR.md §5): take the extra from another lesson's estimate`);
+  const G = (204 - sheets) / paced.length;
+  ok(G >= 0.85, `a break of ${G.toFixed(2)} study days after each lesson at the start (at least 0.85)`);
+}
+
+// ── sections ──
+CX.sections.filter(s => s.built).forEach(s => ok(s.sheets.length > 0 || !!s.checkpoint || (s.verb && s.verb.length), `${s.id}: built as a lesson, a checkpoint or a verb section`));
+CX.sections.filter(s => s.built).forEach(s => ok(s.ses <= DONE_FR, `${s.id}: built by session ${s.ses}, done (DONE_FR ${DONE_FR})`));
+CX.sections.filter(s => s.built && s.sheets.length).forEach(s => {
+  const sets = s.sets.map(id => CX.sets[id]);
+  ok(sets.length > 0, `${s.id}: drill sets`);
+  ok(sets.some(d => d.end && PROD.has(d.t)) && PROD.has(sets[sets.length - 1].t), `${s.id}: ends with a production drill`);
+  ok(s.rules.length >= 2, `${s.id}: rules`);
+  s.rules.forEach(r => ok(Object.values(CX.sets).some(d => d.sec === s.id && (d.items || []).some(it => (it.r || []).includes(r))), `${s.id}: rule ${r} is drilled`));
+  for (let k = 0; k < 10; k++) {
+    C.S.course = { ds: {}, rot: {}, sec: {}, dd: {}, dq: {}, qm: {} };
+    const plan = C.cxDrillPlan(s.id);
+    ok(plan.length >= C.CX_DRILL_N[0] && plan.length <= C.CX_DRILL_N[1], `${s.id}: a day's drill has ${plan.length} items`);
+    ok(PROD.has(C.cxItemKind(CX.sets[plan[plan.length - 1].set], plan[plan.length - 1].item)), `${s.id}: the day's drill ends in production`);
+  }
+  const to = C.cxTestoutPlan(s.id);
+  ok(to.length === ((s.testout && s.testout.n) || 8) && s.rules.every(r => to.some(e => e.item.r.includes(r))), `${s.id}: a test-out covers every rule (${to.length})`);
+});
+// Every inventory exercise of a lesson of a finished session has a status;
+// a lesson of a later session isn't built yet and its exercises wait (planned).
+CX.sections.forEach(s => (s.book || []).forEach(([t, p]) => (inv[t] ? inv[t].exercises : []).filter(e => e.section === p).forEach(e => {
+  const c = C.cxCovOf(e.id);
+  if (s.ses <= DONE_FR) ok(c.st !== "none" && c.st !== "planned", `${s.id}: exercise ${e.id} (${t} "${p}") has a status`);
+  else ok(c.st === "none" || c.st === "planned", `${s.id}: exercise ${e.id} waits for session ${s.ses}`);
+})));
+Object.entries(CX.cov).forEach(([ex]) => {
+  const c = C.cxCovOf(ex);
+  ok(["mirrored", "generated", "skipped", "planned"].includes(c.st), `cover ${ex}: status`);
+  ok(!!exOf(ex), `cover ${ex}: in the inventory`);
+  if (c.st === "mirrored" || c.st === "generated") ok(!!CX.sets[c.set] && (CX.sets[c.set].ex === ex || (CX.sets[c.set].also || []).includes(ex)), `cover ${ex}: set ${c.set}`);
+  if (c.st === "planned") ok(!!CX.byId[c.sec] && CX.byId[c.sec].ses > DONE_FR, `cover ${ex}: planned for ${c.sec}, built in a later session`);
+  if (c.st === "skipped") ok(!!c.why, `cover ${ex}: why skipped`);
+});
+
+// ── the checker on typical mistakes (a Spanish speaker's) ──
+// [set, item (its question or first answer), what was typed, the rule it must name, words its message must hold]
+{
+  const find = (set, key) => (CX.sets[set].items || []).find(it => it.q === key || (it.a || [])[0] === key);
+  const cases = [
+    ["f5.2", "Je parle allemand.", "Je ne pas parle allemand.", "neg.nepas", "pas"],
+    ["f5.3", "J'ai une voiture.", "Je n'ai pas une voiture.", "neg.pasde", "de"],
+    ["f5.3", "Je bois du café le soir.", "Je ne bois pas du café le soir.", "neg.pasde", "de"],
+    ["f5.10", "Je ne veux pas du café.", "Je ne veux pas du café.", "neg.pasde", "de"],
+    ["f5.6", "C'est un problème ?", "Non, ce n'est pas de problème.", "neg.etre", "être"],
+    ["f5.9", "J'aime la viande.", "Je n'aime pas de viande.", "neg.pasde", "la"],
+    ["f5.3", "Il mange de la viande.", "Il ne mange pas de la viande.", "neg.pasde", "de"],
+    ["f5.5", "Fumer ici.", "Ne fumer pas ici.", "neg.inf", "pas"],
+    ["f5.7", "J'ai mangé.", "Je n'ai mangé pas.", "neg.nepas", "pas"],
+    ["f5.2", "Nous habitons à Paris.", "Nous ne habitons pas à Paris.", "neg.nepas", "n'"],
+  ];
+  cases.forEach(([s, key, typed, rule, word]) => {
+    const it = find(s, key), r = it ? C.cxCheck(it, typed, C.cxSection(CX.sets[s].sec)) : {};
+    ok(it && !r.ok && r.rule === rule && String(r.msg || "").includes(word), `diagnosis: "${typed}" → ${rule} (got ${r.rule}: ${r.msg})`);
+  });
+  // spoken French (ne dropped): right at A1, with its note
+  const it = find("f5.2", "Je parle allemand."), r = C.cxCheck(it, "Je parle pas allemand.", C.cxSection("s0.neg"));
+  ok(r.ok && r.soft.includes("spoken"), "«je parle pas»: right, with the note that writing keeps the ne");
+  const r2 = C.cxCheck(find("f5.3", "J'ai une voiture."), "j ai pas de voiture", C.cxSection("s0.neg"));
+  ok(r2.ok && r2.soft.length > 0, "«j ai pas de voiture»: right, with its notes");
+  const r3 = C.cxCheck(find("f5.3", "J'ai une voiture."), "", C.cxSection("s0.neg"));
+  ok(r3.empty, "empty: nothing graded");
+}
+
+// ── what the course says: clean French ──
+{
+  const clean = t => !/___|→|[()[\]{}<>=\/]|\*/.test(t) && !C.cxEnglish(t) && t === t.trim() && !/\s[.,!?]/.test(t) && !/' /.test(t);
+  let n = 0;
+  Object.values(CX.sets).forEach(set => C.cxSayItems(set).forEach(it => C.cxSayAll(it, set).forEach(t => { n++; ok(clean(t), `${set.id}: says clean French «${t}»`); })));
+  Object.values(CX.sheets).forEach(sh => (sh.quiz || []).forEach(Q => { const t = C.cxQuizSayText(Q); if (t) { n++; ok(clean(t) && C.cxGermanish(t), `${sh.id}: its quiz says clean French «${t}»`); } }));
+  // a Spanish option or label is never said (it would be read with the French voice)
+  ["con être el artículo se queda", "No tengo carro."].forEach(o => ok(C.cxQuizSayText({ k: "pick", q: "¿Cuál?", o: [o], a: 0 }) === "", `a Spanish option says nothing («${o}»)`));
+  Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { const k = C.cxItemKind(set, it); if (["transform", "compose", "translate", "answer", "respond"].includes(k)) ok(!!C.cxSayText(it, set), `${set.id}: «${it.q || (it.w || []).join(" ")}» says its answer`); }));
+  ok(n > 50, `the course says ${n} texts`);
+}
+
+// ── in Spanish (js/course/fr/es.js, CX_ES) ──
+{
+  const texts = enTexts(C, "fr"), missing = texts.filter(t => !C.cxEnOf(t));
+  ok(!missing.length, `every answered sentence has its Spanish (${missing.length} missing: ${missing.slice(0, 5).map(t => `«${t}»`).join(" ")} — node tools/course/en.mjs --lang fr)`);
+  ok(Object.entries(C.CX_ES).every(([fr, es]) => typeof es === "string" && es.trim() && !/^\s|\s$/.test(es) && es !== fr && C.CXF.foreign(es)), "every Spanish line is plain Spanish text, trimmed");
+  const alt = Object.values(CX.sets).flatMap(s => (s.items || []).map(i => [s, i])).find(([s, i]) => C.cxItemKind(s, i) !== "pick" && (i.a || []).length > 1);
+  ok(!alt || C.cxItemEn(alt[1], alt[0], alt[1].a[1]) === C.cxItemEn(alt[1], alt[0]), "an alternative answer shows the item's Spanish");
+}
+
+// ── the screens in Spanish (js/course-fr.js CXF_ES) ──
+{
+  const keys = cxtKeys(), missing = [...keys.keys()].filter(k => C.cxT(k) === k && !C.CXF_ES[k]);
+  ok(!missing.length, `every visible string has its Spanish (${missing.length} missing: ${missing.slice(0, 5).map(t => `«${t}»`).join(" ")} — node tools/course-fr/strings.mjs)`);
+  ok(C.cxT("Exercise {0}", "5.1") === "Ejercicio 5.1", "cxT fills its placeholders");
+  ok(C.CXF.exam.name === "DELF B1", "the exam: DELF B1");
+}
+
+if (bad.length) bad.slice(0, 60).forEach(m => console.log("✗ " + m));
+console.log(`course (fr): ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

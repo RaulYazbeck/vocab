@@ -33,7 +33,7 @@ function gsMd(s) {
     .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<i>$2</i>");
 }
 function gsUnitOf(sheet) {
-  if (sheet.cx && typeof cxSection === "function") { const sec = cxSection(sheet.sec), st = sec && cxStage(sec.stage); return { hue: 38, sign: "📖", name: sec ? sec.title : "", stage: st ? "Course · " + st.name : "Course" }; }
+  if (sheet.cx && typeof cxSection === "function") { const sec = cxSection(sheet.sec), st = sec && cxStage(sec.stage); return { hue: 38, sign: "📖", name: sec ? sec.title : "", stage: (typeof cxT === "function" ? cxT("Course") : "Course") + (st ? " · " + st.name : "") }; }
   return VX_UNIT[sheet.unit] || { hue: 38, sign: "•", name: "" };
 }
 // A sheet of the verb track, or of the course (course-de.js): the same
@@ -1090,7 +1090,7 @@ function vxUmlautAsk(host, ch, onPick) {
   const opts = [{ t: ch.right, ok: true }, ...(ch.others || [ch.other]).map(t => ({ t, ok: false }))];
   for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
   host.innerHTML = `<div class="vx-uml-ask">
-    <div class="vx-uml-q">Which one? <span>with or without umlaut — ${opts.length > 2 ? "all" : "both"} are real forms</span></div>
+    <div class="vx-uml-q">${escapeHtml(ch.ask || "Which one?")} <span>${escapeHtml(ch.sub || `with or without umlaut — ${opts.length > 2 ? "all" : "both"} are real forms`)}</span></div>
     <div class="g-options vx-uml-opts">${opts.map((o, i) => `<button class="g-opt${o.t.length > 12 ? " long" : ""}" data-u="${i}"><span class="g-key">${i + 1}</span><span class="g-opt-text">${escapeHtml(o.t)}</span></button>`).join("")}</div>
     <div class="vx-uml-hint" aria-live="polite"></div></div>`;
   const box = host.querySelector(".vx-uml-ask");
@@ -1111,7 +1111,7 @@ function vxUmlautAsk(host, ch, onPick) {
     if (d >= 1 && d <= opts.length) { e.preventDefault(); e.stopImmediatePropagation(); pick(d - 1); }
     else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault(); e.stopImmediatePropagation();
-      box.querySelector(".vx-uml-hint").textContent = opts.length > 2 ? `Pick 1–${opts.length}` : "Pick 1 or 2";
+      box.querySelector(".vx-uml-hint").textContent = ch.pickHint ? ch.pickHint(opts.length) : opts.length > 2 ? `Pick 1–${opts.length}` : "Pick 1 or 2";
       if (typeof shakeEl === "function") shakeEl(box.querySelector(".vx-uml-opts"));
     }
   };

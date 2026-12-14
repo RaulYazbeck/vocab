@@ -1,0 +1,257 @@
+{
+ "_": "Every German section (js/course/plan.js) → the French sections that carry its idea (js/course/fr/plan.js), or { drop: why, slot?: the French lessons that take its place }. PLAN-FR.md §4–§5; checked by validate.mjs --lang fr.",
+ "s0.sounds": [
+  "s0.sounds"
+ ],
+ "s0.gender": [
+  "s0.gender"
+ ],
+ "s0.art": [
+  "s0.art"
+ ],
+ "s0.plural": [
+  "s0.plural"
+ ],
+ "s0.pron": [
+  "s0.pron"
+ ],
+ "s0.v2q": [
+  "s0.q"
+ ],
+ "s0.wq": [
+  "s0.wq"
+ ],
+ "s0.neg": [
+  "s0.neg"
+ ],
+ "s0.num": [
+  "s0.num"
+ ],
+ "s0.acc": {
+  "drop": "French has no cases; its slot goes to the partitives (s0.partitif: du, de la, des)",
+  "slot": [
+   "s0.partitif"
+  ]
+ },
+ "s0.accpron": [
+  "s1.cod"
+ ],
+ "s0.verbs": [
+  "s0.verbs"
+ ],
+ "s0.recap": [
+  "s0.recap"
+ ],
+ "s1.front": [
+  "s1.order"
+ ],
+ "s1.conj1": [
+  "s1.conj"
+ ],
+ "s1.neg2": [
+  "s1.neg2"
+ ],
+ "s1.resp": [
+  "s1.resp"
+ ],
+ "s1.pf": [
+  "s1.pc"
+ ],
+ "s1.sep": {
+  "drop": "French has no separable verbs"
+ },
+ "s1.accprep": [
+  "s1.prep"
+ ],
+ "s1.pt21": {
+  "drop": "French has no everyday written past like the Präteritum; its slot goes to the imparfait (s1.im)",
+  "slot": [
+   "s1.im"
+  ]
+ },
+ "s1.dat": [
+  "s1.cod",
+  "s1.coi"
+ ],
+ "s1.datpron": [
+  "s1.coi",
+  "s2.dpron"
+ ],
+ "s1.datverb": [
+  "s1.verbcod"
+ ],
+ "s1.accdat": [
+  "s1.codcoi"
+ ],
+ "s1.wer": [
+  "s1.quel"
+ ],
+ "s1.datprep": [
+  "s1.prep"
+ ],
+ "s3.greet": [
+  "s3.greet"
+ ],
+ "s1.twoway": [
+  "s1.prep"
+ ],
+ "s1.wowohin": {
+  "drop": "à / en serve both where and where to; its contrast slot goes to the time words (s1.time)",
+  "slot": [
+   "s1.time"
+  ]
+ },
+ "s3.way": [
+  "s3.way"
+ ],
+ "s2.pt2": {
+  "drop": "No Präteritum drills in French: the imparfait and the passé simple carry the idea",
+  "slot": [
+   "s1.im",
+   "s4.ps"
+  ]
+ },
+ "s1.conj2": [
+  "s1.conj"
+ ],
+ "s1.modal": [
+  "s1.modal"
+ ],
+ "s1.poss": [
+  "s0.poss"
+ ],
+ "s1.wissen": [
+  "s1.savoir"
+ ],
+ "s1.refl": [
+  "s1.refl"
+ ],
+ "s1.verbprep": [
+  "s1.verbprep"
+ ],
+ "s3.bus": {
+  "drop": "Merged into s3.way (métro, gare, billet)",
+  "slot": [
+   "s3.way"
+  ]
+ },
+ "s1.fu": [
+  "s1.fu"
+ ],
+ "s1.comp": [
+  "s1.comp"
+ ],
+ "s1.adj": [
+  "s1.adj"
+ ],
+ "s3.shop": [
+  "s3.shop"
+ ],
+ "s1.zu": [
+  "s1.inf"
+ ],
+ "s1.recap": [
+  "s1.recap"
+ ],
+ "s3.school": {
+  "drop": "Replaced by s3.health and s3.opinion, which the DELF B1 needs",
+  "slot": [
+   "s3.health",
+   "s3.opinion"
+  ]
+ },
+ "s2.conj3": [
+  "s2.conj"
+ ],
+ "s2.alswenn": [
+  "s2.quand"
+ ],
+ "s2.k2": [
+  "s1.co"
+ ],
+ "s3.travel": [
+  "s3.travel"
+ ],
+ "s2.cond": [
+  "s2.cond"
+ ],
+ "s2.indq": [
+  "s2.indq"
+ ],
+ "s2.woda": [
+  "s2.yen"
+ ],
+ "s2.rel": [
+  "s2.rel"
+ ],
+ "s2.relprep": [
+  "s2.relprep"
+ ],
+ "s2.modpf": [
+  "s2.modpf"
+ ],
+ "s2.part": [
+  "s2.oral"
+ ],
+ "s2.short": [
+  "s2.relief"
+ ],
+ "s2.pv": [
+  "s2.pv"
+ ],
+ "s2.man": [
+  "s2.on"
+ ],
+ "s2.lassen": [
+  "s2.faire"
+ ],
+ "s2.gen": {
+  "drop": "French has no genitive: de + noun, taught in s0.poss; its slot goes to the connectors (s2.connect)",
+  "slot": [
+   "s0.poss",
+   "s2.connect"
+  ]
+ },
+ "s2.genprep": {
+  "drop": "No genitive prepositions in French; its slot goes to the connectors (s2.connect)",
+  "slot": [
+   "s2.connect"
+  ]
+ },
+ "s2.adv": [
+  "s1.adv"
+ ],
+ "s2.ptadj": [
+  "s2.ge"
+ ],
+ "s2.ndecl": {
+  "drop": "French has no n-declension; its slot goes to the indefinites (s2.indef)",
+  "slot": [
+   "s2.indef"
+  ]
+ },
+ "s2.recap": [
+  "s2.recap"
+ ],
+ "s4.k1": [
+  "s2.disc"
+ ],
+ "s4.ext": [
+  "s4.nom"
+ ],
+ "s4.fu2": [
+  "s4.fa"
+ ],
+ "s4.pvx": [
+  "s4.pvx"
+ ],
+ "s4.prefix": {
+  "drop": "French has no separable prefixes; its slot goes to the participle agreement with avoir (s4.ppacc)",
+  "slot": [
+   "s4.ppacc"
+  ]
+ },
+ "s4.k2p": [
+  "s2.cp"
+ ]
+}

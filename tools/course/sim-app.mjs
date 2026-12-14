@@ -29,15 +29,19 @@
 // then the card says 🩹 0 · 📚 0 (no backlog, no rules for later, no slip
 // missed again in its repair round — that one opens tomorrow's first
 // session, and is in no session before then).
-//   node sim-app.mjs [--days 45] [--acc 0.85] [--seed 3] [--skip 0.2] [--mix 0.4]
+//   node sim-app.mjs [--days 45] [--acc 0.85] [--seed 3] [--skip 0.2] [--mix 0.4] [--lang fr]
+//   (--lang fr: the French app, its test profile and its course — the pilot's sheet and
+//   drills under every section's rules; no writing prompts until Session 4)
 //   (serve the repo root on :8765; npm install once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? +process.argv[i + 1] : d; };
 const DAYS = arg("days", 45), ACC = arg("acc", 0.85), SEED = arg("seed", 3), SKIP = arg("skip", 0), MIX = arg("mix", 0);
+const _li = process.argv.indexOf("--lang"), APP = _li > 0 && process.argv[_li + 1] === "fr" ? "fr" : "de";
 
-const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844 });
+const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, app: APP });
 page.setDefaultTimeout(0);
-const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
+const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP]) => {
+  const FR = APP === "fr";
   // ── the fake clock, quiet effects, a seeded dice ──
   const real = Date.now.bind(Date), RD = Date; let off = 0;
   Date.now = () => real() + off;
@@ -51,7 +55,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
   to8pm();
 
   // ── the whole course: synthetic packs shaped like the pilot ──
-  const ps = CX.sheets["cx.neg1"], pilot = CX.byId["s0.neg"];
+  const pilot = CX.byId["s0.neg"], ps = CX.sheets[pilot.sheets[0]];
   CX.sections.forEach(sec => {
     if (sec.built || sec.verb) return;
     const k = sec.id.replace(/\W/g, "");
@@ -96,7 +100,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
     if (cur.first) stats.cxAnswers++; // (a miss comes back once at the end: logged once)
     if (k === "pick" || k === "respond") { const opts = item.o || set.o, want = ok ? item.a[0] : opts.find(o => o !== item.a[0]); return cxPick(opts.indexOf(want)); }
-    if (k === "write" || k === "open") { document.getElementById("cx-text").value = "Ich habe keinen Fernseher und kein Auto."; stats.texts++; stats.words += 7; return cxCheckCur(); }
+    if (k === "write" || k === "open") { document.getElementById("cx-text").value = FR ? "Je n'ai pas de télé et pas de voiture." : "Ich habe keinen Fernseher und kein Auto."; stats.texts++; stats.words += FR ? 9 : 7; return cxCheckCur(); }
     if (k === "order") { cur.picked = cur.bank.map((b, bi) => [b.i, bi]).sort((x, y) => x[0] - y[0]).map(x => x[1]); if (!ok) cur.picked.reverse(); return cxCheckCur(); }
     if (cur.mode === "tiles" || cur.mode === "place") cxTypeInstead(); // (built or placed: these runs type)
     const inp = document.getElementById("cx-input");
@@ -109,7 +113,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     if (_cx && _cx.done) cxFinish();
   };
   const playWrite = () => {
-    const min = cxJournalMin(_cj.p), words = Array.from({ length: min + 3 }, (_, i) => ["Ich", "wohne", "seit", "zwei", "Jahren", "in", "Zürich", "und", "lerne", "Deutsch."][i % 10]).join(" ");
+    const min = cxJournalMin(_cj.p), words = Array.from({ length: min + 3 }, (_, i) => (FR ? ["J'habite", "à", "Lyon", "depuis", "deux", "ans", "et", "j'apprends", "le", "français."] : ["Ich", "wohne", "seit", "zwei", "Jahren", "in", "Zürich", "und", "lerne", "Deutsch."])[i % 10]).join(" ");
     document.getElementById("cx-jtext").value = words; cxJournalCount();
     if (document.getElementById("cx-jsave").disabled) fail(`${studyToday()}: Save stays off with ${min + 3} words`);
     cxJournalSubmit(); stats.texts++; stats.words += cxWordCount(words);
@@ -180,12 +184,19 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     S.path = JSON.parse(keep[0]); S.quests = JSON.parse(keep[1]); seed = keep[2]; invalidatePathScan();
     return { n: q.items.reduce((a, x) => a + qOfL(x), 0), keys: q.items.filter(x => x.w).map(x => wordKey(x.w)) };
   };
-  const lenStats = { checked: 0, sameAtEnd: 0, endsAtZero: 0, waited: 0, waitedFirst: 0 };
+  const lenStats = { checked: 0, sameAtEnd: 0, lessonWaits: 0, endsAtZero: 0, waited: 0, waitedFirst: 0 };
   const checkLengths = tag => {
     const L = { quick: lenOf("quick"), regular: lenOf("regular"), long: lenOf("long") };
     lenStats.checked++;
     Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k]) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]})`); });
-    if (L.regular.n < PATH.SESSION_LENGTHS.regular) { if (L.long.n !== L.regular.n) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}`); else lenStats.sameAtEnd++; }
+    // (what Long adds must not have fit Regular's spare room: a lesson comes
+    // whole or waits for the next session — pathGrammarFit — so a lesson
+    // bigger than the room left waits, and Long, with room, brings it)
+    if (L.regular.n < PATH.SESSION_LENGTHS.regular) {
+      const spare = PATH.SESSION_LENGTHS.regular - L.regular.n, extra = L.long.n - L.regular.n;
+      if (extra > 0 && extra <= spare) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}`);
+      else if (!extra) lenStats.sameAtEnd++; else lenStats.lessonWaits++;
+    }
     // a slip missed again in its repair round: in no session today
     const waits = Object.keys(S.words).filter(k => slipWaits(S.words[k]));
     const asked = waits.filter(k => L.long.keys.includes(k));
@@ -289,7 +300,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
   const rules = Object.keys(S.words).filter(k => /^cx_/.test(k)).length, started = Object.keys(CX.rules).filter(r => (cxRuleWS(r) || {}).st).length;
   if (rules !== started) fail(`${rules} rule items, ${started} rules started`);
   const done = CX.sections.filter(s => s.built && (s.sheets.length || s.checkpoint) && cxSecDone(s.id)).length;
-  log.push(`lengths checked ${lenStats.checked} (the day's end in Regular = Long: ${lenStats.sameAtEnd}) · days ending at 🩹 0 · 📚 0: ${lenStats.endsAtZero} · slips missed again that waited for the next day: ${lenStats.waited} (in its first session: ${lenStats.waitedFirst})`);
+  log.push(`lengths checked ${lenStats.checked} (the day's end in Regular = Long: ${lenStats.sameAtEnd}; a lesson bigger than Regular's room left, waiting for the next session: ${lenStats.lessonWaits}) · days ending at 🩹 0 · 📚 0: ${lenStats.endsAtZero} · slips missed again that waited for the next day: ${lenStats.waited} (in its first session: ${lenStats.waitedFirst})`);
   log.push(`sections done: ${done} · rules started ${started} · texts ${stats.texts} · gap now ${cxGap()} days · planner ${cxPlanner().status}`);
   if (MIX) {
     const made = mixEv.new, sorted = mixEv.sorted;
@@ -301,7 +312,8 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     // the usage log agrees: verb cards in a sentence, bonus rounds offered; the learning log lists open pairs
     const vs = days2.reduce((a, [, v]) => a + ((v.vsent || [])[0] || 0), 0), bo = days2.reduce((a, [, v]) => a + (v.bonus ? v.bonus[0] + v.bonus[1] : 0), 0);
     if (vs !== mixStats.sentence) fail(`usage log: ${vs} verb answers in a sentence, asked ${mixStats.sentence}`);
-    if (!U.includes(`Verb exercises asked in an old card's sentence: ${vs} `)) fail("usage report: the sentence line doesn't say " + vs);
+    // (the report has the line only when there were some — the French verb track asks none yet: PLAN-FR.md §10)
+    if (vs ? !U.includes(`Verb exercises asked in an old card's sentence: ${vs} `) : U.includes("asked in an old card's sentence")) fail("usage report: the sentence line doesn't say " + vs);
     if (bo !== mixStats.bonusSeen) fail(`usage log: ${bo} bonus rounds offered, seen ${mixStats.bonusSeen}`);
     if (open && !/Being practised as pairs in Today now: /.test(L)) fail("the learning log doesn't list the open pairs");
     if (DAYS >= 20 && made && !sorted) fail("no mix-up pair sorted in " + DAYS + " days");
@@ -309,7 +321,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     log.push(`mix-ups: typed ${mixStats.typed} · pairs made ${made} · again ${mixEv.again} · sorted ${sorted} · open ${open} · partners asked ${mixStats.partners} · verb cards in a sentence ${mixStats.sentence} (${mixStats.sentenceOk} take their form) · sessions' bonus checked ${mixStats.bonusChecked}`);
   }
   return { fails, log, stats, days };
-}, [DAYS, ACC, SEED, SKIP, MIX]);
+}, [DAYS, ACC, SEED, SKIP, MIX, APP]);
 
 console.table(process.argv.includes("--all") ? r.days : r.days.filter((_, i) => i % 3 === 0 || i === r.days.length - 1));
 r.log.forEach(l => console.log(l));

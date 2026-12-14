@@ -226,7 +226,7 @@ a later session that uploads its chapter.
                                       # the parts opening in place, By chapter and its Übungen, back
                                       # buttons, ✍️ Writing, 📚 My dues (list + a round of only
                                       # what's due), the Journey's grammar block and days,
-                                      # the French app untouched
+                                      # the French app: its own course only, none of the German one
     node t-ux.mjs                     # exercise comfort: the whole sentence (or the prompt) typed where a gap was asked is
                                       # right — the course, the verb sheets' quizzes; a word to put in is placed (tap,
                                       # drag, ← →), which items are and which never; phone geometry
@@ -278,6 +278,59 @@ a later session that uploads its chapter.
                                       # and items, and how close the plan's count came to the day's work. Fails on
                                       # a day left owing, a plan quest left open with nothing owed, a session that
                                       # doesn't end, a page error. Runs the code before pathOwed too (for comparing).
+
+## The French course (`--lang fr`, PLAN-FR.md)
+
+The French app runs the same engine (`course-de.js`, `course-ui.js`) through a
+French adapter, `js/course-fr.js` (CXF): the tokenizer and tolerance (accents,
+apostrophes, spoken *ne*), the word orders, the verb bridge, the exam switch and
+every screen string in Spanish (`CXF_ES`). Its data: `js/course/fr/plan.js` (the
+skeleton), one pack per lesson (`js/course/fr/s0-negation.js`, …) and
+`js/course/fr/es.js` (`CX_ES`, the Spanish of every answered sentence). In place
+of the book: `tools/course-fr/inventory.json` (our own exercises, in the
+blueprint's shape, themes t1–t20) and `tools/course-fr/parity.json` (every
+German lesson → its French ids, or dropped with its reason).
+
+Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes:
+
+    node validate.mjs --lang fr       # tools/course-fr/validate-fr.mjs: files and order, skeleton, inventory,
+                                      # parity, rules ↔ sheets, the checker on every answer, typical mistakes,
+                                      # what is said, CX_ES complete, every cxT string has its Spanish
+    node t-unit.mjs --lang fr         # tools/course-fr/t-unit-fr.mjs: tolerance, elision, à/a, question forms,
+                                      # negation and pronoun placement, spoken ne, the planner's first day
+    node t-course.mjs --lang fr       # tools/course-fr/t-course-fr.mjs: the French profile intact, the pilot in
+                                      # Today (a miss names its rule in Spanish), 📖 Curso, 📚 Por tema,
+                                      # no exam row, phone + desktop, saved under gv5_fr and in a backup
+    node ../course-fr/t-edge-fr.mjs   # the keyboard, «Casi», ✕ and resume, HTML typed in, a damaged state,
+                                      # Grandma / Speak, another device, the day rolling over, a peek,
+                                      # a day of Regular sessions only (the lesson comes whole, the same day)
+    node session.mjs --lang fr N      # what French session N builds (DONE_FR in session.mjs)
+    node coverage.mjs --lang fr [--write]   # the inventory, theme by theme (→ tools/course-fr/COVERAGE.md)
+    node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
+    node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
+                                      # (--matrix: 39/54 at the audit of 14 Dec 2026 — PLAN-FR.md §7)
+    node sim-app.mjs --lang fr --days 45
+    node ../course-fr/strings.mjs     # the screen strings still missing their Spanish
+    APP=fr node ../sync/sim-two-devices.mjs   # S.course and S.writing across two devices (gv5_fr)
+
+## Everything at once — `tools/check-all.mjs`
+
+One command runs every check of both apps and sums them up (pass / FAILED,
+seconds, the last line of each); each check's whole output goes to the log folder.
+
+    node tools/check-all.mjs                  # everything (about an hour; browser checks need :8765)
+    node tools/check-all.mjs --fast           # without the long sims
+    node tools/check-all.mjs --only de|fr     # one app's checks (and those of both)
+    node tools/check-all.mjs --list           # what it runs, with each command
+    node tools/check-all.mjs de.t-unit fr.validate   # only these (names as --list gives them)
+    node tools/check-all.mjs --log DIR --compare OLD_DIR   # compare pass / fail with an earlier run
+
+It runs: the German course (validate, t-unit, t-course, t-ux, t-edge, t-fixes ×3,
+t-stage1, t-writing, sim, sim-app 45), the French course (the same with
+`--lang fr`, once `js/course-fr.js` exists), the verb track, the study day,
+quests (both apps), sync (merge, two devices — and in French) and the audio
+tests. Every session runs it before pushing; the German part must match the
+last run.
 
 The older browser scripts (`tools/verb-track`, `tools/quests`) count Today's cards
 without the course: `openApp()` loads it off unless `COURSE=1` or `{ course: true }`.

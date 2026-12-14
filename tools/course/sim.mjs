@@ -12,6 +12,10 @@
 //                [--arrive]            the lessons arrive with their build sessions (SES_DAY), not all at once
 //                [--grow 1.3]          a built lesson has round(n × 1.3) sheets (n: plan.js's estimate)
 //   node sim.mjs --matrix              every scenario below × 3 seeds, each checked:
+//   node sim.mjs --app fr --on         the French course (--lang fr): its whole skeleton built
+//                                      synthetically from its pilot (ne … pas), from 14 Dec 2026,
+//                                      its build sessions 4–11 (--arrive: SES_DAY_FR); --on: the
+//                                      course on (it always is here — the flag says so, as the verb sim's)
 //
 // The lesson clock (PLAN.md §9): the verb lessons are lessons too — their
 // sheets come when the clock gives them (cxVerbClock) and are passed here.
@@ -23,12 +27,13 @@
 // rule 🌳 Known by the finish date, no long stretch without a new sheet,
 // writing every week. Exit 1 on any failure.
 import vm from "node:vm";
-import { loadCourse } from "./load.mjs";
+import { loadCourse, LANG } from "./load.mjs";
+const FR = LANG === "fr";
 
 const argv = process.argv;
 const num = (k, d) => { const i = argv.indexOf("--" + k); return i > 0 ? +argv[i + 1] : d; };
 const str = (k, d) => { const i = argv.indexOf("--" + k); return i > 0 ? argv[i + 1] : d; };
-const DAY = 864e5, START = "2026-10-18";
+const DAY = 864e5, START = FR ? "2026-12-14" : "2026-10-18";
 
 // Synthetic packs: the pilot's shape, our own placeholder sentences.
 // simBuild(maxSes, grow): builds every lesson of the build sessions up to
@@ -53,7 +58,8 @@ function simBuild(maxSes, grow) {
   });
 }`;
 // arrive: the day (from the start) each build session's lessons arrive.
-const SES_DAY = { 2: 4, 3: 18, 4: 32, 5: 46, 6: 60, 7: 74, 8: 88, 9: 102 };
+const SES_DAY = FR ? { 4: 4, 5: 18, 6: 32, 7: 46, 8: 60, 9: 74, 10: 88, 11: 102 } : { 2: 4, 3: 18, 4: 32, 5: 46, 6: 60, 7: 74, 8: 88, 9: 102 };
+const LAST_SES = FR ? 11 : 9;
 
 function run(o) {
   const deadline0 = o.deadline || "2027-08-15";
@@ -64,7 +70,7 @@ function run(o) {
   const away = d => d < late || brk && d >= brk[0] && d < brk[0] + brk[1];
   const C = loadCourse({ real: true, extra: SYNTH });
   const grow = o.grow || 1;
-  if (!o.arrive) C.simBuild(9, grow);
+  if (!o.arrive) C.simBuild(LAST_SES, grow);
   C.__rnd = rnd; vm.runInContext("Math.random = () => __rnd();", C);
   let wordsDue = 70;
   Object.assign(C, {
@@ -76,7 +82,8 @@ function run(o) {
   C.S = { words: {}, path: { deadline, newPerDay: 11 }, verb: { sh: {}, su: {}, day: "" }, learn: {} };
   // The learner's verb sheets passed (PLAN.md §1, the backup of 17 Oct:
   // the Präsens lesson 9 of 10); the rest come with their verb lessons.
-  ["pr1", "pr2", "pr3", "pr4", "pr5", "im1", "im2", "im3", "pf1", "pt11", "pt12", "pt13"].forEach(id => { C.S.verb.sh[id] = 100; });
+  // (French: the test profile has no verb sheet passed — they all come with their lessons)
+  (FR ? [] : ["pr1", "pr2", "pr3", "pr4", "pr5", "im1", "im2", "im3", "pf1", "pt11", "pt12", "pt13"]).forEach(id => { C.S.verb.sh[id] = 100; });
   C.vxSheetPassed = id => !!C.S.verb.sh[id];
   C.vxOn = () => true;
   C.__now = Date.parse(START + "T09:00:00");

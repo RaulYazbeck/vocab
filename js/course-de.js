@@ -36,8 +36,24 @@
 //   S.writing (synced, one cloud doc a year): the writing journal —
 //     { year: [{ id, d: day, p: prompt id, t: text, w: words, c?: day corrected }] }
 //
-// German app only: the French app never loads these files (cxOn()).
+// Both apps since PLAN-FR.md Session 1: the French app loads js/course-fr.js
+// (CXF) first, and wherever German and French differ this file asks CXF
+// (CX_FR); without it every German behaviour is exactly as it was.
 // ─────────────────────────────────────────────
+
+// The French side (js/course-fr.js), when the French app loaded it.
+const CX_FR = typeof CXF !== "undefined" && !!CXF;
+const CX_LANG = CX_FR ? CXF.lang : "de";
+// A word's letters, its capitals, its small letters (for the regexes below).
+const CX_LET = CX_FR ? CXF.let : "A-Za-zÄÖÜäöüß";
+const CX_UPC = CX_FR ? CXF.up : "A-ZÄÖÜ";
+const CX_LOW = CX_FR ? "a-zàâäçéèêëîïôöùûüÿœæ" : "a-zäöü";
+// A string on screen: English as written here, Spanish in the French app
+// (CXF_ES). {0}, {1}…: the values, in order.
+function cxT(s, ...a) {
+  const t = CX_FR ? (CXF.t(s) ?? s) : s;
+  return a.length ? String(t).replace(/\{(\d)\}/g, (m, i) => a[+i] !== undefined ? a[+i] : m) : t;
+}
 
 const CX_DECK = "cx";
 const CX_LAG = 40;            // days: every sheet passed ≈ early July for 15 Aug (PLAN.md §9)
@@ -55,7 +71,7 @@ const CX_PRODUCTION = new Set(["compose", "write", "translate", "answer", "open"
 // ── REGISTRY ──────────────────────────────────
 const CX = { stages: [], chapters: {}, sections: [], byId: {}, sheets: {}, rules: {}, sets: {}, cov: {}, packs: [], journal: [], themes: [], wbank: [] };
 // (CX_TEST_OFF: the older test scripts measure Today without the course.)
-function cxOn() { return typeof WORD_KEY !== "undefined" && WORD_KEY === "de" && CX.sections.length > 0 && !(typeof window !== "undefined" && window.CX_TEST_OFF); }
+function cxOn() { return typeof WORD_KEY !== "undefined" && (WORD_KEY === "de" || (CX_FR && WORD_KEY === CXF.lang)) && CX.sections.length > 0 && !(typeof window !== "undefined" && window.CX_TEST_OFF); }
 // The skeleton: { stages: [{ id, name, sub }], chapters: { c5: "title" },
 // sections: [{ id, stage, title, level, prio, book: [[ch, heading]], n?,
 // verb?: [sheet ids], kind? }] } — in the order the learner meets them.
@@ -238,11 +254,12 @@ function cxDueRules(now = Date.now()) {
 // Umlauts are never typed (agreed): a missing one is never a mistake;
 // for a verb form that is ambiguous without it, see cxUmlautChoice.
 function cxStrict(s) {
+  if (CX_FR) return CXF.strict(s);
   return String(s || "").normalize("NFC").toLowerCase().replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").replace(/\s+/g, " ").trim();
 }
 // (any accent, as everywhere in the app: cafe = Café, Muller = Müller)
-function cxLoose(s) { return cxStrict(s).replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC"); }
-function cxToks(s) { return cxLoose(s).split(" ").filter(Boolean); }
+function cxLoose(s) { if (CX_FR) return CXF.loose(s); return cxStrict(s).replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC"); }
+function cxToks(s) { if (CX_FR) return CXF.toks(s); return cxLoose(s).split(" ").filter(Boolean); }
 // An umlaut in what was typed where the answer has the plain vowel (the
 // two equal otherwise): → { typed, right } — the two words — or null.
 function cxExtraUmlaut(answer, typed) {
@@ -278,6 +295,7 @@ function cxBagEq(a, b) { if (a.length !== b.length) return false; const A = cxBa
 // ending letters (Leute / Leuten · nette / netten · spielst / spielt): an
 // ending — the grammar itself, so never "almost, check the spelling".
 function cxEndingSlip(a, b) {
+  if (CX_FR) return CXF.endingSlip(a, b);
   let i = 0;
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
   return /^[enrmst]{0,2}$/.test(a.slice(i)) && /^[enrmst]{0,2}$/.test(b.slice(i));
@@ -299,6 +317,8 @@ const CX_PRON_OBJ = /^(mich|dich|ihn|sie|es|uns|euch|ihnen|mir|dir|ihm|sich)$/;
 const CX_TIME1 = /^(heute|morgen|gestern|jetzt|bald|dann|später|sonntags|montags|samstags|abends|morgens|manchmal|oft|immer|leider|hier)$/;
 const CX_TIME2A = /^(am|im|um|nächste[ns]?|letzte[ns]?|diese[ns]?|jeden|heute|morgen|gestern)$/;
 const CX_TIME2B = /^(tag|abend|morgen|mittag|nachmittag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|sommer|winter|herbst|frühling|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|woche|monat|jahr|acht|neun|zehn|elf|zwölf|eins|zwei|drei|vier|fünf|sechs|sieben|früh)$/;
+// A first word written small in the tiles (a name keeps its capital).
+function cxSmallStart(w) { return CX_FR ? CXF.smallStart(w) : CX_SMALL_START.test(w); }
 function cxTimeLen(w, i) {
   const a = (w[i] || "").toLowerCase(), b = (w[i + 1] || "").toLowerCase();
   // (um acht Uhr: the Uhr moves with it)
@@ -356,7 +376,9 @@ const _cxOrders = new WeakMap();
 function cxOrders(item) {
   if (_cxOrders.has(item)) return _cxOrders.get(item);
   const out = [];
-  cxAnswers(item).forEach(ans => {
+  // French: a time phrase first or last, a question's three forms (course-fr.js)
+  if (CX_FR) cxAnswers(item).forEach(ans => out.push(...CXF.orders(ans)));
+  else cxAnswers(item).forEach(ans => {
     if (/\bsondern\b/i.test(ans)) return;
     // A main clause, then ", weil … / , dass … / , denn …": only the main
     // clause in front moves (Heute gehe ich nicht joggen, weil es regnet);
@@ -408,7 +430,9 @@ function cxOrders(item) {
 //   section's detectors (cxDiagnose) to name the rule it broke.
 // A gap with letters attached ("Z___t (time)") is answered with the letters
 // that fill it (ei) — or the whole word (zeit): both are right.
-const CX_GAP = /([A-Za-zÄÖÜäöüß]*)___([A-Za-zÄÖÜäöüß]*)/;
+const CX_GAP = new RegExp(`([${CX_LET}]*)___([${CX_LET}]*)`);
+// A bare gap (not one inside a word).
+const CX_BARE_GAP = new RegExp(`(^|[^${CX_LET}])___([^${CX_LET}]|$)`);
 function cxAnswers(item) {
   const a0 = (item.a || []).map(String), m = typeof item.q === "string" ? CX_GAP.exec(item.q) : null;
   // gern and gerne are the same word: wherever an answer has one, the other is right too
@@ -419,6 +443,7 @@ function cxAnswers(item) {
 }
 // gern ↔ gerne (Gern geschehen · Gerne!) → the other spelling, or "" when there's none.
 function cxGerne(s) {
+  if (CX_FR) return "";
   const t = String(s).replace(/\b([Gg])ern(e?)\b/g, (w, g, e) => g + (e ? "ern" : "erne"));
   return t !== String(s) ? t : "";
 }
@@ -434,7 +459,7 @@ function cxLineGap(q) {
 // also accepts just what fills the gap ("das Museum"): the words of the
 // answer that sit where the ___ is, the rest of the sentence being given.
 function cxGapFills(item) {
-  if (item.k === "order" || typeof item.q !== "string" || !/(^|[^A-Za-zÄÖÜäöüß])___([^A-Za-zÄÖÜäöüß]|$)/.test(item.q) || cxLineGap(item.q)) return [];
+  if (item.k === "order" || typeof item.q !== "string" || !CX_BARE_GAP.test(item.q) || cxLineGap(item.q)) return [];
   const tpl = item.q.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
   const parts = tpl.split("___");
   if (parts.length !== 2 || !(parts[0].trim() || parts[1].trim())) return [];
@@ -452,7 +477,7 @@ function cxGapFills(item) {
 // rennen durch den Park.» — is checked as the words that sit in the gap
 // (the rest must be the sentence as shown). → those words, or null.
 function cxGapInner(item, typed) {
-  if (item.k === "order" || typeof item.q !== "string" || !/(^|[^A-Za-zÄÖÜäöüß])___([^A-Za-zÄÖÜäöüß]|$)/.test(item.q) || cxLineGap(item.q)) return null;
+  if (item.k === "order" || typeof item.q !== "string" || !CX_BARE_GAP.test(item.q) || cxLineGap(item.q)) return null;
   const tpl = item.q.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
   if (tpl.split("___").length !== 2) return null;
   // The sentence the gap sits in: the whole prompt, or — in a two-part one —
@@ -462,7 +487,7 @@ function cxGapInner(item, typed) {
   const cut = t => t.split(/\s*→\s*|\s+[—–]\s+/).find(x => x.includes("___"));
   if (cut(tpl) && cut(tpl) !== tpl) segs.push(cut(tpl).trim());
   const T = cxToks(typed);
-  const W = String(typed).replace(/[.,!?;:„“"«»‚‘’()…–—→]/g, " ").split(/\s+/).filter(Boolean);
+  const W = CX_FR ? CXF.words(String(typed).replace(/→/g, " ")) : String(typed).replace(/[.,!?;:„“"«»‚‘’()…–—→]/g, " ").split(/\s+/).filter(Boolean);
   const fills = [...(item.a || []).map(String), ...cxGapFills(item)].map(cxLoose);
   let full = null;
   for (const seg of segs) {
@@ -498,19 +523,24 @@ function cxGapInner(item, typed) {
 // English words that never stand in a German sentence (an, so, will, was,
 // her, die, man are German too, so they're not on the list).
 const CX_EN_WORDS = new Set("the your his their its it is are object subject sounds like word words verb not allowed they you he she we of to with and or what which who me him them us this that at end says my our a plural singular polite formal friend friends someone something question answer yes no one two three how why when where after before let lets would should could couldn wouldn find almost hungry ill but working now greet politely conversation dative accusative nominative genitive umlaut both then i m t ll re ve don can".split(" "));
-function cxEnglish(s) { return String(s || "").toLowerCase().split(/[^a-zäöüß]+/).some(w => CX_EN_WORDS.has(w)); }
+function cxEnglish(s) { if (CX_FR) return CXF.foreign(s); return String(s || "").toLowerCase().split(/[^a-zäöüß]+/).some(w => CX_EN_WORDS.has(w)); }
 function cxSayClean(s) {
-  return String(s == null ? "" : s).replace(/\*+|\{\{|\}\}|\(\(|\)\)|\[\[|\]\]|~~/g, "")
+  const t = String(s == null ? "" : s).replace(/\*+|\{\{|\}\}|\(\(|\)\)|\[\[|\]\]|~~/g, "")
     .replace(/[«»„“”]/g, "").replace(/\([^()]*\)/g, " ").replace(/\s+([.,!?;:])/g, "$1").replace(/\s+/g, " ").trim();
+  // (French: a gap filled with an elided word — «Il n' habite» → «Il n'habite»)
+  return CX_FR ? t.replace(new RegExp(`([${CX_LET}])['’]\\s+`, "g"), "$1'") : t;
 }
-const cxSaySentence = s => /^[A-ZÄÖÜ]/.test(s) && /[.!?]$/.test(s) && s.split(" ").length > 1;
+const CX_UP_START = new RegExp(`^[${CX_UPC}]`), CX_UP_START0 = new RegExp(`^[${CX_UPC}0-9]`), CX_LOW_START = new RegExp(`^[${CX_LOW}]`);
+const CX_NOT_LET = new RegExp(`[^${CX_LET}]`, "g");
+const cxSaySentence = s => CX_UP_START.test(s) && /[.!?]$/.test(s) && s.split(" ").length > 1;
 // The German parts of a prompt said together: a space after a full stop,
 // ! or ? before a capital ("Wer ist das? Das ist …"); otherwise the dash
 // the prompt had ("Die Suppe ist zu heiß — ich esse sie später.").
-const cxSayJoin = parts => parts.reduce((acc, p) => !acc ? p : acc + (/[.!?]$/.test(acc) && /^[A-ZÄÖÜ0-9]/.test(p) ? " " : " — ") + p, "");
+const cxSayJoin = parts => parts.reduce((acc, p) => !acc ? p : acc + (/[.!?]$/.test(acc) && CX_UP_START0.test(p) ? " " : " — ") + p, "");
 // A noun the decks know, with its capital ("schule" → "Schule"), else "".
 let _cxNouns = null;
 function cxDeckNoun(w) {
+  if (CX_FR) return ""; // (French nouns are written small)
   if (!_cxNouns) {
     _cxNouns = new Map();
     try {
@@ -538,7 +568,7 @@ function cxSayFill(q, ans) {
   // "___ ist das? — Das ist eine Steckdose.": German on both sides, both said;
   // an English side ("Den Bus nehme ich nicht. — the object: ___") goes.
   // An English label before the gap goes too ("die Rechnung → a: ___ Rechnung").
-  let parts = t.split(/\s+[—–]\s+/).filter(Boolean).filter(p => p.includes("___") || !cxEnglish(p))
+  let parts = t.split(/\s+[—–]\s+/).filter(Boolean).filter(p => p.includes("___") || !cxEnglish(p)).filter(p => !(CX_FR && CXF.tensePart.test(p.trim())))
     .map(p => p.includes("___") ? p.replace(/^([^:]*):\s*(?=.*___)/, (m, l) => cxEnglish(l) ? "" : m) : p);
   const gp = parts.find(p => p.includes("___"));
   const others = parts.filter(p => p !== gp);
@@ -549,7 +579,7 @@ function cxSayFill(q, ans) {
   // The gap sits in English ("Every Sunday we call grandma. ___"): only an
   // answer that is a sentence of its own is said.
   // (a gap inside a word — "Z___t (time)" — is judged by the word filled in: "Z t" alone reads as English)
-  const inWord = gp && /[A-Za-zÄÖÜäöüß]___|___[A-Za-zÄÖÜäöüß]/.test(gp);
+  const inWord = gp && new RegExp(`[${CX_LET}]___|___[${CX_LET}]`).test(gp);
   if (!gp || cxEnglish(inWord ? gp.replace("___", ans) : gp.replace("___", " "))) return others.length ? cxSayJoin(others) : cxSaySentence(ans) ? ans : "";
   const [p0, p1] = gp.split("___");
   // The answer may already hold the words around the gap ("Ich weiß, dass ___" + the whole sentence).
@@ -559,11 +589,13 @@ function cxSayFill(q, ans) {
     && P0.every((x, i) => A[i] === x) && P1.every((x, i) => A[A.length - P1.length + i] === x);
   let s = (whole ? ans : p0 + ans + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
   // (an answer that opens a new sentence after . ! ? takes the capital: "Chef? Kaum zu glauben!")
-  if (!whole && /[.!?]\s*$/.test(p0) && /^[a-zäöü]/.test(ans)) s = (p0 + ans.charAt(0).toUpperCase() + ans.slice(1) + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
+  if (!whole && /[.!?]\s*$/.test(p0) && CX_LOW_START.test(ans)) s = (p0 + ans.charAt(0).toUpperCase() + ans.slice(1) + p1).replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").trim();
   // A gap that opens a sentence: its first word takes the capital (am → Am Wochenende …).
   if (!p0.trim() && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1))) s = s.charAt(0).toUpperCase() + s.slice(1);
   // (a noun built from its letters keeps its capital: ___ule + sch → Schule)
-  else if (!p0.trim() && /^[a-zäöü]+$/.test(s) && cxDeckNoun(s)) s = cxDeckNoun(s);
+  else if (!p0.trim() && new RegExp(`^[${CX_LOW}]+$`).test(s) && cxDeckNoun(s)) s = cxDeckNoun(s);
+  // (French: an elided word in the gap joins the next — «n' habite» → «n'habite»)
+  if (CX_FR) s = cxSayClean(s);
   return cxSayJoin(parts.map(p => p === gp ? s : p));
 }
 // What the course says once an item is answered: the whole sentence of
@@ -577,10 +609,11 @@ function cxSayText(item, set, ans) {
   if (k === "order") return "";
   const a = ans != null ? ans : (item.a || [])[0];
   // A generated conjugation item: the person and its form (er ist), a command as said (Komm!).
+  if (item.gen && a && CX_FR) return CXF.genSay(item, a);
   if (item.gen && a) return item.t === "im" ? cxSayClean(a).replace(/^./, c => c.toUpperCase()) + "!" : `${item.p === "er" ? "er" : item.p} ${cxSayClean(a)}`;
   const s = cxSayFill(k === "compose" ? "" : item.q, a);
   // Nothing German to say: a lone letter or sound ("k", "ei")
-  return s.replace(/[^A-Za-zÄÖÜäöüß]/g, "").length < 2 ? "" : s;
+  return s.replace(CX_NOT_LET, "").length < 2 ? "" : s;
 }
 // Every text an item can say (all its accepted answers' sentences, the
 // lines of a conversation, a respond item's line, the write model) — the
@@ -591,8 +624,9 @@ function cxSayAll(item, set) {
   else if (k === "write" || k === "open") out.push(cxSayText(item, set));
   else {
     (item.a || []).forEach(a => out.push(cxSayText(item, set, a)));
-    // (the line you answer or transform, when it is a German sentence of its own)
-    if ((k === "respond" || k === "answer" || k === "transform") && typeof item.q === "string" && !/___|…/.test(item.q)) out.push(cxSayClean(item.q));
+    // (the line you answer or transform, when it is a German sentence of its own —
+    // never one that holds the mistake to fix: a set marked fix)
+    if ((k === "respond" || k === "answer" || k === "transform") && typeof item.q === "string" && !/___|…/.test(item.q) && !(set && set.fix)) out.push(cxSayClean(item.q));
   }
   return [...new Set(out.filter(t => t && !cxEnglish(t)))];
 }
@@ -601,7 +635,7 @@ function cxSayItems(set) {
   if (!set.gen) return set.items || [];
   const g = set.gen, t = g.tense || "pr", out = [];
   if (g.kind !== "conj" || typeof vxVerb !== "function") return out;
-  const persons = g.persons || (t === "im" ? ["du", "ihr", "Sie"] : ["ich", "du", "er", "wir", "ihr", "sie"]);
+  const persons = g.persons || (CX_FR ? CXF.genPersons(t) : t === "im" ? ["du", "ihr", "Sie"] : ["ich", "du", "er", "wir", "ihr", "sie"]);
   g.verbs.map(vxVerb).filter(Boolean).forEach(x => persons.forEach(p => { const f = cxGenForm(x, t, p); if (f) out.push({ k: "type", q: "", a: f.acc || [f.ans], gen: true, inf: x.inf, p, t }); }));
   return out;
 }
@@ -609,6 +643,7 @@ function cxSayItems(set) {
 // mostly aren't German ("mixed", "oy", "soft, as in huge") isn't said.
 let _cxDeWords = null;
 function cxGermanish(s) {
+  if (CX_FR) return CXF.frenchish(s);
   if (!_cxDeWords) {
     _cxDeWords = new Set();
     try {
@@ -634,7 +669,7 @@ function cxGermanish(s) {
 // (js/course/en.js, CX_EN: the German exactly as cxSayText / cxQuizSayText
 // give it → its English). Shown under the German, never before the answer.
 // A verb form the track makes ("er geht") gets its verb's meaning instead.
-function cxEnOf(de) { return (de && typeof CX_EN !== "undefined" && CX_EN[de]) || ""; }
+function cxEnOf(de) { return CX_FR ? (de && typeof CX_ES !== "undefined" && CX_ES[de]) || "" : (de && typeof CX_EN !== "undefined" && CX_EN[de]) || ""; }
 function cxVerbEn(inf) {
   const x = inf && typeof vxVerb === "function" ? vxVerb(inf) : null, m = x && typeof vxMeaningCue === "function" ? vxMeaningCue(x) : "";
   return m ? `${x.inf} · ${m}` : "";
@@ -651,7 +686,7 @@ function cxQuizEn(Q) {
   if (!Q.cx && Q.inf && Q.t && Q.p) return cxVerbEn(Q.inf);
   return cxEnOf(cxQuizSayText(Q));
 }
-function cxEnHtml(en) { return en ? `<div class="tr-en" lang="en">${escapeHtml(en)}</div>` : ""; }
+function cxEnHtml(en) { return en ? `<div class="tr-en" lang="${CX_FR ? "es" : "en"}">${escapeHtml(en)}</div>` : ""; }
 // "Advice: An deiner Stelle …", "Plusquamperfekt: wir waren …": the label goes.
 const CX_SAY_LABEL = /^(advice|example|note|tip|answer|polite|formal|informal|spoken|written|präsens|präteritum|perfekt|plusquamperfekt|futur|imperativ|konjunktiv|passiv|nominativ|akkusativ|dativ|genitiv)\s*:\s+/i;
 // The sheet quiz (grammar-ui.js): the whole right sentence, or "".
@@ -663,18 +698,23 @@ function cxQuizSayText(Q) {
   if (!Q.cx && Q.inf && Q.t && Q.p && typeof vxVerb === "function" && typeof vxSayText === "function") {
     const x = vxVerb(Q.inf), t = Q.t === "p2only" ? "p2only" : Q.t;
     const form = x && vxForm(x, t, Q.p, { modal: Q.modal || "" });
+    // (French: a participle asked alone — "payé" — is said alone, not "il payé")
+    if (CX_FR && t === "pp") return form ? form.ans : "";
     return form ? vxSayText({ kind: t, x, p: Q.p, form }) : "";
   }
+  if (CX_FR && CXF.quizNotSaid(Q)) return "";
   const right = Q.k === "type" ? (Q.a || [])[0] : Q.k === "order" ? (Q.a || []).join(" ") : (Q.o || [])[Q.a];
   // (built from tiles, with the full stop or question mark of its English)
   const end = (String(Q.q || "").trim().match(/[.?!]$/) || ["."])[0];
   let s = Q.k === "order" ? cxSayClean(right).replace(/([^.?!])$/, "$1" + end) : cxSayFill(Q.q, right);
-  s = s.replace(CX_SAY_LABEL, "");
+  s = s.replace(CX_FR ? CXF.sayLabel : CX_SAY_LABEL, "");
   // (an English label before the German — "Surprised: Du bist ja …" — is never said)
-  s = s.replace(/^([^:]{1,40}):\s+(?=[A-ZÄÖÜ])/, (m, l) => cxEnglish(l) || !cxGermanish(l.toLowerCase()) ? "" : m);
-  if (/^[a-zäöü]/.test(s) && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1)) && Q.k !== "order") s = s.charAt(0).toUpperCase() + s.slice(1);
+  s = s.replace(new RegExp(`^([^:]{1,40}):\\s+(?=[${CX_UPC}])`), (m, l) => cxEnglish(l) || !cxGermanish(l.toLowerCase()) ? "" : m);
+  if (CX_LOW_START.test(s) && cxSaySentence(s.charAt(0).toUpperCase() + s.slice(1)) && Q.k !== "order") s = s.charAt(0).toUpperCase() + s.slice(1);
   // (an English option — "he works and he is working — both", "mixed" — says nothing)
-  return s.replace(/[^A-Za-zÄÖÜäöüß]/g, "").length < 2 || !cxGermanish(s) ? "" : s;
+  // (French: nor a tense's name picked as the answer — "passé composé")
+  if (CX_FR && CXF.tensePart.test(s.replace(/[.!?]$/, "").trim())) return "";
+  return s.replace(CX_NOT_LET, "").length < 2 || !cxGermanish(s) ? "" : s;
 }
 function cxCheck(item, typed, sec) {
   const fills = cxGapFills(item), answers = [...cxAnswers(item), ...fills, ...(item.k === "order" || item.fixed ? [] : cxOrders(item))];
@@ -689,24 +729,28 @@ function cxCheck(item, typed, sec) {
       const strip = s => s.normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").replace(/\s+/g, " ").trim();
       // A noun (or Sie) written small, mid-sentence: say so.
       const at = strip(a).split(" "), tt = strip(t).split(" ");
-      if (at.length === tt.length && at.some((w, i) => i > 0 && w !== tt[i] && /^[A-ZÄÖÜ]/.test(w))) soft.push("caps");
+      if (at.length === tt.length && at.some((w, i) => i > 0 && w !== tt[i] && CX_UP_START.test(w))) soft.push("caps");
       return { ok: true, soft, right: a };
     }
   }
+  // (French: «je parle pas» — the ne dropped as French speakers do: right at A1, with a note that writing keeps it)
+  if (CX_FR) for (const a of answers) if (CXF.spokenNe(a, t)) return { ok: true, soft: ["spoken"], right: a };
   let extraUml = null;
   for (const a of answers) {
     if (cxLoose(a) === cxLoose(t)) {
       // An umlaut typed where the answer has none is no forgiven slip: it
       // makes another word (müssten for mussten, schön for schon) — umlauts
       // are never needed, so one typed is meant (as in the verb track).
-      const x = cxExtraUmlaut(a, t);
+      // (French: an accent typed on à / où / là … where the plain word goes — à for the verb a)
+      const x = CX_FR ? CXF.extraAccent(a, t) : cxExtraUmlaut(a, t);
       if (x) { extraUml = extraUml || { a, ...x }; continue; }
+      if (CX_FR) return { ok: true, soft: CXF.soft(a, t), right: a };
       const plain = s => cxStrict(s).replace(/ß/g, "ss").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u");
       // (a missing é is no mistake worth a note — only ß and the umlauts)
       return { ok: true, soft: plain(a) !== plain(t) ? [] : [/ß/.test(a) && !/ß/.test(t) ? "ss" : "umlaut"], right: a };
     }
   }
-  if (extraUml) return { ok: false, soft: [], right: extraUml.a, rule: (item.r || [])[0] || null, msg: `No umlaut here: **${extraUml.right}** (not ${extraUml.typed}).` };
+  if (extraUml) return { ok: false, soft: [], right: extraUml.a, rule: (item.r || [])[0] || null, msg: cxT("No umlaut here: **{0}** (not {1}).", extraUml.right, extraUml.typed) };
   // The closest accepted answer, for the feedback and the diagnosis.
   const T = cxToks(t);
   let best = answers[0] || "", bestD = Infinity;
@@ -722,8 +766,10 @@ function cxCheck(item, typed, sec) {
   // One letter off in an ordinary word (not one that carries the grammar):
   // almost — one more try.
   const miss = cxMinus(A, T), extra = cxMinus(T, A);
-  if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !CX_GRAMMAR_TOK.test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
-  const d = cxDiagnose(item, T, A, sec, String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !(CX_FR ? CXF.grammarTok : CX_GRAMMAR_TOK).test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
+  let d = cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  // (French: je ai, de le, ne il… — the elision is the mistake, whatever the lesson)
+  if (!d && CX_FR) { const el = CXF.elision(T, A); if (el) d = { rule: (item.r || [])[0] || null, msg: cxT("{0} is elided before a vowel: **{1}**.", el.w, el.el + "…"), hard: true }; }
   // Only the verb form is off (du wohnt for du wohnst): say so — the item's
   // rule is about something else (a pronoun, the word order) and was right.
   // (a lesson's own diagnosis comes first: it names the rule behind the slip)
@@ -752,13 +798,13 @@ function cxVerbSlip(item, T, A) {
     // every form of the verb in this tense, and the stem it shares
     const forms = new Set();
     persons.forEach(pp => { try { const g = vxForm(x, t, pp); if (g) (g.acc || [g.ans]).forEach(a => cxToks(a).forEach(w => forms.add(w))); } catch (e) {} });
-    const stem = cxLoose(x.inf).replace(/^sich /, "").replace(/(e?n)$/, "");
+    const stem = CX_FR ? CXF.stem(x.inf) : cxLoose(x.inf).replace(/^sich /, "").replace(/(e?n)$/, "");
     const isForm = w => forms.has(w) || (stem.length >= 3 && w.startsWith(stem.slice(0, Math.max(3, stem.length - 1))));
     if (!extra.every(isForm)) continue;
     const right = (f.acc || [f.ans])[0], typed = extra.join(" ");
     // (ich, du, wir, ihr name the subject; er and sie can stand for many)
-    return ["ich", "du", "wir", "ihr"].includes(p) ? `With **${p}**, the verb is **${right}**, not ${typed}.`
-      : `The verb form here is **${right}**, not ${typed}.`;
+    return (CX_FR ? CXF.namePersons : ["ich", "du", "wir", "ihr"]).includes(p) ? cxT("With **{0}**, the verb is **{1}**, not {2}.", p, right, typed)
+      : cxT("The verb form here is **{0}**, not {1}.", right, typed);
   }
   return "";
 }
@@ -773,6 +819,8 @@ function cxVerbSlip(item, T, A) {
 // didn't say which. Picking right is right; picking the other is a miss.
 // Tiles never ask (they carry the umlaut). → the choice + the word typed, or null.
 function cxUmlautChoice(item, typed) {
+  // French: à / où / là / dû / sûr typed without the accent (course-fr.js)
+  if (CX_FR) return CXF.choice(item, typed, cxAnswers(item));
   if (typeof vxUmlautChoice !== "function" || typeof vxVerb !== "function" || typeof vxForm !== "function") return null;
   const vf = item.inf ? [[item.inf, item.t || "pr", item.p || "er"]] : item.vf || [];
   const W = String(typed || "").replace(/[.,!?;:„“"«»()…–—]/g, " ").split(/\s+/).filter(Boolean);
@@ -811,9 +859,9 @@ const cxRx = x => x instanceof RegExp ? x : new RegExp("^" + String(x) + "$");
 function cxWhere(A, tok, orig = null) {
   const i = A.findIndex(t => cxRx(tok).test(t));
   if (i < 0) return "";
-  if (i === A.length - 1) return "at the very end";
+  if (i === A.length - 1) return cxT("at the very end");
   const W = orig && orig.length === A.length ? orig : A;
-  return `right before «${W.slice(i + 1, i + 3).join(" ")}${A.length > i + 3 ? " …" : ""}»`;
+  return cxT("right before «{0}»", `${W.slice(i + 1, i + 3).join(" ")}${A.length > i + 3 ? " …" : ""}`);
 }
 // A noun's article, from the word decks (das Café) — null if unknown.
 const CX_GENDER_NAME = { der: "masculine", die: "feminine", das: "neuter" };
@@ -825,7 +873,7 @@ function cxNounGender(noun) {
       for (const g of ALL_GROUPS) for (const d of g.decks) for (const w of d.words || []) {
         const np = typeof nounParts === "function" ? nounParts(w) : null;
         const key = np && np.noun && normalize(np.noun);
-        if (!key || !CX_GENDER_NAME[np.answer]) continue;
+        if (!key || !(CX_FR ? CXF.genderName : CX_GENDER_NAME)[np.answer]) continue;
         // (two genders for one spelling — der/das See… — : say nothing)
         if (_cxGender.has(key) && _cxGender.get(key) !== np.answer) _cxGender.set(key, null);
         else _cxGender.set(key, np.answer);
@@ -845,8 +893,8 @@ function cxMovedWord(T, A, orig = null) {
     for (let j = 0; j < A.length; j++) {
       if (A[j] !== T[i] || !same(t2, A.filter((_, k) => k !== j))) continue;
       const word = W[j];
-      const where = j === A.length - 1 ? "at the very end" : j === 0 ? "first" : `right before «${W.slice(j + 1, j + 3).join(" ")}${A.length > j + 3 ? " …" : ""}»`;
-      return `«${word}» goes ${where}`;
+      const where = j === A.length - 1 ? cxT("at the very end") : j === 0 ? cxT("first") : cxT("right before «{0}»", `${W.slice(j + 1, j + 3).join(" ")}${A.length > j + 3 ? " …" : ""}`);
+      return cxT("«{0}» goes {1}", word, where);
     }
   }
   return "";
@@ -872,8 +920,8 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "") {
         // The noun it goes with, and its gender when the decks know it:
         // "ein Café … It's das Café (neuter)" says why at once.
         const k = A.indexOf(at), W = orig && orig.length === A.length ? orig : null;
-        const noun = W && W[k + 1] && /^[A-ZÄÖÜ]/.test(W[k + 1]) ? W[k + 1] : "";
-        if (noun) { o.right = `${spell(at)} ${noun}`; const g = cxNounGender(noun); if (g) o.gender = `It's **${g} ${noun}** (${CX_GENDER_NAME[g]}).`; }
+        const noun = W && W[k + 1] && CX_UP_START.test(W[k + 1]) ? W[k + 1] : "";
+        if (noun) { o.right = `${spell(at)} ${noun}`; const g = cxNounGender(noun); if (g) o.gender = cxT("It's **{0} {1}** ({2}).", g, noun, (CX_FR ? CXF.genderName : CX_GENDER_NAME)[g]); }
       }
     } else if (d.t === "seq") {
       const [a, b] = d.seq.map(cxRx);
@@ -916,7 +964,7 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "") {
     // order: the right words in another order — the lesson says which order
     // it teaches (the verb last in a side sentence) instead of the bare
     // "another order". Put it last: a pos detector that fits says more.
-    else if (d.t === "order") { if (cxBagEq(T, A)) { o = {}; const mv = cxMovedWord(T, A, orig); if (mv) o.tail = ` Here: ${mv}.`; } }
+    else if (d.t === "order") { if (cxBagEq(T, A)) { o = {}; const mv = cxMovedWord(T, A, orig); if (mv) o.tail = cxT(" Here: {0}.", mv); } }
     if (o) {
       // (a rule that exists: the course's own, or a verb sheet's point — gs:fu1.r1)
       const rule = d.rule && (!item.r || item.r.includes(d.rule) || cxRule(d.rule) || cxRuleView(d.rule)) ? d.rule : (item.r || [])[0];
@@ -925,7 +973,7 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "") {
   }
   if (cxBagEq(T, A)) {
     const mv = cxMovedWord(T, A, orig);
-    return { rule: (item.r || [])[0], msg: mv ? `All the right words — only one is out of place: ${mv}.` : "All the right words, in another order — compare your line with the answer." };
+    return { rule: (item.r || [])[0], msg: mv ? cxT("All the right words — only one is out of place: {0}.", mv) : cxT("All the right words, in another order — compare your line with the answer.") };
   }
   return null;
 }
@@ -945,14 +993,14 @@ function cxItemKind(set, item) { return item.k || set.t; }
 // (k2) its own form where the verb has one that is said (wäre, hätte, könnte,
 // wüsste), else würde + the infinitive, the one-word form accepted too (käme).
 const CX_GEN_LABEL = { pr: { er: "er/sie/es", sie: "sie (they)" }, pt: { er: "er/sie/es", sie: "sie (they)" }, pf: { er: "er/sie/es", sie: "sie (they)" }, pq: { er: "er/sie/es", sie: "sie (they)" }, k2: { er: "er/sie/es", sie: "sie (they)" }, im: { du: "du:", ihr: "ihr:", Sie: "Sie:" } };
-function cxGenForm(x, t, p) { return t === "k2" ? vxForm(x, x.F.k2special ? "k2o" : "k2w", p) : vxForm(x, t, p); }
+function cxGenForm(x, t, p) { if (CX_FR) return CXF.genForm(x, t, p); return t === "k2" ? vxForm(x, x.F.k2special ? "k2o" : "k2w", p) : vxForm(x, t, p); }
 function cxGenItems(set, n = 10) {
   const g = set.gen;
   if (!g || g.kind !== "conj" || typeof vxVerb !== "function") return [];
   const t = g.tense || "pr", label = CX_GEN_LABEL[t] || {};
-  const out = [], persons = g.persons || (t === "im" ? ["du", "ihr", "Sie"] : ["ich", "du", "er", "wir", "ihr", "sie"]);
+  const out = [], persons = g.persons || (CX_FR ? CXF.genPersons(t) : t === "im" ? ["du", "ihr", "Sie"] : ["ich", "du", "er", "wir", "ihr", "sie"]);
   const verbs = g.verbs.map(vxVerb).filter(Boolean);
-  const q = (x, p) => t === "im" ? `${label[p] || p} ___! (${x.inf})` : `${label[p] || p} ___ (${x.inf})`;
+  const q = (x, p) => CX_FR ? CXF.genQ(x, t, p) : t === "im" ? `${label[p] || p} ___! (${x.inf})` : `${label[p] || p} ___ (${x.inf})`;
   for (let i = 0; i < n * 3 && out.length < n && verbs.length; i++) {
     const x = verbs[i % verbs.length], p = persons[Math.floor(Math.random() * persons.length)];
     const f = cxGenForm(x, t, p);
@@ -970,7 +1018,7 @@ function cxSetItems(set) { return set.gen ? cxGenItems(set, set.n || 10) : set.i
 const CX_SMALL_START = /^(ich|du|er|sie|es|wir|ihr|man|das|der|die|den|dem|ein|eine|einen|kein\w*|mein\w*|dein\w*|sein\w*|unser\w*|heute|morgen|gestern|jetzt|hier|dort|da|im|am|in|um|nein|ja|nicht|warum|wann|wo|wie|was|wer|hast|hat|habt|haben|bist|ist|sind|seid|bin|kommst|kommt|wohnst|wohnt|gehst|geht|kannst|kann|willst|will|musst|muss|arbeitest|arbeitet|trinkst|trinkt|isst|fährst|fährt|spielst|spielt|siehst|sieht|brauchst|braucht|kaufst|kauft|wird|werden|wirst)$/i;
 function cxTiles(set, item) {
   const src = item.tiles || String(item.a[0]).replace(/[.!?]+$/, "").split(/\s+/).map(w => w.replace(/[,;:]$/, ""));
-  const tiles = src.map((w, i) => i === 0 && !item.cap && (set.low || CX_SMALL_START.test(w)) ? w.toLowerCase() : w);
+  const tiles = src.map((w, i) => i === 0 && !item.cap && (set.low || cxSmallStart(w)) ? w.toLowerCase() : w);
   const have = new Set(tiles.map(w => w.toLowerCase()));
   const given = (item.d || set.d || []).filter(w => !have.has(String(w).toLowerCase()));
   const extra = shuffle([...given, ...cxDecoys(set, item, have).filter(w => !given.some(g => String(g).toLowerCase() === w.toLowerCase()))].slice()).slice(0, given.length ? 3 : 2);
@@ -986,7 +1034,7 @@ function cxDecoys(set, item, have) {
   const out = [];
   item.w.forEach(c => String(c).replace(/\([^)]*\)/g, " ").split(/\s+/).forEach(w => {
     w = w.replace(/[,;:]$/, "");
-    if (!w || !/^[A-Za-zÄÖÜäöüß]+$/.test(w) || have.has(w.toLowerCase()) || used.has(cxLoose(w)) || out.some(x => x.toLowerCase() === w.toLowerCase())) return;
+    if (!w || !new RegExp(`^[${CX_LET}]+$`).test(w) || have.has(w.toLowerCase()) || used.has(cxLoose(w)) || out.some(x => x.toLowerCase() === w.toLowerCase())) return;
     out.push(w);
   }));
   // (the same few every time for an item: by its text, not at random)
@@ -1038,8 +1086,9 @@ function cxPlace(item, set) {
     if (run !== null && key(run) !== key(r)) return null;
     run = r; if (!slots.includes(at)) slots.push(at);
   }
-  if (!(CX_PLACE_GIVEN.test(run) || (cue && key(cue) === key(run)))) return null;
-  return { words: Q, run: run.charAt(0).toLowerCase() === run.charAt(0) ? run : (CX_PLACE_GIVEN.test(run) || /^[a-zäöü]/.test(cue) ? run.toLowerCase() : run), end, slots };
+  const given = CX_FR ? CXF.placeGiven : CX_PLACE_GIVEN;
+  if (!(given.test(run) || (cue && key(cue) === key(run)))) return null;
+  return { words: Q, run: run.charAt(0).toLowerCase() === run.charAt(0) ? run : (given.test(run) || CX_LOW_START.test(cue) ? run.toLowerCase() : run), end, slots };
 }
 // The sentence with the word placed before words[at] (at = words.length: at
 // the end). In first place it takes the capital; the old first word gives it
@@ -1047,7 +1096,7 @@ function cxPlace(item, set) {
 function cxPlaceText(pl, at) {
   const w = pl.words.slice();
   let run = pl.run;
-  if (at === 0) { run = run.charAt(0).toUpperCase() + run.slice(1); if (CX_SMALL_START.test(w[0])) w[0] = w[0].charAt(0).toLowerCase() + w[0].slice(1); }
+  if (at === 0) { run = run.charAt(0).toUpperCase() + run.slice(1); if (cxSmallStart(w[0])) w[0] = w[0].charAt(0).toLowerCase() + w[0].slice(1); }
   w.splice(at, 0, run);
   return w.join(" ") + pl.end;
 }
@@ -2022,7 +2071,13 @@ const CX_MOCK = { n: 20, prod: 6, mid: 15, lead: 7, minSecs: 3, minLeft: 3 };
 function cxMonthEnd(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return `${m}-${String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, "0")}`; }
 function cxMonthAfter(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`; }
 function cxMonthBefore(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`; }
-function cxMonthName(m, long = true) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15).toLocaleDateString("en-GB", { month: long ? "long" : "short" }); }
+// A day as the course writes it: the app's own format in German; in French
+// the learner's locale (es-MX: «18 ene 2027»).
+function cxShortDate(d) {
+  if (CX_FR) { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString(CXF.locale, { day: "numeric", month: "short", year: "numeric" }).replace(/\.(?= |$)/g, ""); }
+  return typeof fmtShortDate === "function" ? fmtShortDate(d) : d;
+}
+function cxMonthName(m, long = true) { return new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 15).toLocaleDateString(CX_FR ? CXF.locale : "en-GB", { month: long ? "long" : "short" }); }
 // A mock's deadline, the day it opens, the next one and the one before.
 function cxMockBy(k) { const m = k.slice(0, 7); return k.endsWith("-a") ? `${m}-${String(CX_MOCK.mid).padStart(2, "0")}` : cxMonthEnd(m); }
 function cxMockOpens(k) { return addDays(cxMockBy(k), -CX_MOCK.lead); }
@@ -2065,7 +2120,7 @@ function cxMockStore() {
   return cxMockData();
 }
 // Enough to make a mock of: three lessons done (their rules, their drills).
-function cxMockReady() { return cxOn() && cxMixSections().filter(s => s.prio !== "C").length >= CX_MOCK.minSecs; }
+function cxMockReady() { if (CX_FR && !CXF.exam.mocks) return false; return cxOn() && cxMixSections().filter(s => s.prio !== "C").length >= CX_MOCK.minSecs; }
 // The mock as it stands today — nothing saved (cxMockTouch keeps the day
 // it opened). m: its key · by: its deadline · opens · next: the day the
 // next one opens. st: off (not enough learned yet) · wait (the first one
@@ -2227,7 +2282,7 @@ function cxReadiness(today = studyToday()) {
   if (mock.missed && !red.length) amber.push("missed");
   const level = !deadline ? "none" : red.length ? "red" : amber.length ? "amber" : lessons.done + (mock.count ? 1 : 0) === 0 ? "start" : "green";
   const weakName = mock.weak ? [(cxStage(mock.weak.stage) || {}).sign, (cxStage(mock.weak.stage) || {}).name].filter(Boolean).join(" · ") : "";
-  const fd = d => (typeof fmtShortDate === "function" ? fmtShortDate(d) : d);
+  const fd = d => cxShortDate(d);
   const date = deadline ? fd(deadline) : "";
   let title = "", hint = "";
   if (level === "none") { title = "No exam date yet"; hint = "Set your finish date in ⚙️ Study plan: the countdown, the pace and the mocks all follow it."; }
@@ -2461,7 +2516,7 @@ function cxJournalCopyText() {
   const all = cxJournalList();
   const line = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${e.c ? `, corrected ${e.c}` : ""})\n${e.t}`; };
   const open = all.filter(e => !e.c), done = all.filter(e => e.c);
-  return [`# My German writing — ${all.length} text${all.length === 1 ? "" : "s"}, ${open.length} to correct`,
+  return [`# My ${CX_FR ? CXF.langName : "German"} writing — ${all.length} text${all.length === 1 ? "" : "s"}, ${open.length} to correct`,
     open.length ? `\n## To correct (oldest first) — for each: my mistakes explained, a corrected version, one tip\n\n` + open.map(line).join("\n\n") : "",
     done.length ? `\n## Already corrected — to see how I progress\n\n` + done.map(line).join("\n\n") : ""].filter(Boolean).join("\n");
 }

@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+// The one-command regression check of both apps (PLAN-FR.md §9): runs every
+// test suite the German and the French app have, serves the repo itself, and
+// prints one line a check (pass / FAIL, seconds, its last line of output).
+//
+//   node tools/check-all.mjs                 # everything (≈ 25–40 minutes)
+//   node tools/check-all.mjs --fast          # without the long sims and the slow browser runs
+//   node tools/check-all.mjs --only de       # the German app's checks (and the shared ones)
+//   node tools/check-all.mjs --only fr       # the French app's checks (and the shared ones)
+//   node tools/check-all.mjs --list          # the checks, without running them
+//   node tools/check-all.mjs de.validate fr.t-unit   # some checks by name
+//   node tools/check-all.mjs --jobs 3        # how many run at once (default: CPUs − 1, at most 3)
+//   node tools/check-all.mjs --log DIR       # where each check's output goes (default: $TMPDIR/check-all)
+//   node tools/check-all.mjs --compare DIR   # also compare pass/fail with an earlier run's DIR/summary.json
+//
+// Every check's whole output is kept in the log folder (<name>.log), with a
+// summary.json (name → ok, seconds, last line) to compare a later run with:
+// the German checks must pass exactly as they did before a change.
+//
+// Needs playwright-core (`npm install` once in tools/audio/tests) for the
+// browser checks; the repo is served on :8765 from inside this process (an
+// existing server on that port is used as is).
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import net from "node:net";
+import { fileURLToPath } from "node:url";
+import { serveRepo } from "./day/serve.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const argv = process.argv.slice(2);
+const flag = k => argv.includes("--" + k);
+const opt = (k, d) => { const i = argv.indexOf("--" + k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
+const fast = flag("fast"), only = opt("only", ""), list = flag("list");
+const jobs = Math.max(1, +opt("jobs", Math.min(3, Math.max(1, os.cpus().length - 1))));
+const logDir = path.resolve(opt("log", path.join(os.tmpdir(), "check-all")));
+const compare = opt("compare", "");
+const named = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && /^--(only|jobs|log|compare)$/.test(argv[i - 1])));
+if (only && !["de", "fr"].includes(only)) { console.error('--only takes "de" or "fr"'); process.exit(2); }
+
+// A check: name, app ("de" · "fr" · "both"), the script (from the repo root)
+// and its arguments, env, slow (left out by --fast), browser (needs :8765).
+const C = (name, app, script, args = [], o = {}) => ({ name, app, script, args, env: o.env || {}, slow: !!o.slow, browser: !!o.browser, needs: o.needs || "" });
+const course = lang => {
+  const L = lang === "fr" ? ["--lang", "fr"] : [], p = lang + ".", needs = lang === "fr" ? "js/course-fr.js" : "";
+  return [
+    C(p + "validate", lang, "tools/course/validate.mjs", L, { needs }),
+    C(p + "t-unit", lang, "tools/course/t-unit.mjs", L, { needs }),
+    C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
+    ...(lang === "de" ? [
+      C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
+      C(p + "t-edge", lang, "tools/course/t-edge.mjs", [], { browser: true }),
+      C(p + "t-fixes", lang, "tools/course/t-fixes.mjs", [], { browser: true }),
+      C(p + "t-fixes2", lang, "tools/course/t-fixes2.mjs", [], { browser: true }),
+      C(p + "t-fixes3", lang, "tools/course/t-fixes3.mjs", [], { browser: true }),
+      C(p + "t-stage1", lang, "tools/course/t-stage1.mjs", [], { browser: true, slow: true }),
+      C(p + "t-writing", lang, "tools/course/t-writing.mjs", []),
+    ] : [
+      C(p + "t-edge", lang, "tools/course-fr/t-edge-fr.mjs", [], { browser: true, needs }),
+    ]),
+    C(p + "sim", lang, "tools/course/sim.mjs", lang === "fr" ? ["--app", "fr", "--on"] : [], { slow: true, needs }),
+    C(p + "sim-app", lang, "tools/course/sim-app.mjs", [...L, "--days", "45"], { browser: true, slow: true, needs }),
+  ];
+};
+const CHECKS = [
+  ...course("de"),
+  ...course("fr"),
+  // the verb track (both apps)
+  C("vt.t-french", "fr", "tools/verb-track/t-french.mjs", [], { browser: true }),
+  C("vt.test-content", "de", "tools/verb-track/test-content.mjs"),
+  C("vt.test-content-fr", "fr", "tools/verb-track/test-content-fr.mjs"),
+  C("vt.t-screens", "de", "tools/verb-track/t-screens.mjs", [], { browser: true }),
+  C("vt.t-buttons", "de", "tools/verb-track/t-buttons.mjs", [], { browser: true }),
+  C("vt.t-ui", "de", "tools/verb-track/t-ui.mjs", [], { browser: true }),
+  // the study day: home, travel (both apps), the freeze across devices, the report
+  C("day.t-travel", "de", "tools/day/t-travel.mjs", [], { slow: true }),
+  C("day.t-travel-fr", "fr", "tools/day/t-travel.mjs", [], { slow: true, env: { APP: "fr", PORT: "8791" } }),
+  C("day.t-trips", "de", "tools/day/t-trips.mjs", [], { slow: true }),
+  C("day.t-freeze-sync", "de", "tools/day/t-freeze-sync.mjs", [], { browser: true }),
+  C("day.t-dayend", "de", "tools/day/t-dayend.mjs", [], { browser: true }),
+  C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
+  // quests
+  C("quests.t-quests", "de", "tools/quests/t-quests.mjs", [], { browser: true, slow: true }),
+  C("quests.t-quests-fr", "fr", "tools/quests/t-quests.mjs", [], { browser: true, slow: true, env: { APP: "fr" } }),
+  // sync
+  C("sync.test-merge", "both", "tools/sync/test-merge.mjs"),
+  C("sync.sim-two-devices", "both", "tools/sync/sim-two-devices.mjs", [], { browser: true }),
+  C("sync.sim-two-devices-fr", "fr", "tools/sync/sim-two-devices.mjs", [], { browser: true, env: { APP: "fr" } }),
+  // voice (both apps)
+  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "runtime"], { slow: true }),
+];
+
+let checks = CHECKS.filter(c => (!only || c.app === only || c.app === "both") && (!fast || !c.slow) && (!named.length || named.includes(c.name)));
+for (const n of named) if (!CHECKS.some(c => c.name === n)) { console.error(`unknown check "${n}" (--list shows them)`); process.exit(2); }
+if (list) {
+  for (const c of CHECKS) console.log(`${c.name.padEnd(24)} ${c.app.padEnd(5)} ${c.slow ? "slow " : "     "}${c.browser ? "browser " : "        "}node ${c.script} ${c.args.join(" ")}${Object.keys(c.env).length ? "  (" + Object.entries(c.env).map(([k, v]) => k + "=" + v).join(" ") + ")" : ""}`);
+  process.exit(0);
+}
+
+fs.mkdirSync(logDir, { recursive: true });
+const portBusy = port => new Promise(ok => { const s = net.connect(port, "127.0.0.1"); s.once("connect", () => { s.end(); ok(true); }); s.once("error", () => ok(false)); });
+const server = checks.some(c => c.browser) && !(await portBusy(8765)) ? await serveRepo(8765) : null;
+
+const lastLine = out => (out.trim().split("\n").reverse().find(l => l.trim()) || "").replace(/\x1b\[[0-9;]*m/g, "").trim().slice(0, 110);
+function run(c) {
+  if (c.needs && !fs.existsSync(path.join(ROOT, c.needs))) return Promise.resolve({ name: c.name, ok: null, secs: 0, last: `not built yet (${c.needs})` });
+  const t0 = Date.now(), file = path.join(ROOT, c.script);
+  return new Promise(done => {
+    const log = fs.createWriteStream(path.join(logDir, c.name + ".log"));
+    let out = "";
+    const p = spawn(process.execPath, [file, ...c.args], { cwd: path.dirname(file), env: { ...process.env, ...c.env } });
+    const take = b => { out += b; if (out.length > 4e6) out = out.slice(-2e6); log.write(b); };
+    p.stdout.on("data", take); p.stderr.on("data", take);
+    p.on("close", code => { log.end(); done({ name: c.name, ok: code === 0, secs: Math.round((Date.now() - t0) / 1000), last: lastLine(out) }); });
+  });
+}
+
+console.log(`${checks.length} checks, ${jobs} at a time — output in ${logDir}\n`);
+const results = [], queue = [...checks];
+const show = r => console.log(`${r.ok === null ? "  –  " : r.ok ? " ok  " : "FAIL "} ${r.name.padEnd(24)} ${String(r.secs).padStart(4)}s  ${r.last}`);
+await Promise.all(Array.from({ length: jobs }, async () => { for (let c; (c = queue.shift());) { const r = await run(c); results.push(r); show(r); } }));
+if (server) server.close();
+
+const order = new Map(checks.map((c, i) => [c.name, i]));
+results.sort((a, b) => order.get(a.name) - order.get(b.name));
+fs.writeFileSync(path.join(logDir, "summary.json"), JSON.stringify(Object.fromEntries(results.map(r => [r.name, { ok: r.ok, secs: r.secs, last: r.last }])), null, 1));
+const failed = results.filter(r => r.ok === false), skipped = results.filter(r => r.ok === null);
+console.log(`\n${results.length - failed.length - skipped.length} passed, ${failed.length} failed${skipped.length ? `, ${skipped.length} not built yet` : ""}`);
+if (failed.length) console.log("FAILED: " + failed.map(r => r.name).join(", "));
+let changed = [];
+if (compare) {
+  const before = JSON.parse(fs.readFileSync(path.join(path.resolve(compare), "summary.json"), "utf8"));
+  changed = results.filter(r => before[r.name] && before[r.name].ok !== r.ok);
+  console.log(changed.length ? "CHANGED from " + compare + ": " + changed.map(r => `${r.name} ${before[r.name].ok} → ${r.ok}`).join(", ") : `same pass/fail as ${compare}`);
+}
+process.exit(failed.length || changed.length ? 1 : 0);

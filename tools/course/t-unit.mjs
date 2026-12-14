@@ -6,7 +6,9 @@
 //   • the answers: a right one confirms / moves a due rule, a wrong one
 //     goes to the rule it broke; a rule is learned at stage 2
 import fs from "node:fs"; import vm from "node:vm";
-import { loadCourse } from "./load.mjs";
+import { loadCourse, LANG } from "./load.mjs";
+// --lang fr: the French course's tests (their own file; it exits when done)
+if (LANG === "fr") await import("../course-fr/t-unit-fr.mjs");
 
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) pass++; else { fail++; console.log("  ✗", m, x); } };

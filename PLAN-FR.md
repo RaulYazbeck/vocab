@@ -1,0 +1,649 @@
+# PLAN-FR — bringing the French app up to the German app
+
+The agreed plan for closing **every** gap between the French app (`fr/`) and the
+German app (`de/`): the course, the voices, the games, the grammar, the screens,
+the logs. The German app is the skeleton; the French app gets the same
+skeleton, redesigned where French (and a Spanish-speaking learner) need
+something different. Written 14 December 2026.
+
+**Every build session starts by reading this file, then its own file in
+`plan-fr/`** (`plan-fr/S01-system.md` … `plan-fr/S12-closing.md`). The prompts
+to paste are in `plan-fr/PROMPTS.md`. The German plan (`PLAN.md`) stays the
+reference for *how* each German piece was built; this file says *what* the
+French app gets and why.
+
+---
+
+## 1. Where things stand (audit of 14 Dec 2026)
+
+| Area | German app | French app | Gap |
+|---|---|---|---|
+| Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | ~350 A1/A2 words, same topics (decks are parallel, prompts in Spanish) |
+| Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets (`verb-track-fr.js`, Spanish sheets) | **at par** — only polish |
+| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | **none** — `cxOn()` is German-only | **the big gap** |
+| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | none | full |
+| 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
+| Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
+| Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
+| Personal Hub link | `hub-summary.js` + `tools/hub/bridge.py` (German tab) | none (`hubOn()` German-only) | decision D4 |
+| Voice packs | 70,554 texts (decks, verb forms **A1–B1**, sheets, course) | 18,520 texts (decks, verb forms **A1 only**, idioms) | A2/B1 verb forms, sheet tables/quizzes, course |
+| Tap-to-hear / select-to-hear | yes (`sayTapOn()`) | **off** ("left as it is") | full |
+| A verb form asked in an old card's sentence (`vxWithSentence`) | yes | off (`VX_FR` opts out) | Session 2 (found by the Session 1 audit) |
+| Hints masked while asking (`askHintText`) | yes | off | full |
+| Gender clue on a miss (`genderRuleHtml`) | yes | none | French endings rules |
+| Word-order rule in 🧱 Builder (`wordOrderRuleHtml`) | yes | none | French rules |
+| Games | 17 + verb lab | 15 (🧩 Cases and 🔢 Plurals German-only) | two French replacements + quest |
+| Collections "🔢 plurals" tile, Path plural cards | yes | none (no `pl` data) | French plural/agreement equivalent |
+| Tests | course, verb track, day, quests, sync, audio | verb track (`t-french`, `test-content-fr`), some `APP=fr` runs | French course tests |
+
+What is **not** a gap: the verb track (already full in French), the Path, SRS,
+sync, backup, idioms (96 French vs 80 German), day rollover/travel, quests
+(they run with `APP=fr`). The German-only data fixes (`CARD_MOVES`, the freeze
+gift of 30 Nov, the Sammy deck) are the German learner's own history: no
+French equivalent is needed.
+
+---
+
+## 2. The learner and the goal — decisions
+
+The French app already teaches **a Spanish speaker from México**: the decks'
+prompts, the verb sheets and the verb track's screens are in Spanish. The
+course follows that.
+
+| # | Decision | Default in this plan | Status |
+|---|---|---|---|
+| D1 | Language of the course | Explanations, rules, sheets, course screens, glosses **in Spanish** (México) — like `grammar-sheets-fr.js` and `VXF_ES`. App chrome stays as the rest of the French app. | **confirmed** 14 Dec 2026 (Session 1) |
+| D2 | Exam and finish date | **DELF B1** (all four skills) as the yardstick; the finish date is the one already set in the French app's plan settings (the course paces to it, as the German one does). | **confirmed** 14 Dec 2026 (Session 1) |
+| D3 | Where the sentences live | Everyday life in **France** (Lyon / Paris / Marseille), with the learner's own life as a Mexican (family, food, trips home). Standard French of France, not Québec. | **confirmed** 14 Dec 2026 (Session 1) |
+| D4 | Personal Hub | The app side is generalised (a French summary doc, the bridge with `--lang fr`), but the Hub's French tab lives in the `personal-hub` repo — only if asked. | **confirm in Session 2** |
+| D5 | Register | *tu* and *vous* both taught (vous first with strangers); spoken French (*on*, dropped *ne*) taught as such at B1. | agreed |
+
+A session that finds a decision still marked *confirm* asks it in one question
+before building, then writes the answer in §11.
+
+---
+
+## 3. Principles
+
+1. **German skeleton, French content.** Same engine, same daily loop, same
+   lesson clock, same exercise kinds, same validator discipline. The content is
+   *re-thought* for French and for a Spanish speaker, never word-for-word
+   translated from the German course.
+2. **Think like a Spanish speaker.** Lean on what Spanish already gives
+   (gender exists, subjuntivo ≈ subjonctif, pretérito/copretérito ≈ passé
+   composé/imparfait, *saber/conocer* ≈ *savoir/connaître*), and spend the time
+   where Spanish misleads: the subject pronoun is never dropped; partitives
+   (*du pain*); *y* and *en*; *lui/leur* (not *le*); no "a personal"
+   (*j'aide Marie*); *si j'avais* (never *si j'aurais*); *quand* + futur
+   (*cuando llegues* → *quand tu arriveras*); *espérer que* + indicatif;
+   *depuis / il y a*; false friends of gender (*le lait, la mer, le nez, la
+   dent*); silent letters and nasals.
+3. **All content is ours, written in natural French.** Short everyday
+   sentences; from five words on, our own. Every right answer's Spanish gloss
+   goes in the gloss table.
+4. **Production first.** Every lesson ends with at least one production drill
+   (build, translate from Spanish, answer, write).
+5. **Existing progress is sacred.** Both apps: no word record, verb sheet,
+   stage, quest or sync doc is lost or reset. **Decks are append-only** —
+   progress is keyed by `deckId_idx`, so a new word goes at the *end* of its
+   deck, never in the middle.
+6. **The German app never regresses.** The course engine becomes shared: every
+   German test stays green in every session. A German behaviour changes only by
+   accident never — if a change is needed, it is named in the reply.
+7. **Scalable from Session 1.** Session 1 builds the French side of the system
+   and the whole French skeleton; later sessions only add data. A lesson not
+   built shows as "coming".
+8. **No exercise dropped between sessions.** The French inventory (§5) names
+   every exercise, the session that builds it, and the validator enforces it,
+   exactly as `tools/course/session.mjs` does for the German book.
+
+---
+
+## 4. Architecture — how the French course reuses the German one
+
+The repo's own pattern (`verb-track-fr.js` beside `verb-track.js`) is the model:
+
+```
+js/course-fr.js          CXF — the French side: tokenizer, tolerance, word-order checker,
+                         verb-engine bridge (grammar-fr.js / verb-track-fr.js VXF), the gloss
+                         table hook (CX_ES), Spanish UI strings (CXF_ES), exam = DELF B1.
+                         Loaded before course-de.js in fr/index.html only.
+js/course-de.js          the engine: asks CXF wherever German and French differ;
+                         cxOn() true in French when CXF is loaded. German behaviour unchanged.
+js/course-ui.js          the screens: every visible string through cxT() (Spanish via CXF_ES),
+                         the "📚 By chapter" screen reads the French themes (📚 Por tema).
+js/course/fr/plan.js     the French skeleton (cxDefine: stages, themes, every lesson in order)
+js/course/fr/s*-*.js     the content packs (cxPack / cxCover), one per lesson group
+js/course/fr/writing.js  the writing journal (themes + prompts, Spanish instructions)
+js/course/fr/es.js       CX_ES — the Spanish of every answered sentence
+tools/course-fr/inventory.json   the French "blueprint": themes → points → exercises
+tools/course/*           the validator, coverage, session, sims, tests — with --lang fr
+```
+
+- **The book is replaced by an inventory.** The German course mirrors a book's
+  445 exercises; the French one mirrors **our own inventory** of French grammar
+  A1 → B1 (+ bonus), written in Session 1 in the *same JSON shape* as
+  `tools/book/blueprint.json` (themes in place of chapters, each point with its
+  planned exercises: type and item count). So `session.mjs`, `coverage.mjs` and
+  the validator work for French with `--lang fr`, and nothing needs uploading.
+- **The parity map** (`tools/course-fr/parity.json`): every German section id →
+  the French section(s) that carry its idea, or `drop` with the reason. The
+  validator checks every German section is listed — this is how "every gap
+  bridged" is proved.
+- **Storage:** the French app's own keys (`gv5_fr`, its `S.course`,
+  `S.writing`, `gv5_fr_writing_<year>`) — the same shapes, synced the same way.
+- **Tolerance (French):** a missing accent is a soft slip (as everywhere in the
+  app) **except** where it is grammar: *a/à, ou/où, la/là, du/dû, sur/sûr*
+  → the verb track's 1/2 choice pattern. Elision (*je ai* → *j'ai*) and
+  contractions (*à le* → *au*) are misses with their own rule. Curly or straight
+  apostrophes, spaces before ? ! : ; never matter.
+- **Word order (French):** pronoun placement (*je le vois, je ne le vois pas, je
+  veux le voir, je l'ai vu, donne-le-moi*), negation around the auxiliary,
+  adjective position, the three question forms (intonation, *est-ce que*,
+  inversion with *-t-*) — several right orders accepted by rule, as in German.
+
+---
+
+## 5. The French skeleton
+
+`M` must · `S` should · `C` could (bonus). **DE** = the German lesson whose
+idea it carries (Mirror = same idea; Adapt = same slot, French content;
+New = French-only need). Ids keep the German stage prefixes so the engine's
+stage logic works unchanged. Order below = the order the learner meets them.
+
+### Stage 0 — A1 · Lo básico (Session 4; the pilot in Session 1)
+
+| id | Lesson | P | DE | Why / Spanish angle |
+|---|---|---|---|---|
+| s0.sounds | Sonidos y ortografía: letras mudas, nasales, *e* muda, liaison, acentos | S | s0.sounds (Adapt) | spelling ≠ sound is the first shock for a Spanish speaker |
+| s0.gender | Género: le / la y las pistas; géneros distintos del español | M | s0.gender (Adapt) | *le lait, la mer, le nez, la dent, le sang, la couleur* |
+| s0.art | Artículos: le, la, l', les · un, une, des · elisión | M | s0.art (Adapt) | *des* has no Spanish twin |
+| s0.partitif | Partitivos: du, de la, de l', des | M | s0.acc (slot) | *quiero pan* → *je veux du pain* |
+| s0.plural | Plural y concordancia del adjetivo; adjetivos antes / después | M | s0.plural (Adapt) | the *-s* you don't hear |
+| s0.pron | Pronombres sujeto (¡siempre!), tu / vous, *on* = nosotros, il / elle para cosas | M | s0.pron (Mirror) | Spanish drops the subject; French never |
+| s0.cest | C'est / il est · il y a | M | New | *es* and *hay* split three ways |
+| s0.q | Preguntas sí/no: entonación, *est-ce que*, inversión | M | s0.v2q (Adapt) | no verb-second; three registers |
+| s0.wq | Palabras interrogativas: qui, que / quoi, où, quand, comment, combien, pourquoi, quel | M | s0.wq (Mirror) | |
+| **s0.neg** | **ne … pas · pas de** *(Session 1 pilot)* | M | s0.neg (Mirror) | *nicht/kein* ↔ *ne…pas / pas de*: the perfect twin |
+| s0.num | Números, hora, fechas (soixante-dix, quatre-vingt-dix, le 1er mai) | M | s0.num (Mirror) | |
+| s0.poss | Posesivos y demostrativos: mon / ma / mes, *mon amie*, ce / cet / cette / ces, *le vélo de Paul* | M | s1.poss (moved down: A1 in French) | *su* splits into *son / sa / leur* |
+| s0.place | Lugares: à / en / au / aux + ciudades y países, chez, contracciones au / du | M | New | |
+| s0.verbs | verb lesson: Présent, Futur proche, Impératif, the passé composé's structure | M | s0.verbs (Mirror) | drills only; sheets stay in the verb track |
+| s0.recap | Checkpoint: lo básico | M | s0.recap | |
+
+### Stage 1 — A2 · Construir oraciones (Sessions 5, 6, 7)
+
+| id | Lesson | P | DE | Why / Spanish angle |
+|---|---|---|---|---|
+| s1.order | Orden: adjetivo tras el nombre, adverbio tras el verbo, *bien / déjà / pas* entre auxiliar y participio | M | s1.front (Adapt) | |
+| s1.neg2 | ne … jamais, rien, personne, plus, pas encore, ne … que | M | s1.neg2 (Mirror) | *no…nada* → *ne…rien* (no *pas*) |
+| s1.resp | Respuestas y saludos: **si** a una pregunta negativa, moi aussi / moi non plus, volontiers, je vous en prie | M | s1.resp (Mirror) | |
+| s1.pc | verb lesson: passé composé complete (être, agreement) | M | s1.pf (Mirror) | |
+| s1.cod | Pronombres COD: le, la, l', les — antes del verbo, con infinitivo, en el passé composé | M | s0.accpron + s1.dat (Adapt) | *quiero verlo* → *je veux le voir* |
+| s1.coi | Pronombres COI: lui, leur; me, te, nous, vous | M | s1.datpron (Mirror) | *le / les* español → *lui / leur* |
+| s1.verbcod | ¿Directo o con à? aider qqn, écouter, attendre, regarder · téléphoner à, plaire à, demander à | M | s1.datverb (Mirror) | no "a personal": *j'aide Marie* |
+| s1.codcoi | Contraste: le / la / les vs lui / leur | M | s1.accdat (Mirror, contrast) | |
+| s1.yen | *y* y *en* (lugares y cantidades): j'y vais, j'en veux deux | M | New | no Spanish equivalent |
+| s1.quel | qui / que / quoi, quel(le)(s), lequel, qu'est-ce que / qu'est-ce qui | M | s1.wer (Mirror) | |
+| s1.prep | Preposiciones de lugar: dans, sur, sous, devant, à côté de, en face de, près de | M | s1.accprep + s1.datprep + s1.twoway (merged) | no case to choose |
+| s1.time | Contraste: depuis · il y a · pendant · pour · en · dans | M | s1.wowohin (slot, contrast) | *hace* → *il y a* or *depuis* |
+| s1.conj | et, mais, ou, donc, car, parce que, quand, si — *que* nunca se omite | M | s1.conj1 + s1.conj2 (merged; no verb-last rule) | |
+| s1.modal | pouvoir, vouloir, devoir + infinitivo · il faut · pronombre con modal | M | s1.modal (Mirror) | |
+| s1.savoir | savoir vs connaître (y savoir vs pouvoir: *je sais nager*) | M | s1.wissen (Mirror) | *saber / conocer* maps 1:1 |
+| s1.refl | Verbos pronominales; en passé composé con être; los que difieren del español | M | s1.refl (Mirror) | *se souvenir de, se marier avec* |
+| s1.im | verb lesson: Imparfait | M | s1.pt21 (slot) | |
+| s1.pcim | Contraste: passé composé vs imparfait | M | New (contrast) | pretérito / copretérito; *he comido* ≠ always *j'ai mangé* |
+| s1.verbprep | Verbo + à / de: penser à, parler de, avoir besoin de, jouer à / de, s'occuper de | M | s1.verbprep (Mirror) | |
+| s1.fu | verb lesson: Futur simple | S | s1.fu (Mirror) | |
+| s1.comp | Comparativo y superlativo: plus / moins / aussi … que, autant de, meilleur / mieux | M | s1.comp (Mirror) | |
+| s1.adv | Adverbios: -ment, bon / bien, mauvais / mal, posición | M | s2.adv (moved up: A2 in French) | |
+| s1.adj | Adjetivos: beau / bel / belle, nouveau, vieux; posición que cambia el sentido | M | s1.adj (Adapt: no endings ×3) | |
+| s1.inf | Infinitivo: verbo + inf, + à + inf, + de + inf · pour / sans / avant de + inf | M | s1.zu (Mirror) | *zu* ↔ *de/à*: a close twin |
+| s1.co | verb lesson: Conditionnel (je voudrais, tu pourrais) | M | s2.k2 (earlier: A2 in French) | |
+| s1.tout | tout / tous / toute / toutes, chaque, chacun, quelques, plusieurs | S | New | |
+| s1.impron | Imperativo con pronombres: donne-le-moi, ne le fais pas | S | New | |
+| s1.recap | Checkpoint: construir oraciones | M | s1.recap | |
+
+### Stage 2 — B1 · Oraciones largas (Sessions 8, 9)
+
+| id | Lesson | P | DE | Why / Spanish angle |
+|---|---|---|---|---|
+| s2.rel | Relativos: qui, que, où | M | s2.rel (Mirror) | Spanish *que* for both → *qui* or *que* |
+| s2.relprep | dont, ce qui / ce que, avec qui, lequel / auquel / duquel | M | s2.relprep (Mirror) | |
+| s2.yen | y / en con verbos: j'y pense, j'en parle · à quoi ? de quoi ? · à lui vs y | M | s2.woda (Mirror) | *woran/daran* ↔ *à quoi/y* |
+| s2.dpron | Dos pronombres: me le, le lui, y en; con imperativo | M | s1.datpron's "two objects" (moved: B1 in French) | *se lo* → *le lui* |
+| s2.sj | verb lesson: Subjonctif | M | — (verb track) | |
+| s2.sjuse | ¿Indicativo o subjuntivo? il faut que, vouloir que, emociones, duda · *espérer que* + indicativo · *je pense que* / *je ne pense pas que* | M | New | where Spanish helps and where it misleads |
+| s2.conj | bien que, pour que, avant que, jusqu'à ce que (+ subj) · pendant que, parce que, après que (+ ind) · sans que | M | s2.conj3 (Mirror) | *después de que* + subj → *après que* + ind |
+| s2.quand | Contraste: quand + futur · si vs quand · lorsque | M | s2.alswenn (Mirror, contrast) | *cuando llegues* → *quand tu arriveras* |
+| s2.indq | Preguntas indirectas: si, ce que, ce qui, où — sin inversión | M | s2.indq (Mirror) | |
+| s2.disc | Discurso indirecto y concordancia de tiempos: il a dit qu'il viendrait | M | s4.k1 (earlier: B1 in French) | |
+| s2.pq | verb lesson: Plus-que-parfait | S | s2.pt2 (Mirror) | |
+| s2.cond | Si: si + présent / futur · si + imparfait / conditionnel · comme si | M | s2.cond (Mirror) | **never** *si j'aurais* |
+| s2.cp | verb lesson: Conditionnel passé (+ si + plus-que-parfait) | S | s4.k2p (earlier: B1 in French) | |
+| s2.ge | verb lesson: Gérondif; participe présent | S | s2.ptadj (slot) | |
+| s2.pv | verb lesson: Voix passive | S | s2.pv (Mirror) | |
+| s2.on | *on*, se + verbo (ça se mange), se faire + inf | S | s2.man (Mirror) | *se vende* → *ça se vend / on vend* |
+| s2.faire | faire + infinitivo, laisser + infinitivo | S | s2.lassen (Mirror) | *je fais réparer ma voiture* |
+| s2.modpf | Modales compuestos: j'ai dû, j'aurais dû / pu / voulu, il a fallu | S | s2.modpf (Mirror) | |
+| s2.connect | Conectores para escribir: cependant, pourtant, donc, en effet, par contre, d'abord … enfin, à mon avis | M | s2.gen + s2.genprep (slot) | DELF B1 written and oral |
+| s2.oral | Francés hablado: *ne* caído, ben, du coup, en fait, quoi, hein | S | s2.part (Adapt) | |
+| s2.relief | Énfasis y respuestas cortas: c'est … qui / que, moi, je …; moi si, pas moi | S | s2.short (Mirror) | |
+| s2.neg3 | ni … ni, aucun(e), nulle part, ne … plus personne | S | New | |
+| s2.indef | quelqu'un, quelque chose (de bon), n'importe qui / quoi / où | S | s2.ndecl (slot) | |
+| s2.recap | Checkpoint: oraciones largas | M | s2.recap | |
+
+### Stage 3 — 💬 Conversation (Session 10) — each placed right after the grammar it needs
+
+| id | Unit | P | After | DE |
+|---|---|---|---|---|
+| s3.greet | Saludos y presentaciones (la bise, tu / vous, se présenter) | M | s1.time | s3.greet |
+| s3.way | Pedir el camino y moverse (métro, gare, billet) | M | s1.prep | s3.way + s3.bus |
+| s3.food | Café y restaurante (commander, l'addition, la carte / le menu) | M | s1.co | New (French life) |
+| s3.shop | Compras y precios (la taille, plus grand, c'est combien) | M | s1.adj | s3.shop |
+| s3.health | Médico y farmacia (prendre rendez-vous, j'ai mal à) | S | s1.recap | s3.school (slot) |
+| s3.travel | Viaje y hotel: reservar, reclamar | M | s2.cond | s3.travel |
+| s3.opinion | Dar tu opinión (DELF B1 oral, parte 3) | M | s2.connect | New (exam) |
+
+### Stage 4 — ✦ Después del B1 · bonus (Session 11)
+
+| id | Lesson | DE |
+|---|---|---|
+| s4.ps | Passé simple — reconocerlo al leer | s2.pt2's "written past" |
+| s4.sjp | Subjonctif passé | New |
+| s4.fa | Futur antérieur | s4.fu2 (Mirror) |
+| s4.ppacc | Concordancia del participio con avoir (*la lettre que j'ai écrite*) | s4.prefix (slot) |
+| s4.nom | Nominalización y registro escrito | s4.ext (Adapt) |
+| s4.pvx | Pasiva avanzada: se voir + inf, se laisser, être à + inf | s4.pvx (Mirror) |
+| s4.ne | *ne* expletivo y *ne* sin *pas* (registro formal) | New |
+
+**German lessons with no French lesson** (in `parity.json` as `drop`, with the
+reason): s0.acc (no cases — its slot goes to the partitives), s1.sep (no
+separable verbs), s1.pt21 / s2.pt2's Präteritum drills (French has no
+everyday written past of that kind; the imparfait and passé simple carry the
+idea), s1.conj2's verb-last rule (French word order doesn't change after
+*parce que*), s1.wowohin (*à / en* serve both), s2.gen and s2.genprep (no
+genitive: *de* + noun, taught in s0.poss), s2.ndecl (no n-declension),
+s4.prefix (no separable prefixes), s3.bus (merged into s3.way), s3.school
+(replaced by s3.health + s3.opinion, which the DELF needs).
+
+**Size:** ~15 A1 + ~28 A2 + ~24 B1 lessons + 7 units + 7 bonus ≈ **80
+lessons, ~100 sheets** — the same order as the German course. Verb lessons
+link the existing French verb sheets and add their drills only.
+
+---
+
+## 6. Exercise kinds and volume
+
+The German kinds unchanged (`pick · type · transform · compose · answer ·
+translate · write / open · respond · order`, PLAN.md §7). French specifics:
+
+- **translate** goes **from Spanish** (the learner's language), never English.
+- **8–10 items** per drill set; every lesson ends with production; generators
+  (`gen: { kind: "conj" … }`) for pure conjugation, using the French engine.
+- **Verb forms in sentences** (`vf`) are checked against `grammar-fr.js` /
+  `VXF` forms: pr · pc · im · fu · co · fp · pq · cp · sj · ip · ge · pv.
+- **Diagnosis** (`diag`): every lesson names its typical Spanish-speaker
+  mistakes as detectors and as validator cases (*je suis 20 ans*, *si
+  j'aurais*, *je le donne* for *je lui donne*, *j'aide à Marie*, *je veux de
+  pain*, *je ne veux pas du pain*, *il est un médecin*, *quand tu arrives* for
+  a future, *après qu'il soit*, *je suis allé à la France* …).
+
+---
+
+## 7. The daily loop, the clock, the screens
+
+Identical to the German app (PLAN.md §8–§10): Words · warm-up · sheet · drill ·
+review · writing inside the session length; the lesson clock (one lesson at a
+time, a break of G study days between, paced to the French finish date − 40
+days); test-outs in Stage 0; contrast days; stage checkpoints at 80 %.
+
+**Pacing — the runway (audit of 14 Dec 2026).** The French course starts on
+14 Dec 2026 with **204 days** to its target (6 Jul 2027 = 15 Aug − 40) for
+**139 paced sheets** (74 Must/Should lessons: their estimates, the pilot's
+real sheet, the verb lessons' verb sheets, 3 checkpoints): a break of
+**G = 0.9** study day after each lesson — status 🟠 *justo* from day one. The
+German course had 261 days for 132 (G = 2.1). Same engine, same clock: it
+adapts to my rhythm (`cxAttend`: the share of days I opened the app over 4
+weeks scales the days left), to my date (G recomputed every day from it), and
+when behind it brings a second sheet every other day and lets Should lessons
+give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
+
+| My rhythm | Every lesson done | Rules 🌳 Known by 15 Aug |
+|---|---|---|
+| every day · 20 % · 30 % · 35 % of days skipped | 2–5 Jul ✓ (target 6 Jul) | all |
+| 40–45 % skipped | 10 Jul – 7 Aug | 85–99 % |
+| half the days skipped | 8–9 Aug, or 69/74 lessons | 81–85 % |
+| a 30-day break in December | ✓ on target | all |
+| a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
+
+Full matrix: **39/54** (German 54/54); the 15 misses are the rows above plus
+«starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
+139 sheets (German's absolute dates, not a French case). **So:** keep the app
+open about two days in three and the course lands on time; less and it still
+ends before the exam, with fewer rules Known. To keep it so, the content
+sessions hold the paced sheets at **140 at most** (`CXF_SHEET_BUDGET`,
+checked by the validator — `plan-fr/CONTENT-RECIPE.md` §3). If the runway must
+grow, the levers (each a decision for §11, none taken): a later finish date;
+`CX_LAG` 40 → 30 days for French (+10 days, less exam-prep margin); more
+lessons as Should (they give way when behind) or Could (after B1).
+
+Screens: **📖 Curso**, **🧩 Practicar** (Para hoy · Puntos débiles · Mezcla),
+**📚 Por tema** (the inventory's themes in place of the book's chapters),
+**✍️ Escritura** (A1 · A2 · B1, themes, 🎲), **🎓 Examen** (DELF B1
+countdown, two mocks a month, readiness), the Journey's "📖 Gramática · x/N".
+
+---
+
+## 8. Session map — 12 sessions
+
+One session = one new chat. Paste the shared prompt + that session's line
+(`plan-fr/PROMPTS.md`). After each session: test in the app, merge its branch
+into `main`, bring the issues to the next one. Content sessions (4–11) all
+follow `plan-fr/CONTENT-RECIPE.md`; their own files list the lessons, the
+rules each must teach and the Spanish-speaker mistakes each must catch.
+
+| # | File | Builds | Depends on |
+|---|---|---|---|
+| 1 | `plan-fr/S01-system.md` | French course system: CXF adapter, Spanish strings, French skeleton + inventory + parity map, validator/tests with `--lang fr`, **pilot: ne…pas / pas de** | — |
+| 2 | `plan-fr/S02-app-parity.md` | Everything outside the course: tap/select-to-hear, hint masking, gender clues, Builder word-order rules, French replacements for 🧩 Cases and 🔢 Plurals, quests, collections, Hub (D4) | 1 (shared French helpers) |
+| 3 | `plan-fr/S03-decks-voice.md` | Vocabulary parity (append-only) + voice: A2/B1 verb forms, sheet tables & quizzes, new words | 2 |
+| 4 | `plan-fr/S04-stage0.md` | Stage 0 (A1) complete + ✍️ writing journal | 1 |
+| 5 | `plan-fr/S05-stage1a.md` | Stage 1A: order, negation II, responses, PC, COD / COI, y / en, quel | 4 |
+| 6 | `plan-fr/S06-stage1b.md` | Stage 1B: prepositions, time words, conjunctions, modals, savoir, pronominal, imparfait, PC vs imparfait, verb + à / de | 5 |
+| 7 | `plan-fr/S07-stage1c.md` | Stage 1C: futur, comparison, adverbs, adjectives, infinitive, conditionnel, tout, imperative + pronouns, checkpoint | 6 |
+| 8 | `plan-fr/S08-stage2a.md` | Stage 2A: relatives ×2, y / en with verbs, two pronouns, subjonctif + its use, conjunctions, quand, indirect questions, reported speech | 7 |
+| 9 | `plan-fr/S09-stage2b.md` | Stage 2B: PQP, si-clauses, cond. passé, gérondif, passive, on, faire + inf, modals compound, connectors, spoken French, emphasis, negation III, indefinites, checkpoint | 8 |
+| 10 | `plan-fr/S10-conversation.md` | The 7 conversation units | 9 |
+| 11 | `plan-fr/S11-bonus-exam.md` | Post-B1 bonus + 🎓 DELF exam screen and mocks + coverage 100 % | 10 |
+| 12 | `plan-fr/S12-closing.md` | The closing audit: every gap of §1 checked off, review by independent readers, full test run, voice audit, docs | 11 |
+
+**Voice in every content session (4–11):** the session records what its own
+lessons say once answered (`tools/audio`, `--langs fr`), within the month's
+character room (guard 900,000; check `tools/audio/state/usage.json` first).
+What doesn't fit is listed under §10 for the next month.
+
+---
+
+## 9. Definition of done (every session)
+
+- Every lesson the session builds has its sheet(s), rules, drills, at least one
+  production drill, its Spanish glosses, and every inventory exercise of it a
+  status (built · generated · skipped with a reason · planned for a later
+  session that builds it).
+- `node tools/course/validate.mjs --lang fr` and the **French tests** pass.
+- **The German regression suite passes unchanged** (`plan-fr/S01-system.md`
+  §"The regression command" — Session 1 makes it one command:
+  `node tools/check-all.mjs`).
+- Existing progress loads unchanged in both apps (the test profiles).
+- `DONE` raised in `tools/course/session.mjs --lang fr` to this session.
+- §10 (built log) of this file updated: what was built, the numbers, what
+  moved, what's left.
+- Committed and pushed — **all** changed files together — and the reply says
+  exactly what was pushed, what was only local, and gives a short test checklist.
+
+---
+
+## 10. Built log
+
+*(Each session appends its entry here: date, what was built, numbers — lessons,
+sheets, rules, drill sets, items — tests run, voice recorded, characters used,
+issues left for the next session.)*
+
+### Session 1 — 14 Dec 2026 · the French course system, piloted on *ne … pas · pas de*
+
+**Branch.** Built on `claude/confident-curie-elz462`, fast-forwarded first to the
+plan commit (`727b22c`, the plan branch, not yet in `main`).
+
+**Built.**
+- `js/course-fr.js` (**CXF**, loaded before `course-de.js` in `fr/index.html`
+  only): the French tokenizer and text keys; tolerance (accents soft except the
+  grammar pairs *a/à, ou/où, la/là, du/dû, sur/sûr* → the 1/2 choice in Spanish;
+  curly apostrophes, spaces before `? ! : ;`; a missing apostrophe and a hyphen
+  slip are soft notes; elision misses — *je ai, le ami* — are real misses with
+  their rule); spoken *ne* (*j'ai pas de voiture* right at A1 with the note
+  «así se dice al hablar; por escrito lleva «ne»» — only around a conjugated
+  verb: *ne pas* + infinitive keeps its *ne*); the word orders (question forms:
+  intonation · est-ce que · inversion; a time phrase first or last); the verb
+  bridge to `verb-track-fr.js`; Spanish-vs-French detection (what is said, what
+  is a gloss); the exam switch (`CXF_EXAM`: DELF B1, mocks and the 🎓 screen off
+  until Session 11); `CXF_ES` — every course screen string in Spanish
+  (**253 keys**, 0 missing: `tools/course-fr/strings.mjs` reads them from the
+  code, the label tables and placeholders included).
+- `js/course/fr/plan.js`: the whole skeleton — **5 stages** (Lo básico ·
+  Construir oraciones · Oraciones largas · Conversación · Después del B1),
+  **20 themes**, **81 lessons**, each with its session, stage, level, priority,
+  `after`, kind and inventory points; the 38 French verb sheets assigned once to
+  the 10 verb lessons.
+- `tools/course-fr/inventory.json`: **430 exercises** of our own (4–8 a lesson,
+  each lesson ending in production), in the blueprint's shape.
+  `tools/course-fr/parity.json`: all **73** German lessons → French ids, **11**
+  dropped with their reason and slot (Akkusativ, separable verbs, Präteritum
+  2/1, wo/wohin, Perfekt 2, bus/school scenarios, Genitiv ×2, n-declension,
+  prefixes).
+- The pilot `js/course/fr/s0-negation.js` (*ne … pas · pas de*, s0.neg, Session 1
+  in the skeleton): **1 sheet** (cxf.neg1: structure, why, a table of 5 rows, 5
+  examples, the trap, **13 quiz questions**), **4 rules** (ne … pas, pas de,
+  with être the article stays, ne pas + infinitive), **9 diagnoses** (the
+  Spanish speaker's mistakes: *pas un/du*, *pas de la*, a missing *ne*/*pas*,
+  *ne* or *pas* misplaced …), **12 drill sets / 118 items** (pick, type,
+  transform, answer, two verbs, «¿Cuál está bien?», «Corrige el error» — marked
+  `fix`, its wrong sentences never said —, compose, translate from Spanish,
+  write 8), its exercises 5.1–5.8 covered; **101 Spanish glosses**
+  (`js/course/fr/es.js`, `CX_ES`).
+- Tools with `--lang fr` (German default unchanged): `load`, `validate` (→
+  `tools/course-fr/validate-fr.mjs`), `t-unit` (→ `t-unit-fr.mjs`), `t-course`
+  (→ `t-course-fr.mjs`), `session` (`DONE_FR = 1`), `coverage` (→
+  `tools/course-fr/COVERAGE.md`: 8 of 430 covered, the rest waiting for
+  Sessions 4–11), `en` (→ es.js), `sim --app fr --on`, `sim-app --lang fr`,
+  `sync/sim-two-devices` (`APP=fr`). **`tools/check-all.mjs`**: one command for
+  both apps (`--fast`, `--only de|fr`, `--list`, `--compare`), documented in
+  `tools/course/README.md`.
+- Lit up in French by the course: Today's grammar block («📖 Gramática: ne … pas ·
+  pas de — en tu sesión»), the Journey's course line, the clock and pace, 📖
+  Curso / 🧩 / 📚 Por tema in Spanish, the usage log's course line, the learning
+  log's course misses, `S.course` and `S.writing` saved and synced under
+  `gv5_fr` and in backups. ✍️ Writing opens (no French prompts until Session 4).
+  The French grammar sheets' quizzes now say their right sentence after an
+  answer, as the German ones do.
+
+**German-specific places routed through CXF** (German behaviour the default;
+63 `CX_FR` branches: 48 in `course-de.js`, 15 in `course-ui.js`):
+letters and capitals (`CX_LET`, `CX_UPC`, `CX_LOW_START`, `CX_UP_START` →
+`CXF.let`/`up`); tokens and text keys (`cxToks`, `cxWords`, `cxStrict`,
+`cxLoose` → `toks`/`words`/`strict`/`loose`); the grammar words a slip in is a
+mistake (`CX_GRAMMAR_TOK` → `grammarTok`); ending slips and stems (`endingSlip`,
+`stem`); a small first word in the tiles (`smallStart`); the umlaut 1/2 choice
+→ accent pairs (`choice`, `extraAccent`; `vxUmlautAsk` takes the box's
+question, line and hint); soft notes (`soft`: accent, hyphen, apostrophe,
+spoken); spoken *ne* (`spokenNe`); the elision message (`elision`); the V2 /
+time / *es gibt* word orders (`orders`); a word given in place (`placeGiven`);
+English detection → Spanish (`cxEnglish` → `foreign`); German-ish → French-ish
+(`cxGermanish` → `frenchish`); what is said (`cxSayClean` joins elided words;
+`sayLabel`, `tensePart`, `quizNotSaid`); the verb bridge (`genForm`, `genQ`,
+`genSay`, `genPersons`, `namePersons`); noun genders (`genderName`); glosses
+(`CX_EN` → `CX_ES`, the 🇲🇽 flag, «Non, …»); language names and the date
+locale (`lang`, `langName`, `locale`); every screen string (`cxT` → `CXF_ES`);
+the exam and mocks (`exam`: the ☰ row, the route, the Today line).
+
+**Tests.** French: `validate --lang fr` 8,243 passed · `t-unit --lang fr` 77
+passed · `t-course --lang fr` all passed (phone + desktop; run 3× in a row) ·
+`sim --app fr --on` passed (81 lessons, the last on 2027-07-05 for a 2027-07-06
+target, every rule Known) · `sim-app --lang fr --days 45` passed ·
+`APP=fr sim-two-devices` 25 passed. German: validate 107,048 passed (was
+107,034: one name-once check per new global, and its «French app loads nothing
+of the course» check became two — «the French app loads none of the German
+packs», «the German app loads nothing of the French course»); t-unit 945;
+`session.mjs` output byte-identical; `en.mjs` 7,330/7,330; the German runtime
+phrase list identical to before.
+**`node tools/check-all.mjs`** (35 checks): **same pass / fail as the baseline**
+taken before any change — 32 passed, the 5 French checks new and green; the 3
+reds are the pre-existing ones below, failing the same way. (Counts that differ
+run to run by their random draws, also on the plan commit: `vt.test-content`
+26,437–26,511, `vt.test-content-fr` 47,853–47,935, `vt.t-buttons` 192–194 —
+0 failed in every run. `sync.sim-two-devices` 126, one more than the baseline:
+the new «writing docs are the app's own» check.)
+
+**Voice.** 426 new French clips, **9,078 characters** (December: 11,044 of the
+900,000 guard): the pilot's sentences, its sheet and quiz, and the French
+grammar-sheet quiz sentences the course engine now says. `status.mjs --lang fr
+--strict`: 18,946/18,946 (100 %).
+
+**Issues left.**
+- Pre-existing reds, unchanged (also on the plan commit): German `t-course`
+  ×2 (its «learning log» link assertion vs the Hub), `quests.t-quests` (seed 3
+  set 4, `b_ledger` still open), `audio.tests` (the German `runtime.tsv` is
+  behind the verb track: +107 −3 — a German recording run, not French work).
+- Writing prompts in French: Session 4. The exam and mocks: Session 11.
+- The French sheet quizzes have no Spanish gloss under their sentence yet
+  (`CX_ES` holds the course's own); the sessions that build each lesson add
+  them.
+
+### Session 1 audit — 14 Dec 2026 · content, screens, logs, tracking, pacing, edge cases
+
+A second pass over Session 1, before Session 2 (asked: verify content and
+scalability, simulations and edge cases, style, logs, tracking, drills,
+pacing to my rhythm and date). What it found and what changed:
+
+**Bugs fixed.**
+- **English on the Spanish screens:** dates («18 Jan 2027», «6 Jul 2027») —
+  now `cxShortDate()` (course-de.js): the app's format in German, es-MX in
+  French («18 ene 2027»); every course screen's `fmtShortDate` goes through
+  it. The sheet's chip «📖 Course · Lo básico» → «📖 Curso · …»
+  (grammar-ui.js, `cxT`). The runner's placeholders «the whole sentence…» /
+  «the missing word…» → «la oración completa…» / «la palabra que falta…».
+  `strings.mjs` now also reads grammar-ui.js and the `ph` placeholder picked
+  into a variable (255 keys, 0 missing); `t-course-fr` now checks the sheet's
+  steps (words and dates) and the placeholders (attributes: the text checks
+  never saw them).
+- **Two prompts that are odd French** (said aloud by the transform drill):
+  «J'espère être en retard» → «Je promets de rentrer tard» (→ *Je promets de
+  ne pas rentrer tard*); «Il essaie de trop manger» → «Il essaie de penser au
+  travail» (→ *Il essaie de ne pas penser au travail*); their Spanish and
+  voice (4 clips, 130 characters).
+- **Simulators:** `sim-app` failed a French 150-day run on two checks that
+  were wrong, not the app: «the day fits in Regular but Long brings more»
+  (a lesson bigger than Regular's room left waits whole for the next session
+  — designed, `pathGrammarFit`; the check now fails only when what Long adds
+  would have fit), and «the usage report's sentence line doesn't say 0» (the
+  report has no line when there were none). German results unchanged.
+
+**New checks.** `tools/course-fr/t-edge-fr.mjs` (`fr.t-edge` in check-all;
+36 checks now): the real keyboard, «Casi» and a double Enter, ✕ mid-test-out
+and resume, HTML typed into an answer, a damaged `S.course`, 👵 Grandma and
+🗣️ Speak, the sheet passed on another device, the day rolling over
+mid-drill, a peek and back, **a day of Regular sessions only** (the lesson
+comes whole the same day: session 5 on the French profile). The validator's
+**sheet budget** (§7): ≤ 140 paced sheets, a break ≥ 0.85 at the start.
+
+**Verified, nothing to change.**
+- *Content:* the pilot's French (agreement, elision, *ne* placement, *pas de*
+  vs *pas un* with *être*), its Spanish (natural Mexican: «¿No vas a trabajar
+  hoy en la noche?»), the diag messages, the accepted answers.
+- *Style:* phone 390 px screenshots of 📖 Curso, the lesson, the sheet, every
+  drill kind right and wrong, 🧩 Practicar, 📚 Por tema, Today, the Journey —
+  the German app's look, no new chrome, nothing cut off. The app's own chrome
+  (Today, Journey, Quick / Regular / Long) stays English by D1.
+- *Logs:* a 150-day French app run (`sim-app --lang fr --days 150 --skip 0.2
+  --mix 0.3`, 1,001 sessions, 28,509 answers, 3,063 course answers): the
+  usage log's course line, ✍️ texts and words, mix-ups, bonus rounds and the
+  learning log's course misses agree with what was done every 10 days; the
+  state survives JSON and the cloud docs; no word record lost.
+- *Tracking:* the course's answers count in the quests and today's plan, XP
+  grows, the rules enter review (`cx_neg.*`) and come back the next day, the
+  Journey's «📖 Gramática 1/81 · 🟠 justo» and its 📖 days, 🧩 Practicar's
+  «Para hoy» count, a backup and gv5_fr carry `S.course`.
+- *Drills:* tiles → typed (⌨️), pick, order, place, write; a miss shows the
+  answer, what I wrote, why and the rule in Spanish, its sheet a tap away,
+  and comes back once at the end; the counter never grows.
+- *Rhythm and date:* §7's table (the clock adapts; the French runway is half
+  the German one).
+
+**Found, for later sessions.**
+- The runway (§7): the sheet budget for Sessions 4–11, the levers if it must
+  grow (a decision, none taken).
+- A verb form asked in an old card's sentence is German-only today
+  (`vxWithSentence` opts out in French) → Session 2, item 10.
+- The readiness verdict and the exam row are English (hidden in French until
+  Session 11) → `S11-bonus-exam.md`; the Hub summary's exam block →
+  `S02-app-parity.md` item 9.
+- A Stage 0 test-out lesson comes in the day's 5th Regular session (shared
+  engine, as in German) → `S04-stage0.md`.
+
+**Tests.** `node tools/check-all.mjs`: 33 / 36 passed — every French check
+green (`fr.validate` 8,244 · `fr.t-unit` 77 · `fr.t-course` · `fr.t-edge` ·
+`fr.sim` · `fr.sim-app` · `vt.test-content-fr` 47,926 · `day.t-travel-fr` 135 ·
+`quests.t-quests-fr` · `sync.sim-two-devices-fr` 25); the 3 reds are the
+pre-existing ones of Session 1, failing the same way (`de.t-course` ×2,
+`quests.t-quests` seed 3 set 4, `audio.tests` the German `runtime.tsv`).
+German: `de.validate` 107,049 (one more than Session 1: the new
+`cxShortDate` declared once), `de.t-unit` 945, `de.t-edge`, `de.sim-app`, the
+rest as before. `sim.mjs --app fr --on --matrix` 39/54 (§7; German 54/54).
+A 150-day French app run (`sim-app --lang fr --days 150 --skip 0.2 --mix
+0.3`, 981 sessions, 27,574 answers, 3,048 course answers): logs, state,
+cloud docs, lengths and the writing plan all agree; one miss — on one day a
+19-question session offered no bonus round (want 1). Cause, by reading
+`buildPathQueue` (path.js, shared): a bonus round is placed after the card
+where the count reaches its mark, never after the session's last card — so
+when the last card is a big course drill that crosses the mark (5 word
+cards + a 14-question drill), the session's one bonus round is dropped. The
+German app has the same code; not changed here (the German app must not
+change) → Session 2 fixes it for both apps (decided: §11).
+
+### Voice: what's left (French)
+
+*(kept up to date by every session that records)*
+
+- 14 Dec 2026 (Session 1): nothing — every text the French app can say has its
+  recording (18,946). Each content session records its own lessons.
+- 14 Dec 2026 (audit): 4 clips re-recorded for the two new f5.5 prompts (130
+  characters; December 11,174); still 18,946 / 18,946.
+
+---
+
+## 11. Decisions log
+
+- 14 Dec 2026 — Plan written. French course reuses the German engine through a
+  French adapter (`js/course-fr.js`, the `verb-track-fr.js` pattern); the book
+  is replaced by our own inventory in the blueprint's shape; a parity map proves
+  every German lesson is carried or dropped with a reason.
+- 14 Dec 2026 — Decks stay append-only (progress keyed by `deckId_idx`).
+- 14 Dec 2026 — Pilot lesson: *ne … pas / pas de* (the twin of the German
+  pilot *nicht / kein*).
+- 14 Dec 2026 (Session 1) — **D1, D2, D3 confirmed** as proposed: the course in
+  Spanish (México); DELF B1 with the app's finish date (the French profile's
+  2027-08-15); France plus the learner's Mexican life, standard French.
+- 14 Dec 2026 — The exam row, its route and the mocks are hidden in French
+  (`CXF_EXAM.screen/mocks = false`) until Session 11 builds them.
+- 14 Dec 2026 — Spoken *ne*: *je parle pas*, *j'ai pas de …* are right at A1
+  with a note that writing keeps the *ne* (taught as such in s2.oral). Not with
+  *ne pas* + infinitive: its block is what neg.inf teaches.
+- 14 Dec 2026 — A missing apostrophe (*j ai*) is a soft slip, never «missing
+  ne»; a wrong elision (*je ai*) is a miss.
+- 14 Dec 2026 — French writing prompts keep the field name `de` (the engine's)
+  for their French text.
+- 14 Dec 2026 — A drill set whose prompts are wrong on purpose («Corrige el
+  error») is marked `fix: true`: its prompts are never said or offered on a tap
+  (the French validator checks it).
+- 14 Dec 2026 — The German validator's and t-course's «the French app loads
+  nothing of the course» became «none of the German course» (and the German app
+  none of the French one): the French course is now meant to be there.
+- 14 Dec 2026 — `sim.mjs --app fr` starts on 14 Dec 2026, with no verb sheets
+  passed (the French profile's own), so the whole skeleton is paced from today.
+- 14 Dec 2026 (audit) — **The French sheet budget: 140 paced sheets** (139
+  today), checked by the validator: the French runway is 204 days, half the
+  German one per lesson (G 0.9 vs 2.1). Raising it — or a later finish date,
+  or `CX_LAG` 30 for French, or more Should / Could lessons — is the
+  learner's decision; none taken.
+- 14 Dec 2026 (audit) — Course dates in French use the learner's locale
+  (`cxShortDate`: es-MX); German keeps `fmtShortDate`.
+- 14 Dec 2026 (audit) — The shared engine is not changed for French pacing
+  (the second sheet when behind, the Regular session's room): the German app
+  must not change. French-only levers are listed in §7.
+- 14 Dec 2026 (audit) — `sim-app`'s «Regular = Long» check counts a lesson
+  that waits whole for the next session as designed; its usage-report check
+  expects no sentence line when there were none.
+- 14 Dec 2026 — **The bonus-round edge is fixed for both apps** (the
+  learner's decision): in Session 2, `buildPathQueue` places a bonus
+  round's mark before a last card that crosses it, in German too — the one
+  approved change to the German app's behaviour (`S02-app-parity.md` item 11).

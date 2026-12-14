@@ -1,0 +1,126 @@
+# The recipe for a French content session (Sessions 4–11)
+
+Every content session follows these steps. The session file lists *which*
+lessons and *what* each must teach; this file says *how*.
+
+## 0. Start
+
+1. Read `PLAN-FR.md`, this file, the session file, and `tools/course/README.md`
+   ("Adding a section").
+2. `node tools/course/session.mjs <N> --lang fr` — the lessons this session
+   builds and every inventory exercise they own (or that is planned for them).
+   Compare with the session file. If they disagree, the inventory wins unless
+   it's plainly wrong — then fix the inventory and say so.
+3. `node tools/check-all.mjs --fast` — baseline. If red before you start, say so.
+4. Look at the German lesson(s) each French lesson carries (`PLAN-FR.md` §5,
+   column DE): read their pack in `js/course/` for **depth and drill design**
+   (how many sets, which kinds, where production comes) — never for wording.
+
+## 1. Each lesson
+
+- **Pack:** `js/course/fr/<stage>-<topic>.js` calling `cxPack` (and `cxCover`
+  for its inventory exercises). Ids: rules `area.name` (no `_`), drill sets
+  `f<theme>.<n>` matching the inventory ids.
+- **Sheet(s)** in Spanish: structure blocks, *why* (one line, leaning on
+  Spanish), up to 4 rules, a narrow table (phone, 360 px), examples (French +
+  Spanish), **the trap** (where Spanish misleads), quiz of 5+ drawing 3
+  (`qn: 3`), typed quiz questions `cx: true`. A test-out for Stage 0 lessons.
+- **Rules:** one id per rule; short Spanish titles (≤ 225 characters for the
+  rule text, like the German course).
+- **Drills:** 8–10 items per set, our own French sentences in the setting of
+  D3, words the French decks have at that level (the validator flags unknown
+  words — keep them rare and glossed), each item tagged `r: [rules]`. The
+  stage ladder: pick → type → tiles → production. **The last set(s)
+  `end: true`, production** (compose · translate from Spanish · answer ·
+  write). Verb forms carry `vf`; conjugation tables are `gen`.
+- **Accepted answers:** every natural right answer (both *on* and *nous*
+  where both fit, *est-ce que* and inversion where the drill doesn't fix the
+  form, with and without optional words). Missing a right answer is the most
+  common bug of the German course: think about it item by item.
+- **Prompts said aloud** must be sentences a French speaker would say (a
+  transform's prompt is French too: «J'espère être en retard» is right
+  grammar and a strange thing to say). Prompts wrong on purpose («Corrige el
+  error») go in a set marked `fix: true`.
+- **Diagnosis:** `diag` detectors for the lesson's typical Spanish-speaker
+  mistakes; add each to the validator's French "typical mistakes" list.
+- **Glosses:** every answered sentence's Spanish in `js/course/fr/es.js`
+  (`node tools/course/en.mjs --lang fr` lists the missing ones).
+- **Writing prompt(s)** in `js/course/fr/writing.js` when the lesson has a
+  natural one (Spanish instruction, French model, the level's word count).
+- **Verb lessons:** drills only (their sheets live in the verb track); rules
+  are the sheets' points (`gs:pc3.r2`); a miss names that sheet's rule.
+- **Inventory:** every exercise of the lesson gets a status — built ·
+  generated · skipped (reason) · planned (a later session that builds it).
+
+## 2. French quality — non-negotiable
+
+- Natural, current French of France. No calques from German, no calques from
+  Spanish. Spoken forms only where the lesson teaches them.
+- Agreement checked by hand on every item (gender, number, participle with
+  être, adjective).
+- Elision and contractions everywhere (*l', j', qu', au, du*).
+- **Review by three independent readers before pushing** (agents or passes,
+  each on a third of the new lessons): wrong forms, unnatural sentences,
+  rules that say something false, right answers not accepted, Spanish glosses
+  that don't match. Fix everything they find; list the counts in §10.
+
+## 3. Place in the course
+
+The lesson's place, `after` and `ses` are already in `js/course/fr/plan.js`.
+If building shows it must move (it needs something taught later), move it and
+say so in `PLAN-FR.md` §11. Remove the `n` estimate once built (the built
+lesson counts its real sheets).
+
+**The sheet budget (audit of 14 Dec 2026, `PLAN-FR.md` §7).** The French
+course has 204 days to its target for 139 paced sheets (Must + Should: built
+sheets, estimates, verb sheets, checkpoints) — a break of 0.9 study day after
+each lesson, against 2.1 in the German course. Every extra sheet is a day of
+that runway. The validator holds the total at **140** at most
+(`CXF_SHEET_BUDGET` in `tools/course-fr/validate-fr.mjs`) and the break at
+the start at 0.85 or more: a lesson that needs more sheets than its estimate
+takes them from another lesson's estimate (or a point moves to a Could
+lesson), never from the runway. Raising the budget is a decision for the
+learner, logged in §11. Prefer **one rich sheet** over two thin ones; put a
+second sheet only where the rules can't fit four to a sheet.
+
+## 4. Tests
+
+- `node tools/course/validate.mjs --lang fr` (format, rules, glosses, verb
+  forms, typical mistakes, coverage, parity).
+- `node tools/course/t-unit.mjs --lang fr` — add a block for this session
+  (the new checker cases, each lesson's diag on its typical mistakes).
+- `node tools/course/t-course.mjs --lang fr` — the new lessons in Today, in
+  📖 Curso, in 📚 Por tema; a whole lesson played on phone + desktop; tables
+  fit 360 px.
+- `node tools/course/sim.mjs --app fr --on` and `--arrive --grow 1.3`: every
+  rule Known by the date; the planner still lands. (The estimates are 1–2
+  sheets, so `--grow` below 1 rounds back to them: the budget guard is the
+  real limit.) `--matrix` once at the end: compare with the audit's 39/54
+  (`PLAN-FR.md` §10) — no scenario that passed may fail.
+- `node tools/course-fr/t-edge-fr.mjs` — the keyboard, «Casi», ✕ and resume,
+  HTML typed in, a damaged state, Grandma / Speak, another device, the day
+  rolling over, a peek (in `check-all` as `fr.t-edge`).
+- `node tools/course-fr/strings.mjs` — every new English string of the
+  screens has its Spanish (placeholders included: they are attributes, the
+  screens' text checks never see them).
+- `node tools/check-all.mjs` — everything, German identical to its baseline.
+- Progress: both test profiles load unchanged.
+
+## 5. Voice
+
+Record what the new lessons say once answered (every item's right sentence for
+each accepted answer, the sentences transformed, models, sheet examples,
+tables, quiz sentences): `extract.mjs --lang fr` → `run_all.py full --langs fr`
+→ `status.mjs --lang fr --strict` → audio tests. Within the month's room
+(`tools/audio/state/usage.json`, guard 900,000). Note clips, characters and
+the month's total in `PLAN-FR.md` §10 "Voice: what's left (French)".
+
+## 6. End
+
+- Raise `DONE` (French) in `tools/course/session.mjs` to N.
+- `node tools/course/coverage.mjs --lang fr --write` (the French coverage report).
+- Append the session's entry to `PLAN-FR.md` §10: lessons, sheets, rules,
+  drill sets, items, typical mistakes added, review findings, tests, voice,
+  what moved, what's left.
+- Commit and push **all** changed files together; the reply says exactly what
+  was pushed vs only local, and gives a short test checklist for the phone.
