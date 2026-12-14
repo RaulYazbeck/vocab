@@ -1,0 +1,29 @@
+# Session 9 of 12 — Stage 2B (B1): PQP, si-clauses, conditionnel passé, gérondif, passive, on, faire + inf, compound modals, connectors, spoken French, emphasis, negation III, indefinites, the Stage 2 checkpoint
+
+Follow `plan-fr/CONTENT-RECIPE.md`. The biggest content session (as the German
+Session 7 was): if it can't all be built well, build in this order and mark
+the rest `planned` for Session 10 (the validator then makes Session 10 build
+it) — never half-build a lesson.
+
+## Lessons
+
+| id | Must teach (rules) | The trap / typical mistakes (→ diag + validator) |
+|---|---|---|
+| **s2.pq** (S, verb) | drills for the plus-que-parfait sheets: the past before the past in a story | *j'avais allé* ✗ |
+| **s2.cond** (M, 2 sheets) | si + présent → présent / futur / impératif; si + imparfait → conditionnel; si + plus-que-parfait → conditionnel passé (once s2.cp is done: a 2nd sheet or the drills of s2.cp); *comme si* + imparfait; wishes (*si seulement*) | **si j'aurais** ✗ (Spanish *si tuviera* → *si j'avais*, never the conditionnel after *si*); *si j'aurais su* ✗ |
+| **s2.cp** (S, verb) | drills for the conditionnel passé sheets: regrets, reproaches (*tu aurais dû*), the third si-clause | *j'aurais allé* ✗ → *je serais allé* |
+| **s2.ge** (S, verb) | drills for the gérondif sheets; *en* + -ant = while / by (*en marchant*); the participe présent in writing (*les personnes ayant …*) light | *en étant*, *en ayant*, *en sachant*; Spanish gerundio for progressive (*estoy hablando* → *je parle / je suis en train de parler*, never *je suis parlant*) |
+| **s2.pv** (S, verb) | drills for the passive sheets; *par* vs *de* (*aimé de tous*) | *la maison a été construit* agreement ✗ |
+| **s2.on** (S) | the ways around the passive: *on* (*on parle français ici*), se + verb (*ça se dit, ça se mange*), se faire + inf (*il s'est fait voler son vélo*) | Spanish *se vende* → *se vend* ✗ alone → *ça se vend / on vend*; *on* + 3rd sg verb (*on sommes* ✗) |
+| **s2.faire** (S) | faire + infinitive (*je fais réparer ma voiture*, *il me fait rire*); laisser + inf (*laisse-moi parler*); pronouns before *faire* (*je la fais réparer*); *faire faire* | the German *lassen* twin — *je fais ma voiture réparer* ✗; *je me suis fait couper les cheveux* |
+| **s2.modpf** (S) | j'ai dû / pu / voulu (+ inf), il a fallu; *j'aurais dû / pu / voulu* (regret); *devoir* in the imparfait vs PC (*je devais partir* / *j'ai dû partir*) | *j'ai devu* ✗; *j'aurais dû* vs *je devrais* |
+| **s2.connect** (M, 2 sheets) | to add (*de plus, en outre*), oppose (*mais, cependant, pourtant, par contre, alors que*), cause (*car, puisque, comme, grâce à, à cause de*), consequence (*donc, alors, c'est pourquoi, du coup*), order (*d'abord, ensuite, puis, enfin*), opinion (*à mon avis, selon moi, je trouve que*) — DELF B1 writing | *pourtant* vs *par contre*; *à cause de* vs *grâce à*; *comme* (cause) at the start only; a production drill: a 160-word forum post with connectors |
+| **s2.oral** (S) | spoken French as it is: *ne* dropped (*je sais pas*), *on* for *nous*, *ben, bah, du coup, en fait, quoi, hein, genre*, *t'as, y a*; register — recognise, use with friends, not in the DELF essay | written forms in speech and the other way; listening-style 🎧 items with the voice |
+| **s2.relief** (S) | stressed pronouns *moi, toi, lui, elle, nous, vous, eux, elles* (after prepositions, alone, for emphasis: *moi, je …*); *c'est … qui / c'est … que* (*c'est moi qui ai raison*); short answers *moi si, pas moi, moi non plus* | *c'est moi qui a* ✗ → *ai*; *avec il* ✗ → *avec lui* |
+| **s2.neg3** (S) | ni … ni (*je ne bois ni café ni thé*), aucun(e) (*aucune idée*), nulle part, ne … plus jamais, ne … plus personne / rien, *sans* + rien / personne | *je ne bois pas ni* ✗; *aucuns* ✗ |
+| **s2.indef** (S) | quelqu'un, quelque chose (*de* + adj: *quelque chose de bon*), rien de, personne de; n'importe qui / quoi / où / quand; quelque part; d'autres | *quelque chose bon* ✗ (the German *etwas Neues* twin); *n'importe* meaning |
+| **s2.recap** (M) | the Stage 2 checkpoint | — |
+
+## Size guide
+
+≈ 14 lessons, ≈ 20 sheets, ≈ 50 rules, ≈ 110 drill sets.
