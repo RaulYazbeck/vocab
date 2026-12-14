@@ -1,5 +1,7 @@
 // ── THE COURSE: THE DRILL RUNNER & THE SCREENS ─
-// (course-de.js holds the model.) German app only.
+// (course-de.js holds the model.) Both apps: every string on screen goes
+// through cxT() — English as written here, Spanish in the French app
+// (js/course-fr.js CXF_ES, PLAN-FR.md §2 D1).
 //
 //   • The drill runner — one card, several questions: a test-out, a day's
 //     drill, rule reviews, a writing prompt. Every exercise format of
@@ -71,41 +73,41 @@ function cxRender() {
   const o = r.opts;
   // (the part's name only on its result: during the questions the pill
   // and the instruction say enough)
-  const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">${o.kind === "mock" ? "🎓" : "📖"}</span>${escapeHtml(o.title || "Course")} · ${escapeHtml(CX_PART_LABEL[o.kind] || "")}</span>
+  const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">${o.kind === "mock" ? "🎓" : "📖"}</span>${escapeHtml(o.title || cxT("Course"))} · ${escapeHtml(cxT(CX_PART_LABEL[o.kind] || ""))}</span>
     ${o.sub && r.done ? `<h2 class="gs-title">${escapeHtml(o.sub)}</h2>` : ""}</div>`;
   if (r.list[r.i] && !r.list[r.i].shownAt) r.list[r.i].shownAt = Date.now();
   if (r.done) { r.host.innerHTML = `<div class="gs-viewer cx-run" style="${o.sec ? cxSecStyle(o.sec) : cxStyle(0)}" id="cx-run">${head}${cxResultHtml()}</div>`; cxBindResult(); return; }
   const cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
   // (the book's exercise number only outside Today — in a session it's noise)
-  const src = o.mode !== "path" && o.kind !== "mock" && set.ex ? "Übung " + set.ex : "";
+  const src = o.mode !== "path" && o.kind !== "mock" && set.ex ? (CX_FR ? cxT("Exercise {0}", set.ex) : "Übung " + set.ex) : "";
   // A test-out (Stage 0 only) says what it is: it comes before the lesson.
   const toSec = o.kind === "testout" && o.sec ? cxSection(o.sec) : null;
   const toMiss = toSec && toSec.testout && toSec.testout.miss !== undefined ? toSec.testout.miss : CX_TESTOUT.miss;
-  const toNote = toSec ? `<div class="gs-qpos cx-tonote">Do you know it already? ${Math.max(1, r.n - toMiss)} of ${r.n} right and you skip this lesson — otherwise its sheet comes next.</div>` : "";
-  const pos = `<div class="gs-qpos">${cur.first ? `${r.i + 1 - r.list.slice(0, r.i).filter(e => !e.first).length} / ${r.n}` : "Once more"}${src ? ` · <span class="cx-src">${escapeHtml(src)}</span>` : ""}</div>${toNote}`;
+  const toNote = toSec ? `<div class="gs-qpos cx-tonote">${cxT("Do you know it already? {0} of {1} right and you skip this lesson — otherwise its sheet comes next.", Math.max(1, r.n - toMiss), r.n)}</div>` : "";
+  const pos = `<div class="gs-qpos">${cur.first ? `${r.i + 1 - r.list.slice(0, r.i).filter(e => !e.first).length} / ${r.n}` : cxT("Once more")}${src ? ` · <span class="cx-src">${escapeHtml(src)}</span>` : ""}</div>${toNote}`;
   // What to do: the set's name in bold, how in a line under it.
   const how = `<div class="cx-task">${set.title ? `<b>${escapeHtml(set.title)}</b>` : ""}${set.how ? `<span>${gsMd(set.how)}</span>` : ""}</div>`;
   let body = "";
   // A sentence to type gets a box that grows with it (one line to start; Enter
   // still checks) — a one-line input hid the start of a long sentence.
   const long = k === "translate" || k === "answer" || k === "transform" || k === "compose" || (item.a || []).some(a => String(a).length > 26);
-  const input = (ph = "type it…") => (long
-    ? `<textarea class="german-input gs-input cx-long" id="cx-input" rows="1" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" lang="de"></textarea>`
-    : `<input type="text" class="german-input gs-input" id="cx-input" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" lang="de"/>`)
+  const input = (ph = "type it…") => (ph = cxT(ph), long
+    ? `<textarea class="german-input gs-input cx-long" id="cx-input" rows="1" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" lang="${CX_LANG}"></textarea>`
+    : `<input type="text" class="german-input gs-input" id="cx-input" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" lang="${CX_LANG}"/>`)
     + (typeof accentBarHtml === "function" ? accentBarHtml("cx-input") : "");
   if (k === "pick" || k === "respond") {
     const opts = item.o || set.o || [];
     if (!cur.order) cur.order = k === "pick" && !item.o ? opts.map((_, i) => i) : shuffle(opts.map((_, i) => i));
     body = `<div class="gs-qtext">${cxQHtml(item)}</div><div class="gs-opts">${cur.order.map((oi, j) => `<button class="g-opt gs-opt" data-o="${oi}"><span class="g-key">${j + 1}</span><span class="g-opt-text">${escapeHtml(opts[oi])}</span></button>`).join("")}</div>`;
   } else if (k === "write" || k === "open") {
-    body = `<div class="gs-qtext">${gsMd(item.q)}</div><textarea class="german-input cx-text" id="cx-text" rows="3" placeholder="Schreib hier…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="de"></textarea>`;
+    body = `<div class="gs-qtext">${gsMd(item.q)}</div><textarea class="german-input cx-text" id="cx-text" rows="3" placeholder="${cxT("Schreib hier…")}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="${CX_LANG}"></textarea>`;
   } else if (k === "order") {
     // Lines of a conversation to put in order: tap them one by one.
     if (!cur.bank) { cur.bank = item.a.map((w, i) => ({ w, i })); for (let t = 0; t < 8; t++) { shuffle(cur.bank); if (cur.bank.some((b, i) => b.i !== i)) break; } }
-    body = `<div class="gs-qtext">${gsMd(item.q || "Put the lines in order.")}</div><div class="gs-built cx-lines" id="cx-built" aria-label="Your order">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">tap the lines in order</span>`}</div>
+    body = `<div class="gs-qtext">${gsMd(item.q || cxT("Put the lines in order."))}</div><div class="gs-built cx-lines" id="cx-built" aria-label="${cxT("Your order")}">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${cxT("tap the lines in order")}</span>`}</div>
       <div class="gs-bank cx-lines" id="cx-bank">${cur.bank.map((t, bi) => `<button class="gs-tok" data-b="${bi}" ${cur.picked.includes(bi) ? "disabled" : ""}>${escapeHtml(t.w)}</button>`).join("")}</div>`;
   } else if (k === "transform" && cur.mode === "place") {
-    body = `<div class="gs-qtext cx-place-q">${item.hl ? cxQHtml({ q: item.q.replace(/\([^)]*\)\s*$/, "").trim(), hl: item.hl }) : "Where does it go?"}</div>${cxPlaceHtml(cur)}`;
+    body = `<div class="gs-qtext cx-place-q">${item.hl ? cxQHtml({ q: item.q.replace(/\([^)]*\)\s*$/, "").trim(), hl: item.hl }) : cxT("Where does it go?")}</div>${cxPlaceHtml(cur)}`;
   } else if ((k === "transform" || k === "compose") && cur.mode === "tiles") {
     if (!cur.bank) {
       const { tiles, extra } = cxTiles(set, item); cur.bank = shuffle([...tiles, ...extra].map((w, i) => ({ w, i })));
@@ -115,26 +117,26 @@ function cxRender() {
     }
     // (with the tiles, the cue in another order: in sentence order it was the answer)
     const cue = k === "compose" ? `<div class="cx-cue">${cxCueOrder(item, true).map(w => `<span class="gs-chip">${escapeHtml(w)}</span>`).join("")}</div>` : `<div class="gs-qtext">${cxQHtml(item)}</div>`;
-    body = `${cue}<div class="gs-built" id="cx-built" aria-label="Your sentence">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">tap the words in order</span>`}</div>
+    body = `${cue}<div class="gs-built" id="cx-built" aria-label="${cxT("Your sentence")}">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${cxT("tap the words in order")}</span>`}</div>
       <div class="gs-bank" id="cx-bank">${cur.bank.map((t, bi) => `<button class="gs-tok" data-b="${bi}" ${cur.picked.includes(bi) ? "disabled" : ""}>${escapeHtml(t.w)}</button>`).join("")}</div>`;
   } else if (k === "compose") {
     body = `<div class="cx-cue">${cxCueOrder(item, false).map(w => `<span class="gs-chip">${escapeHtml(w)}</span>`).join("")}</div>${input("your sentence…")}`;
   } else if (k === "translate") {
-    body = `<div class="gs-qtext cx-en">🇬🇧 ${gsMd(item.q)}</div>${input("in German…")}`;
+    body = `<div class="gs-qtext cx-en">${CX_FR ? CXF.fromFlag : "🇬🇧"} ${gsMd(item.q)}</div>${input("in German…")}`;
   } else if (k === "answer") {
     // ("Nein, …" only where every answer starts that way — elsewhere it would mislead)
-    body = `<div class="gs-qtext">💬 ${gsMd(item.q)}</div>${input((item.a || []).length && item.a.every(a => /^nein\b/i.test(a)) ? "Nein, …" : "your answer…")}`;
+    body = `<div class="gs-qtext">💬 ${gsMd(item.q)}</div>${input((item.a || []).length && item.a.every(a => (CX_FR ? CXF.answerNo : /^nein\b/i).test(a)) ? (CX_FR ? CXF.answerNoPh : "Nein, …") : "your answer…")}`;
   } else {
     // (a gap: how much is missing — "the missing word…", "the 2 missing words…"; the whole sentence is fine too)
     const wn = k === "type" && /___/.test(item.q || "") ? [...new Set((item.a || []).map(x => String(x).trim().split(/\s+/).length))] : [];
-    const ph = k !== "type" ? "the whole sentence…" : wn.length === 1 && wn[0] <= 4 && !/[A-Za-zÄÖÜäöüß]___|___[A-Za-zÄÖÜäöüß]/.test(item.q) ? (wn[0] === 1 ? "the missing word…" : `the ${wn[0]} missing words…`) : "type it…";
+    const ph = k !== "type" ? "the whole sentence…" : wn.length === 1 && wn[0] <= 4 && !new RegExp(`[${CX_LET}]___|___[${CX_LET}]`).test(item.q) ? (wn[0] === 1 ? "the missing word…" : cxT("the {0} missing words…", wn[0])) : "type it…";
     body = `<div class="gs-qtext">${cxQHtml(item)}</div>${input(ph)}`;
   }
   const check = k !== "pick" && k !== "respond";
-  const actLabel = k === "write" || k === "open" ? "Save" : "Check";
+  const actLabel = cxT(k === "write" || k === "open" ? "Save" : "Check");
   r.host.innerHTML = `<div class="gs-viewer cx-run" style="${cxSecStyle(set.sec)}" id="cx-run">${head}
     <div class="gs-step fwd" id="cx-step"><div class="gs-quiz">${pos}${how}${body}<div class="gs-qfb" id="cx-fb" aria-live="polite"></div>
-      <div class="gs-qact" id="cx-act">${check ? `<button class="g-big-btn" id="cx-check" onclick="cxCheckCur()">${actLabel}</button>` : ""}${cur.mode === "tiles" || cur.mode === "place" ? `<button class="tc-link cx-typeit" onclick="cxTypeInstead()">⌨️ type it instead</button>` : ""}</div></div></div></div>`;
+      <div class="gs-qact" id="cx-act">${check ? `<button class="g-big-btn" id="cx-check" onclick="cxCheckCur()">${actLabel}</button>` : ""}${cur.mode === "tiles" || cur.mode === "place" ? `<button class="tc-link cx-typeit" onclick="cxTypeInstead()">⌨️ ${cxT("type it instead")}</button>` : ""}</div></div></div></div>`;
   cxBind();
 }
 // The first sentence of a rule's text (it states the rule on its own).
@@ -153,7 +155,7 @@ function cxFirstSentence(t) {
 function cxTileShow(cur, bi, j) {
   const w = String(cur.bank[bi].w);
   // (only where the answer is a sentence — a phrase like «eine neue Sprache zu lernen» stays small)
-  return j === 0 && /^[A-ZÄÖÜ]/.test(String((cur.item.a || [])[0] || "")) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  return j === 0 && CX_UP_START.test(String((cur.item.a || [])[0] || "")) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
 }
 // A compose cue's words. With tiles they come in another order (the same
 // each time for an item) — "?" and a cue in brackets stay last; typed, as written.
@@ -206,10 +208,10 @@ function cxBind() {
 // On a keyboard: ← → move it, Enter checks.
 function cxPlaceHtml(cur) {
   const pl = cxPlace(cur.item, cxSet(cur.set)), at = cur.at;
-  const slot = i => at === i ? `<button class="gs-tok on cx-placed" id="cx-placed" data-slot="${i}" aria-label="${escapeHtml(pl.run)} — tap to take it out">${escapeHtml(pl.run)}</button>`
-    : `<button class="cx-slot" data-slot="${i}" aria-label="put it here"><i></i></button>`;
-  return `<div class="cx-place-src" id="cx-place-src">${at == null ? `<button class="gs-tok on cx-ptok" id="cx-ptok">${escapeHtml(pl.run)}</button><span class="cx-place-hint">tap where it goes — or drag it there</span>` : `<span class="cx-place-hint">tap another place to move it</span>`}</div>
-    <div class="gs-built cx-place" id="cx-place" aria-label="The sentence">${pl.words.map((w, i) => `${slot(i)}<span class="cx-pword" data-w="${i}">${escapeHtml(w)}</span>`).join("")}${slot(pl.words.length)}<span class="cx-pend">${escapeHtml(pl.end)}</span></div>`;
+  const slot = i => at === i ? `<button class="gs-tok on cx-placed" id="cx-placed" data-slot="${i}" aria-label="${escapeHtml(pl.run)} — ${cxT("tap to take it out")}">${escapeHtml(pl.run)}</button>`
+    : `<button class="cx-slot" data-slot="${i}" aria-label="${cxT("put it here")}"><i></i></button>`;
+  return `<div class="cx-place-src" id="cx-place-src">${at == null ? `<button class="gs-tok on cx-ptok" id="cx-ptok">${escapeHtml(pl.run)}</button><span class="cx-place-hint">${cxT("tap where it goes — or drag it there")}</span>` : `<span class="cx-place-hint">${cxT("tap another place to move it")}</span>`}</div>
+    <div class="gs-built cx-place" id="cx-place" aria-label="${cxT("The sentence")}">${pl.words.map((w, i) => `${slot(i)}<span class="cx-pword" data-w="${i}">${escapeHtml(w)}</span>`).join("")}${slot(pl.words.length)}<span class="cx-pend">${escapeHtml(pl.end)}</span></div>`;
 }
 function cxPlaceAt(i) {
   const r = _cx, cur = r && r.list[r.i];
@@ -300,7 +302,7 @@ function cxRefreshTiles() {
   const r = _cx, cur = r.list[r.i];
   const built = document.getElementById("cx-built"), bank = document.getElementById("cx-bank");
   if (!built || !bank) return;
-  built.innerHTML = cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">tap the words in order</span>`;
+  built.innerHTML = cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${cxT("tap the words in order")}</span>`;
   bank.querySelectorAll(".gs-tok").forEach(b => { b.disabled = cur.picked.includes(+b.dataset.b); });
   cxBind();
 }
@@ -318,7 +320,7 @@ function cxPick(oi) {
   // (two options that differ only by an umlaut: the checker would call it a
   // spelling slip — here the umlaut was the choice, so say which one fits)
   if (!ok && cxLoose(opts[oi]) === cxLoose(item.a[0])) res = { ...res, ok: false, right: item.a[0], rule: res.rule || (item.r || [])[0] || null,
-    msg: `It's **${item.a[0]}** — ${/[äöüÄÖÜ]/.test(item.a[0]) ? "with" : "without"} the umlaut.` };
+    msg: CX_FR ? cxT(/[àâäçéèêëîïôöùûüÿ]/i.test(item.a[0]) ? "It's **{0}** — with the accent." : "It's **{0}** — without the accent.", item.a[0]) : `It's **${item.a[0]}** — ${/[äöüÄÖÜ]/.test(item.a[0]) ? "with" : "without"} the umlaut.` };
   cxAnswered(ok, opts[oi], res, false);
 }
 function cxCheckCur() {
@@ -348,7 +350,7 @@ function cxCheckCur() {
   }
   const fb = document.getElementById("cx-fb");
   // After "Almost": the same answer again is a stray Enter, never a miss.
-  if (nearSameAgain(cur, val, document.getElementById("cx-input") || document.getElementById("cx-built") || document.getElementById("cx-place"), fb, `<div class="p-near">≈ Same answer — change it first: check the spelling</div>`)) return;
+  if (nearSameAgain(cur, val, document.getElementById("cx-input") || document.getElementById("cx-built") || document.getElementById("cx-place"), fb, `<div class="p-near">${cxT("≈ Same answer — change it first: check the spelling")}</div>`)) return;
   if (typeof vxUmlautAsking === "function" && vxUmlautAsking(fb)) return;
   let res = cxCheck(item, val, sec);
   // (the start written in, then deleted and only the rest typed: that counts too)
@@ -375,7 +377,7 @@ function cxCheckCur() {
     nearMark(cur, val);
     const inp = document.getElementById("cx-input");
     if (inp) { inp.classList.add("near"); setTimeout(() => { inp.classList.remove("near"); inp.select(); }, 600); }
-    document.getElementById("cx-fb").innerHTML = `<div class="p-near">≈ Almost — check the spelling and try again</div>`;
+    document.getElementById("cx-fb").innerHTML = `<div class="p-near">${cxT("≈ Almost — check the spelling and try again")}</div>`;
     return;
   }
   const inp = document.getElementById("cx-input");
@@ -429,7 +431,7 @@ function cxAnswered(ok, given, res, typed, self = false) {
   if (!ok && typeof holdAfterMistake === "function") holdAfterMistake("cx-next");
   if (o.mode === "path" && typeof pathProgress === "function" && typeof pathSession !== "undefined" && pathSession) pathProgress();
 }
-const CX_SOFT = { umlaut: "mind the umlaut", ss: "mind the ß", caps: "nouns and Sie take a capital" };
+const CX_SOFT = { umlaut: "mind the umlaut", ss: "mind the ß", caps: "nouns and Sie take a capital", accent: "mind the accent", hyphen: "mind the hyphen", apostrophe: "mind the apostrophe", spoken: "that's how it's said; written French keeps the ne" };
 function cxShowAnswered() {
   const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, res = cur.res || {}, ok = cur.ok;
   const k = cxItemKind(set, item);
@@ -448,8 +450,8 @@ function cxShowAnswered() {
   // (the whole sentence to hear: a right answer shows it under ✓ Right, its English under it)
   const heard = cxHeardHtml(cur);
   const tap = a => typeof sayTapAttrs === "function" ? sayTapAttrs(cxSayText(item, set, a)) : "";
-  if (self) html = `<div class="p-ok">✓ Saved for Claude to correct</div>${(item.model || []).length ? `<div class="cx-also">A model: <i${sayTapAttrs(cxSayText(item, set))}>${escapeHtml(item.model[0])}</i></div>${cxEnHtml(cxEnOf(cxSayText(item, set)))}` : ""}`;
-  else if (ok) html = `<div class="p-ok">✓ Right${res.soft && res.soft.length ? ` <span class="vx-uml">— ${res.soft.map(s => CX_SOFT[s]).join(", ")}: <b>${escapeHtml(res.right)}</b></span>` : ""}</div>${heard}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}${also.length ? `<div class="cx-also">Also right: ${also.map(a => `<i${tap(a)}>${escapeHtml(a)}</i>`).join(" · ")}</div>` : ""}${cxMoveHtml(cur)}`;
+  if (self) html = `<div class="p-ok">${cxT("✓ Saved for Claude to correct")}</div>${(item.model || []).length ? `<div class="cx-also">${cxT("A model:")} <i${sayTapAttrs(cxSayText(item, set))}>${escapeHtml(item.model[0])}</i></div>${cxEnHtml(cxEnOf(cxSayText(item, set)))}` : ""}`;
+  else if (ok) html = `<div class="p-ok">${cxT("✓ Right")}${res.soft && res.soft.length ? ` <span class="vx-uml">— ${res.soft.map(s => cxT(CX_SOFT[s])).join(", ")}: <b>${escapeHtml(res.right)}</b></span>` : ""}</div>${heard}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}${also.length ? `<div class="cx-also">${cxT("Also right:")} ${also.map(a => `<i${tap(a)}>${escapeHtml(a)}</i>`).join(" · ")}</div>` : ""}${cxMoveHtml(cur)}`;
   else {
     // A miss: one card — the right answer, big, with what to fix marked;
     // under it what you wrote, its wrong words marked; then why.
@@ -460,16 +462,16 @@ function cxShowAnswered() {
     // (the answer plays on a tap; a gap's answer plays its whole sentence, shown under the card)
     const say = k === "order" ? "" : cxSayFor(cur);
     const x = cur.undo ? `<span class="p-typo" onpointerdown="event.preventDefault();cxTypoPress(1200)">✗</span>` : "✗";
-    html = `<div class="cx-miss"><div class="cx-miss-head">${x} Not quite</div>
-      <div class="cx-miss-lbl">Answer</div><div class="cx-miss-ans"${say ? sayTapAttrs(say) : ""}>${ansHtml}</div>
+    html = `<div class="cx-miss"><div class="cx-miss-head">${x} ${cxT("Not quite")}</div>
+      <div class="cx-miss-lbl">${cxT("Answer")}</div><div class="cx-miss-ans"${say ? sayTapAttrs(say) : ""}>${ansHtml}</div>
       ${say && cxLoose(say) !== cxLoose(right) ? `<div class="cx-heard"${sayTapAttrs(say)}>${escapeHtml(say)}</div>` : ""}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}
-      ${d ? `<div class="cx-miss-lbl">You wrote</div><div class="cx-miss-you">${d.typed}</div>` : ""}
+      ${d ? `<div class="cx-miss-lbl">${cxT("You wrote")}</div><div class="cx-miss-you">${d.typed}</div>` : ""}
       ${item.note ? `<div class="cx-note">${gsMd(item.note)}</div>` : ""}${why ? `<div class="cx-miss-why">${why}</div>` : ""}</div>`;
   }
   if (fb) { fb.innerHTML = html; if (typeof sayZoneAttr === "function" && sayZoneAttr()) fb.setAttribute("data-say-zone", ""); }
   cxSayAfter(cur);
   const act = document.getElementById("cx-act");
-  if (act) act.innerHTML = `<button class="g-big-btn" id="cx-next" onclick="cxNext()">${r.i + 1 >= r.list.length ? "See result" : "Next ›"}</button>`;
+  if (act) act.innerHTML = `<button class="g-big-btn" id="cx-next" onclick="cxNext()">${cxT(r.i + 1 >= r.list.length ? "See result" : "Next ›")}</button>`;
   if (r.opts.mode !== "path") setTimeout(() => { const b = document.getElementById("cx-next"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 30);
   cxShowNext();
 }
@@ -545,7 +547,7 @@ function cxTypoOk() {
   cxAnswered(true, u.val, { ...u.res, ok: true, soft: [], near: false, msg: undefined }, true);
   if (typeof _mistakeHoldUntil !== "undefined") _mistakeHoldUntil = 0; // a success now: Next must not wait on the old miss
   const ok = document.querySelector("#cx-fb .p-ok");
-  if (ok) ok.innerHTML = ok.innerHTML.replace("✓ Right", "✓ Counted");
+  if (ok) ok.innerHTML = ok.innerHTML.replace(cxT("✓ Right"), cxT("✓ Counted"));
   saveState();
 }
 // ── HEARING IT ────────────────────────────────
@@ -570,7 +572,7 @@ function cxHeardHtml(cur) {
   if (typeof sayTapOn !== "function" || !sayTapOn()) return "";
   const set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
   const q = document.querySelector("#cx-run .gs-qtext");
-  if (q && (k === "respond" || k === "answer" || k === "transform")) { const qt = cxSayClean(item.q); if (cxSayAll(item, set).includes(qt)) { q.setAttribute("data-tap-say", qt); q.title = "Tap to hear"; } }
+  if (q && (k === "respond" || k === "answer" || k === "transform")) { const qt = cxSayClean(item.q); if (cxSayAll(item, set).includes(qt)) { q.setAttribute("data-tap-say", qt); q.title = cxT("Tap to hear"); } }
   if (k === "order") return cur.ok ? `<div class="cx-heard cx-heard-lines">${(item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>${cxEnHtml(cxEnOf(cxSayClean(l)))}`).join("")}</div>` : "";
   if (k === "write" || k === "open") return "";
   const t = cxSayFor(cur), right = (cur.res && cur.res.right) || "";
@@ -607,7 +609,7 @@ function cxMoveHtml(cur) {
   const ws = cxRuleWS(mv.rule);
   if (!ws || !ws.st) return "";
   const ev = mv.events || [];
-  const what = ev.includes("up") ? `↑ ${tierOfStage(ws.st).icon} up a step` : ev.includes("confirmed") ? "✓ in your reviews from tomorrow" : ev.includes("repaired") || ev.includes("unflagged") ? "🩹 fixed" : "";
+  const what = ev.includes("up") ? cxT("↑ {0} up a step", tierOfStage(ws.st).icon) : ev.includes("confirmed") ? cxT("✓ in your reviews from tomorrow") : ev.includes("repaired") || ev.includes("unflagged") ? cxT("🩹 fixed") : "";
   return what ? `<div class="cx-move">📏 ${escapeHtml(cxRule(mv.rule).title)} — ${what}</div>` : "";
 }
 function cxNext() {
@@ -637,37 +639,37 @@ function cxSettle() {
 function cxResultHtml() {
   const r = _cx, o = r.opts, res = r.result || { right: 0, n: 0 };
   const pct = res.n ? Math.round(res.right / res.n * 100) : 0;
-  let icon = pct >= 80 ? "✅" : "📖", title = `${res.right}/${res.n} right first time`, note = "";
-  if (!res.n) { icon = "✓"; title = "Nothing to do here right now"; }
+  let icon = pct >= 80 ? "✅" : "📖", title = cxT("{0}/{1} right first time", res.right, res.n), note = "";
+  if (!res.n) { icon = "✓"; title = cxT("Nothing to do here right now"); }
   if (o.kind === "testout") {
     const sec = cxSection(o.sec);
     icon = res.passed ? "🎓" : "📖";
-    title = res.passed ? "Tested out!" : "Not yet — the sheet first";
-    note = res.passed ? `“${escapeHtml(sec.title)}” is done: its rules join your reviews, lightly. The sheet and drills stay open in 📖 Course.`
-      : `${res.right}/${res.n} right. ${o.mode === "path" ? "The sheet comes next, then its drill." : "Read the sheet, pass its quiz, then drill it."}`;
+    title = cxT(res.passed ? "Tested out!" : "Not yet — the sheet first");
+    note = res.passed ? cxT("“{0}” is done: its rules join your reviews, lightly. The sheet and drills stay open in 📖 Course.", escapeHtml(sec.title))
+      : cxT("{0}/{1} right.", res.right, res.n) + " " + cxT(o.mode === "path" ? "The sheet comes next, then its drill." : "Read the sheet, pass its quiz, then drill it.");
   } else if (o.kind === "checkpoint") {
     const sec = cxSection(o.sec), need = Math.round(((sec.checkpoint || {}).pass || 0.8) * 100);
     icon = res.passed ? "🏁" : "📖";
     const on = !res.passed && cxSecDone(o.sec);
-    title = res.passed ? `${escapeHtml([(cxStage(sec.stage) || {}).sign, (cxStage(sec.stage) || {}).name].filter(Boolean).join(" · ") || "Checkpoint")} — passed!` : on ? `${pct}% — moving on anyway` : `${pct}% — ${need}% moves on`;
-    note = res.passed ? "On to the next part. Its rules keep coming back in your reviews."
+    title = res.passed ? cxT("{0} — passed!", escapeHtml([(cxStage(sec.stage) || {}).sign, (cxStage(sec.stage) || {}).name].filter(Boolean).join(" · ") || cxT("Checkpoint"))) : on ? cxT("{0}% — moving on anyway", pct) : cxT("{0}% — {1}% moves on", pct, need);
+    note = cxT(res.passed ? "On to the next part. Its rules keep coming back in your reviews."
       : on ? "Third try: the next part starts, so your finish date holds. The rules you missed come first in your reviews."
-      : "The rules you missed come first in your next sessions; the checkpoint comes back tomorrow.";
+      : "The rules you missed come first in your next sessions; the checkpoint comes back tomorrow.");
   } else if (o.kind === "drill") {
     const sec = cxSection(o.sec), some = sec && sec.sheets.some(cxSheetPassed) && !sec.sheets.every(cxSheetPassed);
-    note = cxSecDone(o.sec) ? "The section is done for today. Its rules come back in your reviews until each holds — right twice, on separate days."
+    note = cxT(cxSecDone(o.sec) ? "The section is done for today. Its rules come back in your reviews until each holds — right twice, on separate days."
       : some ? "Done for today. Tomorrow: this section's next sheet."
-      : "Good practice. The sheet comes back tomorrow — pass its quiz and the section is done.";
+      : "Good practice. The sheet comes back tomorrow — pass its quiz and the section is done.");
   }
   else if (o.kind === "mock" && res.mock) return cxMockResultHtml(r);
   else if (o.kind === "review" || o.kind === "warm") {
     const up = r.moves.filter(m => (m.events || []).includes("up")).length, miss = r.list.filter(e => e.first && e.ok === false).length;
-    note = `${up ? `${up} rule${up > 1 ? "s" : ""} up a step. ` : ""}${miss ? `${miss} slip${miss > 1 ? "s" : ""} — back to their rule, they return soon.` : ""}`;
+    note = `${up ? cxT(up > 1 ? "{0} rules up a step. " : "{0} rule up a step. ", up) : ""}${miss ? cxT(miss > 1 ? "{0} slips — back to their rule, they return soon." : "{0} slip — back to their rule, they return soon.", miss) : ""}`;
   }
-  const missed = r.missed.length ? `<div class="gs-missed"><b>To look at again</b>${r.missed.map(m => { const ru = cxRuleView((m.res && m.res.rule) || (m.item.r || [])[0]);
+  const missed = r.missed.length ? `<div class="gs-missed"><b>${cxT("To look at again")}</b>${r.missed.map(m => { const ru = cxRuleView((m.res && m.res.rule) || (m.item.r || [])[0]);
     return `<button class="gs-miss" ${ru ? `onclick="gsPeek('${ru.sheet}')"` : ""}><span>${cxQHtml(m.item.q ? m.item : { q: (m.item.w || []).join(" / ") })}</span><small>${ru ? escapeHtml(ru.title) + " ›" : ""}</small></button>`; }).join("")}</div>` : "";
-  const btn = o.mode === "path" ? `<button class="g-big-btn" id="cx-done" onclick="cxFinish()">Continue ▶</button>`
-    : `${o.again ? `<button class="g-sec-btn" onclick="(${o.again})()">Again — other items</button>` : ""}<button class="g-big-btn" id="cx-done" onclick="cxFinish()">Done ✓</button>`;
+  const btn = o.mode === "path" ? `<button class="g-big-btn" id="cx-done" onclick="cxFinish()">${cxT("Continue ▶")}</button>`
+    : `${o.again ? `<button class="g-sec-btn" onclick="(${o.again})()">${cxT("Again — other items")}</button>` : ""}<button class="g-big-btn" id="cx-done" onclick="cxFinish()">${cxT("Done ✓")}</button>`;
   return `<div class="gs-result ${pct >= 80 || res.passed ? "ok" : "bad"}"><div class="gs-result-icon">${icon}</div><div class="gs-result-title">${title}</div>
     ${note ? `<div class="gs-result-note">${note}</div>` : ""}${missed}<div class="gs-result-act">${btn}</div></div>`;
 }
@@ -720,10 +722,10 @@ document.addEventListener("keydown", e => {
 // (cxPartList: course-de.js)
 function cxPartTitle(p) {
   const sec = p.sec && cxSection(p.sec);
-  if (sec) return { title: sec.title, sub: p.part === "testout" ? "Do you know it already?" : p.part === "checkpoint" ? "Everything of this part, mixed" : "Today's drill" };
-  if (p.part === "warm") return { title: "Grammar", sub: "Yesterday's slips" };
-  if (p.part === "write") return { title: "Writing", sub: (cxJournalPick(0) || { de: "Write it yourself" }).de };
-  return { title: "Grammar", sub: p.contrast ? "Mixed: tell them apart" : "Rules due today" };
+  if (sec) return { title: sec.title, sub: cxT(p.part === "testout" ? "Do you know it already?" : p.part === "checkpoint" ? "Everything of this part, mixed" : "Today's drill") };
+  if (p.part === "warm") return { title: cxT("Grammar"), sub: cxT("Yesterday's slips") };
+  if (p.part === "write") return { title: cxT("Writing"), sub: (cxJournalPick(0) || { de: cxT("Write it yourself") }).de };
+  return { title: cxT("Grammar"), sub: cxT(p.contrast ? "Mixed: tell them apart" : "Rules due today") };
 }
 
 // ── IN A TODAY SESSION ────────────────────────
@@ -778,26 +780,26 @@ function cxJournalRender() {
   const p = j.p, min = cxJournalMin(p);
   // A topic of the writing plan: where it stands in its level (topic 14 of 60).
   const pos = CX.wbank.includes(p) ? cxWritePos(p) : null;
-  const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">✍️</span>Writing · ${escapeHtml(p.lv)}${pos ? ` · topic ${pos[0]} of ${pos[1]}` : ""}</span><h2 class="gs-title">${escapeHtml(p.de)}</h2></div>`;
+  const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">✍️</span>${cxT("Writing")} · ${escapeHtml(p.lv)}${pos ? cxT(" · topic {0} of {1}", pos[0], pos[1]) : ""}</span><h2 class="gs-title">${escapeHtml(p.de)}</h2></div>`;
   if (j.saved) {
     const n = cxJournalList().filter(e => !e.c).length, wk = cxWriteWeek(), next = cxWriteNextDay();
     j.host.innerHTML = `<div class="gs-viewer cx-run cx-journal" style="${cxStyle(0)}" id="cx-journal">${head}
-      <div class="gs-result ok"><div class="gs-result-icon">🌟</div><div class="gs-result-title">Good job — ${j.saved.w} words!</div>
-        <div class="gs-result-note">${wk >= CX_WRITE_WEEK ? `That's ${wk} texts this week — the week's writing is done.` : `Text ${wk} of ${CX_WRITE_WEEK} this week.`}${next ? ` The next one comes ${escapeHtml(cxDayWord(next))}.` : ""}</div>
-        <div class="gs-result-note">Saved for correction. It goes to your Hub (German › Corrections)${n > 1 ? ` with ${n - 1} other text${n > 2 ? "s" : ""} waiting` : ""}, where your tutor corrects it; it's ticked here once corrected.</div>
-        <div class="gs-result-act">${j.opts.mode === "path" ? `<button class="g-big-btn" id="cx-jdone" onclick="cxJournalDone()">Continue ▶</button>` : `<button class="g-big-btn" id="cx-jdone" onclick="cxJournalDone()">Done ✓</button>`}</div></div></div>`;
+      <div class="gs-result ok"><div class="gs-result-icon">🌟</div><div class="gs-result-title">${cxT("Good job — {0} words!", j.saved.w)}</div>
+        <div class="gs-result-note">${wk >= CX_WRITE_WEEK ? cxT("That's {0} texts this week — the week's writing is done.", wk) : cxT("Text {0} of {1} this week.", wk, CX_WRITE_WEEK)}${next ? cxT(" The next one comes {0}.", escapeHtml(cxDayWord(next))) : ""}</div>
+        <div class="gs-result-note">${CX_FR ? cxT("Saved for correction: it waits in ✍️ Writing and in your learning log, for Claude to correct; it's ticked here once corrected.") : `Saved for correction. It goes to your Hub (German › Corrections)${n > 1 ? ` with ${n - 1} other text${n > 2 ? "s" : ""} waiting` : ""}, where your tutor corrects it; it's ticked here once corrected.`}</div>
+        <div class="gs-result-act">${j.opts.mode === "path" ? `<button class="g-big-btn" id="cx-jdone" onclick="cxJournalDone()">${cxT("Continue ▶")}</button>` : `<button class="g-big-btn" id="cx-jdone" onclick="cxJournalDone()">${cxT("Done ✓")}</button>`}</div></div></div>`;
     setTimeout(() => { const b = document.getElementById("cx-jdone"); if (b && j.opts.mode !== "path") try { b.focus({ preventScroll: true }); } catch (e) {} }, 30);
     return;
   }
   const draft = cxJDraft(p.id);
   j.host.innerHTML = `<div class="gs-viewer cx-run cx-journal" style="${cxStyle(0)}" id="cx-journal">${head}
     <div class="gs-quiz">
-      <div class="gs-qpos">${min}+ words · ${cxWriteDays().includes(studyToday()) ? "another text today" : `text ${Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1)} of ${CX_WRITE_WEEK} this week`} · corrected in your Hub</div>
+      <div class="gs-qpos">${cxT("{0}+ words", min)} · ${cxWriteDays().includes(studyToday()) ? cxT("another text today") : cxT("text {0} of {1} this week", Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK)} · ${cxT("corrected in your Hub")}</div>
       <div class="gs-qtext cx-en">${escapeHtml(p.t)}</div>
-      ${(p.help || []).length ? `<div class="cx-cue cx-starters">${p.help.map((h, i) => `<button type="button" class="gs-chip" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="cxJournalStarter(${i})" aria-label="Type: ${escapeHtml(h)}">${escapeHtml(h)}</button>`).join("")}</div>` : ""}
-      <textarea class="german-input cx-text cx-jtext" id="cx-jtext" rows="6" placeholder="Schreib hier…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="de">${escapeHtml(draft)}</textarea>
+      ${(p.help || []).length ? `<div class="cx-cue cx-starters">${p.help.map((h, i) => `<button type="button" class="gs-chip" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="cxJournalStarter(${i})" aria-label="${cxT("Type:")} ${escapeHtml(h)}">${escapeHtml(h)}</button>`).join("")}</div>` : ""}
+      <textarea class="german-input cx-text cx-jtext" id="cx-jtext" rows="6" placeholder="${cxT("Schreib hier…")}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="${CX_LANG}">${escapeHtml(draft)}</textarea>
       <div class="cx-wc" id="cx-wc" aria-live="polite"></div>
-      <div class="gs-qact"><button class="g-big-btn" id="cx-jsave" onclick="cxJournalSubmit()">Save</button>${!j.opts.pool || j.opts.pool.length > 1 ? `<button class="tc-link cx-typeit" onclick="cxJournalOther()">↻ another topic</button>` : ""}</div>
+      <div class="gs-qact"><button class="g-big-btn" id="cx-jsave" onclick="cxJournalSubmit()">${cxT("Save")}</button>${!j.opts.pool || j.opts.pool.length > 1 ? `<button class="tc-link cx-typeit" onclick="cxJournalOther()">${cxT("↻ another topic")}</button>` : ""}</div>
     </div></div>`;
   const ta = document.getElementById("cx-jtext");
   ta.addEventListener("input", () => { cxJDraft(p.id, ta.value); cxJournalCount(); });
@@ -841,7 +843,7 @@ function cxJournalCount() {
   const j = _cj, ta = document.getElementById("cx-jtext"), wc = document.getElementById("cx-wc"), btn = document.getElementById("cx-jsave");
   if (!j || !ta || !wc) return;
   const n = cxWordCount(ta.value), min = cxJournalMin(j.p), ok = n >= min;
-  wc.textContent = ok ? `${n} words ✓` : `${n} / ${min} words`;
+  wc.textContent = ok ? cxT("{0} words ✓", n) : cxT("{0} / {1} words", n, min);
   wc.classList.toggle("ok", ok);
   if (btn) btn.disabled = !ok;
 }
@@ -871,8 +873,8 @@ function cxJournalSubmit() {
 function cxJournalCopy() {
   const text = cxJournalCopyText();
   copyTextToClipboard(text)
-    .then(() => showCelebrateToast("✍️", "Your texts are copied", "Paste them into your German project in Claude"))
-    .catch(() => { window.prompt("Copy your texts:", text); });
+    .then(() => showCelebrateToast("✍️", cxT("Your texts are copied"), cxT("Paste them into your German project in Claude")))
+    .catch(() => { window.prompt(cxT("Copy your texts:"), text); });
 }
 function cxJournalDone() { const j = _cj; _cj = null; if (j && j.opts.onDone) j.opts.onDone(); else if (j && j.opts.mode !== "path") renderJournal(); }
 
@@ -883,9 +885,9 @@ function cxWritePlanHtml() {
   const wk = cxWriteWeek(), next = cxWriteNextDay(), lv = cxLevel();
   const left = CX.wbank.filter(p => p.lv === lv).length - cxWriteDone(lv), all = cxWritePick().length;
   const dots = Array.from({ length: CX_WRITE_WEEK }, (_, i) => `<span class="cx-wdot ${i < wk ? "on" : ""}"></span>`).join("");
-  return `<div class="cx-wplan"><div class="cx-wplan-row"><span class="cx-wdots" aria-label="${wk} of ${CX_WRITE_WEEK} texts this week">${dots}</span>
-      <span><b>${Math.min(wk, CX_WRITE_WEEK)} of ${CX_WRITE_WEEK}</b> texts this week${next ? ` · next: <b>${escapeHtml(cxDayWord(next))}</b>` : ""}</span></div>
-    <small>${all ? `${Math.max(0, left)} new topics left at ${lv}, never repeated` : "Every topic written — the older ones come back now"} · ${cxJournalMin({ lv })}+ words now, +5 every ${(CX_WRITE_RAMP[lv] || [0, 0, 10])[2]} texts</small></div>`;
+  return `<div class="cx-wplan"><div class="cx-wplan-row"><span class="cx-wdots" aria-label="${cxT("{0} of {1} texts this week", wk, CX_WRITE_WEEK)}">${dots}</span>
+      <span>${cxT("<b>{0} of {1}</b> texts this week", Math.min(wk, CX_WRITE_WEEK), CX_WRITE_WEEK)}${next ? cxT(" · next: <b>{0}</b>", escapeHtml(cxDayWord(next))) : ""}</span></div>
+    <small>${all ? cxT("{0} new topics left at {1}, never repeated", Math.max(0, left), lv) : cxT("Every topic written — the older ones come back now")} · ${cxT("{0}+ words now, +5 every {1} texts", cxJournalMin({ lv }), (CX_WRITE_RAMP[lv] || [0, 0, 10])[2])}</small></div>`;
 }
 // The next day a text is due (from tomorrow if today's is written or not due), or "".
 function cxWriteNextDay() {
@@ -896,9 +898,9 @@ function cxWriteNextDay() {
 // "today", "tomorrow", or the weekday.
 function cxDayWord(d) {
   const today = studyToday(), n = daysBetween(today, d);
-  if (n <= 0) return "today";
-  if (n === 1) return "tomorrow";
-  return new Date(Date.parse(d + "T12:00:00Z")).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+  if (n <= 0) return cxT("today");
+  if (n === 1) return cxT("tomorrow");
+  return new Date(Date.parse(d + "T12:00:00Z")).toLocaleDateString(CX_FR ? CXF.locale : "en-GB", { weekday: "long", timeZone: "UTC" });
 }
 // 📖 Course › ✍️ Writing: a level, a theme, Write — then my texts.
 const _cjPick = { lv: "", th: "" }; // "" = my level · any theme
@@ -912,7 +914,7 @@ function cxJournalStart() {
   const lv = _cjPick.lv || cxLevel(), pool = cxJournalPool(_cjPick.th, lv);
   if (!pool.length) return;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">✍️ Writing</div>${cxBackHtml("renderJournal()", "Writing")}</div>
+    <div class="screen-top"><div class="screen-label">✍️ ${cxT("Writing")}</div>${cxBackHtml("renderJournal()", cxT("Writing"))}</div>
     <div id="cx-jhost"></div></div>`;
   cxJournalOpen(document.getElementById("cx-jhost"), { mode: "menu", prompt: pool[0], pool });
   scrollPageTop();
@@ -926,17 +928,17 @@ function renderJournal() {
   const lv = _cjPick.lv || cxLevel(), th = _cjPick.th, pool = cxJournalPool(th, lv), p = pool.length && cxJournalPrompt(pool[0]);
   const theme = (t, ico, name) => `<button class="cx-theme ${th === t ? "on" : ""}" onclick="cxJournalChoose('th','${t}')"><span>${ico}</span>${escapeHtml(name)}</button>`;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course cx-wscreen">
-    <div class="screen-top"><div class="screen-label">✍️ Writing</div>${cxBackHtml()}</div>
+    <div class="screen-top"><div class="screen-label">✍️ ${cxT("Writing")}</div>${cxBackHtml()}</div>
     ${cxWritePlanHtml()}
-    <div class="cx-seg">${["A1", "A2", "B1"].map(l => `<button class="${l === lv ? "on" : ""}" onclick="cxJournalChoose('lv','${l}')"><b>${l}</b><small>${cxJournalMin({ lv: l })}+ words</small></button>`).join("")}</div>
-    <div class="cx-themes">${theme("", "🎲", "Surprise me")}${CX.themes.map(t => theme(t.id, t.ico, t.name)).join("")}</div>
+    <div class="cx-seg">${["A1", "A2", "B1"].map(l => `<button class="${l === lv ? "on" : ""}" onclick="cxJournalChoose('lv','${l}')"><b>${l}</b><small>${cxT("{0}+ words", cxJournalMin({ lv: l }))}</small></button>`).join("")}</div>
+    <div class="cx-themes">${theme("", "🎲", cxT("Surprise me"))}${CX.themes.map(t => theme(t.id, t.ico, t.name)).join("")}</div>
     ${p ? `<div class="cx-jnext"><b>${escapeHtml(p.de)}</b>${escapeHtml(p.t)}</div>
-    <button class="g-big-btn cx-jgo" onclick="cxJournalStart()">✍️ Write</button>` : ""}
-    <div class="gr-h cx-jh"><span>My texts${open ? ` · ${open} to correct` : ""}</span>${list.length ? `<button class="tc-link" onclick="cxJournalCopy()">📋 Copy for Claude</button>` : ""}</div>
-    ${list.length ? `<div class="cx-jlist">${list.map(e => `<details name="cxj" class="cx-jentry ${e.c ? "done" : ""}"><summary><span class="cx-jd">${escapeHtml(fmtShortDate(e.d))}</span><span class="cx-jt">${escapeHtml(cxJournalTitle(e))}<small>${e.w} words · ${e.c ? "corrected ✓" : "to correct"}</small></span></summary>
+    <button class="g-big-btn cx-jgo" onclick="cxJournalStart()">✍️ ${cxT("Write")}</button>` : CX_FR && !CX.journal.length ? `<div class="set-note">⏳ ${cxT("The writing topics come with a later update.")}</div>` : ""}
+    <div class="gr-h cx-jh"><span>${cxT("My texts")}${open ? cxT(" · {0} to correct", open) : ""}</span>${list.length ? `<button class="tc-link" onclick="cxJournalCopy()">📋 ${cxT("Copy for Claude")}</button>` : ""}</div>
+    ${list.length ? `<div class="cx-jlist">${list.map(e => `<details name="cxj" class="cx-jentry ${e.c ? "done" : ""}"><summary><span class="cx-jd">${escapeHtml(fmtShortDate(e.d))}</span><span class="cx-jt">${escapeHtml(cxJournalTitle(e))}<small>${cxT("{0} words", e.w)} · ${cxT(e.c ? "corrected ✓" : "to correct")}</small></span></summary>
         <div class="cx-jbody">${escapeHtml(e.t)}</div>
-        <button class="g-sec-btn" onclick="cxJournalMark('${e.id}', ${e.c ? "false" : "true"});renderJournal()">${e.c ? "↺ Not corrected yet" : "✓ Corrected with Claude"}</button></details>`).join("")}</div>`
-      : `<div class="gr-unote">Nothing yet. Each text is kept with its date and goes to your Hub, where your tutor corrects it.</div>`}
+        <button class="g-sec-btn" onclick="cxJournalMark('${e.id}', ${e.c ? "false" : "true"});renderJournal()">${cxT(e.c ? "↺ Not corrected yet" : "✓ Corrected with Claude")}</button></details>`).join("")}</div>`
+      : `<div class="gr-unote">${cxT(CX_FR ? "Nothing yet. Each text is kept with its date, for Claude to correct." : "Nothing yet. Each text is kept with its date and goes to your Hub, where your tutor corrects it.")}</div>`}
   </div>`;
   if (typeof logScreen === "function") logScreen("writing");
 }
@@ -949,8 +951,8 @@ function cxTodayHtml() {
   // (rules due get no line: they're in 📚 due and come in the session)
   const sec = c.lesson && cxSection(c.lesson.sec);
   // (its sheet passed — in Today or ☰ › Course — only the drill is left)
-  const what = sec ? `📖 Grammar: <b>${escapeHtml(sec.title)}</b> — ${c.lesson.part === "drill" ? "its drill, " : ""}in your session`
-    : c.write ? `✍️ Writing: <b>${escapeHtml((cxJournalPick(0) || { de: "a few lines" }).de)}</b> — text ${Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1)} of ${CX_WRITE_WEEK} this week` : "";
+  const what = sec ? cxT("📖 Grammar: <b>{0}</b> — {1}in your session", escapeHtml(sec.title), c.lesson.part === "drill" ? cxT("its drill, ") : "")
+    : c.write ? cxT("✍️ Writing: <b>{0}</b> — text {1} of {2} this week", escapeHtml((cxJournalPick(0) || { de: cxT("a few lines") }).de), Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK) : "";
   if (!what) return "";
   return `<button class="tc-vx lesson cx-today" style="${sec ? cxSecStyle(sec.id) : cxStyle(0)}" onclick="showScreen('course')">${what}</button>`;
 }
@@ -965,19 +967,19 @@ function cxTodayHtml() {
 function cxSecStatus(s) {
   if (s.verb && s.verb.length) {
     const n = s.verb.filter(id => vxSheetPassed(id)).length;
-    if (n === s.verb.length) return { k: "done", txt: "Done · in your verb track" };
+    if (n === s.verb.length) return { k: "done", txt: cxT("Done · in your verb track") };
     // the lesson clock's verb lesson: when its sheets come
     const nx = typeof cxClockLesson === "function" ? cxClockLesson() : null, on = nx === s ? cxNextLessonDay() : "";
-    return { k: "verb", n, txt: `In your verb track · ${n}/${s.verb.length} sheets${on ? on <= studyToday() ? " · comes in Today" : ` · in Today on ${fmtShortDate(on)}` : ""}` };
+    return { k: "verb", n, txt: cxT("In your verb track · {0}/{1} sheets", n, s.verb.length) + (on ? on <= studyToday() ? cxT(" · comes in Today") : cxT(" · in Today on {0}", fmtShortDate(on)) : "") };
   }
-  if (!cxLearnable(s)) return { k: "coming", txt: "Coming soon" };
+  if (!cxLearnable(s)) return { k: "coming", txt: cxT("Coming soon") };
   const st = cxSecState(s.id) || {};
-  if (s.checkpoint) return st.st >= 3 ? { k: "done", txt: `Passed · ${st.cp}%` } : cxCheckpointReady(s) ? { k: "now", txt: `Ready · ${Math.round(s.checkpoint.pass * 100)}% moves you on${st.cp ? ` · best ${st.cp}%` : ""}` } : { k: "later", txt: "After this part's lessons" };
-  if (st.st >= 3) return { k: "done", txt: st.to >= 0 && !(st.sh > 0) ? "Done · tested out 🎓" : "Done" };
-  if (st.st === 2) return { k: "now", txt: "Sheet passed · its drill next" };
-  if (cxNextSections(1)[0] !== s) return { k: "now", txt: cxLessonReady(s) ? "Ready" : cxWaitsFor(s) };
+  if (s.checkpoint) return st.st >= 3 ? { k: "done", txt: cxT("Passed · {0}%", st.cp) } : cxCheckpointReady(s) ? { k: "now", txt: cxT("Ready · {0}% moves you on", Math.round(s.checkpoint.pass * 100)) + (st.cp ? cxT(" · best {0}%", st.cp) : "") } : { k: "later", txt: cxT("After this part's lessons") };
+  if (st.st >= 3) return { k: "done", txt: cxT(st.to >= 0 && !(st.sh > 0) ? "Done · tested out 🎓" : "Done") };
+  if (st.st === 2) return { k: "now", txt: cxT("Sheet passed · its drill next") };
+  if (cxNextSections(1)[0] !== s) return { k: "now", txt: cxLessonReady(s) ? cxT("Ready") : cxWaitsFor(s) };
   const on = cxNextLessonDay();
-  return { k: "now", txt: on <= studyToday() ? "Next · comes in Today" : `Next · in Today on ${fmtShortDate(on)}` };
+  return { k: "now", txt: on <= studyToday() ? cxT("Next · comes in Today") : cxT("Next · in Today on {0}", fmtShortDate(on)) };
 }
 // What a lesson still waits for, in words: the lesson it builds on that comes
 // last in the course (the one that decides when it opens) — "After Dative
@@ -985,25 +987,25 @@ function cxSecStatus(s) {
 // 💬 part, whose units sit among the other parts' lessons, it says when.
 function cxWaitsFor(s) {
   const wait = (s.after || []).map(cxSection).filter(x => x && !cxSecDone(x.id));
-  if (!wait.length) return "After the lessons before it";
+  if (!wait.length) return cxT("After the lessons before it");
   const last = wait.reduce((a, b) => (CX.sections.indexOf(b) > CX.sections.indexOf(a) ? b : a));
-  return `After ${last.title}`;
+  return cxT("After {0}", last.title);
 }
 const CX_SEC_SIGN = { done: "✓", verb: "📐" };
 // Going back: to the Course, a part, a lesson.
-function cxBackHtml(to = "renderCourse()", label = "Course") { return `<button class="back-btn" onclick="${to}">← ${escapeHtml(label)}</button>`; }
+function cxBackHtml(to = "renderCourse()", label = cxT("Course")) { return `<button class="back-btn" onclick="${to}">← ${escapeHtml(label)}</button>`; }
 // One line: on track or not, and by when.
 // The lesson clock in words: a lesson's sheets on days in a row, then
 // about G days to practise it (PLAN.md §9).
-function cxBreakWords(G) { const g = Math.round(G); return g <= 0 ? "no break" : `about ${g} day${g > 1 ? "s" : ""} to practise it`; }
+function cxBreakWords(G) { const g = Math.round(G); return g <= 0 ? cxT("no break") : cxT(g > 1 ? "about {0} days to practise it" : "about {0} day to practise it", g); }
 function cxPlannerHtml() {
   const P = cxPlanner();
   const dot = { green: "🟢", amber: "🟠", red: "🔴", none: "⚪" }[P.status];
-  const line = P.status === "none" ? "Set a finish date (⚙️ Study plan) and the course spreads its lessons to it"
-    : P.status === "green" ? `On track · each lesson's sheets on days in a row, then ${cxBreakWords(P.G)} · all done by <b>${fmtShortDate(P.target)}</b>`
-    : P.status === "amber" ? `Tight · lessons back to back to finish by <b>${fmtShortDate(P.target)}</b>`
-    : `Behind · ${Math.max(0, P.days)} days to <b>${fmtShortDate(P.target)}</b> — a second sheet on some days${P.need > 1.5 ? ", and still short: a later finish date" : ""}`;
-  const wait = P.waiting ? `<small>Everything built so far is done — the next lessons arrive with the next update (already counted in the plan).</small>` : "";
+  const line = P.status === "none" ? cxT("Set a finish date (⚙️ Study plan) and the course spreads its lessons to it")
+    : P.status === "green" ? cxT("On track · each lesson's sheets on days in a row, then {0} · all done by <b>{1}</b>", cxBreakWords(P.G), fmtShortDate(P.target))
+    : P.status === "amber" ? cxT("Tight · lessons back to back to finish by <b>{0}</b>", fmtShortDate(P.target))
+    : cxT("Behind · {0} days to <b>{1}</b> — a second sheet on some days", Math.max(0, P.days), fmtShortDate(P.target)) + (P.need > 1.5 ? cxT(", and still short: a later finish date") : "");
+  const wait = P.waiting ? `<small>${cxT("Everything built so far is done — the next lessons arrive with the next update (already counted in the plan).")}</small>` : "";
   return `<div class="cx-plan ${P.status}">${dot} ${line}${wait}</div>`;
 }
 // When a part starts, about: its first lesson after the ones before it.
@@ -1019,22 +1021,22 @@ function cxPartLessonsHtml(stage) {
   return CX.sections.filter(s => s.stage === stage).map((s, i) => { const ss = cxSecStatus(s), sign = (s.checkpoint || s.kind === "recap") && ss.k !== "done" ? "🏁" : CX_SEC_SIGN[ss.k] || i + 1;
     // not built yet: its title only, nothing to open
     if (ss.k === "coming") return `<div class="gr-sheet cx-sec coming"><span class="gr-sn">${sign}</span><span class="gr-stt">${escapeHtml(s.title)}<small>${escapeHtml(ss.txt)}</small></span></div>`;
-    return `<button class="gr-sheet cx-sec ${ss.k}" onclick="renderCourseSection('${s.id}')"><span class="gr-sn">${sign}</span><span class="gr-stt">${escapeHtml(s.title)}<small>${escapeHtml(ss.txt)}</small></span>${ss.k === "now" && /Today/.test(ss.txt) ? `<span class="gr-due">in Today</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("");
+    return `<button class="gr-sheet cx-sec ${ss.k}" onclick="renderCourseSection('${s.id}')"><span class="gr-sn">${sign}</span><span class="gr-stt">${escapeHtml(s.title)}<small>${escapeHtml(ss.txt)}</small></span>${ss.k === "now" && /Today/.test(ss.txt) ? `<span class="gr-due">${cxT("in Today")}</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("");
 }
 // A part: its card, and under it its lessons — opened in place, one part
 // at a time (the open one is kept while I go into a lesson and back).
 function cxPartRowHtml(st) {
   const secs = CX.sections.filter(s => s.stage === st.id), stat = secs.map(cxSecStatus);
   const done = stat.filter(x => x.k === "done").length, now = stat.some(x => x.k === "now" || x.k === "verb" && x.n > 0);
-  const chip = done === secs.length ? `<span class="gr-st solid">✅ Done</span>`
-    : now || done ? `<span class="gr-st lesson">📖 ${done}/${secs.length} done</span>`
-    : st.id === 4 ? `<span class="gr-st lock">✦ if time allows</span>`
+  const chip = done === secs.length ? `<span class="gr-st solid">✅ ${cxT("Done")}</span>`
+    : now || done ? `<span class="gr-st lesson">📖 ${cxT("{0}/{1} done", done, secs.length)}</span>`
+    : st.id === 4 ? `<span class="gr-st lock">✦ ${cxT("if time allows")}</span>`
     : `<span class="gr-st lock">🔒 ≈ ${fmtShortDate(cxPartEta(st.id))}</span>`;
   const open = window._cxOpenPart === st.id;
   return `<div class="cx-part ${open ? "open" : ""}" id="cx-part-${st.id}" style="${cxStyle(st.id)}">
     <button class="gr-unit ${now || done ? "s1" : "s0"}" aria-expanded="${open}" onclick="cxPartToggle(${st.id})">
     <span class="gr-sign">${escapeHtml(st.sign)}</span>
-    <span class="gr-name">${escapeHtml(st.name)}<small>${secs.length} lessons</small></span>
+    <span class="gr-name">${escapeHtml(st.name)}<small>${cxT("{0} lessons", secs.length)}</small></span>
     ${chip}
     <span class="gr-dots">${stat.map(x => `<i class="${x.k === "done" ? "on" : ""}"></i>`).join("")}</span>
   </button>
@@ -1067,24 +1069,24 @@ function renderCourse() {
   const inRev = Object.keys(CX.rules).filter(r => (cxRuleWS(r) || {}).st).length, learned = Object.keys(CX.rules).filter(cxRuleLearned).length;
   const doneN = CX.sections.filter(s => cxSecStatus(s).k === "done").length;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
-    <div class="screen-top"><div class="screen-label">📖 Course</div>${backBtnHtml()}</div>
-    ${next ? `<button class="gr-next" onclick="renderCourseSection('${next.id}')" style="${cxStyle(next.stage)}"><span class="gr-next-k">📖 Your next lesson — ${nextOn <= studyToday() ? "comes in Today" : `in Today on ${escapeHtml(fmtShortDate(nextOn))}, or open it now`}</span><span class="gr-next-t">${escapeHtml(cxStage(next.stage).sign)} · ${escapeHtml(next.title)}</span></button>` : ""}
+    <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${backBtnHtml()}</div>
+    ${next ? `<button class="gr-next" onclick="renderCourseSection('${next.id}')" style="${cxStyle(next.stage)}"><span class="gr-next-k">📖 ${cxT("Your next lesson — {0}", nextOn <= studyToday() ? cxT("comes in Today") : cxT("in Today on {0}, or open it now", escapeHtml(fmtShortDate(nextOn))))}</span><span class="gr-next-t">${escapeHtml(cxStage(next.stage).sign)} · ${escapeHtml(next.title)}</span></button>` : ""}
     ${cxPlannerHtml()}
     ${cxExamRowHtml()}
-    <div class="gr-unote cx-stat">${doneN} of ${CX.sections.length} lessons done${inRev ? ` · ${inRev} rules in your reviews, ${learned} learned${fix.length + due.length ? `, ${fix.length + due.length} due` : ""}` : ""}</div>
+    <div class="gr-unote cx-stat">${cxT("{0} of {1} lessons done", doneN, CX.sections.length)}${inRev ? cxT(" · {0} rules in your reviews, {1} learned", inRev, learned) + (fix.length + due.length ? cxT(", {0} due", fix.length + due.length) : "") : ""}</div>
     <div class="cx-links four">
-      <button class="cx-chip" onclick="renderDrills()">🧩 Practise</button>
-      <button class="cx-chip" onclick="renderJournal()">✍️ Writing</button>
-      <button class="cx-chip" onclick="renderCourseBook()">📚 By chapter</button>
-      <button class="cx-chip" onclick="renderGrammar()">📐 Verbs</button>
+      <button class="cx-chip" onclick="renderDrills()">🧩 ${cxT("Practise")}</button>
+      <button class="cx-chip" onclick="renderJournal()">✍️ ${cxT("Writing")}</button>
+      <button class="cx-chip" onclick="renderCourseBook()">📚 ${cxT("By chapter")}</button>
+      <button class="cx-chip" onclick="renderGrammar()">📐 ${cxT("Verbs")}</button>
     </div>
-    <div class="gr-h">The parts, in the order you learn them</div>
+    <div class="gr-h">${cxT("The parts, in the order you learn them")}</div>
     <div class="gr-units">${CX.stages.map(cxPartRowHtml).join("")}</div>
-    <details class="gr-how"><summary>ℹ️ How the course works</summary>
-      <p><b>Lesson, practise, lesson, practise.</b> A lesson's sheets come in Today one a day, on days in a row (each with its drill); then a few days with no new sheet to practise it — the same break after every lesson, set by your finish date and recounted every day.</p>
-      <p><b>Each rule</b> becomes a review card, like your words. A miss names the rule and sends it back.</p>
-      <p><b>The verb lessons</b> are lessons like the others: their sheets live in your verb track (📐) and come into Today when the course reaches them.</p>
-      <p><b>Lessons still to come</b> are counted with an estimate of their sheets, so the pace is the whole course's. Once everything built is done, the next built lesson comes — even from the next level.</p>
+    <details class="gr-how"><summary>ℹ️ ${cxT("How the course works")}</summary>
+      <p>${cxT("<b>Lesson, practise, lesson, practise.</b> A lesson's sheets come in Today one a day, on days in a row (each with its drill); then a few days with no new sheet to practise it — the same break after every lesson, set by your finish date and recounted every day.")}</p>
+      <p>${cxT("<b>Each rule</b> becomes a review card, like your words. A miss names the rule and sends it back.")}</p>
+      <p>${cxT("<b>The verb lessons</b> are lessons like the others: their sheets live in your verb track (📐) and come into Today when the course reaches them.")}</p>
+      <p>${cxT("<b>Lessons still to come</b> are counted with an estimate of their sheets, so the pace is the whole course's. Once everything built is done, the next built lesson comes — even from the next level.")}</p>
     </details>
   </div>`;
   // back from a lesson: to its part, open where I left it
@@ -1096,12 +1098,14 @@ function renderCourse() {
 // A rule: its title and where it stands.
 function cxRuleRowHtml(r) {
   const rule = cxRule(r), ws = cxRuleWS(r);
-  return `<div class="gr-rule"><b>${escapeHtml(rule.title)}</b>${cxRuleLearned(r) ? `<span class="cx-learned">✓ learned — right on two days</span>` : `<span></span>`}${typeof gsRuleStatusHtml === "function" ? gsRuleStatusHtml(ws, 0) : ""}</div>`;
+  return `<div class="gr-rule"><b>${escapeHtml(rule.title)}</b>${cxRuleLearned(r) ? `<span class="cx-learned">${cxT("✓ learned — right on two days")}</span>` : `<span></span>`}${typeof gsRuleStatusHtml === "function" ? gsRuleStatusHtml(ws, 0) : ""}</div>`;
 }
 // The chapters it draws on: "ch 5 · ch 28".
 function cxBookLine(s) {
   const by = {};
   (s.book || []).forEach(([ch]) => { by[ch] = 1; });
+  // (French: the inventory's themes, by name)
+  if (CX_FR) return Object.keys(by).map(ch => CX.chapters[ch] || ch).join(" · ");
   return Object.keys(by).map(ch => ch.replace(/^c/, "ch ").replace(/^app/, "appendix ")).join(" · ");
 }
 // A lesson: its sheet, Practise, its rules.
@@ -1118,34 +1122,34 @@ function renderCourseSection(id) {
   if (s.verb && s.verb.length) {
     window._cxFrom = true;
     const units = [...new Set(s.verb.map(v => (vxSheet(v) || {}).unit).filter(u => u && VX_UNIT[u]))];
-    body = `<div class="gr-unote">Taught in your verb track — its sheets come into Today one a day when the course reaches this lesson.</div>
+    body = `<div class="gr-unote">${cxT("Taught in your verb track — its sheets come into Today one a day when the course reaches this lesson.")}</div>
       <div class="gr-sheets">${s.verb.map((v, i) => { const sh = vxSheet(v), p = vxSheetPassed(v);
         return `<button class="gr-sheet ${p ? "done" : ""}" onclick="window._cxSec='${id}';renderGrammarSheet('${v}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(sh ? sh.title : v)}</span>${p ? `<span class="gr-sc">${S.verb.sh[v]}%</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
-      ${s.sets.some(sid => !cxSet(sid).gen) ? `<button class="gr-mastery" onclick="renderCourseDrill('${id}')"><span class="gr-m-ico">🧩</span><span class="gr-m-t"><b>Practise</b><small>The book's exercises for these sheets, 12 at a time · any time${cxSecDone(id) ? " · also in your mixed days" : ""}</small></span><span class="set-chev">›</span></button>` : ""}
-      ${units.map(u => `<button class="gr-mastery" style="${vxUnitStyle(u)}" onclick="window._cxSec='${id}';renderGrammarUnit('${u}')"><span class="gr-m-ico">${escapeHtml(VX_UNIT[u].sign)}</span><span class="gr-m-t"><b>${escapeHtml(VX_UNIT[u].name)}</b><small>The whole tense in your verb track: its rules, mastery, verbs</small></span><span class="set-chev">›</span></button>`).join("")}`;
+      ${s.sets.some(sid => !cxSet(sid).gen) ? `<button class="gr-mastery" onclick="renderCourseDrill('${id}')"><span class="gr-m-ico">🧩</span><span class="gr-m-t"><b>${cxT("Practise")}</b><small>${cxT(CX_FR ? "The exercises for these sheets, 12 at a time · any time" : "The book's exercises for these sheets, 12 at a time · any time")}${cxSecDone(id) ? cxT(" · also in your mixed days") : ""}</small></span><span class="set-chev">›</span></button>` : ""}
+      ${units.map(u => `<button class="gr-mastery" style="${vxUnitStyle(u)}" onclick="window._cxSec='${id}';renderGrammarUnit('${u}')"><span class="gr-m-ico">${escapeHtml(VX_UNIT[u].sign)}</span><span class="gr-m-t"><b>${escapeHtml(VX_UNIT[u].name)}</b><small>${cxT("The whole tense in your verb track: its rules, mastery, verbs")}</small></span><span class="set-chev">›</span></button>`).join("")}`;
   } else if (s.checkpoint) {
     const ready = cxCheckpointReady(s);
-    body = `<div class="gr-unote">🏁 ${s.checkpoint.n} mixed questions from this part. ${Math.round(s.checkpoint.pass * 100)}% moves you on; if not, it comes back the next day.</div>
-      <button class="gr-mastery ${ready ? "" : "locked"}" ${ready ? `onclick="renderCourseDrill('${id}', null, 'checkpoint')"` : "disabled"}><span class="gr-m-ico">${ready ? "🏁" : "🔒"}</span><span class="gr-m-t"><b>Checkpoint</b><small>${ready ? `${s.checkpoint.n} questions — or it comes in Today` : "Opens once every other lesson of this part is done"}</small></span>${ready ? `<span class="set-chev">›</span>` : ""}</button>`;
+    body = `<div class="gr-unote">🏁 ${cxT("{0} mixed questions from this part. {1}% moves you on; if not, it comes back the next day.", s.checkpoint.n, Math.round(s.checkpoint.pass * 100))}</div>
+      <button class="gr-mastery ${ready ? "" : "locked"}" ${ready ? `onclick="renderCourseDrill('${id}', null, 'checkpoint')"` : "disabled"}><span class="gr-m-ico">${ready ? "🏁" : "🔒"}</span><span class="gr-m-t"><b>${cxT("Checkpoint")}</b><small>${ready ? cxT("{0} questions — or it comes in Today", s.checkpoint.n) : cxT("Opens once every other lesson of this part is done")}</small></span>${ready ? `<span class="set-chev">›</span>` : ""}</button>`;
   } else if (!cxLearnable(s)) {
-    body = `<div class="set-note">⏳ Coming with a later update — already counted in your plan.</div>`;
+    body = `<div class="set-note">⏳ ${cxT("Coming with a later update — already counted in your plan.")}</div>`;
   } else {
     const started = s.rules.some(r => (cxRuleWS(r) || {}).st), to = s.stage === 0 && s.testout !== false && st.to === undefined && !(st.st >= 2);
     const tn = (s.testout && s.testout.n) || CX_TESTOUT.n, tm = s.testout && s.testout.miss !== undefined ? s.testout.miss : CX_TESTOUT.miss;
-    body = `${ss.k !== "done" ? `<div class="gr-unote">${to ? `A short test first: ${tn - tm} of ${tn} right and the lesson is done. Otherwise ${s.sheets.length > 1 ? `its ${s.sheets.length} sheets, one a day, each with its drill` : "the sheet, then its drill"}.` : cxDrillOwed(id) ? "Sheet passed — its drill is next: here, or in Today." : "The sheet, then its drill — they come in Today."}</div>` : ""}
+    body = `${ss.k !== "done" ? `<div class="gr-unote">${to ? cxT("A short test first: {0} of {1} right and the lesson is done. Otherwise {2}.", tn - tm, tn, s.sheets.length > 1 ? cxT("its {0} sheets, one a day, each with its drill", s.sheets.length) : cxT("the sheet, then its drill")) : cxT(cxDrillOwed(id) ? "Sheet passed — its drill is next: here, or in Today." : "The sheet, then its drill — they come in Today.")}</div>` : ""}
       <div class="gr-sheets">${s.sheets.map((sid, i) => { const sh = cxSheet(sid), p = cxSheetPassed(sid);
-        return `<button class="gr-sheet ${p ? "done" : ""}" onclick="renderCourseSheet('${sid}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(s.sheets.length > 1 ? sh.title : "The sheet")}<small>${p ? "passed" : "read it, then 3 questions"}</small></span>${p ? `<span class="gr-sc">${(st.ok && st.ok[sid]) || st.sh || 100}%</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
-      ${cxDrillOwed(id) ? `<button class="gr-mastery" onclick="renderLessonDrill('${id}')"><span class="gr-m-ico">✅</span><span class="gr-m-t"><b>Its drill</b><small>The one Today gives — done here, the lesson is done</small></span><span class="set-chev">›</span></button>` : ""}
-      <button class="gr-mastery" onclick="renderCourseDrill('${id}')"><span class="gr-m-ico">🧩</span><span class="gr-m-t"><b>Practise</b><small>12 questions, from picking to writing · any time</small></span><span class="set-chev">›</span></button>
-      <div class="gr-h">In your reviews</div>
+        return `<button class="gr-sheet ${p ? "done" : ""}" onclick="renderCourseSheet('${sid}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(s.sheets.length > 1 ? sh.title : cxT("The sheet"))}<small>${cxT(p ? "passed" : "read it, then 3 questions")}</small></span>${p ? `<span class="gr-sc">${(st.ok && st.ok[sid]) || st.sh || 100}%</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
+      ${cxDrillOwed(id) ? `<button class="gr-mastery" onclick="renderLessonDrill('${id}')"><span class="gr-m-ico">✅</span><span class="gr-m-t"><b>${cxT("Its drill")}</b><small>${cxT("The one Today gives — done here, the lesson is done")}</small></span><span class="set-chev">›</span></button>` : ""}
+      <button class="gr-mastery" onclick="renderCourseDrill('${id}')"><span class="gr-m-ico">🧩</span><span class="gr-m-t"><b>${cxT("Practise")}</b><small>${cxT("12 questions, from picking to writing · any time")}</small></span><span class="set-chev">›</span></button>
+      <div class="gr-h">${cxT("In your reviews")}</div>
       ${started ? `<div class="gr-rules">${s.rules.map(cxRuleRowHtml).join("")}</div>`
-        : `<div class="gr-unote">Each rule becomes a review card after the lesson:</div><ul class="cx-rlist">${s.rules.map(r => `<li>${escapeHtml(cxRule(r).title)}</li>`).join("")}</ul>`}`;
+        : `<div class="gr-unote">${cxT("Each rule becomes a review card after the lesson:")}</div><ul class="cx-rlist">${s.rules.map(r => `<li>${escapeHtml(cxRule(r).title)}</li>`).join("")}</ul>`}`;
   }
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" style="${cxStyle(s.stage)}">
-    <div class="screen-top"><div class="screen-label">📖 Course</div>${window._cxChap ? cxBackHtml(`renderCourseChapter('${window._cxChap}')`, window._cxChap.replace(/^c/, "Chapter ").replace(/^app/, "Appendix ")) : cxBackHtml()}</div>
+    <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${window._cxChap ? cxBackHtml(`renderCourseChapter('${window._cxChap}')`, cxChapName(window._cxChap)) : cxBackHtml()}</div>
     <div class="gr-uhead"><span class="gr-sign big">${escapeHtml(cxStage(s.stage).sign)}</span><div><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(ss.txt)}</p></div></div>
     ${body}
-    ${book ? `<div class="gr-items">📚 In the book: ${escapeHtml(book)}</div>` : ""}
+    ${book ? `<div class="gr-items">📚 ${cxT("In the book:")} ${escapeHtml(book)}</div>` : ""}
   </div>`;
   scrollPageTop();
 }
@@ -1154,7 +1158,7 @@ function renderCourseSheet(id) {
   if (!sh) return renderCourse();
   showGameScreen();
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">📖 Course</div>${cxBackHtml(`renderCourseSection('${sh.sec}')`, cxSection(sh.sec).title)}</div>
+    <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${cxBackHtml(`renderCourseSection('${sh.sec}')`, cxSection(sh.sec).title)}</div>
     <div id="gs-host"></div></div>`;
   gsOpen(document.getElementById("gs-host"), id, { mode: "menu", onDone: () => renderCourseSection(sh.sec) });
   scrollPageTop();
@@ -1176,7 +1180,7 @@ function renderLessonDrill(id) {
   cxPartBegin(p);
   const t = cxPartTitle(p);
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">📖 Course</div>${cxBackHtml(`renderCourseSection('${id}')`, cxSection(id).title)}</div>
+    <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${cxBackHtml(`renderCourseSection('${id}')`, cxSection(id).title)}</div>
     <div id="cx-host"></div></div>`;
   // (its answers count for today's plan as Today's drill would — one share)
   cxRun(document.getElementById("cx-host"), list, { mode: "menu", kind: "drill", sec: id, title: t.title, sub: t.sub, partKey: "drill:" + id,
@@ -1190,37 +1194,37 @@ function renderCourseDrill(secId, setId, kind = "practice") {
   showGameScreen();
   migrateCourse();
   const sec = secId && cxSection(secId), set = setId && cxSet(setId);
-  let list = [], title = "Grammar", sub = "";
+  let list = [], title = cxT("Grammar"), sub = "";
   if (kind === "checkpoint") {
     list = cxCheckpointPlan(secId);
-    title = sec ? sec.title : "Grammar"; sub = "Everything of this part, mixed";
+    title = sec ? sec.title : cxT("Grammar"); sub = cxT("Everything of this part, mixed");
   } else if (kind === "weak") {
     const { fix, due } = cxDueRules();
     const weak = [...fix, ...due, ...Object.keys(CX.rules).filter(r => { const ws = cxRuleWS(r); return ws && ws.st && !cxRuleLearned(r); })];
     const avoid = new Set();
     list = [...new Set(weak)].slice(0, 12).map(r => { const e = cxReviewFor(r, avoid); if (e) avoid.add(e.set + "#" + e.i); return e; }).filter(Boolean);
-    sub = "Your weak rules";
+    sub = cxT("Your weak rules");
   } else if (kind === "chapter") {
     // 🔀 a chapter's Übungen mixed: a few from each, 12 in all
     const sets = cxChapterSets(window._cxChap).map(r => r.set);
     sets.forEach(st => list.push(...cxSetPick(st, Math.ceil(12 / Math.max(1, sets.length)) + 1)));
     list = shuffle(list).slice(0, 12);
-    title = CX.chapters[window._cxChap] || "Grammar"; sub = "This chapter's Übungen, mixed";
+    title = CX.chapters[window._cxChap] || cxT("Grammar"); sub = cxT("This chapter's Übungen, mixed");
   } else if (kind === "mixed") {
     const done = [...new Set([...CX.sections.filter(s => s.built && s.sheets.length && cxSheetPassed(s.sheets[0])), ...cxMixSections()])];
     done.forEach(s => list.push(...cxDrillPlan(s.id, 6).filter(e => !["write", "open"].includes(cxItemKind(cxSet(e.set), e.item)))));
     list = shuffle(list).slice(0, 12);
-    sub = "Mixed practice";
+    sub = cxT("Mixed practice");
   } else {
     list = cxPracticePlan(secId, setId, set && set.gen ? 10 : 12);
-    title = sec ? sec.title : "Grammar"; sub = set ? set.title : "Practise";
+    title = sec ? sec.title : cxT("Grammar"); sub = set ? set.title : cxT("Practise");
   }
   // one exercise opened from its chapter goes back there
   const chap = (set || kind === "chapter") && window._cxChap;
-  const back = chap ? cxBackHtml(`renderCourseChapter('${chap}')`, chap.replace(/^c/, "Chapter ").replace(/^app/, "Appendix "))
-    : sec ? cxBackHtml(`renderCourseSection('${secId}')`, sec.title) : cxBackHtml("renderDrills()", "Practise");
+  const back = chap ? cxBackHtml(`renderCourseChapter('${chap}')`, cxChapName(chap))
+    : sec ? cxBackHtml(`renderCourseSection('${secId}')`, sec.title) : cxBackHtml("renderDrills()", cxT("Practise"));
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">🧩 Practise</div>${back}</div>
+    <div class="screen-top"><div class="screen-label">🧩 ${cxT("Practise")}</div>${back}</div>
     <div id="cx-host"></div></div>`;
   const again = `() => renderCourseDrill(${secId ? `'${secId}'` : "null"}, ${setId ? `'${setId}'` : "null"}, '${kind}')`;
   cxRun(document.getElementById("cx-host"), list, { mode: "menu", kind: kind === "checkpoint" ? "checkpoint" : "practice", sec: secId || "", title, sub, again: kind === "checkpoint" ? "" : again, onDone: () => { cxClose(); if (chap) renderCourseChapter(chap); else if (sec) renderCourseSection(secId); else renderDrills(); } });
@@ -1242,14 +1246,14 @@ function renderDrills() {
   const parts = [["🌱", dn("words")], ["📐", dn("verbs")], ["📏", dn("rules")]].filter(x => x[1]).map(x => `${x[0]} ${x[1]}`).join("  ");
   const row = (ico, title, sub, go, on) => `<button class="gr-sheet cx-prow ${on ? "" : "off"}" ${on ? `onclick="${go}"` : "disabled"}><span class="gr-sn">${ico}</span><span class="gr-stt">${title}<small>${sub}</small></span>${on ? `<span class="set-chev">›</span>` : ""}</button>`;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
-    <div class="screen-top"><div class="screen-label">🧩 Practise</div>${cxBackHtml()}</div>
+    <div class="screen-top"><div class="screen-label">🧩 ${cxT("Practise")}</div>${cxBackHtml()}</div>
     <div class="gr-sheets">
-      ${D.n ? `<button class="gr-mastery cx-dues-btn" style="${cxStyle(0)}" onclick="renderDues()"><span class="gr-m-ico">✅</span><span class="gr-m-t"><b>Due today · ${D.n}</b><small>${parts}</small></span><span class="set-chev">›</span></button>`
-        : row("✅", "Due today", "✓ Done for today", "", false)}
-      ${row("📏", "Weak spots", nWeak ? `${nWeak} rule${nWeak > 1 ? "s" : ""} you keep missing` : "none right now", "renderCourseDrill(null,null,'weak')", nWeak)}
-      ${row("🔀", "Mixed", anyDone ? "all you've learned" : "after your first lesson", "renderCourseDrill(null,null,'mixed')", anyDone)}
+      ${D.n ? `<button class="gr-mastery cx-dues-btn" style="${cxStyle(0)}" onclick="renderDues()"><span class="gr-m-ico">✅</span><span class="gr-m-t"><b>${cxT("Due today · {0}", D.n)}</b><small>${parts}</small></span><span class="set-chev">›</span></button>`
+        : row("✅", cxT("Due today"), cxT("✓ Done for today"), "", false)}
+      ${row("📏", cxT("Weak spots"), nWeak ? cxT(nWeak > 1 ? "{0} rules you keep missing" : "{0} rule you keep missing", nWeak) : cxT("none right now"), "renderCourseDrill(null,null,'weak')", nWeak)}
+      ${row("🔀", cxT("Mixed"), cxT(anyDone ? "all you've learned" : "after your first lesson"), "renderCourseDrill(null,null,'mixed')", anyDone)}
     </div>
-    <button class="tc-link cx-plink" onclick="renderCourseBook()">📚 One lesson or Übung → By chapter</button>
+    <button class="tc-link cx-plink" onclick="renderCourseBook()">📚 ${cxT("One lesson or Übung → By chapter")}</button>
   </div>`;
   if (typeof logScreen === "function") logScreen("drills");
 }
@@ -1265,7 +1269,8 @@ function renderDues() {
   cxClose();
   const D = pathDues(), cap = PATH.SESSION_LENGTHS.long;
   if (!D.n) return renderDrills();
-  const words = [...D.words.fix.map(x => [x.d.words[x.i].de, 1]), ...D.words.due.map(x => [x.d.words[x.i].de, 0])];
+  const wk = typeof WORD_KEY !== "undefined" ? WORD_KEY : "de"; // (the French decks: .fr)
+  const words = [...D.words.fix.map(x => [x.d.words[x.i][wk], 1]), ...D.words.due.map(x => [x.d.words[x.i][wk], 0])];
   const vlabel = it => it.rule && typeof VX_RULE !== "undefined" && VX_RULE[it.rule] ? VX_RULE[it.rule].title
     : `${(it.x && it.x.inf) || ""} · ${(typeof VX_ITEM_KINDS !== "undefined" && VX_ITEM_KINDS[it.kind] && VX_ITEM_KINDS[it.kind].title) || it.kind}`;
   const verbs = [...D.verbs.fix.map(x => [vlabel(x.it), 1]), ...D.verbs.due.map(x => [vlabel(x.it), 0])];
@@ -1273,9 +1278,9 @@ function renderDues() {
   const group = (ico, list) => list.length ? `<div class="gr-h">${ico} ${list.length}</div><div class="cx-dues">${cxDueChips(list)}</div>` : "";
   const n = Math.min(D.n, cap), len = n <= PATH.SESSION_LENGTHS.quick ? "quick" : n <= PATH.SESSION_LENGTHS.regular ? "regular" : "long";
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
-    <div class="screen-top"><div class="screen-label">✅ Due today</div>${cxBackHtml("renderDrills()", "Practise")}</div>
+    <div class="screen-top"><div class="screen-label">✅ ${cxT("Due today")}</div>${cxBackHtml("renderDrills()", cxT("Practise"))}</div>
     <div class="cx-dnum">${D.n}</div>
-    <button class="g-big-btn cx-jgo" onclick="startPathSession('${len}', { focus: 'dues' })">Drill ${D.n > cap ? cap : "them"} ▶</button>
+    <button class="g-big-btn cx-jgo" onclick="startPathSession('${len}', { focus: 'dues' })">${D.n > cap ? cxT("Drill {0} ▶", cap) : cxT("Drill them ▶")}</button>
     ${group("🌱", words)}${group("📐", verbs)}${group("📏", rules)}
   </div>`;
   scrollPageTop();
@@ -1288,12 +1293,12 @@ function cxJourneyHtml() {
   if (typeof cxOn !== "function" || !cxOn()) return "";
   migrateCourse();
   const P = cxPlanner(), total = CX.sections.length, done = CX.sections.filter(s => cxSecStatus(s).k === "done").length;
-  const dot = { green: "🟢 on track", amber: "🟠 tight", red: "🔴 behind", none: "" }[P.status];
+  const dot = cxT({ green: "🟢 on track", amber: "🟠 tight", red: "🔴 behind", none: "" }[P.status]);
   const days = cxForecastDays(7);
-  const wd = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short" });
+  const wd = d => new Date(d + "T12:00").toLocaleDateString(CX_FR ? CXF.locale : "en-GB", { weekday: "short" });
   return `<div class="jl jl-cx" role="button" tabindex="0" onclick="showScreen('course')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showScreen('course')}">
-    <div class="jl-head"><span class="jl-name">📖 Grammar</span><span class="jl-pct">${done}/${total}${dot ? ` · ${dot}` : ""}</span></div>
-    <div class="cx-week">${days.map(x => `<span class="cx-wday ${x.lesson ? "on" : ""}" title="${x.lesson ? "a lesson" : ""}">${wd(x.d)}<b>${+x.d.slice(8)}</b><i>${x.lesson ? "📖" : ""}</i></span>`).join("")}</div>
+    <div class="jl-head"><span class="jl-name">📖 ${cxT("Grammar")}</span><span class="jl-pct">${done}/${total}${dot ? ` · ${dot}` : ""}</span></div>
+    <div class="cx-week">${days.map(x => `<span class="cx-wday ${x.lesson ? "on" : ""}" title="${x.lesson ? cxT("a lesson") : ""}">${wd(x.d)}<b>${+x.d.slice(8)}</b><i>${x.lesson ? "📖" : ""}</i></span>`).join("")}</div>
   </div>`;
 }
 
@@ -1303,15 +1308,19 @@ function cxJourneyHtml() {
 // stand — to study along the book. (What each book exercise became is
 // for building the course: tools/course, not on screen.)
 function cxChapterKey(ch) { return ch.startsWith("app") ? 100 + ch.charCodeAt(3) : +ch.slice(1); }
+// A chapter as a label: "Chapter 5" / "Appendix B" — French: the theme's own name ("Negación").
+function cxChapName(ch) { return CX_FR ? (CX.chapters[ch] || ch) : String(ch).replace(/^c/, "Chapter ").replace(/^app/, "Appendix "); }
+// The chapter's number on its row: "5" (German "c5", French "t5").
+function cxChapNum(ch) { return String(ch).replace(/^[ct]/, "").replace(/^app/, ""); }
 function renderCourseBook() {
   showGameScreen();
   cxClose();
   const chs = Object.keys(CX.chapters).filter(ch => cxSectionsOfChapter(ch).length).sort((a, b) => cxChapterKey(a) - cxChapterKey(b));
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
-    <div class="screen-top"><div class="screen-label">📚 By chapter</div>${cxBackHtml()}</div>
-    <div class="gr-unote">Study along your grammar book: each chapter and the lessons that teach it.</div>
+    <div class="screen-top"><div class="screen-label">📚 ${cxT("By chapter")}</div>${cxBackHtml()}</div>
+    <div class="gr-unote">${cxT("Study along your grammar book: each chapter and the lessons that teach it.")}</div>
     <div class="gr-sheets">${chs.map(ch => { const secs = cxSectionsOfChapter(ch), done = secs.filter(s => cxSecStatus(s).k === "done").length, lv = [...new Set(secs.map(s => cxStage(s.stage).sign))].join(" ");
-      return `<button class="gr-sheet ${done === secs.length ? "done" : ""}" onclick="renderCourseChapter('${ch}')"><span class="gr-sn">${done === secs.length ? "✓" : escapeHtml(ch.replace(/^c/, "").replace(/^app/, ""))}</span><span class="gr-stt">${escapeHtml(CX.chapters[ch] || ch)}<small>${secs.length} lesson${secs.length > 1 ? "s" : ""} · ${escapeHtml(lv)}</small></span><span class="gr-sc">${done}/${secs.length}</span></button>`; }).join("")}</div>
+      return `<button class="gr-sheet ${done === secs.length ? "done" : ""}" onclick="renderCourseChapter('${ch}')"><span class="gr-sn">${done === secs.length ? "✓" : escapeHtml(cxChapNum(ch))}</span><span class="gr-stt">${escapeHtml(CX.chapters[ch] || ch)}<small>${cxT(secs.length > 1 ? "{0} lessons" : "{0} lesson", secs.length)} · ${escapeHtml(lv)}</small></span><span class="gr-sc">${done}/${secs.length}</span></button>`; }).join("")}</div>
   </div>`;
   if (typeof logScreen === "function") logScreen("book");
 }
@@ -1321,8 +1330,8 @@ function renderCourseChapter(ch) {
   showGameScreen();
   window._cxChap = ch; // its lessons come back here
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
-    <div class="screen-top"><div class="screen-label">📚 ${escapeHtml(ch.replace(/^c/, "Chapter ").replace(/^app/, "Appendix "))}</div>${cxBackHtml("renderCourseBook()", "By chapter")}</div>
-    <div class="gr-uhead"><div><h2>${escapeHtml(CX.chapters[ch] || ch)}</h2><p>${secs.length} lesson${secs.length > 1 ? "s" : ""} teach it</p></div></div>
+    <div class="screen-top"><div class="screen-label">📚 ${escapeHtml(CX_FR ? cxT("Theme {0}", cxChapNum(ch)) : cxChapName(ch))}</div>${cxBackHtml("renderCourseBook()", cxT("By chapter"))}</div>
+    <div class="gr-uhead"><div><h2>${escapeHtml(CX.chapters[ch] || ch)}</h2><p>${cxT(secs.length > 1 ? "{0} lessons teach it" : "{0} lesson teaches it", secs.length)}</p></div></div>
     <div class="gr-sheets">${secs.map(s => { const ss = cxSecStatus(s), sign = ss.k === "done" ? "✓" : escapeHtml(cxStage(s.stage).sign), body = `<span class="gr-sn">${sign}</span><span class="gr-stt">${escapeHtml(s.title)}<small>${escapeHtml(ss.txt)}</small></span>`;
       return ss.k === "coming" ? `<div class="gr-sheet cx-sec coming" style="${cxStyle(s.stage)}">${body}</div>`
         : `<button class="gr-sheet cx-sec ${ss.k}" style="${cxStyle(s.stage)}" onclick="renderCourseSection('${s.id}')">${body}<span class="set-chev">›</span></button>`; }).join("")}</div>
@@ -1334,7 +1343,7 @@ function renderCourseChapter(ch) {
 // order: one runs on its own (to work along the book). A drill standing for
 // two exercises shows both numbers; one not built yet isn't listed.
 function cxChapterSets(ch) {
-  const n = String(ch || "").replace(/^c/, ""), key = ex => ex.split(".").map(Number);
+  const n = String(ch || "").replace(/^[ct]/, ""), key = ex => ex.split(".").map(Number);
   return Object.values(CX.sets).map(set => {
     const sec = cxSection(set.sec), nums = [set.ex, ...(set.also || [])].filter(ex => ex && ex.split(".")[0] === n);
     return sec && nums.length && (sec.built || cxLearnable(sec)) ? { set, nums } : null;
@@ -1343,8 +1352,8 @@ function cxChapterSets(ch) {
 function cxChapterExercisesHtml(ch) {
   const rows = cxChapterSets(ch);
   if (!rows.length) return "";
-  return `<div class="gr-h">Übungen</div>
-    ${rows.length > 1 ? `<button class="gr-mastery cx-chmix" style="${cxStyle(0)}" onclick="renderCourseDrill(null, null, 'chapter')"><span class="gr-m-ico">🔀</span><span class="gr-m-t"><b>Mix them</b><small>12 questions from all ${rows.length}</small></span><span class="set-chev">›</span></button>` : ""}
+  return `<div class="gr-h">${cxT("Übungen")}</div>
+    ${rows.length > 1 ? `<button class="gr-mastery cx-chmix" style="${cxStyle(0)}" onclick="renderCourseDrill(null, null, 'chapter')"><span class="gr-m-ico">🔀</span><span class="gr-m-t"><b>${cxT("Mix them")}</b><small>${cxT("12 questions from all {0}", rows.length)}</small></span><span class="set-chev">›</span></button>` : ""}
     <div class="gr-sheets">${rows.map(({ set, nums }) => { const d = (S.course.ds || {})[set.id] || [], pct = d[1] ? Math.round(d[0] / d[1] * 100) : null;
       return `<button class="gr-sheet cx-ex" style="${cxSecStyle(set.sec)}" onclick="renderCourseDrill('${set.sec}', '${set.id}')"><span class="gr-sn">🧩</span><span class="gr-stt">${escapeHtml(nums.join(" · "))} · ${escapeHtml(set.title)}<small>${gsMd(set.how || "")}</small></span>${pct !== null ? `<span class="gr-sc">${pct}%</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>`;
 }
@@ -1364,7 +1373,9 @@ function cxExamMenuSub() {
   return R && R.days !== null ? `fide · ${Math.max(0, R.days)} days` : "fide · set a date";
 }
 // A day as the mock says it: "Sun 29 Nov".
-function cxDayName(d) { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
+function cxDayName(d) { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString(CX_FR ? CXF.locale : "en-GB", { weekday: "short", day: "numeric", month: "short" }); }
+// Is the 🎓 Exam on screen? German: always. French: once its screen is built (CXF.exam.screen, Session 11).
+function cxExamShown() { return !CX_FR || !!(CXF.exam && CXF.exam.screen); }
 // When the mock is due, in words. (Late: open until the day before the next one opens.)
 function cxMockWhen(s) {
   if (s.st === "late") return `${-s.left} day${s.left === -1 ? "" : "s"} late · open until ${cxDayName(addDays(s.next, -1))}`;
@@ -1374,13 +1385,14 @@ function cxMockWhen(s) {
 }
 // Today: the mock while it's due — a small line under the lesson.
 function cxMockTodayHtml() {
-  if (typeof cxOn !== "function" || !cxOn()) return "";
+  if (typeof cxOn !== "function" || !cxOn() || !cxExamShown()) return "";
   const s = cxMockTouch();
   if (!s) return "";
   return `<button class="tc-vx tc-mock ${s.st}" style="${CX_EXAM_STYLE}" onclick="showScreen('exam')">🎓 <b>${escapeHtml(cxMockName(s.m))} mock</b> — <span class="tc-mock-due">${escapeHtml(cxMockWhen(s))}</span></button>`;
 }
 // 📖 Course: one row to the Exam — the days to go and the mock.
 function cxExamRowHtml() {
+  if (!cxExamShown()) return "";
   const R = cxReadiness(), s = cxMockState();
   if (!R) return "";
   const days = R.days !== null ? `${Math.max(0, R.days)} days to go` : "Set your exam date";
@@ -1518,7 +1530,7 @@ function cxSettingsHtml() {
   if (typeof cxOn !== "function" || !cxOn()) return "";
   migrateCourse();
   const P = cxPlanner(), dot = { green: "🟢", amber: "🟠", red: "🔴", none: "⚪" }[P.status];
-  const pace = P.status === "none" ? "lesson after lesson — set a finish date to spread them out"
-    : `each lesson, then ${cxBreakWords(P.G)} · ${dot} ${P.status === "green" ? "on track" : P.status === "amber" ? "tight" : "behind"} · all done by ${fmtShortDate(P.target)}`;
-  return setNavHtml("📖", "Grammar course", `Auto · ${pace} — set by your finish date`, "closeSettings();showScreen('course')");
+  const pace = P.status === "none" ? cxT("lesson after lesson — set a finish date to spread them out")
+    : cxT("each lesson, then {0} · {1} {2} · all done by {3}", cxBreakWords(P.G), dot, cxT(P.status === "green" ? "on track" : P.status === "amber" ? "tight" : "behind"), fmtShortDate(P.target));
+  return setNavHtml("📖", cxT("Grammar course"), cxT("Auto · {0} — set by your finish date", pace), "closeSettings();showScreen('course')");
 }

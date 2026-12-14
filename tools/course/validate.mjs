@@ -1,13 +1,14 @@
 // The course validator — every later session runs it after adding data.
 //
 //   node validate.mjs              # the checks below; exit 1 on a failure
+//   node validate.mjs --lang fr    # the French course instead (tools/course-fr/validate-fr.mjs)
 //   BOOK=<dir> node validate.mjs   # also: no item copies a sentence of the
 //                                  # book — five words or more; a short simple
 //                                  # sentence is anyone's German (dir: chapter
 //                                  # texts from pdftotext, kept OUT of the repo)
 //
-// Checks: every data file is loaded by de/index.html (and none by the
-// French app) · the format of every section, sheet, rule, drill set and
+// Checks: every data file is loaded by de/index.html (and none of the
+// German packs by the French app) · the format of every section, sheet, rule, drill set and
 // item · every item's rules exist and every rule belongs to a sheet ·
 // every built section ends with a production drill · every blueprint
 // exercise of a built section has a status, and every status points at
@@ -17,7 +18,10 @@
 // the right rule · engine-checkable forms agree with the verb engine.
 import fs from "node:fs";
 import path from "node:path";
-import { loadCourse, courseFiles, ROOT } from "./load.mjs";
+import { loadCourse, courseFiles, ROOT, LANG } from "./load.mjs";
+
+// --lang fr: the French validator (its own file; it exits when done).
+if (LANG === "fr") await import("../course-fr/validate-fr.mjs");
 
 let pass = 0, fail = 0;
 const bad = [];
@@ -32,7 +36,10 @@ const listed = courseFiles();
 const onDisk = ["js/course-de.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course")).filter(f => f.endsWith(".js")).map(f => "js/course/" + f)];
 onDisk.forEach(f => ok(listed.includes(f), `de/index.html loads ${f}`));
 ok(listed[0] === "js/course-de.js" && listed[listed.length - 1] === "js/course-ui.js", "the engine first, the screens last");
-ok(!/course/.test(fs.readFileSync(path.join(ROOT, "fr/index.html"), "utf8")), "the French app loads nothing of the course");
+// (Since the French course — PLAN-FR.md, Session 1 — the French app loads the shared engine and
+// screens, but none of the German packs, and the German app nothing French.)
+ok(courseFiles("fr").every(f => !/^js\/course\/[^/]+\.js$/.test(f)), "the French app loads none of the German course packs");
+ok(listed.every(f => f !== "js/course-fr.js" && !f.startsWith("js/course/fr/")), "the German app loads nothing of the French course");
 ok(!CX.orphans, `packs only fill sections of the skeleton (${(CX.orphans || []).join(", ")})`);
 // A sheet, rule or drill-set id used by two packs: the second would replace
 // the first without a word (Session 6 nearly reused cx.gen1 — the gender sheet

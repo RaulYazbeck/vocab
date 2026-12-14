@@ -51,9 +51,9 @@ course follows that.
 
 | # | Decision | Default in this plan | Status |
 |---|---|---|---|
-| D1 | Language of the course | Explanations, rules, sheets, course screens, glosses **in Spanish** (México) — like `grammar-sheets-fr.js` and `VXF_ES`. App chrome stays as the rest of the French app. | **confirm in Session 1** |
-| D2 | Exam and finish date | **DELF B1** (all four skills) as the yardstick; the finish date is the one already set in the French app's plan settings (the course paces to it, as the German one does). | **confirm in Session 1** |
-| D3 | Where the sentences live | Everyday life in **France** (Lyon / Paris / Marseille), with the learner's own life as a Mexican (family, food, trips home). Standard French of France, not Québec. | **confirm in Session 1** |
+| D1 | Language of the course | Explanations, rules, sheets, course screens, glosses **in Spanish** (México) — like `grammar-sheets-fr.js` and `VXF_ES`. App chrome stays as the rest of the French app. | **confirmed** 14 Dec 2026 (Session 1) |
+| D2 | Exam and finish date | **DELF B1** (all four skills) as the yardstick; the finish date is the one already set in the French app's plan settings (the course paces to it, as the German one does). | **confirmed** 14 Dec 2026 (Session 1) |
+| D3 | Where the sentences live | Everyday life in **France** (Lyon / Paris / Marseille), with the learner's own life as a Mexican (family, food, trips home). Standard French of France, not Québec. | **confirmed** 14 Dec 2026 (Session 1) |
 | D4 | Personal Hub | The app side is generalised (a French summary doc, the bridge with `--lang fr`), but the Hub's French tab lives in the `personal-hub` repo — only if asked. | **confirm in Session 2** |
 | D5 | Register | *tu* and *vous* both taught (vous first with strangers); spoken French (*on*, dropped *ne*) taught as such at B1. | agreed |
 
@@ -359,9 +359,114 @@ What doesn't fit is listed under §10 for the next month.
 sheets, rules, drill sets, items — tests run, voice recorded, characters used,
 issues left for the next session.)*
 
+### Session 1 — 14 Dec 2026 · the French course system, piloted on *ne … pas · pas de*
+
+**Branch.** Built on `claude/confident-curie-elz462`, fast-forwarded first to the
+plan commit (`727b22c`, the plan branch, not yet in `main`).
+
+**Built.**
+- `js/course-fr.js` (**CXF**, loaded before `course-de.js` in `fr/index.html`
+  only): the French tokenizer and text keys; tolerance (accents soft except the
+  grammar pairs *a/à, ou/où, la/là, du/dû, sur/sûr* → the 1/2 choice in Spanish;
+  curly apostrophes, spaces before `? ! : ;`; a missing apostrophe and a hyphen
+  slip are soft notes; elision misses — *je ai, le ami* — are real misses with
+  their rule); spoken *ne* (*j'ai pas de voiture* right at A1 with the note
+  «así se dice al hablar; por escrito lleva «ne»» — only around a conjugated
+  verb: *ne pas* + infinitive keeps its *ne*); the word orders (question forms:
+  intonation · est-ce que · inversion; a time phrase first or last); the verb
+  bridge to `verb-track-fr.js`; Spanish-vs-French detection (what is said, what
+  is a gloss); the exam switch (`CXF_EXAM`: DELF B1, mocks and the 🎓 screen off
+  until Session 11); `CXF_ES` — every course screen string in Spanish
+  (**253 keys**, 0 missing: `tools/course-fr/strings.mjs` reads them from the
+  code, the label tables and placeholders included).
+- `js/course/fr/plan.js`: the whole skeleton — **5 stages** (Lo básico ·
+  Construir oraciones · Oraciones largas · Conversación · Después del B1),
+  **20 themes**, **81 lessons**, each with its session, stage, level, priority,
+  `after`, kind and inventory points; the 38 French verb sheets assigned once to
+  the 10 verb lessons.
+- `tools/course-fr/inventory.json`: **430 exercises** of our own (4–8 a lesson,
+  each lesson ending in production), in the blueprint's shape.
+  `tools/course-fr/parity.json`: all **73** German lessons → French ids, **11**
+  dropped with their reason and slot (Akkusativ, separable verbs, Präteritum
+  2/1, wo/wohin, Perfekt 2, bus/school scenarios, Genitiv ×2, n-declension,
+  prefixes).
+- The pilot `js/course/fr/s0-negation.js` (*ne … pas · pas de*, s0.neg, Session 1
+  in the skeleton): **1 sheet** (cxf.neg1: structure, why, a table of 5 rows, 5
+  examples, the trap, **13 quiz questions**), **4 rules** (ne … pas, pas de,
+  with être the article stays, ne pas + infinitive), **9 diagnoses** (the
+  Spanish speaker's mistakes: *pas un/du*, *pas de la*, a missing *ne*/*pas*,
+  *ne* or *pas* misplaced …), **12 drill sets / 118 items** (pick, type,
+  transform, answer, two verbs, «¿Cuál está bien?», «Corrige el error» — marked
+  `fix`, its wrong sentences never said —, compose, translate from Spanish,
+  write 8), its exercises 5.1–5.8 covered; **101 Spanish glosses**
+  (`js/course/fr/es.js`, `CX_ES`).
+- Tools with `--lang fr` (German default unchanged): `load`, `validate` (→
+  `tools/course-fr/validate-fr.mjs`), `t-unit` (→ `t-unit-fr.mjs`), `t-course`
+  (→ `t-course-fr.mjs`), `session` (`DONE_FR = 1`), `coverage` (→
+  `tools/course-fr/COVERAGE.md`: 8 of 430 covered, the rest waiting for
+  Sessions 4–11), `en` (→ es.js), `sim --app fr --on`, `sim-app --lang fr`,
+  `sync/sim-two-devices` (`APP=fr`). **`tools/check-all.mjs`**: one command for
+  both apps (`--fast`, `--only de|fr`, `--list`, `--compare`), documented in
+  `tools/course/README.md`.
+- Lit up in French by the course: Today's grammar block («📖 Gramática: ne … pas ·
+  pas de — en tu sesión»), the Journey's course line, the clock and pace, 📖
+  Curso / 🧩 / 📚 Por tema in Spanish, the usage log's course line, the learning
+  log's course misses, `S.course` and `S.writing` saved and synced under
+  `gv5_fr` and in backups. ✍️ Writing opens (no French prompts until Session 4).
+  The French grammar sheets' quizzes now say their right sentence after an
+  answer, as the German ones do.
+
+**German-specific places routed through CXF** (German behaviour the default;
+63 `CX_FR` branches: 48 in `course-de.js`, 15 in `course-ui.js`):
+letters and capitals (`CX_LET`, `CX_UPC`, `CX_LOW_START`, `CX_UP_START` →
+`CXF.let`/`up`); tokens and text keys (`cxToks`, `cxWords`, `cxStrict`,
+`cxLoose` → `toks`/`words`/`strict`/`loose`); the grammar words a slip in is a
+mistake (`CX_GRAMMAR_TOK` → `grammarTok`); ending slips and stems (`endingSlip`,
+`stem`); a small first word in the tiles (`smallStart`); the umlaut 1/2 choice
+→ accent pairs (`choice`, `extraAccent`; `vxUmlautAsk` takes the box's
+question, line and hint); soft notes (`soft`: accent, hyphen, apostrophe,
+spoken); spoken *ne* (`spokenNe`); the elision message (`elision`); the V2 /
+time / *es gibt* word orders (`orders`); a word given in place (`placeGiven`);
+English detection → Spanish (`cxEnglish` → `foreign`); German-ish → French-ish
+(`cxGermanish` → `frenchish`); what is said (`cxSayClean` joins elided words;
+`sayLabel`, `tensePart`, `quizNotSaid`); the verb bridge (`genForm`, `genQ`,
+`genSay`, `genPersons`, `namePersons`); noun genders (`genderName`); glosses
+(`CX_EN` → `CX_ES`, the 🇲🇽 flag, «Non, …»); language names and the date
+locale (`lang`, `langName`, `locale`); every screen string (`cxT` → `CXF_ES`);
+the exam and mocks (`exam`: the ☰ row, the route, the Today line).
+
+**Tests.** French: `validate --lang fr` 8,243 passed · `t-unit --lang fr` 77
+passed · `t-course --lang fr` all passed (phone + desktop; run 3× in a row) ·
+`sim --app fr --on` passed (81 lessons, the last on 2027-07-05 for a 2027-07-06
+target, every rule Known) · `sim-app --lang fr --days 45` passed ·
+`APP=fr sim-two-devices` 25 passed. German: validate 107,048 passed (was
+107,034: one name-once check per new global, and its «French app loads nothing
+of the course» check became two — «the French app loads none of the German
+packs», «the German app loads nothing of the French course»); t-unit 945;
+`session.mjs` output byte-identical; `en.mjs` 7,330/7,330; the German runtime
+phrase list identical to before. CHECKALL
+
+**Voice.** 426 new French clips, **9,078 characters** (December: 11,044 of the
+900,000 guard): the pilot's sentences, its sheet and quiz, and the French
+grammar-sheet quiz sentences the course engine now says. `status.mjs --lang fr
+--strict`: 18,946/18,946 (100 %).
+
+**Issues left.**
+- Pre-existing reds, unchanged (also on the plan commit): German `t-course`
+  ×2 (its «learning log» link assertion vs the Hub), `quests.t-quests` (seed 3
+  set 4, `b_ledger` still open), `audio.tests` (the German `runtime.tsv` is
+  behind the verb track: +107 −3 — a German recording run, not French work).
+- Writing prompts in French: Session 4. The exam and mocks: Session 11.
+- The French sheet quizzes have no Spanish gloss under their sentence yet
+  (`CX_ES` holds the course's own); the sessions that build each lesson add
+  them.
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
+
+- 14 Dec 2026 (Session 1): nothing — every text the French app can say has its
+  recording (18,946). Each content session records its own lessons.
 
 ---
 
@@ -374,3 +479,23 @@ issues left for the next session.)*
 - 14 Dec 2026 — Decks stay append-only (progress keyed by `deckId_idx`).
 - 14 Dec 2026 — Pilot lesson: *ne … pas / pas de* (the twin of the German
   pilot *nicht / kein*).
+- 14 Dec 2026 (Session 1) — **D1, D2, D3 confirmed** as proposed: the course in
+  Spanish (México); DELF B1 with the app's finish date (the French profile's
+  2027-08-15); France plus the learner's Mexican life, standard French.
+- 14 Dec 2026 — The exam row, its route and the mocks are hidden in French
+  (`CXF_EXAM.screen/mocks = false`) until Session 11 builds them.
+- 14 Dec 2026 — Spoken *ne*: *je parle pas*, *j'ai pas de …* are right at A1
+  with a note that writing keeps the *ne* (taught as such in s2.oral). Not with
+  *ne pas* + infinitive: its block is what neg.inf teaches.
+- 14 Dec 2026 — A missing apostrophe (*j ai*) is a soft slip, never «missing
+  ne»; a wrong elision (*je ai*) is a miss.
+- 14 Dec 2026 — French writing prompts keep the field name `de` (the engine's)
+  for their French text.
+- 14 Dec 2026 — A drill set whose prompts are wrong on purpose («Corrige el
+  error») is marked `fix: true`: its prompts are never said or offered on a tap
+  (the French validator checks it).
+- 14 Dec 2026 — The German validator's and t-course's «the French app loads
+  nothing of the course» became «none of the German course» (and the German app
+  none of the French one): the French course is now meant to be there.
+- 14 Dec 2026 — `sim.mjs --app fr` starts on 14 Dec 2026, with no verb sheets
+  passed (the French profile's own), so the whole skeleton is paced from today.

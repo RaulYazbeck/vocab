@@ -1,0 +1,619 @@
+// ── THE COURSE — FRENCH ───────────────────────
+// The French app's side of the course (PLAN-FR.md §4): the same engine
+// (course-de.js), the same screens (course-ui.js), the same daily loop —
+// taught to a Spanish speaker from México (PLAN-FR.md §2, D1–D3: Spanish on
+// screen, DELF B1 as the yardstick, everyday life in France). Loaded before
+// course-de.js in the French app only; course-de.js and course-ui.js ask CXF
+// wherever German and French differ (the verb-track-fr.js pattern).
+//
+//   TEXT     French letters (é è ê ë à â î ï ô û ù ü ÿ ç œ æ); ' ’ join an
+//            elided word to the next (j'ai = j' + ai: «je ai» is a real
+//            miss); hyphens join an inversion or an imperative (Viens-tu ?,
+//            a-t-il, donne-le-moi). Spaces before ? ! : ; and curly or
+//            straight apostrophes never matter.
+//   ACCENTS  a missing accent is a soft slip, as everywhere in the app —
+//            except where it is the grammar: a / à, ou / où, la / là,
+//            du / dû, sur / sûr. There the verb track's 1 / 2 choice asks
+//            which was meant (cxUmlautChoice), and an accent typed where none
+//            goes (à for the verb a) is a miss.
+//   ORDERS   more than one order is right by rule: a time phrase first or
+//            last (Demain, je pars · Je pars demain), and a question's three
+//            forms — intonation, est-ce que, inversion (Tu viens ? · Est-ce
+//            que tu viens ? · Viens-tu ?). A set marked fixed asks for its form.
+//   VERBS    vf: [[inf, tense, person]] and gen: { kind: "conj" } go to the
+//            French engine (grammar-fr.js via VXF): pr pc im fu co fp pq cp
+//            sj ip ge pv; persons je tu il elle nous vous ils elles.
+//   GLOSSES  CX_ES (js/course/fr/es.js): the Spanish of every answered sentence.
+//   STRINGS  CXF_ES: what course-de.js and course-ui.js show, in Spanish
+//            (cxT; the verb track's VXF_ES for the words both share).
+//   EXAM     DELF B1 (all four skills); the mocks open with Session 11.
+// ─────────────────────────────────────────────
+
+// Letters of a French word (for regex classes), upper case.
+const CXF_LET = "A-Za-zÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆàâäçéèêëîïôöùûüÿœæ";
+const CXF_UP = "A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ";
+const CXF_APOS = /[’‘`´ʼ]/g;
+const CXF_PUNCT = /[.,!?;:„“"«»‚()…–—]/g;
+
+// Strict key: case, punctuation, the space before ? ! : ; and the kind of
+// apostrophe don't count.
+function cxfStrict(s) {
+  return String(s || "").normalize("NFC").toLowerCase().replace(CXF_APOS, "'").replace(CXF_PUNCT, " ")
+    .replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim();
+}
+// The words as written (accents kept): an elided word is a word of its own
+// (j' · ai), a hyphen splits (viens · tu).
+function cxfWords(s) {
+  return String(s || "").normalize("NFC").replace(CXF_APOS, "'").replace(CXF_PUNCT, " ")
+    .replace(/\s*'\s*/g, "' ").replace(/-/g, " ").split(/\s+/).filter(Boolean);
+}
+// Loose key: no accents, no hyphens — a soft slip, said in the feedback.
+// (an apostrophe left out — «je n ai», easy on a phone — is a soft slip: n ai = n'ai)
+function cxfLoose(s) {
+  return cxfWords(cxfStrict(s).replace(/(^| )(j|l|m|t|s|n|c|d|qu) (?=[aeiouyhéèêàâîôûœ])/g, "$1$2'")).join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFC");
+}
+function cxfToks(s) { return cxfLoose(s).split(" ").filter(Boolean); }
+const cxfPlain = w => String(w).normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
+
+// ── ACCENTS THAT ARE THE GRAMMAR ──────────────
+// The word with its accent → the other word, without it.
+const CXF_PAIRS = { "à": "a", "où": "ou", "là": "la", "dû": "du", "sûr": "sur", "sûre": "sure", "sûrs": "surs", "sûres": "sures" };
+const CXF_PAIR_SAY = { "à": "la preposición **à**", a: "el verbo **a** (avoir)", "où": "**où** (dónde)", ou: "**ou** (o)", "là": "**là** (ahí)", la: "el artículo **la**",
+  "dû": "**dû** (deber)", du: "**du** (de + le)", "sûr": "**sûr** (seguro)", sur: "**sur** (sobre)" };
+const CXF_PAIR_PLAIN = new Set(Object.values(CXF_PAIRS));
+// Word by word (the same number of words, the same letters): the first word
+// where the answer and what was typed differ only by an accent.
+function cxfAccentDiff(answer, typed) {
+  const A = cxfWords(cxfStrict(answer)), T = cxfWords(cxfStrict(typed));
+  if (A.length !== T.length) return null;
+  for (let i = 0; i < A.length; i++) if (A[i] !== T[i] && cxfPlain(A[i]) === cxfPlain(T[i])) return { right: A[i], typed: T[i], i };
+  return null;
+}
+// An accent typed where the answer has the plain word of a pair (à for the
+// verb a, où for ou, là for la): another word — a miss. → { typed, right } or null.
+function cxfExtraAccent(answer, typed) {
+  const A = cxfWords(cxfStrict(answer)), T = cxfWords(cxfStrict(typed));
+  if (A.length !== T.length) return null;
+  for (let i = 0; i < A.length; i++) if (A[i] !== T[i] && CXF_PAIR_PLAIN.has(A[i]) && CXF_PAIRS[T[i]] === A[i]) return { typed: T[i], right: A[i] };
+  return null;
+}
+// What a loose match (right but for accents or a hyphen) says.
+function cxfSoft(answer, typed) {
+  const A = cxfStrict(answer), T = cxfStrict(typed), out = [], noH = x => x.replace(/-/g, " ");
+  if (A === T) return out;
+  if (noH(A) !== noH(T) && cxfPlain(noH(A)) === cxfPlain(noH(T))) out.push("accent");
+  if ((A.match(/-/g) || []).length > (T.match(/-/g) || []).length) out.push("hyphen");
+  if ((A.match(/'/g) || []).length > (T.match(/'/g) || []).length) out.push("apostrophe");
+  return out;
+}
+// The 1 / 2 choice (course-ui.js asks it with the verb track's vxUmlautAsk):
+// the answer has à / où / là / dû / sûr and that word was typed without
+// its accent. → { right, others, word, sub } or null.
+function cxfChoice(item, typed, answers) {
+  for (const a of answers || []) {
+    const d = cxfAccentDiff(a, typed);
+    if (d && CXF_PAIRS[d.right] === d.typed) return { right: d.right, others: [d.typed], other: d.typed, word: d.typed, ask: "¿Cuál?", sub: "con o sin acento — las dos son palabras", pickHint: n => n > 2 ? `Elige 1–${n}` : "Elige 1 o 2" };
+  }
+  return null;
+}
+
+// «Je parle pas»: the answer with its ne (n') dropped, as spoken French does
+// — right at A1 with a note (taught in s2.oral). Only a ne that goes with
+// pas / jamais / plus / rien / personne / que.
+function cxfSpokenNe(a, t) {
+  const A = cxfLoose(a);
+  if (!/\bne\b|\bn'/.test(A) || !/\b(pas|jamais|plus|rien|personne|que|aucun|aucune|ni)\b/.test(A)) return false;
+  // (only around a conjugated verb: "ne pas sortir" — ne right before its
+  // negative word, an infinitive's block — keeps its ne even when spoken)
+  if (/\bne (pas|jamais|plus|rien|point)\b/.test(A)) return false;
+  // (je n'ai pas → j'ai pas: the elision moves to the word before — compared unelided)
+  const unel = s => s.replace(/\b([jmtslcd])' ?/g, "$1e ").replace(/\s+/g, " ").trim();
+  const drop = A.replace(/\bne /g, "").replace(/\bn' ?/g, "").replace(/\s+/g, " ").trim();
+  return drop !== A.replace(/\s+/g, " ").trim() && unel(drop) === unel(cxfLoose(t));
+}
+
+// ── WORDS THAT CARRY THE GRAMMAR ──────────────
+// A slip in one of them is a mistake, never "almost, check the spelling".
+const CXF_GRAMMAR_TOK = /^(ne|n'|pas|plus|jamais|rien|personne|aucun\w*|que|qu'|qui|le|la|les|l'|un|une|des|du|de|d'|au|aux|ce|cet|cette|ces|c'|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|je|j'|tu|il|elle|on|nous|vous|ils|elles|me|m'|te|t'|se|s'|lui|y|en|a|ont|as|ai|avez|avons|est|es|suis|sont|sommes|etes|et|ou|mais|donc|car|si|oui|non|peu\w*|peux|veu\w*|vou\w*|doi\w*|dev\w*|sai\w*|sav\w*)$/;
+// Two spellings that differ only in their ending (parle / parles · grand /
+// grande · parlez / parlons): the grammar itself (person, gender, number).
+function cxfEndingSlip(a, b) {
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const end = /^(e|s|es|x|t|nt|ent|ez|ons|ai|ais|ait|aient|ions|iez|a|as|e?r|é|ée|és|ées|i|is|it)?$/;
+  return i >= 2 && end.test(a.slice(i)) && end.test(b.slice(i));
+}
+
+// ── WHAT IS SAID: SPANISH NEVER IS ────────────
+// Spanish words that never stand in a French sentence (the prompts and
+// labels are Spanish): a part made of them isn't said. (Words both
+// languages have — la, de, que, en, un, tu, son, es, y, a, su — aren't listed.)
+const CXF_ES_WORDS = new Set(("el los las una unos unas yo él ella ellos ellas nosotros nosotras usted ustedes mis tus sus nuestro nuestra con para por pero porque cuando donde dónde cómo qué quién quiénes cuál cuáles este esta esto estos estas ese esa eso aquí allí muy más también hay está están estoy estás eres soy somos tiene tienes tengo tenemos quiero quieres puedo puedes hoy ayer mañana nunca siempre nada algo alguien nadie ya sin oración pregunta respuesta palabra palabras verbo sujeto negación negativa negativo forma frase escribe responde ejemplo correcto incorrecto no sí dice dijo hace hacer ser estar ir tener amigo amiga casa agua pan café trabajo coche carro hermano hermana mamá papá madre padre hijo hija dinero tiempo comer beber vivo vive vives vivimos trabajo trabaja trabajas como come comes bebo bebe necesito necesita gusta gustan prohibido fumar tomar tomo tomas toma carne leche huevos queso cerveza ventana acaba acabo acabas acabamos irse vengo vienes viene venimos gente general suena suenan igual iguales pasiva activa mismo misma mismos sonido pronuncia pronuncian futuro pasado presente condicional subjuntivo imperativo personas persona antes después " +
+  "the your his their its it is are what which who you he she we of to with and or this that").split(" "));
+// (Spanish letters French never writes — á í ó ú ñ ¿ ¡ — give it away at once)
+function cxfForeign(s) { const t = String(s || "").toLowerCase(); return /[áíóúñ¿¡]/.test(t) || t.split(/[^\p{L}]+/u).some(w => CXF_ES_WORDS.has(w)); }
+// "Ejemplo: Je ne sais pas.", "Passé composé: …": the label goes.
+// A tense's name standing as a part of its own ("j' ___ ___ (parler) — passé
+// composé"): a label, never said.
+const CXF_TENSE_PART = /^(présent|passé composé|passé récent|imparfait|futur( simple| proche| antérieur)?|conditionnel( présent| passé)?|plus-que-parfait|subjonctif( présent| passé)?|impératif|gérondif|participe( passé| présent)?|infinitif( passé)?|voix passive|passif)$/i;
+// A sheet's pick asked in Spanish, without a gap ("En -er, las diferencias
+// están en…"): its option is a sentence of French to say only when it reads
+// as one (capital or end mark); "nous y vous" is an answer about French.
+function cxfQuizNotSaid(Q) {
+  if (!Q || Q.k !== "pick" || String(Q.q || "").includes("___") || !cxfForeign(Q.q)) return false;
+  const o = String((Q.o || [])[Q.a] || "").trim();
+  return !/^[A-ZÀÂÇÉÈÊËÎÏÔÛÙÜŸŒ]/.test(o) && !/[.?!…]$/.test(o);
+}
+const CXF_SAY_LABEL = /^(consejo|ejemplo|nota|respuesta|formal|informal|hablado|escrito|cortés|présent|passé composé|imparfait|futur|futur proche|conditionnel|subjonctif|impératif|plus-que-parfait)\s*:\s+/i;
+
+// The French words the decks and the course know (lower case, no accents
+// stripped): an option mostly made of other words isn't said; a first word
+// that isn't one is a name (Marie, Lyon) and keeps its capital.
+let _cxfWords = null;
+function cxfKnown() {
+  if (_cxfWords) return _cxfWords;
+  _cxfWords = new Set();
+  const put = t => cxfWords(String(t || "").toLowerCase()).forEach(x => x && _cxfWords.add(x.replace(/'$/, "'")));
+  try {
+    for (const g of ALL_GROUPS) for (const d of g.decks) for (const w of d.words || []) [w.fr, ...(w.examples || []).map(e => e && e.fr)].forEach(put);
+    Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => (it.a || []).forEach(put)));
+    if (typeof vxVerbs === "function") vxVerbs().forEach(x => { put(x.inf); ["pr", "pc", "im", "fu", "co"].forEach(t => VXF.persons.forEach(p => { try { const f = vxForm(x, t, p); if (f) put(f.ans); } catch (e) {} })); });
+  } catch (e) {}
+  "je j' tu il elle on nous vous ils elles le la les l' un une des du de d' au aux ce c' ne n' pas que qu' qui et ou où mais est sont a ont".split(" ").forEach(w => _cxfWords.add(w));
+  return _cxfWords;
+}
+function cxfFrenchish(s) {
+  // (a capital mid-sentence is a name — Lyon, Marie; the first word counts too, small)
+  const K = cxfKnown(), toks = cxfWords(String(s || "")).filter((t, i) => i === 0 || /^[a-zàâäçéèêëîïôöùûüÿœæ]/.test(t)).map(t => t.toLowerCase());
+  if (!toks.length) return !cxfForeign(s);
+  return !cxfForeign(s) && toks.filter(t => K.has(t)).length * 2 >= toks.length;
+}
+// A first word written small in the tiles: every word but a name.
+function cxfSmallStart(w) { const k = String(w || "").toLowerCase(); return !/^[A-ZÀ-Ý]/.test(String(w || "")) || cxfKnown().has(k) || cxfKnown().has(k.replace(/'$/, "'")); }
+
+// ── THE WORD-ORDER RULES ───────────────────────
+// More than one order is right. From each answer the checker builds the
+// others by rule (course-de.js cxOrders asks here):
+//   (a) a time phrase first (with or without its comma) or last;
+//   (b) a question's three forms: intonation · est-ce que · inversion.
+// Never in a set marked fixed (its form is the point) — course-de.js.
+const CXF_SUBJ = /^(je|j'|tu|il|elle|on|nous|vous|ils|elles)$/i;
+const CXF_OBJ = /^(me|m'|te|t'|se|s'|le|la|l'|les|lui|leur|nous|vous|y|en)$/i;
+const CXF_TIME1 = /^(aujourd'hui|demain|hier|maintenant|bientôt|ensuite|puis|alors|souvent|parfois|toujours|d'habitude|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i;
+const CXF_TIME2A = /^(ce|cet|cette|le|la|l'|demain|hier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|en|tous|toutes|chaque|à)$/i;
+const CXF_TIME2B = /^(matin|soir|midi|après-midi|week-end|weekend|semaine|mois|année|an|été|hiver|automne|printemps|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|nuit|jours|soirs|matins|ans)$/i;
+// (only these move from the end to the front: «Toujours, il pleut» changes the sentence)
+const CXF_TIME_END = /^(aujourd'hui|demain|hier|maintenant|ce|cet|cette|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|le|la|l'|en)$/i;
+const CXF_WH = /^(où|quand|comment|combien|pourquoi|qui|que|quoi)$/i;
+// The time phrase that starts at w[i]: its length (0: none). (la semaine
+// prochaine, le week-end dernier: the word after it comes too.)
+function cxfTimeLen(w, i) {
+  const a = w[i] || "", b = w[i + 1] || "", c = w[i + 2] || "";
+  if (CXF_TIME2A.test(a) && CXF_TIME2B.test(b)) return /^(prochain|prochaine|dernier|dernière|soir|matin|après-midi)$/i.test(c) ? 3 : 2;
+  return CXF_TIME1.test(a) ? 1 : 0;
+}
+const cxfCap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const cxfSmall = s => (CXF_SUBJ.test(s) || CXF_TIME1.test(s) || CXF_TIME2A.test(s) || CXF_WH.test(s) || /^(est-ce|y|en|ne|n')$/i.test(s)) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+// "Tu viens ?" → words, the end mark (with its space), the elided start.
+function cxfSplit(ans) {
+  const m = /\s*([.!?]+)\s*$/.exec(ans), end = m ? m[0] : "", body = m ? ans.slice(0, m.index) : ans;
+  return { end, w: body.replace(CXF_APOS, "'").replace(/'\s*/g, "' ").split(/\s+/).filter(Boolean) };
+}
+const cxfJoinW = w => w.join(" ").replace(/' /g, "'");
+// The subject pronoun, its verb and anything between (ne, object pronouns):
+// → { s: index of the subject, v: index of the verb, pre: the pronouns } or null.
+function cxfClause(w, from) {
+  if (!CXF_SUBJ.test(w[from] || "")) return null;
+  let v = from + 1;
+  if (/^(ne|n')$/i.test(w[v] || "")) return { neg: true };
+  while (v < w.length && CXF_OBJ.test(w[v])) v++;
+  if (!w[v] || /^(ne|n')$/i.test(w[v])) return null;
+  return { s: from, v, pre: w.slice(from + 1, v) };
+}
+// Inversion: tu viens → viens-tu · il a → a-t-il · on y va → y va-t-on ·
+// tu le vois → le vois-tu. Not with je, not with ne.
+function cxfInvert(w, from) {
+  const c = cxfClause(w, from);
+  if (!c || c.neg || /^(je|j')$/i.test(w[c.s])) return null;
+  const subj = w[c.s].toLowerCase(), verb = w[c.v];
+  if (/'$/.test(verb) || /-/.test(verb)) return null;
+  const t = /^(il|elle|on)$/.test(subj) && /[ae]$/i.test(verb) ? "-t-" : "-";
+  return [...w.slice(0, from), ...c.pre, verb + t + subj, ...w.slice(c.v + 1)];
+}
+// est-ce que + a clause: est-ce qu' before a vowel.
+function cxfEstceque(w, from) {
+  const next = w[from] || "";
+  return [...w.slice(0, from), ...(/^[aeiouyhéèêàâîôû]/i.test(next) && !/^(je|j')$/i.test(next) ? ["est-ce", "qu'"] : ["est-ce", "que"]), ...w.slice(from)];
+}
+// "Viens-tu" (the verb with its subject joined) → [verb, subject], or null.
+function cxfUninvert(tok) {
+  const m = /^(.+?)(-t)?-(je|tu|il|elle|on|nous|vous|ils|elles)$/i.exec(tok || "");
+  return m && !/-/.test(m[1]) ? [m[3].toLowerCase(), m[1]] : null;
+}
+function cxfQuestionForms(ans) {
+  const { end, w } = cxfSplit(ans);
+  if (!/\?/.test(end) || w.length < 2 || /,/.test(ans)) return [];
+  const out = [], L = w.map(x => x.toLowerCase());
+  // (a question word first: où, quand, comment… — the rest is a clause)
+  const q = CXF_WH.test(L[0]) && !/^(qui|que|quoi)$/.test(L[0]) ? 1 : 0;
+  const lead = w.slice(0, q), rest = w.slice(q), R = rest.map(x => x.toLowerCase());
+  const mk = list => cxfCap(cxfJoinW([...lead.map(x => x.toLowerCase()), ...list].map((x, i) => i ? cxfSmall(x) : x))) + end;
+  // From intonation: tu viens ? / où tu vas ?
+  if (CXF_SUBJ.test(R[0] || "")) {
+    const inv = cxfInvert(rest, 0);
+    out.push(mk(cxfEstceque(rest, 0)));
+    if (inv) out.push(mk(inv));
+  }
+  // From est-ce que: est-ce que tu viens ? / où est-ce que tu vas ?
+  else if (R[0] === "est-ce" && /^(que|qu')$/.test(R[1] || "")) {
+    const cl = rest.slice(2);
+    if (CXF_SUBJ.test(cl[0] || "")) {
+      out.push(mk(cl));
+      const inv = cxfInvert(cl, 0);
+      if (inv) out.push(mk(inv));
+    }
+  }
+  // From inversion: viens-tu ? / le vois-tu ? / où vas-tu ?
+  else {
+    let k = 0; while (k < R.length && CXF_OBJ.test(R[k])) k++;
+    const u = cxfUninvert(rest[k]);
+    if (u && !/^(je)$/.test(u[0])) {
+      const cl = [u[0], ...rest.slice(0, k), u[1], ...rest.slice(k + 1)];
+      out.push(mk(cl), mk(cxfEstceque(cl, 0)));
+    }
+  }
+  // (a question word may also come last in a spoken question: tu vas où ? —
+  // not offered: the course teaches it in s2.oral)
+  return out.filter(x => cxfStrict(x) !== cxfStrict(ans));
+}
+function cxfTimeForms(ans) {
+  const { end, w } = cxfSplit(ans), out = [];
+  if (w.length < 3 || /\?/.test(end)) return out;
+  // (a) Time, rest → Rest time
+  const n = cxfTimeLen(w.map(x => x.replace(/,$/, "")), 0);
+  if (n && /,$/.test(w[n - 1]) || n && CXF_SUBJ.test(w[n] || "")) {
+    const chunk = w.slice(0, n).map(x => x.replace(/,$/, "")).map((x, i) => i ? x : cxfSmall(x)), rest = w.slice(n);
+    if (rest.length >= 2 && !/,/.test(cxfJoinW(rest))) {
+      out.push(cxfCap(cxfJoinW([...rest.map((x, i) => i ? x : cxfSmall(x)), ...chunk])) + end);
+    }
+  }
+  // (b) Subject … time (at the end) → Time, subject …
+  if (CXF_SUBJ.test(w[0]) && !/,/.test(cxfJoinW(w))) {
+    for (let j = w.length - 3; j < w.length; j++) {
+      if (j < 2) continue;
+      const k = CXF_TIME_END.test(w[j]) ? cxfTimeLen(w, j) : 0;
+      if (!k || j + k !== w.length || /^(de|à|depuis|pour|jusqu'|dès|avant|après|pendant)$/i.test(w[j - 1])) continue;
+      const chunk = w.slice(j), rest = w.slice(0, j);
+      out.push(cxfCap(cxfJoinW([...chunk.map(cxfSmall).slice(0, -1), chunk[chunk.length - 1] + ",", ...rest.map((x, i) => i ? x : cxfSmall(x))])) + end);
+      break;
+    }
+  }
+  return out;
+}
+// Every other order of one answer.
+function cxfOrders(ans) {
+  const a = String(ans || "").trim();
+  if (!a) return [];
+  return [...cxfQuestionForms(a), ...cxfTimeForms(a)];
+}
+
+// ── VERBS (the French engine through VXF) ─────
+const CXF_GEN_LABEL = { je: "je · j'", il: "il / elle", ils: "ils / elles", on: "on" };
+function cxfGenPersons(t) { return t === "ip" ? ["tu", "nous", "vous"] : ["je", "tu", "il", "nous", "vous", "ils"]; }
+// "je · j' ___ (parler)" · "(tu) ___ ! (parler)" · "que tu ___ (faire)"
+function cxfGenQ(x, t, p) {
+  if (t === "ip") return `(${p}) ___ ! (${x.inf})`;
+  const lab = CXF_GEN_LABEL[p] || p;
+  return t === "sj" ? `que ${p === "je" ? "je · j'" : lab} ___ (${x.inf})` : t === "ge" ? `en ___ (${x.inf})` : `${lab} ___ (${x.inf})`;
+}
+// The form, and the same with its pronoun (j'aime, tu aimes) — both right.
+function cxfGenForm(x, t, p) {
+  const f = vxForm(x, t, p);
+  if (!f) return null;
+  const acc = [...new Set(f.acc || [f.ans])];
+  if (t !== "ip" && t !== "ge" && t !== "sj") acc.slice().forEach(a => { const w = VXF.join(VXF.pron(t, p, a), a); if (!acc.includes(w)) acc.push(w); });
+  return { ans: f.ans, acc };
+}
+// What a generated item says: «j'aime», «nous allons», «Parle !».
+function cxfGenSay(item, a) {
+  const ans = String(a || "").trim();
+  if (item.t === "ip") return cxfCap(ans.replace(/-/g, " ")) + " !";
+  // (an answer typed with its pronoun already: as it is)
+  if (/^(je|j'|tu|il|elle|on|nous|vous|ils|elles|que|qu')\b/i.test(ans.replace(CXF_APOS, "'"))) return ans;
+  return VXF.join(VXF.pron(item.t, item.p, ans), ans);
+}
+// A verb's stem, to tell its forms from another word.
+function cxfStem(inf) { return cxfLoose(inf).replace(/^(se |s' )/, "").replace(/(er|ir|re|oir)$/, ""); }
+// ne, me, te… before a vowel lose their e — the elision rule's own message.
+function cxfElision(T, A) {
+  const full = { "j'": "je", "n'": "ne", "l'": "le", "d'": "de", "qu'": "que", "m'": "me", "t'": "te", "s'": "se", "c'": "ce" };
+  for (const [el, w] of Object.entries(full)) if (A.includes(el) && T.includes(w) && !A.includes(w)) return { el, w };
+  return null;
+}
+
+// ── THE STRINGS ON SCREEN (cxT) ───────────────
+// English as course-de.js and course-ui.js write it → Spanish. {0} {1}: the
+// values. The verb track's VXF_ES is asked too (the words both share).
+const CXF_ES = {
+  // the checker
+  "With **{0}**, the verb is **{1}**, not {2}.": "Con **{0}**, el verbo es **{1}**, no {2}.",
+  "The verb form here is **{0}**, not {1}.": "Aquí la forma del verbo es **{0}**, no {1}.",
+  "No umlaut here: **{0}** (not {1}).": "Aquí no lleva acento: **{0}** (no {1}).",
+  "at the very end": "al final", "first": "al principio", "right before «{0}»": "justo antes de «{0}»", "«{0}» goes {1}": "«{0}» va {1}",
+  "All the right words — only one is out of place: {0}.": "Todas las palabras están bien — solo una está fuera de lugar: {0}.",
+  "All the right words, in another order — compare your line with the answer.": "Todas las palabras están bien, en otro orden — compara tu oración con la respuesta.",
+  " Here: {0}.": " Aquí: {0}.",
+  "It's **{0} {1}** ({2}).": "Es **{0} {1}** ({2}).",
+  "{0} is elided before a vowel: **{1}**.": "Antes de vocal, **{0}** se apostrofa: **{1}**.",
+  // the screens (course-ui.js) and the menu
+  "Course": "Curso",
+  "Exercise {0}": "Ejercicio {0}",
+  "Do you know it already? {0} of {1} right and you skip this lesson — otherwise its sheet comes next.": "¿Ya te lo sabes? Con {0} de {1} bien te saltas esta lección — si no, sigue su ficha.",
+  "Once more": "Otra vez",
+  "Schreib hier…": "Escribe aquí…",
+  "Put the lines in order.": "Pon las líneas en orden.",
+  "Your order": "Tu orden",
+  "tap the lines in order": "toca las líneas en orden",
+  "Where does it go?": "¿Dónde va?",
+  "Your sentence": "Tu oración",
+  "tap the words in order": "toca las palabras en orden",
+  "the {0} missing words…": "las {0} palabras que faltan…",
+  "Save": "Guardar",
+  "Check": "Revisar",
+  "type it instead": "mejor escríbelo",
+  "tap to take it out": "toca para quitarla",
+  "put it here": "ponla aquí",
+  "tap where it goes — or drag it there": "toca donde va — o arrástrala ahí",
+  "tap another place to move it": "toca otro lugar para moverla",
+  "The sentence": "La oración",
+  "It's **{0}** — with the accent.": "Es **{0}** — con acento.",
+  "It's **{0}** — without the accent.": "Es **{0}** — sin acento.",
+  "≈ Same answer — change it first: check the spelling": "≈ La misma respuesta — cámbiala primero: revisa la ortografía",
+  "≈ Almost — check the spelling and try again": "≈ Casi — revisa la ortografía e inténtalo otra vez",
+  "✓ Saved for Claude to correct": "✓ Guardado para que Claude lo corrija",
+  "A model:": "Un modelo:",
+  "✓ Right": "✓ Correcto",
+  "Also right:": "También correcto:",
+  "Not quite": "No del todo",
+  "Answer": "Respuesta",
+  "You wrote": "Escribiste",
+  "See result": "Ver resultado",
+  "Next ›": "Siguiente ›",
+  "✓ Counted": "✓ Contado",
+  "Tap to hear": "Toca para escuchar",
+  "↑ {0} up a step": "↑ {0} sube un paso",
+  "✓ in your reviews from tomorrow": "✓ en tus repasos a partir de mañana",
+  "🩹 fixed": "🩹 corregido",
+  "{0}/{1} right first time": "{0}/{1} correctas a la primera",
+  "Nothing to do here right now": "Por ahora no hay nada que hacer aquí",
+  "Tested out!": "¡Ya te lo sabías!",
+  "Not yet — the sheet first": "Todavía no — primero la ficha",
+  "“{0}” is done: its rules join your reviews, lightly. The sheet and drills stay open in 📖 Course.": "«{0}» está lista: sus reglas entran en tus repasos, con calma. La ficha y las prácticas siguen abiertas en 📖 Curso.",
+  "{0}/{1} right.": "{0}/{1} bien.",
+  "The sheet comes next, then its drill.": "Ahora sigue la ficha, y luego su práctica.",
+  "Read the sheet, pass its quiz, then drill it.": "Lee la ficha, aprueba su quiz y luego practícala.",
+  "{0} — passed!": "{0} — ¡aprobado!",
+  "Checkpoint": "Prueba de etapa",
+  // the runner's part labels (CX_PART_LABEL: passed to cxT as a variable)
+  "Practice": "Práctica",
+  "Test-out": "Prueba de nivel",
+  "Drill": "Ejercicios",
+  "Review": "Repaso",
+  "Warm-up · yesterday's slips": "Calentamiento · los errores de ayer",
+  "Contrast day · mixed": "Día de contraste · mezclado",
+  "A1 → B1, mixed": "A1 → B1, mezclado",
+  "{0}% — moving on anyway": "{0}% — sigues adelante de todos modos",
+  "{0}% — {1}% moves on": "{0}% — con {1}% avanzas",
+  "On to the next part. Its rules keep coming back in your reviews.": "A la siguiente parte. Sus reglas siguen volviendo en tus repasos.",
+  "Third try: the next part starts, so your finish date holds. The rules you missed come first in your reviews.": "Tercer intento: empieza la siguiente parte, para que llegues a tu fecha. Las reglas que fallaste van primero en tus repasos.",
+  "The rules you missed come first in your next sessions; the checkpoint comes back tomorrow.": "Las reglas que fallaste van primero en tus próximas sesiones; la prueba vuelve mañana.",
+  "The section is done for today. Its rules come back in your reviews until each holds — right twice, on separate days.": "La lección está lista por hoy. Sus reglas vuelven en tus repasos hasta que cada una se quede — bien dos veces, en días distintos.",
+  "Done for today. Tomorrow: this section's next sheet.": "Listo por hoy. Mañana: la siguiente ficha de esta lección.",
+  "Good practice. The sheet comes back tomorrow — pass its quiz and the section is done.": "Buena práctica. La ficha vuelve mañana — aprueba su quiz y la lección queda lista.",
+  "{0} rules up a step. ": "{0} reglas suben un paso. ",
+  "{0} rule up a step. ": "{0} regla sube un paso. ",
+  "{0} slips — back to their rule, they return soon.": "{0} errores — vuelven a su regla y regresan pronto.",
+  "{0} slip — back to their rule, they return soon.": "{0} error — vuelve a su regla y regresa pronto.",
+  "To look at again": "Para repasar",
+  "Continue ▶": "Continuar ▶",
+  "Again — other items": "Otra vez — con otras preguntas",
+  "Done ✓": "Listo ✓",
+  "Do you know it already?": "¿Ya te lo sabes?",
+  "Everything of this part, mixed": "Todo lo de esta parte, mezclado",
+  "Today's drill": "La práctica de hoy",
+  "Grammar": "Gramática",
+  "Yesterday's slips": "Los errores de ayer",
+  "Writing": "Escritura",
+  "Write it yourself": "Escríbelo tú",
+  "Mixed: tell them apart": "Mezcla: distínguelas",
+  "Rules due today": "Reglas para hoy",
+  " · topic {0} of {1}": " · tema {0} de {1}",
+  "Good job — {0} words!": "¡Bien hecho — {0} palabras!",
+  "That's {0} texts this week — the week's writing is done.": "Van {0} textos esta semana — la escritura de la semana está lista.",
+  "Text {0} of {1} this week.": "Texto {0} de {1} esta semana.",
+  " The next one comes {0}.": " El siguiente llega {0}.",
+  "Saved for correction: it waits in ✍️ Writing and in your learning log, for Claude to correct; it's ticked here once corrected.": "Guardado para corregir: espera en ✍️ Escritura y en tu registro de aprendizaje a que Claude lo corrija; aquí se marca cuando esté corregido.",
+  "{0}+ words": "{0}+ palabras",
+  "another text today": "otro texto hoy",
+  "text {0} of {1} this week": "texto {0} de {1} esta semana",
+  "corrected in your Hub": "corregido en tu Hub",
+  "Type:": "Tipo:",
+  "↻ another topic": "↻ otro tema",
+  "{0} words ✓": "{0} palabras ✓",
+  "{0} / {1} words": "{0} / {1} palabras",
+  "Your texts are copied": "Tus textos están copiados",
+  "Paste them into your German project in Claude": "Pégalos en tu proyecto de francés en Claude",
+  "Copy your texts:": "Copia tus textos:",
+  "{0} of {1} texts this week": "{0} de {1} textos esta semana",
+  "<b>{0} of {1}</b> texts this week": "<b>{0} de {1}</b> textos esta semana",
+  " · next: <b>{0}</b>": " · siguiente: <b>{0}</b>",
+  "{0} new topics left at {1}, never repeated": "Quedan {0} temas nuevos en {1}, nunca repetidos",
+  "Every topic written — the older ones come back now": "Ya escribiste todos los temas — ahora vuelven los anteriores",
+  "{0}+ words now, +5 every {1} texts": "{0}+ palabras por ahora, +5 cada {1} textos",
+  "today": "hoy",
+  "tomorrow": "mañana",
+  "Surprise me": "Sorpréndeme",
+  "Write": "Escribir",
+  "The writing topics come with a later update.": "Los temas de escritura llegan con una próxima actualización.",
+  "My texts": "Mis textos",
+  " · {0} to correct": " · {0} por corregir",
+  "Copy for Claude": "Copiar para Claude",
+  "{0} words": "{0} palabras",
+  "corrected ✓": "corregido ✓",
+  "to correct": "por corregir",
+  "↺ Not corrected yet": "↺ Todavía sin corregir",
+  "✓ Corrected with Claude": "✓ Corregido con Claude",
+  "Nothing yet. Each text is kept with its date, for Claude to correct.": "Todavía nada. Cada texto se guarda con su fecha, para que Claude lo corrija.",
+  "Nothing yet. Each text is kept with its date and goes to your Hub, where your tutor corrects it.": "Todavía nada. Cada texto se guarda con su fecha y va a tu Hub, donde tu tutor lo corrige.",
+  "📖 Grammar: <b>{0}</b> — {1}in your session": "📖 Gramática: <b>{0}</b> — {1}en tu sesión",
+  "its drill, ": "su práctica, ",
+  "✍️ Writing: <b>{0}</b> — text {1} of {2} this week": "✍️ Escritura: <b>{0}</b> — texto {1} de {2} esta semana",
+  "a few lines": "unas líneas",
+  "Done · in your verb track": "Lista · en tu sistema de verbos",
+  "In your verb track · {0}/{1} sheets": "En tu sistema de verbos · {0}/{1} fichas",
+  " · comes in Today": " · llega en Today",
+  " · in Today on {0}": " · en Today el {0}",
+  "Coming soon": "Muy pronto",
+  "Passed · {0}%": "Aprobada · {0}%",
+  "Ready · {0}% moves you on": "Lista · con {0}% avanzas",
+  " · best {0}%": " · mejor {0}%",
+  "After this part's lessons": "Después de las lecciones de esta parte",
+  "Done · tested out 🎓": "Lista · ya te la sabías 🎓",
+  "Done": "Lista",
+  "Sheet passed · its drill next": "Ficha aprobada · ahora su práctica",
+  "Ready": "Lista para empezar",
+  "Next · comes in Today": "La siguiente · llega en Today",
+  "Next · in Today on {0}": "La siguiente · en Today el {0}",
+  "After the lessons before it": "Después de las lecciones anteriores",
+  "After {0}": "Después de {0}",
+  "no break": "sin pausa",
+  "about {0} days to practise it": "unos {0} días para practicarla",
+  "about {0} day to practise it": "más o menos {0} día para practicarla",
+  "Set a finish date (⚙️ Study plan) and the course spreads its lessons to it": "Pon una fecha final (⚙️ Plan de estudio) y el curso reparte sus lecciones hasta ella",
+  "On track · each lesson's sheets on days in a row, then {0} · all done by <b>{1}</b>": "Al día · las fichas de cada lección en días seguidos, luego {0} · todo listo para el <b>{1}</b>",
+  "Tight · lessons back to back to finish by <b>{0}</b>": "Justo · lecciones una tras otra para terminar el <b>{0}</b>",
+  "Behind · {0} days to <b>{1}</b> — a second sheet on some days": "Atrasado · {0} días hasta el <b>{1}</b> — una segunda ficha algunos días",
+  ", and still short: a later finish date": ", y aun así no alcanza: una fecha final más tarde",
+  "Everything built so far is done — the next lessons arrive with the next update (already counted in the plan).": "Ya hiciste todo lo que existe por ahora — las próximas lecciones llegan con la siguiente actualización (ya cuentan en el plan).",
+  "in Today": "en Today",
+  "{0}/{1} done": "{0}/{1} listas",
+  "if time allows": "si da tiempo",
+  "{0} lessons": "{0} lecciones",
+  "Your next lesson — {0}": "Tu próxima lección — {0}",
+  "comes in Today": "llega en Today",
+  "in Today on {0}, or open it now": "en Today el {0}, o ábrela ya",
+  "{0} of {1} lessons done": "{0} de {1} lecciones listas",
+  " · {0} rules in your reviews, {1} learned": " · {0} reglas en tus repasos, {1} aprendidas",
+  ", {0} due": ", {0} para hoy",
+  "Practise": "Practicar",
+  "By chapter": "Por tema",
+  "Verbs": "Verbos",
+  "The parts, in the order you learn them": "Las partes, en el orden en que las aprendes",
+  "How the course works": "Cómo funciona el curso",
+  "<b>Lesson, practise, lesson, practise.</b> A lesson's sheets come in Today one a day, on days in a row (each with its drill); then a few days with no new sheet to practise it — the same break after every lesson, set by your finish date and recounted every day.": "<b>Lección, práctica, lección, práctica.</b> Las fichas de una lección llegan en Today una al día, en días seguidos (cada una con su práctica); luego unos días sin ficha nueva para practicarla — la misma pausa después de cada lección, según tu fecha final y recalculada cada día.",
+  "<b>Each rule</b> becomes a review card, like your words. A miss names the rule and sends it back.": "<b>Cada regla</b> se vuelve una tarjeta de repaso, como tus palabras. Un error nombra la regla y la manda de vuelta.",
+  "<b>The verb lessons</b> are lessons like the others: their sheets live in your verb track (📐) and come into Today when the course reaches them.": "<b>Las lecciones de verbos</b> son lecciones como las demás: sus fichas están en tu sistema de verbos (📐) y llegan a Today cuando el curso llega a ellas.",
+  "<b>Lessons still to come</b> are counted with an estimate of their sheets, so the pace is the whole course's. Once everything built is done, the next built lesson comes — even from the next level.": "<b>Las lecciones que todavía no existen</b> cuentan con un cálculo de sus fichas, así que el ritmo es el del curso entero. Cuando termines todo lo que ya existe, llega la siguiente lección lista — aunque sea del nivel siguiente.",
+  "✓ learned — right on two days": "✓ aprendida — bien en dos días",
+  "Taught in your verb track — its sheets come into Today one a day when the course reaches this lesson.": "Se enseña en tu sistema de verbos — sus fichas llegan a Today una al día cuando el curso llega a esta lección.",
+  "The exercises for these sheets, 12 at a time · any time": "Los ejercicios de estas fichas, de 12 en 12 · cuando quieras",
+  "The book's exercises for these sheets, 12 at a time · any time": "Los ejercicios del libro para estas fichas, de 12 en 12 · cuando quieras",
+  " · also in your mixed days": " · también en tus días de mezcla",
+  "The whole tense in your verb track: its rules, mastery, verbs": "El tiempo completo en tu sistema de verbos: sus reglas, dominio, verbos",
+  "{0} mixed questions from this part. {1}% moves you on; if not, it comes back the next day.": "{0} preguntas mezcladas de esta parte. Con {1}% avanzas; si no, vuelve al día siguiente.",
+  "{0} questions — or it comes in Today": "{0} preguntas — o llega en Today",
+  "Opens once every other lesson of this part is done": "Se abre cuando terminas las demás lecciones de esta parte",
+  "Coming with a later update — already counted in your plan.": "Llega con una próxima actualización — ya cuenta en tu plan.",
+  "A short test first: {0} of {1} right and the lesson is done. Otherwise {2}.": "Primero una prueba corta: con {0} de {1} bien, la lección queda lista. Si no, {2}.",
+  "its {0} sheets, one a day, each with its drill": "sus {0} fichas, una al día, cada una con su práctica",
+  "the sheet, then its drill": "la ficha y luego su práctica",
+  "Sheet passed — its drill is next: here, or in Today.": "Ficha aprobada — ahora sigue su práctica: aquí o en Today.",
+  "The sheet, then its drill — they come in Today.": "La ficha y luego su práctica — llegan en Today.",
+  "The sheet": "La ficha",
+  "passed": "aprobada",
+  "read it, then 3 questions": "léela y luego 3 preguntas",
+  "Its drill": "Su práctica",
+  "The one Today gives — done here, the lesson is done": "La que te da Today — hecha aquí, la lección queda lista",
+  "12 questions, from picking to writing · any time": "12 preguntas, de elegir a escribir · cuando quieras",
+  "In your reviews": "En tus repasos",
+  "Each rule becomes a review card after the lesson:": "Después de la lección, cada regla se vuelve una tarjeta de repaso:",
+  "In the book:": "En el temario:",
+  "Your weak rules": "Tus reglas débiles",
+  "This chapter's Übungen, mixed": "Los ejercicios de este tema, mezclados",
+  "Mixed practice": "Práctica mezclada",
+  "Due today · {0}": "Para hoy · {0}",
+  "Due today": "Para hoy",
+  "✓ Done for today": "✓ Listo por hoy",
+  "Weak spots": "Puntos débiles",
+  "{0} rules you keep missing": "{0} reglas que sigues fallando",
+  "{0} rule you keep missing": "{0} regla que sigues fallando",
+  "none right now": "ninguna por ahora",
+  "Mixed": "Mezcla",
+  "all you've learned": "todo lo que has aprendido",
+  "after your first lesson": "después de tu primera lección",
+  "One lesson or Übung → By chapter": "Una lección o un ejercicio → Por tema",
+  "Drill {0} ▶": "Practicar {0} ▶",
+  "Drill them ▶": "Practicarlas ▶",
+  "🟢 on track": "🟢 al día",
+  "🟠 tight": "🟠 justo",
+  "🔴 behind": "🔴 atrasado",
+  "a lesson": "una lección",
+  "Study along your grammar book: each chapter and the lessons that teach it.": "Estudia por temas: cada tema y las lecciones que lo enseñan.",
+  "{0} lesson": "{0} lección",
+  "Theme {0}": "Tema {0}",
+  "{0} lessons teach it": "{0} lecciones lo enseñan",
+  "{0} lesson teaches it": "{0} lección lo enseña",
+  "Übungen": "Ejercicios",
+  "Mix them": "Mezclarlos",
+  "12 questions from all {0}": "12 preguntas de los {0}",
+  "lesson after lesson — set a finish date to spread them out": "lección tras lección — pon una fecha final para repartirlas",
+  "each lesson, then {0} · {1} {2} · all done by {3}": "cada lección, luego {0} · {1} {2} · todo listo para el {3}",
+  "on track": "al día",
+  "tight": "justo",
+  "behind": "atrasado",
+  "Grammar course": "Curso de gramática",
+  "that's how it's said; written French keeps the ne": "así se dice al hablar; por escrito lleva «ne»",
+  "mind the apostrophe": "ojo con el apóstrofo",
+  "mind the accent": "ojo con el acento",
+  "mind the hyphen": "ojo con el guion",
+  // (German-only slips: never shown in French, kept for completeness)
+  "mind the umlaut": "ojo con la diéresis",
+  "mind the ß": "ojo con la ß",
+  "nouns and Sie take a capital": "los sustantivos y Sie van con mayúscula",
+  // the runner's placeholders
+  "type it…": "escríbelo…",
+  "your sentence…": "tu oración…",
+  "in German…": "en francés…",
+  "your answer…": "tu respuesta…",
+  "Nein, …": "Non, …",
+  "Auto · {0} — set by your finish date": "Automático · {0} — según tu fecha final",
+  "{0} rules due": "{0} reglas para hoy",
+  "{0} rule due": "{0} regla para hoy",
+  "{0} / {1} lessons": "{0} / {1} lecciones",
+};
+// A rule name, a lesson title… in Spanish already: as is.
+function cxfT(s) {
+  if (Object.prototype.hasOwnProperty.call(CXF_ES, s)) return CXF_ES[s];
+  if (typeof VXF_ES !== "undefined" && Object.prototype.hasOwnProperty.call(VXF_ES, s)) return VXF_ES[s];
+  return null;
+}
+
+// ── THE EXAM (DELF B1, PLAN-FR.md §2 D2) ──────
+// The mock machinery is the German one; Session 11 opens it for French
+// (the screen, its texts, mocks: true). Until then the Exam stays out of sight.
+const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Comprensión oral", "Comprensión escrita", "Producción escrita", "Producción oral"] };
+
+const CXF = {
+  lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
+  strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, extraAccent: cxfExtraAccent, choice: cxfChoice,
+  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision,
+  orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
+  placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
+  foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
+  genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem,
+  namePersons: ["je", "tu", "nous", "vous"], verbTenses: ["pr", "pc", "im", "fu", "co"],
+  genderName: { le: "masculino", la: "femenino" },
+  t: cxfT, es: CXF_ES, exam: CXF_EXAM,
+  // the prompt of a translation: from Spanish
+  fromFlag: "🇲🇽", answerNo: /^non\b/i, answerNoPh: "Non, …",
+};

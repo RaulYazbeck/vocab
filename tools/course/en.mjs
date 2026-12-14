@@ -7,19 +7,24 @@
 //
 // The file is rewritten in course order; a sentence no drill says any more
 // is dropped. validate.mjs fails while one is missing.
+//
+// --lang fr: the French course in Spanish (js/course/fr/es.js, CX_ES) —
+// the same commands, "French<TAB>Spanish" lines. Only the course's own
+// sheets: the French verb track's quizzes keep no gloss (as before).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadCourse, ROOT } from "./load.mjs";
+import { loadCourse, ROOT, LANG } from "./load.mjs";
 
-const FILE = path.join(ROOT, "js/course/en.js");
+const FILE = path.join(ROOT, LANG === "fr" ? "js/course/fr/es.js" : "js/course/en.js");
+const TABLE = LANG === "fr" ? "CX_ES" : "CX_EN";
 
 // Every German sentence to put into English, in course order: a drill's
 // first answer as said (cxSayText) — every line of a conversation to put in
 // order, a write prompt's model — then each sheet quiz's right sentence
 // (cxQuizSayText). English prompts (translate) and the verb forms the
 // engine makes (they show their verb's meaning) need none.
-export function enTexts(C) {
+export function enTexts(C, lang = LANG) {
   const out = [];
   const add = t => { if (t && !out.includes(t)) out.push(t); };
   for (const s of Object.values(C.CX.sets)) {
@@ -31,21 +36,21 @@ export function enTexts(C) {
       else add(C.cxSayText(it, s));
     }
   }
-  for (const sh of [...C.GS_SHEETS, ...Object.values(C.CX.sheets)])
+  for (const sh of [...(lang === "fr" ? [] : C.GS_SHEETS), ...Object.values(C.CX.sheets)])
     for (const Q of sh.quiz || []) if (!Q.g) add(C.cxQuizSayText(Q));
   return out;
 }
 
 export function readEn() {
   const src = fs.readFileSync(FILE, "utf8");
-  return new Function(src + "\n;return CX_EN;")();
+  return new Function(src + `\n;return ${TABLE};`)();
 }
 
 function writeEn(map, order) {
   const src = fs.readFileSync(FILE, "utf8");
-  const head = src.slice(0, src.indexOf("const CX_EN = {"));
+  const head = src.slice(0, src.indexOf(`const ${TABLE} = {`));
   const keys = order.filter(t => map[t]);
-  fs.writeFileSync(FILE, head + "const CX_EN = {\n" + keys.map(t => `${JSON.stringify(t)}: ${JSON.stringify(map[t])},`).join("\n") + "\n};\n");
+  fs.writeFileSync(FILE, head + `const ${TABLE} = {\n` + keys.map(t => `${JSON.stringify(t)}: ${JSON.stringify(map[t])},`).join("\n") + "\n};\n");
   return keys.length;
 }
 
@@ -63,12 +68,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       map[de] = en.trim(); n++;
     }
     const kept = writeEn(map, texts);
-    console.log(`merged ${n} (${bad} skipped) · ${kept} of ${texts.length} have their English`);
+    console.log(`merged ${n} (${bad} skipped) · ${kept} of ${texts.length} have their ${LANG === "fr" ? "Spanish" : "English"}`);
   } else {
     const missing = texts.filter(t => !map[t]);
     const tsv = args.indexOf("--tsv");
     if (tsv >= 0) fs.writeFileSync(args[tsv + 1], missing.map(t => t + "\t").join("\n") + "\n");
     else missing.forEach(t => console.log(t));
-    console.log(`${texts.length - missing.length} of ${texts.length} have their English · ${missing.length} missing`);
+    console.log(`${texts.length - missing.length} of ${texts.length} have their ${LANG === "fr" ? "Spanish" : "English"} · ${missing.length} missing`);
   }
 }

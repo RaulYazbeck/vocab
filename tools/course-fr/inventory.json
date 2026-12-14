@@ -1,0 +1,2789 @@
+{
+ "t1": {
+  "sections": [
+   "Letras mudas, nasales, e muda, liaison y acentos",
+   "Le o la: las pistas",
+   "Géneros distintos del español"
+  ],
+  "exercises": [
+   {
+    "id": "1.1",
+    "section": "Letras mudas, nasales, e muda, liaison y acentos",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "1.2",
+    "section": "Letras mudas, nasales, e muda, liaison y acentos",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "1.3",
+    "section": "Letras mudas, nasales, e muda, liaison y acentos",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "1.4",
+    "section": "Letras mudas, nasales, e muda, liaison y acentos",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "1.5",
+    "section": "Letras mudas, nasales, e muda, liaison y acentos",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "1.6",
+    "section": "Le o la: las pistas",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "1.7",
+    "section": "Le o la: las pistas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "1.8",
+    "section": "Le o la: las pistas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "1.9",
+    "section": "Le o la: las pistas",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "1.10",
+    "section": "Géneros distintos del español",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "1.11",
+    "section": "Géneros distintos del español",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "1.12",
+    "section": "Géneros distintos del español",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t2": {
+  "sections": [
+   "Artículos definidos y elisión",
+   "Artículos indefinidos: un, une, des",
+   "Partitivos: du, de la, de l', des",
+   "Plural y concordancia",
+   "Adjetivos antes y después del nombre",
+   "Beau, nouveau, vieux · el lugar del adjetivo",
+   "Tout, chaque, quelques, plusieurs",
+   "Indefinidos: quelqu'un, n'importe quoi"
+  ],
+  "exercises": [
+   {
+    "id": "2.1",
+    "section": "Artículos definidos y elisión",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "2.2",
+    "section": "Artículos definidos y elisión",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.3",
+    "section": "Artículos definidos y elisión",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.4",
+    "section": "Artículos definidos y elisión",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "2.5",
+    "section": "Artículos indefinidos: un, une, des",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "2.6",
+    "section": "Artículos indefinidos: un, une, des",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "2.7",
+    "section": "Artículos indefinidos: un, une, des",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "2.8",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "2.9",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.10",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.11",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "2.12",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "2.13",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "2.14",
+    "section": "Partitivos: du, de la, de l', des",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "2.15",
+    "section": "Plural y concordancia",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "2.16",
+    "section": "Plural y concordancia",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.17",
+    "section": "Plural y concordancia",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.18",
+    "section": "Plural y concordancia",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "2.19",
+    "section": "Adjetivos antes y después del nombre",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "2.20",
+    "section": "Adjetivos antes y después del nombre",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "2.21",
+    "section": "Adjetivos antes y después del nombre",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "2.22",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "2.23",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.24",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.25",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "2.26",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "2.27",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "2.28",
+    "section": "Beau, nouveau, vieux · el lugar del adjetivo",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "2.29",
+    "section": "Tout, chaque, quelques, plusieurs",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "2.30",
+    "section": "Tout, chaque, quelques, plusieurs",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.31",
+    "section": "Tout, chaque, quelques, plusieurs",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "2.32",
+    "section": "Tout, chaque, quelques, plusieurs",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "2.33",
+    "section": "Tout, chaque, quelques, plusieurs",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "2.34",
+    "section": "Indefinidos: quelqu'un, n'importe quoi",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "2.35",
+    "section": "Indefinidos: quelqu'un, n'importe quoi",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "2.36",
+    "section": "Indefinidos: quelqu'un, n'importe quoi",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "2.37",
+    "section": "Indefinidos: quelqu'un, n'importe quoi",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "2.38",
+    "section": "Indefinidos: quelqu'un, n'importe quoi",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t3": {
+  "sections": [
+   "Pronombres sujeto, tu / vous y on",
+   "C'est, il est, il y a",
+   "Posesivos: mon, ma, mes · son, sa, leur",
+   "Demostrativos y de: le vélo de Paul",
+   "Énfasis y respuestas cortas"
+  ],
+  "exercises": [
+   {
+    "id": "3.1",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "3.2",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.3",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.4",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "3.5",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "3.6",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "3.7",
+    "section": "Pronombres sujeto, tu / vous y on",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "3.8",
+    "section": "C'est, il est, il y a",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "3.9",
+    "section": "C'est, il est, il y a",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.10",
+    "section": "C'est, il est, il y a",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "3.11",
+    "section": "C'est, il est, il y a",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "3.12",
+    "section": "C'est, il est, il y a",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "3.13",
+    "section": "Posesivos: mon, ma, mes · son, sa, leur",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "3.14",
+    "section": "Posesivos: mon, ma, mes · son, sa, leur",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.15",
+    "section": "Posesivos: mon, ma, mes · son, sa, leur",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.16",
+    "section": "Posesivos: mon, ma, mes · son, sa, leur",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "3.17",
+    "section": "Demostrativos y de: le vélo de Paul",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "3.18",
+    "section": "Demostrativos y de: le vélo de Paul",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "3.19",
+    "section": "Demostrativos y de: le vélo de Paul",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "3.20",
+    "section": "Énfasis y respuestas cortas",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "3.21",
+    "section": "Énfasis y respuestas cortas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.22",
+    "section": "Énfasis y respuestas cortas",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "3.23",
+    "section": "Énfasis y respuestas cortas",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "3.24",
+    "section": "Énfasis y respuestas cortas",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t4": {
+  "sections": [
+   "Preguntas sí/no: tres formas",
+   "Qui, que, où, quand, comment, combien, pourquoi",
+   "Quel, lequel, qu'est-ce que",
+   "Preguntas indirectas"
+  ],
+  "exercises": [
+   {
+    "id": "4.1",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "4.2",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "4.3",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "4.4",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "question",
+    "items": 10
+   },
+   {
+    "id": "4.5",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "4.6",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "4.7",
+    "section": "Preguntas sí/no: tres formas",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "4.8",
+    "section": "Qui, que, où, quand, comment, combien, pourquoi",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "4.9",
+    "section": "Qui, que, où, quand, comment, combien, pourquoi",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "4.10",
+    "section": "Qui, que, où, quand, comment, combien, pourquoi",
+    "type": "question",
+    "items": 10
+   },
+   {
+    "id": "4.11",
+    "section": "Qui, que, où, quand, comment, combien, pourquoi",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "4.12",
+    "section": "Qui, que, où, quand, comment, combien, pourquoi",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "4.13",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "4.14",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "4.15",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "4.16",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "question",
+    "items": 10
+   },
+   {
+    "id": "4.17",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "4.18",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "4.19",
+    "section": "Quel, lequel, qu'est-ce que",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "4.20",
+    "section": "Preguntas indirectas",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "4.21",
+    "section": "Preguntas indirectas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "4.22",
+    "section": "Preguntas indirectas",
+    "type": "question",
+    "items": 10
+   },
+   {
+    "id": "4.23",
+    "section": "Preguntas indirectas",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "4.24",
+    "section": "Preguntas indirectas",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t5": {
+  "sections": [
+   "ne … pas · pas de",
+   "ne … jamais, rien, personne, plus, que",
+   "Ni … ni, aucun, nulle part",
+   "Ne expletivo y ne sin pas"
+  ],
+  "exercises": [
+   {
+    "id": "5.1",
+    "section": "ne … pas · pas de",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "5.2",
+    "section": "ne … pas · pas de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "5.3",
+    "section": "ne … pas · pas de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "5.4",
+    "section": "ne … pas · pas de",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "5.5",
+    "section": "ne … pas · pas de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "5.6",
+    "section": "ne … pas · pas de",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "5.7",
+    "section": "ne … pas · pas de",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "5.8",
+    "section": "ne … pas · pas de",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "5.9",
+    "section": "ne … jamais, rien, personne, plus, que",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "5.10",
+    "section": "ne … jamais, rien, personne, plus, que",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "5.11",
+    "section": "ne … jamais, rien, personne, plus, que",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "5.12",
+    "section": "ne … jamais, rien, personne, plus, que",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "5.13",
+    "section": "ne … jamais, rien, personne, plus, que",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "5.14",
+    "section": "Ni … ni, aucun, nulle part",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "5.15",
+    "section": "Ni … ni, aucun, nulle part",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "5.16",
+    "section": "Ni … ni, aucun, nulle part",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "5.17",
+    "section": "Ni … ni, aucun, nulle part",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "5.18",
+    "section": "Ni … ni, aucun, nulle part",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "5.19",
+    "section": "Ne expletivo y ne sin pas",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "5.20",
+    "section": "Ne expletivo y ne sin pas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "5.21",
+    "section": "Ne expletivo y ne sin pas",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "5.22",
+    "section": "Ne expletivo y ne sin pas",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t6": {
+  "sections": [
+   "Números: soixante-dix, quatre-vingts",
+   "La hora y las fechas"
+  ],
+  "exercises": [
+   {
+    "id": "6.1",
+    "section": "Números: soixante-dix, quatre-vingts",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "6.2",
+    "section": "Números: soixante-dix, quatre-vingts",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "6.3",
+    "section": "Números: soixante-dix, quatre-vingts",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "6.4",
+    "section": "Números: soixante-dix, quatre-vingts",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "6.5",
+    "section": "La hora y las fechas",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "6.6",
+    "section": "La hora y las fechas",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "6.7",
+    "section": "La hora y las fechas",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t7": {
+  "sections": [
+   "Ciudades y países: à, en, au, aux",
+   "Contracciones au, du · chez"
+  ],
+  "exercises": [
+   {
+    "id": "7.1",
+    "section": "Ciudades y países: à, en, au, aux",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "7.2",
+    "section": "Ciudades y países: à, en, au, aux",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "7.3",
+    "section": "Ciudades y países: à, en, au, aux",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "7.4",
+    "section": "Ciudades y países: à, en, au, aux",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "7.5",
+    "section": "Contracciones au, du · chez",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "7.6",
+    "section": "Contracciones au, du · chez",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "7.7",
+    "section": "Contracciones au, du · chez",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t8": {
+  "sections": [
+   "Pronombres COD: le, la, les",
+   "Pronombres COI: lui, leur",
+   "Verbos con COD o con à",
+   "Contraste COD / COI",
+   "y para lugares · en para cantidades",
+   "Imperativo con pronombres",
+   "Y / en con verbos · à quoi ? de quoi ?",
+   "Dos pronombres juntos"
+  ],
+  "exercises": [
+   {
+    "id": "8.1",
+    "section": "Pronombres COD: le, la, les",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.2",
+    "section": "Pronombres COD: le, la, les",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.3",
+    "section": "Pronombres COD: le, la, les",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.4",
+    "section": "Pronombres COD: le, la, les",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "8.5",
+    "section": "Pronombres COD: le, la, les",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "8.6",
+    "section": "Pronombres COD: le, la, les",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.7",
+    "section": "Pronombres COD: le, la, les",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.8",
+    "section": "Pronombres COI: lui, leur",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.9",
+    "section": "Pronombres COI: lui, leur",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.10",
+    "section": "Pronombres COI: lui, leur",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.11",
+    "section": "Pronombres COI: lui, leur",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "8.12",
+    "section": "Pronombres COI: lui, leur",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "8.13",
+    "section": "Pronombres COI: lui, leur",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.14",
+    "section": "Pronombres COI: lui, leur",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.15",
+    "section": "Verbos con COD o con à",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.16",
+    "section": "Verbos con COD o con à",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.17",
+    "section": "Verbos con COD o con à",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "8.18",
+    "section": "Verbos con COD o con à",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.19",
+    "section": "Verbos con COD o con à",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.20",
+    "section": "Contraste COD / COI",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.21",
+    "section": "Contraste COD / COI",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.22",
+    "section": "Contraste COD / COI",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.23",
+    "section": "Contraste COD / COI",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.24",
+    "section": "y para lugares · en para cantidades",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.25",
+    "section": "y para lugares · en para cantidades",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.26",
+    "section": "y para lugares · en para cantidades",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.27",
+    "section": "y para lugares · en para cantidades",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "8.28",
+    "section": "y para lugares · en para cantidades",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "8.29",
+    "section": "y para lugares · en para cantidades",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.30",
+    "section": "y para lugares · en para cantidades",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.31",
+    "section": "Imperativo con pronombres",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.32",
+    "section": "Imperativo con pronombres",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.33",
+    "section": "Imperativo con pronombres",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "8.34",
+    "section": "Imperativo con pronombres",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.35",
+    "section": "Imperativo con pronombres",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.36",
+    "section": "Y / en con verbos · à quoi ? de quoi ?",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.37",
+    "section": "Y / en con verbos · à quoi ? de quoi ?",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.38",
+    "section": "Y / en con verbos · à quoi ? de quoi ?",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "8.39",
+    "section": "Y / en con verbos · à quoi ? de quoi ?",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.40",
+    "section": "Y / en con verbos · à quoi ? de quoi ?",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "8.41",
+    "section": "Dos pronombres juntos",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "8.42",
+    "section": "Dos pronombres juntos",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "8.43",
+    "section": "Dos pronombres juntos",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "8.44",
+    "section": "Dos pronombres juntos",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "8.45",
+    "section": "Dos pronombres juntos",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t9": {
+  "sections": [
+   "Présent, futur proche e impératif",
+   "Passé composé: être, concordancia, pronominales",
+   "Modales e il faut",
+   "Savoir o connaître",
+   "Verbos pronominales",
+   "Imparfait",
+   "Passé composé o imparfait",
+   "Futur simple",
+   "Conditionnel: je voudrais, tu pourrais",
+   "Plus-que-parfait",
+   "Gérondif",
+   "Modales en pasado y condicional",
+   "Passé simple",
+   "Futur antérieur",
+   "El participio con avoir"
+  ],
+  "exercises": [
+   {
+    "id": "9.1",
+    "section": "Présent, futur proche e impératif",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.2",
+    "section": "Présent, futur proche e impératif",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.3",
+    "section": "Présent, futur proche e impératif",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.4",
+    "section": "Présent, futur proche e impératif",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.5",
+    "section": "Passé composé: être, concordancia, pronominales",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.6",
+    "section": "Passé composé: être, concordancia, pronominales",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.7",
+    "section": "Passé composé: être, concordancia, pronominales",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.8",
+    "section": "Passé composé: être, concordancia, pronominales",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.9",
+    "section": "Modales e il faut",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.10",
+    "section": "Modales e il faut",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.11",
+    "section": "Modales e il faut",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.12",
+    "section": "Modales e il faut",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "9.13",
+    "section": "Modales e il faut",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "9.14",
+    "section": "Modales e il faut",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.15",
+    "section": "Modales e il faut",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.16",
+    "section": "Savoir o connaître",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.17",
+    "section": "Savoir o connaître",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.18",
+    "section": "Savoir o connaître",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "9.19",
+    "section": "Savoir o connaître",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.20",
+    "section": "Savoir o connaître",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.21",
+    "section": "Verbos pronominales",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.22",
+    "section": "Verbos pronominales",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.23",
+    "section": "Verbos pronominales",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.24",
+    "section": "Verbos pronominales",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "9.25",
+    "section": "Verbos pronominales",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "9.26",
+    "section": "Verbos pronominales",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.27",
+    "section": "Verbos pronominales",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.28",
+    "section": "Imparfait",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.29",
+    "section": "Imparfait",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.30",
+    "section": "Imparfait",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.31",
+    "section": "Imparfait",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.32",
+    "section": "Passé composé o imparfait",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.33",
+    "section": "Passé composé o imparfait",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.34",
+    "section": "Passé composé o imparfait",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.35",
+    "section": "Passé composé o imparfait",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.36",
+    "section": "Futur simple",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.37",
+    "section": "Futur simple",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.38",
+    "section": "Futur simple",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.39",
+    "section": "Futur simple",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.40",
+    "section": "Conditionnel: je voudrais, tu pourrais",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.41",
+    "section": "Conditionnel: je voudrais, tu pourrais",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.42",
+    "section": "Conditionnel: je voudrais, tu pourrais",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.43",
+    "section": "Conditionnel: je voudrais, tu pourrais",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.44",
+    "section": "Plus-que-parfait",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.45",
+    "section": "Plus-que-parfait",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.46",
+    "section": "Plus-que-parfait",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.47",
+    "section": "Plus-que-parfait",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.48",
+    "section": "Gérondif",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.49",
+    "section": "Gérondif",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.50",
+    "section": "Gérondif",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.51",
+    "section": "Gérondif",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.52",
+    "section": "Modales en pasado y condicional",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.53",
+    "section": "Modales en pasado y condicional",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.54",
+    "section": "Modales en pasado y condicional",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "9.55",
+    "section": "Modales en pasado y condicional",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.56",
+    "section": "Modales en pasado y condicional",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.57",
+    "section": "Passé simple",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.58",
+    "section": "Passé simple",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.59",
+    "section": "Passé simple",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.60",
+    "section": "Passé simple",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.61",
+    "section": "Futur antérieur",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.62",
+    "section": "Futur antérieur",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.63",
+    "section": "Futur antérieur",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.64",
+    "section": "Futur antérieur",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "9.65",
+    "section": "El participio con avoir",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "9.66",
+    "section": "El participio con avoir",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "9.67",
+    "section": "El participio con avoir",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "9.68",
+    "section": "El participio con avoir",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t10": {
+  "sections": [
+   "Dans, sur, sous, devant, à côté de",
+   "Depuis, il y a, pendant, pour, en, dans",
+   "Verbos con à o de"
+  ],
+  "exercises": [
+   {
+    "id": "10.1",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "10.2",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "10.3",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "10.4",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "10.5",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "10.6",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "10.7",
+    "section": "Dans, sur, sous, devant, à côté de",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "10.8",
+    "section": "Depuis, il y a, pendant, pour, en, dans",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "10.9",
+    "section": "Depuis, il y a, pendant, pour, en, dans",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "10.10",
+    "section": "Depuis, il y a, pendant, pour, en, dans",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "10.11",
+    "section": "Depuis, il y a, pendant, pour, en, dans",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "10.12",
+    "section": "Verbos con à o de",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "10.13",
+    "section": "Verbos con à o de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "10.14",
+    "section": "Verbos con à o de",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "10.15",
+    "section": "Verbos con à o de",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "10.16",
+    "section": "Verbos con à o de",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "10.17",
+    "section": "Verbos con à o de",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "10.18",
+    "section": "Verbos con à o de",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t11": {
+  "sections": [
+   "Conjunciones: et, mais, donc, parce que, que",
+   "Conjunciones con subjuntivo o indicativo",
+   "Quand + futur · si o quand",
+   "Conectores: cependant, donc, en effet, à mon avis"
+  ],
+  "exercises": [
+   {
+    "id": "11.1",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "11.2",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.3",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.4",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "11.5",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "11.6",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "11.7",
+    "section": "Conjunciones: et, mais, donc, parce que, que",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "11.8",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "11.9",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.10",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.11",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "11.12",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "11.13",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "11.14",
+    "section": "Conjunciones con subjuntivo o indicativo",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "11.15",
+    "section": "Quand + futur · si o quand",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "11.16",
+    "section": "Quand + futur · si o quand",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.17",
+    "section": "Quand + futur · si o quand",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "11.18",
+    "section": "Quand + futur · si o quand",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "11.19",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "11.20",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.21",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "11.22",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "11.23",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "11.24",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "11.25",
+    "section": "Conectores: cependant, donc, en effet, à mon avis",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t12": {
+  "sections": [
+   "El orden de la oración",
+   "Plus, moins, aussi … que · meilleur, mieux",
+   "Adverbios en -ment y su lugar"
+  ],
+  "exercises": [
+   {
+    "id": "12.1",
+    "section": "El orden de la oración",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "12.2",
+    "section": "El orden de la oración",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "12.3",
+    "section": "El orden de la oración",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "12.4",
+    "section": "El orden de la oración",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "12.5",
+    "section": "El orden de la oración",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "12.6",
+    "section": "El orden de la oración",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "12.7",
+    "section": "El orden de la oración",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "12.8",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "12.9",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "12.10",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "12.11",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "12.12",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "12.13",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "12.14",
+    "section": "Plus, moins, aussi … que · meilleur, mieux",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "12.15",
+    "section": "Adverbios en -ment y su lugar",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "12.16",
+    "section": "Adverbios en -ment y su lugar",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "12.17",
+    "section": "Adverbios en -ment y su lugar",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "12.18",
+    "section": "Adverbios en -ment y su lugar",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "12.19",
+    "section": "Adverbios en -ment y su lugar",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t13": {
+  "sections": [
+   "Verbo + à / de + infinitivo",
+   "Pour, sans, avant de + infinitivo",
+   "Faire y laisser + infinitivo"
+  ],
+  "exercises": [
+   {
+    "id": "13.1",
+    "section": "Verbo + à / de + infinitivo",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "13.2",
+    "section": "Verbo + à / de + infinitivo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "13.3",
+    "section": "Verbo + à / de + infinitivo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "13.4",
+    "section": "Verbo + à / de + infinitivo",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "13.5",
+    "section": "Pour, sans, avant de + infinitivo",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "13.6",
+    "section": "Pour, sans, avant de + infinitivo",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "13.7",
+    "section": "Pour, sans, avant de + infinitivo",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "13.8",
+    "section": "Faire y laisser + infinitivo",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "13.9",
+    "section": "Faire y laisser + infinitivo",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "13.10",
+    "section": "Faire y laisser + infinitivo",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "13.11",
+    "section": "Faire y laisser + infinitivo",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "13.12",
+    "section": "Faire y laisser + infinitivo",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t14": {
+  "sections": [
+   "Qui, que, où",
+   "Dont, ce qui, ce que, lequel"
+  ],
+  "exercises": [
+   {
+    "id": "14.1",
+    "section": "Qui, que, où",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "14.2",
+    "section": "Qui, que, où",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "14.3",
+    "section": "Qui, que, où",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "14.4",
+    "section": "Qui, que, où",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "14.5",
+    "section": "Qui, que, où",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "14.6",
+    "section": "Qui, que, où",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "14.7",
+    "section": "Qui, que, où",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "14.8",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "14.9",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "14.10",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "14.11",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "14.12",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "14.13",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "14.14",
+    "section": "Dont, ce qui, ce que, lequel",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t15": {
+  "sections": [
+   "Subjonctif: formas",
+   "Il faut que, vouloir que, emociones, duda",
+   "Espérer que, penser que",
+   "Subjonctif passé"
+  ],
+  "exercises": [
+   {
+    "id": "15.1",
+    "section": "Subjonctif: formas",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "15.2",
+    "section": "Subjonctif: formas",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "15.3",
+    "section": "Subjonctif: formas",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "15.4",
+    "section": "Subjonctif: formas",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "15.5",
+    "section": "Il faut que, vouloir que, emociones, duda",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "15.6",
+    "section": "Il faut que, vouloir que, emociones, duda",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "15.7",
+    "section": "Il faut que, vouloir que, emociones, duda",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "15.8",
+    "section": "Il faut que, vouloir que, emociones, duda",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "15.9",
+    "section": "Espérer que, penser que",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "15.10",
+    "section": "Espérer que, penser que",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "15.11",
+    "section": "Espérer que, penser que",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "15.12",
+    "section": "Subjonctif passé",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "15.13",
+    "section": "Subjonctif passé",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "15.14",
+    "section": "Subjonctif passé",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "15.15",
+    "section": "Subjonctif passé",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t16": {
+  "sections": [
+   "Si + présent / imparfait",
+   "Comme si",
+   "Conditionnel passé y si + plus-que-parfait"
+  ],
+  "exercises": [
+   {
+    "id": "16.1",
+    "section": "Si + présent / imparfait",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "16.2",
+    "section": "Si + présent / imparfait",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "16.3",
+    "section": "Si + présent / imparfait",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "16.4",
+    "section": "Si + présent / imparfait",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "16.5",
+    "section": "Comme si",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "16.6",
+    "section": "Comme si",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "16.7",
+    "section": "Comme si",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "16.8",
+    "section": "Conditionnel passé y si + plus-que-parfait",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "16.9",
+    "section": "Conditionnel passé y si + plus-que-parfait",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "16.10",
+    "section": "Conditionnel passé y si + plus-que-parfait",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "16.11",
+    "section": "Conditionnel passé y si + plus-que-parfait",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t17": {
+  "sections": [
+   "Discurso indirecto",
+   "Francés hablado"
+  ],
+  "exercises": [
+   {
+    "id": "17.1",
+    "section": "Discurso indirecto",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "17.2",
+    "section": "Discurso indirecto",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "17.3",
+    "section": "Discurso indirecto",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "17.4",
+    "section": "Discurso indirecto",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "17.5",
+    "section": "Discurso indirecto",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "17.6",
+    "section": "Discurso indirecto",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "17.7",
+    "section": "Discurso indirecto",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "17.8",
+    "section": "Francés hablado",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "17.9",
+    "section": "Francés hablado",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "17.10",
+    "section": "Francés hablado",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "17.11",
+    "section": "Francés hablado",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "17.12",
+    "section": "Francés hablado",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t18": {
+  "sections": [
+   "Voz pasiva: être + participio",
+   "On y se: ça se vend",
+   "Pasiva avanzada"
+  ],
+  "exercises": [
+   {
+    "id": "18.1",
+    "section": "Voz pasiva: être + participio",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "18.2",
+    "section": "Voz pasiva: être + participio",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "18.3",
+    "section": "Voz pasiva: être + participio",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "18.4",
+    "section": "Voz pasiva: être + participio",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "18.5",
+    "section": "On y se: ça se vend",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "18.6",
+    "section": "On y se: ça se vend",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "18.7",
+    "section": "On y se: ça se vend",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "18.8",
+    "section": "On y se: ça se vend",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "18.9",
+    "section": "On y se: ça se vend",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "18.10",
+    "section": "Pasiva avanzada",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "18.11",
+    "section": "Pasiva avanzada",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "18.12",
+    "section": "Pasiva avanzada",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "18.13",
+    "section": "Pasiva avanzada",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t19": {
+  "sections": [
+   "Respuestas cortas: si, moi aussi, moi non plus",
+   "Pedir el camino: métro, gare, billet",
+   "Saludar y presentarse: la bise, tu / vous",
+   "Comprar: la taille, c'est combien",
+   "Pedir en el café y el restaurante",
+   "En el médico y la farmacia",
+   "Reservar y reclamar",
+   "Dar y defender una opinión"
+  ],
+  "exercises": [
+   {
+    "id": "19.1",
+    "section": "Respuestas cortas: si, moi aussi, moi non plus",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "19.2",
+    "section": "Respuestas cortas: si, moi aussi, moi non plus",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "19.3",
+    "section": "Respuestas cortas: si, moi aussi, moi non plus",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.4",
+    "section": "Respuestas cortas: si, moi aussi, moi non plus",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.5",
+    "section": "Respuestas cortas: si, moi aussi, moi non plus",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.6",
+    "section": "Pedir el camino: métro, gare, billet",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.7",
+    "section": "Pedir el camino: métro, gare, billet",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.8",
+    "section": "Pedir el camino: métro, gare, billet",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.9",
+    "section": "Pedir el camino: métro, gare, billet",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.10",
+    "section": "Pedir el camino: métro, gare, billet",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.11",
+    "section": "Saludar y presentarse: la bise, tu / vous",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.12",
+    "section": "Saludar y presentarse: la bise, tu / vous",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.13",
+    "section": "Saludar y presentarse: la bise, tu / vous",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.14",
+    "section": "Saludar y presentarse: la bise, tu / vous",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.15",
+    "section": "Saludar y presentarse: la bise, tu / vous",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.16",
+    "section": "Comprar: la taille, c'est combien",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.17",
+    "section": "Comprar: la taille, c'est combien",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.18",
+    "section": "Comprar: la taille, c'est combien",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.19",
+    "section": "Comprar: la taille, c'est combien",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.20",
+    "section": "Comprar: la taille, c'est combien",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.21",
+    "section": "Pedir en el café y el restaurante",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.22",
+    "section": "Pedir en el café y el restaurante",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.23",
+    "section": "Pedir en el café y el restaurante",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.24",
+    "section": "Pedir en el café y el restaurante",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.25",
+    "section": "Pedir en el café y el restaurante",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.26",
+    "section": "En el médico y la farmacia",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.27",
+    "section": "En el médico y la farmacia",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.28",
+    "section": "En el médico y la farmacia",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.29",
+    "section": "En el médico y la farmacia",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.30",
+    "section": "En el médico y la farmacia",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.31",
+    "section": "Reservar y reclamar",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.32",
+    "section": "Reservar y reclamar",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.33",
+    "section": "Reservar y reclamar",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.34",
+    "section": "Reservar y reclamar",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.35",
+    "section": "Reservar y reclamar",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.36",
+    "section": "Dar y defender una opinión",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.37",
+    "section": "Dar y defender una opinión",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.38",
+    "section": "Dar y defender una opinión",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.39",
+    "section": "Dar y defender una opinión",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.40",
+    "section": "Dar y defender una opinión",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ },
+ "t20": {
+  "sections": [
+   "Nominalización y registro escrito"
+  ],
+  "exercises": [
+   {
+    "id": "20.1",
+    "section": "Nominalización y registro escrito",
+    "type": "fill",
+    "items": 10
+   },
+   {
+    "id": "20.2",
+    "section": "Nominalización y registro escrito",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "20.3",
+    "section": "Nominalización y registro escrito",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "20.4",
+    "section": "Nominalización y registro escrito",
+    "type": "write-own",
+    "items": 6
+   }
+  ]
+ }
+}

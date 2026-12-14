@@ -29,15 +29,19 @@
 // then the card says 🩹 0 · 📚 0 (no backlog, no rules for later, no slip
 // missed again in its repair round — that one opens tomorrow's first
 // session, and is in no session before then).
-//   node sim-app.mjs [--days 45] [--acc 0.85] [--seed 3] [--skip 0.2] [--mix 0.4]
+//   node sim-app.mjs [--days 45] [--acc 0.85] [--seed 3] [--skip 0.2] [--mix 0.4] [--lang fr]
+//   (--lang fr: the French app, its test profile and its course — the pilot's sheet and
+//   drills under every section's rules; no writing prompts until Session 4)
 //   (serve the repo root on :8765; npm install once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? +process.argv[i + 1] : d; };
 const DAYS = arg("days", 45), ACC = arg("acc", 0.85), SEED = arg("seed", 3), SKIP = arg("skip", 0), MIX = arg("mix", 0);
+const _li = process.argv.indexOf("--lang"), APP = _li > 0 && process.argv[_li + 1] === "fr" ? "fr" : "de";
 
-const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844 });
+const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, app: APP });
 page.setDefaultTimeout(0);
-const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
+const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP]) => {
+  const FR = APP === "fr";
   // ── the fake clock, quiet effects, a seeded dice ──
   const real = Date.now.bind(Date), RD = Date; let off = 0;
   Date.now = () => real() + off;
@@ -51,7 +55,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
   to8pm();
 
   // ── the whole course: synthetic packs shaped like the pilot ──
-  const ps = CX.sheets["cx.neg1"], pilot = CX.byId["s0.neg"];
+  const pilot = CX.byId["s0.neg"], ps = CX.sheets[pilot.sheets[0]];
   CX.sections.forEach(sec => {
     if (sec.built || sec.verb) return;
     const k = sec.id.replace(/\W/g, "");
@@ -96,7 +100,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
     if (cur.first) stats.cxAnswers++; // (a miss comes back once at the end: logged once)
     if (k === "pick" || k === "respond") { const opts = item.o || set.o, want = ok ? item.a[0] : opts.find(o => o !== item.a[0]); return cxPick(opts.indexOf(want)); }
-    if (k === "write" || k === "open") { document.getElementById("cx-text").value = "Ich habe keinen Fernseher und kein Auto."; stats.texts++; stats.words += 7; return cxCheckCur(); }
+    if (k === "write" || k === "open") { document.getElementById("cx-text").value = FR ? "Je n'ai pas de télé et pas de voiture." : "Ich habe keinen Fernseher und kein Auto."; stats.texts++; stats.words += FR ? 9 : 7; return cxCheckCur(); }
     if (k === "order") { cur.picked = cur.bank.map((b, bi) => [b.i, bi]).sort((x, y) => x[0] - y[0]).map(x => x[1]); if (!ok) cur.picked.reverse(); return cxCheckCur(); }
     if (cur.mode === "tiles" || cur.mode === "place") cxTypeInstead(); // (built or placed: these runs type)
     const inp = document.getElementById("cx-input");
@@ -109,7 +113,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     if (_cx && _cx.done) cxFinish();
   };
   const playWrite = () => {
-    const min = cxJournalMin(_cj.p), words = Array.from({ length: min + 3 }, (_, i) => ["Ich", "wohne", "seit", "zwei", "Jahren", "in", "Zürich", "und", "lerne", "Deutsch."][i % 10]).join(" ");
+    const min = cxJournalMin(_cj.p), words = Array.from({ length: min + 3 }, (_, i) => (FR ? ["J'habite", "à", "Lyon", "depuis", "deux", "ans", "et", "j'apprends", "le", "français."] : ["Ich", "wohne", "seit", "zwei", "Jahren", "in", "Zürich", "und", "lerne", "Deutsch."])[i % 10]).join(" ");
     document.getElementById("cx-jtext").value = words; cxJournalCount();
     if (document.getElementById("cx-jsave").disabled) fail(`${studyToday()}: Save stays off with ${min + 3} words`);
     cxJournalSubmit(); stats.texts++; stats.words += cxWordCount(words);
@@ -309,7 +313,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX]) => {
     log.push(`mix-ups: typed ${mixStats.typed} · pairs made ${made} · again ${mixEv.again} · sorted ${sorted} · open ${open} · partners asked ${mixStats.partners} · verb cards in a sentence ${mixStats.sentence} (${mixStats.sentenceOk} take their form) · sessions' bonus checked ${mixStats.bonusChecked}`);
   }
   return { fails, log, stats, days };
-}, [DAYS, ACC, SEED, SKIP, MIX]);
+}, [DAYS, ACC, SEED, SKIP, MIX, APP]);
 
 console.table(process.argv.includes("--all") ? r.days : r.days.filter((_, i) => i % 3 === 0 || i === r.days.length - 1));
 r.log.forEach(l => console.log(l));
