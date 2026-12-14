@@ -192,5 +192,18 @@ G.VX_RULES.forEach(r => ok(ids.has(r.sheet), `rule ${r.id} sheet ${r.sheet}`));
   ok(G.vxMeaningCue(by("sich verhalten")) === "to behave oneself", "verhalten: to behave oneself");
   ok(G.vxMeaningCue(by("streiten")) === G.vxMeaning(by("streiten")), "streiten (no sich): no cue");
 }
+// A verb with no word card of its own counts as met as soon as the Path
+// reaches its level (vxLemma) — a B1 one would come the day A2's last word
+// is met, before any B1 word. Every verb past A1 has its own word card.
+{
+  const by = inf => G.vxVerbs().find(x => x.inf === inf);
+  const cardless = G.vxVerbs().filter(x => x.refOnly && x.lv > 0).map(x => x.inf);
+  ok(!cardless.length, "every verb past A1 has a word card", cardless.join(", "));
+  [["sich verhalten", "b1_verbs_reflexive"], ["unterhalten", "b1_verbs_inseparable"], ["streiten", "b1_verbs_strong"]].forEach(([inf, deck]) => {
+    const x = by(inf);
+    ok(x && !x.refOnly && x.level === "b1" && (x.v.words || []).some(w => w.deckId === deck), `${inf}: its own B1 word card (${deck})`);
+    ok(x && (x.v.refs || []).some(r => r.deckId === "b1_praeteritum"), `${inf}: still covers its Präteritum card`);
+  });
+}
 console.log(`content: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

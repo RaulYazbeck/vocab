@@ -191,7 +191,7 @@ function vxVerbReady(x) { return vxLemma(x).st >= VX_LEMMA_MIN; }
 // that share one (to know: wissen / kennen) stay apart: "to know (a
 // fact)". A verb card shows only this, never the verb. French: its word
 // card's Spanish. The verbs the decks only conjugate get one here.
-const VX_MEANING_EXTRA = { tragen: "to carry / to wear", streiten: "to fight / to dispute (no sich)", unterhalten: "to entertain / to keep (no sich)", "sich verhalten": "to behave oneself" };
+const VX_MEANING_EXTRA = { tragen: "to carry / to wear" };
 function vxMeaning(x) {
   if (VX_FR) {
     // (a verb with no word card of its own: its Spanish gloss — its
