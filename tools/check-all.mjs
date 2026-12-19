@@ -69,6 +69,7 @@ const CHECKS = [
   // the verb track (both apps)
   C("vt.t-french", "fr", "tools/verb-track/t-french.mjs", [], { browser: true }),
   C("vt.t-french-parity", "fr", "tools/verb-track/t-french-parity.mjs", [], { browser: true }),
+  C("vt.t-french-repair", "fr", "tools/verb-track/t-french-repair.mjs", [], { browser: true }),
   C("vt.test-content", "de", "tools/verb-track/test-content.mjs"),
   C("vt.test-content-fr", "fr", "tools/verb-track/test-content-fr.mjs"),
   C("vt.t-screens", "de", "tools/verb-track/t-screens.mjs", [], { browser: true }),

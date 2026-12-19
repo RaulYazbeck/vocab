@@ -103,6 +103,15 @@ function _articleItem(word) {
       if (kind === "de") opts = plural ? ["des", "du", "de la"]
         : vowel ? ["de l'", "de", g === "m" ? "un" : "une", "des"]
         : [g === "m" ? "du" : "de la", g === "m" ? "un" : "une", "des", g === "m" ? "de la" : "du"];
+      // Never a wrong option that would be right too: a noun whose plural
+      // is the same (le bras → J'ai mal aux bras, un concours → des
+      // concours) loses the plural articles; a person noun written the
+      // same in both genders (le / la journaliste) loses the other gender.
+      const sameSgPl = !plural && typeof frNounPlural === "function" && frNounPlural(np.noun).toLowerCase() === np.noun.toLowerCase();
+      if (sameSgPl) opts = opts.filter(o => !/^(les|des|aux)$/.test(o));
+      if (typeof frEpicene === "function" && frEpicene(np.noun) && !vowel)
+        opts = opts.filter(o => !(g === "m" ? /^(la|une|à la|de la)$/ : /^(le|un|au|du)$/).test(o));
+      if (opts.length < 2) continue;
       // («à le» / «de le» — what a Spanish speaker builds — as the Gold decoy)
       const trap = kind === "a" && right === "au" ? "à le" : kind === "a" && right === "aux" ? "à les" : kind === "part" && right === "du" ? "de le" : kind === "part" && right === "des" ? "de les" : "";
       const glue = x => /'$/.test(x) ? "" : " ";
@@ -111,7 +120,7 @@ function _articleItem(word) {
       // (always a space after the gap: an elided answer — «l'», «d'» — isn't given away)
       const html = `${pre}${gap} ${post}`;
       const reveal = `${pre}<mark class="hint-reveal">${escapeHtml(capF(right))}</mark>${glue(right)}${post}`;
-      items.push({ ex, kind, answer: capF(right), options: opts.map(capF), trap: trap ? capF(trap) : "", html, reveal, np, plural, vowel, g, noun: toks[i].t });
+      items.push({ ex, kind, answer: capF(right), options: opts.map(capF), trap: trap ? capF(trap) : "", html, reveal, np, plural, vowel, g, noun: toks[i].t, before: low(a - 1), neg: before.some(t => ART_NEG.test(t)) });
     }
   }
   if (!items.length) return null;
@@ -122,14 +131,29 @@ function _articleItem(word) {
 }
 // Why, in Spanish: the noun's gender and number, its first letter, the
 // negation or quantity before it — and where Spanish leads you astray.
+// du / de la / des after a word that takes de (en haut de, jouer de,
+// venir de) is de + the article — Spanish «del»; after a verb of having,
+// eating, wanting… it is a quantity Spanish says with no article.
+const ART_CONTR_BEFORE = /^(haut|bas|bord|côté|près|loin|face|autour|lors|cause|capitale|fin|début|milieu|centre|viens|vient|venez|viennent|venons|venir|joue|joues|jouons|jouez|jouent|jouer|parle|parles|parlons|parlez|parlent|parler|souviens|souvient|besoin|nom|liste|prix|plan|sortie|entrée|bout)$/;
+const ART_PART_BEFORE = /^(avez|avons|ai|as|a|ont|veux|veut|voulez|voudrais|voulons|mange|manges|mangeons|mangez|mangent|manger|bois|boit|buvez|boire|achète|achètes|acheter|achetez|prends|prend|prenez|prendre|faut|avec|cherche|cherches|chercher|mets|met|mettez|mettre|sers|servez|commande|encore|aussi|reste|j'ai|il|qu'il)$/;
 function articleReason(it) {
   const b = x => `<strong>${escapeHtml(x)}</strong>`, a = it.answer.toLowerCase(), n = `<em>${escapeHtml(it.noun)}</em>`;
   const gs = it.plural ? "plural" : it.g === "m" ? "masculino singular" : "femenino singular";
+  const contr = ART_CONTR_BEFORE.test(it.before || ""), part = !contr && ART_PART_BEFORE.test(it.before || "");
+  const qty = part ? ` Es una cantidad sin contar: el español no pone nada (<em>quiero pan</em> → <em>je veux du pain</em>).` : "";
   if (it.kind === "def") return a === "l'" ? `${b("l'")}: ante vocal o h muda, le y la se vuelven l' (${n}).` : a === "les" ? `${b("les")}: plural — el mismo para los dos géneros.` : `${b(a)}: ${n} es ${gs}.`;
   if (it.kind === "indef") return a === "des" ? `${b("des")}: el plural de un / une. En español muchas veces no se dice nada (<em>compro manzanas</em> → <em>j'achète des pommes</em>), en francés hace falta.` : `${b(a)}: ${n} es ${gs}.`;
-  if (it.kind === "part") return a === "des" ? `${b("des")} = de + les: plural.` : a === "de l'" ? `${b("de l'")}: ante vocal o h muda (${n}); de la y du se vuelven de l'.` : a === "du" ? `${b("du")} = de + le (nunca «de le»): ${n} es masculino singular. Para una cantidad sin contar, el español no pone nada: <em>quiero pan</em> → <em>je veux du pain</em>.` : `${b("de la")}: ${n} es femenino singular — de la no cambia.`;
-  if (it.kind === "a") return a === "au" ? `${b("au")} = à + le (nunca «à le»): ${n} es masculino singular.` : a === "aux" ? `${b("aux")} = à + les: plural.` : a === "à l'" ? `${b("à l'")}: ante vocal o h muda (${n}).` : `${b("à la")}: ${n} es femenino singular — à la no cambia.`;
-  return `${b(a)}: después de una negación (<em>pas, plus, jamais</em>) o de una cantidad (<em>beaucoup, peu, un kilo</em>), du / de la / des / un / une se vuelven ${b("de")} (${b("d'")} ante vocal) — <em>no tengo coche</em> → <em>je n'ai pas de voiture</em>.`;
+  if (it.kind === "part") {
+    if (a === "des") return contr ? `${b("des")} = de + les (como «de los / de las»): plural.` : `${b("des")}: plural — el de un / une y de du / de la. En español muchas veces no se dice nada (<em>tenemos invitados</em> → <em>on a des invités</em>).`;
+    if (a === "de l'") return `${b("de l'")}: ante vocal o h muda (${n}), de la y du se vuelven de l'.${qty}`;
+    if (a === "du") return `${b("du")} = de + le (nunca «de le»)${contr ? ", como «del» en español" : ""}: ${n} es masculino singular.${qty}`;
+    return `${b("de la")}: ${n} es femenino singular — de la no cambia.${qty}`;
+  }
+  if (it.kind === "a") return a === "au" ? `${b("au")} = à + le (nunca «à le»), como «al» en español: ${n} es masculino singular.` : a === "aux" ? `${b("aux")} = à + les: plural.` : a === "à l'" ? `${b("à l'")}: ante vocal o h muda (${n}).` : `${b("à la")}: ${n} es femenino singular — à la no cambia.`;
+  // (the case the sentence has, not both: «pas de» or «beaucoup de»)
+  const elide = a === "d'" ? ` (${b("d'")} ante vocal)` : "";
+  if (it.neg) return `${b(a)}: después de una negación, du / de la / des / un / une se vuelven ${b("de")}${elide} — <em>no tengo coche</em> → <em>je n'ai pas de voiture</em>.`;
+  return `${b(a)}: después de una cantidad (<em>beaucoup, peu, un verre, un kilo</em>) va solo ${b("de")}${elide}, sin artículo — <em>mucho trabajo</em> → <em>beaucoup de travail</em>.`;
 }
 function articleWords(pool) { return dedupeWords(pool.filter(w => articleItem(w))); }
 
@@ -196,7 +220,11 @@ if (IS_FRENCH_APP) registerGame({
       if (sEl) { sEl.innerHTML = q.ai.reveal; sEl.classList.add(ok ? "ok" : "bad"); if (sayTapOn()) { sEl.dataset.tapSay = q.ai.ex[WORD_KEY]; sEl.title = "Tap to hear"; } }
       speak(q.ai.ex[WORD_KEY]);
       const np = q.ai.np;
-      const gRule = typeof frGenderRuleHtml === "function" && q.ai.kind !== "de" && !q.ai.plural ? frGenderRuleHtml(np.noun, np.answer, q.w) : "";
+      // (the gender's rule only when the pick had the other gender — «la» for le lait —
+      // not for «les» or «du» where le was needed: the reason says that one)
+      const pg = { le: "m", un: "m", au: "m", du: "m", la: "f", une: "f", "à la": "f", "de la": "f" }[String(picked || "").toLowerCase().trim()];
+      const wrongGender = !ok && pg && pg !== (np.answer === "le" ? "m" : "f");
+      const gRule = wrongGender && typeof frGenderRuleHtml === "function" && q.ai.kind !== "de" && !q.ai.plural ? frGenderRuleHtml(np.noun, np.answer, q.w) : "";
       const gender = `<div class="g-teach-sub"><span${sayTapAttrs(np.full)}>${colorArticleHtml(np.full)}</span> = ${escapeHtml(gamePrompt(q.w))}${gRule ? " " + gRule : ""}</div>`;
       if (ok) {
         correct++; combo++; maxCombo = Math.max(maxCombo, combo);

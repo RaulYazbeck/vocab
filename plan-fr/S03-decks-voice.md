@@ -47,6 +47,34 @@ concepts. The gap is ≈ 166 A1, ≈ 181 A2, ≈ 78 B1 words.
   and the Path's pace test to show the finish date still holds, and say how
   many words a day the plan now asks.
 
+### 2b. New words and the grammar games (from the Session 2 audit)
+
+Every new noun and adjective goes straight into 🧩 Artículos, 🔢 Concordancia,
+the gender clue and Today's plural / agreement repairs — by rule, with no
+list to update. What a rule can't know, the session checks by hand:
+
+- **People with one form for both genders** (*le / la journaliste, un / une
+  collègue, le / la prof*): add them to `FR_EPICENE` (`grammar-fr.js`), or
+  Artículos offers *la* as wrong where it is right too. (-iste is caught by
+  rule; liste / piste aren't people.)
+- **Nouns with two accepted plurals** (*les ciels / cieux, des idéals /
+  idéaux*): add them to `FR_ALT_FORMS` — typed, they count; they're never a
+  wrong option.
+- **Spanish feminines that take *el*** (*el agua, el ama, el águila*): a new
+  gloss of that kind goes into `ES_EL_FEM`, or the gender clue says «Ojo, no
+  como en español» where Spanish agrees.
+- **Adjectives**: an irregular feminine (-eur → -euse / -rice, -c, -g, -an)
+  needs its «femenino: …» in the hint, or Concordancia leaves it out (by
+  design). Never an invariable one without «invariable» in the hint.
+- **Examples**: natural French names and places (*Hugo, Chloé, Lyon*) — never
+  the German deck's (*Jakob, Steffi* were renamed in the audit).
+- Run `node tools/verb-track/t-french-parity.mjs`: its content sweep reads
+  every Artículos and Concordancia item (no wrong option that is also right,
+  every item says why) and fails on the first ambiguous one.
+- New adjectives and nouns give new Concordancia frames to record:
+  `node tools/audio/runtime.mjs --lang fr` (source `agree`) before the voice
+  run below.
+
 ### 3. Voice catch-up
 
 - `node tools/audio/runtime.mjs --lang fr --levels a1,a2,b1` (French has

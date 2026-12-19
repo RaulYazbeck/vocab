@@ -15,7 +15,7 @@
 // bonus rounds and difficulty treat it as the German one. Grammar, not
 // the word's meaning: no stage moves (credit: null). A noun's plural
 // missed flags it for its plural in Today (pathHasPlural, the German way);
-// an adjective missed flags the adjective. Three right answers on
+// an adjective's agreement missed, for one of its frames (ws.fx "ag"). Three right answers on
 // different days add the word to the 🔢 collection (S.games.collect.p).
 //
 // Ranks: more options; from 💠 Platinum you type the form.
@@ -144,7 +144,7 @@ if (IS_FRENCH_APP) registerGame({
       score = Math.max(0, score - pen);
       if (btn) { shakeEl(btn); floatScore(btn, "−" + pen, "bad"); }
       playMiss(); haptic("miss");
-      // (a noun's plural: its Today card asks the plural; an adjective: the word)
+      // (a noun's plural: its Today card asks the plural; an adjective: its agreement — "ag", mode-path.js)
       ctx.missed(q.w, { type: q.kind === "noun" ? "plural" : "agreement", given: given || "" });
       ctx.say(q.say);
       const rule = ruleOf();
@@ -168,9 +168,11 @@ if (IS_FRENCH_APP) registerGame({
       if (!q || !q.typed || ctx.busy || ctx.finished) return;
       ctx.busy = true;
       const input = document.getElementById("g-typed");
-      const bare = String(v || "").replace(/^\s*les\s+/i, "");
+      // (the plural with or without les; an adjective alone or with its frame: «Elles sont heureuses»)
+      const bare = q.kind === "noun" ? String(v || "").replace(/^\s*les\s+/i, "")
+        : String(v || "").trim().replace(new RegExp("^" + AGREE_FRAMES[q.slot][0] + "\\s+", "i"), "").replace(/[.!]\s*$/, "");
       // (the ending is the point: only an accent slip is "almost" — «chevals» is a miss)
-      const res = bare.trim().toLowerCase() === q.answer.toLowerCase() ? true : normalize(bare) === normalize(q.answer) ? "near" : false;
+      const res = frFormOk(bare, q.answer) ? true : normalize(bare) === normalize(q.answer) ? "near" : false;
       speak(q.say);
       const gap = ctx.stage.querySelector(".g-q-word .hint-redacted"), sub = ctx.stage.querySelector(".pl-arrow");
       if (gap) gap.outerHTML = `<mark class="hint-reveal">${escapeHtml(q.answer)}</mark>`;

@@ -1869,7 +1869,8 @@ const QUEST_FAM_HOW = {
   comeback: "Get right the words you missed yesterday.",
   crown: "Bring every word of the deck to 🌳 Known.",
   rescue: "Bring back words that slipped below their best stage.",
-  collect: "Collect genders or plurals in their game — genders also by typing nouns with their article in Today.",
+  get collect() { return IS_FRENCH_APP ? "Collect genders, plurals or agreements in their game — genders also by typing nouns with their article in Today."
+    : "Collect genders or plurals in their game — genders also by typing nouns with their article in Today."; },
   hard: "Practise the words you struggle with most.",
   anki: "Do your Anki cards owed today.",
   games: "Right answers in any game count (🎮 Games).",

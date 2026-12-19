@@ -621,13 +621,20 @@ const FR_GENDER_EXC = {
 const FR_GENDER_ES = { m: "masculino", f: "femenino" };
 const FR_GENDER_ES_PL = { m: "masculinos", f: "femeninos" };
 // Spanish nouns with "el" that are feminine (stressed a-): el agua, el alma…
-const ES_EL_FEM = /^(agua|alma|águila|aguila|hambre|arma|aula|hacha|área|area|ala|ancla|hada|asma|alba|haba)$/i;
+const ES_EL_FEM = /^(agua|alma|ama|alga|arpa|águila|aguila|hambre|arma|aula|hacha|área|area|ala|ancla|hada|asma|alba|haba)$/i;
 function frSpanishGender(w) {
   const m = String((w && w.en) || "").trim().match(/^(el|la)\s+([\p{L}-]+)/iu);
   if (!m || /\//.test(String(w.en).split(/[(,;]/)[0])) return null;
   const art = m[1].toLowerCase();
   return { g: art === "la" || ES_EL_FEM.test(m[2]) ? "f" : "m", text: m[0] };
 }
+// People whose feminine is written the same: only the article tells
+// (un / une journaliste, le / la ministre). Their other article is never
+// a wrong option (🧩 Artículos) and their ending says nothing of gender.
+// (-iste, but not la liste / la piste; things in -aire — le formulaire —
+// are not here)
+const FR_EPICENE = /^(?!liste$|piste$).{2,}iste$|^(adulte|adversaire|astronaute|athlète|baby-sitter|belge|bénévole|bibliothécaire|cadre|camarade|capitaine|chef|chorégraphe|collègue|colocataire|commissaire|comptable|concierge|destinataire|diplomate|élève|enfant|fonctionnaire|géographe|gosse|guide|interprète|jeune|juge|libraire|locataire|maire|malade|mannequin|médecin|membre|ministre|notaire|partenaire|pédiatre|peintre|photographe|pilote|proche|prof|professeur|propriétaire|psychiatre|psychologue|reporter|responsable|scientifique|secrétaire|sociologue|stagiaire|témoin|vétérinaire)$/;
+function frEpicene(noun) { return FR_EPICENE.test(String(noun || "").toLowerCase().trim()); }
 function frGenderRuleHtml(noun, answer, w) {
   if (!GR_FR) return "";
   const g = { le: "m", la: "f", "un": "m", une: "f" }[String(answer || "").toLowerCase()];
@@ -640,7 +647,7 @@ function frGenderRuleHtml(noun, answer, w) {
   // (no ending rule for a compound — «le porte-monnaie» — nor for a person,
   // whose gender is the person's: «l'invité», «le député», «le camarade»)
   const esHead = String((w && w.en) || "").toLowerCase().replace(/^(el|la|los|las)\s+/, "").split(/[\s(,;/]/)[0];
-  const person = /(ado|ido|ito)$/.test(esHead) && /(é|ée)$/.test(head) || /^(camarade|collègue|élève|enfant|artiste|touriste|secrétaire|journaliste|guide)$/.test(head);
+  const person = /(ado|ido|ito)$/.test(esHead) && /(é|ée)$/.test(head) || frEpicene(head);
   if (!head.includes("-") && !person) for (const [re, rg] of FR_GENDER_RULES) {
     const m = head.match(re);
     if (!m || head.length <= m[1].length + 1) continue;
@@ -759,6 +766,13 @@ function frNounPlural(noun) {
 function frPluralWorth(noun) { return /(al|ail|eau|au|eu|ou|[sxz])$/i.test(noun) || !!FR_PL_IRR[String(noun).toLowerCase()]; }
 // The deck's own word, from its hint: "plural: les genoux".
 function frHintPlural(w) { const m = String((w && w.hint) || "").match(/plural:\s*(?:les\s+)?([\p{L}-]+)/iu); return m ? m[1] : ""; }
+// Second forms the dictionaries accept too (les ciels of a painting,
+// des idéals, des combats finaux): typed, they count; never a wrong option.
+const FR_ALT_FORMS = { cieux: "ciels", idéaux: "idéals", finals: "finaux" };
+function frFormOk(typed, form) {
+  const t = String(typed || "").trim().toLowerCase(), f = String(form || "").trim().toLowerCase();
+  return !!t && (t === f || FR_ALT_FORMS[f] === t);
+}
 // Plausible wrong plurals: the patterns a learner chooses between.
 function frNounPluralWrong(noun, real) {
   // (+x only after a vowel — never «moisx»; +es, the Spanish plural, after a consonant)
@@ -767,7 +781,7 @@ function frNounPluralWrong(noun, real) {
   if (/al$/.test(low)) out.push(n.slice(0, -2) + "aux", n + "es");
   if (/ail$/.test(low) && low.length > 5) out.push(n.slice(0, -3) + "aux");
   if (/[sxzl]$/.test(low)) out.push(n + "es");
-  const seen = new Set([String(real).toLowerCase()]);
+  const seen = new Set([String(real).toLowerCase(), FR_ALT_FORMS[String(real).toLowerCase()] || ""]);
   return out.filter(x => { const k = x.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
@@ -839,8 +853,11 @@ function frAgreeRuleHtml(F, slot) {
     : /(el|eil|en|on|et)$/.test(a) && F.fs === a + a.slice(-1) + "e" ? `<strong>-${a.slice(-2)} → -${a.slice(-2)}${a.slice(-1)}e</strong>: la consonante se dobla`
     : /er$/.test(a) ? "<strong>-er → -ère</strong>" : `el femenino agrega <strong>-e</strong>`;
   const mpRule = a === F.mp ? `termina en -s o -x: el masculino plural no cambia` : /al$/.test(a) && /aux$/.test(F.mp) ? "<strong>-al → -aux</strong> en masculino plural" : "el plural agrega <strong>-s</strong>";
-  const which = slot === "fs" ? fsRule : slot === "mp" ? mpRule : `${fsRule}, y ${mpRule.replace(/^el plural/, "el plural")}`;
-  return `📏 ${which[0].toUpperCase() + which.slice(1)}${slot === "fp" ? ` → ${b(F.fp)}` : ""}.`;
+  // (the feminine plural is always the feminine + -s: «normales», «heureuses» — the -aux
+  // and the unchanged -x are the masculine's alone)
+  const fpRule = `${fsRule}, y el plural agrega <strong>-s</strong> → ${b(F.fp)}${F.mp !== F.ms + "s" && F.mp !== F.fp ? ` (el masculino plural es ${b(F.mp)})` : ""}`;
+  const which = slot === "fs" ? fsRule : slot === "mp" ? mpRule : fpRule;
+  return `📏 ${which[0].toUpperCase() + which.slice(1)}.`;
 }
 
 if (typeof module !== "undefined") module.exports = { frForms, frCell, esForms, esCell, esCellForm, frVerbBank, frCardParse, esFromDeck, FR_TENSES, FR_PERSONS };

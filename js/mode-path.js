@@ -349,6 +349,7 @@ function pathAnswerChoice(i) {
 }
 
 function pathKickerHtml(it, ws) {
+  if (it.agree) return `<div class="p-kicker ${it.repair || ws.rp ? "repair" : "flag"}">🔢 ${it.repair ? "Repair round — " : ""}its agreement: you missed it in a game</div>`;
   if (it.plural) return it.watch && !it.repair ? `<div class="p-kicker flag">🔢 Its plural — you've missed it before (${ws.plw || 1} more to go)</div>`
     : `<div class="p-kicker ${it.repair || ws.rp ? "repair" : "flag"}">🔢 ${it.repair ? "Repair round — " : ""}its plural: you missed it${(ws.plm || 0) >= 2 ? " again" : " in a game"}</div>`;
   if (it.repair) return `<div class="p-kicker repair">🩹 Repair round — one more try</div>`;
@@ -368,6 +369,12 @@ function renderPathTyped(it) {
   s.typedSeen++;
   let body = "", placeholder = "type the answer…";
   if (it.ask === "pl" && !it.plural) { const item = pluralItem(w); if (item) it.plural = pluralArt() + " " + item.pl; else it.ask = ""; }
+  // (French: an adjective's agreement missed in 🔢 Concordancia — one of its frames)
+  if (it.ask === "ag" && !it.agree) {
+    const ai = typeof frAgreeItem === "function" ? frAgreeItem(w) : null;
+    if (ai) { const slot = ai.slots[Math.floor(Math.random() * ai.slots.length)]; it.agree = { slot, F: ai.F, form: ai.F[slot], say: agreeSentence(ai.F, slot) }; }
+    else it.ask = "";
+  }
   const kicker = pathKickerHtml(it, ws);
   if (it.t === "cloze") {
     const info = clozeTarget(w);
@@ -378,6 +385,11 @@ function renderPathTyped(it) {
       <div class="cz-trans">${escapeHtml(info.example.en || "")}</div>
       <div class="p-cloze-meaning">(${escapeHtml(gamePrompt(w))})</div>`;
     placeholder = "the word as it appears in the sentence…";
+  } else if (it.agree) {
+    body = `<div class="g-q-label">Agree it</div>
+      <div class="english-word p-target">${escapeHtml(AGREE_FRAMES[it.agree.slot][0])} <span class="hint-redacted"></span>.</div>
+      <div class="word-hint">${escapeHtml(it.agree.F.ms)} = ${escapeHtml(gamePrompt(w))}</div>`;
+    placeholder = "the adjective…";
   } else if (it.plural) {
     const item = pluralItem(w);
     body = `<div class="g-q-label">One → many</div>
@@ -397,7 +409,7 @@ function renderPathTyped(it) {
   // 💡 is always there for a plain prompt. Using it is fine — the answer
   // then counts as recognition: right, but no step up (repairs and new
   // words simply come back for an unaided try).
-  const hint = (it.t === "typed" || it.t === "spot") && !it.plural ? buildHint(w) : null;
+  const hint = (it.t === "typed" || it.t === "spot") && !it.plural && !it.agree ? buildHint(w) : null;
   it.hintHtml = hint; it.hintKind = "context";
   pathSetActions(`
     ${hint ? `<button class="hint-btn" id="p-hint-btn" onclick="pathShowHint()">💡 Hint</button>` : ""}
@@ -567,10 +579,20 @@ function pathCheckTyped() {
     if (reverseOk(val, w)) return pathGradeTyped(val, true);
     return pathReverseMismatch(val);
   }
+  if (it.agree) {
+    // the form alone, or the whole frame typed back («Elles sont heureuses»)
+    const frame = AGREE_FRAMES[it.agree.slot][0];
+    const bare = String(val).trim().replace(new RegExp("^" + frame + "\\s+", "i"), "").replace(/[.!]\s*$/, "").trim();
+    if (frFormOk(bare, it.agree.form)) return pathGradeTyped(val, true);
+    // (the ending is the point: only an accent slip is "almost")
+    if (normalize(bare) === normalize(it.agree.form)) return pathGradeTyped(val, "near");
+    if (normalize(bare) === normalize(it.agree.F.ms) && it.agree.F.ms !== it.agree.form) return pathGradeTyped(val, false, `That's the masculine singular — here it's <strong>${escapeHtml(it.agree.form)}</strong>.`);
+    return pathGradeTyped(val, false);
+  }
   if (it.plural) {
     // "die Tische" or just "Tische".
     const bare = it.plural.replace(/^(die|les)\s+/, "");
-    if (isCorrect(val, it.plural) || isCorrect(val, bare)) return pathGradeTyped(val, true);
+    if (isCorrect(val, it.plural) || isCorrect(val, bare) || (IS_FRENCH_APP && frFormOk(val.replace(/^\s*les\s+/i, ""), bare))) return pathGradeTyped(val, true);
     // The singular is not a slip of the plural.
     const np = pluralItem(w).np;
     if (pathTypedOk(val, w) || isCorrect(val, np.full) || normalize(val) === normalize(np.noun)) return pathGradeTyped(val, false, `That's the singular — the plural is <strong>${escapeHtml(it.plural)}</strong>.`);
@@ -696,11 +718,12 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   pathLogAnswer(it, ok === true, { st: from, typed: true, near: ok === "near", hint: !!it.usedHint, voice: spoken, say: !!it.said, fast: !!it.fast });
   let missType = null, mixSorted = [];
   if (typeof learnNoteMiss === "function" && !it.said && !spoken) {
-    if (ok === true) { if (!fromReverse && it.t !== "reverse" && it.t !== "cloze" && !it.plural) learnNoteSoft(w, val); }
+    if (ok === true) { if (!fromReverse && it.t !== "reverse" && it.t !== "cloze" && !it.plural && !it.agree) learnNoteSoft(w, val); }
     else if (it.t === "reverse") learnNoteMiss(w, { src: "path:reverse", type: String(val).trim() ? "meaning" : "blank", given: val });
     else if (it.t === "cloze") missType = learnNoteMiss(w, { src: "path:cloze", given: val, expected: it.cloze.answer, alsoOk: [w[WORD_KEY], gameForm(w)], noNoun: true,
       type: ok === "near" ? "spelling" : undefined });
     else if (it.plural) learnNoteMiss(w, { src: "path:plural", given: val, type: ok === "near" ? "spelling" : "plural", expected: [it.plural] });
+    else if (it.agree) learnNoteMiss(w, { src: "path:agree", given: val, type: ok === "near" ? "spelling" : "agreement", expected: [it.agree.form] });
     else missType = learnNoteMiss(w, { src: "path:" + it.t, given: val, type: ok === "near" ? "spelling" : undefined });
   }
   // After the mistake note above, so learnUndoLast removes exactly that one.
@@ -717,6 +740,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     if (it.practice && it.repair) { ws.lastAnsweredAt = Date.now(); ws.correct++; ws.streak++; ws.displayStreak++; S.totalCorrect++; }
     else res = applyCorrect(ws, { quiet: true, kind, w, ms: Date.now() - s.shownAt });
     if (it.plural) { delete ws.fx; if (it.watch) pluralRight(ws); } // its plural typed right: repaired
+    if (it.agree) delete ws.fx; // its agreement typed right: repaired
     // Fixed = back on schedule (a hint-aided answer leaves it to fix later).
     if (it.repair && !(ws.lrn || ws.rp || ws.fl)) s.repairFixed = (s.repairFixed || 0) + 1;
     addExp(5);
@@ -728,7 +752,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     questEvent("answer", { mode: "path", ok: true, typed: true, st: from, w, it: it.t, hint: !!it.usedHint || (it.said && it.fast), voice: spoken,
       ms: Date.now() - s.shownAt, prevAt, raw: exact, said: !!it.said });
     // Typed unaided with its article: a day towards the gender collection.
-    if ((it.t === "typed" || it.t === "spot") && !it.plural && !it.usedHint && !it.said && !spoken && typedGenderOk(val, w))
+    if ((it.t === "typed" || it.t === "spot") && !it.plural && !it.agree && !it.usedHint && !it.said && !spoken && typedGenderOk(val, w))
       genderCollected = collectAttr(w, "g");
     if (genderCollected) checkAchievements({ type: "collect" }); // 🎨 Gender Collector
     pathGolden(it);
@@ -745,9 +769,10 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   } else {
     sessionConsecutive = 0;
     const before = JSON.parse(JSON.stringify(ws)), moveBefore = s.moves.get(wordKey(w));
-    res = applyWrong(ws, { w, keepFx: !!it.plural });
+    res = applyWrong(ws, { w, keepFx: !!(it.plural || it.agree) });
     // A plural missed again: its repair asks it, and it is watched after.
     if (it.plural) { ws.fx = "pl"; pluralMissed(ws); }
+    if (it.agree) ws.fx = "ag"; // (and an agreement: asked again in its repair)
     // 🛡️ A memory shield (chest item) can take back a stage loss — you
     // pick the word: the button sits on this feedback. Only offered when
     // this miss really costs the word a stage: not on a 🩹 repair (the
@@ -768,13 +793,13 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   pathRecordMove(w, from, res);
   saveState();
   // Feedback
-  const answerText = it.t === "cloze" ? it.cloze.answer : it.t === "reverse" ? gamePrompt(w) : it.plural || w[WORD_KEY];
+  const answerText = it.t === "cloze" ? it.cloze.answer : it.t === "reverse" ? gamePrompt(w) : it.agree ? it.agree.say : it.plural || w[WORD_KEY];
   // What plays once it is answered: a gap's whole sentence, a plural as
   // asked ("die Katzen"), any other card its word.
-  const sayText = it.t === "cloze" ? (it.cloze.example && it.cloze.example[WORD_KEY]) || it.cloze.answer : it.plural || w[WORD_KEY];
+  const sayText = it.t === "cloze" ? (it.cloze.example && it.cloze.example[WORD_KEY]) || it.cloze.answer : it.agree ? it.agree.say : it.plural || w[WORD_KEY];
   const evs = res ? res.events : [];
   // The German answer plays again on a tap (not the English of a reversed card).
-  const ansTap = it.t === "reverse" ? "" : sayTapAttrs(it.t === "cloze" ? it.cloze.answer : it.plural || w[WORD_KEY]);
+  const ansTap = it.t === "reverse" ? "" : sayTapAttrs(it.t === "cloze" ? it.cloze.answer : it.agree ? it.agree.say : it.plural || w[WORD_KEY]);
   const chip = evs.includes("locked") ? `<span class="p-chip gold">💎 Locked in!</span>`
     : evs.includes("strong") ? `<span class="p-chip gold">⭐ Strong!</span>`
     : evs.includes("known") ? `<span class="p-chip ok">🌳 Known!</span>`
@@ -809,7 +834,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   if (fb) fb.innerHTML = `
     <div class="p-fb-main">${head}${chip}${collectChip}${mixHtml}${it.said && it.t !== "reverse" ? frGenderNoteHtml(w) : ""}${w.pl && it.t !== "cloze" && it.t !== "reverse" && !it.plural ? `<div class="p-sub">plural: ${escapeHtml(w.pl)}</div>` : ""}</div>
     ${it.t === "reverse" ? `<div class="p-sub">${colorArticleHtml(gameForm(w))} = ${escapeHtml(gamePrompt(w))}</div>` : ""}
-    ${pathCaseNote(it)}${it.plural && typeof pluralRuleHtml === "function" && pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, "")) ? `<div class="p-sub">${pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, ""))}</div>` : ""}${it.plural && IS_FRENCH_APP && typeof frAgreeRuleHtml === "function" ? `<div class="p-sub">${frAgreeRuleHtml({ ms: pluralItem(w).np.noun, pl: pluralItem(w).pl }, "noun")}</div>` : ""}
+    ${pathCaseNote(it)}${it.plural && typeof pluralRuleHtml === "function" && pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, "")) ? `<div class="p-sub">${pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, ""))}</div>` : ""}${it.plural && IS_FRENCH_APP && typeof frAgreeRuleHtml === "function" ? `<div class="p-sub">${frAgreeRuleHtml({ ms: pluralItem(w).np.noun, pl: pluralItem(w).pl }, "noun")}</div>` : ""}${it.agree && typeof frAgreeRuleHtml === "function" ? `<div class="p-sub">${frAgreeRuleHtml(it.agree.F, it.agree.slot)}</div>` : ""}
     ${examplesHtml(w, "first")}`;
   pathSetActions(`
     <button class="audio-btn" onclick="pathEditWord()" title="Edit this word">✏️</button>

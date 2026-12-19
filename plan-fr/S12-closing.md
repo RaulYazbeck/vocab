@@ -39,6 +39,17 @@ each: wrong forms, unnatural French, rules that say something false, right
 answers not accepted, Spanish glosses that don't match, Spanish that isn't
 Mexican-natural. Fix all; count them in §10.
 
+### From the Session 2 audit
+
+- Artículos and Concordancia over the final decks: `t-french-parity`'s
+  sweep passes; read 100 random Artículos items and every new adjective's
+  four forms; the `FR_EPICENE`, `FR_ALT_FORMS` and `ES_EL_FEM` lists reviewed
+  against the final decks.
+- The grammar repairs in Today (`t-french-repair`): plural «les …» and
+  agreement «Elle est ___» from a game miss to the repair round.
+- An Artículos miss still names the gender rule only when the gender was the
+  mistake (*la* for *le lait*), and the *de* reason only its own case.
+
 ## 3. The full test run
 
 - `node tools/check-all.mjs` (no `--fast`): both apps, everything.

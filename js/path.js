@@ -770,6 +770,7 @@ function pathSpotCandidates(n = 1, rng = Math.random) {
 //           ⭐+ sometimes reversed (type the meaning)
 // A word flagged for its plural alone (Plural Hunt): its fix asks the plural.
 function pathFixAsk(w, ws) {
+  if (ws && ws.fx === "ag" && typeof frAgreeItem === "function" && frAgreeItem(w)) return "ag"; // (French: an adjective's agreement)
   return ws && ws.fx === "pl" && pathHasPlural(w) ? "pl" : "";
 }
 function pathHasPlural(w) { return typeof pluralItem === "function" && !!pluralItem(w); }

@@ -4,7 +4,8 @@
 // 🔢 Concordancia (games, quests, Collections, Today's plural check), the
 // learning log's article / plural / agreement lines, the verb exercise in
 // an old card's sentence, the bonus round before a last big drill, and no
-// Personal Hub (D4: not yet).
+// Personal Hub (D4: not yet); and a sweep of every Artículos / Concordancia
+// item (no wrong option that is also right, every item says why).
 import { openApp } from "./browser.mjs";
 const { browser, page, errors } = await openApp({ app: "fr", course: true });
 let pass = 0, fail = 0;
@@ -73,6 +74,34 @@ const r = await page.evaluate(() => {
   const qOf = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
   const wd = { fr: "x" };
   out.bonus = pathPlaceBonus([1, 2, 3, 4, 5].map(() => ({ t: "typed", w: wd })).concat([{ t: "sheet" }, { t: "cx", qn: 14 }]), [{ at: 16, item: { t: "bonus" } }], qOf).map(x => x.t).join(" ");
+  // 12 · the content sweep (Session 2 audit): every item of every deck, so a
+  //    deck that grows can't bring an ambiguous question in
+  const sweep = { artBad: [], plBad: [], agBad: [], noReason: 0 };
+  const other = g => g === "m" ? /^(la|une|à la|de la)$/i : /^(le|un|au|du)$/i;
+  all.forEach(w => {
+    const a = articleItem(w);
+    if (a) {
+      const opts = a.options.map(o => o.toLowerCase()), ans = a.answer.toLowerCase();
+      const why = opts.includes(ans) ? "answer among the wrong options"
+        : new Set(opts).size !== opts.length || opts.length < 2 ? "options"
+        : !a.plural && frNounPlural(a.np.noun).toLowerCase() === a.np.noun.toLowerCase() && opts.some(o => /^(les|des|aux)$/.test(o)) ? "a plural article on a noun that doesn't change"
+        : frEpicene(a.np.noun) && !a.vowel && opts.some(o => other(a.g).test(o)) ? "the other gender on a person noun with one form"
+        : "";
+      if (why) sweep.artBad.push(`${a.np.full}: ${why}`);
+      if (!a.reason || /undefined|null/.test(a.reason)) sweep.noReason++;
+    }
+    const p = frPluralItem(w);
+    if (p && (p.others.map(x => x.toLowerCase()).includes(p.pl.toLowerCase()) || p.others.some(x => frFormOk(x, p.pl)) || p.others.length < 2)) sweep.plBad.push(p.np.full);
+    const g = frAgreeItem(w);
+    if (g) {
+      const fpRule = frAgreeRuleHtml(g.F, "fp").replace(/<[^>]+>/g, "");
+      if (new Set(g.forms).size !== g.forms.length || g.slots.some(sl => !g.F[sl]) || /-aux en masculino|no cambia →/.test(fpRule) || !fpRule.includes(g.F.fp)) sweep.agBad.push(`${g.F.ms}: ${fpRule}`);
+    }
+  });
+  out.sweep = sweep;
+  out.esFem = [frSpanishGender({ en: "el ama de casa" }), frSpanishGender({ en: "el agua" }), frSpanishGender({ en: "el error" })].map(x => x && x.g).join(",");
+  out.alt = [frFormOk("ciels", "cieux"), frFormOk("idéals", "idéaux"), frFormOk("chevals", "chevaux"), frNounPluralWrong("ciel", "cieux").includes("ciels")];
+  out.deReason = ["pas", "beaucoup"].map(b => articleReason({ kind: "de", answer: "de", noun: "pain", g: "m", before: b, neg: b === "pas" }).replace(/<[^>]+>/g, ""));
   // 9 · no Personal Hub for French (D4)
   out.hub = typeof hubOn === "function" ? hubOn() : false; // (hub-summary.js isn't even loaded)
   return out;
@@ -105,6 +134,13 @@ ok(r.sentReach[0] >= 590 && r.sentReach[0] <= r.sentReach[1], `old cards' senten
 ok(JSON.stringify(r.subj) === JSON.stringify(["je", "il", "nous", "il", "il"]), "the sentence's subject says the person", JSON.stringify(r.subj));
 ok(r.bonus === "typed typed typed typed typed bonus sheet cx", "a last big drill keeps the bonus round, before its sheet", r.bonus);
 ok(r.hub === false, "no Personal Hub in the French app (D4)");
+ok(!r.sweep.artBad.length, "Artículos: no wrong option that is also right (answer, invariable plural, person noun of one form)", r.sweep.artBad.slice(0, 8).join(" · "));
+ok(!r.sweep.noReason, `Artículos: every item says why (${r.sweep.noReason} without)`);
+ok(!r.sweep.plBad.length, "Concordancia: no plural offered as wrong that is right (les ciels…)", r.sweep.plBad.slice(0, 8).join(" · "));
+ok(!r.sweep.agBad.length, "Concordancia: adjective forms distinct; the feminine plural's rule is the feminine + -s", r.sweep.agBad.slice(0, 5).join(" · "));
+ok(r.esFem === "f,f,m", "Spanish gender: el ama, el agua are feminine", r.esFem);
+ok(JSON.stringify(r.alt) === "[true,true,false,false]", "second plurals: les ciels and des idéals right, never a wrong option", JSON.stringify(r.alt));
+ok(/negación/.test(r.deReason[0]) && !/cantidad/.test(r.deReason[0]) && /cantidad/.test(r.deReason[1]) && !/negación/.test(r.deReason[1]), "the de reason names its own case (negation or quantity)", JSON.stringify(r.deReason));
 ok(!errors.length, "no page errors", errors.slice(0, 5).join(" | "));
 console.log(`french-parity: ${pass} passed, ${fail} failed`);
 await browser.close();
