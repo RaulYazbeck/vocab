@@ -19,10 +19,20 @@ function speakBtnAttrs(text) {
 }
 
 // Tap to hear (feedback.js, sayTapInstall): attributes for a revealed
-// German word or sentence, so a tap plays it. German app only (the French
-// app is left as it is); "" when there's nothing to say. Never on anything
-// shown while a question is still being asked.
-function sayTapOn() { return typeof WORD_KEY === "string" && WORD_KEY === "de"; }
+// German or French word or sentence, so a tap plays it. Both apps (the
+// French one since Session 2 of PLAN-FR); "" when there's nothing to say.
+// Never on anything shown while a question is still being asked.
+function sayTapOn() { return typeof WORD_KEY === "string" && (WORD_KEY === "de" || WORD_KEY === "fr"); }
+// A selection is said only when it is the app's language: in French the
+// sheets and feedback are in Spanish around the French, and Spanish read
+// by the French voice would teach nothing (CXF.frenchish, course-fr.js).
+// The German app says any selection, as it always has.
+function saySelectionOk(t) {
+  if (typeof WORD_KEY !== "string" || WORD_KEY !== "fr") return /[A-Za-zÄÖÜäöüß]{2}/.test(t);
+  if (!/[A-Za-zÀ-ÿŒœ]{2}/.test(t)) return false;
+  if (typeof CXF !== "undefined" && CXF && typeof CXF.frenchish === "function") return CXF.frenchish(t);
+  return !/[áíóúñ¿¡]/i.test(t);
+}
 function sayTapAttrs(text) {
   const t = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
   return t && sayTapOn() ? ` data-tap-say="${escapeHtml(t)}" title="Tap to hear"` : "";

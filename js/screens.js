@@ -1237,7 +1237,9 @@ function collectionsSummaryHtml() {
     vocabGroups().forEach(gr => gr.decks.forEach(d => d.words.forEach((w, i) => {
       const x = { ...w, deckId: d.id, deckName: d.name, idx: i };
       if (nounParts(x)) g++;
-      if (!IS_FRENCH_APP && typeof pluralItem === "function" && pluralItem(x)) p++;
+      if (typeof pluralItem === "function" && pluralItem(x)) p++;
+      // (French: 🔢 Concordancia collects adjectives' agreement too)
+      else if (IS_FRENCH_APP && typeof frAgreeItem === "function" && frAgreeItem(x)) p++;
     })));
     _nounTotals = { g, p };
   }
@@ -1245,6 +1247,6 @@ function collectionsSummaryHtml() {
   return `<div class="stats-section-title" style="margin-top:14px">📚 Word collections</div>
     <div class="coll-summary">
       <div class="coll-card"><b>${C.g || 0}</b><span>🎨 genders of ${_nounTotals.g} nouns</span></div>
-      ${!IS_FRENCH_APP ? `<div class="coll-card"><b>${C.p || 0}</b><span>🔢 plurals of ${_nounTotals.p}</span></div>` : ""}
+      <div class="coll-card"><b>${C.p || 0}</b><span>🔢 ${IS_FRENCH_APP ? "plurals & agreements" : "plurals"} of ${_nounTotals.p}</span></div>
     </div>`;
 }

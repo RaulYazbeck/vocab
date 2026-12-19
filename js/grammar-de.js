@@ -251,8 +251,9 @@ const GENDER_RULES = [
   [/^ge.+e$/, "n", () => `<strong>Ge-…-e</strong> nouns are usually neuter`],
   [/(in)$/, "f", () => `Female person nouns in <strong>-in</strong> are feminine`],
 ];
-function genderRuleHtml(noun, answer) {
-  if (!GR_DE) return "";
+// (w: the word, for the French twin's Spanish note — grammar-fr.js; the German rules ignore it)
+function genderRuleHtml(noun, answer, w) {
+  if (!GR_DE) return typeof frGenderRuleHtml === "function" ? frGenderRuleHtml(noun, answer, w) : "";
   const low = String(noun || "").toLowerCase();
   const g = { der: "m", die: "f", das: "n" }[answer];
   for (const [re, rg, txt] of GENDER_RULES) {
@@ -288,7 +289,7 @@ function pluralRuleHtml(singularFull, plural) {
 const SUBORD = ["weil", "dass", "ob", "wenn", "als", "obwohl", "damit", "bevor", "nachdem", "während", "seit", "seitdem", "bis", "sodass", "falls", "indem", "ohne dass"];
 const MODALS_ALL = /^(kann|kannst|können|könnt|muss|musst|müssen|müsst|will|willst|wollen|wollt|darf|darfst|dürfen|dürft|soll|sollst|sollen|sollt|möchte|möchtest|möchten|möchtet|konnte|musste|wollte|durfte|sollte)$/i;
 function wordOrderRuleHtml(sentence) {
-  if (!GR_DE) return "";
+  if (!GR_DE) return typeof frWordOrderRuleHtml === "function" ? frWordOrderRuleHtml(sentence) : "";
   const toks = String(sentence || "").replace(/[.,!?;:„“"]/g, " ").split(/\s+/).filter(Boolean);
   const low = toks.map(t => t.toLowerCase());
   const sub = low.find(t => SUBORD.includes(t));

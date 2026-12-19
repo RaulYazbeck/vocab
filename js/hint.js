@@ -174,7 +174,8 @@ function redactTranslation(sentence, prompt) {
 const ASK_HINT_KEEP = /^(verb|verbs|regular|irregular|separable|inseparable|reflexive|phrase|idiom|noun|adjective|adverb|sich|hat|ist|takes|haben|sein|präteritum|partizip|ii|no|not|also|the|and|or|with|ge)$/i;
 function askHintText(w) {
   const hint = String((w && w.hint) || "");
-  if (!hint || typeof WORD_KEY === "undefined" || WORD_KEY !== "de") return hint;
+  if (!hint || typeof WORD_KEY === "undefined" || (WORD_KEY !== "de" && WORD_KEY !== "fr")) return hint;
+  if (WORD_KEY === "fr") return askHintTextFr(w, hint);
   const form = typeof gameForm === "function" ? gameForm(w) : String(w[WORD_KEY] || "");
   const ans = hintAnswerTokens(form).filter(t => t.length >= 3 && !/^(der|die|das|den|dem|des|ein|eine|einen|einem|sich|etwas|jemandem|jemanden)$/.test(t));
   const hide = new Set(); // character ranges [start, end) as "s:e"
@@ -229,6 +230,70 @@ function askHintText(w) {
   // "… noun" reads oddly: a hidden gender before "noun" is just dropped.
   // "n-declension" all but says masculine: it waits for the answer too.
   return art ? out.replace(/…\s+(?=noun\b)/gi, "").replace(/\s*[—·]\s*n-declension\b/gi, "").replace(/(^|[·—]\s*)…,\s*/g, "$1") : out;
+}
+// The French app (Session 2 of PLAN-FR): its hints are in Spanish and
+// carry forms too — "je mets, nous mettons · j'ai mis", "plural: les
+// genoux", "femenino: végétarienne", "participio de essayer" — and a noun
+// asked with le / la must not hear its gender ("sustantivo femenino").
+// The same three steps: (1) a form of the answer (its stem; a word built
+// on it), (2) a conjugated form after a subject pronoun or an auxiliary
+// when the card is a verb, (3) the gender when the answer's own article
+// says it (le / la / un / une — never l' or les, which don't). The keep-
+// list holds the hint's grammar words, French and Spanish; the Spanish
+// meaning (w.en) always stays.
+const ASK_HINT_KEEP_FR = /^(verbe|verbo|verbos|irrégulier|irregular|régulier|regular|pronominal|reflexivo|reflexiva|sustantivo|nom|adjetivo|adjectif|adverbio|adverbe|participio|participe|infinitivo|infinitif|expresión|locución|preposición|conjunción|pronombre|masculino|femenino|masculin|féminin|plural|singular|pluriel|como|con|sin|de|del|la|el|los|las|le|les|un|une|des|en|y|o|que|se|ser|estar|también|familiar|formal|avoir|être|aller|faire|finir|futur|proche|passé|composé|imparfait|subjonctif|présent|conditionnel|impératif|imperativo|pasivo|cod|coi|sg|pl|je|tu|il|elle|on|nous|vous|ils|elles|me|te|lui|leur|y|en|ne|pas)$/i;
+const ASK_HINT_FR_ART = /^(le|la|les|l|un|une|des|du|de|d|se|s|à|au|aux|en|y|quelqu|quelque|chose|qqn|qqch)$/;
+// (a French subject, or an auxiliary / object pronoun right after one: the
+// Spanish "a", "se", "te", "es" alone never count — «se pronuncia», «a una persona»)
+const ASK_HINT_FR_SUBJ = /^(je|j|tu|il|elle|on|nous|vous|ils|elles|ai|avons|avez|ont|suis|sommes|êtes|sont|est)$/i;
+const ASK_HINT_FR_AFTER_SUBJ = /^(a|as|es|me|m|te|t|se|s|l|le|la|les|lui|leur|y|en|ne|n)$/i;
+function askHintTextFr(w, hint) {
+  const form = typeof gameForm === "function" ? gameForm(w) : String(w[WORD_KEY] || "");
+  const ans = hintAnswerTokens(form).filter(t => t.length >= 3 && !ASK_HINT_FR_ART.test(t));
+  const hide = new Set();
+  const parts = [];
+  const re = /\p{L}+/gu;
+  let m;
+  while ((m = re.exec(hint))) parts.push({ t: m[0], s: m.index, e: m.index + m[0].length });
+  const enToks = new Set(String(w.en || "").split(/[^\p{L}]+/u).map(t => normalize(t)).filter(Boolean));
+  const stemOf = (n, a) => n === a || (a.length >= 4 && n.includes(a)) || (commonPrefixLen(n, a) >= 4 && commonPrefixLen(n, a) >= a.length - 2);
+  const verbCard = /\b(verbo|verbe|participio|participe)\b/i.test(hint) || /(er|ir|re|oir)$/.test(normalize(form.split(/\s+/).pop() || ""));
+  // (a part of the hint with a gap is the card's own cue — «long → ___»,
+  // «pour ___», «faire ___ de»: its words stay; the gender rule still holds)
+  const cue = p => { const a = Math.max(...[";", "—", "·"].map(c => hint.lastIndexOf(c, p.s))), b = Math.min(...[";", "—", "·"].map(c => { const k = hint.indexOf(c, p.e); return k < 0 ? hint.length : k; })); return hint.slice(a + 1, b).includes("___"); };
+  parts.forEach((p, i) => {
+    const n = normalize(p.t);
+    if (cue(p)) return;
+    // (a Spanish word — «serás», «irá» — is the meaning, even when it spells the answer)
+    if (/[áíóúñ]/i.test(p.t)) return;
+    // (1) the answer itself, then its stem — never a grammar word, never the Spanish meaning
+    if (n.length >= 3 && ans.some(a => a === n)) { hide.add(p); return; }
+    if (ASK_HINT_KEEP_FR.test(p.t) || enToks.has(n)) return;
+    // (a Spanish word ending in -o is the Spanish, not a form: «saludo», «rayo»)
+    if (n.length >= 3 && !/os?$/.test(n) && ans.some(a => stemOf(n, a))) { hide.add(p); return; }
+    // (2) a conjugated form: "je mets", "nous mettons", "j'ai mis", "il s'est assis"
+    const joined = (a, b) => /^[\s'’]*$/.test(hint.slice(a.e, b.s));
+    const subjAt = k => k >= 0 && (ASK_HINT_FR_SUBJ.test(parts[k].t) || (ASK_HINT_FR_AFTER_SUBJ.test(parts[k].t) && k > 0 && joined(parts[k - 1], parts[k]) && subjAt(k - 1)));
+    if (verbCard && i > 0 && !ASK_HINT_FR_AFTER_SUBJ.test(p.t) && !ASK_HINT_FR_SUBJ.test(p.t) && joined(parts[i - 1], p) && subjAt(i - 1)) hide.add(p);
+  });
+  // (3) the gender, when the answer's article already tells it
+  const art = (form.match(/^(le|la|un|une)\s/i) || [])[1];
+  // («femenino: la veuve» names another word's gender: it stays)
+  if (art) parts.forEach(p => { if (/^(masculino|femenino|masculin|féminin|masc|fem)$/i.test(p.t) && !/^\s*:/.test(hint.slice(p.e))) hide.add(p); });
+  if (!hide.size) return hint;
+  let out = "", pos = 0, lastHidden = false;
+  parts.forEach(p => {
+    const gap = hint.slice(pos, p.s);
+    if (hide.has(p)) {
+      if (lastHidden && /^[\s'’-]*$/.test(gap)) { pos = p.e; return; }
+      out += gap + "…"; lastHidden = true;
+    } else { out += gap + p.t; lastHidden = false; }
+    pos = p.e;
+  });
+  out += hint.slice(pos);
+  // "sustantivo …" / "— … en francés": a hidden gender is just dropped
+  if (art) out = out.replace(/(sustantivo|adjetivo|nombre)\s+…/gi, "$1").replace(/\s*[—·,]\s*…(\s+en francés)?(?=\s*($|[—·,;(]))/gi, "").replace(/^…(\s+en francés)?\s*[—·,]?\s*/i, "");
+  return out.trim();
 }
 // The hint as HTML for a card that is being asked; revealAskHints()
 // shows the full one in its place after the answer.

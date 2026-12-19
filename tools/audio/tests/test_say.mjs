@@ -3,7 +3,8 @@
 // revealed word or sentence plays again on a tap (data-tap-say); a
 // selection inside a sheet or an answered question's feedback is said too.
 // The course drill, the sheet quiz, the games' lesson card, Today; the
-// principal-part hints shortened while a card asks; the French app untouched.
+// principal-part hints shortened while a card asks; the French app the same
+// (its Spanish never said).
 import { launch, BASE, OUT } from "./common.mjs";
 const B = BASE;
 let pass = 0, fail = 0;
@@ -194,12 +195,14 @@ for (const id of ["typerush", "timer", "truefalse"]) {
 }
 ok(errs.length === 0, "no page errors (German)", errs.join(" | "));
 
-console.log("6. the French app is left as it was");
+console.log("6. the French app: tap / select to hear its French, never its Spanish (PLAN-FR Session 2)");
 const fr = await ctx.newPage(); const ferrs = []; fr.on("pageerror", e => ferrs.push(e.message));
 await fr.goto(`${B}/fr/index.html`);
 await fr.waitForFunction(() => typeof wordLessonHtml === "function" && typeof ALL_GROUPS !== "undefined", null, { timeout: 20000 });
-const frHtml = await fr.evaluate(() => { const w = ALL_GROUPS[0].decks[0].words[0]; return wordLessonHtml(w) + sayTapAttrs("bonjour") + sayZoneAttr() + askHintText({ fr: "manger", hint: "verbe · a mangé" }); });
-ok(!/data-tap-say|data-say-zone/.test(frHtml), "no tap-to-hear in the French app");
+const frR = await fr.evaluate(() => { const w = ALL_GROUPS[0].decks[0].words[0]; return { html: wordLessonHtml(w) + sayTapAttrs("bonjour") + sayZoneAttr(), hint: askHintText({ fr: "manger", en: "comer", hint: "verbe · a mangé" }), sel: [saySelectionOk("je mange"), saySelectionOk("¿Qué comes?")] }; });
+ok(/data-tap-say/.test(frR.html) && /data-say-zone/.test(frR.html), "tap-to-hear in the French app", frR.html.slice(0, 200));
+ok(frR.sel[0] === true && frR.sel[1] === false, "a French selection is said, a Spanish one isn't", JSON.stringify(frR.sel));
+ok(!/mangé/.test(frR.hint), "the French hint hides the asked verb's forms", frR.hint);
 ok(ferrs.length === 0, "no page errors (French)", ferrs.join(" | "));
 await browser.close();
 console.log(`\n${pass} passed, ${fail} failed`);

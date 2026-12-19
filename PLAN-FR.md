@@ -25,16 +25,16 @@ French app gets and why.
 | 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
 | Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
 | Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
-| Personal Hub link | `hub-summary.js` + `tools/hub/bridge.py` (German tab) | none (`hubOn()` German-only) | decision D4 |
+| Personal Hub link | `hub-summary.js` + `tools/hub/bridge.py` (German tab) | none (`hubOn()` German-only) | **German-only for now** — D4: no Hub for French yet (Session 2); French keeps its usage and learning logs |
 | Voice packs | 70,554 texts (decks, verb forms **A1–B1**, sheets, course) | 18,520 texts (decks, verb forms **A1 only**, idioms) | A2/B1 verb forms, sheet tables/quizzes, course |
-| Tap-to-hear / select-to-hear | yes (`sayTapOn()`) | **off** ("left as it is") | full |
-| A verb form asked in an old card's sentence (`vxWithSentence`) | yes | off (`VX_FR` opts out) | Session 2 (found by the Session 1 audit) |
-| Hints masked while asking (`askHintText`) | yes | off | full |
-| Gender clue on a miss (`genderRuleHtml`) | yes | none | French endings rules |
-| Word-order rule in 🧱 Builder (`wordOrderRuleHtml`) | yes | none | French rules |
-| Games | 17 + verb lab | 15 (🧩 Cases and 🔢 Plurals German-only) | two French replacements + quest |
-| Collections "🔢 plurals" tile, Path plural cards | yes | none (no `pl` data) | French plural/agreement equivalent |
-| Tests | course, verb track, day, quests, sync, audio | verb track (`t-french`, `test-content-fr`), some `APP=fr` runs | French course tests |
+| Tap-to-hear / select-to-hear | yes (`sayTapOn()`) | **off** ("left as it is") | **done** (Session 2): French only, Spanish never said (`saySelectionOk`) |
+| A verb form asked in an old card's sentence (`vxWithSentence`) | yes | off (`VX_FR` opts out) | **done** (Session 2): 603 of 613 old cards' sentences |
+| Hints masked while asking (`askHintText`) | yes | off | **done** (Session 2, `askHintTextFr`) |
+| Gender clue on a miss (`genderRuleHtml`) | yes | none | **done** (Session 2): ending rules, exceptions, the Spanish-gender trap, in Spanish |
+| Word-order rule in 🧱 Builder (`wordOrderRuleHtml`) | yes | none | **done** (Session 2, `frWordOrderRuleHtml`) + the gender-twin decoy tile |
+| Games | 17 + verb lab | 15 (🧩 Cases and 🔢 Plurals German-only) | **done** (Session 2): 🧩 Artículos (id `cases`) and 🔢 Concordancia (id `plural`), their quests |
+| Collections "🔢 plurals" tile, Path plural cards | yes | none (no `pl` data) | **done** (Session 2): "🔢 plurals & agreements", Today asks *les …* |
+| Tests | course, verb track, day, quests, sync, audio | verb track (`t-french`, `test-content-fr`), some `APP=fr` runs, `t-french-parity` (Session 2) | French course tests |
 
 What is **not** a gap: the verb track (already full in French), the Path, SRS,
 sync, backup, idioms (96 French vs 80 German), day rollover/travel, quests
@@ -55,7 +55,7 @@ course follows that.
 | D1 | Language of the course | Explanations, rules, sheets, course screens, glosses **in Spanish** (México) — like `grammar-sheets-fr.js` and `VXF_ES`. App chrome stays as the rest of the French app. | **confirmed** 14 Dec 2026 (Session 1) |
 | D2 | Exam and finish date | **DELF B1** (all four skills) as the yardstick; the finish date is the one already set in the French app's plan settings (the course paces to it, as the German one does). | **confirmed** 14 Dec 2026 (Session 1) |
 | D3 | Where the sentences live | Everyday life in **France** (Lyon / Paris / Marseille), with the learner's own life as a Mexican (family, food, trips home). Standard French of France, not Québec. | **confirmed** 14 Dec 2026 (Session 1) |
-| D4 | Personal Hub | The app side is generalised (a French summary doc, the bridge with `--lang fr`), but the Hub's French tab lives in the `personal-hub` repo — only if asked. | **confirm in Session 2** |
+| D4 | Personal Hub | **No Personal Hub for French yet**: French keeps the same logs (usage report, learning log); nothing of the Hub is built. Full parity minus the Hub. | **confirmed** 19 Dec 2026 (Session 2) |
 | D5 | Register | *tu* and *vous* both taught (vous first with strangers); spoken French (*on*, dropped *ne*) taught as such at B1. | agreed |
 
 A session that finds a decision still marked *confirm* asks it in one question
@@ -590,6 +590,228 @@ cards + a 14-question drill), the session's one bonus round is dropped. The
 German app has the same code; not changed here (the German app must not
 change) → Session 2 fixes it for both apps (decided: §11).
 
+### Session 2 — 19 Dec 2026 · everything outside the course (`plan-fr/S02-app-parity.md`)
+
+**Branch.** `claude/amazing-galileo-mm3vuf`, on top of Session 1 and its audit
+(§10 had both entries). D4 asked first: **no Personal Hub for French yet** —
+the same logs, full parity minus the Hub (§2, §11).
+
+**Built** (shared files, each French branch behind `IS_FRENCH_APP` / `GR_DE`;
+the German paths untouched unless said).
+1. **Tap / select to hear** in French (`ui-helpers.js` `sayTapOn`,
+   `saySelectionOk`): French text plays on a tap; a selection is said only when
+   it reads as French (`CXF.frenchish`) — the Spanish prompts and glosses never.
+2. **Hint mask** (`hint.js` `askHintTextFr`): the asked word, its stem and a
+   verb's forms after a subject are hidden; Spanish words (accents, -o/-os), the
+   gender label before «:», gapped cues and the Spanish meaning stay. 304 French
+   hints change; each read.
+3. **Gender clue** (`grammar-fr.js` §4, through `genderRuleHtml`): Spanish
+   ending rules (-tion, -ance/-ence, -ette, -ure, -té, -ée, -ie, -ade → f;
+   -isme, -ment, -age, -eau, -oir, -ier, -eil/-ail → m), their exceptions
+   (*la plage*, *l'eau*, *le musée*…), and «🇲🇽 Ojo, no como en español» when the
+   Spanish noun has the other gender (*le lait* / *la leche*). 390 of 1,461
+   nouns get a rule, 249 the Spanish note. Shown in 🎨 Le · La, True/False,
+   the cloze's article trap, 🧩 Artículos and Today's typed article miss.
+4. **Builder word order** (`grammar-fr.js` §5 `frWordOrderRuleHtml`, in
+   Spanish): inversion / est-ce que, an imperative's hyphenated pronoun, ne … pas
+   (round the auxiliary, before an infinitive), il y a, object pronouns / y / en
+   before the verb (before the infinitive after a modal), a short adverb between
+   auxiliary and participle, adjectives before the noun (BAGS), questions. And
+   the Builder's grammar decoy tile in French: the other gender of a pure
+   determiner (*une* for *un*, *ma* for *mon* — never *le/la*, pronouns too).
+5. **🧩 Artículos** (`game-articles.js`, game id `cases`): the article the
+   sentence needs — definite, indefinite, partitive, *à + le = au*, *de* after a
+   negation or a quantity — 1,163 items (def 950 · indef 89 · à 80 · partitive 33
+   · de 11), the right form computed by rule and checked against the sentence.
+   Gold decoy *à le* / *de le*; typed ranks; each answer says why, in Spanish.
+6. **🔢 Concordancia** (`game-agreement.js`, game id `plural`): 72 nouns'
+   plurals (-al → -aux, -eau → -eaux, *œil → yeux*…; never a form the deck
+   contradicts) and 207 adjectives in *Elle est · Ils sont · Elles sont* frames
+   (`frAdjForms`: -eux, -if, doubling, -er → -ère, the irregulars; a deck's
+   «femenino:» hint wins). Same ids as the German games, so the quests
+   (`c_plural`, `b_plural`), bonus unlocks, difficulty and miss types apply as
+   they are; titles in French.
+7. **Collections**: «🔢 plurals & agreements of N»; **Today** asks a noun's
+   plural as *les …* (`pathHasPlural` no longer German-only; accent slip =
+   near miss) with the -aux / -s rule on the answer.
+8. **Learning log**: a plural typed for the singular is logged as *plural*;
+   new type *agreement* (adjective); French labels (articles, accents, word
+   order); «Plurals I get wrong: … → les …» and «Adjective agreement I get
+   wrong»; «ARTICLES & GRAMMAR (right/total)».
+9. **No Hub** (D4): `hub-summary.js` stays German-only; nothing built.
+10. **A verb exercise in an old card's sentence** in French
+    (`verb-track.js` `vxSentenceBank` / `vxSentenceGap` / `vxSentenceFits`,
+    `vxfSentSubject`): elision and hyphen split (*J'___ un café.*), the
+    sentence's own subject decides the person (*je* / *il mange* share a form;
+    a noun subject keeps the card's person), the whole sentence typed back is
+    accepted (`vxGapTries`), and the sentence is what is said (`vxSayText`).
+    603 of 613 retired cards' sentences are reachable; the 10 left are
+    agreeing participles (*Elle est partie*) or a plural noun subject on an
+    *il* card — never asked with a wrong person. `sim-app --lang fr --mix 0.3`:
+    «verb cards in a sentence 158 (158 take their form)» (it was 0).
+11. **The bonus-round edge, both apps** (`path.js` `pathPlaceBonus`): a mark
+    that the session's last card crosses (a big course drill) now goes before
+    that card and its sheet; a one-question last card keeps the old rule.
+    **The sweep**, each decided (§11): `game-builder` decoy → French; the cloze's
+    case/verb second step, `czFormIndex`, the conjugation game's whole-form
+    rebuild, `germanPluralNoun`, the capital-letter slip, `CARD_MOVES`, the
+    freeze gift → German-only on purpose.
+
+**Tests.** New `tools/verb-track/t-french-parity.mjs` (27 checks, in
+`check-all` as `vt.t-french-parity`); `tools/audio/tests/test_say.mjs` §6
+flipped from «no tap-to-hear in French» to «French yes, Spanish never»
+(38/38); `tools/day/t-bonus.mjs` + 2 checks for the edge (13/13).
+French: `t-gamematrix` APP=fr 97 + 98 passed, 0 failed (every game × rank, twists, bonus, runs, rank-ups; Artículos and Concordancia reach 3★), `t-gamesweep` APP=fr 34 ✓ / 0
+failed, `t-sounds` APP=fr 39/39, `t-screens` APP=fr phone + desktop 0 issues,
+`t-quests` APP=fr passed, `sim-app --lang fr --mix 0.3` passed.
+`node tools/check-all.mjs`: 34 / 37 passed (one check more: `vt.t-french-parity`);
+the 3 reds are the baseline's, failing identically (`de.t-course` «saved: good
+job» ×2, `quests.t-quests` seed 3 set 5, `audio.tests` the German
+`runtime.tsv`, whose `--dry` list is byte-for-byte the baseline's). Baseline
+taken first on a clean checkout of this branch: 33 / 36, the same 3 reds.
+**German tests that moved:** none in result. Counts: `de.validate` 107,049 →
+107,090 and `fr.validate` 8,244 → 8,304 — its «each name declared once» check
+runs once per top-level name, and this session added 41 names to the scripts
+the German app loads (`grammar-fr.js` is loaded there, its new sections stay
+behind `GR_FR`) and 60 to the French app's. `vt.test-content` (26,473),
+`vt.test-content-fr` (47,881) and `vt.t-buttons` (193) draw at random: the
+clean baseline gives 26,394–26,472, 47,795–47,978 and 192–193 run to run.
+German game sweep and German `t-gamematrix` (plural, builder, cases, gender,
+truefalse, cloze) run on the baseline and on this tree side by side: 34 ✓ = 34 ✓,
+64 / 64 = 64 / 64. `t-bonus` gains its 2 checks for the edge (13 / 13). The
+only behaviour change in German is the approved one: a session whose last
+card is a big drill crossing a bonus mark now gets its round.
+
+**Voice.** `runtime.mjs` has a new source, `agree` (the Concordancia frames
+and *les …* plurals): 638 phrases, 11,589 characters, recorded (Chirp 3 HD
+Aoede); December now 22,799 of 900,000. 2 of 70 shards changed (3.8 MB for a
+phone that has the pack). `status.mjs --lang fr --strict`: 19,584 / 19,584.
+The verb sentences (item 10) are deck sentences, already recorded.
+
+**Left for later.** Nothing of the session's list. The Hub (D4) if the learner
+asks one day; A2/B1 French verb forms in the voice pack stay Session 3's.
+
+### Session 2 audit — 19 Dec 2026 · content, tracking, logs, drills, style, scale
+
+A second pass over Session 2 before Session 3 (asked: verify content and
+scalability, simulations and edge cases, style and crowding, logs, tracking,
+the drills and their integration). Every Artículos item (1,160), every
+Concordancia noun (72) and adjective (207, 585 frames), the gender clue of
+all 1,461 nouns and the 313 verb-in-sentence gaps were read or swept.
+
+**Bugs fixed.**
+- **Artículos offered a right answer as wrong** in two cases. A noun whose
+  plural is the same (*le bras, le concours, le prix*: 39 items such as
+  «J'ai mal ___ bras») was offered *les / des / aux*, which are also right.
+  Now `sameSgPl` drops the plural articles. A person noun written the same in
+  both genders (*le / la journaliste, juge, ministre, prof, baby-sitter*…)
+  was offered the other gender. Now `FR_EPICENE` (`grammar-fr.js`, about 60
+  people, -iste by rule) drops it, and that noun's ending rule is no longer
+  shown either. 1,163 → 1,160 items (indef 89 → 86: three were left with one
+  option).
+- **Artículos reasons that said something false.** The indefinite *des* read
+  «de + les»; it now reads «el plural de un / une…», and «de + les» stays
+  only after *en haut de, jouer de…*. The quantity note («el español no pone
+  nada») was shown on contractions (*joue du piano, viens du Mexique*); it is
+  now shown only after a verb of having, eating or wanting
+  (`ART_PART_BEFORE`), and «del / al» only after a word that takes *de / à*
+  (`ART_CONTR_BEFORE`).
+- **Concordancia's feminine-plural rule was wrong** for -al and -s/-x
+  adjectives: «normales: -al → -aux en masculino plural» and «heureuses: el
+  masculino plural no cambia». It is now always «the feminine + -s», with
+  «(el masculino plural es normaux)» where the masculine plural is the trap.
+- **A second accepted plural counted as wrong** (*les ciels* for *les
+  cieux*, *des idéals* for *idéaux*). It was even offered as a wrong option.
+  Now `FR_ALT_FORMS` + `frFormOk` accept it, typed, in the game and in Today,
+  and never offer it as an option.
+- **A false «Ojo, no como en español»**: *la femme au foyer = el ama de
+  casa*. *Ama* is feminine (it takes *el* like *agua*). `ES_EL_FEM` gains
+  *ama, alga, arpa*.
+- **A Concordancia adjective miss had no repair of its own**: Today asked the
+  word's meaning. Now a game miss of the agreement alone marks the word
+  (`ws.fx = "ag"`, the plural's `"pl"` twin in `applyGameCredit`). Its fix,
+  in a session and in the repair round, asks a frame («🔢 its agreement: you
+  missed it in a game · Elle est ___»), with no 💡 hint. The masculine
+  singular typed is a miss with a pointer; an accent slip is «almost»; the
+  whole frame typed back is right. Right clears the mark; any other miss of
+  the word asks the word again. Older app versions read `"ag"` as «ask the
+  word»: safe.
+- **Concordancia typed answers** now take the whole frame typed back («Elles
+  sont heureuses.»).
+- **Two German names in French examples** (*Jakob joue … du piano, Steffi
+  joue … au tennis*) → *Hugo, Chloé*. Re-recorded (2 clips, 60 characters).
+- The quest help «Collect genders or plurals» now says «…plurals or
+  agreements» in French.
+
+**Crowding trimmed.** An Artículos miss showed the gender rule after every
+mistake. Now it shows only when the pick had the other gender (*la* for *le
+nez* → «🇲🇽 Ojo… la nariz»); for *les*, *du* or *au* the reason alone says
+why. The *de* reason named both cases every time; now it names its own:
+negation (*pas de*) or quantity (*beaucoup de, un verre d'*).
+
+**Checked and right, nothing changed.** The 72 plurals and their decoys;
+all 207 adjectives' four forms; the frames (none odd); h-aspiré and *l'h*
+items; the gender rules' exceptions (*la plage, le musée, le lycée,
+l'incendie, le stade, le parapluie*) and the other 180 «Ojo» notes; the
+313 verb-sentence gaps (the pronoun before the gap or a noun subject
+always gives the right person; *Sa réponse m'___*, *___-vous*, *Je ne
+t'___ pas ___*); hint masks (Session 2's read).
+
+**Tracking.** A Concordancia miss flags (never demotes, like the German
+Plural Hunt). The `plural` / `agreement` kinds reach the repair, the
+learning log and the usage report; Artículos logs *article* misses (like
+the German 🧩 Cases, it flags nothing). Quests `b_plural` / `c_plural`
+count both games' answers; collections `S.games.collect.p`; no new state
+keys (`fx` takes a new value only). Played for real (both games ×2, random
+answers): the usage report, the learning log and `S.games.cases` give the
+same numbers (Concordancia 8 right / 12 wrong = plural 6 + agreement 6;
+Artículos 7 / 17 = article 17 = def 3/12 · indef 2/4 · à 2/8).
+
+**Style and scale.** Screenshots at phone size: the Artículos miss, the
+Concordancia miss, Today's agreement card and its miss. All are in the app's
+style, with nothing new on screen. Timings over all 3,684 words:
+`articleWords` 26 ms cold / 2 ms warm, `agreeWords` 10 ms,
+`collectionsSummaryHtml` 10 ms, `buildLearningReport` 17 ms, a Today
+session's start 44 ms; three times the decks: under 20 ms per call (the
+caches key by word).
+
+**Tests.** New `tools/verb-track/t-french-repair.mjs` (27 checks, in
+`check-all` as `vt.t-french-repair`): the agreement repair from a game miss
+through the repair round, the French plural repair, and the second plurals.
+`t-french-parity` 27 → 34 checks: a **content sweep** of every Artículos and
+Concordancia item (no wrong option that is also right, every item says why,
+the feminine-plural rule), *el ama*, the second plurals, and the *de*
+reason's case. A mutation (the invariable filter switched off) makes it fail
+on *le mois*. German `t-plural` 30/30 (the Today plural check is shared).
+`node tools/check-all.mjs`: 33 / 38. The three baseline reds again, failing
+identically (`de.t-course` «saved: good job» ×2, `quests.t-quests` seed 3
+set 5, `audio.tests` the German `runtime.tsv`, whose `--check` gives the same
++107 / −3 with and without this audit's changes). Two more reds, both
+explained. `vt.t-french-repair` failed 1 of 27 in the suite's run: the test
+picked an accented adjective but asked a frame without the accent. The test
+now pins the frame; 27/27 on three runs since. `day.t-trips`: «clock.install:
+Target page … has been closed» in one scenario, a different one each run
+(east, home2), and the same on the last pushed commit with this audit's
+changes set aside (wifi): the container's browser, not the app. Session 2
+passed it; run it again on the next session's baseline. Counts: `de.validate`
+107,090 → 107,094 and `fr.validate` 8,304 → 8,310, the «declared once» check
+for the new names (`FR_EPICENE`, `frEpicene`, `FR_ALT_FORMS`, `frFormOk`…).
+French: `t-gamematrix` APP=fr ONLY=cases,plural 25/25 (every rank, rank-ups to
+3★), `t-gamesweep` APP=fr 0 failed, `sim-app` fr passed, `t-quests-fr`
+passed, two-device sync (fr 25/25, de 126/126).
+
+**For the sessions ahead.** Session 3 (new words): `plan-fr/S03-decks-voice.md`
+§2b. New nouns and adjectives enter both games by rule. By hand: people with
+one form go into `FR_EPICENE`, second plurals into `FR_ALT_FORMS`, Spanish
+*el* feminines into `ES_EL_FEM`; irregular adjectives need their
+«femenino:» hint; French names in the examples; the parity sweep must pass;
+`runtime.mjs --lang fr` for the new frames. Session 12: `S12-closing.md`
+gains these checks over the final decks. Not done, on purpose: an Artículos
+miss doesn't flag the word for Today (the German 🧩 Cases doesn't either; the
+learning log has it). An agreement missed twice isn't «watched» for days, as
+a German plural is (`plw`): the repair is enough at this size. Both are
+easy to add if the logs show the same adjectives coming back.
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
@@ -598,6 +820,11 @@ change) → Session 2 fixes it for both apps (decided: §11).
   recording (18,946). Each content session records its own lessons.
 - 14 Dec 2026 (audit): 4 clips re-recorded for the two new f5.5 prompts (130
   characters; December 11,174); still 18,946 / 18,946.
+- 19 Dec 2026 (Session 2): 638 clips for 🔢 Concordancia (its frames and
+  *les …* plurals; 11,589 characters; December 22,799); 19,584 / 19,584.
+  Still to record: the A2 and B1 verb forms (runtime levels = a1) — Session 3.
+- 19 Dec 2026 (Session 2 audit): 2 example sentences re-recorded (*Hugo / Chloé*
+  for *Jakob / Steffi*; 60 characters; December 22,859); 19,584 / 19,584.
 
 ---
 
@@ -647,3 +874,60 @@ change) → Session 2 fixes it for both apps (decided: §11).
   learner's decision): in Session 2, `buildPathQueue` places a bonus
   round's mark before a last card that crosses it, in German too — the one
   approved change to the German app's behaviour (`S02-app-parity.md` item 11).
+- 19 Dec 2026 (Session 2) — **D4 confirmed: no Personal Hub for French yet**
+  (the learner: «Just the same logs … full parity minus the hub»). French keeps
+  its usage report and learning log; `hub-summary.js` stays German-only and is
+  not loaded in `fr/index.html`.
+- 19 Dec 2026 (Session 2) — The two French games reuse the German games' ids
+  (`cases` = 🧩 Artículos, `plural` = 🔢 Concordancia): their quests, bonus
+  unlocks, difficulty, stats (`S.games.cases`) and miss types carry over with
+  no new keys in the state. The German games are not registered in French and
+  the French ones not in German.
+- 19 Dec 2026 (Session 2) — The gender clue speaks of endings only where the
+  rule holds for the deck's nouns (exceptions listed by name); never for
+  people (*le / la camarade*, *-é / -ée*) or hyphenated compounds. The
+  Spanish-gender note is shown whenever *el / la* in the Spanish prompt
+  disagrees (*el agua* counted feminine).
+- 19 Dec 2026 (Session 2) — The French hint mask hides the answer, its stem
+  and a verb's forms after a subject, but never a Spanish word (accents,
+  -o/-os) or the gender label before «:».
+- 19 Dec 2026 (Session 2) — Concordancia asks an adjective only where its four
+  forms are sure (rule or table, and the deck's «femenino: / plural:» hint
+  agrees); invariable ones (*marron, chic, super*…) and -eur / -an / -c / -g
+  adjectives outside the table are left out rather than guessed.
+- 19 Dec 2026 (Session 2) — A verb exercise takes an old card's sentence only
+  with the person the sentence's subject says (the pronoun before the gap; a
+  noun subject → the card's own person); sentences whose participle agrees
+  (*Elle est partie*) are not asked — the form wouldn't match.
+- 19 Dec 2026 (Session 2) — The Builder's French grammar decoy is the other
+  gender of a pure determiner (un/une, mon/ma, ton/ta, son/sa) — never le/la,
+  which are pronouns too.
+- 19 Dec 2026 (Session 2) — **German-only on purpose** (each a German
+  grammar fact or the German learner's history, no French counterpart):
+  the cloze's second step (case / verb / adjective ending, `clozeFormStep`) and
+  its form index (`czFormIndex`: French cloze gaps match the card's own form);
+  the conjugation game's whole-form rebuild (`genForm`: German separable and
+  reflexive forms; a French cell already is the whole form); `germanPluralNoun`
+  (French has `frNounPlural`); the capital-letter soft slip (French nouns
+  aren't capitalised); `CARD_MOVES` and the 30 Nov freeze gift (the German
+  learner's data).
+- 19 Dec 2026 (Session 2) — The bonus-round edge fixed for both apps
+  (`pathPlaceBonus`): a last card that crosses a mark (a big course drill) takes
+  the round before it and its sheet; a one-question last card keeps the old
+  rule. German behaviour otherwise unchanged.
+- 19 Dec 2026 (Session 2 audit) — **A wrong option is never also right.**
+  Artículos drops the plural articles for a noun whose plural is the same
+  (*le bras*), and the other gender for a person noun written the same in
+  both (`FR_EPICENE`). Concordancia never offers an accepted second plural
+  (`FR_ALT_FORMS`: *ciels, idéals, finaux*) and takes it typed.
+  `t-french-parity`'s sweep enforces this on every item.
+- 19 Dec 2026 (Session 2 audit) — **A Concordancia agreement miss is repaired
+  as an agreement** (`ws.fx = "ag"`): Today's fix asks a frame, like the
+  plural's `"pl"`; no multi-day watch (the plural's `plw`) for now.
+- 19 Dec 2026 (Session 2 audit) — **Reasons name only what applies**: the
+  gender rule on an Artículos miss only when the pick had the other gender;
+  the *de* reason only its own case (negation or quantity); «del / al» and
+  the quantity note only after the words that call for them.
+- 19 Dec 2026 (Session 2 audit) — French examples use French names (*Jakob,
+  Steffi* → *Hugo, Chloé*); the deck's words and order are unchanged
+  (append-only holds: only two example texts changed).

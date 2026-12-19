@@ -1460,10 +1460,15 @@ function applyGameCredit(ctx) {
     // Only its plural missed: the repair asks the plural — unless the word
     // already waits for a repair of its own (that one comes first). Any
     // other miss: the repair asks the word again.
-    const pluralOnly = (ctx.missKinds || {})[wordKey(w)] === "plural";
+    // (French: only an adjective's agreement missed, 🔢 Concordancia — its
+    // repair asks the agreement: "ag", mode-path.js)
+    const kindOf = (ctx.missKinds || {})[wordKey(w)];
+    const pluralOnly = kindOf === "plural", agreeOnly = kindOf === "agreement";
     const fixing = !!(ws.fl || ws.rp || ws.lrn);
     const r = srsReview(ws, false, "recognition");
-    if (pluralOnly && (!fixing || ws.fx === "pl")) ws.fx = "pl"; else delete ws.fx;
+    if (pluralOnly && (!fixing || ws.fx === "pl")) ws.fx = "pl";
+    else if (agreeOnly && (!fixing || ws.fx === "ag")) ws.fx = "ag";
+    else delete ws.fx;
     if (pluralOnly) pluralMissed(ws);
     r._w = w;
     if (r.events.includes("flagged")) out.flagged++;

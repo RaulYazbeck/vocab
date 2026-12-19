@@ -550,8 +550,9 @@ qt({ id: "b_rescue", slot: "B", fam: "rescue", icon: "🛟", w: 1.5, ok: c => c.
 qt({ id: "b_gender", slot: "B", fam: "collect", icon: "🎨", w: 1.2, ok: c => c.pos.noun >= 20 && c.games.includes("gender"), target: () => 5,
   title: q => `Collect ${q.target} new nouns for your gender collection`, sub: () => "3 right genders on different days collects a noun — in the game or typed in Today",
   prog: m => m.gCollected, go: "game:gender" });
-qt({ id: "b_plural", slot: "B", fam: "collect", icon: "🔢", w: 1, ok: c => c.de && c.games.includes("plural"), target: () => 5,
-  title: q => `Collect ${q.target} new plurals`, sub: () => "3 right answers on different days collects a plural", prog: m => m.pCollected, go: "game:plural" });
+// (French: 🔢 Concordancia — plurals and adjective agreement, game-agreement.js)
+qt({ id: "b_plural", slot: "B", fam: "collect", icon: "🔢", w: 1, ok: c => (c.de || IS_FRENCH_APP) && c.games.includes("plural"), target: () => 5,
+  title: q => IS_FRENCH_APP ? `Collect ${q.target} new plurals or agreements` : `Collect ${q.target} new plurals`, sub: () => IS_FRENCH_APP ? "3 right answers on different days collects a word in 🔢 Concordancia" : "3 right answers on different days collects a plural", prog: m => m.pCollected, go: "game:plural" });
 qt({ id: "b_hard", slot: "B", fam: "hard", icon: "🪨", w: 1.5, ok: c => c.struggling >= 5, target: c => Math.min(10, c.struggling),
   title: q => `The hard ones: ${q.target} right from your struggling list`, prog: m => m.hard, go: "focus:hard" });
 qt({ id: "b_sweep", slot: "B", fam: "deck", icon: "🧽", w: 1.2, ok: c => Object.values(c.dueByDeck).some(n => n >= 5 && n <= 20),
@@ -622,7 +623,7 @@ qt({ id: "c_twist", slot: "C", fam: "twist", icon: "🌀", w: 1.2, ok: c => c.ga
 qt({ id: "c_gold", slot: "C", fam: "gold", icon: "🌟", w: 1, target: () => 3,
   title: q => `Hit ${q.target} golden words`, sub: () => "they shimmer — in sessions and in games", prog: m => m.gold, go: "hub" });
 qt({ id: "c_plural", slot: "C", fam: "plural", icon: "🔢", w: 1.2, ok: c => gameOk(c, "plural"), target: () => 12,
-  title: q => `${q.target} plurals right`, prog: m => m.plural, go: "game:plural" });
+  title: q => IS_FRENCH_APP ? `${q.target} plurals or agreements right` : `${q.target} plurals right`, prog: m => m.plural, go: "game:plural" });
 qt({ id: "c_scramble", slot: "C", fam: "spelling", icon: "🔤", w: 1, spell: true, ok: c => gameOk(c, "scramble"), target: () => 8,
   title: q => `Scramble ${q.target} words without hints`, prog: m => m.scrambleNoHint, go: "game:scramble" });
 qt({ id: "c_typerush", slot: "C", fam: "typing", icon: "⌨️", w: 1.2, spell: true, ok: c => gameOk(c, "typerush"), target: c => c.G >= 50 ? 20 : 10,
@@ -1868,7 +1869,8 @@ const QUEST_FAM_HOW = {
   comeback: "Get right the words you missed yesterday.",
   crown: "Bring every word of the deck to 🌳 Known.",
   rescue: "Bring back words that slipped below their best stage.",
-  collect: "Collect genders or plurals in their game — genders also by typing nouns with their article in Today.",
+  get collect() { return IS_FRENCH_APP ? "Collect genders, plurals or agreements in their game — genders also by typing nouns with their article in Today."
+    : "Collect genders or plurals in their game — genders also by typing nouns with their article in Today."; },
   hard: "Practise the words you struggle with most.",
   anki: "Do your Anki cards owed today.",
   games: "Right answers in any game count (🎮 Games).",

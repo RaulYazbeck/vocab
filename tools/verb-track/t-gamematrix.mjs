@@ -110,9 +110,24 @@ await page.evaluate(() => {
         const w = window._byPrompt(q) || window._byForm(q) || (heard && window._byForm(heard));
         if (w) right = b => optText(b) === gameForm(w) || optText(b) === gamePrompt(w);
         if (st.querySelector("#bz-say")) notes.spoken = true;
+      } else if (id === "plural" && IS_FRENCH_APP) {
+        // 🔢 Concordancia: a noun → «les …»; an adjective → the form its frame needs
+        const sub = window._text(st.querySelector(".g-q-sub"));
+        const w = window._pool.find(x => { const it = pluralItem(x); return it && it.np.full === q; });
+        if (w) right = b => optText(b) === "les " + pluralItem(w).pl;
+        else {
+          const a = window._pool.find(x => { const it = frAgreeItem(x); return it && sub === `${it.F.ms} = ${gamePrompt(x)}`; });
+          const slot = /^Elle est/.test(q) ? "fs" : /^Ils sont/.test(q) ? "mp" : "fp";
+          if (a) right = b => optText(b) === frAgreeItem(a).F[slot];
+        }
       } else if (id === "plural") {
         const w = window._pool.find(x => { const it = pluralItem(x); return it && it.np.full === q; });
         if (w) right = b => optText(b) === "die " + pluralItem(w).pl;
+      } else if (id === "cases" && IS_FRENCH_APP) {
+        // 🧩 Artículos: the sentence's own article
+        const tr = window._text(st.querySelector(".cz-trans")), noun = window._text(st.querySelector(".cs-noun"));
+        const w = window._pool.find(x => { const it = articleItem(x); return it && it.ex.en === tr && noun.endsWith("= " + gamePrompt(x)); });
+        if (w) right = b => optText(b) === articleItem(w).answer;
       }
       if (opts.length >= 5) notes.manyOptions = true;
       pick(opts, right).click(); return "option";
@@ -369,7 +384,8 @@ if (PARTS.includes("runs") && !ONLY.length) {
 // ── rankup: a perfect round at your top rank ranks the game up ──
 if (PARTS.includes("rankup")) {
   console.log("── rankup");
-  for (const id of ["blitz", "gender", "truefalse", "rain", "match"].filter(x => gameIds.some(g => g.id === x))) {
+  // (the French app: its 🧩 Artículos and 🔢 Concordancia too — Session 2 of PLAN-FR)
+  for (const id of ["blitz", "gender", "truefalse", "rain", "match", ...(APP === "fr" ? ["cases", "plural"] : [])].filter(x => gameIds.some(g => g.id === x))) {
     await setup(0, true);
     await page.evaluate(id => { S.games.rank[id] = 1; S.games.rankStars[id] = [3, 0, 0, 0, 0]; }, id);
     const s = await startFromMenu(id, 1);

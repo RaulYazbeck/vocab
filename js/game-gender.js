@@ -108,8 +108,8 @@ registerGame({
         ctx.say(`It's ${np.full}`);
         speak(np.full);
         // Why: an ending rule when there is one (-ung → die, -chen → das…).
-        const rule = typeof genderRuleHtml === "function" ? genderRuleHtml(np.noun, np.answer) : "";
-        ctx.teach(`<div class="g-teach-main"><span${sayTapAttrs(np.full)}>${colorArticleHtml(np.full)}</span> = ${escapeHtml(gamePrompt(cur))}</div>${rule ? `<div class="g-teach-rule">${rule}</div>` : `<div class="g-teach-sub">No ending rule here — picture it in its colour.</div>`}`, "bad");
+        const rule = typeof genderRuleHtml === "function" ? genderRuleHtml(np.noun, np.answer, cur) : "";
+        ctx.teach(`<div class="g-teach-main"><span${sayTapAttrs(np.full)}>${colorArticleHtml(np.full)}</span> = ${escapeHtml(gamePrompt(cur))}</div>${rule ? `<div class="g-teach-rule">${rule}</div>` : `<div class="g-teach-sub">${IS_FRENCH_APP ? "Sin regla de terminación — imagínalo en su color." : "No ending rule here — picture it in its colour."}</div>`}`, "bad");
         ctx.waitContinue(sudden ? end : next, sudden ? "See results" : "Continue");
       }
       ctx.setScore(score); ctx.setCombo(combo);

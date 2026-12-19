@@ -19,17 +19,19 @@
 //     by type), so the usage report shows them too.
 
 const LEARN_HIST = 6;
+const _LL_FR = typeof WORD_KEY !== "undefined" && WORD_KEY === "fr";
 const MISTAKE_LABEL = {
-  gender: "wrong gender / article", article: "article missing or extra", plural: "plural",
-  case: "case (den/dem/des…)", spelling: "spelling", umlaut: "ä/ö/ü/ß or accents",
-  order: "word order / separable prefix", person: "verb: wrong person", tense: "verb: wrong tense",
+  gender: "wrong gender / article", article: _LL_FR ? "article (le/la/l', du/de la, au/du, de after a negation)" : "article missing or extra", plural: "plural",
+  case: _LL_FR ? "wrong form for the sentence" : "case (den/dem/des…)", spelling: "spelling", umlaut: _LL_FR ? "accents (é/è/ê/à/ç…)" : "ä/ö/ü/ß or accents",
+  order: _LL_FR ? "word order" : "word order / separable prefix", person: "verb: wrong person", tense: "verb: wrong tense",
   aux: typeof WORD_KEY !== "undefined" && WORD_KEY === "fr" ? "verb: avoir/être" : "verb: haben/sein", participle: "verb: past participle", verbform: "verb: other wrong form",
   agree: "verb: participle agreement (-e / -s)",
+  agreement: "adjective agreement (feminine / plural)",
   confused: "mixed up with another word", meaning: "didn't know the word", blank: "no answer / don't know",
   listening: "misheard (listening)", recognition: "picked the wrong meaning", context: "wrong word for the sentence",
   grammar: "grammar course: broke a rule (see the course section)",
 };
-const SOFT_LABEL = { umlaut: "typed without ä/ö/ü/ß (accepted)", capital: "noun typed in lower case (accepted)" };
+const SOFT_LABEL = { umlaut: _LL_FR ? "typed without accents (accepted)" : "typed without ä/ö/ü/ß (accepted)", capital: "noun typed in lower case (accepted)" };
 const LEARN_ARTICLES_DE = ["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines"];
 const LEARN_ARTICLES_FR = ["le", "la", "les", "l", "un", "une", "des"];
 
@@ -86,7 +88,9 @@ function classifyMistake(given, expected, w, opts = {}) {
   if (np && np.noun) {
     const noun = normalize(np.noun), arts = IS_FRENCH_APP ? LEARN_ARTICLES_FR : LEARN_ARTICLES_DE;
     const tail = gt[gt.length - 1];
-    const pl = !IS_FRENCH_APP && typeof germanPluralNoun === "function" ? normalize(germanPluralNoun(w) || "") : "";
+    const pl = IS_FRENCH_APP
+      ? (typeof frNounPlural === "function" && !/[\s-]/.test(np.noun) ? normalize(frNounPlural(np.noun) || "") : "")
+      : typeof germanPluralNoun === "function" ? normalize(germanPluralNoun(w) || "") : "";
     if (pl && tail === pl && pl !== noun) return "plural";
     if (tail === noun || _close(tail, noun) && gt.length > 1) {
       const art = gt.slice(0, -1).join(" ");
@@ -304,14 +308,14 @@ function buildLearningReport() {
   const topTypes = Object.entries(typeRecent).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => MISTAKE_LABEL[t] || t);
   if (topTypes.length) focus.push(`Most common mistakes lately: ${topTypes.join(", ")}.`);
   const csF = Object.entries((S.games && S.games.cases) || {}).filter(([, a]) => a && a[1] >= 5).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
-  if (csF.length) { const [k, a] = csF[0]; focus.push(`Weakest case: ${(typeof GRAMMAR_LABEL !== "undefined" && GRAMMAR_LABEL[k]) || k} (${Math.round(a[0] / a[1] * 100)}% right).`); }
+  if (csF.length) { const [k, a] = csF[0]; focus.push(`${IS_FRENCH_APP ? "Weakest article type" : "Weakest case"}: ${(typeof GRAMMAR_LABEL !== "undefined" && GRAMMAR_LABEL[k]) || k} (${Math.round(a[0] / a[1] * 100)}% right).`); }
   const tF = {}; Object.values(S.learn.verbs).forEach(v => Object.entries(v.t || {}).forEach(([t, a]) => { const r = tF[t] || (tF[t] = [0, 0]); r[0] += a[0]; r[1] += a[1]; }));
   const tW = Object.entries(tF).filter(([, a]) => a[0] + a[1] >= 5).sort((a, b) => a[1][0] / (a[1][0] + a[1][1]) - b[1][0] / (b[1][0] + b[1][1]));
   if (tW.length) { const [t, a] = tW[0]; focus.push(`Weakest tense: ${IS_FRENCH_APP ? (typeof VX_TENSE_LABEL !== "undefined" && VX_TENSE_LABEL[t]) || t : typeof TENSE_BY_ID !== "undefined" && TENSE_BY_ID[t] ? TENSE_BY_ID[t].name : t} (${Math.round(a[0] / (a[0] + a[1]) * 100)}% right).`); }
   const auxN = Object.values(S.learn.verbs).reduce((n, v) => n + ((v.mx || {}).aux || 0), 0);
   if (auxN >= 3) focus.push(IS_FRENCH_APP ? `Passé composé with avoir vs être: ${auxN} mistakes.` : `Perfekt with haben vs sein: ${auxN} mistakes.`);
   const softU = softAll.umlaut || 0;
-  if (softU >= 5) focus.push(`I often leave out ä/ö/ü/ß (${softU}× on answers the app still accepted).`);
+  if (softU >= 5) focus.push(`I often leave out ${IS_FRENCH_APP ? "accents" : "ä/ö/ü/ß"} (${softU}× on answers the app still accepted).`);
   const worst = words.filter(x => _wscore(x.ws) > 1).sort((a, b) => _wscore(b.ws) - _wscore(a.ws)).slice(0, 12).map(x => form(x.w));
   if (worst.length) focus.push(`Hardest words right now: ${worst.join(", ")}.`);
   if (focus.length) { L(``, `## FOCUS FOR MY NEXT EXERCISES`); focus.forEach(f => L(`- ${f}`)); }
@@ -345,7 +349,7 @@ function buildLearningReport() {
   if (!sp.length) L("None recorded yet.");
   sp.sort((a, b) => _wscore(b.ws) - _wscore(a.ws)).forEach(x => {
     const m = x.ws.mx || {}, s = x.ws.sf || {};
-    const bits = [m.spelling && `spelling ${m.spelling}×`, m.umlaut && `accents ${m.umlaut}×`, x.ws.near && `almost-right ${x.ws.near}×`, m.order && `word order ${m.order}×`, s.umlaut && `no ä/ö/ü/ß ${s.umlaut}×`, s.capital && `lower-case ${s.capital}×`].filter(Boolean);
+    const bits = [m.spelling && `spelling ${m.spelling}×`, m.umlaut && `accents ${m.umlaut}×`, x.ws.near && `almost-right ${x.ws.near}×`, m.order && `word order ${m.order}×`, s.umlaut && `no ${IS_FRENCH_APP ? "accents" : "ä/ö/ü/ß"} ${s.umlaut}×`, s.capital && `lower-case ${s.capital}×`].filter(Boolean);
     L(`${form(x.w)} (${x.w.en}) · ${bits.join(", ")}${wrote(x.ws, ["spelling", "order", "umlaut"]) ? " · " + wrote(x.ws, ["spelling", "order", "umlaut"]) : ""}`);
   });
 
@@ -395,14 +399,17 @@ function buildLearningReport() {
   const cs = (S.games && S.games.cases) || {};
   const csl = Object.entries(cs).filter(([, a]) => a && a[1]);
   if (csl.length) {
-    L(``, `## CASES & GRAMMAR (right/total)`);
+    L(``, IS_FRENCH_APP ? `## ARTICLES & GRAMMAR (right/total)` : `## CASES & GRAMMAR (right/total)`);
     const lab = typeof GRAMMAR_LABEL !== "undefined" ? GRAMMAR_LABEL : {};
     L(csl.map(([k, a]) => `${lab[k] || k} ${a[0]}/${a[1]} (${Math.round(a[0] / a[1] * 100)}%)`).join(" · "));
   }
   const caseW = words.filter(x => (x.ws.mx || {}).case);
   if (caseW.length) L(`Words I put in the wrong case: ` + caseW.map(x => `${form(x.w)} (${wrote(x.ws, ["case"]) || "—"})`).join(" · "));
   const plW = words.filter(x => (x.ws.mx || {}).plural);
-  if (plW.length) L(`Plurals I get wrong: ` + plW.map(x => `${form(x.w)} → die ${x.w.pl || "?"} (${x.ws.mx.plural}×)`).join(" · "));
+  const plOf = w => { if (!IS_FRENCH_APP) return `die ${w.pl || "?"}`; const it = typeof pluralItem === "function" ? pluralItem(w) : null; return `les ${it ? it.pl : w.pl || "?"}`; };
+  if (plW.length) L(`Plurals I get wrong: ` + plW.map(x => `${form(x.w)} → ${plOf(x.w)} (${x.ws.mx.plural}×)`).join(" · "));
+  const agW = words.filter(x => (x.ws.mx || {}).agreement);
+  if (agW.length) L(`Adjective agreement I get wrong (word · what I wrote): ` + agW.map(x => `${form(x.w)} (${wrote(x.ws, ["agreement"]) || "—"}, ${x.ws.mx.agreement}×)`).join(" · "));
 
   // Struggling words
   L(``, `## WORDS I STRUGGLE WITH (word · meaning · stage · right/wrong · mistake types · last wrong answers)`);

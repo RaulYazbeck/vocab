@@ -1178,9 +1178,11 @@ let _vxSent = null;
 function vxSentenceBank() {
   if (_vxSent) return _vxSent;
   const m = new Map();
-  if (!VX_FR) vxRetireMap().forEach((c, key) => {
+  // (French: the sentence is in e.fr, its Spanish in e.en — the key stays "de")
+  vxRetireMap().forEach((c, key) => {
     const di = key.lastIndexOf("_"), d = typeof getDeck === "function" ? getDeck(key.slice(0, di)) : null;
-    const w = d && d.words[+key.slice(di + 1)], e = w && (w.examples || []).find(x => x && x.de);
+    const w = d && d.words[+key.slice(di + 1)], e0 = w && (w.examples || []).find(x => x && x[VX_FR ? "fr" : "de"]);
+    const e = e0 && (VX_FR ? { de: e0.fr, en: e0.en } : e0);
     if (!e) return;
     const k = c.inf + "|" + (VX_KIND_TENSE[c.t] || c.t);
     if (!m.has(k)) m.set(k, []);
@@ -1193,9 +1195,12 @@ function vxSentenceBank() {
 // in Berlin ___.»), or null when the form isn't in it word for word (another
 // person, another tense) — a sentence is only ever asked with its own form.
 function vxSentenceGap(de, ans) {
-  const want = String(ans || "").toLowerCase().split(/\s+/).filter(Boolean);
+  // French: an apostrophe ends a word (J'ai → J' + ai, m'appelle → m' + appelle)
+  // and a hyphen too (lève-toi), so «ai bu» gaps «J'___ un café.»
+  const WORD = VX_FR ? /([\p{L}\p{N}]+)/u : /([\p{L}\p{N}’'-]+)/u;
+  const want = VX_FR ? (String(ans || "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []) : String(ans || "").toLowerCase().split(/\s+/).filter(Boolean);
   if (!want.length) return null;
-  const parts = String(de).split(/([\p{L}\p{N}’'-]+)/u); // words at odd indexes
+  const parts = String(de).split(WORD); // words at odd indexes
   const hit = [];
   let j = 0;
   for (let i = 1; i < parts.length && j < want.length; i += 2) if (parts[i].toLowerCase() === want[j]) { hit.push(i); j++; }
@@ -1203,7 +1208,7 @@ function vxSentenceGap(de, ans) {
   // (the form's first word is the first time it's in the sentence: «Ich habe gehabt» never gaps a later «habe»)
   const out = parts.slice();
   hit.forEach(i => { out[i] = "\u0000"; });
-  const q = out.join("").replace(/\u0000(\s*\u0000)*/g, "___");
+  const q = out.join("").replace(VX_FR ? /\u0000([\s’'-]*\u0000)*/g : /\u0000(\s*\u0000)*/g, "___");
   const gaps = (q.match(/___/g) || []).length;
   return gaps >= 1 && gaps <= 2 ? q : null;
 }
@@ -1217,15 +1222,33 @@ function vxSentPersons(ex) {
   else if (ex.cell) ps = vxCellPersons(ex.x, ex.tense);
   else {
     const k = String(ex.item || "").split(":")[0];
-    ps = k === "sc" ? ["du", "er"] : /^im/.test(ex.kind) || vxItVerb(ex.x) ? [] : PERSONS;
+    ps = VX_FR ? (ex.kind === "ip" || vxItVerb(ex.x) ? [] : VX_PERSONS)
+      : k === "sc" ? ["du", "er"] : /^im/.test(ex.kind) || vxItVerb(ex.x) ? [] : PERSONS;
   }
   return [ex.p, ...ps.filter(p => p !== ex.p)];
+}
+// French: whose sentence is it? The subject pronoun right before the
+// first gap (ne / n', object pronouns, y and en may sit between):
+// «Je ne le vois pas» → je, «Elle s'appelle» → il. No pronoun there (a noun
+// subject, an inversion «Que buvez-vous ?») → the card's own person.
+const VXF_SUBJ = { je: "je", j: "je", tu: "tu", il: "il", elle: "il", on: "il", nous: "nous", vous: "vous", ils: "ils", elles: "ils" };
+const VXF_SUBJ_SKIP = new Set(["ne", "n", "me", "m", "te", "t", "se", "s", "le", "la", "l", "les", "lui", "leur", "y", "en", "nous", "vous"]);
+function vxfSentSubject(own, q) {
+  const toks = String(q).split("___")[0].toLowerCase().match(/[\p{L}]+/gu) || [];
+  const chain = [];
+  let i = toks.length - 1;
+  for (; i >= 0 && chain.length < 4 && VXF_SUBJ_SKIP.has(toks[i]); i--) chain.unshift(toks[i]);
+  if (i >= 0 && VXF_SUBJ[toks[i]] && toks[i] !== "nous" && toks[i] !== "vous") return VXF_SUBJ[toks[i]];
+  // nous / vous are subject and object both: the first of the chain is
+  // the subject («Nous nous levons», «Vous ne mangez pas»)
+  const nv = chain.find(t => t === "nous" || t === "vous");
+  return nv ? VXF_SUBJ[nv] : own;
 }
 // The old cards' sentences this exercise can be asked in: [{ key, de, en,
 // p, form, q }] — for each sentence the first person (the exercise's own
 // first) whose form is in it word for word.
 function vxSentenceFits(ex) {
-  if (VX_FR || !ex || !ex.form || !ex.x) return [];
+  if (!ex || !ex.form || !ex.x) return [];
   const list = vxSentenceBank().get(ex.x.inf + "|" + ex.tense) || [];
   if (!list.length) return [];
   const ps = vxSentPersons(ex), forms = {};
@@ -1235,6 +1258,15 @@ function vxSentenceFits(ex) {
     : (p + "|" + m) in forms ? forms[p + "|" + m] : (forms[p + "|" + m] = vxForm(ex.x, ex.kind, p, { modal: m }) || null);
   const out = [];
   list.forEach(s => {
+    if (VX_FR) {
+      // French: one form fits several persons (je / il mange), so a person
+      // only takes the sentence when the sentence's subject is theirs.
+      for (const p of ps) {
+        const f = formOf(p, ""), q = f && vxSentenceGap(s.de, f.ans);
+        if (q && vxfSentSubject(s.p, q) === p) { out.push({ key: s.key, de: s.de, en: s.en, p, modal: "", form: f, q }); return; }
+      }
+      return;
+    }
     for (const m of modals) {
       const p = ps.find(p => { const f = formOf(p, m); return f && vxSentenceGap(s.de, f.ans); });
       if (p) { const f = formOf(p, m); out.push({ key: s.key, de: s.de, en: s.en, p, modal: m, form: f, q: vxSentenceGap(s.de, f.ans) }); return; }
@@ -1247,7 +1279,7 @@ function vxSentenceFits(ex) {
 // ex.sent = { q, de, en, key }; ex.q = the gapped sentence (vxGrade also
 // takes the whole sentence typed back, vxGapTries). force: always (tests).
 function vxWithSentence(ex, force = false) {
-  if (VX_FR || !ex || !ex.form || ex.sent || ex.q || !ex.x) return ex;
+  if (!ex || !ex.form || ex.sent || ex.q || !ex.x) return ex;
   if (!force && Math.random() >= VX_SENT_SHARE) return ex;
   const fits = vxSentenceFits(ex);
   if (!fits.length) return ex;
@@ -1295,6 +1327,8 @@ function vxGradeTries(val, imp = false) {
 // what was asked is what sits in the gap — the words of the prompt around
 // it are taken off. → more tries for the graders (never fewer).
 function vxGapTries(val, q) {
+  // French: «J'___ un café.» typed back as «J'ai bu un café» — j' is a word of its own
+  if (VX_FR) { const el = t => String(t || "").replace(/([’'])/g, "$1 "); q = el(q); val = el(val); }
   const tpl = String(q || "").replace(/\*\*/g, "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
   const parts = tpl.split("___");
   if (parts.length < 2 || parts.length > 3) return [];
