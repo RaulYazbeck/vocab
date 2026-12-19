@@ -598,4 +598,249 @@ function frVerbBank() {
   return _frBank;
 }
 
+// ── 4. GENDER CLUES (the "why" after a le / la miss) ──
+// Session 2 of PLAN-FR: the French twin of grammar-de.js genderRuleHtml,
+// in Spanish. Endings that predict the gender, with their common
+// exceptions, and — the Spanish speaker's own trap — a note when the
+// Spanish word has the other gender (el lait? no: la leche → le lait).
+// Used by 🎨 Le · La, True/False, the cloze's article trap and the
+// Path's miss card. Returns "" when there is nothing to say.
+const FR_GENDER_RULES = [
+  [/(tion|sion)$/, "f"], [/(ance|ence)$/, "f"], [/(ette)$/, "f"], [/(esse)$/, "f"], [/(ure)$/, "f"],
+  [/(té)$/, "f"], [/(ée)$/, "f"], [/(ie)$/, "f"], [/(ade)$/, "f"],
+  [/(isme)$/, "m"], [/(ment)$/, "m"], [/(age)$/, "m"], [/(eau)$/, "m"], [/(oir)$/, "m"], [/(ier)$/, "m"], [/(eil|ail)$/, "m"],
+];
+// The exceptions every learner meets (the noun, lower case, its gender).
+const FR_GENDER_EXC = {
+  plage: "f", page: "f", image: "f", cage: "f", nage: "f", rage: "f", eau: "f", peau: "f",
+  été: "m", côté: "m", comité: "m", pâté: "m", traité: "m", député: "m",
+  génie: "m", incendie: "m", parapluie: "m", foie: "m", sosie: "m",
+  musée: "m", lycée: "m", trophée: "m", silence: "m", squelette: "m", stade: "m", grade: "m",
+  jument: "f",
+};
+const FR_GENDER_ES = { m: "masculino", f: "femenino" };
+const FR_GENDER_ES_PL = { m: "masculinos", f: "femeninos" };
+// Spanish nouns with "el" that are feminine (stressed a-): el agua, el alma…
+const ES_EL_FEM = /^(agua|alma|águila|aguila|hambre|arma|aula|hacha|área|area|ala|ancla|hada|asma|alba|haba)$/i;
+function frSpanishGender(w) {
+  const m = String((w && w.en) || "").trim().match(/^(el|la)\s+([\p{L}-]+)/iu);
+  if (!m || /\//.test(String(w.en).split(/[(,;]/)[0])) return null;
+  const art = m[1].toLowerCase();
+  return { g: art === "la" || ES_EL_FEM.test(m[2]) ? "f" : "m", text: m[0] };
+}
+function frGenderRuleHtml(noun, answer, w) {
+  if (!GR_FR) return "";
+  const g = { le: "m", la: "f", "un": "m", une: "f" }[String(answer || "").toLowerCase()];
+  if (!g) return "";
+  // (a noun of several words: its head — «l'ordre du jour» → ordre)
+  const head = String(noun || "").toLowerCase().trim().split(/\s+/)[0].replace(/^l['’]/, "");
+  const full = `${g === "m" ? (frElides(head) ? "l'" : "le ") : (frElides(head) ? "l'" : "la ")}${head}`;
+  const out = [];
+  const exc = FR_GENDER_EXC[head];
+  // (no ending rule for a compound — «le porte-monnaie» — nor for a person,
+  // whose gender is the person's: «l'invité», «le député», «le camarade»)
+  const esHead = String((w && w.en) || "").toLowerCase().replace(/^(el|la|los|las)\s+/, "").split(/[\s(,;/]/)[0];
+  const person = /(ado|ido|ito)$/.test(esHead) && /(é|ée)$/.test(head) || /^(camarade|collègue|élève|enfant|artiste|touriste|secrétaire|journaliste|guide)$/.test(head);
+  if (!head.includes("-") && !person) for (const [re, rg] of FR_GENDER_RULES) {
+    const m = head.match(re);
+    if (!m || head.length <= m[1].length + 1) continue;
+    const end = m[1];
+    if (rg === g && !exc) out.push(`📏 Los sustantivos en <strong>-${escapeHtml(end)}</strong> casi siempre son ${FR_GENDER_ES_PL[rg]}.`);
+    else out.push(`⚠️ Excepción: casi todos los sustantivos en <strong>-${escapeHtml(end)}</strong> son ${FR_GENDER_ES_PL[rg]}; <strong>${escapeHtml(full)}</strong> es ${FR_GENDER_ES[g]}.`);
+    break;
+  }
+  const es = frSpanishGender(w);
+  if (es && es.g !== g) out.push(`🇲🇽 Ojo, no como en español: <i>${escapeHtml(es.text)}</i> es ${FR_GENDER_ES[es.g]}, pero en francés es ${FR_GENDER_ES[g]}.`);
+  return out.join(" ");
+}
+// The Path's miss card: the article typed has the other gender
+// («la lait» for le lait) — the clue under the answer. "" otherwise.
+function frGenderMissHtml(w, typed) {
+  if (!GR_FR || !w || typeof nounParts !== "function") return "";
+  const np = nounParts(w);
+  if (!np) return "";
+  const t = String(typed || "").trim().toLowerCase().replace(/’/g, "'");
+  const m = t.match(/^(le|la|un|une)\s+(.+)$/);
+  if (!m || normalize(m[2]) !== normalize(np.noun)) return "";
+  const gotG = { le: "m", un: "m", la: "f", une: "f" }[m[1]], wantG = np.answer === "le" ? "m" : "f";
+  if (gotG === wantG) return "";
+  return frGenderRuleHtml(np.noun, np.answer, w);
+}
+
+// ── 5. WORD ORDER (the "why" after a 🧱 Sentence Builder miss) ──
+// The French twin of grammar-de.js wordOrderRuleHtml, in Spanish: the
+// one rule the sentence shows, the Spanish speaker's way in — what
+// French does that Spanish doesn't (the subject never dropped, ne … pas
+// around the verb, the pronoun before it, y / en, the adjective after
+// the noun but for a few, inversion with a hyphen).
+const FR_WO_SUBJ = /^(je|j|tu|il|elle|on|nous|vous|ils|elles|ce|c|ça)$/;
+const FR_WO_OBJ = /^(me|m|te|t|se|s|le|la|l|les|lui|leur|nous|vous|y|en)$/;
+const FR_WO_BAGS = /^(beau|bel|belle|beaux|belles|bon|bonne|bons|bonnes|grand|grande|grands|grandes|petit|petite|petits|petites|jeune|jeunes|vieux|vieil|vieille|vieilles|nouveau|nouvel|nouvelle|nouveaux|nouvelles|joli|jolie|jolis|jolies|mauvais|mauvaise|mauvaises|gros|grosse|grosses)$/;
+const FR_WO_AUX = /^(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont|avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient)$/;
+const FR_WO_ADV = /^(déjà|bien|mal|souvent|toujours|beaucoup|trop|encore|vraiment|jamais|rien|tout|assez|peu)$/;
+function frWordOrderRuleHtml(sentence) {
+  if (!GR_FR) return "";
+  // («s'il vous plaît» is a set phrase: its pronoun teaches nothing here)
+  const raw = String(sentence || "").replace(/s['’]il (vous|te) plaît/gi, "");
+  // (words with their elision split: «l'ai» → l, ai; hyphens kept apart for the imperative and the inversion)
+  const words = raw.toLowerCase().replace(/[’]/g, "'").replace(/[.,!?;:«»"“”—]/g, " ").split(/\s+/).filter(Boolean);
+  const toks = words.flatMap(t => t.split(/(?<=')/).map(x => x.replace(/'$/, ""))).filter(Boolean);
+  const q = /\?\s*[»"]?\s*$/.test(raw);
+  // 1. a question: inversion (with its hyphen), est-ce que, or the word order of a statement
+  if (q && words.some(t => /-(je|tu|il|elle|on|nous|vous|ils|elles)$/.test(t) || /-t-(il|elle|on)$/.test(t)))
+    return "📏 Pregunta con inversión: el verbo va primero y se une al sujeto con guion (<em>Parlez-vous…? · A-t-il…?</em>).";
+  if (q && /est-ce qu/.test(raw.toLowerCase())) return "📏 Con <strong>est-ce que</strong> la pregunta guarda el orden normal: <em>est-ce que</em> + sujeto + verbo.";
+  // 2. the imperative with its pronoun after, joined by a hyphen
+  // (at the head of its clause: «Aide-moi», «Asseyez-vous» — never «un rendez-vous»)
+  const heads = raw.toLowerCase().split(/[.,!?;:«»]/).map(c => c.trim().split(/\s+/)[0]).filter(Boolean);
+  if (heads.some(t => /^\p{L}+-(le|la|les|lui|leur|moi|toi|nous|vous|y|en)(-\p{L}+)?$/u.test(t) && !/^rendez-vous$/.test(t)))
+    return "📏 En el imperativo afirmativo el pronombre va <strong>después</strong> del verbo, con guion (<em>donne-le-moi</em>); en el negativo, antes (<em>ne le fais pas</em>).";
+  // 3. negation around the verb
+  const ne = toks.findIndex(t => t === "ne" || t === "n");
+  const PART = t => t.length >= 3 && !/^(au|du|eu|lui|qui|ici|aussi|celui|ceci|cela|ça|si|ni|mi|tu|vu)$/.test(t) && /(é|ée|és|ées|i|is|ie|ies|u|ue|us|ues|it|its|ert|eint|ort|ris)$/.test(t) || /^(eu|vu|lu|bu|dû|pu|su|plu)$/.test(t);
+  if (ne >= 0 && toks[ne + 1] === "pas" && /(er|ir|re|oir)$/.test(toks[ne + 2] || ""))
+    return "📏 Con un infinitivo, <strong>ne pas</strong> va junto, antes de él: <em>ne pas parler</em>, <em>j'espère ne pas être en retard</em>.";
+  if (ne >= 0 && toks.some((t, i) => i > ne && /^(pas|plus|jamais|rien|personne|guère|que|aucun|aucune|nulle)$/.test(t)))
+    return toks.slice(ne + 1).some((t, i, a) => FR_WO_AUX.test(t) && /^(pas|plus|jamais|rien)$/.test(a[i + 1] || "") && PART(a[i + 2] || ""))
+      ? "📏 <strong>ne … pas</strong> rodea el auxiliar; el participio va después: <em>je n'ai pas mangé</em>."
+      : "📏 <strong>ne</strong> va antes del verbo conjugado (y de sus pronombres) y <strong>pas</strong> (plus, jamais, rien…) justo después.";
+  // («il y a» = hay: a set phrase, in this order)
+  const ya = toks.findIndex((t, i) => t === "il" && toks[i + 1] === "y" && /^(a|avait|aura|aurait|ait|a-t-il)$/.test(toks[i + 2] || "") || t === "il" && toks[i + 1] === "n" && toks[i + 2] === "y");
+  if (ya >= 0) return "📏 <strong>il y a</strong> = <em>hay</em>: una expresión fija, siempre <em>il + y + avoir</em> (<em>il y a</em>, <em>il y avait</em>, <em>il n'y a pas de…</em>).";
+  // 4. an object pronoun (or y / en) before the verb
+  for (let i = 0; i + 1 < toks.length; i++) if (FR_WO_SUBJ.test(toks[i]) && FR_WO_OBJ.test(toks[i + 1]) && toks[i + 2] && !FR_WO_OBJ.test(toks[i + 2]) || (FR_WO_SUBJ.test(toks[i]) && FR_WO_OBJ.test(toks[i + 1]) && FR_WO_OBJ.test(toks[i + 2] || "") && toks[i + 3])) {
+    const p = toks[i + 1];
+    if (p === "y" || p === "en") return `📏 <strong>${p}</strong> va antes del verbo conjugado, como los pronombres: <em>${p === "y" ? "j'y vais" : "j'en veux deux"}</em>.`;
+    if ((p === "nous" || p === "vous") && toks[i] === p) continue; // «nous nous levons»: reflexive, counted below if nothing else
+    return "📏 El pronombre complemento va <strong>antes del verbo</strong> conjugado (<em>je le vois</em>, <em>je lui parle</em>) — antes del auxiliar en el passé composé (<em>je l'ai vu</em>).";
+  }
+  // 5. with an infinitive the pronoun goes before the infinitive
+  for (let i = 1; i + 1 < toks.length; i++) if (FR_WO_OBJ.test(toks[i]) && /(er|ir|re|oir)$/.test(toks[i + 1]) && /^(veux|veut|voulons|voulez|veulent|peux|peut|pouvons|pouvez|peuvent|dois|doit|devons|devez|doivent|vais|vas|va|allons|allez|vont|faut|sais|sait|aime|aimes|aimons|aimez|aiment)$/.test(toks[i - 1]))
+    return "📏 Con dos verbos el pronombre va antes del <strong>infinitivo</strong>: <em>je veux le voir</em>, <em>je vais lui écrire</em>.";
+  // 6. a short adverb between the auxiliary and the participle
+  for (let i = 0; i + 2 < toks.length; i++) if (FR_WO_AUX.test(toks[i]) && FR_WO_ADV.test(toks[i + 1]) && PART(toks[i + 2]))
+    return "📏 Los adverbios cortos (<em>déjà, bien, souvent, toujours, beaucoup</em>) van <strong>entre el auxiliar y el participio</strong>: <em>j'ai déjà mangé</em>.";
+  // 7. the adjective's place
+  if (toks.some((t, i) => i > 0 && FR_WO_BAGS.test(t) && /^(un|une|des|le|la|les|l|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|ce|cet|cette|ces|très|si|plus|trop|assez)$/.test(toks[i - 1]) && toks[i + 1] && !FR_WO_SUBJ.test(toks[i + 1])))
+    return "📏 Casi todos los adjetivos van <strong>después</strong> del sustantivo (<em>une voiture rouge</em>), pero <em>beau, bon, grand, petit, jeune, vieux, nouveau, joli, mauvais</em> van <strong>antes</strong> (<em>une petite maison</em>).";
+  if (q && /^(où|quand|comment|combien|pourquoi|qui|que|qu|quel|quelle|quels|quelles|à|de|avec|pour)$/.test(toks[0] || ""))
+    return "📏 Pregunta con palabra interrogativa: al principio, o al final en francés hablado (<em>Tu vas où ?</em>) — el sujeto nunca se omite.";
+  if (q) return "📏 Pregunta de sí o no: basta la entonación, con el orden de una afirmación (<em>Tu viens ?</em>).";
+  return "📏 Orden básico, como en español: sujeto + verbo + complemento — pero en francés el <strong>sujeto nunca se omite</strong> (<em>il pleut</em>, <em>c'est</em>).";
+}
+
+// ── 6. PLURALS AND AGREEMENT (🔢 Concordancia, the Path's plural card) ──
+// The French decks have no plural field: the plural of a noun and the
+// four forms of an adjective come from rules, with their exceptions, and
+// the deck's own hint wins where it gives one ("plural: les genoux",
+// "femenino: végétarienne"). Only nouns whose plural is worth asking —
+// an irregular one, an unchanged one, or a regular one that looks like an
+// exception (les festivals, les pneus, les trous) — and only adjectives
+// whose forms are sure.
+const FR_PL_AL_S = /^(bal|carnaval|festival|chacal|récital|régal|cérémonial)$/;
+const FR_PL_AIL_X = { travail: "travaux", bail: "baux", vitrail: "vitraux", corail: "coraux", émail: "émaux", soupirail: "soupiraux" };
+const FR_PL_OU_X = /^(bijou|caillou|chou|genou|hibou|joujou|pou)$/;
+const FR_PL_EU_S = /^(pneu|bleu|émeu|landau|sarrau)$/;
+const FR_PL_IRR = { œil: "yeux", ciel: "cieux", monsieur: "messieurs", madame: "mesdames", mademoiselle: "mesdemoiselles" };
+// (nouns with no everyday plural: never asked)
+const FR_PL_NONE = /^(eau|stress|riz|repos|tennis|paix|télétravail|ail|toux|lait|sang|courage|faim|soif|peur|argent|bonheur|santé|chance|bruit|sport|football|ski|vélo|monde|temps|sud|nord|est|ouest)$/;
+function frNounPlural(noun) {
+  const n = String(noun || "");
+  const low = n.toLowerCase();
+  if (FR_PL_IRR[low]) return FR_PL_IRR[low];
+  if (/[sxz]$/.test(low)) return n;
+  if (/al$/.test(low)) return FR_PL_AL_S.test(low) ? n + "s" : n.slice(0, -2) + "aux";
+  if (/ail$/.test(low)) return FR_PL_AIL_X[low] || n + "s";
+  if (/(eau|au|eu)$/.test(low)) return FR_PL_EU_S.test(low) ? n + "s" : n + "x";
+  if (/ou$/.test(low)) return FR_PL_OU_X.test(low) ? n + "x" : n + "s";
+  return n + "s";
+}
+// Worth asking: not just "+ s" on a word that gives nothing to think about.
+function frPluralWorth(noun) { return /(al|ail|eau|au|eu|ou|[sxz])$/i.test(noun) || !!FR_PL_IRR[String(noun).toLowerCase()]; }
+// The deck's own word, from its hint: "plural: les genoux".
+function frHintPlural(w) { const m = String((w && w.hint) || "").match(/plural:\s*(?:les\s+)?([\p{L}-]+)/iu); return m ? m[1] : ""; }
+// Plausible wrong plurals: the patterns a learner chooses between.
+function frNounPluralWrong(noun, real) {
+  // (+x only after a vowel — never «moisx»; +es, the Spanish plural, after a consonant)
+  const n = String(noun), low = n.toLowerCase(), out = [n + "s", n];
+  if (/[aeiouéè]$/.test(low)) out.push(n + "x");
+  if (/al$/.test(low)) out.push(n.slice(0, -2) + "aux", n + "es");
+  if (/ail$/.test(low) && low.length > 5) out.push(n.slice(0, -3) + "aux");
+  if (/[sxzl]$/.test(low)) out.push(n + "es");
+  const seen = new Set([String(real).toLowerCase()]);
+  return out.filter(x => { const k = x.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+// Adjectives: m. sg, f. sg, m. pl, f. pl. Irregular ones first, then the
+// endings; the deck's "femenino: X" / "plural: X" win. Null when unsure
+// (invariable words, several words, a card that isn't one adjective).
+const FR_ADJ_IRR = {
+  beau: ["beau", "belle", "beaux", "belles"], nouveau: ["nouveau", "nouvelle", "nouveaux", "nouvelles"], vieux: ["vieux", "vieille", "vieux", "vieilles"],
+  fou: ["fou", "folle", "fous", "folles"], mou: ["mou", "molle", "mous", "molles"], doux: ["doux", "douce", "doux", "douces"],
+  faux: ["faux", "fausse", "faux", "fausses"], roux: ["roux", "rousse", "roux", "rousses"], jaloux: ["jaloux", "jalouse", "jaloux", "jalouses"],
+  frais: ["frais", "fraîche", "frais", "fraîches"], sec: ["sec", "sèche", "secs", "sèches"], blanc: ["blanc", "blanche", "blancs", "blanches"],
+  franc: ["franc", "franche", "francs", "franches"], public: ["public", "publique", "publics", "publiques"], long: ["long", "longue", "longs", "longues"],
+  gentil: ["gentil", "gentille", "gentils", "gentilles"], bon: ["bon", "bonne", "bons", "bonnes"], gros: ["gros", "grosse", "gros", "grosses"],
+  bas: ["bas", "basse", "bas", "basses"], gras: ["gras", "grasse", "gras", "grasses"], épais: ["épais", "épaisse", "épais", "épaisses"],
+  las: ["las", "lasse", "las", "lasses"], favori: ["favori", "favorite", "favoris", "favorites"], grec: ["grec", "grecque", "grecs", "grecques"],
+  complet: ["complet", "complète", "complets", "complètes"], inquiet: ["inquiet", "inquiète", "inquiets", "inquiètes"], secret: ["secret", "secrète", "secrets", "secrètes"],
+  concret: ["concret", "concrète", "concrets", "concrètes"], discret: ["discret", "discrète", "discrets", "discrètes"],
+  nul: ["nul", "nulle", "nuls", "nulles"], pareil: ["pareil", "pareille", "pareils", "pareilles"], sympa: ["sympa", "sympa", "sympas", "sympas"],
+  meilleur: ["meilleur", "meilleure", "meilleurs", "meilleures"], extérieur: ["extérieur", "extérieure", "extérieurs", "extérieures"],
+  intérieur: ["intérieur", "intérieure", "intérieurs", "intérieures"], supérieur: ["supérieur", "supérieure", "supérieurs", "supérieures"],
+  inférieur: ["inférieur", "inférieure", "inférieurs", "inférieures"], majeur: ["majeur", "majeure", "majeurs", "majeures"], mineur: ["mineur", "mineure", "mineurs", "mineures"],
+  muet: ["muet", "muette", "muets", "muettes"], net: ["net", "nette", "nets", "nettes"], violet: ["violet", "violette", "violets", "violettes"],
+  bref: ["bref", "brève", "brefs", "brèves"], aigu: ["aigu", "aiguë", "aigus", "aiguës"], malin: ["malin", "maligne", "malins", "malignes"],
+  menteur: ["menteur", "menteuse", "menteurs", "menteuses"], travailleur: ["travailleur", "travailleuse", "travailleurs", "travailleuses"],
+  trompeur: ["trompeur", "trompeuse", "trompeurs", "trompeuses"], flatteur: ["flatteur", "flatteuse", "flatteurs", "flatteuses"],
+  final: ["final", "finale", "finals", "finales"], banal: ["banal", "banale", "banals", "banales"], fatal: ["fatal", "fatale", "fatals", "fatales"], naval: ["naval", "navale", "navals", "navales"],
+};
+// (not one adjective in the forms the frames ask, or no forms to tell apart)
+const FR_ADJ_SKIP = /^(peu|beaucoup|enceinte|autre|même|prochain|dernier|premier|maximum|minimum|super|cool|bio|bon marché|chic|marron|orange|accro|plusieurs|chaque|quelque|tel|futur|suivant|nombreux|général|intérieur|extérieur|principal)$/;
+// (the frames are «Elle est ___ · Ils sont ___»: an adjective that only
+// stands before or after a noun — «la semaine suivante», «de nombreux
+// amis» — is left out)
+function frAdjForms(w) {
+  if (!GR_FR || !w) return null;
+  const a = String(w.fr || "").trim(), hint = String(w.hint || "");
+  if (!/^adjetivo/i.test(hint) || /invariable|\+ preposición|sustantivo|-ment/i.test(hint) || /\s/.test(a) || FR_ADJ_SKIP.test(a)) return null;
+  let F = FR_ADJ_IRR[a];
+  if (!F) {
+    const fem = a.endsWith("e") ? a
+      : /eux$/.test(a) ? a.slice(0, -1) + "se" : /if$/.test(a) ? a.slice(0, -1) + "ve" : /(el|eil|en|on|et)$/.test(a) ? a + a.slice(-1) + "e"
+      : /ier$/.test(a) || /er$/.test(a) ? a.slice(0, -2) + "ère" : /(eur|an)$/.test(a) ? null : /[cg]$/.test(a) ? null : a + "e";
+    if (!fem) return null;
+    const mp = /[sx]$/.test(a) ? a : /al$/.test(a) ? a.slice(0, -2) + "aux" : /eau$/.test(a) ? a + "x" : a + "s";
+    F = [a, fem, mp, fem + "s"];
+  } else F = F.slice();
+  // the deck's own forms win (and a disagreement drops the word: never a form the deck contradicts)
+  const hf = hint.match(/femenino:\s*([\p{L}-]+)/u), hp = hint.match(/plural:\s*([\p{L}-]+)/u);
+  if (hf && hf[1] !== F[1]) { if (FR_ADJ_IRR[a]) return null; F[1] = hf[1]; F[3] = hf[1] + "s"; }
+  if (hp && hp[1] !== F[2]) return null;
+  return { ms: F[0], fs: F[1], mp: F[2], fp: F[3] };
+}
+// The rule a form follows, in Spanish (the "why" after a miss).
+function frAgreeRuleHtml(F, slot) {
+  if (!F) return "";
+  const a = F.ms, b = s => `<strong>${escapeHtml(s)}</strong>`;
+  if (slot === "noun") {
+    const low = a.toLowerCase(), pl = F.pl;
+    if (FR_PL_IRR[low]) return `📏 ${b(a)} → ${b(pl)}: un plural irregular, hay que aprenderlo.`;
+    if (/[sxz]$/.test(low)) return `📏 Los sustantivos en <strong>-s, -x, -z</strong> no cambian en plural: ${b("le " + a)} → ${b("les " + pl)}. Solo el artículo dice que son varios.`;
+    if (/al$/.test(low)) return FR_PL_AL_S.test(low) ? `📏 Casi todos los sustantivos en <strong>-al</strong> hacen <strong>-aux</strong>, pero ${b(a)} es de los pocos con <strong>-s</strong> (bals, carnavals, festivals).` : `📏 <strong>-al → -aux</strong>: un cheval → des chevaux, un journal → des journaux.`;
+    if (/ail$/.test(low)) return FR_PL_AIL_X[low] ? `📏 <strong>-ail</strong> suele llevar <strong>-s</strong> (des détails), pero ${b(a)} hace ${b(pl)}.` : `📏 <strong>-ail</strong> lleva <strong>-s</strong> (des détails) — solo unos pocos hacen -aux (travail → travaux).`;
+    if (/(eau|au|eu)$/.test(low)) return FR_PL_EU_S.test(low) ? `📏 <strong>-eu / -au</strong> llevan <strong>-x</strong>, salvo unos pocos como ${b(a)} → ${b(pl)} (pneus, bleus).` : `📏 <strong>-eau, -au, -eu</strong> llevan <strong>-x</strong>, no -s: ${b(a)} → ${b(pl)}.`;
+    if (/ou$/.test(low)) return FR_PL_OU_X.test(low) ? `📏 <strong>-ou</strong> lleva <strong>-s</strong>, salvo siete con <strong>-x</strong>: bijou, caillou, chou, genou, hibou, joujou, pou.` : `📏 <strong>-ou</strong> lleva <strong>-s</strong> (des trous) — solo siete llevan -x (bijoux, genoux…).`;
+    return `📏 El plural lleva <strong>-s</strong>, que no se pronuncia: solo el artículo (<em>les</em>) se oye.`;
+  }
+  if (FR_ADJ_IRR[a]) return `📏 ${b(a)} es irregular: ${b(F.fs)} · ${b(F.mp)} · ${b(F.fp)}.`;
+  const fsRule = a === F.fs ? `${b(a)} ya termina en <strong>-e</strong>: el femenino no cambia`
+    : /eux$/.test(a) ? "<strong>-eux → -euse</strong>" : /if$/.test(a) ? "<strong>-if → -ive</strong>"
+    : /(el|eil|en|on|et)$/.test(a) && F.fs === a + a.slice(-1) + "e" ? `<strong>-${a.slice(-2)} → -${a.slice(-2)}${a.slice(-1)}e</strong>: la consonante se dobla`
+    : /er$/.test(a) ? "<strong>-er → -ère</strong>" : `el femenino agrega <strong>-e</strong>`;
+  const mpRule = a === F.mp ? `termina en -s o -x: el masculino plural no cambia` : /al$/.test(a) && /aux$/.test(F.mp) ? "<strong>-al → -aux</strong> en masculino plural" : "el plural agrega <strong>-s</strong>";
+  const which = slot === "fs" ? fsRule : slot === "mp" ? mpRule : `${fsRule}, y ${mpRule.replace(/^el plural/, "el plural")}`;
+  return `📏 ${which[0].toUpperCase() + which.slice(1)}${slot === "fp" ? ` → ${b(F.fp)}` : ""}.`;
+}
+
 if (typeof module !== "undefined") module.exports = { frForms, frCell, esForms, esCell, esCellForm, frVerbBank, frCardParse, esFromDeck, FR_TENSES, FR_PERSONS };

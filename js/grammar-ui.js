@@ -900,7 +900,7 @@ function vxFormHtmlFr(ex) {
 }
 // What to say aloud for an answer.
 // (asked in a sentence: the sentence, as the cloze said it)
-function vxSayText(ex) { return VX_FR ? VXF.say(ex) : ex.sent ? ex.sent.de : ex.form.ans; }
+function vxSayText(ex) { return ex.sent ? ex.sent.de : VX_FR ? VXF.say(ex) : ex.form.ans; }
 // The question: the tense as its title, the person and one gap, the
 // verb and its meaning. Nothing else competes with the tense: the rule
 // it practises is in the label above the card.

@@ -21,7 +21,7 @@
 // level go with the first). The full list is large (German ~700k
 // characters, French ~510k), more than one month of Google's free tier,
 // so it is recorded level by level, a month apart. --skip leaves out
-// sources (cloze, idioms, sheets, tables, quiz, course, course-sheets, track, conj, thread, thread-ear). Both
+// sources (cloze, idioms, sheets, tables, quiz, course, course-sheets, track, conj, thread, thread-ear, agree). Both
 // are remembered in the file's first line, so a plain re-run (after
 // adding verbs or sheets) keeps them. --verbs lists single verbs whose
 // forms go in whatever their level (a month's leftover characters spent on
@@ -145,6 +145,13 @@ const found = await page.evaluate(() => {
   // A sheet's "your verbs that do this" chips (gsMineHtml): the infinitive, on a tap.
   // (German: the French list is left as it is)
   if (WORD_KEY === "de" && typeof vxVerbs === "function" && typeof GS_SHEETS !== "undefined") vxVerbs().forEach(x => add(x.inf, "w", "_sheet:mine", x.level, "sheets"));
+  // 🔢 Concordancia (game-agreement.js, French): each adjective's frames
+  // («Elle est ponctuelle.», said once answered and on a tap) and each
+  // noun's plural with its article («les journaux»).
+  if (typeof agreeSayAll === "function" && typeof frPluralItem === "function") words.forEach(w => {
+    agreeSayAll(w).forEach(t => add(t, "s", "_agree", "", "agree"));
+    const pi = frPluralItem(w); if (pi) add(pluralSayText(pi), "w", "_agree", "", "agree");
+  });
   // (last: a phrase another source already lists keeps that one's deck,
   // so its recording stays in the shard it is in)
   // 📖 The course (course-de.js / course-ui.js, German): every drill item's

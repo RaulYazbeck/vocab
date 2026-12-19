@@ -367,7 +367,7 @@ function renderPathTyped(it) {
   const s = pathSession, w = it.w, ws = getWS(w.deckId, w.idx);
   s.typedSeen++;
   let body = "", placeholder = "type the answer…";
-  if (it.ask === "pl" && !it.plural) { const item = pluralItem(w); if (item) it.plural = "die " + item.pl; else it.ask = ""; }
+  if (it.ask === "pl" && !it.plural) { const item = pluralItem(w); if (item) it.plural = pluralArt() + " " + item.pl; else it.ask = ""; }
   const kicker = pathKickerHtml(it, ws);
   if (it.t === "cloze") {
     const info = clozeTarget(w);
@@ -383,7 +383,7 @@ function renderPathTyped(it) {
     body = `<div class="g-q-label">One → many</div>
       <div class="english-word p-target"><span class="${genderClass(item.np.answer)}-text">${escapeHtml(item.np.full)}</span></div>
       <div class="word-hint">${escapeHtml(gamePrompt(w))} · ↓ the plural</div>`;
-    placeholder = "die …";
+    placeholder = pluralArt() + " …";
   } else if (it.t === "reverse") {
     body = `<div class="g-q-label">What does it mean?</div>
       <div class="english-word p-target">${colorArticleHtml(gameForm(w))}</div>`;
@@ -569,12 +569,13 @@ function pathCheckTyped() {
   }
   if (it.plural) {
     // "die Tische" or just "Tische".
-    const bare = it.plural.replace(/^die\s+/, "");
+    const bare = it.plural.replace(/^(die|les)\s+/, "");
     if (isCorrect(val, it.plural) || isCorrect(val, bare)) return pathGradeTyped(val, true);
     // The singular is not a slip of the plural.
     const np = pluralItem(w).np;
     if (pathTypedOk(val, w) || isCorrect(val, np.full) || normalize(val) === normalize(np.noun)) return pathGradeTyped(val, false, `That's the singular — the plural is <strong>${escapeHtml(it.plural)}</strong>.`);
-    if (isNearMiss(val, [it.plural, bare])) return pathGradeTyped(val, "near");
+    // (French: the ending is the point — «chevals» is a miss; only an accent slip is "almost")
+    if (IS_FRENCH_APP ? normalize(val.replace(/^\s*les\s+/i, "")) === normalize(bare) : isNearMiss(val, [it.plural, bare])) return pathGradeTyped(val, "near");
     return pathGradeTyped(val, false);
   }
   if (pathTypedOk(val, w)) return pathGradeTyped(val, true);
@@ -798,15 +799,17 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     : src ? `<div class="p-sub p-mix-lead">The pair you mixed up:</div>${mixPairHtml(w, src)}`
     : open ? `<div class="p-sub p-mix-lead">Don't mix it up with:</div>${mixPairHtml(w, open.w)}`
     : mixSorted.length ? `<span class="p-chip ok">🔀 Sorted — ${mixSorted.map(o => `${escapeHtml(gameForm(o))} / ${escapeHtml(gameForm(w))}`).join(", ")}: told apart on ${MIX_WATCH} days</span>` : "";
+  // (French: a le / la slip on a noun — the gender clue, grammar-fr.js)
+  const frGMiss = ok !== true && it.t !== "reverse" && it.t !== "cloze" && typeof frGenderMissHtml === "function" ? frGenderMissHtml(w, val) : "";
   const head = ok === true ? `<div class="p-ok">✓ Correct! <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
     : ok === "near" && it.said ? `<div class="p-near">≈ Close — say it once more: <strong>${colorArticleHtml(answerText)}</strong></div><div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
     : ok === "near" ? `<div class="p-near">${nearOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">≈</span>` : "≈"} Almost — check the spelling</div><div class="p-diff">${diffHtml(val, answerText)}</div>${note ? `<div class="p-sub">${note}</div>` : ""}<div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
-    : `<div class="p-bad">${typoOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">✗</span> Answer:` : val.trim() ? "✗ Answer:" : "Answer:"} <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>${val.trim() ? `<div class="p-diff">${diffHtml(val, answerText)}</div>` : ""}${note ? `<div class="p-sub">${note}</div>` : ""}`;
+    : `<div class="p-bad">${typoOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">✗</span> Answer:` : val.trim() ? "✗ Answer:" : "Answer:"} <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>${val.trim() ? `<div class="p-diff">${diffHtml(val, answerText)}</div>` : ""}${note ? `<div class="p-sub">${note}</div>` : ""}${frGMiss ? `<div class="p-sub">${frGMiss}</div>` : ""}`;
   const fb = document.getElementById("p-fb");
   if (fb) fb.innerHTML = `
     <div class="p-fb-main">${head}${chip}${collectChip}${mixHtml}${it.said && it.t !== "reverse" ? frGenderNoteHtml(w) : ""}${w.pl && it.t !== "cloze" && it.t !== "reverse" && !it.plural ? `<div class="p-sub">plural: ${escapeHtml(w.pl)}</div>` : ""}</div>
     ${it.t === "reverse" ? `<div class="p-sub">${colorArticleHtml(gameForm(w))} = ${escapeHtml(gamePrompt(w))}</div>` : ""}
-    ${pathCaseNote(it)}${it.plural && typeof pluralRuleHtml === "function" && pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, "")) ? `<div class="p-sub">${pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, ""))}</div>` : ""}
+    ${pathCaseNote(it)}${it.plural && typeof pluralRuleHtml === "function" && pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, "")) ? `<div class="p-sub">${pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, ""))}</div>` : ""}${it.plural && IS_FRENCH_APP && typeof frAgreeRuleHtml === "function" ? `<div class="p-sub">${frAgreeRuleHtml({ ms: pluralItem(w).np.noun, pl: pluralItem(w).pl }, "noun")}</div>` : ""}
     ${examplesHtml(w, "first")}`;
   pathSetActions(`
     <button class="audio-btn" onclick="pathEditWord()" title="Edit this word">✏️</button>

@@ -3,7 +3,8 @@
 // 2, 12–39 → 1, fewer → none. A Long session picked for the last 10 cards
 // of the day brings none (it brought three). A course card counts its
 // questions; a bonus is never the last card, never two in a row; a minion
-// takes a slot, not one more. Serve the repo (node run-suite.mjs t-bonus.mjs).
+// takes a slot, not one more; a last card that crosses a mark (a big drill)
+// takes the round before it. Serve the repo (node run-suite.mjs t-bonus.mjs).
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;
@@ -27,6 +28,15 @@ const r = await page.evaluate(() => {
   const rnd = Math.random; Math.random = () => 0.01; S.games.minionDay = "";
   out.minion = look(buildPathQueue("long").items);
   Math.random = rnd;
+  // a short session ending in a big course drill (5 words + a sheet and a
+  // 14-question drill = 19 questions): the mark falls inside the drill, so
+  // the round goes before the sheet — it used to be lost (pathPlaceBonus)
+  const wd = { de: "x" }, edge = [1, 2, 3, 4, 5].map(() => ({ t: "typed", w: wd })).concat([{ t: "sheet" }, { t: "cx", qn: 14 }]);
+  const at = Math.max(1, Math.round(19 * pathBonusSlots(19)[0]));
+  out.edge = { at, items: pathPlaceBonus(edge, [{ at, item: { t: "bonus" } }], qOf).map(x => x.t).join(" ") };
+  // a one-question last card still never gets a round after it
+  const one = [1, 2, 3].map(() => ({ t: "typed", w: wd }));
+  out.one = pathPlaceBonus(one, [{ at: 3, item: { t: "bonus" } }], qOf).map(x => x.t).join(" ");
   return out;
 });
 // the end of the day: only 10 cards owed, the plan otherwise met (nothing
@@ -55,6 +65,8 @@ for (const [len, x] of r.full) {
 const long = r.full.find(([l]) => l === "long")[1];
 ok(long.bonus <= 2, `Long: at most 2 (it was 3)`, JSON.stringify(long));
 ok(r.minion.minion === 1 && r.minion.bonus === long.bonus, `a minion takes one of the slots, not one more (${r.minion.bonus} offers, 1 minion)`, JSON.stringify(r.minion));
+ok(r.edge.at > 5 && r.edge.items === "typed typed typed typed typed bonus sheet cx", `a short session ending in a big drill keeps its round, before the drill's sheet (mark at ${r.edge.at})`, JSON.stringify(r.edge));
+ok(r.one === "typed typed typed", "a one-question last card: still no round after it", r.one);
 ok(r.tenLeft.q < 12 && r.tenLeft.bonus === 0, `Long picked for the last ${r.tenLeft.q} cards of the day: no bonus round`, JSON.stringify(r.tenLeft));
 ok(!errors.length, "no page errors", errors.join("\n"));
 await browser.close();

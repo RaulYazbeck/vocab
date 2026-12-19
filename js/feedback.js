@@ -69,8 +69,8 @@ function speakStop() {
   if (typeof audioStop === "function") audioStop();
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
-// ── TAP TO HEAR (German app) ──────────────────
-// A German word or sentence the app has revealed — a right answer, a miss
+// ── TAP TO HEAR (both apps) ───────────────────
+// A German (French) word or sentence the app has revealed — a right answer, a miss
 // card, a sheet's example, a game's lesson — carries data-tap-say (its
 // text, sayTapAttrs in ui-helpers.js): a tap plays its recording, the
 // phone's voice when there is none. Selecting German text inside a
@@ -107,7 +107,7 @@ function sayTapInstall() {
     if (!z || z !== zone(sel.focusNode)) return;
     if (sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement).closest("input, textarea")) return;
     const t = String(sel.toString()).replace(/[🔊⚑]/gu, " ").replace(/\s+/g, " ").trim();
-    if (t.length < 2 || t.length > 300 || !/[A-Za-zÄÖÜäöüß]{2}/.test(t)) return;
+    if (t.length < 2 || t.length > 300 || !(typeof saySelectionOk === "function" ? saySelectionOk(t) : /[A-Za-zÄÖÜäöüß]{2}/.test(t))) return;
     if (t === last && Date.now() - lastAt < 4000) return;
     last = t; lastAt = Date.now();
     speak(t, 0.85, { quiet: true });

@@ -145,7 +145,7 @@ registerGame({
         stamp.textContent = "";
         if (q.other) recordConfusion(q.w, q.other);
         const why = q.truth ? ""
-          : q.trap ? `<div class="g-teach-sub">✗ <s>${escapeHtml(q.trap)}</s> — wrong article.${GR_DE ? " " + genderRuleHtml(nounParts(q.w).noun, nounParts(q.w).answer) : ""}</div>`
+          : q.trap ? `<div class="g-teach-sub">✗ <s>${escapeHtml(q.trap)}</s> — wrong article.${GR_DE ? " " + genderRuleHtml(nounParts(q.w).noun, nounParts(q.w).answer) : typeof frGenderRuleHtml === "function" && nounParts(q.w) ? " " + frGenderRuleHtml(nounParts(q.w).noun, nounParts(q.w).answer, q.w) : ""}</div>`
           : q.other ? `<div class="g-teach-sub">✗ ${colorArticleHtml(gameForm(q.other))} = ${escapeHtml(gamePrompt(q.other))}</div>` : "";
         ctx.teach(wordLessonHtml(q.w, null, why), "bad");
         ctx.waitContinue(ctx.sudden ? end : next, ctx.sudden ? "See results" : "Continue");

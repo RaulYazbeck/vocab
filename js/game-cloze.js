@@ -615,7 +615,9 @@ registerGame({
       bad(btn);
       // Not for a wrong article (das Milch): that one is certain.
       const fitsBtn = opt.none || opt.trap ? "" : `<button class="g-link-btn cz-fits" id="cz-fits">🤔 That fits too? Count it</button>`;
-      ctx.teach(wordLessonHtml(q.w, opt, q.step && q.step.kind === "case" ? `<div class="g-teach-rule">${q.step.reason}</div>` : "") + fitsBtn, "bad");
+      // (French: the article trap — «la lait» — gets its gender clue: grammar-fr.js)
+      const frG = IS_FRENCH_APP && opt.trap && typeof frGenderRuleHtml === "function" && nounParts(q.w) ? frGenderRuleHtml(nounParts(q.w).noun, nounParts(q.w).answer, q.w) : "";
+      ctx.teach(wordLessonHtml(q.w, opt, q.step && q.step.kind === "case" ? `<div class="g-teach-rule">${q.step.reason}</div>` : frG ? `<div class="g-teach-rule">${frG}</div>` : "") + fitsBtn, "bad");
       ctx.waitContinue(next);
       const fb = document.getElementById("cz-fits");
       if (fb) fb.onclick = () => alsoFits(opt, btn, before, fb);

@@ -1,4 +1,8 @@
 // ── GAME: PLURAL HUNT (German only) ───────────
+// (The French app's 🔢 is Concordancia, game-agreement.js; pluralItem
+// routes there, so the Path asks a French plural the same way.)
+// The plural's article as the Path writes it: "die Katzen" / "les chevaux".
+function pluralArt() { return IS_FRENCH_APP ? "les" : "die"; }
 // See a singular noun, pick its plural. The real plural comes from the
 // `pl` field (A1–B1) or the JM-style annotation ("die Katze, -n");
 // distractors are generated from genuine German plural patterns so
@@ -45,6 +49,8 @@ function pluralItem(word) {
   return _pluralCache.get(k);
 }
 function _pluralItem(word) {
+  // (French: the noun plurals of 🔢 Concordancia — game-agreement.js)
+  if (IS_FRENCH_APP) return typeof frPluralItem === "function" ? frPluralItem(word) : null;
   const np = nounParts(word);
   if (!np) return null;
   const pl = germanPluralNoun(word);

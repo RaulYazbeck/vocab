@@ -43,8 +43,18 @@ function builderItem(word, range = BUILDER_BASE) {
   return res;
 }
 // A wrong-case twin of an article in the sentence ("dem" when it says
-// "den"), or null — German only.
+// "den"), or null. French: the other gender of a determiner that is only
+// ever a determiner (une when it says un, ma for mon) — never le / la,
+// which are pronouns too («je la vois» would be a sentence as well).
+const BUILDER_FR_TWIN = { un: "une", une: "un", mon: "ma", ma: "mon", ton: "ta", ta: "ton", son: "sa", sa: "son" };
 function builderGrammarDecoy(tiles, have) {
+  if (IS_FRENCH_APP) {
+    for (const t of shuffle(tiles.slice())) {
+      const alt = BUILDER_FR_TWIN[t.toLowerCase()];
+      if (alt && !have.has(normKey(alt))) return capLike(t, alt);
+    }
+    return null;
+  }
   if (typeof GR_DE === "undefined" || !GR_DE) return null;
   for (const t of shuffle(tiles.slice())) {
     if (!/^[\p{L}]+$/u.test(t)) continue;
@@ -121,8 +131,9 @@ registerGame({
         const have = new Set(it.tiles.map(t => normKey(t)));
         const pool = shuffle(eligible.filter(x => x !== w).flatMap(x => builderItem(x, range) ? builderItem(x, range).tiles : []))
           .filter(t => /^[\p{L}]+$/u.test(t) && !have.has(normKey(t)));
-        // German: the first decoy is the sentence's own article in the
-        // wrong case (dem for den) — so the order AND the case count.
+        // The first decoy is the sentence's own article in the wrong case
+        // (dem for den; French: the other gender, une for un) — so the
+        // order AND the article count.
         const gd = builderGrammarDecoy(it.tiles, have);
         cur.gd = gd;
         (gd ? [gd, ...pool] : pool).slice(0, decoys).forEach(t => bank.splice(Math.floor(Math.random() * (bank.length + 1)), 0, { text: t, used: false, decoy: true }));
@@ -165,7 +176,7 @@ registerGame({
       playMiss(); haptic("miss");
       ctx.say("Here's the sentence.");
       const rule = typeof wordOrderRuleHtml === "function" ? wordOrderRuleHtml(cur.it.ex[WORD_KEY]) : "";
-      ctx.teach(`<div class="g-teach-main"${sayTapAttrs(cur.it.ex[WORD_KEY])}>${escapeHtml(cur.it.ex[WORD_KEY])}</div><div class="g-teach-sub">${escapeHtml(cur.it.ex.en || "")}</div>${rule ? `<div class="g-teach-rule">${rule}</div>` : ""}${cur.gd ? `<div class="g-teach-sub">The extra tile <s>${escapeHtml(cur.gd)}</s> was the same article in the wrong case.</div>` : ""}`, "bad");
+      ctx.teach(`<div class="g-teach-main"${sayTapAttrs(cur.it.ex[WORD_KEY])}>${escapeHtml(cur.it.ex[WORD_KEY])}</div><div class="g-teach-sub">${escapeHtml(cur.it.ex.en || "")}</div>${rule ? `<div class="g-teach-rule">${rule}</div>` : ""}${cur.gd ? `<div class="g-teach-sub">The extra tile <s>${escapeHtml(cur.gd)}</s> was the same article in the ${IS_FRENCH_APP ? "other gender" : "wrong case"}.</div>` : ""}`, "bad");
       ctx.waitContinue(ctx.sudden ? done : round);
     };
 

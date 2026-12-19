@@ -772,7 +772,7 @@ function pathSpotCandidates(n = 1, rng = Math.random) {
 function pathFixAsk(w, ws) {
   return ws && ws.fx === "pl" && pathHasPlural(w) ? "pl" : "";
 }
-function pathHasPlural(w) { return !IS_FRENCH_APP && typeof pluralItem === "function" && !!pluralItem(w); }
+function pathHasPlural(w) { return typeof pluralItem === "function" && !!pluralItem(w); }
 // Plurals you keep missing (ws.plm: misses, in a game or typed): from
 // the second one the plural is watched (ws.plw) — once repaired, the
 // word's next reviews ask its plural instead of its meaning until it is
@@ -1452,16 +1452,32 @@ function buildPathQueue(lenKey, opts = {}) {
         && Math.random() < MINION_CHANCE) minion = minionDeckPick();
     const mid = minion ? slots.reduce((a, b) => Math.abs(b - 0.55) < Math.abs(a - 0.55) ? b : a) : -1;
     const marks = slots.map(f => ({ at: Math.max(1, Math.round(total * f)), item: f === mid ? { t: "bonus", minion } : { t: "bonus" } }));
-    let n = 0;
-    for (let i = 0; i < out.length && marks.length; i++) {
-      const w = qOf(out[i]);
-      if (!w) continue;
-      n += w;
-      if (n >= marks[0].at && i < out.length - 1) { out.splice(i + 1, 0, marks.shift().item); i++; }
-    }
+    pathPlaceBonus(out, marks, qOf);
   }
   pathSpace(out, 0);
   return { items: out, budget, newWords: nNew, reviews: reviews.length, quota: q, focus, shares, pad: padN };
+}
+// The bonus marks ({ at: questions before it, item }) into the queue, each
+// after the card whose questions reach its count — never after the
+// session's last card. When the last card crosses a mark (a short session
+// ending in a big course drill: 5 words + a 14-question drill) the round
+// goes before that card (and its sheet), not nowhere; a one-question last
+// card keeps the old rule (no round after the session's end).
+function pathPlaceBonus(out, marks, qOf) {
+  let n = 0;
+  for (let i = 0; i < out.length && marks.length; i++) {
+    const w = qOf(out[i]);
+    if (!w) continue;
+    n += w;
+    if (n >= marks[0].at && i < out.length - 1) { out.splice(i + 1, 0, marks.shift().item); i++; }
+    else if (n >= marks[0].at && i === out.length - 1 && w > 1 && n - w >= 1) {
+      let at = i;
+      while (at > 0 && out[at - 1].t === "sheet") at--;
+      if (at > 0 && out[at - 1].t !== "bonus") out.splice(at, 0, marks.shift().item);
+      break;
+    }
+  }
+  return out;
 }
 // Where a Today answer comes from (usage day.src → planRate): the
 // day's owed work — rv a word's review, rf a fix (repair, flag, relearn),
