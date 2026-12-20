@@ -86,6 +86,7 @@ const settle = p => p.evaluate(async () => {
 });
 const seedProfile = new Function(`${profileSrc}; const st = vxTestProfile(); st.lvCurve = 2;
   localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(st)); localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] }));`);
+const addDaysJs = (ymd, n) => { const d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const hubOf = cloud => { const d = cloud.gv5_de_hub && JSON.parse(cloud.gv5_de_hub); return d ? { doc: d, j: JSON.parse(d.j) } : null; };
 const waitHub = async (p, cloud, pred = () => true, ms = 8000) => {
   const t0 = Date.now();
@@ -107,8 +108,20 @@ for (const sc of SCENARIOS) {
       // a word I keep getting wrong (recently): gender, three times
       const today = studyToday();
       const key = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && _learnWord(k) && /^(der|die|das) /.test(gameForm(_learnWord(k))));
-      Object.assign(S.words[key], { wrong: 6, correct: 2, mx: { gender: 3, spelling: 1 }, mh: [[addDays(today, -9), "path", "spelling", "x"], [addDays(today, -2), "path", "gender", "die falsch"], [today, "drill", "gender", "der falsch"]] });
+      Object.assign(S.words[key], { wrong: 6, correct: 2, streak: 0, mastered: false, mx: { gender: 3, spelling: 1 }, mh: [[addDays(today, -9), "path", "spelling", "x"], [addDays(today, -2), "path", "gender", "die falsch"], [today, "drill", "gender", "der falsch"]] });
       window.__attnKey = key;
+      // Review's lists: a new word missed once but right 3 times in a row since (settled: not listed), and an old
+      // word (Known once) missed two days ago (slipping)
+      const free = k => k !== key && !S.words[k].mh && _learnWord(k);
+      const settled = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && !S.words[k].mastered && free(k));
+      Object.assign(S.words[settled], { wrong: 1, correct: 5, streak: 3, mx: { meaning: 1 }, mh: [[addDays(today, -4), "path", "meaning", "etwas"]] });
+      const slip = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 5 && free(k) && k !== settled);
+      Object.assign(S.words[slip], { wrong: 1, correct: 9, streak: 0, mastered: true, mx: { confused: 1 }, mh: [[addDays(today, -2), "path", "confused", "anders"]] });
+      window.__listKeys = { settled, slip };
+      // a verb form missed this week (conjugation trouble) — and one that only left out its umlaut (never counts)
+      migrateLearn();
+      S.learn.verbs.machen = { t: { pf: [3, 2] }, pe: {}, mx: { participle: 2 }, mh: [[addDays(today, -3), "pf", "ich", "habe gemacht en", "habe gemacht", "participle"], [today, "pf", "er", "hat machen", "hat gemacht", "participle"]] };
+      S.learn.verbs.hören = { t: { pr: [1, 1] }, pe: {}, mx: { spelling: 1 }, mh: [[today, "pr", "du", "horst", "hörst", "spelling"]] };
       // and one that was hard long ago but is Strong now, nothing missed for months: solved
       const old = Object.keys(S.words).find(k => k !== key && /^a1_/.test(k) && S.words[k].st === 6);
       Object.assign(S.words[old], { wrong: 9, correct: 30, mx: { gender: 5 }, mh: [["2026-01-05", "path", "gender", "das alt"]] });
@@ -169,6 +182,27 @@ for (const sc of SCENARIOS) {
       ok(j.mixups && j.mixups[0] && [j.mixups[0].a, j.mixups[0].b].sort().join("|") === [...pf].sort().join("|"), "mix-ups: the most confused pair comes first");
       ok(j.verbs && Array.isArray(j.verbs.tenses) && j.verbs.tenses.every(t => t.name && t.n > 0), `verbs: accuracy by tense (${j.verbs && j.verbs.tenses.map(t => t.name).join(", ")})`);
       ok(j.verbs && Array.isArray(j.verbs.weak) && Array.isArray(j.verbs.misses), "verbs: weak cells and recent misses (lists)");
+      // Review's lists (Dec 2026): new words that trip me up, hardest first; old words slipping; examples per mistake
+      // type; verbs whose forms I miss.
+      const lf = await p.evaluate(() => { const L = window.__listKeys; return { settled: gameForm(_learnWord(L.settled)), slip: gameForm(_learnWord(L.slip)) }; });
+      const nw = (j.learning || []).find(x => x.w === forms[0]);
+      ok(nw && nw.tier && nw.bad > 0 && nw.run === 0 && typeof nw.verb === "boolean" && nw.last[0].gave === "der falsch", "learning: a new word missed lately is listed, with its last wrong answers", JSON.stringify(nw));
+      ok(!(j.learning || []).some(x => x.w === lf.settled), "learning: right 3 times in a row since its miss → not listed", lf.settled);
+      ok(!(j.learning || []).some(x => accentForms.includes(x.w)), "learning: a word missed only without ä/ö/ü/ß is not listed");
+      ok((j.learning || []).every(x => x.bad > 0 && x.run < 3 && ["learning", "familiar"].includes(x.tier)), "learning: only missed words, not settled, never Known");
+      ok(new Set((j.learning || []).map(x => x.w)).size === (j.learning || []).length, "learning: each word once");
+      const sl = (j.slipping || []).find(x => x.w === lf.slip);
+      ok(sl && sl.last[0].gave === "anders" && sl.lastMiss === addDaysJs(j.day, -2), "slipping: an old word missed two days ago is listed", JSON.stringify(sl));
+      ok(!(j.slipping || []).some(x => x.w === forms[1]), "slipping: an old word with no miss for months is not");
+      ok(j.review && j.review.settle === 3 && j.review.slipDays === 14 && j.review.troubleDays === 21, "review: the lists' own rules are sent", JSON.stringify(j.review));
+      const exs = (j.mistakes || []).flatMap(m => m.ex || []);
+      ok((j.mistakes || []).every(m => Array.isArray(m.ex) && m.ex.length <= 6 && m.ex.every((e, i, a) => typeof e.w === "string" && typeof e.gave === "string" && (!i || a[i - 1].d >= e.d))),
+        `mistakes: each type with my latest examples, newest first (${exs.length})`, JSON.stringify((j.mistakes || []).map(m => [m.t, (m.ex || []).length])));
+      const pm = (j.mistakes || []).find(m => m.t === "participle");
+      ok(!pm || pm.ex.some(e => e.gave === "hat machen" && e.w === "hat gemacht" && e.inf === "machen"), "mistakes: a verb's wrong form is an example of its type", JSON.stringify(pm && pm.ex));
+      const tr = (j.verbs.trouble || []).find(t => t.inf === "machen");
+      ok(tr && tr.n === 2 && tr.ok === 3 && tr.bad === 2 && tr.last[0].gave === "hat machen" && tr.last[0].right === "hat gemacht" && tr.last[0].person === "er", "verbs: conjugation trouble, with the latest misses", JSON.stringify(tr));
+      ok(!(j.verbs.trouble || []).some(t => t.inf === "hören"), "verbs: a form missed only without its umlaut is no trouble");
       ok(j.rules && j.rules.total > 0 && Array.isArray(j.rules.list) && j.rules.sections && j.rules.sections.total > 0, `rules: ${j.rules && j.rules.learned} learned / ${j.rules && j.rules.total}, ${j.rules && j.rules.sections.total} sections`);
       ok(j.writing && j.writing.total === 2 && j.writing.open === 1, "writing: two texts, one open", JSON.stringify(j.writing && { total: j.writing.total, open: j.writing.open }));
       const old = j.writing && j.writing.prompts["wb.a1.03"];
@@ -177,7 +211,7 @@ for (const sc of SCENARIOS) {
       ok(pr && pr.title && pr.task && pr.lv && pr.kind, `writing: what the text was about (${pr && pr.title} · ${pr && pr.lv} · ${pr && pr.kind})`, JSON.stringify(pr));
       ok(Array.isArray(j.days) && j.days.length === 14 && j.days[13].d === j.day, "days: the last 14, today last");
       ok(j.exam && j.exam.date === "2027-08-15" && typeof j.exam.days === "number", `exam: ${j.exam && j.exam.date}, ${j.exam && j.exam.days} days`, JSON.stringify(j.exam));
-      ok(h.doc.j.length < 60000, `small (${h.doc.j.length} characters)`);
+      ok(h.doc.j.length < 90000, `small (${h.doc.j.length} characters)`);
       ok(!/Hub|hub/.test(Object.keys(JSON.parse(cloud.gv5_de)).join()), "the main doc doesn't mention it");
       const cache = await p.evaluate(() => Object.keys(syncedDocCache));
       ok(!cache.includes("gv5_de_hub"), "not in the sync's diff cache");
