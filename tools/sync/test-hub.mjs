@@ -194,6 +194,7 @@ for (const sc of SCENARIOS) {
       const sl = (j.slipping || []).find(x => x.w === lf.slip);
       ok(sl && sl.last[0].gave === "anders" && sl.lastMiss === addDaysJs(j.day, -2), "slipping: an old word missed two days ago is listed", JSON.stringify(sl));
       ok(!(j.slipping || []).some(x => x.w === forms[1]), "slipping: an old word with no miss for months is not");
+      ok(j.review && j.review.settle === 3 && j.review.slipDays === 14 && j.review.troubleDays === 21, "review: the lists' own rules are sent", JSON.stringify(j.review));
       const exs = (j.mistakes || []).flatMap(m => m.ex || []);
       ok((j.mistakes || []).every(m => Array.isArray(m.ex) && m.ex.length <= 6 && m.ex.every((e, i, a) => typeof e.w === "string" && typeof e.gave === "string" && (!i || a[i - 1].d >= e.d))),
         `mistakes: each type with my latest examples, newest first (${exs.length})`, JSON.stringify((j.mistakes || []).map(m => [m.t, (m.ex || []).length])));

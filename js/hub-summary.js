@@ -160,6 +160,8 @@ function hubSummary() {
   const lrn = learning.sort(hardest).filter(once());
   out.learning = [...lrn.filter(x => x.verb).slice(0, half), ...lrn.filter(x => !x.verb).slice(0, half)].sort(hardest).map(({ _s, ...x }) => x);
   out.slipping = slipping.sort(hardest).filter(once()).slice(0, HUB_N.slipping).map(({ _s, ...x }) => x);
+  // the lists' own rules, so the Hub can say them without hard-coding the app's numbers
+  out.review = { settle: HUB_SETTLED_RUN, slipDays: HUB_SLIP_DAYS, troubleDays: HUB_TROUBLE_DAYS };
 
   // ── mix-ups: two words I take for each other. Three signals, all the app's own:
   //   open pairs Today is practising (ws.mix, path.js MIX-UPS) · typed answers that were the other word
