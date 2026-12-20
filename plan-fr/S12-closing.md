@@ -62,6 +62,9 @@ Mexican-natural. Fix all; count them in §10.
   «…»» or a lone «…».
 - Voice: the 🎧 forms said alone (`thread-ear`) if a month had room for them
   («Voice: what's left»).
+- Listen to a dozen feminine Verb Thread items on the phone (*elle est
+  allée, elles se sont assises*): the pronoun and the ending agree, in the
+  text and in the voice (`test-content-fr` checks the text).
 
 ## 3. The full test run
 

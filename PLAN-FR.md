@@ -945,6 +945,45 @@ before Session 1), the same with and without this session — not touched (the
 German app must not change; its next German session re-runs `runtime.mjs --lang
 de`, ~2,000 characters). No override needed for the new words.
 
+**Audit after the session (20 Dec).** Run on the learner's request.
+- **Bug: «ils sont allées»** (old, since Session 1). `frCell` (`grammar-fr.js`)
+  agreed a feminine compound's participle but kept the masculine pronoun, so
+  the spoken form of 🧵 Verb Thread's feminine items (30% of il / ils) and the
+  phrases recorded for them said *il est allée, ils se sont mariées*: 328
+  wrong phrases out of 984 feminine compounds. Now *elle est allée, elles se
+  sont mariées*; the masculine is unchanged. `test-content-fr` gains a check
+  over every bank verb's feminine passé composé / plus-que-parfait (pronoun
+  and agreement); with the fix taken out it fails on *il s'est mariée*. The
+  runtime list lost those 328 and gained 4 (*elle s'est rencontrée…*, said
+  until now only as a wrong *il …*): recorded (80 characters; December
+  **486,920**), `status --strict` **46,581 / 46,581**. Pack 148.8 MB; a phone
+  that already holds the Session 3 pack downloads 48 of 70 shards (104 MB, on a
+  tap), one with the older pack the whole pack once.
+- All 39,312 verb cells (490 verbs × 7 tenses × 6 persons, compared with the
+  code before the session): only *prévenir*'s 24 compound cells differ, as
+  intended.
+- The 83 new cards through every game builder: no throw; each finds a cloze,
+  builder or scramble as often as the old cards (87 / 95 / 58% vs 94 / 97 /
+  70%; short expressions give scramble less to shuffle), typed answers accept
+  the card's own form.
+- The recordings: median 6.5 syllables a second (p99 9.7, silent *e*'s), no
+  clip near-silent or cut.
+- `audio/tests/run.mjs`: every French check passes. The German reds — `logs`
+  (a cloud load keeps local history), `runtime` (+107 / −3) and `update` (5
+  deck texts of `c6683ba` — *der Bergsteiger, Wir klettern jeden Samstag…* —
+  have no recording, so the phone's voice says them) — fail identically on the
+  code before Session 1's merge: German, not touched. **To decide:** recording
+  them (~2,100 characters) changes only the German pack, never its words.
+- `check-all` again after the fixes (20 Dec, a Sunday): 36 / 40. `fr.t-unit`
+  failed once: its «j' before a vowel» check drew 10 of 12 *être / avoir*
+  persons and so missed both *je* 1 time in 66 — a flake of the test, not
+  the app; it now looks over 20 draws (30 / 30 runs green). `day.t-dayend`
+  (German) throws on Sundays — `applyCorrect` gets no word — and does the
+  same on the code before Session 1: a date-dependent German test, left as
+  it is (it passed on 19 Dec). `de.t-course` ×2 and `audio.tests` as above;
+  `quests.t-quests` and `day.t-trips` green this time. German counts the
+  same: `de.validate` 107,094, `de.t-unit` 945, merge 87, two devices 126.
+
 **Left for later.** Nothing of the session's list. See «Voice: what's left».
 
 ### Voice: what's left (French)
@@ -966,6 +1005,9 @@ de`, ~2,000 characters). No override needed for the new words.
   🎧 forms said alone (`thread-ear`, about 216,000 characters for A1–B1; today
   the phone's voice says them) — in a month with room after the content
   sessions' lessons. December has about 413,000 left for Sessions 4+.
+- 20 Dec 2026 (Session 3 audit): 4 clips for the feminine compounds now said
+  with *elle / elles*, 328 wrong *il / ils* phrases dropped from the pack (80
+  characters; December 486,920); 46,581 / 46,581.
 
 ---
 

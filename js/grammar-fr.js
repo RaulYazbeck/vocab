@@ -280,7 +280,9 @@ function frCell(F, tense, person, opts = {}) {
     add(F.bare, "t");
   } else return null;
   const form = parts.map(p => p.t).join("");
-  const full = (person === "je" && frElides(form) ? "j'" : person + " ") + form;
+  // (a feminine compound is said with its feminine subject: «elles sont allées»)
+  const subj = fem && person === "il" ? "elle" : fem && person === "ils" ? "elles" : person;
+  const full = (person === "je" && frElides(form) ? "j'" : subj + " ") + form;
   return { form, full, parts, aux: tense === "pc" || tense === "pq" ? F.aux : "" };
 }
 // Présent: stem + person ending where the form shows one ("parl|ons",

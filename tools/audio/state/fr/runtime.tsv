@@ -2620,18 +2620,14 @@ w	_v:aller	elles sont allées
 w	_v:aller	elles étaient allées
 w	_v:aller	en allant
 w	_v:aller	il est allé
-w	_v:aller	il est allée
 w	_v:aller	il serait allé
 w	_v:aller	il va aller
 w	_v:aller	il vient d'aller
 w	_v:aller	il était allé
-w	_v:aller	il était allée
 w	_v:aller	ils seraient allés
-w	_v:aller	ils sont allées
 w	_v:aller	ils sont allés
 w	_v:aller	ils viennent d'aller
 w	_v:aller	ils vont aller
-w	_v:aller	ils étaient allées
 w	_v:aller	ils étaient allés
 w	_v:aller	j'étais allé
 w	_v:aller	j'étais allée
@@ -3109,22 +3105,18 @@ w	_v:apparaître	il apparaît
 w	_v:apparaître	il apparaîtra
 w	_v:apparaître	il apparaîtrait
 w	_v:apparaître	il est apparu
-w	_v:apparaître	il est apparue
 w	_v:apparaître	il serait apparu
 w	_v:apparaître	il va apparaître
 w	_v:apparaître	il vient d'apparaître
 w	_v:apparaître	il était apparu
-w	_v:apparaître	il était apparue
 w	_v:apparaître	ils apparaissaient
 w	_v:apparaître	ils apparaissent
 w	_v:apparaître	ils apparaîtraient
 w	_v:apparaître	ils apparaîtront
 w	_v:apparaître	ils seraient apparus
-w	_v:apparaître	ils sont apparues
 w	_v:apparaître	ils sont apparus
 w	_v:apparaître	ils viennent d'apparaître
 w	_v:apparaître	ils vont apparaître
-w	_v:apparaître	ils étaient apparues
 w	_v:apparaître	ils étaient apparus
 w	_v:apparaître	j'apparais
 w	_v:apparaître	j'apparaissais
@@ -3613,21 +3605,17 @@ w	_v:arriver	il arrive
 w	_v:arriver	il arrivera
 w	_v:arriver	il arriverait
 w	_v:arriver	il est arrivé
-w	_v:arriver	il est arrivée
 w	_v:arriver	il serait arrivé
 w	_v:arriver	il va arriver
 w	_v:arriver	il vient d'arriver
-w	_v:arriver	il était arrivée
 w	_v:arriver	ils arrivaient
 w	_v:arriver	ils arrivent
 w	_v:arriver	ils arriveraient
 w	_v:arriver	ils arriveront
 w	_v:arriver	ils seraient arrivés
-w	_v:arriver	ils sont arrivées
 w	_v:arriver	ils sont arrivés
 w	_v:arriver	ils viennent d'arriver
 w	_v:arriver	ils vont arriver
-w	_v:arriver	ils étaient arrivées
 w	_v:arriver	j'arrivais
 w	_v:arriver	j'arrive
 w	_v:arriver	j'arriverai
@@ -8913,22 +8901,18 @@ w	_v:descendre	il descendait
 w	_v:descendre	il descendra
 w	_v:descendre	il descendrait
 w	_v:descendre	il est descendu
-w	_v:descendre	il est descendue
 w	_v:descendre	il serait descendu
 w	_v:descendre	il va descendre
 w	_v:descendre	il vient de descendre
 w	_v:descendre	il était descendu
-w	_v:descendre	il était descendue
 w	_v:descendre	ils descendaient
 w	_v:descendre	ils descendent
 w	_v:descendre	ils descendraient
 w	_v:descendre	ils descendront
 w	_v:descendre	ils seraient descendus
-w	_v:descendre	ils sont descendues
 w	_v:descendre	ils sont descendus
 w	_v:descendre	ils viennent de descendre
 w	_v:descendre	ils vont descendre
-w	_v:descendre	ils étaient descendues
 w	_v:descendre	ils étaient descendus
 w	_v:descendre	j'étais descendu
 w	_v:descendre	j'étais descendue
@@ -9077,22 +9061,18 @@ w	_v:devenir	il deviendra
 w	_v:devenir	il deviendrait
 w	_v:devenir	il devient
 w	_v:devenir	il est devenu
-w	_v:devenir	il est devenue
 w	_v:devenir	il serait devenu
 w	_v:devenir	il va devenir
 w	_v:devenir	il vient de devenir
 w	_v:devenir	il était devenu
-w	_v:devenir	il était devenue
 w	_v:devenir	ils devenaient
 w	_v:devenir	ils deviendraient
 w	_v:devenir	ils deviendront
 w	_v:devenir	ils deviennent
 w	_v:devenir	ils seraient devenus
-w	_v:devenir	ils sont devenues
 w	_v:devenir	ils sont devenus
 w	_v:devenir	ils viennent de devenir
 w	_v:devenir	ils vont devenir
-w	_v:devenir	ils étaient devenues
 w	_v:devenir	ils étaient devenus
 w	_v:devenir	j'étais devenu
 w	_v:devenir	j'étais devenue
@@ -12243,22 +12223,18 @@ w	_v:entrer	il entre
 w	_v:entrer	il entrera
 w	_v:entrer	il entrerait
 w	_v:entrer	il est entré
-w	_v:entrer	il est entrée
 w	_v:entrer	il serait entré
 w	_v:entrer	il va entrer
 w	_v:entrer	il vient d'entrer
 w	_v:entrer	il était entré
-w	_v:entrer	il était entrée
 w	_v:entrer	ils entraient
 w	_v:entrer	ils entrent
 w	_v:entrer	ils entreraient
 w	_v:entrer	ils entreront
 w	_v:entrer	ils seraient entrés
-w	_v:entrer	ils sont entrées
 w	_v:entrer	ils sont entrés
 w	_v:entrer	ils viennent d'entrer
 w	_v:entrer	ils vont entrer
-w	_v:entrer	ils étaient entrées
 w	_v:entrer	ils étaient entrés
 w	_v:entrer	j'entrais
 w	_v:entrer	j'entre
@@ -17205,7 +17181,6 @@ w	_v:monter	elles sont montées
 w	_v:monter	elles étaient montées
 w	_v:monter	en montant
 w	_v:monter	il est monté
-w	_v:monter	il est montée
 w	_v:monter	il montait
 w	_v:monter	il monte
 w	_v:monter	il montera
@@ -17214,17 +17189,14 @@ w	_v:monter	il serait monté
 w	_v:monter	il va monter
 w	_v:monter	il vient de monter
 w	_v:monter	il était monté
-w	_v:monter	il était montée
 w	_v:monter	ils montaient
 w	_v:monter	ils montent
 w	_v:monter	ils monteraient
 w	_v:monter	ils monteront
 w	_v:monter	ils seraient montés
-w	_v:monter	ils sont montées
 w	_v:monter	ils sont montés
 w	_v:monter	ils viennent de monter
 w	_v:monter	ils vont monter
-w	_v:monter	ils étaient montées
 w	_v:monter	ils étaient montés
 w	_v:monter	j'étais monté
 w	_v:monter	j'étais montée
@@ -17439,7 +17411,6 @@ w	_v:mourir	elles sont mortes
 w	_v:mourir	elles étaient mortes
 w	_v:mourir	en mourant
 w	_v:mourir	il est mort
-w	_v:mourir	il est morte
 w	_v:mourir	il meurt
 w	_v:mourir	il mourait
 w	_v:mourir	il mourra
@@ -17448,17 +17419,14 @@ w	_v:mourir	il serait mort
 w	_v:mourir	il va mourir
 w	_v:mourir	il vient de mourir
 w	_v:mourir	il était mort
-w	_v:mourir	il était morte
 w	_v:mourir	ils meurent
 w	_v:mourir	ils mouraient
 w	_v:mourir	ils mourraient
 w	_v:mourir	ils mourront
 w	_v:mourir	ils seraient morts
-w	_v:mourir	ils sont mortes
 w	_v:mourir	ils sont morts
 w	_v:mourir	ils viennent de mourir
 w	_v:mourir	ils vont mourir
-w	_v:mourir	ils étaient mortes
 w	_v:mourir	ils étaient morts
 w	_v:mourir	j'étais mort
 w	_v:mourir	j'étais morte
@@ -17660,7 +17628,6 @@ w	_v:naître	elles sont nées
 w	_v:naître	elles étaient nées
 w	_v:naître	en naissant
 w	_v:naître	il est né
-w	_v:naître	il est née
 w	_v:naître	il naissait
 w	_v:naître	il naît
 w	_v:naître	il naîtra
@@ -17669,17 +17636,14 @@ w	_v:naître	il serait né
 w	_v:naître	il va naître
 w	_v:naître	il vient de naître
 w	_v:naître	il était né
-w	_v:naître	il était née
 w	_v:naître	ils naissaient
 w	_v:naître	ils naissent
 w	_v:naître	ils naîtraient
 w	_v:naître	ils naîtront
 w	_v:naître	ils seraient nés
-w	_v:naître	ils sont nées
 w	_v:naître	ils sont nés
 w	_v:naître	ils viennent de naître
 w	_v:naître	ils vont naître
-w	_v:naître	ils étaient nées
 w	_v:naître	ils étaient nés
 w	_v:naître	j'étais né
 w	_v:naître	j'étais née
@@ -19137,23 +19101,19 @@ w	_v:partir	elles sont parties
 w	_v:partir	elles étaient parties
 w	_v:partir	en partant
 w	_v:partir	il est parti
-w	_v:partir	il est partie
 w	_v:partir	il partait
 w	_v:partir	il partira
 w	_v:partir	il partirait
 w	_v:partir	il serait parti
 w	_v:partir	il va partir
 w	_v:partir	il vient de partir
-w	_v:partir	il était partie
 w	_v:partir	ils partaient
 w	_v:partir	ils partiraient
 w	_v:partir	ils partiront
 w	_v:partir	ils seraient partis
-w	_v:partir	ils sont parties
 w	_v:partir	ils sont partis
 w	_v:partir	ils viennent de partir
 w	_v:partir	ils vont partir
-w	_v:partir	ils étaient parties
 w	_v:partir	j'étais partie
 w	_v:partir	je partais
 w	_v:partir	je partirai
@@ -24426,7 +24386,6 @@ w	_v:rester	elles sont restées
 w	_v:rester	elles étaient restées
 w	_v:rester	en restant
 w	_v:rester	il est resté
-w	_v:rester	il est restée
 w	_v:rester	il restait
 w	_v:rester	il reste
 w	_v:rester	il restera
@@ -24435,16 +24394,13 @@ w	_v:rester	il serait resté
 w	_v:rester	il va rester
 w	_v:rester	il vient de rester
 w	_v:rester	il était resté
-w	_v:rester	il était restée
 w	_v:rester	ils restaient
 w	_v:rester	ils restent
 w	_v:rester	ils resteraient
 w	_v:rester	ils resteront
 w	_v:rester	ils seraient restés
-w	_v:rester	ils sont restées
 w	_v:rester	ils viennent de rester
 w	_v:rester	ils vont rester
-w	_v:rester	ils étaient restées
 w	_v:rester	ils étaient restés
 w	_v:rester	j'étais resté
 w	_v:rester	j'étais restée
@@ -24577,7 +24533,6 @@ w	_v:revenir	elles sont revenues
 w	_v:revenir	elles étaient revenues
 w	_v:revenir	en revenant
 w	_v:revenir	il est revenu
-w	_v:revenir	il est revenue
 w	_v:revenir	il revenait
 w	_v:revenir	il reviendra
 w	_v:revenir	il reviendrait
@@ -24586,17 +24541,14 @@ w	_v:revenir	il serait revenu
 w	_v:revenir	il va revenir
 w	_v:revenir	il vient de revenir
 w	_v:revenir	il était revenu
-w	_v:revenir	il était revenue
 w	_v:revenir	ils revenaient
 w	_v:revenir	ils reviendraient
 w	_v:revenir	ils reviendront
 w	_v:revenir	ils reviennent
 w	_v:revenir	ils seraient revenus
-w	_v:revenir	ils sont revenues
 w	_v:revenir	ils sont revenus
 w	_v:revenir	ils viennent de revenir
 w	_v:revenir	ils vont revenir
-w	_v:revenir	ils étaient revenues
 w	_v:revenir	ils étaient revenus
 w	_v:revenir	j'étais revenu
 w	_v:revenir	j'étais revenue
@@ -26195,9 +26147,7 @@ w	_v:s'adapter	il s'adapte
 w	_v:s'adapter	il s'adaptera
 w	_v:s'adapter	il s'adapterait
 w	_v:s'adapter	il s'est adapté
-w	_v:s'adapter	il s'est adaptée
 w	_v:s'adapter	il s'était adapté
-w	_v:s'adapter	il s'était adaptée
 w	_v:s'adapter	il se serait adapté
 w	_v:s'adapter	il va s'adapter
 w	_v:s'adapter	il vient de s'adapter
@@ -26205,10 +26155,8 @@ w	_v:s'adapter	ils s'adaptaient
 w	_v:s'adapter	ils s'adaptent
 w	_v:s'adapter	ils s'adapteraient
 w	_v:s'adapter	ils s'adapteront
-w	_v:s'adapter	ils s'étaient adaptées
 w	_v:s'adapter	ils s'étaient adaptés
 w	_v:s'adapter	ils se seraient adaptés
-w	_v:s'adapter	ils se sont adaptées
 w	_v:s'adapter	ils se sont adaptés
 w	_v:s'adapter	ils viennent de s'adapter
 w	_v:s'adapter	ils vont s'adapter
@@ -26276,9 +26224,7 @@ w	_v:s'allonger	il s'allongeait
 w	_v:s'allonger	il s'allongera
 w	_v:s'allonger	il s'allongerait
 w	_v:s'allonger	il s'est allongé
-w	_v:s'allonger	il s'est allongée
 w	_v:s'allonger	il s'était allongé
-w	_v:s'allonger	il s'était allongée
 w	_v:s'allonger	il se serait allongé
 w	_v:s'allonger	il va s'allonger
 w	_v:s'allonger	il vient de s'allonger
@@ -26286,10 +26232,8 @@ w	_v:s'allonger	ils s'allongeaient
 w	_v:s'allonger	ils s'allongent
 w	_v:s'allonger	ils s'allongeraient
 w	_v:s'allonger	ils s'allongeront
-w	_v:s'allonger	ils s'étaient allongées
 w	_v:s'allonger	ils s'étaient allongés
 w	_v:s'allonger	ils se seraient allongés
-w	_v:s'allonger	ils se sont allongées
 w	_v:s'allonger	ils se sont allongés
 w	_v:s'allonger	ils viennent de s'allonger
 w	_v:s'allonger	ils vont s'allonger
@@ -26356,9 +26300,7 @@ w	_v:s'amuser	il s'amuse
 w	_v:s'amuser	il s'amusera
 w	_v:s'amuser	il s'amuserait
 w	_v:s'amuser	il s'est amusé
-w	_v:s'amuser	il s'est amusée
 w	_v:s'amuser	il s'était amusé
-w	_v:s'amuser	il s'était amusée
 w	_v:s'amuser	il se serait amusé
 w	_v:s'amuser	il va s'amuser
 w	_v:s'amuser	il vient de s'amuser
@@ -26366,10 +26308,8 @@ w	_v:s'amuser	ils s'amusaient
 w	_v:s'amuser	ils s'amusent
 w	_v:s'amuser	ils s'amuseraient
 w	_v:s'amuser	ils s'amuseront
-w	_v:s'amuser	ils s'étaient amusées
 w	_v:s'amuser	ils s'étaient amusés
 w	_v:s'amuser	ils se seraient amusés
-w	_v:s'amuser	ils se sont amusées
 w	_v:s'amuser	ils se sont amusés
 w	_v:s'amuser	ils viennent de s'amuser
 w	_v:s'amuser	ils vont s'amuser
@@ -26437,9 +26377,7 @@ w	_v:s'appeler	il s'appelle
 w	_v:s'appeler	il s'appellera
 w	_v:s'appeler	il s'appellerait
 w	_v:s'appeler	il s'est appelé
-w	_v:s'appeler	il s'est appelée
 w	_v:s'appeler	il s'était appelé
-w	_v:s'appeler	il s'était appelée
 w	_v:s'appeler	il se serait appelé
 w	_v:s'appeler	il va s'appeler
 w	_v:s'appeler	il vient de s'appeler
@@ -26447,10 +26385,8 @@ w	_v:s'appeler	ils s'appelaient
 w	_v:s'appeler	ils s'appellent
 w	_v:s'appeler	ils s'appelleraient
 w	_v:s'appeler	ils s'appelleront
-w	_v:s'appeler	ils s'étaient appelées
 w	_v:s'appeler	ils s'étaient appelés
 w	_v:s'appeler	ils se seraient appelés
-w	_v:s'appeler	ils se sont appelées
 w	_v:s'appeler	ils se sont appelés
 w	_v:s'appeler	ils viennent de s'appeler
 w	_v:s'appeler	ils vont s'appeler
@@ -26518,9 +26454,7 @@ w	_v:s'approcher	il s'approche
 w	_v:s'approcher	il s'approchera
 w	_v:s'approcher	il s'approcherait
 w	_v:s'approcher	il s'est approché
-w	_v:s'approcher	il s'est approchée
 w	_v:s'approcher	il s'était approché
-w	_v:s'approcher	il s'était approchée
 w	_v:s'approcher	il se serait approché
 w	_v:s'approcher	il va s'approcher
 w	_v:s'approcher	il vient de s'approcher
@@ -26528,10 +26462,8 @@ w	_v:s'approcher	ils s'approchaient
 w	_v:s'approcher	ils s'approchent
 w	_v:s'approcher	ils s'approcheraient
 w	_v:s'approcher	ils s'approcheront
-w	_v:s'approcher	ils s'étaient approchées
 w	_v:s'approcher	ils s'étaient approchés
 w	_v:s'approcher	ils se seraient approchés
-w	_v:s'approcher	ils se sont approchées
 w	_v:s'approcher	ils se sont approchés
 w	_v:s'approcher	ils viennent de s'approcher
 w	_v:s'approcher	ils vont s'approcher
@@ -26599,9 +26531,7 @@ w	_v:s'arrêter	il s'arrête
 w	_v:s'arrêter	il s'arrêtera
 w	_v:s'arrêter	il s'arrêterait
 w	_v:s'arrêter	il s'est arrêté
-w	_v:s'arrêter	il s'est arrêtée
 w	_v:s'arrêter	il s'était arrêté
-w	_v:s'arrêter	il s'était arrêtée
 w	_v:s'arrêter	il se serait arrêté
 w	_v:s'arrêter	il va s'arrêter
 w	_v:s'arrêter	il vient de s'arrêter
@@ -26609,10 +26539,8 @@ w	_v:s'arrêter	ils s'arrêtaient
 w	_v:s'arrêter	ils s'arrêtent
 w	_v:s'arrêter	ils s'arrêteraient
 w	_v:s'arrêter	ils s'arrêteront
-w	_v:s'arrêter	ils s'étaient arrêtées
 w	_v:s'arrêter	ils s'étaient arrêtés
 w	_v:s'arrêter	ils se seraient arrêtés
-w	_v:s'arrêter	ils se sont arrêtées
 w	_v:s'arrêter	ils se sont arrêtés
 w	_v:s'arrêter	ils viennent de s'arrêter
 w	_v:s'arrêter	ils vont s'arrêter
@@ -26680,9 +26608,7 @@ w	_v:s'asseoir	il s'assied
 w	_v:s'asseoir	il s'assiéra
 w	_v:s'asseoir	il s'assiérait
 w	_v:s'asseoir	il s'est assis
-w	_v:s'asseoir	il s'est assise
 w	_v:s'asseoir	il s'était assis
-w	_v:s'asseoir	il s'était assise
 w	_v:s'asseoir	il se serait assis
 w	_v:s'asseoir	il va s'asseoir
 w	_v:s'asseoir	il vient de s'asseoir
@@ -26691,10 +26617,8 @@ w	_v:s'asseoir	ils s'asseyent
 w	_v:s'asseoir	ils s'assiéraient
 w	_v:s'asseoir	ils s'assiéront
 w	_v:s'asseoir	ils s'étaient assis
-w	_v:s'asseoir	ils s'étaient assises
 w	_v:s'asseoir	ils se seraient assis
 w	_v:s'asseoir	ils se sont assis
-w	_v:s'asseoir	ils se sont assises
 w	_v:s'asseoir	ils viennent de s'asseoir
 w	_v:s'asseoir	ils vont s'asseoir
 w	_v:s'asseoir	je m'asseyais
@@ -26761,9 +26685,7 @@ w	_v:s'efforcer	il s'efforcera
 w	_v:s'efforcer	il s'efforcerait
 w	_v:s'efforcer	il s'efforçait
 w	_v:s'efforcer	il s'est efforcé
-w	_v:s'efforcer	il s'est efforcée
 w	_v:s'efforcer	il s'était efforcé
-w	_v:s'efforcer	il s'était efforcée
 w	_v:s'efforcer	il se serait efforcé
 w	_v:s'efforcer	il va s'efforcer
 w	_v:s'efforcer	il vient de s'efforcer
@@ -26771,10 +26693,8 @@ w	_v:s'efforcer	ils s'efforcent
 w	_v:s'efforcer	ils s'efforceraient
 w	_v:s'efforcer	ils s'efforceront
 w	_v:s'efforcer	ils s'efforçaient
-w	_v:s'efforcer	ils s'étaient efforcées
 w	_v:s'efforcer	ils s'étaient efforcés
 w	_v:s'efforcer	ils se seraient efforcés
-w	_v:s'efforcer	ils se sont efforcées
 w	_v:s'efforcer	ils se sont efforcés
 w	_v:s'efforcer	ils viennent de s'efforcer
 w	_v:s'efforcer	ils vont s'efforcer
@@ -26842,9 +26762,7 @@ w	_v:s'endormir	il s'endormira
 w	_v:s'endormir	il s'endormirait
 w	_v:s'endormir	il s'endort
 w	_v:s'endormir	il s'est endormi
-w	_v:s'endormir	il s'est endormie
 w	_v:s'endormir	il s'était endormi
-w	_v:s'endormir	il s'était endormie
 w	_v:s'endormir	il se serait endormi
 w	_v:s'endormir	il va s'endormir
 w	_v:s'endormir	il vient de s'endormir
@@ -26852,10 +26770,8 @@ w	_v:s'endormir	ils s'endormaient
 w	_v:s'endormir	ils s'endorment
 w	_v:s'endormir	ils s'endormiraient
 w	_v:s'endormir	ils s'endormiront
-w	_v:s'endormir	ils s'étaient endormies
 w	_v:s'endormir	ils s'étaient endormis
 w	_v:s'endormir	ils se seraient endormis
-w	_v:s'endormir	ils se sont endormies
 w	_v:s'endormir	ils se sont endormis
 w	_v:s'endormir	ils viennent de s'endormir
 w	_v:s'endormir	ils vont s'endormir
@@ -26923,9 +26839,7 @@ w	_v:s'ennuyer	il s'ennuiera
 w	_v:s'ennuyer	il s'ennuierait
 w	_v:s'ennuyer	il s'ennuyait
 w	_v:s'ennuyer	il s'est ennuyé
-w	_v:s'ennuyer	il s'est ennuyée
 w	_v:s'ennuyer	il s'était ennuyé
-w	_v:s'ennuyer	il s'était ennuyée
 w	_v:s'ennuyer	il se serait ennuyé
 w	_v:s'ennuyer	il va s'ennuyer
 w	_v:s'ennuyer	il vient de s'ennuyer
@@ -26933,10 +26847,8 @@ w	_v:s'ennuyer	ils s'ennuient
 w	_v:s'ennuyer	ils s'ennuieraient
 w	_v:s'ennuyer	ils s'ennuieront
 w	_v:s'ennuyer	ils s'ennuyaient
-w	_v:s'ennuyer	ils s'étaient ennuyées
 w	_v:s'ennuyer	ils s'étaient ennuyés
 w	_v:s'ennuyer	ils se seraient ennuyés
-w	_v:s'ennuyer	ils se sont ennuyées
 w	_v:s'ennuyer	ils se sont ennuyés
 w	_v:s'ennuyer	ils viennent de s'ennuyer
 w	_v:s'ennuyer	ils vont s'ennuyer
@@ -27004,9 +26916,7 @@ w	_v:s'enrhumer	il s'enrhume
 w	_v:s'enrhumer	il s'enrhumera
 w	_v:s'enrhumer	il s'enrhumerait
 w	_v:s'enrhumer	il s'est enrhumé
-w	_v:s'enrhumer	il s'est enrhumée
 w	_v:s'enrhumer	il s'était enrhumé
-w	_v:s'enrhumer	il s'était enrhumée
 w	_v:s'enrhumer	il se serait enrhumé
 w	_v:s'enrhumer	il va s'enrhumer
 w	_v:s'enrhumer	il vient de s'enrhumer
@@ -27014,10 +26924,8 @@ w	_v:s'enrhumer	ils s'enrhumaient
 w	_v:s'enrhumer	ils s'enrhument
 w	_v:s'enrhumer	ils s'enrhumeraient
 w	_v:s'enrhumer	ils s'enrhumeront
-w	_v:s'enrhumer	ils s'étaient enrhumées
 w	_v:s'enrhumer	ils s'étaient enrhumés
 w	_v:s'enrhumer	ils se seraient enrhumés
-w	_v:s'enrhumer	ils se sont enrhumées
 w	_v:s'enrhumer	ils se sont enrhumés
 w	_v:s'enrhumer	ils viennent de s'enrhumer
 w	_v:s'enrhumer	ils vont s'enrhumer
@@ -27085,9 +26993,7 @@ w	_v:s'entendre	il s'entendait
 w	_v:s'entendre	il s'entendra
 w	_v:s'entendre	il s'entendrait
 w	_v:s'entendre	il s'est entendu
-w	_v:s'entendre	il s'est entendue
 w	_v:s'entendre	il s'était entendu
-w	_v:s'entendre	il s'était entendue
 w	_v:s'entendre	il se serait entendu
 w	_v:s'entendre	il va s'entendre
 w	_v:s'entendre	il vient de s'entendre
@@ -27095,10 +27001,8 @@ w	_v:s'entendre	ils s'entendaient
 w	_v:s'entendre	ils s'entendent
 w	_v:s'entendre	ils s'entendraient
 w	_v:s'entendre	ils s'entendront
-w	_v:s'entendre	ils s'étaient entendues
 w	_v:s'entendre	ils s'étaient entendus
 w	_v:s'entendre	ils se seraient entendus
-w	_v:s'entendre	ils se sont entendues
 w	_v:s'entendre	ils se sont entendus
 w	_v:s'entendre	ils viennent de s'entendre
 w	_v:s'entendre	ils vont s'entendre
@@ -27166,9 +27070,7 @@ w	_v:s'entraîner	il s'entraîne
 w	_v:s'entraîner	il s'entraînera
 w	_v:s'entraîner	il s'entraînerait
 w	_v:s'entraîner	il s'est entraîné
-w	_v:s'entraîner	il s'est entraînée
 w	_v:s'entraîner	il s'était entraîné
-w	_v:s'entraîner	il s'était entraînée
 w	_v:s'entraîner	il se serait entraîné
 w	_v:s'entraîner	il va s'entraîner
 w	_v:s'entraîner	il vient de s'entraîner
@@ -27176,10 +27078,8 @@ w	_v:s'entraîner	ils s'entraînaient
 w	_v:s'entraîner	ils s'entraînent
 w	_v:s'entraîner	ils s'entraîneraient
 w	_v:s'entraîner	ils s'entraîneront
-w	_v:s'entraîner	ils s'étaient entraînées
 w	_v:s'entraîner	ils s'étaient entraînés
 w	_v:s'entraîner	ils se seraient entraînés
-w	_v:s'entraîner	ils se sont entraînées
 w	_v:s'entraîner	ils se sont entraînés
 w	_v:s'entraîner	ils viennent de s'entraîner
 w	_v:s'entraîner	ils vont s'entraîner
@@ -27243,13 +27143,11 @@ w	_v:s'excuser	excuse toi !
 w	_v:s'excuser	excusez vous !
 w	_v:s'excuser	excusons nous !
 w	_v:s'excuser	il s'est excusé
-w	_v:s'excuser	il s'est excusée
 w	_v:s'excuser	il s'excusait
 w	_v:s'excuser	il s'excuse
 w	_v:s'excuser	il s'excusera
 w	_v:s'excuser	il s'excuserait
 w	_v:s'excuser	il s'était excusé
-w	_v:s'excuser	il s'était excusée
 w	_v:s'excuser	il se serait excusé
 w	_v:s'excuser	il va s'excuser
 w	_v:s'excuser	il vient de s'excuser
@@ -27257,10 +27155,8 @@ w	_v:s'excuser	ils s'excusaient
 w	_v:s'excuser	ils s'excusent
 w	_v:s'excuser	ils s'excuseraient
 w	_v:s'excuser	ils s'excuseront
-w	_v:s'excuser	ils s'étaient excusées
 w	_v:s'excuser	ils s'étaient excusés
 w	_v:s'excuser	ils se seraient excusés
-w	_v:s'excuser	ils se sont excusées
 w	_v:s'excuser	ils se sont excusés
 w	_v:s'excuser	ils viennent de s'excuser
 w	_v:s'excuser	ils vont s'excuser
@@ -27324,13 +27220,11 @@ w	_v:s'habiller	habille toi !
 w	_v:s'habiller	habillez vous !
 w	_v:s'habiller	habillons nous !
 w	_v:s'habiller	il s'est habillé
-w	_v:s'habiller	il s'est habillée
 w	_v:s'habiller	il s'habillait
 w	_v:s'habiller	il s'habille
 w	_v:s'habiller	il s'habillera
 w	_v:s'habiller	il s'habillerait
 w	_v:s'habiller	il s'était habillé
-w	_v:s'habiller	il s'était habillée
 w	_v:s'habiller	il se serait habillé
 w	_v:s'habiller	il va s'habiller
 w	_v:s'habiller	il vient de s'habiller
@@ -27338,10 +27232,8 @@ w	_v:s'habiller	ils s'habillaient
 w	_v:s'habiller	ils s'habillent
 w	_v:s'habiller	ils s'habilleraient
 w	_v:s'habiller	ils s'habilleront
-w	_v:s'habiller	ils s'étaient habillées
 w	_v:s'habiller	ils s'étaient habillés
 w	_v:s'habiller	ils se seraient habillés
-w	_v:s'habiller	ils se sont habillées
 w	_v:s'habiller	ils se sont habillés
 w	_v:s'habiller	ils viennent de s'habiller
 w	_v:s'habiller	ils vont s'habiller
@@ -27405,13 +27297,11 @@ w	_v:s'habituer	habitue toi !
 w	_v:s'habituer	habituez vous !
 w	_v:s'habituer	habituons nous !
 w	_v:s'habituer	il s'est habitué
-w	_v:s'habituer	il s'est habituée
 w	_v:s'habituer	il s'habituait
 w	_v:s'habituer	il s'habitue
 w	_v:s'habituer	il s'habituera
 w	_v:s'habituer	il s'habituerait
 w	_v:s'habituer	il s'était habitué
-w	_v:s'habituer	il s'était habituée
 w	_v:s'habituer	il se serait habitué
 w	_v:s'habituer	il va s'habituer
 w	_v:s'habituer	il vient de s'habituer
@@ -27419,10 +27309,8 @@ w	_v:s'habituer	ils s'habituaient
 w	_v:s'habituer	ils s'habituent
 w	_v:s'habituer	ils s'habitueraient
 w	_v:s'habituer	ils s'habitueront
-w	_v:s'habituer	ils s'étaient habituées
 w	_v:s'habituer	ils s'étaient habitués
 w	_v:s'habituer	ils se seraient habitués
-w	_v:s'habituer	ils se sont habituées
 w	_v:s'habituer	ils se sont habitués
 w	_v:s'habituer	ils viennent de s'habituer
 w	_v:s'habituer	ils vont s'habituer
@@ -27483,13 +27371,11 @@ w	_v:s'informer	elles s'étaient informées
 w	_v:s'informer	elles se seraient informées
 w	_v:s'informer	elles se sont informées
 w	_v:s'informer	il s'est informé
-w	_v:s'informer	il s'est informée
 w	_v:s'informer	il s'informait
 w	_v:s'informer	il s'informe
 w	_v:s'informer	il s'informera
 w	_v:s'informer	il s'informerait
 w	_v:s'informer	il s'était informé
-w	_v:s'informer	il s'était informée
 w	_v:s'informer	il se serait informé
 w	_v:s'informer	il va s'informer
 w	_v:s'informer	il vient de s'informer
@@ -27497,10 +27383,8 @@ w	_v:s'informer	ils s'informaient
 w	_v:s'informer	ils s'informent
 w	_v:s'informer	ils s'informeraient
 w	_v:s'informer	ils s'informeront
-w	_v:s'informer	ils s'étaient informées
 w	_v:s'informer	ils s'étaient informés
 w	_v:s'informer	ils se seraient informés
-w	_v:s'informer	ils se sont informées
 w	_v:s'informer	ils se sont informés
 w	_v:s'informer	ils viennent de s'informer
 w	_v:s'informer	ils vont s'informer
@@ -27564,13 +27448,11 @@ w	_v:s'inquiéter	elles s'étaient inquiétées
 w	_v:s'inquiéter	elles se seraient inquiétées
 w	_v:s'inquiéter	elles se sont inquiétées
 w	_v:s'inquiéter	il s'est inquiété
-w	_v:s'inquiéter	il s'est inquiétée
 w	_v:s'inquiéter	il s'inquiète
 w	_v:s'inquiéter	il s'inquiétait
 w	_v:s'inquiéter	il s'inquiétera
 w	_v:s'inquiéter	il s'inquiéterait
 w	_v:s'inquiéter	il s'était inquiété
-w	_v:s'inquiéter	il s'était inquiétée
 w	_v:s'inquiéter	il se serait inquiété
 w	_v:s'inquiéter	il va s'inquiéter
 w	_v:s'inquiéter	il vient de s'inquiéter
@@ -27578,10 +27460,8 @@ w	_v:s'inquiéter	ils s'inquiètent
 w	_v:s'inquiéter	ils s'inquiétaient
 w	_v:s'inquiéter	ils s'inquiéteraient
 w	_v:s'inquiéter	ils s'inquiéteront
-w	_v:s'inquiéter	ils s'étaient inquiétées
 w	_v:s'inquiéter	ils s'étaient inquiétés
 w	_v:s'inquiéter	ils se seraient inquiétés
-w	_v:s'inquiéter	ils se sont inquiétées
 w	_v:s'inquiéter	ils se sont inquiétés
 w	_v:s'inquiéter	ils viennent de s'inquiéter
 w	_v:s'inquiéter	ils vont s'inquiéter
@@ -27645,13 +27525,11 @@ w	_v:s'inscrire	elles s'étaient inscrites
 w	_v:s'inscrire	elles se seraient inscrites
 w	_v:s'inscrire	elles se sont inscrites
 w	_v:s'inscrire	il s'est inscrit
-w	_v:s'inscrire	il s'est inscrite
 w	_v:s'inscrire	il s'inscrira
 w	_v:s'inscrire	il s'inscrirait
 w	_v:s'inscrire	il s'inscrit
 w	_v:s'inscrire	il s'inscrivait
 w	_v:s'inscrire	il s'était inscrit
-w	_v:s'inscrire	il s'était inscrite
 w	_v:s'inscrire	il se serait inscrit
 w	_v:s'inscrire	il va s'inscrire
 w	_v:s'inscrire	il vient de s'inscrire
@@ -27659,10 +27537,8 @@ w	_v:s'inscrire	ils s'inscriraient
 w	_v:s'inscrire	ils s'inscriront
 w	_v:s'inscrire	ils s'inscrivaient
 w	_v:s'inscrire	ils s'inscrivent
-w	_v:s'inscrire	ils s'étaient inscrites
 w	_v:s'inscrire	ils s'étaient inscrits
 w	_v:s'inscrire	ils se seraient inscrits
-w	_v:s'inscrire	ils se sont inscrites
 w	_v:s'inscrire	ils se sont inscrits
 w	_v:s'inscrire	ils viennent de s'inscrire
 w	_v:s'inscrire	ils vont s'inscrire
@@ -27726,13 +27602,11 @@ w	_v:s'installer	elles s'étaient installées
 w	_v:s'installer	elles se seraient installées
 w	_v:s'installer	elles se sont installées
 w	_v:s'installer	il s'est installé
-w	_v:s'installer	il s'est installée
 w	_v:s'installer	il s'installait
 w	_v:s'installer	il s'installe
 w	_v:s'installer	il s'installera
 w	_v:s'installer	il s'installerait
 w	_v:s'installer	il s'était installé
-w	_v:s'installer	il s'était installée
 w	_v:s'installer	il se serait installé
 w	_v:s'installer	il va s'installer
 w	_v:s'installer	il vient de s'installer
@@ -27740,10 +27614,8 @@ w	_v:s'installer	ils s'installaient
 w	_v:s'installer	ils s'installent
 w	_v:s'installer	ils s'installeraient
 w	_v:s'installer	ils s'installeront
-w	_v:s'installer	ils s'étaient installées
 w	_v:s'installer	ils s'étaient installés
 w	_v:s'installer	ils se seraient installés
-w	_v:s'installer	ils se sont installées
 w	_v:s'installer	ils se sont installés
 w	_v:s'installer	ils viennent de s'installer
 w	_v:s'installer	ils vont s'installer
@@ -27807,13 +27679,11 @@ w	_v:s'intéresser	elles s'étaient intéressées
 w	_v:s'intéresser	elles se seraient intéressées
 w	_v:s'intéresser	elles se sont intéressées
 w	_v:s'intéresser	il s'est intéressé
-w	_v:s'intéresser	il s'est intéressée
 w	_v:s'intéresser	il s'intéressait
 w	_v:s'intéresser	il s'intéresse
 w	_v:s'intéresser	il s'intéressera
 w	_v:s'intéresser	il s'intéresserait
 w	_v:s'intéresser	il s'était intéressé
-w	_v:s'intéresser	il s'était intéressée
 w	_v:s'intéresser	il se serait intéressé
 w	_v:s'intéresser	il va s'intéresser
 w	_v:s'intéresser	il vient de s'intéresser
@@ -27821,10 +27691,8 @@ w	_v:s'intéresser	ils s'intéressaient
 w	_v:s'intéresser	ils s'intéressent
 w	_v:s'intéresser	ils s'intéresseraient
 w	_v:s'intéresser	ils s'intéresseront
-w	_v:s'intéresser	ils s'étaient intéressées
 w	_v:s'intéresser	ils s'étaient intéressés
 w	_v:s'intéresser	ils se seraient intéressés
-w	_v:s'intéresser	ils se sont intéressées
 w	_v:s'intéresser	ils se sont intéressés
 w	_v:s'intéresser	ils viennent de s'intéresser
 w	_v:s'intéresser	ils vont s'intéresser
@@ -27888,13 +27756,11 @@ w	_v:s'occuper	elles s'étaient occupées
 w	_v:s'occuper	elles se seraient occupées
 w	_v:s'occuper	elles se sont occupées
 w	_v:s'occuper	il s'est occupé
-w	_v:s'occuper	il s'est occupée
 w	_v:s'occuper	il s'occupait
 w	_v:s'occuper	il s'occupe
 w	_v:s'occuper	il s'occupera
 w	_v:s'occuper	il s'occuperait
 w	_v:s'occuper	il s'était occupé
-w	_v:s'occuper	il s'était occupée
 w	_v:s'occuper	il se serait occupé
 w	_v:s'occuper	il va s'occuper
 w	_v:s'occuper	il vient de s'occuper
@@ -27902,10 +27768,8 @@ w	_v:s'occuper	ils s'occupaient
 w	_v:s'occuper	ils s'occupent
 w	_v:s'occuper	ils s'occuperaient
 w	_v:s'occuper	ils s'occuperont
-w	_v:s'occuper	ils s'étaient occupées
 w	_v:s'occuper	ils s'étaient occupés
 w	_v:s'occuper	ils se seraient occupés
-w	_v:s'occuper	ils se sont occupées
 w	_v:s'occuper	ils se sont occupés
 w	_v:s'occuper	ils viennent de s'occuper
 w	_v:s'occuper	ils vont s'occuper
@@ -27969,13 +27833,11 @@ w	_v:s'énerver	elles s'étaient énervées
 w	_v:s'énerver	elles se seraient énervées
 w	_v:s'énerver	elles se sont énervées
 w	_v:s'énerver	il s'est énervé
-w	_v:s'énerver	il s'est énervée
 w	_v:s'énerver	il s'énervait
 w	_v:s'énerver	il s'énerve
 w	_v:s'énerver	il s'énervera
 w	_v:s'énerver	il s'énerverait
 w	_v:s'énerver	il s'était énervé
-w	_v:s'énerver	il s'était énervée
 w	_v:s'énerver	il se serait énervé
 w	_v:s'énerver	il va s'énerver
 w	_v:s'énerver	il vient de s'énerver
@@ -27983,10 +27845,8 @@ w	_v:s'énerver	ils s'énervaient
 w	_v:s'énerver	ils s'énervent
 w	_v:s'énerver	ils s'énerveraient
 w	_v:s'énerver	ils s'énerveront
-w	_v:s'énerver	ils s'étaient énervées
 w	_v:s'énerver	ils s'étaient énervés
 w	_v:s'énerver	ils se seraient énervés
-w	_v:s'énerver	ils se sont énervées
 w	_v:s'énerver	ils se sont énervés
 w	_v:s'énerver	ils viennent de s'énerver
 w	_v:s'énerver	ils vont s'énerver
@@ -28050,9 +27910,7 @@ w	_v:s'étonner	elles s'étaient étonnées
 w	_v:s'étonner	elles se seraient étonnées
 w	_v:s'étonner	elles se sont étonnées
 w	_v:s'étonner	il s'est étonné
-w	_v:s'étonner	il s'est étonnée
 w	_v:s'étonner	il s'était étonné
-w	_v:s'étonner	il s'était étonnée
 w	_v:s'étonner	il s'étonnait
 w	_v:s'étonner	il s'étonne
 w	_v:s'étonner	il s'étonnera
@@ -28060,14 +27918,12 @@ w	_v:s'étonner	il s'étonnerait
 w	_v:s'étonner	il se serait étonné
 w	_v:s'étonner	il va s'étonner
 w	_v:s'étonner	il vient de s'étonner
-w	_v:s'étonner	ils s'étaient étonnées
 w	_v:s'étonner	ils s'étaient étonnés
 w	_v:s'étonner	ils s'étonnaient
 w	_v:s'étonner	ils s'étonnent
 w	_v:s'étonner	ils s'étonneraient
 w	_v:s'étonner	ils s'étonneront
 w	_v:s'étonner	ils se seraient étonnés
-w	_v:s'étonner	ils se sont étonnées
 w	_v:s'étonner	ils se sont étonnés
 w	_v:s'étonner	ils viennent de s'étonner
 w	_v:s'étonner	ils vont s'étonner
@@ -28594,9 +28450,7 @@ w	_v:se baigner	elles s'étaient baignées
 w	_v:se baigner	elles se seraient baignées
 w	_v:se baigner	elles se sont baignées
 w	_v:se baigner	il s'est baigné
-w	_v:se baigner	il s'est baignée
 w	_v:se baigner	il s'était baigné
-w	_v:se baigner	il s'était baignée
 w	_v:se baigner	il se baignait
 w	_v:se baigner	il se baigne
 w	_v:se baigner	il se baignera
@@ -28604,14 +28458,12 @@ w	_v:se baigner	il se baignerait
 w	_v:se baigner	il se serait baigné
 w	_v:se baigner	il va se baigner
 w	_v:se baigner	il vient de se baigner
-w	_v:se baigner	ils s'étaient baignées
 w	_v:se baigner	ils s'étaient baignés
 w	_v:se baigner	ils se baignaient
 w	_v:se baigner	ils se baignent
 w	_v:se baigner	ils se baigneraient
 w	_v:se baigner	ils se baigneront
 w	_v:se baigner	ils se seraient baignés
-w	_v:se baigner	ils se sont baignées
 w	_v:se baigner	ils se sont baignés
 w	_v:se baigner	ils viennent de se baigner
 w	_v:se baigner	ils vont se baigner
@@ -28675,9 +28527,7 @@ w	_v:se battre	elles s'étaient battues
 w	_v:se battre	elles se seraient battues
 w	_v:se battre	elles se sont battues
 w	_v:se battre	il s'est battu
-w	_v:se battre	il s'est battue
 w	_v:se battre	il s'était battu
-w	_v:se battre	il s'était battue
 w	_v:se battre	il se bat
 w	_v:se battre	il se battait
 w	_v:se battre	il se battra
@@ -28685,14 +28535,12 @@ w	_v:se battre	il se battrait
 w	_v:se battre	il se serait battu
 w	_v:se battre	il va se battre
 w	_v:se battre	il vient de se battre
-w	_v:se battre	ils s'étaient battues
 w	_v:se battre	ils s'étaient battus
 w	_v:se battre	ils se battaient
 w	_v:se battre	ils se battent
 w	_v:se battre	ils se battraient
 w	_v:se battre	ils se battront
 w	_v:se battre	ils se seraient battus
-w	_v:se battre	ils se sont battues
 w	_v:se battre	ils se sont battus
 w	_v:se battre	ils viennent de se battre
 w	_v:se battre	ils vont se battre
@@ -28755,9 +28603,7 @@ w	_v:se blesser	elles s'étaient blessées
 w	_v:se blesser	elles se seraient blessées
 w	_v:se blesser	elles se sont blessées
 w	_v:se blesser	il s'est blessé
-w	_v:se blesser	il s'est blessée
 w	_v:se blesser	il s'était blessé
-w	_v:se blesser	il s'était blessée
 w	_v:se blesser	il se blessait
 w	_v:se blesser	il se blesse
 w	_v:se blesser	il se blessera
@@ -28765,14 +28611,12 @@ w	_v:se blesser	il se blesserait
 w	_v:se blesser	il se serait blessé
 w	_v:se blesser	il va se blesser
 w	_v:se blesser	il vient de se blesser
-w	_v:se blesser	ils s'étaient blessées
 w	_v:se blesser	ils s'étaient blessés
 w	_v:se blesser	ils se blessaient
 w	_v:se blesser	ils se blessent
 w	_v:se blesser	ils se blesseraient
 w	_v:se blesser	ils se blesseront
 w	_v:se blesser	ils se seraient blessés
-w	_v:se blesser	ils se sont blessées
 w	_v:se blesser	ils se sont blessés
 w	_v:se blesser	ils viennent de se blesser
 w	_v:se blesser	ils vont se blesser
@@ -28836,9 +28680,7 @@ w	_v:se changer	elles s'étaient changées
 w	_v:se changer	elles se seraient changées
 w	_v:se changer	elles se sont changées
 w	_v:se changer	il s'est changé
-w	_v:se changer	il s'est changée
 w	_v:se changer	il s'était changé
-w	_v:se changer	il s'était changée
 w	_v:se changer	il se change
 w	_v:se changer	il se changeait
 w	_v:se changer	il se changera
@@ -28846,14 +28688,12 @@ w	_v:se changer	il se changerait
 w	_v:se changer	il se serait changé
 w	_v:se changer	il va se changer
 w	_v:se changer	il vient de se changer
-w	_v:se changer	ils s'étaient changées
 w	_v:se changer	ils s'étaient changés
 w	_v:se changer	ils se changeaient
 w	_v:se changer	ils se changent
 w	_v:se changer	ils se changeraient
 w	_v:se changer	ils se changeront
 w	_v:se changer	ils se seraient changés
-w	_v:se changer	ils se sont changées
 w	_v:se changer	ils se sont changés
 w	_v:se changer	ils viennent de se changer
 w	_v:se changer	ils vont se changer
@@ -28917,9 +28757,7 @@ w	_v:se comporter	elles s'étaient comportées
 w	_v:se comporter	elles se seraient comportées
 w	_v:se comporter	elles se sont comportées
 w	_v:se comporter	il s'est comporté
-w	_v:se comporter	il s'est comportée
 w	_v:se comporter	il s'était comporté
-w	_v:se comporter	il s'était comportée
 w	_v:se comporter	il se comportait
 w	_v:se comporter	il se comporte
 w	_v:se comporter	il se comportera
@@ -28927,14 +28765,12 @@ w	_v:se comporter	il se comporterait
 w	_v:se comporter	il se serait comporté
 w	_v:se comporter	il va se comporter
 w	_v:se comporter	il vient de se comporter
-w	_v:se comporter	ils s'étaient comportées
 w	_v:se comporter	ils s'étaient comportés
 w	_v:se comporter	ils se comportaient
 w	_v:se comporter	ils se comportent
 w	_v:se comporter	ils se comporteraient
 w	_v:se comporter	ils se comporteront
 w	_v:se comporter	ils se seraient comportés
-w	_v:se comporter	ils se sont comportées
 w	_v:se comporter	ils se sont comportés
 w	_v:se comporter	ils viennent de se comporter
 w	_v:se comporter	ils vont se comporter
@@ -28998,9 +28834,7 @@ w	_v:se concentrer	elles s'étaient concentrées
 w	_v:se concentrer	elles se seraient concentrées
 w	_v:se concentrer	elles se sont concentrées
 w	_v:se concentrer	il s'est concentré
-w	_v:se concentrer	il s'est concentrée
 w	_v:se concentrer	il s'était concentré
-w	_v:se concentrer	il s'était concentrée
 w	_v:se concentrer	il se concentrait
 w	_v:se concentrer	il se concentre
 w	_v:se concentrer	il se concentrera
@@ -29008,14 +28842,12 @@ w	_v:se concentrer	il se concentrerait
 w	_v:se concentrer	il se serait concentré
 w	_v:se concentrer	il va se concentrer
 w	_v:se concentrer	il vient de se concentrer
-w	_v:se concentrer	ils s'étaient concentrées
 w	_v:se concentrer	ils s'étaient concentrés
 w	_v:se concentrer	ils se concentraient
 w	_v:se concentrer	ils se concentrent
 w	_v:se concentrer	ils se concentreraient
 w	_v:se concentrer	ils se concentreront
 w	_v:se concentrer	ils se seraient concentrés
-w	_v:se concentrer	ils se sont concentrées
 w	_v:se concentrer	ils se sont concentrés
 w	_v:se concentrer	ils viennent de se concentrer
 w	_v:se concentrer	ils vont se concentrer
@@ -29071,26 +28903,24 @@ w	_v:se concentrer	vous vous êtes concentrées
 w	_v:se concentrer	vous vous êtes concentrés
 w	_v:se connaître	connaissez vous !
 w	_v:se connaître	connaissons nous !
+w	_v:se connaître	elle s'est connue
+w	_v:se connaître	elle s'était connue
 w	_v:se connaître	elles s'étaient connues
 w	_v:se connaître	elles se seraient connues
 w	_v:se connaître	elles se sont connues
 w	_v:se connaître	il s'est connu
-w	_v:se connaître	il s'est connue
 w	_v:se connaître	il s'était connu
-w	_v:se connaître	il s'était connue
 w	_v:se connaître	il se connaissait
 w	_v:se connaître	il se connaît
 w	_v:se connaître	il se connaîtra
 w	_v:se connaître	il se connaîtrait
 w	_v:se connaître	il va se connaître
-w	_v:se connaître	ils s'étaient connues
 w	_v:se connaître	ils s'étaient connus
 w	_v:se connaître	ils se connaissaient
 w	_v:se connaître	ils se connaissent
 w	_v:se connaître	ils se connaîtraient
 w	_v:se connaître	ils se connaîtront
 w	_v:se connaître	ils se seraient connus
-w	_v:se connaître	ils se sont connues
 w	_v:se connaître	ils se sont connus
 w	_v:se connaître	ils viennent de se connaître
 w	_v:se connaître	ils vont se connaître
@@ -29147,9 +28977,7 @@ w	_v:se coucher	elles s'étaient couchées
 w	_v:se coucher	elles se seraient couchées
 w	_v:se coucher	elles se sont couchées
 w	_v:se coucher	il s'est couché
-w	_v:se coucher	il s'est couchée
 w	_v:se coucher	il s'était couché
-w	_v:se coucher	il s'était couchée
 w	_v:se coucher	il se couchait
 w	_v:se coucher	il se couche
 w	_v:se coucher	il se couchera
@@ -29157,14 +28985,12 @@ w	_v:se coucher	il se coucherait
 w	_v:se coucher	il se serait couché
 w	_v:se coucher	il va se coucher
 w	_v:se coucher	il vient de se coucher
-w	_v:se coucher	ils s'étaient couchées
 w	_v:se coucher	ils s'étaient couchés
 w	_v:se coucher	ils se couchaient
 w	_v:se coucher	ils se couchent
 w	_v:se coucher	ils se coucheraient
 w	_v:se coucher	ils se coucheront
 w	_v:se coucher	ils se seraient couchés
-w	_v:se coucher	ils se sont couchées
 w	_v:se coucher	ils se sont couchés
 w	_v:se coucher	ils viennent de se coucher
 w	_v:se coucher	ils vont se coucher
@@ -29228,9 +29054,7 @@ w	_v:se disputer	elles s'étaient disputées
 w	_v:se disputer	elles se seraient disputées
 w	_v:se disputer	elles se sont disputées
 w	_v:se disputer	il s'est disputé
-w	_v:se disputer	il s'est disputée
 w	_v:se disputer	il s'était disputé
-w	_v:se disputer	il s'était disputée
 w	_v:se disputer	il se disputait
 w	_v:se disputer	il se dispute
 w	_v:se disputer	il se disputera
@@ -29238,14 +29062,12 @@ w	_v:se disputer	il se disputerait
 w	_v:se disputer	il se serait disputé
 w	_v:se disputer	il va se disputer
 w	_v:se disputer	il vient de se disputer
-w	_v:se disputer	ils s'étaient disputées
 w	_v:se disputer	ils s'étaient disputés
 w	_v:se disputer	ils se disputaient
 w	_v:se disputer	ils se disputent
 w	_v:se disputer	ils se disputeraient
 w	_v:se disputer	ils se disputeront
 w	_v:se disputer	ils se seraient disputés
-w	_v:se disputer	ils se sont disputées
 w	_v:se disputer	ils se sont disputés
 w	_v:se disputer	ils viennent de se disputer
 w	_v:se disputer	ils vont se disputer
@@ -29309,9 +29131,7 @@ w	_v:se doucher	elles s'étaient douchées
 w	_v:se doucher	elles se seraient douchées
 w	_v:se doucher	elles se sont douchées
 w	_v:se doucher	il s'est douché
-w	_v:se doucher	il s'est douchée
 w	_v:se doucher	il s'était douché
-w	_v:se doucher	il s'était douchée
 w	_v:se doucher	il se douchait
 w	_v:se doucher	il se douche
 w	_v:se doucher	il se douchera
@@ -29319,14 +29139,12 @@ w	_v:se doucher	il se doucherait
 w	_v:se doucher	il se serait douché
 w	_v:se doucher	il va se doucher
 w	_v:se doucher	il vient de se doucher
-w	_v:se doucher	ils s'étaient douchées
 w	_v:se doucher	ils s'étaient douchés
 w	_v:se doucher	ils se douchaient
 w	_v:se doucher	ils se douchent
 w	_v:se doucher	ils se doucheraient
 w	_v:se doucher	ils se doucheront
 w	_v:se doucher	ils se seraient douchés
-w	_v:se doucher	ils se sont douchées
 w	_v:se doucher	ils se sont douchés
 w	_v:se doucher	ils viennent de se doucher
 w	_v:se doucher	ils vont se doucher
@@ -29390,9 +29208,7 @@ w	_v:se débrouiller	elles s'étaient débrouillées
 w	_v:se débrouiller	elles se seraient débrouillées
 w	_v:se débrouiller	elles se sont débrouillées
 w	_v:se débrouiller	il s'est débrouillé
-w	_v:se débrouiller	il s'est débrouillée
 w	_v:se débrouiller	il s'était débrouillé
-w	_v:se débrouiller	il s'était débrouillée
 w	_v:se débrouiller	il se débrouillait
 w	_v:se débrouiller	il se débrouille
 w	_v:se débrouiller	il se débrouillera
@@ -29400,14 +29216,12 @@ w	_v:se débrouiller	il se débrouillerait
 w	_v:se débrouiller	il se serait débrouillé
 w	_v:se débrouiller	il va se débrouiller
 w	_v:se débrouiller	il vient de se débrouiller
-w	_v:se débrouiller	ils s'étaient débrouillées
 w	_v:se débrouiller	ils s'étaient débrouillés
 w	_v:se débrouiller	ils se débrouillaient
 w	_v:se débrouiller	ils se débrouillent
 w	_v:se débrouiller	ils se débrouilleraient
 w	_v:se débrouiller	ils se débrouilleront
 w	_v:se débrouiller	ils se seraient débrouillés
-w	_v:se débrouiller	ils se sont débrouillées
 w	_v:se débrouiller	ils se sont débrouillés
 w	_v:se débrouiller	ils viennent de se débrouiller
 w	_v:se débrouiller	ils vont se débrouiller
@@ -29471,9 +29285,7 @@ w	_v:se décider	elles s'étaient décidées
 w	_v:se décider	elles se seraient décidées
 w	_v:se décider	elles se sont décidées
 w	_v:se décider	il s'est décidé
-w	_v:se décider	il s'est décidée
 w	_v:se décider	il s'était décidé
-w	_v:se décider	il s'était décidée
 w	_v:se décider	il se décidait
 w	_v:se décider	il se décide
 w	_v:se décider	il se décidera
@@ -29481,14 +29293,12 @@ w	_v:se décider	il se déciderait
 w	_v:se décider	il se serait décidé
 w	_v:se décider	il va se décider
 w	_v:se décider	il vient de se décider
-w	_v:se décider	ils s'étaient décidées
 w	_v:se décider	ils s'étaient décidés
 w	_v:se décider	ils se décidaient
 w	_v:se décider	ils se décident
 w	_v:se décider	ils se décideraient
 w	_v:se décider	ils se décideront
 w	_v:se décider	ils se seraient décidés
-w	_v:se décider	ils se sont décidées
 w	_v:se décider	ils se sont décidés
 w	_v:se décider	ils viennent de se décider
 w	_v:se décider	ils vont se décider
@@ -29552,9 +29362,7 @@ w	_v:se déplacer	elles s'étaient déplacées
 w	_v:se déplacer	elles se seraient déplacées
 w	_v:se déplacer	elles se sont déplacées
 w	_v:se déplacer	il s'est déplacé
-w	_v:se déplacer	il s'est déplacée
 w	_v:se déplacer	il s'était déplacé
-w	_v:se déplacer	il s'était déplacée
 w	_v:se déplacer	il se déplace
 w	_v:se déplacer	il se déplacera
 w	_v:se déplacer	il se déplacerait
@@ -29562,14 +29370,12 @@ w	_v:se déplacer	il se déplaçait
 w	_v:se déplacer	il se serait déplacé
 w	_v:se déplacer	il va se déplacer
 w	_v:se déplacer	il vient de se déplacer
-w	_v:se déplacer	ils s'étaient déplacées
 w	_v:se déplacer	ils s'étaient déplacés
 w	_v:se déplacer	ils se déplacent
 w	_v:se déplacer	ils se déplaceraient
 w	_v:se déplacer	ils se déplaceront
 w	_v:se déplacer	ils se déplaçaient
 w	_v:se déplacer	ils se seraient déplacés
-w	_v:se déplacer	ils se sont déplacées
 w	_v:se déplacer	ils se sont déplacés
 w	_v:se déplacer	ils viennent de se déplacer
 w	_v:se déplacer	ils vont se déplacer
@@ -29633,9 +29439,7 @@ w	_v:se dépêcher	elles s'étaient dépêchées
 w	_v:se dépêcher	elles se seraient dépêchées
 w	_v:se dépêcher	elles se sont dépêchées
 w	_v:se dépêcher	il s'est dépêché
-w	_v:se dépêcher	il s'est dépêchée
 w	_v:se dépêcher	il s'était dépêché
-w	_v:se dépêcher	il s'était dépêchée
 w	_v:se dépêcher	il se dépêchait
 w	_v:se dépêcher	il se dépêche
 w	_v:se dépêcher	il se dépêchera
@@ -29643,14 +29447,12 @@ w	_v:se dépêcher	il se dépêcherait
 w	_v:se dépêcher	il se serait dépêché
 w	_v:se dépêcher	il va se dépêcher
 w	_v:se dépêcher	il vient de se dépêcher
-w	_v:se dépêcher	ils s'étaient dépêchées
 w	_v:se dépêcher	ils s'étaient dépêchés
 w	_v:se dépêcher	ils se dépêchaient
 w	_v:se dépêcher	ils se dépêchent
 w	_v:se dépêcher	ils se dépêcheraient
 w	_v:se dépêcher	ils se dépêcheront
 w	_v:se dépêcher	ils se seraient dépêchés
-w	_v:se dépêcher	ils se sont dépêchées
 w	_v:se dépêcher	ils se sont dépêchés
 w	_v:se dépêcher	ils viennent de se dépêcher
 w	_v:se dépêcher	ils vont se dépêcher
@@ -29714,9 +29516,7 @@ w	_v:se déshabiller	elles s'étaient déshabillées
 w	_v:se déshabiller	elles se seraient déshabillées
 w	_v:se déshabiller	elles se sont déshabillées
 w	_v:se déshabiller	il s'est déshabillé
-w	_v:se déshabiller	il s'est déshabillée
 w	_v:se déshabiller	il s'était déshabillé
-w	_v:se déshabiller	il s'était déshabillée
 w	_v:se déshabiller	il se déshabillait
 w	_v:se déshabiller	il se déshabille
 w	_v:se déshabiller	il se déshabillera
@@ -29724,14 +29524,12 @@ w	_v:se déshabiller	il se déshabillerait
 w	_v:se déshabiller	il se serait déshabillé
 w	_v:se déshabiller	il va se déshabiller
 w	_v:se déshabiller	il vient de se déshabiller
-w	_v:se déshabiller	ils s'étaient déshabillées
 w	_v:se déshabiller	ils s'étaient déshabillés
 w	_v:se déshabiller	ils se déshabillaient
 w	_v:se déshabiller	ils se déshabillent
 w	_v:se déshabiller	ils se déshabilleraient
 w	_v:se déshabiller	ils se déshabilleront
 w	_v:se déshabiller	ils se seraient déshabillés
-w	_v:se déshabiller	ils se sont déshabillées
 w	_v:se déshabiller	ils se sont déshabillés
 w	_v:se déshabiller	ils viennent de se déshabiller
 w	_v:se déshabiller	ils vont se déshabiller
@@ -29795,9 +29593,7 @@ w	_v:se détendre	elles s'étaient détendues
 w	_v:se détendre	elles se seraient détendues
 w	_v:se détendre	elles se sont détendues
 w	_v:se détendre	il s'est détendu
-w	_v:se détendre	il s'est détendue
 w	_v:se détendre	il s'était détendu
-w	_v:se détendre	il s'était détendue
 w	_v:se détendre	il se détend
 w	_v:se détendre	il se détendait
 w	_v:se détendre	il se détendra
@@ -29805,14 +29601,12 @@ w	_v:se détendre	il se détendrait
 w	_v:se détendre	il se serait détendu
 w	_v:se détendre	il va se détendre
 w	_v:se détendre	il vient de se détendre
-w	_v:se détendre	ils s'étaient détendues
 w	_v:se détendre	ils s'étaient détendus
 w	_v:se détendre	ils se détendaient
 w	_v:se détendre	ils se détendent
 w	_v:se détendre	ils se détendraient
 w	_v:se détendre	ils se détendront
 w	_v:se détendre	ils se seraient détendus
-w	_v:se détendre	ils se sont détendues
 w	_v:se détendre	ils se sont détendus
 w	_v:se détendre	ils viennent de se détendre
 w	_v:se détendre	ils vont se détendre
@@ -29876,9 +29670,7 @@ w	_v:se fâcher	fâche toi !
 w	_v:se fâcher	fâchez vous !
 w	_v:se fâcher	fâchons nous !
 w	_v:se fâcher	il s'est fâché
-w	_v:se fâcher	il s'est fâchée
 w	_v:se fâcher	il s'était fâché
-w	_v:se fâcher	il s'était fâchée
 w	_v:se fâcher	il se fâchait
 w	_v:se fâcher	il se fâche
 w	_v:se fâcher	il se fâchera
@@ -29886,14 +29678,12 @@ w	_v:se fâcher	il se fâcherait
 w	_v:se fâcher	il se serait fâché
 w	_v:se fâcher	il va se fâcher
 w	_v:se fâcher	il vient de se fâcher
-w	_v:se fâcher	ils s'étaient fâchées
 w	_v:se fâcher	ils s'étaient fâchés
 w	_v:se fâcher	ils se fâchaient
 w	_v:se fâcher	ils se fâchent
 w	_v:se fâcher	ils se fâcheraient
 w	_v:se fâcher	ils se fâcheront
 w	_v:se fâcher	ils se seraient fâchés
-w	_v:se fâcher	ils se sont fâchées
 w	_v:se fâcher	ils se sont fâchés
 w	_v:se fâcher	ils viennent de se fâcher
 w	_v:se fâcher	ils vont se fâcher
@@ -29957,9 +29747,7 @@ w	_v:se garer	gare toi !
 w	_v:se garer	garez vous !
 w	_v:se garer	garons nous !
 w	_v:se garer	il s'est garé
-w	_v:se garer	il s'est garée
 w	_v:se garer	il s'était garé
-w	_v:se garer	il s'était garée
 w	_v:se garer	il se garait
 w	_v:se garer	il se gare
 w	_v:se garer	il se garera
@@ -29967,14 +29755,12 @@ w	_v:se garer	il se garerait
 w	_v:se garer	il se serait garé
 w	_v:se garer	il va se garer
 w	_v:se garer	il vient de se garer
-w	_v:se garer	ils s'étaient garées
 w	_v:se garer	ils s'étaient garés
 w	_v:se garer	ils se garaient
 w	_v:se garer	ils se garent
 w	_v:se garer	ils se gareraient
 w	_v:se garer	ils se gareront
 w	_v:se garer	ils se seraient garés
-w	_v:se garer	ils se sont garées
 w	_v:se garer	ils se sont garés
 w	_v:se garer	ils viennent de se garer
 w	_v:se garer	ils vont se garer
@@ -30034,23 +29820,19 @@ w	_v:se lever	elles s'étaient levées
 w	_v:se lever	elles se seraient levées
 w	_v:se lever	elles se sont levées
 w	_v:se lever	il s'est levé
-w	_v:se lever	il s'est levée
 w	_v:se lever	il s'était levé
-w	_v:se lever	il s'était levée
 w	_v:se lever	il se levait
 w	_v:se lever	il se lève
 w	_v:se lever	il se lèvera
 w	_v:se lever	il se lèverait
 w	_v:se lever	il se serait levé
 w	_v:se lever	il vient de se lever
-w	_v:se lever	ils s'étaient levées
 w	_v:se lever	ils s'étaient levés
 w	_v:se lever	ils se levaient
 w	_v:se lever	ils se lèvent
 w	_v:se lever	ils se lèveraient
 w	_v:se lever	ils se lèveront
 w	_v:se lever	ils se seraient levés
-w	_v:se lever	ils se sont levées
 w	_v:se lever	ils se sont levés
 w	_v:se lever	ils viennent de se lever
 w	_v:se lever	ils vont se lever
@@ -30114,9 +29896,7 @@ w	_v:se maquiller	elles s'étaient maquillées
 w	_v:se maquiller	elles se seraient maquillées
 w	_v:se maquiller	elles se sont maquillées
 w	_v:se maquiller	il s'est maquillé
-w	_v:se maquiller	il s'est maquillée
 w	_v:se maquiller	il s'était maquillé
-w	_v:se maquiller	il s'était maquillée
 w	_v:se maquiller	il se maquillait
 w	_v:se maquiller	il se maquille
 w	_v:se maquiller	il se maquillera
@@ -30124,14 +29904,12 @@ w	_v:se maquiller	il se maquillerait
 w	_v:se maquiller	il se serait maquillé
 w	_v:se maquiller	il va se maquiller
 w	_v:se maquiller	il vient de se maquiller
-w	_v:se maquiller	ils s'étaient maquillées
 w	_v:se maquiller	ils s'étaient maquillés
 w	_v:se maquiller	ils se maquillaient
 w	_v:se maquiller	ils se maquillent
 w	_v:se maquiller	ils se maquilleraient
 w	_v:se maquiller	ils se maquilleront
 w	_v:se maquiller	ils se seraient maquillés
-w	_v:se maquiller	ils se sont maquillées
 w	_v:se maquiller	ils se sont maquillés
 w	_v:se maquiller	ils viennent de se maquiller
 w	_v:se maquiller	ils vont se maquiller
@@ -30195,9 +29973,7 @@ w	_v:se marier	elles s'étaient mariées
 w	_v:se marier	elles se seraient mariées
 w	_v:se marier	elles se sont mariées
 w	_v:se marier	il s'est marié
-w	_v:se marier	il s'est mariée
 w	_v:se marier	il s'était marié
-w	_v:se marier	il s'était mariée
 w	_v:se marier	il se mariait
 w	_v:se marier	il se marie
 w	_v:se marier	il se mariera
@@ -30205,14 +29981,12 @@ w	_v:se marier	il se marierait
 w	_v:se marier	il se serait marié
 w	_v:se marier	il va se marier
 w	_v:se marier	il vient de se marier
-w	_v:se marier	ils s'étaient mariées
 w	_v:se marier	ils s'étaient mariés
 w	_v:se marier	ils se mariaient
 w	_v:se marier	ils se marient
 w	_v:se marier	ils se marieraient
 w	_v:se marier	ils se marieront
 w	_v:se marier	ils se seraient mariés
-w	_v:se marier	ils se sont mariées
 w	_v:se marier	ils se sont mariés
 w	_v:se marier	ils viennent de se marier
 w	_v:se marier	ils vont se marier
@@ -30276,9 +30050,7 @@ w	_v:se moquer	elles s'étaient moquées
 w	_v:se moquer	elles se seraient moquées
 w	_v:se moquer	elles se sont moquées
 w	_v:se moquer	il s'est moqué
-w	_v:se moquer	il s'est moquée
 w	_v:se moquer	il s'était moqué
-w	_v:se moquer	il s'était moquée
 w	_v:se moquer	il se moquait
 w	_v:se moquer	il se moque
 w	_v:se moquer	il se moquera
@@ -30286,14 +30058,12 @@ w	_v:se moquer	il se moquerait
 w	_v:se moquer	il se serait moqué
 w	_v:se moquer	il va se moquer
 w	_v:se moquer	il vient de se moquer
-w	_v:se moquer	ils s'étaient moquées
 w	_v:se moquer	ils s'étaient moqués
 w	_v:se moquer	ils se moquaient
 w	_v:se moquer	ils se moquent
 w	_v:se moquer	ils se moqueraient
 w	_v:se moquer	ils se moqueront
 w	_v:se moquer	ils se seraient moqués
-w	_v:se moquer	ils se sont moquées
 w	_v:se moquer	ils se sont moqués
 w	_v:se moquer	ils viennent de se moquer
 w	_v:se moquer	ils vont se moquer
@@ -30357,9 +30127,7 @@ w	_v:se méfier	elles s'étaient méfiées
 w	_v:se méfier	elles se seraient méfiées
 w	_v:se méfier	elles se sont méfiées
 w	_v:se méfier	il s'est méfié
-w	_v:se méfier	il s'est méfiée
 w	_v:se méfier	il s'était méfié
-w	_v:se méfier	il s'était méfiée
 w	_v:se méfier	il se méfiait
 w	_v:se méfier	il se méfie
 w	_v:se méfier	il se méfiera
@@ -30367,14 +30135,12 @@ w	_v:se méfier	il se méfierait
 w	_v:se méfier	il se serait méfié
 w	_v:se méfier	il va se méfier
 w	_v:se méfier	il vient de se méfier
-w	_v:se méfier	ils s'étaient méfiées
 w	_v:se méfier	ils s'étaient méfiés
 w	_v:se méfier	ils se méfiaient
 w	_v:se méfier	ils se méfient
 w	_v:se méfier	ils se méfieraient
 w	_v:se méfier	ils se méfieront
 w	_v:se méfier	ils se seraient méfiés
-w	_v:se méfier	ils se sont méfiées
 w	_v:se méfier	ils se sont méfiés
 w	_v:se méfier	ils viennent de se méfier
 w	_v:se méfier	ils vont se méfier
@@ -30438,9 +30204,7 @@ w	_v:se passer	elles s'étaient passées
 w	_v:se passer	elles se seraient passées
 w	_v:se passer	elles se sont passées
 w	_v:se passer	il s'est passé
-w	_v:se passer	il s'est passée
 w	_v:se passer	il s'était passé
-w	_v:se passer	il s'était passée
 w	_v:se passer	il se passait
 w	_v:se passer	il se passe
 w	_v:se passer	il se passera
@@ -30448,14 +30212,12 @@ w	_v:se passer	il se passerait
 w	_v:se passer	il se serait passé
 w	_v:se passer	il va se passer
 w	_v:se passer	il vient de se passer
-w	_v:se passer	ils s'étaient passées
 w	_v:se passer	ils s'étaient passés
 w	_v:se passer	ils se passaient
 w	_v:se passer	ils se passent
 w	_v:se passer	ils se passeraient
 w	_v:se passer	ils se passeront
 w	_v:se passer	ils se seraient passés
-w	_v:se passer	ils se sont passées
 w	_v:se passer	ils se sont passés
 w	_v:se passer	ils viennent de se passer
 w	_v:se passer	ils vont se passer
@@ -30519,9 +30281,7 @@ w	_v:se perdre	elles s'étaient perdues
 w	_v:se perdre	elles se seraient perdues
 w	_v:se perdre	elles se sont perdues
 w	_v:se perdre	il s'est perdu
-w	_v:se perdre	il s'est perdue
 w	_v:se perdre	il s'était perdu
-w	_v:se perdre	il s'était perdue
 w	_v:se perdre	il se perd
 w	_v:se perdre	il se perdait
 w	_v:se perdre	il se perdra
@@ -30529,14 +30289,12 @@ w	_v:se perdre	il se perdrait
 w	_v:se perdre	il se serait perdu
 w	_v:se perdre	il va se perdre
 w	_v:se perdre	il vient de se perdre
-w	_v:se perdre	ils s'étaient perdues
 w	_v:se perdre	ils s'étaient perdus
 w	_v:se perdre	ils se perdaient
 w	_v:se perdre	ils se perdent
 w	_v:se perdre	ils se perdraient
 w	_v:se perdre	ils se perdront
 w	_v:se perdre	ils se seraient perdus
-w	_v:se perdre	ils se sont perdues
 w	_v:se perdre	ils se sont perdus
 w	_v:se perdre	ils viennent de se perdre
 w	_v:se perdre	ils vont se perdre
@@ -30600,9 +30358,7 @@ w	_v:se plaindre	elles s'étaient plaintes
 w	_v:se plaindre	elles se seraient plaintes
 w	_v:se plaindre	elles se sont plaintes
 w	_v:se plaindre	il s'est plaint
-w	_v:se plaindre	il s'est plainte
 w	_v:se plaindre	il s'était plaint
-w	_v:se plaindre	il s'était plainte
 w	_v:se plaindre	il se plaignait
 w	_v:se plaindre	il se plaindra
 w	_v:se plaindre	il se plaindrait
@@ -30610,14 +30366,12 @@ w	_v:se plaindre	il se plaint
 w	_v:se plaindre	il se serait plaint
 w	_v:se plaindre	il va se plaindre
 w	_v:se plaindre	il vient de se plaindre
-w	_v:se plaindre	ils s'étaient plaintes
 w	_v:se plaindre	ils s'étaient plaints
 w	_v:se plaindre	ils se plaignaient
 w	_v:se plaindre	ils se plaignent
 w	_v:se plaindre	ils se plaindraient
 w	_v:se plaindre	ils se plaindront
 w	_v:se plaindre	ils se seraient plaints
-w	_v:se plaindre	ils se sont plaintes
 w	_v:se plaindre	ils se sont plaints
 w	_v:se plaindre	ils viennent de se plaindre
 w	_v:se plaindre	ils vont se plaindre
@@ -30681,9 +30435,7 @@ w	_v:se promener	elles s'étaient promenées
 w	_v:se promener	elles se seraient promenées
 w	_v:se promener	elles se sont promenées
 w	_v:se promener	il s'est promené
-w	_v:se promener	il s'est promenée
 w	_v:se promener	il s'était promené
-w	_v:se promener	il s'était promenée
 w	_v:se promener	il se promenait
 w	_v:se promener	il se promène
 w	_v:se promener	il se promènera
@@ -30691,14 +30443,12 @@ w	_v:se promener	il se promènerait
 w	_v:se promener	il se serait promené
 w	_v:se promener	il va se promener
 w	_v:se promener	il vient de se promener
-w	_v:se promener	ils s'étaient promenées
 w	_v:se promener	ils s'étaient promenés
 w	_v:se promener	ils se promenaient
 w	_v:se promener	ils se promènent
 w	_v:se promener	ils se promèneraient
 w	_v:se promener	ils se promèneront
 w	_v:se promener	ils se seraient promenés
-w	_v:se promener	ils se sont promenées
 w	_v:se promener	ils se sont promenés
 w	_v:se promener	ils viennent de se promener
 w	_v:se promener	ils vont se promener
@@ -30762,9 +30512,7 @@ w	_v:se présenter	elles s'étaient présentées
 w	_v:se présenter	elles se seraient présentées
 w	_v:se présenter	elles se sont présentées
 w	_v:se présenter	il s'est présenté
-w	_v:se présenter	il s'est présentée
 w	_v:se présenter	il s'était présenté
-w	_v:se présenter	il s'était présentée
 w	_v:se présenter	il se présentait
 w	_v:se présenter	il se présente
 w	_v:se présenter	il se présentera
@@ -30772,14 +30520,12 @@ w	_v:se présenter	il se présenterait
 w	_v:se présenter	il se serait présenté
 w	_v:se présenter	il va se présenter
 w	_v:se présenter	il vient de se présenter
-w	_v:se présenter	ils s'étaient présentées
 w	_v:se présenter	ils s'étaient présentés
 w	_v:se présenter	ils se présentaient
 w	_v:se présenter	ils se présentent
 w	_v:se présenter	ils se présenteraient
 w	_v:se présenter	ils se présenteront
 w	_v:se présenter	ils se seraient présentés
-w	_v:se présenter	ils se sont présentées
 w	_v:se présenter	ils se sont présentés
 w	_v:se présenter	ils viennent de se présenter
 w	_v:se présenter	ils vont se présenter
@@ -30843,9 +30589,7 @@ w	_v:se raser	elles s'étaient rasées
 w	_v:se raser	elles se seraient rasées
 w	_v:se raser	elles se sont rasées
 w	_v:se raser	il s'est rasé
-w	_v:se raser	il s'est rasée
 w	_v:se raser	il s'était rasé
-w	_v:se raser	il s'était rasée
 w	_v:se raser	il se rasait
 w	_v:se raser	il se rase
 w	_v:se raser	il se rasera
@@ -30853,14 +30597,12 @@ w	_v:se raser	il se raserait
 w	_v:se raser	il se serait rasé
 w	_v:se raser	il va se raser
 w	_v:se raser	il vient de se raser
-w	_v:se raser	ils s'étaient rasées
 w	_v:se raser	ils s'étaient rasés
 w	_v:se raser	ils se rasaient
 w	_v:se raser	ils se rasent
 w	_v:se raser	ils se raseraient
 w	_v:se raser	ils se raseront
 w	_v:se raser	ils se seraient rasés
-w	_v:se raser	ils se sont rasées
 w	_v:se raser	ils se sont rasés
 w	_v:se raser	ils viennent de se raser
 w	_v:se raser	ils vont se raser
@@ -30924,9 +30666,7 @@ w	_v:se remettre	elles s'étaient remises
 w	_v:se remettre	elles se seraient remises
 w	_v:se remettre	elles se sont remises
 w	_v:se remettre	il s'est remis
-w	_v:se remettre	il s'est remise
 w	_v:se remettre	il s'était remis
-w	_v:se remettre	il s'était remise
 w	_v:se remettre	il se remet
 w	_v:se remettre	il se remettait
 w	_v:se remettre	il se remettra
@@ -30935,14 +30675,12 @@ w	_v:se remettre	il se serait remis
 w	_v:se remettre	il va se remettre
 w	_v:se remettre	il vient de se remettre
 w	_v:se remettre	ils s'étaient remis
-w	_v:se remettre	ils s'étaient remises
 w	_v:se remettre	ils se remettaient
 w	_v:se remettre	ils se remettent
 w	_v:se remettre	ils se remettraient
 w	_v:se remettre	ils se remettront
 w	_v:se remettre	ils se seraient remis
 w	_v:se remettre	ils se sont remis
-w	_v:se remettre	ils se sont remises
 w	_v:se remettre	ils viennent de se remettre
 w	_v:se remettre	ils vont se remettre
 w	_v:se remettre	je m'étais remis
@@ -30998,26 +30736,24 @@ w	_v:se remettre	vous vous étiez remis
 w	_v:se remettre	vous vous étiez remises
 w	_v:se remettre	vous vous êtes remis
 w	_v:se remettre	vous vous êtes remises
+w	_v:se rencontrer	elle s'est rencontrée
+w	_v:se rencontrer	elle s'était rencontrée
 w	_v:se rencontrer	elles s'étaient rencontrées
 w	_v:se rencontrer	elles se seraient rencontrées
 w	_v:se rencontrer	elles se sont rencontrées
 w	_v:se rencontrer	il s'est rencontré
-w	_v:se rencontrer	il s'est rencontrée
 w	_v:se rencontrer	il s'était rencontré
-w	_v:se rencontrer	il s'était rencontrée
 w	_v:se rencontrer	il se rencontrait
 w	_v:se rencontrer	il se rencontre
 w	_v:se rencontrer	il se rencontrera
 w	_v:se rencontrer	il se rencontrerait
 w	_v:se rencontrer	il va se rencontrer
-w	_v:se rencontrer	ils s'étaient rencontrées
 w	_v:se rencontrer	ils s'étaient rencontrés
 w	_v:se rencontrer	ils se rencontraient
 w	_v:se rencontrer	ils se rencontrent
 w	_v:se rencontrer	ils se rencontreraient
 w	_v:se rencontrer	ils se rencontreront
 w	_v:se rencontrer	ils se seraient rencontrés
-w	_v:se rencontrer	ils se sont rencontrées
 w	_v:se rencontrer	ils se sont rencontrés
 w	_v:se rencontrer	ils viennent de se rencontrer
 w	_v:se rencontrer	ils vont se rencontrer
@@ -31073,9 +30809,7 @@ w	_v:se renseigner	elles s'étaient renseignées
 w	_v:se renseigner	elles se seraient renseignées
 w	_v:se renseigner	elles se sont renseignées
 w	_v:se renseigner	il s'est renseigné
-w	_v:se renseigner	il s'est renseignée
 w	_v:se renseigner	il s'était renseigné
-w	_v:se renseigner	il s'était renseignée
 w	_v:se renseigner	il se renseignait
 w	_v:se renseigner	il se renseigne
 w	_v:se renseigner	il se renseignera
@@ -31083,14 +30817,12 @@ w	_v:se renseigner	il se renseignerait
 w	_v:se renseigner	il se serait renseigné
 w	_v:se renseigner	il va se renseigner
 w	_v:se renseigner	il vient de se renseigner
-w	_v:se renseigner	ils s'étaient renseignées
 w	_v:se renseigner	ils s'étaient renseignés
 w	_v:se renseigner	ils se renseignaient
 w	_v:se renseigner	ils se renseignent
 w	_v:se renseigner	ils se renseigneraient
 w	_v:se renseigner	ils se renseigneront
 w	_v:se renseigner	ils se seraient renseignés
-w	_v:se renseigner	ils se sont renseignées
 w	_v:se renseigner	ils se sont renseignés
 w	_v:se renseigner	ils viennent de se renseigner
 w	_v:se renseigner	ils vont se renseigner
@@ -31154,9 +30886,7 @@ w	_v:se reposer	elles s'étaient reposées
 w	_v:se reposer	elles se seraient reposées
 w	_v:se reposer	elles se sont reposées
 w	_v:se reposer	il s'est reposé
-w	_v:se reposer	il s'est reposée
 w	_v:se reposer	il s'était reposé
-w	_v:se reposer	il s'était reposée
 w	_v:se reposer	il se reposait
 w	_v:se reposer	il se repose
 w	_v:se reposer	il se reposera
@@ -31164,14 +30894,12 @@ w	_v:se reposer	il se reposerait
 w	_v:se reposer	il se serait reposé
 w	_v:se reposer	il va se reposer
 w	_v:se reposer	il vient de se reposer
-w	_v:se reposer	ils s'étaient reposées
 w	_v:se reposer	ils s'étaient reposés
 w	_v:se reposer	ils se reposaient
 w	_v:se reposer	ils se reposent
 w	_v:se reposer	ils se reposeraient
 w	_v:se reposer	ils se reposeront
 w	_v:se reposer	ils se seraient reposés
-w	_v:se reposer	ils se sont reposées
 w	_v:se reposer	ils se sont reposés
 w	_v:se reposer	ils viennent de se reposer
 w	_v:se reposer	ils vont se reposer
@@ -31235,9 +30963,7 @@ w	_v:se retrouver	elles s'étaient retrouvées
 w	_v:se retrouver	elles se seraient retrouvées
 w	_v:se retrouver	elles se sont retrouvées
 w	_v:se retrouver	il s'est retrouvé
-w	_v:se retrouver	il s'est retrouvée
 w	_v:se retrouver	il s'était retrouvé
-w	_v:se retrouver	il s'était retrouvée
 w	_v:se retrouver	il se retrouvait
 w	_v:se retrouver	il se retrouve
 w	_v:se retrouver	il se retrouvera
@@ -31245,14 +30971,12 @@ w	_v:se retrouver	il se retrouverait
 w	_v:se retrouver	il se serait retrouvé
 w	_v:se retrouver	il va se retrouver
 w	_v:se retrouver	il vient de se retrouver
-w	_v:se retrouver	ils s'étaient retrouvées
 w	_v:se retrouver	ils s'étaient retrouvés
 w	_v:se retrouver	ils se retrouvaient
 w	_v:se retrouver	ils se retrouvent
 w	_v:se retrouver	ils se retrouveraient
 w	_v:se retrouver	ils se retrouveront
 w	_v:se retrouver	ils se seraient retrouvés
-w	_v:se retrouver	ils se sont retrouvées
 w	_v:se retrouver	ils se sont retrouvés
 w	_v:se retrouver	ils viennent de se retrouver
 w	_v:se retrouver	ils vont se retrouver
@@ -31316,9 +31040,7 @@ w	_v:se réjouir	elles s'étaient réjouies
 w	_v:se réjouir	elles se seraient réjouies
 w	_v:se réjouir	elles se sont réjouies
 w	_v:se réjouir	il s'est réjoui
-w	_v:se réjouir	il s'est réjouie
 w	_v:se réjouir	il s'était réjoui
-w	_v:se réjouir	il s'était réjouie
 w	_v:se réjouir	il se réjouira
 w	_v:se réjouir	il se réjouirait
 w	_v:se réjouir	il se réjouissait
@@ -31326,14 +31048,12 @@ w	_v:se réjouir	il se réjouit
 w	_v:se réjouir	il se serait réjoui
 w	_v:se réjouir	il va se réjouir
 w	_v:se réjouir	il vient de se réjouir
-w	_v:se réjouir	ils s'étaient réjouies
 w	_v:se réjouir	ils s'étaient réjouis
 w	_v:se réjouir	ils se réjouiraient
 w	_v:se réjouir	ils se réjouiront
 w	_v:se réjouir	ils se réjouissaient
 w	_v:se réjouir	ils se réjouissent
 w	_v:se réjouir	ils se seraient réjouis
-w	_v:se réjouir	ils se sont réjouies
 w	_v:se réjouir	ils se sont réjouis
 w	_v:se réjouir	ils viennent de se réjouir
 w	_v:se réjouir	ils vont se réjouir
@@ -31397,9 +31117,7 @@ w	_v:se réveiller	elles s'étaient réveillées
 w	_v:se réveiller	elles se seraient réveillées
 w	_v:se réveiller	elles se sont réveillées
 w	_v:se réveiller	il s'est réveillé
-w	_v:se réveiller	il s'est réveillée
 w	_v:se réveiller	il s'était réveillé
-w	_v:se réveiller	il s'était réveillée
 w	_v:se réveiller	il se réveillait
 w	_v:se réveiller	il se réveille
 w	_v:se réveiller	il se réveillera
@@ -31407,14 +31125,12 @@ w	_v:se réveiller	il se réveillerait
 w	_v:se réveiller	il se serait réveillé
 w	_v:se réveiller	il va se réveiller
 w	_v:se réveiller	il vient de se réveiller
-w	_v:se réveiller	ils s'étaient réveillées
 w	_v:se réveiller	ils s'étaient réveillés
 w	_v:se réveiller	ils se réveillaient
 w	_v:se réveiller	ils se réveillent
 w	_v:se réveiller	ils se réveilleraient
 w	_v:se réveiller	ils se réveilleront
 w	_v:se réveiller	ils se seraient réveillés
-w	_v:se réveiller	ils se sont réveillées
 w	_v:se réveiller	ils se sont réveillés
 w	_v:se réveiller	ils viennent de se réveiller
 w	_v:se réveiller	ils vont se réveiller
@@ -31478,9 +31194,7 @@ w	_v:se sentir	elles s'étaient senties
 w	_v:se sentir	elles se seraient senties
 w	_v:se sentir	elles se sont senties
 w	_v:se sentir	il s'est senti
-w	_v:se sentir	il s'est sentie
 w	_v:se sentir	il s'était senti
-w	_v:se sentir	il s'était sentie
 w	_v:se sentir	il se sent
 w	_v:se sentir	il se sentait
 w	_v:se sentir	il se sentira
@@ -31488,14 +31202,12 @@ w	_v:se sentir	il se sentirait
 w	_v:se sentir	il se serait senti
 w	_v:se sentir	il va se sentir
 w	_v:se sentir	il vient de se sentir
-w	_v:se sentir	ils s'étaient senties
 w	_v:se sentir	ils s'étaient sentis
 w	_v:se sentir	ils se sentaient
 w	_v:se sentir	ils se sentent
 w	_v:se sentir	ils se sentiraient
 w	_v:se sentir	ils se sentiront
 w	_v:se sentir	ils se seraient sentis
-w	_v:se sentir	ils se sont senties
 w	_v:se sentir	ils se sont sentis
 w	_v:se sentir	ils viennent de se sentir
 w	_v:se sentir	ils vont se sentir
@@ -31559,9 +31271,7 @@ w	_v:se servir	elles s'étaient servies
 w	_v:se servir	elles se seraient servies
 w	_v:se servir	elles se sont servies
 w	_v:se servir	il s'est servi
-w	_v:se servir	il s'est servie
 w	_v:se servir	il s'était servi
-w	_v:se servir	il s'était servie
 w	_v:se servir	il se serait servi
 w	_v:se servir	il se sert
 w	_v:se servir	il se servait
@@ -31569,14 +31279,12 @@ w	_v:se servir	il se servira
 w	_v:se servir	il se servirait
 w	_v:se servir	il va se servir
 w	_v:se servir	il vient de se servir
-w	_v:se servir	ils s'étaient servies
 w	_v:se servir	ils s'étaient servis
 w	_v:se servir	ils se seraient servis
 w	_v:se servir	ils se servaient
 w	_v:se servir	ils se servent
 w	_v:se servir	ils se serviraient
 w	_v:se servir	ils se serviront
-w	_v:se servir	ils se sont servies
 w	_v:se servir	ils se sont servis
 w	_v:se servir	ils viennent de se servir
 w	_v:se servir	ils vont se servir
@@ -31640,9 +31348,7 @@ w	_v:se souvenir	elles s'étaient souvenues
 w	_v:se souvenir	elles se seraient souvenues
 w	_v:se souvenir	elles se sont souvenues
 w	_v:se souvenir	il s'est souvenu
-w	_v:se souvenir	il s'est souvenue
 w	_v:se souvenir	il s'était souvenu
-w	_v:se souvenir	il s'était souvenue
 w	_v:se souvenir	il se serait souvenu
 w	_v:se souvenir	il se souvenait
 w	_v:se souvenir	il se souviendra
@@ -31650,10 +31356,8 @@ w	_v:se souvenir	il se souviendrait
 w	_v:se souvenir	il se souvient
 w	_v:se souvenir	il va se souvenir
 w	_v:se souvenir	il vient de se souvenir
-w	_v:se souvenir	ils s'étaient souvenues
 w	_v:se souvenir	ils s'étaient souvenus
 w	_v:se souvenir	ils se seraient souvenus
-w	_v:se souvenir	ils se sont souvenues
 w	_v:se souvenir	ils se sont souvenus
 w	_v:se souvenir	ils se souvenaient
 w	_v:se souvenir	ils se souviendraient
@@ -31721,9 +31425,7 @@ w	_v:se séparer	elles s'étaient séparées
 w	_v:se séparer	elles se seraient séparées
 w	_v:se séparer	elles se sont séparées
 w	_v:se séparer	il s'est séparé
-w	_v:se séparer	il s'est séparée
 w	_v:se séparer	il s'était séparé
-w	_v:se séparer	il s'était séparée
 w	_v:se séparer	il se serait séparé
 w	_v:se séparer	il se séparait
 w	_v:se séparer	il se sépare
@@ -31731,10 +31433,8 @@ w	_v:se séparer	il se séparera
 w	_v:se séparer	il se séparerait
 w	_v:se séparer	il va se séparer
 w	_v:se séparer	il vient de se séparer
-w	_v:se séparer	ils s'étaient séparées
 w	_v:se séparer	ils s'étaient séparés
 w	_v:se séparer	ils se seraient séparés
-w	_v:se séparer	ils se sont séparées
 w	_v:se séparer	ils se sont séparés
 w	_v:se séparer	ils se séparaient
 w	_v:se séparer	ils se séparent
@@ -31802,9 +31502,7 @@ w	_v:se taire	elles s'étaient tues
 w	_v:se taire	elles se seraient tues
 w	_v:se taire	elles se sont tues
 w	_v:se taire	il s'est tu
-w	_v:se taire	il s'est tue
 w	_v:se taire	il s'était tu
-w	_v:se taire	il s'était tue
 w	_v:se taire	il se serait tu
 w	_v:se taire	il se taira
 w	_v:se taire	il se tairait
@@ -31812,10 +31510,8 @@ w	_v:se taire	il se taisait
 w	_v:se taire	il se tait
 w	_v:se taire	il va se taire
 w	_v:se taire	il vient de se taire
-w	_v:se taire	ils s'étaient tues
 w	_v:se taire	ils s'étaient tus
 w	_v:se taire	ils se seraient tus
-w	_v:se taire	ils se sont tues
 w	_v:se taire	ils se sont tus
 w	_v:se taire	ils se tairaient
 w	_v:se taire	ils se tairont
@@ -31883,9 +31579,7 @@ w	_v:se tromper	elles s'étaient trompées
 w	_v:se tromper	elles se seraient trompées
 w	_v:se tromper	elles se sont trompées
 w	_v:se tromper	il s'est trompé
-w	_v:se tromper	il s'est trompée
 w	_v:se tromper	il s'était trompé
-w	_v:se tromper	il s'était trompée
 w	_v:se tromper	il se serait trompé
 w	_v:se tromper	il se trompait
 w	_v:se tromper	il se trompe
@@ -31893,10 +31587,8 @@ w	_v:se tromper	il se trompera
 w	_v:se tromper	il se tromperait
 w	_v:se tromper	il va se tromper
 w	_v:se tromper	il vient de se tromper
-w	_v:se tromper	ils s'étaient trompées
 w	_v:se tromper	ils s'étaient trompés
 w	_v:se tromper	ils se seraient trompés
-w	_v:se tromper	ils se sont trompées
 w	_v:se tromper	ils se sont trompés
 w	_v:se tromper	ils se trompaient
 w	_v:se tromper	ils se trompent
@@ -31964,9 +31656,7 @@ w	_v:se trouver	elles s'étaient trouvées
 w	_v:se trouver	elles se seraient trouvées
 w	_v:se trouver	elles se sont trouvées
 w	_v:se trouver	il s'est trouvé
-w	_v:se trouver	il s'est trouvée
 w	_v:se trouver	il s'était trouvé
-w	_v:se trouver	il s'était trouvée
 w	_v:se trouver	il se serait trouvé
 w	_v:se trouver	il se trouvait
 w	_v:se trouver	il se trouve
@@ -31974,10 +31664,8 @@ w	_v:se trouver	il se trouvera
 w	_v:se trouver	il se trouverait
 w	_v:se trouver	il va se trouver
 w	_v:se trouver	il vient de se trouver
-w	_v:se trouver	ils s'étaient trouvées
 w	_v:se trouver	ils s'étaient trouvés
 w	_v:se trouver	ils se seraient trouvés
-w	_v:se trouver	ils se sont trouvées
 w	_v:se trouver	ils se sont trouvés
 w	_v:se trouver	ils se trouvaient
 w	_v:se trouver	ils se trouvent
@@ -32641,7 +32329,6 @@ w	_v:sortir	elles seraient sorties
 w	_v:sortir	elles sont sorties
 w	_v:sortir	elles étaient sorties
 w	_v:sortir	il est sorti
-w	_v:sortir	il est sortie
 w	_v:sortir	il serait sorti
 w	_v:sortir	il sort
 w	_v:sortir	il sortait
@@ -32650,9 +32337,7 @@ w	_v:sortir	il sortirait
 w	_v:sortir	il va sortir
 w	_v:sortir	il vient de sortir
 w	_v:sortir	il était sorti
-w	_v:sortir	il était sortie
 w	_v:sortir	ils seraient sortis
-w	_v:sortir	ils sont sorties
 w	_v:sortir	ils sont sortis
 w	_v:sortir	ils sortaient
 w	_v:sortir	ils sortent
@@ -32660,7 +32345,6 @@ w	_v:sortir	ils sortiraient
 w	_v:sortir	ils sortiront
 w	_v:sortir	ils viennent de sortir
 w	_v:sortir	ils vont sortir
-w	_v:sortir	ils étaient sorties
 w	_v:sortir	ils étaient sortis
 w	_v:sortir	j'étais sorti
 w	_v:sortir	j'étais sortie
@@ -33975,7 +33659,6 @@ w	_v:tomber	elles sont tombées
 w	_v:tomber	elles étaient tombées
 w	_v:tomber	en tombant
 w	_v:tomber	il est tombé
-w	_v:tomber	il est tombée
 w	_v:tomber	il serait tombé
 w	_v:tomber	il tombait
 w	_v:tomber	il tombe
@@ -33984,9 +33667,7 @@ w	_v:tomber	il tomberait
 w	_v:tomber	il va tomber
 w	_v:tomber	il vient de tomber
 w	_v:tomber	il était tombé
-w	_v:tomber	il était tombée
 w	_v:tomber	ils seraient tombés
-w	_v:tomber	ils sont tombées
 w	_v:tomber	ils sont tombés
 w	_v:tomber	ils tombaient
 w	_v:tomber	ils tombent
@@ -33994,7 +33675,6 @@ w	_v:tomber	ils tomberaient
 w	_v:tomber	ils tomberont
 w	_v:tomber	ils viennent de tomber
 w	_v:tomber	ils vont tomber
-w	_v:tomber	ils étaient tombées
 w	_v:tomber	ils étaient tombés
 w	_v:tomber	j'étais tombé
 w	_v:tomber	j'étais tombée
@@ -35452,20 +35132,16 @@ w	_v:venir	elles seraient venues
 w	_v:venir	elles étaient venues
 w	_v:venir	en venant
 w	_v:venir	il est venu
-w	_v:venir	il est venue
 w	_v:venir	il serait venu
 w	_v:venir	il va venir
 w	_v:venir	il venait
 w	_v:venir	il vient de venir
 w	_v:venir	il était venu
-w	_v:venir	il était venue
 w	_v:venir	ils seraient venus
-w	_v:venir	ils sont venues
 w	_v:venir	ils sont venus
 w	_v:venir	ils venaient
 w	_v:venir	ils viennent de venir
 w	_v:venir	ils vont venir
-w	_v:venir	ils étaient venues
 w	_v:venir	ils étaient venus
 w	_v:venir	j'étais venu
 w	_v:venir	j'étais venue

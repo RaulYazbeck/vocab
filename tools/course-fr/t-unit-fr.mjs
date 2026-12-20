@@ -150,7 +150,11 @@ ok(J(C.cxToks("Il n'y a pas d'œufs.")) === J(["il", "n'", "y", "a", "pas", "d'"
   ok(pc && /est partie/.test(pc.acc.join("|")), "gen: partir · passé composé · elle = est partie", J(pc));
   const items = C.cxGenItems({ id: "ftest", sec: "s0.neg", t: "type", gen: { kind: "conj", verbs: ["être", "avoir"], tense: "pr" }, n: 10 }, 10);
   ok(items.length >= 8 && items.every(it => it.a.length && C.cxCheck(it, it.a[0]).ok), "a generated set: 8+ items, each answer passes", J(items.slice(0, 3).map(i => [i.q, i.a])));
-  ok(items.some(it => /^j' ___|^je · j' ___|^j'/.test(it.q) || /j'/.test(it.q)), "je · j' before a vowel (j'ai, j'aime)", J(items.map(i => i.q)));
+  // (one draw of 10 out of 12 leaves out both je's about 1 time in 66: look
+  // over 20 draws, so the check never depends on the dice)
+  const jq = new Set();
+  for (let d = 0; d < 20; d++) C.cxGenItems({ id: "ftest", sec: "s0.neg", t: "type", gen: { kind: "conj", verbs: ["être", "avoir"], tense: "pr" }, n: 10 }, 10).forEach(it => jq.add(it.q));
+  ok([...jq].some(q => /j'/.test(q)) && ![...jq].some(q => /^je ___/.test(q)), "je · j' before a vowel (j'ai, j'aime)", J([...jq]));
   const ip = C.cxGenItems({ id: "ftest2", sec: "s0.neg", t: "type", gen: { kind: "conj", verbs: ["parler"], tense: "ip" }, n: 10 }, 10);
   ok(ip.length && ip.every(it => /tu|nous|vous/.test(it.q)), "the imperative asks tu · nous · vous", J(ip.map(i => i.q)));
   ok(C.CXF.genPersons("ip").join() === "tu,nous,vous", "imperative persons");
