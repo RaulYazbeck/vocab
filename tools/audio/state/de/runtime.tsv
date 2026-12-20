@@ -12598,7 +12598,6 @@ s	_sheet:k2p2	Wir hätten gewinnen können.
 s	_sheet:k2p2	dass ich hätte kommen müssen.
 s	_sheet:k2p2	weil ich hätte arbeiten müssen.
 s	_sheet:k2p2	…, dass er hätte warten müssen.
-w	_sheet:mine	sich verhalten
 s	_sheet:pf1	Gestern habe ich Pizza gegessen.
 s	_sheet:pf1	Gestern haben wir Oma besucht.
 s	_sheet:pf1	Ich habe es gestern vergessen.
@@ -44434,6 +44433,18 @@ w	_v:sich verabreden	würden sich verabreden
 w	_v:sich verabreden	würden uns verabreden
 w	_v:sich verabreden	würdest dich verabreden
 w	_v:sich verabreden	würdet euch verabreden
+w	_v:sich verhalten	du hast dich verhalten
+w	_v:sich verhalten	du hattest dich verhalten
+w	_v:sich verhalten	du verhieltest dich
+w	_v:sich verhalten	du verhältst dich
+w	_v:sich verhalten	du wirst dich verhalten
+w	_v:sich verhalten	du würdest dich verhalten
+w	_v:sich verhalten	er hat sich verhalten
+w	_v:sich verhalten	er hatte sich verhalten
+w	_v:sich verhalten	er verhielt sich
+w	_v:sich verhalten	er verhält sich
+w	_v:sich verhalten	er wird sich verhalten
+w	_v:sich verhalten	er würde sich verhalten
 w	_v:sich verhalten	habe mich verhalten
 w	_v:sich verhalten	haben sich verhalten
 w	_v:sich verhalten	haben uns verhalten
@@ -44452,6 +44463,24 @@ w	_v:sich verhalten	hätten sich verhalten
 w	_v:sich verhalten	hätten uns verhalten
 w	_v:sich verhalten	hättest dich verhalten
 w	_v:sich verhalten	hättet euch verhalten
+w	_v:sich verhalten	ich habe mich verhalten
+w	_v:sich verhalten	ich hatte mich verhalten
+w	_v:sich verhalten	ich verhalte mich
+w	_v:sich verhalten	ich verhielt mich
+w	_v:sich verhalten	ich werde mich verhalten
+w	_v:sich verhalten	ich würde mich verhalten
+w	_v:sich verhalten	ihr habt euch verhalten
+w	_v:sich verhalten	ihr hattet euch verhalten
+w	_v:sich verhalten	ihr verhaltet euch
+w	_v:sich verhalten	ihr verhieltet euch
+w	_v:sich verhalten	ihr werdet euch verhalten
+w	_v:sich verhalten	ihr würdet euch verhalten
+w	_v:sich verhalten	sie haben sich verhalten
+w	_v:sich verhalten	sie hatten sich verhalten
+w	_v:sich verhalten	sie verhalten sich
+w	_v:sich verhalten	sie verhielten sich
+w	_v:sich verhalten	sie werden sich verhalten
+w	_v:sich verhalten	sie würden sich verhalten
 w	_v:sich verhalten	verhalte dich
 w	_v:sich verhalten	verhalte mich
 w	_v:sich verhalten	verhalten Sie sich
@@ -44470,6 +44499,12 @@ w	_v:sich verhalten	werde mich verhalten
 w	_v:sich verhalten	werden sich verhalten
 w	_v:sich verhalten	werden uns verhalten
 w	_v:sich verhalten	werdet euch verhalten
+w	_v:sich verhalten	wir haben uns verhalten
+w	_v:sich verhalten	wir hatten uns verhalten
+w	_v:sich verhalten	wir verhalten uns
+w	_v:sich verhalten	wir verhielten uns
+w	_v:sich verhalten	wir werden uns verhalten
+w	_v:sich verhalten	wir würden uns verhalten
 w	_v:sich verhalten	wird sich verhalten
 w	_v:sich verhalten	wirst dich verhalten
 w	_v:sich verhalten	würde mich verhalten
@@ -46967,6 +47002,17 @@ w	_v:streiken	würde streiken
 w	_v:streiken	würden streiken
 w	_v:streiken	würdest streiken
 w	_v:streiken	würdet streiken
+w	_v:streiten	du hast gestritten
+w	_v:streiten	du hattest gestritten
+w	_v:streiten	du streitest
+w	_v:streiten	du strittest
+w	_v:streiten	du wirst streiten
+w	_v:streiten	du würdest streiten
+w	_v:streiten	er hat gestritten
+w	_v:streiten	er hatte gestritten
+w	_v:streiten	er streitet
+w	_v:streiten	er wird streiten
+w	_v:streiten	er würde streiten
 w	_v:streiten	habe gestritten
 w	_v:streiten	haben gestritten
 w	_v:streiten	habt gestritten
@@ -46980,8 +47026,25 @@ w	_v:streiten	hätte gestritten
 w	_v:streiten	hätten gestritten
 w	_v:streiten	hättest gestritten
 w	_v:streiten	hättet gestritten
+w	_v:streiten	ich habe gestritten
+w	_v:streiten	ich hatte gestritten
+w	_v:streiten	ich streite
+w	_v:streiten	ich stritt
+w	_v:streiten	ich werde streiten
+w	_v:streiten	ich würde streiten
+w	_v:streiten	ihr habt gestritten
+w	_v:streiten	ihr hattet gestritten
+w	_v:streiten	ihr streitet
+w	_v:streiten	ihr strittet
+w	_v:streiten	ihr werdet streiten
+w	_v:streiten	ihr würdet streiten
+w	_v:streiten	sie haben gestritten
+w	_v:streiten	sie hatten gestritten
+w	_v:streiten	sie streiten
+w	_v:streiten	sie stritten
+w	_v:streiten	sie werden streiten
+w	_v:streiten	sie würden streiten
 w	_v:streiten	streite
-w	_v:streiten	streiten
 w	_v:streiten	streiten Sie
 w	_v:streiten	streitest
 w	_v:streiten	streitet
@@ -46991,6 +47054,12 @@ w	_v:streiten	strittet
 w	_v:streiten	werde streiten
 w	_v:streiten	werden streiten
 w	_v:streiten	werdet streiten
+w	_v:streiten	wir haben gestritten
+w	_v:streiten	wir hatten gestritten
+w	_v:streiten	wir streiten
+w	_v:streiten	wir stritten
+w	_v:streiten	wir werden streiten
+w	_v:streiten	wir würden streiten
 w	_v:streiten	wird streiten
 w	_v:streiten	wirst streiten
 w	_v:streiten	würde streiten
@@ -49190,6 +49259,17 @@ w	_v:unterbrechen	würde unterbrechen
 w	_v:unterbrechen	würden unterbrechen
 w	_v:unterbrechen	würdest unterbrechen
 w	_v:unterbrechen	würdet unterbrechen
+w	_v:unterhalten	du hast unterhalten
+w	_v:unterhalten	du hattest unterhalten
+w	_v:unterhalten	du unterhieltest
+w	_v:unterhalten	du unterhältst
+w	_v:unterhalten	du wirst unterhalten
+w	_v:unterhalten	du würdest unterhalten
+w	_v:unterhalten	er hat unterhalten
+w	_v:unterhalten	er hatte unterhalten
+w	_v:unterhalten	er unterhält
+w	_v:unterhalten	er wird unterhalten
+w	_v:unterhalten	er würde unterhalten
 w	_v:unterhalten	habe unterhalten
 w	_v:unterhalten	haben unterhalten
 w	_v:unterhalten	habt unterhalten
@@ -49203,6 +49283,24 @@ w	_v:unterhalten	hätte unterhalten
 w	_v:unterhalten	hätten unterhalten
 w	_v:unterhalten	hättest unterhalten
 w	_v:unterhalten	hättet unterhalten
+w	_v:unterhalten	ich habe unterhalten
+w	_v:unterhalten	ich hatte unterhalten
+w	_v:unterhalten	ich unterhalte
+w	_v:unterhalten	ich unterhielt
+w	_v:unterhalten	ich werde unterhalten
+w	_v:unterhalten	ich würde unterhalten
+w	_v:unterhalten	ihr habt unterhalten
+w	_v:unterhalten	ihr hattet unterhalten
+w	_v:unterhalten	ihr unterhaltet
+w	_v:unterhalten	ihr unterhieltet
+w	_v:unterhalten	ihr werdet unterhalten
+w	_v:unterhalten	ihr würdet unterhalten
+w	_v:unterhalten	sie haben unterhalten
+w	_v:unterhalten	sie hatten unterhalten
+w	_v:unterhalten	sie unterhalten
+w	_v:unterhalten	sie unterhielten
+w	_v:unterhalten	sie werden unterhalten
+w	_v:unterhalten	sie würden unterhalten
 w	_v:unterhalten	unterhalte
 w	_v:unterhalten	unterhalten Sie
 w	_v:unterhalten	unterhaltet
@@ -49214,6 +49312,12 @@ w	_v:unterhalten	unterhältst
 w	_v:unterhalten	werde unterhalten
 w	_v:unterhalten	werden unterhalten
 w	_v:unterhalten	werdet unterhalten
+w	_v:unterhalten	wir haben unterhalten
+w	_v:unterhalten	wir hatten unterhalten
+w	_v:unterhalten	wir unterhalten
+w	_v:unterhalten	wir unterhielten
+w	_v:unterhalten	wir werden unterhalten
+w	_v:unterhalten	wir würden unterhalten
 w	_v:unterhalten	wird unterhalten
 w	_v:unterhalten	wirst unterhalten
 w	_v:unterhalten	würde unterhalten
@@ -58226,7 +58330,6 @@ w	a2_verbs	schneidet
 w	a2_verbs	schneit
 w	a2_verbs	streiten sich
 w	a2_verbs	träume
-w	a2_verbs	unterhalten
 w	a2_verbs	weint
 w	a2_verbs	wünsche
 w	a2_verbs	ärgere mich
@@ -59327,6 +59430,7 @@ w	b1_verbs_reflexive	kümmern
 w	b1_verbs_reflexive	lohnt sich nicht
 w	b1_verbs_reflexive	nicht einigen
 w	b1_verbs_reflexive	nähert sich
+w	b1_verbs_reflexive	verhalten
 w	b1_verbs_reflexive	weigere mich
 w	b1_verbs_reflexive	wundere mich
 w	b1_verbs_regular	Achten

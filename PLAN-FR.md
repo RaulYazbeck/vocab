@@ -968,19 +968,24 @@ de`, ~2,000 characters). No override needed for the new words.
   the card's own form.
 - The recordings: median 6.5 syllables a second (p99 9.7, silent *e*'s), no
   clip near-silent or cut.
-- `audio/tests/run.mjs`: every French check passes. The German reds — `logs`
-  (a cloud load keeps local history), `runtime` (+107 / −3) and `update` (5
-  deck texts of `c6683ba` — *der Bergsteiger, Wir klettern jeden Samstag…* —
-  have no recording, so the phone's voice says them) — fail identically on the
-  code before Session 1's merge: German, not touched. **To decide:** recording
-  them (~2,100 characters) changes only the German pack, never its words.
+- `audio/tests/run.mjs`: every French check passes. The German reds failed
+  identically on the code before Session 1's merge. `runtime` (+107 / −3, the
+  verb forms of `c6683ba`): **recorded on the learner's go-ahead** — 107 clips,
+  2,122 characters, December **489,042**; German 70,661 / 70,661, no German
+  word or test changed (`PLAN.md` «Voice: what's left»). `update` (its test
+  cards *der Bergsteiger…* live only in the test's own copy) fails because a
+  German deck change touches ~6.9 MB sentence shards, over the 8 MB that
+  updates without a tap — the re-split `PLAN.md` leaves for a quiet day.
+  `logs` reads the usage archive by year, the app keeps it by month since
+  `151b3d7`: read by month the day survives the cloud load (21 / 21) — a
+  stale German test, no history lost; left as it is.
 - `check-all` again after the fixes (20 Dec, a Sunday): 36 / 40. `fr.t-unit`
   failed once: its «j' before a vowel» check drew 10 of 12 *être / avoir*
   persons and so missed both *je* 1 time in 66 — a flake of the test, not
   the app; it now looks over 20 draws (30 / 30 runs green). `day.t-dayend`
   (German) throws on Sundays — `applyCorrect` gets no word — and does the
   same on the code before Session 1: a date-dependent German test, left as
-  it is (it passed on 19 Dec). `de.t-course` ×2 and `audio.tests` as above;
+  it is (it passed on 19 Dec). `de.t-course` ×2 (as at the baseline) and `audio.tests` as above;
   `quests.t-quests` and `day.t-trips` green this time. German counts the
   same: `de.validate` 107,094, `de.t-unit` 945, merge 87, two devices 126.
 
@@ -1007,7 +1012,9 @@ de`, ~2,000 characters). No override needed for the new words.
   sessions' lessons. December has about 413,000 left for Sessions 4+.
 - 20 Dec 2026 (Session 3 audit): 4 clips for the feminine compounds now said
   with *elle / elles*, 328 wrong *il / ils* phrases dropped from the pack (80
-  characters; December 486,920); 46,581 / 46,581.
+  characters; December 486,920); 46,581 / 46,581. Same day, German's 107
+  unrecorded verb forms (2,122 characters): **December 489,042 — about
+  411,000 left** for Sessions 4+.
 
 ---
 
