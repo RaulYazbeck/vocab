@@ -116,7 +116,7 @@ function hubSummary() {
       const types = Object.entries(cw.mx).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const recent = lastMiss && lastMiss >= addDays(today, -13);
       const flags = [ws.rp && "repair", ws.fl && "flagged", (ws.k || 1) < EASE.HARD_K && "hard"].filter(Boolean);
-      hard.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad: cw.wrong + (ws.g ? ws.g[1] : 0),
+      hard.push({ w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] || 0 : 0), bad: cw.wrong + (ws.g ? ws.g[1] || 0 : 0),
         mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
         types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
         // the last wrong answers, newest first: what I wrote, when, and what kind of mistake
@@ -127,7 +127,7 @@ function hubSummary() {
     // Review's lists: words I'm still learning that tripped me up (never reached Known), and old words (Known once)
     // missed lately. Both drop a word once it's right HUB_SETTLED_RUN times in a row — a word always right is never
     // listed. Same shape as hardWords, so the Hub shows them with the same rows and detail.
-    const bad = cw.wrong + (ws.g ? ws.g[1] : 0);
+    const bad = cw.wrong + (ws.g ? ws.g[1] || 0 : 0);
     const run = ws.streak || 0;
     const old = !!ws.mastered || ws.st >= STAGE_KNOWN;
     const isNew = !old && ws.st < STAGE_KNOWN && bad > 0 && run < HUB_SETTLED_RUN;
@@ -135,7 +135,7 @@ function hubSummary() {
     if (isNew || isSlip) {
       const types = Object.entries(cw.mx).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const inf = verbOf({ ...w, deckId: w.deckId, idx: w.idx });
-      const item = { w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad,
+      const item = { w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] || 0 : 0), bad,
         mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
         types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
         last: hist.slice(-4).reverse().map(h => ({ d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "" })),
