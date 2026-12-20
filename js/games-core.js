@@ -194,7 +194,10 @@ function _parseNoun(word) {
   const raw = String(word[WORD_KEY] || "");
   const hint = String(word.hint || "");
   const en = String(word.en || "");
-  if (/plural|always pl|\bpl\.\)/i.test(hint.replace(/\bno plural\b/gi, "")) || /always pl/i.test(raw) || /\(pl(\.|ural)?\)/i.test(en)) return null;
+  // (a French hint that notes the plural — «plural: les jeux» — is a
+  // singular noun; «sustantivo plural» is a plural-only one)
+  const hintPl = IS_FRENCH_APP ? hint.replace(/plural:\s*(?:les\s+)?[\p{L}-]+/giu, "") : hint;
+  if (/plural|always pl|\bpl\.\)/i.test(hintPl.replace(/\bno plural\b/gi, "")) || /always pl/i.test(raw) || /\(pl(\.|ural)?\)/i.test(en)) return null;
   // Grammar-deck case forms ("der Frau" = of the woman, Genitiv) show a
   // declined article, not the noun's gender.
   if (/genitiv|dativ|akkusativ|nominativ|genitive|dative|accusative|nominative/i.test(en + " " + hint)) return null;

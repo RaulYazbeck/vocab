@@ -89,6 +89,9 @@ const CHECKS = [
   C("sync.test-merge", "both", "tools/sync/test-merge.mjs"),
   C("sync.sim-two-devices", "both", "tools/sync/sim-two-devices.mjs", [], { browser: true }),
   C("sync.sim-two-devices-fr", "fr", "tools/sync/sim-two-devices.mjs", [], { browser: true, env: { APP: "fr" } }),
+  // the French decks: append-only and no gap with the German decks (tools/decks)
+  C("decks.parity", "fr", "tools/decks/parity.mjs", ["--check"]),
+  C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
   // voice (both apps)
   C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "runtime"], { slow: true }),
 ];

@@ -167,7 +167,9 @@ function _frForms(full) {
     F.futStem = pre + fut;
     F.irr = true; F.group = "irr"; F.base = irr.base;
     if (o.only) F.only = o.only;
-    if (o.aux) F.aux = o.aux;
+    // A base's être passes to a compound only through FR_ETRE below
+    // (devenir, revenir… yes; prévenir, convenir: j'ai prévenu).
+    if (o.aux && !pre) F.aux = o.aux;
     F.impStem = o.imp ? pre + o.imp : F.pr[3].slice(0, -3);
   } else if (/er$/.test(inf) && inf.length > 2) {
     if (inf === "aller") return null;

@@ -29,7 +29,10 @@ lessons and *what* each must teach; this file says *how*.
   rule text, like the German course).
 - **Drills:** 8–10 items per set, our own French sentences in the setting of
   D3, words the French decks have at that level (the validator flags unknown
-  words — keep them rare and glossed), each item tagged `r: [rules]`. The
+  words — keep them rare and glossed; a word the lesson truly needs at that
+  level goes into the decks instead: `tools/decks/README.md`, one
+  `additions-sN.mjs` per session, appended with `append.mjs`, hints that still
+  read right once masked, `decks.parity` green), each item tagged `r: [rules]`. The
   stage ladder: pick → type → tiles → production. **The last set(s)
   `end: true`, production** (compose · translate from Spanish · answer ·
   write). Verb forms carry `vf`; conjugation tables are `gen`.

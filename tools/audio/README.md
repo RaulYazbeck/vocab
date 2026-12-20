@@ -201,7 +201,7 @@ node tools/audio/runtime.mjs --lang de                        # later: same leve
 node tools/audio/runtime.mjs --lang de --check                # exit 1 if the file is not what the app says now
 python tools/audio/run_all.py full --langs de                 # record what is new, pack
 ```
-All of it is large (German ~710k characters, French ~780k with its verb
+All of it is large (German ~710k characters, French ~830k with its verb
 track: more than one month's free tier), so it goes level by level, a month
 apart (`--levels`; `--skip thread-ear` leaves out the 🎧 forms alone). Only
 verbs a game can actually offer are listed (a verb with a card of its own).
