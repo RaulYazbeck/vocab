@@ -203,5 +203,30 @@ console.log(`  (${drawn} drawn questions checked)`);
   const m = G.vxVerbs().find(x => x.inf === "mettre");
   ok(m && m.level === "a2" && m.v.words.some(w => w.deckId === "a2_verbos") && (m.v.cards || []).length === 6, "mettre: its own A2 word card, its 6 conjugation cards kept");
 }
+// A feminine compound is said with its feminine subject (Verb Thread says
+// cell.full once answered): «elles sont allées», never «ils sont allées».
+{
+  const bad = [];
+  let n = 0;
+  G.frVerbBank().verbs.forEach(v => ["pc", "pq"].forEach(t => ["je", "tu", "il", "nous", "vous", "ils"].forEach(p => {
+    const c = G.frCell(v.F, t, p, { fem: true }), m = G.frCell(v.F, t, p);
+    if (!c || !m || c.form === m.form) return;
+    n++;
+    const want = p === "il" ? "elle " : p === "ils" ? "elles " : "";
+    if (want && !c.full.startsWith(want)) bad.push(c.full);
+    if (!want && !c.full.endsWith(c.form)) bad.push(c.full);
+  })));
+  ok(n > 300 && !bad.length, `every feminine compound said with elle / elles (${n})`, bad.slice(0, 5).join(" · "));
+  // …and only those: where the form doesn't change (avoir, other tenses) the
+  // Spanish stays «él», so the voice must too.
+  const leak = [];
+  G.frVerbBank().verbs.forEach(v => ["pr", "pc", "im", "fu", "co", "pq"].forEach(t => ["il", "ils"].forEach(p => {
+    const c = G.frCell(v.F, t, p, { fem: true }), m = G.frCell(v.F, t, p);
+    if (c && m && c.form === m.form && c.full !== m.full) leak.push(c.full);
+  })));
+  ok(!leak.length, "a form that doesn't change keeps il / ils", leak.slice(0, 5).join(" · "));
+  const m = G.frCell(G.frForms("aller"), "pc", "ils");
+  ok(m.full === "ils sont allés", "the masculine stays ils sont allés", m.full);
+}
 console.log(`content-fr: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

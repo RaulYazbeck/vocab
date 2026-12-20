@@ -42,6 +42,10 @@ const DECKS_A1 = {
         { en:"querido (al empezar una carta)", fr:"cher", hint:"encabezado de carta masculino", examples:[{fr:"Cher Jean, comment vas-tu ?",en:"Querido Jean, ¿cómo estás?"}] },
         { en:"saludos", fr:"les salutations", g:"f", hint:"sustantivo plural", examples:[{fr:"Transmettez mes salutations à votre famille.",en:"Salude a su familia de mi parte."}] },
         { en:"saludos cordiales (cierre de carta)", fr:"cordialement", hint:"cierre de carta formal", examples:[{fr:"Cordialement, Thomas Martin.",en:"Con amables saludos, Thomas Martin."}] },
+        { en:"mucho gusto (al conocer a alguien)", fr:"enchanté", hint:"expresión (al presentarse; una mujer la escribe con una e más)", examples:[{fr:"Enchanté, je m'appelle Hugo.",en:"Mucho gusto, me llamo Hugo."}] },
+        { en:"que tenga buen día", fr:"bonne journée", hint:"despedida (de día)", examples:[{fr:"Merci, bonne journée !",en:"¡Gracias, que tenga buen día!"}] },
+        { en:"que tenga buena noche", fr:"bonne soirée", hint:"despedida (por la tarde y la noche)", examples:[{fr:"Au revoir, bonne soirée !",en:"¡Adiós, que pase buena noche!"}] },
+        { en:"mis mejores deseos", fr:"meilleurs vœux", hint:"felicitación (sobre todo de Año Nuevo)", examples:[{fr:"Meilleurs vœux pour la nouvelle année !",en:"¡Mis mejores deseos para el año nuevo!"}] },
       ]
     },
 
@@ -98,6 +102,9 @@ const DECKS_A1 = {
         { en:"un grado Celsius", fr:"un degré", hint:"unidad de temperatura", examples:[{fr:"Il fait moins un degré dehors.",en:"Hace menos un grado afuera."}] },
         { en:"euro", fr:"l'euro", g:"m", hint:"moneda", examples:[{fr:"Ça coûte dix euros.",en:"Eso cuesta diez euros."}] },
         { en:"céntimo", fr:"le centime", hint:"moneda", examples:[{fr:"Ça fait trois euros cinquante centimes.",en:"Son tres euros y cincuenta céntimos."}] },
+        { en:"cero", fr:"zéro", hint:"número", examples:[{fr:"Mon numéro commence par zéro six.",en:"Mi número empieza con cero seis."}] },
+        { en:"setenta y uno", fr:"soixante et onze", hint:"número (60 + 11)", examples:[{fr:"Ma grand-mère a soixante et onze ans.",en:"Mi abuela tiene setenta y un años."}] },
+        { en:"noventa y uno", fr:"quatre-vingt-onze", hint:"número (4 × 20 + 11)", examples:[{fr:"Il habite au quatre-vingt-onze, rue de la République.",en:"Vive en el número noventa y uno de la calle de la República."}] },
       ]
     },
 
@@ -207,6 +214,9 @@ const DECKS_A1 = {
         { en:"llamarse", fr:"s'appeler", hint:"verbo reflexivo", examples:[{fr:"Comment vous appelez-vous ?",en:"¿Cómo se llama usted?"}] },
         { en:"femenino", fr:"féminin", hint:"adjetivo", examples:[{fr:"Cochez la case féminin.",en:"Marque la casilla femenino."}] },
         { en:"masculino", fr:"masculin", hint:"adjetivo", examples:[{fr:"Il est masculin.",en:"Él es masculino."}] },
+        { en:"la familia", fr:"la famille", hint:"sustantivo", examples:[{fr:"Ma famille habite à Guadalajara.",en:"Mi familia vive en Guadalajara."}] },
+        { en:"el niño / la niña (el hijo)", fr:"l'enfant", g:"mf", hint:"sustantivo (un enfant / une enfant)", examples:[{fr:"Nous avons deux enfants.",en:"Tenemos dos hijos."}] },
+        { en:"el hombre", fr:"l'homme", g:"m", hint:"sustantivo masculino (la h no se pronuncia)", examples:[{fr:"Cet homme est le père de Chloé.",en:"Ese señor es el papá de Chloé."}] },
       ]
     },
 
@@ -310,6 +320,12 @@ const DECKS_A1 = {
         { en:"el hambre", fr:"la faim", hint:"sustantivo femenino", examples:[{fr:"J'ai très faim.",en:"Tengo mucha hambre."}] },
         { en:"la sed", fr:"la soif", hint:"sustantivo femenino", examples:[{fr:"Tu as soif ? Je vais chercher de l'eau.",en:"¿Tienes sed? Voy a buscar agua."}] },
         { en:"amargo", fr:"amer", hint:"adjetivo masculino", examples:[{fr:"Le café est amer.",en:"El café es amargo."}] },
+        { en:"la pera", fr:"la poire", hint:"sustantivo", examples:[{fr:"Je voudrais un kilo de poires.",en:"Quisiera un kilo de peras."}] },
+        { en:"para llevar", fr:"à emporter", hint:"expresión (en un café o restaurante)", examples:[{fr:"Un café à emporter, s'il vous plaît.",en:"Un café para llevar, por favor."}] },
+        { en:"para comer aquí", fr:"sur place", hint:"expresión (en un café o restaurante)", examples:[{fr:"Sur place ou à emporter ?",en:"¿Para comer aquí o para llevar?"}] },
+        { en:"la baguette (el pan francés)", fr:"la baguette", hint:"sustantivo", examples:[{fr:"Je passe à la boulangerie acheter une baguette.",en:"Paso a la panadería a comprar una baguette."}] },
+        { en:"el cuernito (croissant)", fr:"le croissant", hint:"sustantivo", examples:[{fr:"Le dimanche, on prend des croissants au petit-déjeuner.",en:"Los domingos desayunamos cuernitos."}] },
+        { en:"la mermelada", fr:"la confiture", hint:"sustantivo (para untar en el pan del desayuno)", examples:[{fr:"Tu veux du beurre et de la confiture ?",en:"¿Quieres mantequilla y mermelada?"}] },
       ]
     },
 
@@ -350,6 +366,8 @@ const DECKS_A1 = {
         { en:"libre / disponible", fr:"libre", hint:"adjetivo", examples:[{fr:"Cette place est encore libre ?",en:"¿Todavía está libre este asiento?"}] },
         { en:"ancho", fr:"large", hint:"adjetivo", examples:[{fr:"Cette armoire est très large.",en:"Este armario es muy ancho."}] },
         { en:"alto / elevado", fr:"haut", hint:"adjetivo masculino", examples:[{fr:"La montagne est très haute.",en:"La montaña es muy alta."}] },
+        { en:"la bolsa", fr:"le sac", hint:"sustantivo", examples:[{fr:"Vous voulez un sac ? — Non merci, j'en ai un.",en:"¿Quiere una bolsa? — No, gracias, traigo una."}] },
+        { en:"el estanquillo (vende timbres, boletos y periódicos)", fr:"le bureau de tabac", hint:"sustantivo (en la calle lo señala un rombo rojo)", examples:[{fr:"On achète des timbres au bureau de tabac.",en:"Los timbres se compran en el estanquillo."}] },
       ]
     },
 
@@ -397,6 +415,7 @@ const DECKS_A1 = {
         { en:"la aduana", fr:"la douane", hint:"sustantivo", examples:[{fr:"On doit encore passer la douane.",en:"Todavía tenemos que pasar la aduana."}] },
         { en:"el boleto sencillo (solo ida)", fr:"aller simple", hint:"locución", examples:[{fr:"Aller-retour ? Non, aller simple s'il vous plaît.",en:"¿Ida y vuelta? No, de ida solo, por favor."}] },
         { en:"el regreso / la vuelta", fr:"le retour", hint:"sustantivo — aller-retour = ida y vuelta", examples:[{fr:"Le retour est prévu dimanche.",en:"El regreso está previsto para el domingo."}] },
+        { en:"el boleto (de metro, de autobús)", fr:"le ticket", hint:"sustantivo (para el metro o el autobús; para el tren: le billet)", examples:[{fr:"J'ai acheté un ticket de métro.",en:"Compré un boleto de metro."}] },
       ]
     },
 
@@ -453,6 +472,8 @@ const DECKS_A1 = {
     { en:"el código postal", fr:"le code postal", hint:"sustantivo", examples:[{fr:"Quel est votre code postal ?",en:"¿Cuál es su código postal?"}] },
     { en:"la vista", fr:"la vue", hint:"sustantivo", examples:[{fr:"La vue est magnifique.",en:"La vista es magnífica."}] },
     { en:"la patria", fr:"la patrie", hint:"sustantivo", examples:[{fr:"Le Liban est ma patrie.",en:"El Líbano es mi patria."}] },
+    { en:"arriba de / encima de", fr:"au-dessus de", hint:"preposición", examples:[{fr:"La chambre est au-dessus de la cuisine.",en:"La recámara está arriba de la cocina."}] },
+    { en:"ahí / aquí (estar presente)", fr:"là", hint:"adverbio (para decir que alguien está o no está)", examples:[{fr:"Paul n'est pas là, il est au travail.",en:"Paul no está, está en el trabajo."}] },
   ]
 },
     
@@ -577,6 +598,9 @@ const DECKS_A1 = {
     { en:"el folleto", fr:"la brochure", hint:"sustantivo", examples:[{fr:"Prenez cette brochure.",en:"Tome este folleto."}] },
     { en:"válido", fr:"valable", hint:"adjetivo", examples:[{fr:"Le billet est valable.",en:"El boleto es válido."}] },
     { en:"la conversación", fr:"la conversation", hint:"sustantivo", examples:[{fr:"La conversation est intéressante.",en:"La conversación es interesante."}] },
+    { en:"la lada (el código del país)", fr:"l'indicatif", g:"m", hint:"sustantivo masculino", examples:[{fr:"L'indicatif de la France, c'est le +33.",en:"La lada de Francia es +33."}] },
+    { en:"presionar / apretar (un botón)", fr:"appuyer", hint:"verbo (appuyer sur…)", examples:[{fr:"Appuyez sur le bouton vert.",en:"Presione el botón verde."}] },
+    { en:"el lugar de nacimiento", fr:"le lieu de naissance", hint:"sustantivo (en los formularios)", examples:[{fr:"Écrivez votre date et votre lieu de naissance.",en:"Escriba su fecha y su lugar de nacimiento."}] },
   ]
 },
     
@@ -628,7 +652,10 @@ const DECKS_A1 = {
         { en:"maravilloso", fr:"merveilleux", hint:"adjetivo", examples:[{fr:"Le repas est merveilleux.",en:"La comida es maravillosa."}] },
         { en:"el lápiz", fr:"le crayon", hint:"sustantivo", examples:[{fr:"Tu as un crayon ?",en:"¿Tienes un lápiz?"}] },
         { en:"el bolígrafo", fr:"le stylo", hint:"sustantivo", examples:[{fr:"Tu as un stylo pour moi ?",en:"¿Tienes un bolígrafo para mí?"}] },
-        { en:"el papel", fr:"le papier", hint:"sustantivo", examples:[{fr:"Voilà du papier et un crayon.",en:"Aquí hay papel y un lápiz."}] }
+        { en:"el papel", fr:"le papier", hint:"sustantivo", examples:[{fr:"Voilà du papier et un crayon.",en:"Aquí hay papel y un lápiz."}] },
+        { en:"favorito / preferido", fr:"préféré", hint:"participio usado como adjetivo (mon film préféré)", examples:[{fr:"C'est mon film préféré.",en:"Es mi película favorita."}] },
+        { en:"ver la tele", fr:"regarder la télé", hint:"expresión", examples:[{fr:"Le soir, on regarde la télé en famille.",en:"En la noche vemos la tele en familia."}] },
+        { en:"el juego", fr:"le jeu", hint:"sustantivo (plural: les jeux)", examples:[{fr:"Les enfants adorent les jeux vidéo.",en:"A los niños les encantan los videojuegos."}] },
       ]
     },
     
@@ -696,7 +723,8 @@ const DECKS_A1 = {
         { en:"último", fr:"dernier", hint:"adjetivo", examples:[{fr:"C'est le dernier jour.",en:"Es el último día."}] },
         { en:"normal", fr:"normal", hint:"adjetivo", examples:[{fr:"C'est une situation normale.",en:"Es una situación normal."}] },
         { en:"internacional", fr:"international", hint:"adjetivo", examples:[{fr:"C'est un cours international.",en:"Es un curso internacional."}] },
-        { en:"cultural", fr:"culturel", hint:"adjetivo", examples:[{fr:"C'est un événement culturel.",en:"Es un evento cultural."}] }
+        { en:"cultural", fr:"culturel", hint:"adjetivo", examples:[{fr:"C'est un événement culturel.",en:"Es un evento cultural."}] },
+        { en:"totalmente / exactamente", fr:"tout à fait", hint:"adverbio", examples:[{fr:"Tu as tout à fait raison.",en:"Tienes toda la razón."}] },
       ]
     },
 
@@ -773,7 +801,13 @@ const DECKS_A1 = {
         { en:"llover", fr:"pleuvoir", hint:"verbo impersonal", examples:[{fr:"Il pleut beaucoup.",en:"Llueve mucho."}] },
         { en:"pedalear", fr:"pédaler", hint:"verbo regular", examples:[{fr:"L'enfant sait pédaler.",en:"El niño ya sabe ir en bici."}] },
         { en:"fumar", fr:"fumer", hint:"verbo regular", examples:[{fr:"Je ne fume plus.",en:"Ya no fumo."}] },
-        { en:"firmar", fr:"signer", hint:"verbo regular", examples:[{fr:"Signez ici.",en:"Firme aquí."}] }
+        { en:"firmar", fr:"signer", hint:"verbo regular", examples:[{fr:"Signez ici.",en:"Firme aquí."}] },
+        { en:"irse / salir (de un lugar)", fr:"partir", hint:"verbo", examples:[{fr:"Le train part à huit heures.",en:"El tren sale a las ocho."}] },
+        { en:"entrar", fr:"entrer", hint:"verbo", examples:[{fr:"Entrez, je vous en prie !",en:"¡Pase, por favor!"}] },
+        { en:"oler / sentir", fr:"sentir", hint:"verbo", examples:[{fr:"Ça sent bon ici !",en:"¡Aquí huele rico!"}] },
+        { en:"estar de pie (parado)", fr:"être debout", hint:"expresión", examples:[{fr:"Dans le bus, je reste debout.",en:"En el camión me quedo parado."}] },
+        { en:"ir por (algo o alguien)", fr:"aller chercher", hint:"expresión verbal", examples:[{fr:"Je vais chercher les enfants à l'école.",en:"Voy por los niños a la escuela."}] },
+        { en:"presentarse", fr:"se présenter", hint:"verbo pronominal", examples:[{fr:"Je me présente : je m'appelle Lucía et je suis mexicaine.",en:"Me presento: me llamo Lucía y soy mexicana."}] },
       ]
     },
 
@@ -827,7 +861,10 @@ const DECKS_A1 = {
         { en:"tan", fr:"si", hint:"adverbio", examples:[{fr:"C'est un si beau livre !",en:"¡Es un libro tan bonito!"}] },
         { en:"de acuerdo / está bien", fr:"d'accord", hint:"expresión", examples:[{fr:"D'accord, on se voit demain.",en:"De acuerdo, nos vemos mañana."}] },
         { en:"el ejemplo", fr:"l'exemple", g:"m", hint:"sustantivo", examples:[{fr:"Par exemple mes frères.",en:"Por ejemplo mis hermanos."}] },
-        { en:"aproximadamente", fr:"environ", hint:"adverbio", examples:[{fr:"Il y a environ dix kilomètres.",en:"Hay aproximadamente diez kilómetros."}] }
+        { en:"aproximadamente", fr:"environ", hint:"adverbio", examples:[{fr:"Il y a environ dix kilomètres.",en:"Hay aproximadamente diez kilómetros."}] },
+        { en:"eso / esto (familiar)", fr:"ça", hint:"pronombre", examples:[{fr:"Ça coûte combien ?",en:"¿Cuánto cuesta esto?"}] },
+        { en:"de dónde", fr:"d'où", hint:"palabra interrogativa", examples:[{fr:"D'où venez-vous ? — Du Mexique.",en:"¿De dónde viene? — De México."}] },
+        { en:"cuánto tiempo", fr:"combien de temps", hint:"palabra interrogativa", examples:[{fr:"Tu restes combien de temps à Paris ?",en:"¿Cuánto tiempo te quedas en París?"}] },
       ]
     },
 
@@ -861,7 +898,10 @@ const DECKS_A1 = {
         { en:"el este", fr:"l'est", g:"m", hint:"punto cardinal", examples:[{fr:"Le vent vient de l'est.",en:"El viento viene del este."}] },
         { en:"el oeste", fr:"l'ouest", g:"m", hint:"punto cardinal", examples:[{fr:"L'Atlantique est à l'ouest.",en:"El Atlántico está al oeste."}] },
         { en:"nublado", fr:"nuageux", hint:"adjetivo", examples:[{fr:"C'est un jour nuageux.",en:"Es un día nublado."}] },
-        { en:"variable", fr:"variable", hint:"adjetivo", examples:[{fr:"Le temps est variable.",en:"El clima es variable."}] }
+        { en:"variable", fr:"variable", hint:"adjetivo", examples:[{fr:"Le temps est variable.",en:"El clima es variable."}] },
+        { en:"hace buen tiempo", fr:"il fait beau", hint:"expresión del clima", examples:[{fr:"Il fait beau aujourd'hui, on va au parc ?",en:"Hoy hace buen tiempo, ¿vamos al parque?"}] },
+        { en:"tener frío", fr:"avoir froid", hint:"expresión (como en español: con el verbo «tener», no con «être»)", examples:[{fr:"Ferme la fenêtre, j'ai froid.",en:"Cierra la ventana, tengo frío."}] },
+        { en:"tener calor", fr:"avoir chaud", hint:"expresión (como en español: con el verbo «tener», no con «être»)", examples:[{fr:"J'ai chaud, je peux ouvrir la fenêtre ?",en:"Tengo calor, ¿puedo abrir la ventana?"}] },
       ]
     },
 

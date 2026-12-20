@@ -50,6 +50,22 @@ Mexican-natural. Fix all; count them in §10.
 - An Artículos miss still names the gender rule only when the gender was the
   mistake (*la* for *le lait*), and the *de* reason only its own case.
 
+### From Session 3
+
+- `node tools/decks/parity.mjs` over the final decks: no gap, the report
+  `tools/decks/PARITY.md` regenerated; if the German decks grew since 19 Dec
+  2026, read their new cards into `parity-map.json`. `append.mjs --check`.
+- Every verb card of the final decks: its *avoir / être* and its Spanish
+  conjugation read (`frCell`, `esCellForm`); `frVerbBank().report` with no new
+  mismatch (10 idiomatic Spanish ones are known: *querer / me gustaría*).
+- The hint mask over every hint written since Session 3: none reads «no es
+  «…»» or a lone «…».
+- Voice: the 🎧 forms said alone (`thread-ear`) if a month had room for them
+  («Voice: what's left»).
+- Listen to a dozen feminine Verb Thread items on the phone (*elle est
+  allée, elles se sont assises*): the pronoun and the ending agree, in the
+  text and in the voice (`test-content-fr` checks the text).
+
 ## 3. The full test run
 
 - `node tools/check-all.mjs` (no `--fast`): both apps, everything.

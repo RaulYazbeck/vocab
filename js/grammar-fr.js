@@ -167,7 +167,9 @@ function _frForms(full) {
     F.futStem = pre + fut;
     F.irr = true; F.group = "irr"; F.base = irr.base;
     if (o.only) F.only = o.only;
-    if (o.aux) F.aux = o.aux;
+    // A base's être passes to a compound only through FR_ETRE below
+    // (devenir, revenir… yes; prévenir, convenir: j'ai prévenu).
+    if (o.aux && !pre) F.aux = o.aux;
     F.impStem = o.imp ? pre + o.imp : F.pr[3].slice(0, -3);
   } else if (/er$/.test(inf) && inf.length > 2) {
     if (inf === "aller") return null;
@@ -278,7 +280,9 @@ function frCell(F, tense, person, opts = {}) {
     add(F.bare, "t");
   } else return null;
   const form = parts.map(p => p.t).join("");
-  const full = (person === "je" && frElides(form) ? "j'" : person + " ") + form;
+  // (a feminine compound is said with its feminine subject: «elles sont allées»)
+  const subj = fem && person === "il" ? "elle" : fem && person === "ils" ? "elles" : person;
+  const full = (person === "je" && frElides(form) ? "j'" : subj + " ") + form;
   return { form, full, parts, aux: tense === "pc" || tense === "pq" ? F.aux : "" };
 }
 // Présent: stem + person ending where the form shows one ("parl|ons",

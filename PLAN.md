@@ -1420,6 +1420,20 @@ What's left of it:
 
 *(kept up to date by the voice sessions; the pipeline is in `tools/audio/README.md`)*
 
+**20 Dec 2026 — the verb forms `c6683ba` added (14 Dec), recorded.** `runtime.mjs --lang de` (its remembered levels
+a1–b1 and verb list) found 107 phrases the app says but had no recording — *sich verhalten* as *verhalten* with its
+reflexive forms (*ich verhalte mich, du verhältst dich…*) and the like — and 3 no longer said (*sich verhalten,
+streiten, unterhalten* as bare entries). Recorded: **107 clips, 2,122 characters, 0 refused** (Google Chirp 3 HD
+"Aoede"). No word, sentence or test of the German app changed. The German pack has **70,661 / 70,661 texts**
+(`status.mjs --strict`); the pack, games, flag, say and runtime tests pass. The update is 7 of 95 shards, **14.6 MB**
+for a phone that has the pack — over the 8 MB that downloads by itself, so the banner offers it (one tap, Wi-Fi).
+**Characters this month (December 2026): 489,042** of the 900,000 guard (the French Session 3 is most of it).
+Two audio tests stay red, as before this session: `update` expects a deck change to arrive without a tap, but the
+sentence shards are ~6.9 MB (the re-split above, still left for a quiet day, would fix it at the cost of one full
+download); `logs` reads the usage archive by year (`usageArchive["2026"]`), while since `151b3d7` the app keeps it by
+month — run with the month key, the day survives the cloud load (21 / 21): a stale check, not lost history.
+What will be missing next: nothing the app says today.
+
 **23 Nov 2026 — Session 9's post-B1 lessons recorded.** Everything the six bonus lessons say once a question is answered
 (every drill item's whole right sentence for each accepted answer, the sentences you transform, the writing models, the
 sheets' examples and quiz sentences): **982 clips, 45,700 characters, 0 refused**. The mock and the Exam screen say

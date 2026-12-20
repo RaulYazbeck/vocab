@@ -267,6 +267,7 @@ const DECKS_A2 = {
         { en:"el paraguas", fr:"le parapluie", hint:"sustantivo", examples:[{fr:"Prends le parapluie, il pleut.",en:"Llévate el paraguas, llueve."}] },
         { en:"el perfume", fr:"le parfum", hint:"sustantivo", examples:[{fr:"Je cherche un parfum comme cadeau pour ma femme.",en:"Busco un perfume como regalo para mi esposa."}] },
         { en:"el maquillaje", fr:"le maquillage", hint:"sustantivo", examples:[{fr:"Le maquillage est au rez-de-chaussée.",en:"El maquillaje está en la planta baja."}] },
+        { en:"quedar bien (la ropa)", fr:"aller bien", hint:"expresión («ça te va bien»)", examples:[{fr:"Cette robe te va très bien !",en:"¡Ese vestido te queda muy bien!"}] },
       ]
     },
 
@@ -504,6 +505,8 @@ const DECKS_A2 = {
         { en:"ahora mismo / enseguida", fr:"tout de suite", hint:"locución", examples:[{fr:"J'arrive tout de suite !",en:"¡Voy ahora mismo!"}] },
         { en:"con retraso / tarde (llegar)", fr:"en retard", hint:"locución — 'être ___' = llegar tarde", examples:[{fr:"Excusez-moi, je suis en retard.",en:"Disculpe, llego tarde."}] },
         { en:"a tiempo / puntual (llegar)", fr:"à l'heure", hint:"locución — 'être ___' = llegar puntual", examples:[{fr:"Le train est à l'heure.",en:"El tren llega a tiempo."}] },
+        { en:"el tiempo (que pasa)", fr:"le temps", hint:"sustantivo (también «el clima»)", examples:[{fr:"Je n'ai pas le temps aujourd'hui.",en:"Hoy no tengo tiempo."}] },
+        { en:"los lunes (cada lunes)", fr:"le lundi", hint:"«le» + día = cada semana", examples:[{fr:"Le lundi, je vais à la piscine.",en:"Los lunes voy a la alberca."}] },
       ]
     },
 
@@ -593,6 +596,8 @@ const DECKS_A2 = {
         { en:"suave / blando", fr:"doux", hint:"adjetivo", examples:[{fr:"Ce pull est très doux.",en:"Este suéter es muy suave."}] },
         { en:"chistoso / gracioso", fr:"drôle", hint:"adjetivo", examples:[{fr:"Pourquoi tu ris ? Ce n'est pas drôle.",en:"¿Por qué te ríes? No es chistoso."}] },
         { en:"diferente / distinto", fr:"différent", hint:"adjetivo", examples:[{fr:"Nos deux enfants sont très différents.",en:"Nuestros dos hijos son muy diferentes."}] },
+        { en:"feo", fr:"laid", hint:"adjetivo — femenino: laide", examples:[{fr:"Ce bâtiment est vraiment laid.",en:"Ese edificio está bien feo."}] },
+        { en:"completamente / por completo", fr:"complètement", hint:"adverbio", examples:[{fr:"J'ai complètement oublié ton anniversaire !",en:"¡Se me olvidó por completo tu cumpleaños!"}] },
       ]
     },
 
@@ -635,6 +640,8 @@ const DECKS_A2 = {
         { en:"todo el mundo", fr:"tout le monde", hint:"pronombre", examples:[{fr:"Tout le monde est là ?",en:"¿Está todo el mundo?"}] },
         { en:"en casa de / a casa de", fr:"chez", hint:"preposición", examples:[{fr:"J'habite chez mes parents.",en:"Vivo en casa de mis padres."}] },
         { en:"suficiente", fr:"assez", hint:"adverbio — '___ de' = bastante de", examples:[{fr:"Il y a encore assez de pizza.",en:"Todavía hay suficiente pizza."}] },
+        { en:"de otra manera", fr:"autrement", hint:"adverbio", examples:[{fr:"On peut le faire autrement.",en:"Se puede hacer de otra manera."}] },
+        { en:"sí (para contradecir una negación)", fr:"si", hint:"respuesta a una pregunta negativa", examples:[{fr:"Tu ne viens pas ? — Si, je viens !",en:"¿No vienes? — ¡Sí, sí voy!"}] },
       ]
     },
 
@@ -746,6 +753,9 @@ const DECKS_A2 = {
         { en:"desear", fr:"souhaiter", hint:"verbo regular", examples:[{fr:"Je vous souhaite bonne chance !",en:"¡Le deseo buena suerte!"}] },
         { en:"llevar puesto", fr:"porter", hint:"verbo regular", examples:[{fr:"Il porte un costume bleu aujourd'hui.",en:"Hoy lleva puesto un traje azul."}] },
         { en:"poner / ponerse (ropa)", fr:"mettre", hint:"verbo irregular — je mets, nous mettons · j'ai mis", examples:[{fr:"Il fait froid : mets ton manteau !",en:"Hace frío: ¡ponte el abrigo!"}] },
+        { en:"preferir", fr:"préférer", hint:"verbo", examples:[{fr:"Je préfère le thé au café.",en:"Prefiero el té al café."}] },
+        { en:"pasar (tiempo)", fr:"passer", hint:"verbo", examples:[{fr:"On a passé le week-end à Lyon.",en:"Pasamos el fin de semana en Lyon."}] },
+        { en:"lograrlo / poder (con algo)", fr:"y arriver", hint:"expresión verbal", examples:[{fr:"C'est difficile, mais j'y arrive.",en:"Está difícil, pero sí puedo."}] },
       ]
     },
 

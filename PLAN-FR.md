@@ -812,6 +812,185 @@ learning log has it). An agreement missed twice isn't «watched» for days, as
 a German plural is (`plw`): the repair is enough at this size. Both are
 easy to add if the logs show the same adjectives coming back.
 
+### Session 3 — 19 Dec 2026 · vocabulary parity and voice (`plan-fr/S03-decks-voice.md`)
+
+**Branch.** `claude/amazing-hamilton-6fzk5e`, on top of Session 2 and its audit
+(§10 had both; `afc3175`). No §2 decision open (D1–D4 confirmed, D5 agreed): no
+question asked. Baseline first: `check-all` 35 / 38, the three known reds
+(`de.t-course` «saved: good job», `quests.t-quests` seed 3 set 5, `audio.tests`
+the German `runtime.tsv` +107 / −3 from `c6683ba`); `day.t-trips` passed (72),
+so Session 2's flaky run was the container.
+
+**1 · The deck audit** — `tools/decks/parity.mjs` (+ `parity-map.json`, report
+`tools/decks/PARITY.md`, `README.md`). Every German deck read beside its French
+twin, card by card (the German card's English against the French card's
+Spanish); what had no counterpart there is listed with the French that carries
+it or a reason; the script then finds that French in any deck of any level. A
+gap fails it; so does a German deck that grows past what was read, and any
+change to the French decks' first words (a fingerprint of each deck's 3,684
+pre-session words: append-only proved, not assumed).
+
+| Level | German | French before → now | matched | covered elsewhere | added | not needed | grammar decks | gaps |
+|---|---|---|---|---|---|---|---|---|
+| A1 | 1,001 | 835 → 875 | 700 | 37 | 24 | 29 | 211 | 0 |
+| A2 | 959 | 778 → 788 | 567 | 83 | 10 | 24 | 275 | 0 |
+| B1 | 2,149 | 2,071 → 2,104 | 1,029 | 435 | 48 | 140 | 497 | 0 |
+
+«Not needed» are German-only concepts (*Feierabend*, *auf Wiederhören*, the
+formal *Ehemann*, compounds French says in two words), each with its reason;
+«grammar decks» are the conjugation / participle / declension decks the verb
+track and the course carry. Real holes it found at A1: ***l'enfant, l'homme,
+la famille, partir, entrer, sentir, ça, la poire*** were in no French deck.
+
+**2 · 83 cards appended** (A1 +40, A2 +10, B1 +33; `tools/decks/additions-s3.mjs`
+through `append.mjs`, which writes at a deck's end and proves it). 72 carry the
+82 German cards French lacked; 11 are French-only, for life in France
+(*enchanté, bonne soirée, zéro, soixante et onze, quatre-vingt-onze, sur place,
+la baguette, le croissant, la confiture, avoir chaud, laid*). Second meanings
+get their own card where Spanish splits them (*le temps* = el tiempo · el clima
+exists; *si* = «sí» after a negative; *la demande* = la solicitud; *le lundi* =
+los lunes). Mexican Spanish throughout (*estanquillo, lada, jalar, la comida
+corrida, echarse un clavado, la recámara*); names *Hugo, Chloé, Lucía, Paul*.
+One card was dropped before shipping as crowding (*l'addition, s'il vous
+plaît*: A1's *l'addition* already teaches it with that sentence). Six hints
+rewritten to survive the hint mask, which hides any word sharing the answer's
+stem («no es «…»» → «para untar en el pan»; *pousser*: «lo contrario de
+«tirer»»; *convenir*: «se conjuga como venir, pero con avoir»).
+
+**§2b, by hand.** *l'enfant* `g:"mf"` (in `FR_EPICENE` already); *l'homme,
+l'indicatif, l'exposé* `g:"m"`, *l'astuce* `g:"f"`; *laid* «femenino: laide»
+(4 forms in Concordancia), *excellent* by rule, *magnifique* has two forms (out,
+as it should), *préféré* a participle (out); no new `ES_EL_FEM` /
+`FR_ALT_FORMS` case. Every new verb read in all its tenses, French and Spanish
+(`frCell`, `esCellForm`): 23 verbs; the bank 468 → 490 (*partir* was there
+through the conjugation decks, with no word card of its own until now).
+
+**Bugs found and fixed.**
+- **«je suis prévenu»**: a base verb's *être* passed to every prefixed compound
+  (`grammar-fr.js` `frForms`), so the verb track taught *prévenir* and the new
+  *convenir* with *être* — against the deck's own «auxiliar avoir» and *Tu as
+  prévenu*. Now a compound takes *être* only through `FR_ETRE` (*devenir,
+  revenir, parvenir…* yes; *prévenir, convenir* → *j'ai prévenu*). Checked
+  over every *venir / tenir / partir / sortir / naître* compound.
+- **12 nouns hidden from the grammar games** (`games-core.js` `_parseNoun`,
+  French only): a hint that notes the plural («sustantivo — plural: les
+  genoux») read as «plural-only noun», so *le jeu, le neveu, la peau, l'os, le
+  genou, le bail, le rideau, le matériau, le chapeau, le réseau, le niveau, le
+  morceau* — exactly the irregular plurals 🔢 Concordancia is for — never
+  reached it, 🧩 Artículos, the gender clue or Today's plural check. «sustantivo
+  plural» still marks a plural-only noun. German unchanged.
+- `DONE_FR` was still 1 after Session 2 → 3 (`tools/course/session.mjs`).
+
+**Numbers now.** French cards 3,684 → 3,767; nouns 1,461 → 1,498; Artículos
+1,160 → 1,188 items (def 967 · indef 94 · à 80 · partitive 36 · de 11);
+Concordancia 72 → 84 plurals, 207 → 209 adjectives; timings over all words
+≤ 12 ms (Artículos 12, agreement 4, learning report 11).
+
+**Pace.** `sim.mjs --app fr --on`: passed — every section done by 5 Jul 2027
+(target 6 Jul), checkpoints 20/20 · 18/20 · 18/20, rules Known 392 / 392.
+Path (`pathPaceFloor` / `pathPace`, test profile): **20 new words a day** for a
+6 Jul 2027 finish (19 before), **15** for mid-August (unchanged); a learner
+who hasn't met any of the 83 needs about 0.4 a day more. `t-plan` APP=fr 26/26.
+One thing to know: the Path's frontier is the lowest level with words left, so
+for someone past A1 the 40 new A1 words come first, 2–3 per topic (about three
+days at the plan's pace), then A2 goes on. Tested with a state saved by the old
+app: right frontier, no errors, home normal.
+
+**Progress.** The French test profile before / after: 852 records, 0 lost, 0
+pointing at another word. A state with progress on new cards opened and saved
+by the **old** app keeps those records (nothing prunes unknown keys).
+
+**Tooling for later sessions.** `check-all` gains `decks.parity` and
+`decks.append` (40 checks); `append.mjs --file additions-sN.mjs` for any
+session that adds words, `--check` proves every batch in order after the frozen
+words (tested both ways, as is the fingerprint).
+
+**Tests.** `node tools/check-all.mjs` (40 checks with the two new ones):
+**same pass / fail as the baseline** — the three known reds failing
+identically (`de.t-course` ×2, `quests.t-quests` seed 3 set 5; `audio.tests`
+below), plus `day.t-trips` once («clock.install: Target page … closed», the
+container's browser, as in the Session 2 audit; 72 / 72 run alone right after).
+German counts unchanged: `de.validate` 107,094, `de.t-unit` 945,
+`sync.test-merge` 87, two devices 126, `t-travel` 135; `vt.test-content`
+26,494 and `vt.t-buttons` 192 are in their random range. French: `fr.validate`
+8,310, `t-french` 36, `t-french-parity` 34, `t-french-repair` 27,
+`test-content-fr` 47,896, `fr.sim`, `fr.sim-app`, `t-quests-fr`, two devices
+25 / 25 (the profile now holds new A1 words). Also run in French:
+`t-gamematrix` 88 + 75 + 23 passed (every game × rank, twists, bonus, runs,
+rank-ups), `t-gamesweep` 0 failed, `t-drill` 38, `t-drillsweep` 57,
+`t-gameverbs` 31, `t-session`, `t-sheetday`, `t-adopt` 24, `t-tense` 26,
+`t-forms` 45,021 forms, `t-screens` 666 screens at phone and desktop with 0
+issues, `t-plan` 26. `t-alwayson` fails one check in **both** apps, on the old
+code too: the harness boots a blank state before loading the profile, and that
+boot logs a switch-on as well («switched on once 2»); a stale test outside
+`check-all`, left as it is (German tests unchanged).
+
+**Voice.** `runtime.mjs --lang fr --levels a1,a2,b1` (the 🎧 forms said alone
+still skipped): 39,049 phrases — the A2 / B1 verb forms (track, thread, verb
+cards), every sheet quiz's right sentences (29,592, the verb forms they say
+included), the sheet examples (99), Concordancia (655 frames and plurals, the
+12 nouns above with them), the course (154). French verb tables are bare
+endings (*parl**e***), which play nothing on a tap, as in German; the 5 table
+cells that are sentences are recorded. `extract` found
+no text the voice would read literally. **27,321 clips recorded** (Chirp 3 HD
+Aoede, 0 refused): 463,981 characters (439,625 planned, plus the clips that
+needed a full stop, sent again by `synth`); **December 486,840 of 900,000**.
+`status --lang fr --strict`: **46,905 / 46,905**. The pack: 70 shards, 149.9 MB
+(words 125.8 · sentences 24.0) — all 70 shards changed, since the new verb forms
+sit in every shard: a phone that has the pack sees «New voice recordings ·
+150 MB» and downloads it once, on a tap (over 8 MB never downloads by itself).
+`tests/run.mjs pack games flag say runtime`: all French checks pass; the one red
+is the German `runtime.tsv`, out of date by +107 / −3 since `c6683ba` (14 Dec,
+before Session 1), the same with and without this session — not touched (the
+German app must not change; its next German session re-runs `runtime.mjs --lang
+de`, ~2,000 characters). No override needed for the new words.
+
+**Audit after the session (20 Dec).** Run on the learner's request.
+- **Bug: «ils sont allées»** (old, since Session 1). `frCell` (`grammar-fr.js`)
+  agreed a feminine compound's participle but kept the masculine pronoun, so
+  the spoken form of 🧵 Verb Thread's feminine items (30% of il / ils) and the
+  phrases recorded for them said *il est allée, ils se sont mariées*: 328
+  wrong phrases out of 984 feminine compounds. Now *elle est allée, elles se
+  sont mariées*; the masculine is unchanged. `test-content-fr` gains a check
+  over every bank verb's feminine passé composé / plus-que-parfait (pronoun
+  and agreement); with the fix taken out it fails on *il s'est mariée*. The
+  runtime list lost those 328 and gained 4 (*elle s'est rencontrée…*, said
+  until now only as a wrong *il …*): recorded (80 characters; December
+  **486,920**), `status --strict` **46,581 / 46,581**. Pack 148.8 MB; a phone
+  that already holds the Session 3 pack downloads 48 of 70 shards (104 MB, on a
+  tap), one with the older pack the whole pack once.
+- All 39,312 verb cells (490 verbs × 7 tenses × 6 persons, compared with the
+  code before the session): only *prévenir*'s 24 compound cells differ, as
+  intended.
+- The 83 new cards through every game builder: no throw; each finds a cloze,
+  builder or scramble as often as the old cards (87 / 95 / 58% vs 94 / 97 /
+  70%; short expressions give scramble less to shuffle), typed answers accept
+  the card's own form.
+- The recordings: median 6.5 syllables a second (p99 9.7, silent *e*'s), no
+  clip near-silent or cut.
+- `audio/tests/run.mjs`: every French check passes. The German reds failed
+  identically on the code before Session 1's merge. `runtime` (+107 / −3, the
+  verb forms of `c6683ba`): **recorded on the learner's go-ahead** — 107 clips,
+  2,122 characters, December **489,042**; German 70,661 / 70,661, no German
+  word or test changed (`PLAN.md` «Voice: what's left»). `update` (its test
+  cards *der Bergsteiger…* live only in the test's own copy) fails because a
+  German deck change touches ~6.9 MB sentence shards, over the 8 MB that
+  updates without a tap — the re-split `PLAN.md` leaves for a quiet day.
+  `logs` reads the usage archive by year, the app keeps it by month since
+  `151b3d7`: read by month the day survives the cloud load (21 / 21) — a
+  stale German test, no history lost; left as it is.
+- `check-all` again after the fixes (20 Dec, a Sunday): 36 / 40. `fr.t-unit`
+  failed once: its «j' before a vowel» check drew 10 of 12 *être / avoir*
+  persons and so missed both *je* 1 time in 66 — a flake of the test, not
+  the app; it now looks over 20 draws (30 / 30 runs green). `day.t-dayend`
+  (German) throws on Sundays — `applyCorrect` gets no word — and does the
+  same on the code before Session 1: a date-dependent German test, left as
+  it is (it passed on 19 Dec). `de.t-course` ×2 (as at the baseline) and `audio.tests` as above;
+  `quests.t-quests` and `day.t-trips` green this time. German counts the
+  same: `de.validate` 107,094, `de.t-unit` 945, merge 87, two devices 126.
+
+**Left for later.** Nothing of the session's list. See «Voice: what's left».
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
@@ -825,6 +1004,17 @@ easy to add if the logs show the same adjectives coming back.
   Still to record: the A2 and B1 verb forms (runtime levels = a1) — Session 3.
 - 19 Dec 2026 (Session 2 audit): 2 example sentences re-recorded (*Hugo / Chloé*
   for *Jakob / Steffi*; 60 characters; December 22,859); 19,584 / 19,584.
+- 20 Dec 2026 (Session 3): 27,321 clips — the A2 and B1 verb forms, the sheet
+  quizzes, the 83 new cards and their examples, the new Concordancia frames
+  (463,981 characters; December 486,840); 46,905 / 46,905. Still to record: the
+  🎧 forms said alone (`thread-ear`, about 216,000 characters for A1–B1; today
+  the phone's voice says them) — in a month with room after the content
+  sessions' lessons. December has about 413,000 left for Sessions 4+.
+- 20 Dec 2026 (Session 3 audit): 4 clips for the feminine compounds now said
+  with *elle / elles*, 328 wrong *il / ils* phrases dropped from the pack (80
+  characters; December 486,920); 46,581 / 46,581. Same day, German's 107
+  unrecorded verb forms (2,122 characters): **December 489,042 — about
+  411,000 left** for Sessions 4+.
 
 ---
 
@@ -931,3 +1121,24 @@ easy to add if the logs show the same adjectives coming back.
 - 19 Dec 2026 (Session 2 audit) — French examples use French names (*Jakob,
   Steffi* → *Hugo, Chloé*); the deck's words and order are unchanged
   (append-only holds: only two example texts changed).
+- 19 Dec 2026 (Session 3) — **Deck parity is by concept, not by card.** A
+  German card counts as carried when its concept is in any French deck (any
+  level); German-only concepts are «not needed» with a reason; conjugation /
+  declension decks are carried by the verb track and the course. The map
+  (`tools/decks/parity-map.json`) is checked in `check-all`, so a German deck
+  that grows, or a French deck edited in its old words, fails until read.
+- 19 Dec 2026 (Session 3) — **Words are added in session batches**
+  (`tools/decks/additions-sN.mjs` → `append.mjs`), at the end of their deck,
+  never moved afterwards; French-only words are welcome when daily life in
+  France needs them (*enchanté, sur place, la baguette*), each with its why in
+  the map. A card that only repeats another's sentence is not added.
+- 19 Dec 2026 (Session 3) — A French hint may note a noun's plural («plural:
+  les genoux»): that marks a singular noun with a plural worth asking, and
+  brings it into Concordancia; «sustantivo plural» marks a plural-only noun.
+- 19 Dec 2026 (Session 3) — A prefixed verb takes *être* only when it is in
+  `FR_ETRE` (*devenir, revenir…*), never because its base does (*prévenir,
+  convenir* → *avoir*).
+- 19 Dec 2026 (Session 3) — Voice: the A2 / B1 verb forms and sheet quizzes are
+  recorded; the 🎧 forms said alone (`thread-ear`, about 216,000 characters for
+  A1–B1) stay on the phone's voice, as at A1, so December keeps room for the
+  content sessions' lessons; they go in a month with room to spare.

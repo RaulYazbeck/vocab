@@ -67,6 +67,7 @@ const DECKS_B1 = {
         { en:"la oportunidad (ocasión)", fr:"l'occasion", g:"f", hint:"sustantivo femenino — d'___ = de segunda mano", examples:[{fr:"C'est l'occasion de pratiquer ton français.",en:"Es la oportunidad de practicar tu francés."}] },
         { en:"la condición", fr:"la condition", hint:"sustantivo", examples:[{fr:"La condition la plus importante, c'est d'avoir un visa.",en:"La condición más importante es tener visa."}] },
         { en:"el éxito", fr:"le succès", hint:"sustantivo", examples:[{fr:"Le succès du film est énorme.",en:"El éxito de la película es enorme."}] },
+        { en:"el truco (consejo práctico)", fr:"l'astuce", g:"f", hint:"sustantivo femenino", examples:[{fr:"J'ai une astuce pour apprendre le vocabulaire.",en:"Tengo un truco para aprender vocabulario."}] },
       ]
     },
 
@@ -174,6 +175,7 @@ const DECKS_B1 = {
         { en:"asustar", fr:"faire peur", hint:"locución verbal", examples:[{fr:"Arrête, tu vas faire peur au bébé !",en:"¡Ya, vas a asustar al bebé!"}] },
         { en:"tranquilizar / calmar", fr:"rassurer", hint:"verbo regular", examples:[{fr:"Le médecin a su rassurer les parents.",en:"El médico supo tranquilizar a los papás."}] },
         { en:"sufrir", fr:"souffrir", hint:"verbo irregular — je souffre", examples:[{fr:"Personne ne doit souffrir en silence.",en:"Nadie debe sufrir en silencio."}] },
+        { en:"la desgracia / la mala suerte", fr:"le malheur", hint:"sustantivo (lo contrario de le bonheur)", examples:[{fr:"Un malheur n'arrive jamais seul.",en:"Las desgracias nunca vienen solas."}] },
       ]
     },
 
@@ -357,6 +359,8 @@ const DECKS_B1 = {
         { en:"la lana", fr:"la laine", hint:"sustantivo", examples:[{fr:"La laine tient chaud en hiver.",en:"La lana da calor en invierno."}] },
         { en:"el algodón", fr:"le coton", hint:"sustantivo", examples:[{fr:"Le coton est agréable en été.",en:"El algodón es agradable en verano."}] },
         { en:"pegar (con pegamento)", fr:"coller", hint:"verbo regular — la colle = el pegamento", examples:[{fr:"Tu peux coller la photo dans le cahier ?",en:"¿Puedes pegar la foto en el cuaderno?"}] },
+        { en:"el tazón", fr:"le bol", hint:"sustantivo (en Francia el café con leche se toma en bol)", examples:[{fr:"Le matin, je bois mon café dans un grand bol.",en:"En la mañana me tomo el café en un tazón grande."}] },
+        { en:"regar (las plantas)", fr:"arroser", hint:"verbo", examples:[{fr:"Tu peux arroser les plantes pendant mes vacances ?",en:"¿Puedes regar las plantas mientras estoy de vacaciones?"}] },
       ]
     },
 
@@ -410,6 +414,8 @@ const DECKS_B1 = {
         { en:"crudo", fr:"cru", hint:"adjetivo — femenino: crue", examples:[{fr:"Le poisson cru est très bon au Japon.",en:"El pescado crudo es muy rico en Japón."}] },
         { en:"cocido / bien cocido", fr:"cuit", hint:"adjetivo — bien ___ = bien cocido", examples:[{fr:"Le gâteau est cuit, tu peux le sortir du four.",en:"El pastel ya está cocido, puedes sacarlo del horno."}] },
         { en:"vegetariano", fr:"végétarien", hint:"adjetivo — femenino: végétarienne", examples:[{fr:"Il y a un menu végétarien ?",en:"¿Hay un menú vegetariano?"}] },
+        { en:"el refresco de limón (tipo Sprite)", fr:"la limonade", hint:"sustantivo (ojo: el agua de limón natural es «la citronnade»)", examples:[{fr:"Les enfants boivent de la limonade.",en:"Los niños toman refresco de limón."}] },
+        { en:"el menú del día (la comida corrida)", fr:"le menu", hint:"sustantivo (ojo: la carta del restaurante es «la carte»)", examples:[{fr:"Le menu du midi coûte quinze euros.",en:"La comida corrida cuesta quince euros."}] },
       ]
     },
 
@@ -497,6 +503,7 @@ const DECKS_B1 = {
         { en:"sacar dinero (del cajero)", fr:"retirer de l'argent", hint:"locución verbal", examples:[{fr:"Je dois retirer de l'argent avant le marché.",en:"Tengo que sacar dinero antes del mercado."}] },
         { en:"deber dinero", fr:"devoir de l'argent", hint:"locución verbal", examples:[{fr:"Tu vas encore me devoir de l'argent ?",en:"¿Me vas a seguir debiendo dinero?"}] },
         { en:"la jubilación / la pensión", fr:"la retraite", hint:"sustantivo — prendre sa ___ = jubilarse", examples:[{fr:"La retraite est à 64 ans en France.",en:"La jubilación es a los 64 años en Francia."}] },
+        { en:"el cajero automático", fr:"le distributeur de billets", hint:"sustantivo (se dice también «le DAB»)", examples:[{fr:"Il y a un distributeur de billets près de la gare ?",en:"¿Hay un cajero automático cerca de la estación?"}] },
       ]
     },
 
@@ -554,6 +561,7 @@ const DECKS_B1 = {
         { en:"la incapacidad (por enfermedad)", fr:"l'arrêt maladie", g:"m", hint:"sustantivo masculino", examples:[{fr:"Le médecin m'a donné l'arrêt maladie pour une semaine.",en:"El médico me dio incapacidad por una semana."}] },
         { en:"el trabajo desde casa / el home office", fr:"le télétravail", hint:"sustantivo", examples:[{fr:"Le télétravail est possible deux jours par semaine.",en:"El home office es posible dos días a la semana."}] },
         { en:"el recibo de nómina", fr:"la fiche de paie", hint:"sustantivo", examples:[{fr:"La fiche de paie arrive à la fin du mois.",en:"El recibo de nómina llega a fin de mes."}] },
+        { en:"el trabajito (temporal)", fr:"le petit boulot", hint:"sustantivo (familiar)", examples:[{fr:"Pendant ses études, elle a fait des petits boulots.",en:"Mientras estudiaba, tuvo varios trabajitos."}] },
       ]
     },
 
@@ -660,6 +668,7 @@ const DECKS_B1 = {
         { en:"el cuento (relato corto)", fr:"la nouvelle", hint:"sustantivo — también la noticia", examples:[{fr:"La nouvelle de Maupassant est très courte.",en:"El cuento de Maupassant es muy corto."}] },
         { en:"el poema", fr:"le poème", hint:"sustantivo", examples:[{fr:"Le poème parle de la mer.",en:"El poema habla del mar."}] },
         { en:"el cuento de hadas", fr:"le conte de fées", hint:"sustantivo", examples:[{fr:"Le conte de fées finit bien.",en:"El cuento de hadas termina bien."}] },
+        { en:"la exposición (en clase)", fr:"l'exposé", g:"m", hint:"sustantivo masculino", examples:[{fr:"Demain, je fais un exposé sur le Mexique.",en:"Mañana doy una exposición sobre México."}] },
       ]
     },
 
@@ -706,6 +715,8 @@ const DECKS_B1 = {
         { en:"la comisaría / la delegación de policía", fr:"le commissariat", hint:"sustantivo", examples:[{fr:"Le commissariat est au bout de la rue.",en:"La delegación está al final de la calle."}] },
         { en:"declarar (a las autoridades)", fr:"déclarer", hint:"verbo regular", examples:[{fr:"Vous devez déclarer vos revenus avant mai.",en:"Tiene que declarar sus ingresos antes de mayo."}] },
         { en:"condenar", fr:"condamner", hint:"verbo regular — la m no se pronuncia", examples:[{fr:"Le juge va condamner l'accusé à une amende.",en:"El juez va a condenar al acusado a una multa."}] },
+        { en:"los datos de contacto (dirección, teléfono)", fr:"les coordonnées", hint:"sustantivo femenino plural", examples:[{fr:"Laissez-moi vos coordonnées, je vous rappelle.",en:"Déjeme sus datos y le devuelvo la llamada."}] },
+        { en:"la solicitud (un trámite)", fr:"la demande", hint:"sustantivo (faire une demande = solicitar)", examples:[{fr:"J'ai fait une demande de titre de séjour.",en:"Hice la solicitud del permiso de residencia."}] },
       ]
     },
 
@@ -812,6 +823,7 @@ const DECKS_B1 = {
         { en:"la energía", fr:"l'énergie", g:"f", hint:"sustantivo femenino", examples:[{fr:"L'énergie solaire est de moins en moins chère.",en:"La energía solar es cada vez más barata."}] },
         { en:"la central nuclear", fr:"la centrale nucléaire", hint:"sustantivo", examples:[{fr:"La centrale nucléaire produit de l'électricité.",en:"La central nuclear produce electricidad."}] },
         { en:"la expresión", fr:"l'expression", g:"f", hint:"sustantivo femenino", examples:[{fr:"L'expression « ça marche » veut dire d'accord.",en:"La expresión «ça marche» quiere decir de acuerdo."}] },
+        { en:"cargar (la batería)", fr:"recharger", hint:"verbo", examples:[{fr:"Je dois recharger mon portable.",en:"Tengo que cargar mi celular."}] },
       ]
     },
 
@@ -868,6 +880,7 @@ const DECKS_B1 = {
         { en:"la temporada (turística)", fr:"la saison", hint:"sustantivo — también la estación del año", examples:[{fr:"La saison touristique commence en juin.",en:"La temporada turística empieza en junio."}] },
         { en:"el turismo", fr:"le tourisme", hint:"sustantivo", examples:[{fr:"Le tourisme est important pour l'économie.",en:"El turismo es importante para la economía."}] },
         { en:"la dirección (hacia dónde)", fr:"la direction", hint:"sustantivo — también la dirección de una empresa", examples:[{fr:"La direction de Lille est indiquée à droite.",en:"La dirección a Lille está indicada a la derecha."}] },
+        { en:"abrocharse el cinturón", fr:"attacher sa ceinture", hint:"expresión", examples:[{fr:"Attachez votre ceinture, s'il vous plaît.",en:"Abróchese el cinturón, por favor."}] },
       ]
     },
 
@@ -977,6 +990,10 @@ const DECKS_B1 = {
         { en:"el parque de diversiones", fr:"le parc d'attractions", hint:"sustantivo", examples:[{fr:"Le parc d'attractions est plein en été.",en:"El parque de diversiones se llena en verano."}] },
         { en:"la feria (con juegos mecánicos)", fr:"la fête foraine", hint:"sustantivo", examples:[{fr:"La fête foraine arrive en ville samedi.",en:"La feria llega a la ciudad el sábado."}] },
         { en:"los fuegos artificiales", fr:"le feu d'artifice", hint:"sustantivo — singular en francés", examples:[{fr:"Le feu d'artifice du 14 juillet est magnifique.",en:"Los fuegos artificiales del 14 de julio son magníficos."}] },
+        { en:"el disfraz", fr:"le déguisement", hint:"sustantivo", examples:[{fr:"Pour le carnaval, les enfants portent un déguisement.",en:"Para el carnaval, los niños se ponen un disfraz."}] },
+        { en:"el ganador", fr:"le gagnant", hint:"sustantivo", examples:[{fr:"Le gagnant reçoit un prix.",en:"El ganador recibe un premio."}] },
+        { en:"el perdedor", fr:"le perdant", hint:"sustantivo", examples:[{fr:"Il est mauvais perdant.",en:"Es mal perdedor."}] },
+        { en:"echarse un clavado / bucear", fr:"plonger", hint:"verbo", examples:[{fr:"En été, on plonge dans la mer à Marseille.",en:"En verano nos echamos clavados al mar en Marsella."}] },
       ]
     },
 
@@ -1064,6 +1081,8 @@ const DECKS_B1 = {
         { en:"la fuerza", fr:"la force", hint:"sustantivo", examples:[{fr:"La force du vent a cassé la fenêtre.",en:"La fuerza del viento rompió la ventana."}] },
         { en:"la posibilidad", fr:"la possibilité", hint:"sustantivo", examples:[{fr:"La possibilité de travailler à distance est un avantage.",en:"La posibilidad de trabajar a distancia es una ventaja."}] },
         { en:"el objeto", fr:"l'objet", g:"m", hint:"sustantivo masculino — la t no se pronuncia", examples:[{fr:"L'objet est trop fragile pour la poste.",en:"El objeto es demasiado frágil para el correo."}] },
+        { en:"medir", fr:"mesurer", hint:"verbo", examples:[{fr:"Je mesure un mètre soixante-dix.",en:"Mido un metro setenta."}] },
+        { en:"pesar", fr:"peser", hint:"verbo", examples:[{fr:"Le colis pèse deux kilos.",en:"El paquete pesa dos kilos."}] },
       ]
     },
 
@@ -1270,6 +1289,15 @@ const DECKS_B1 = {
         { en:"respetar", fr:"respecter", hint:"verbo regular", examples:[{fr:"Il faut respecter les règles.",en:"Hay que respetar las reglas."}] },
         { en:"encontrarse con (alguien)", fr:"rencontrer", hint:"verbo regular — también conocer a alguien", examples:[{fr:"J'aimerais rencontrer tes parents.",en:"Me gustaría conocer a tus papás."}] },
         { en:"contar con (alguien)", fr:"compter sur", hint:"verbo regular + sur", examples:[{fr:"Tu peux compter sur moi.",en:"Puedes contar conmigo."}] },
+        { en:"conectar (a la corriente)", fr:"brancher", hint:"verbo", examples:[{fr:"Tu peux brancher l'ordinateur ?",en:"¿Puedes conectar la compu?"}] },
+        { en:"comprobar / notar (un hecho)", fr:"constater", hint:"verbo", examples:[{fr:"J'ai constaté qu'il manquait un document.",en:"Noté que faltaba un documento."}] },
+        { en:"molestar / incomodar", fr:"gêner", hint:"verbo", examples:[{fr:"Ça vous gêne si j'ouvre la fenêtre ?",en:"¿Le molesta si abro la ventana?"}] },
+        { en:"renunciar (a algo)", fr:"renoncer", hint:"verbo (renoncer à…)", examples:[{fr:"Il a renoncé à son voyage.",en:"Renunció a su viaje."}] },
+        { en:"atrapar / agarrar", fr:"attraper", hint:"verbo", examples:[{fr:"J'ai attrapé un rhume.",en:"Agarré un resfriado."}] },
+        { en:"empujar", fr:"pousser", hint:"verbo (lo contrario de «tirer»)", examples:[{fr:"Poussez la porte pour entrer.",en:"Empuje la puerta para entrar."}] },
+        { en:"jalar", fr:"tirer", hint:"verbo (ojo: no es «tirar»; tirar a la basura = jeter)", examples:[{fr:"Pour ouvrir, tirez la porte.",en:"Para abrir, jale la puerta."}] },
+        { en:"saltar / brincar", fr:"sauter", hint:"verbo", examples:[{fr:"Les enfants sautent dans les flaques.",en:"Los niños brincan en los charcos."}] },
+        { en:"obligar", fr:"obliger", hint:"verbo (obliger à…)", examples:[{fr:"Personne ne t'oblige à venir.",en:"Nadie te obliga a venir."}] },
       ]
     },
 
@@ -1340,6 +1368,8 @@ const DECKS_B1 = {
         { en:"morder", fr:"mordre", hint:"verbo -re (como vendre)", examples:[{fr:"Ce chien ne va pas mordre, il est gentil.",en:"Este perro no va a morder, es bueno."}] },
         { en:"derretirse / fundirse", fr:"fondre", hint:"verbo -re (como vendre)", examples:[{fr:"La neige commence à fondre.",en:"La nieve empieza a derretirse."}] },
         { en:"repartir / compartir (dividir)", fr:"répartir", hint:"verbo -ir (como finir)", examples:[{fr:"On va répartir le travail entre nous.",en:"Vamos a repartir el trabajo entre nosotros."}] },
+        { en:"crecer", fr:"grandir", hint:"verbo", examples:[{fr:"Les enfants grandissent vite !",en:"¡Los niños crecen rapidísimo!"}] },
+        { en:"convenir / quedarle bien a alguien", fr:"convenir", hint:"verbo (se conjuga como venir, pero con avoir: ça m'a convenu)", examples:[{fr:"Mardi à dix heures, ça vous convient ?",en:"El martes a las diez, ¿le conviene?"}] },
       ]
     },
 
@@ -1573,6 +1603,8 @@ const DECKS_B1 = {
         { en:"natural", fr:"naturel", hint:"adjetivo — femenino: naturelle", examples:[{fr:"Ce jus est cent pour cent naturel.",en:"Este jugo es cien por ciento natural."}] },
         { en:"congelado (comida)", fr:"surgelé", hint:"adjetivo — les surgelés = los congelados", examples:[{fr:"Ce poisson est surgelé.",en:"Este pescado es congelado."}] },
         { en:"casero (hecho en casa)", fr:"fait maison", hint:"expresión", examples:[{fr:"Ici, tout est fait maison.",en:"Aquí todo es casero."}] },
+        { en:"excelente", fr:"excellent", hint:"adjetivo", examples:[{fr:"Ce restaurant est excellent.",en:"Este restaurante es excelente."}] },
+        { en:"magnífico / precioso", fr:"magnifique", hint:"adjetivo", examples:[{fr:"La vue depuis la colline est magnifique.",en:"La vista desde la colina es preciosa."}] },
       ]
     },
 
@@ -1653,6 +1685,7 @@ const DECKS_B1 = {
         { en:"poco a poco", fr:"peu à peu", hint:"expresión", examples:[{fr:"Peu à peu, il s'habitue à la ville.",en:"Poco a poco se acostumbra a la ciudad."}] },
         { en:"por lo general / la mayoría de las veces", fr:"la plupart du temps", hint:"expresión", examples:[{fr:"La plupart du temps, je travaille chez moi.",en:"Por lo general trabajo desde casa."}] },
         { en:"de todos modos (al fin y al cabo)", fr:"de toute manière", hint:"expresión", examples:[{fr:"De toute manière, c'est trop tard.",en:"De todos modos, ya es muy tarde."}] },
+        { en:"al mismo tiempo", fr:"en même temps", hint:"expresión", examples:[{fr:"Je ne peux pas travailler et écouter de la musique en même temps.",en:"No puedo trabajar y escuchar música al mismo tiempo."}] },
       ]
     },
 
