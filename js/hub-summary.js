@@ -28,7 +28,13 @@ const HUB_MARKS_DOC = typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY + "_hubma
 const HUB_V = 1;
 const HUB_WRITE_GAP_MS = 60e3;    // the summary: at most once a minute
 const HUB_MARKS_GAP_MS = 120e3;   // the agent's ticks: read at most every 2 minutes
-const HUB_N = { due: 40, hard: 25, mix: 12, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14 };
+const HUB_N = { due: 40, hard: 25, mix: 12, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14,
+  learning: 60, slipping: 30, mistakeEx: 6, trouble: 15 };
+// Review's word lists (asked for Dec 2026: "the ones I'm struggling with the most, whether day one or later"):
+// a word I'm learning leaves once it's Known, or once it's right this many times in a row since its last miss.
+const HUB_SETTLED_RUN = 3;
+const HUB_SLIP_DAYS = 14;   // Slipping: an old word (it reached Known once) missed in the last 14 days
+const HUB_TROUBLE_DAYS = 21; // Conjugation trouble: a verb whose forms I missed in the last 3 weeks
 
 let _hubLastJ = null, _hubLastWriteAt = 0, _hubWriting = false, _hubMarksAt = 0, _hubAgain = false, _hubTimer = 0;
 
@@ -87,7 +93,9 @@ function hubSummary() {
   }
   const form = w => typeof gameForm === "function" ? gameForm(w) : w[WORD_KEY];
   const dayStart = hubSafe(() => studyDayStart(0, now), now);
-  const due = [], hard = [];
+  const due = [], hard = [], learning = [], slipping = [];
+  const slipFrom = addDays(today, -(HUB_SLIP_DAYS - 1)), weekFrom = addDays(today, -6);
+  const verbOf = w => hubSafe(() => (typeof vxVerbOfWord === "function" ? vxVerbOfWord(w) : null));
   Object.entries(S.words).forEach(([k, ws]) => {
     if (!ws || ws.rt || !ws.st || k.startsWith("cx_")) return; // rt: a retired card's mirror; cx_: the course's rules
     const w = typeof _learnWord === "function" ? _learnWord(k) : null;
@@ -116,6 +124,27 @@ function hubSummary() {
         lastMiss, flags, due: isDue(ws, now), ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
         _s: score + (recent ? 2 : 0) });
     }
+    // Review's lists: words I'm still learning that tripped me up (never reached Known), and old words (Known once)
+    // missed lately. Both drop a word once it's right HUB_SETTLED_RUN times in a row — a word always right is never
+    // listed. Same shape as hardWords, so the Hub shows them with the same rows and detail.
+    const bad = cw.wrong + (ws.g ? ws.g[1] : 0);
+    const run = ws.streak || 0;
+    const old = !!ws.mastered || ws.st >= STAGE_KNOWN;
+    const isNew = !old && ws.st < STAGE_KNOWN && bad > 0 && run < HUB_SETTLED_RUN;
+    const isSlip = old && !!lastMiss && lastMiss >= slipFrom && run < HUB_SETTLED_RUN;
+    if (isNew || isSlip) {
+      const types = Object.entries(cw.mx).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+      const inf = verbOf({ ...w, deckId: w.deckId, idx: w.idx });
+      const item = { w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] : 0), bad,
+        mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
+        types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
+        last: hist.slice(-4).reverse().map(h => ({ d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "" })),
+        lastMiss, flags: [ws.rp && "repair", ws.fl && "flagged", (ws.k || 1) < EASE.HARD_K && "hard"].filter(Boolean), due: isDue(ws, now),
+        ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
+        verb: !!inf || /^to /i.test(w.en || ""), ...(inf ? { inf } : {}), met: ws.metOn || "", run,
+        _s: score + (lastMiss && lastMiss >= weekFrom ? 2 : lastMiss && lastMiss >= slipFrom ? 1 : 0) };
+      (isNew ? learning : slipping).push(item);
+    }
   });
   // To fix first, then the longest waiting.
   due.sort((a, b) => (b.fix - a.fix) || (a._at - b._at) || a.w.localeCompare(b.w));
@@ -123,6 +152,14 @@ function hubSummary() {
   // One entry per written form (the same word can sit in two decks).
   const seenHard = new Set();
   out.hardWords = hard.sort((a, b) => b._s - a._s).filter(x => !seenHard.has(x.w) && seenHard.add(x.w)).slice(0, HUB_N.hard).map(({ _s, ...x }) => x);
+  // Hardest first (the same score as above), then the latest miss. Verbs and other words are capped apart, so a
+  // busy week of new verbs never pushes the other words out of the list.
+  const hardest = (a, b) => b._s - a._s || String(b.lastMiss).localeCompare(String(a.lastMiss)) || a.w.localeCompare(b.w);
+  const once = () => { const seen = new Set(); return x => !seen.has(x.w) && seen.add(x.w); };
+  const half = Math.ceil(HUB_N.learning / 2);
+  const lrn = learning.sort(hardest).filter(once());
+  out.learning = [...lrn.filter(x => x.verb).slice(0, half), ...lrn.filter(x => !x.verb).slice(0, half)].sort(hardest).map(({ _s, ...x }) => x);
+  out.slipping = slipping.sort(hardest).filter(once()).slice(0, HUB_N.slipping).map(({ _s, ...x }) => x);
 
   // ── mix-ups: two words I take for each other. Three signals, all the app's own:
   //   open pairs Today is practising (ws.mix, path.js MIX-UPS) · typed answers that were the other word
@@ -174,8 +211,33 @@ function hubSummary() {
     const all = {}, recent = {}, from = addDays(today, -13);
     usageAllDays().forEach(([d, v]) => Object.entries(v.mk || {}).forEach(([t, n]) => { all[t] = (all[t] || 0) + n; if (d >= from) recent[t] = (recent[t] || 0) + n; }));
     HUB_SOFT_TYPES.forEach(t => { delete all[t]; delete recent[t]; });
+    // Each type with my own latest examples (asked for Dec 2026: "your mistakes, with words"): what I wrote and the
+    // right form, from the words' and the verbs' learning logs, newest first. Accents and ß never count (hubCleanWS).
+    const ex = {};
+    const add = (t, e) => (ex[t] || (ex[t] = [])).push(e);
+    Object.entries(S.words || {}).forEach(([k, ws]) => {
+      if (!ws || ws.rt || k.startsWith("cx_") || !ws.mh || !ws.mh.length) return;
+      const w = typeof _learnWord === "function" ? _learnWord(k) : null;
+      if (!w || w.anki) return;
+      const f = form(w);
+      hubCleanWS(ws, f).mh.forEach(h => { if (h[2]) add(h[2], { w: f, en: w.en || "", gave: String(h[3] || "").slice(0, 120), d: String(h[0] || "").slice(0, 10) }); });
+    });
+    // the course's rules (cx_<rule>): the sentence I wrote and the right one, under the rule's title
+    Object.entries(S.words || {}).forEach(([k, ws]) => {
+      if (!k.startsWith("cx_") || !ws || !ws.mh || !ws.mh.length) return;
+      const R = hubSafe(() => (typeof cxRule === "function" ? cxRule(k.slice(3)) : null));
+      ws.mh.forEach(h => {
+        if (!Array.isArray(h) || !h[2] || HUB_SOFT_TYPES.has(h[2]) || !h[4]) return;
+        add(h[2], { w: hubPlain(h[4]).slice(0, 120), en: R && R.title ? hubPlain(R.title).slice(0, 160) : "", gave: String(h[3] || "").slice(0, 120), d: String(h[0] || "").slice(0, 10) });
+      });
+    });
+    Object.entries((S.learn && S.learn.verbs) || {}).forEach(([inf, v]) => (v.mh || []).forEach(h => {
+      if (!h[5] || HUB_SOFT_TYPES.has(h[5]) || (h[3] && hubFold(h[3]) === hubFold(h[4]))) return;
+      add(h[5], { w: String(h[4] || "").slice(0, 120), en: [inf, hubTense(h[1]), h[2]].filter(Boolean).join(" · "), gave: String(h[3] || "").slice(0, 120), d: String(h[0] || "").slice(0, 10), inf });
+    }));
     return Object.entries(all).sort((a, b) => (recent[b[0]] || 0) - (recent[a[0]] || 0) || b[1] - a[1]).slice(0, HUB_N.mistakes)
-      .map(([t, n]) => ({ t, label: MISTAKE_LABEL[t] || t, all: n, recent: recent[t] || 0 }));
+      .map(([t, n]) => ({ t, label: MISTAKE_LABEL[t] || t, all: n, recent: recent[t] || 0,
+        ex: (ex[t] || []).sort((a, b) => b.d.localeCompare(a.d)).slice(0, HUB_N.mistakeEx) }));
   }, []);
 
   // ── verbs
@@ -202,7 +264,27 @@ function hubSummary() {
       levels: hubSafe(() => vxLedger().levels.map(L => ({ id: L.id, verbs: L.verbs, done: L.done })), []),
       weakPoints: hubSafe(() => vxQuizWeakPoints(HUB_N.sheetWeak).map(p => ({ title: p.title, text: hubPlain(p.text), missed: p.missed, right: p.right })), []),
     } : null;
-    return { tenses, weak: weak.slice(0, HUB_N.verbWeak), misses: misses.slice(0, HUB_N.verbMiss), track };
+    // Conjugation trouble: the verbs whose forms I got wrong in the last 3 weeks, most misses first — each with its
+    // meaning, its right / wrong answers and its latest misses (tense, person, what I wrote, the right form).
+    const troubleFrom = addDays(today, -(HUB_TROUBLE_DAYS - 1));
+    const enOf = inf => hubSafe(() => {
+      if (typeof _learnFind !== "function") return "";
+      const k = _learnFind(inf) || _learnFind("sich " + inf);
+      const w = k ? _learnWord(k) : null;
+      return w ? w.en || "" : "";
+    }, "");
+    const trouble = [];
+    Object.entries(V).forEach(([inf, v]) => {
+      const mh = (v.mh || []).filter(h => h[5] && !HUB_SOFT_TYPES.has(h[5]) && !(h[3] && hubFold(h[3]) === hubFold(h[4])));
+      const recentN = mh.filter(h => String(h[0] || "") >= troubleFrom).length;
+      if (!recentN) return;
+      let ok = 0, bad = 0;
+      Object.values(v.t || {}).forEach(a => { ok += a[0] || 0; bad += a[1] || 0; });
+      trouble.push({ inf, en: enOf(inf).slice(0, 160), n: recentN, ok, bad,
+        last: mh.slice(-4).reverse().map(h => ({ d: String(h[0] || "").slice(0, 10), tense: hubTense(h[1]), person: h[2] || "", gave: String(h[3] || "").slice(0, 120), right: String(h[4] || "").slice(0, 120), kind: MISTAKE_LABEL[h[5]] || h[5] || "" })) });
+    });
+    trouble.sort((a, b) => b.n - a.n || String(b.last[0] ? b.last[0].d : "").localeCompare(String(a.last[0] ? a.last[0].d : "")) || a.inf.localeCompare(b.inf));
+    return { tenses, weak: weak.slice(0, HUB_N.verbWeak), misses: misses.slice(0, HUB_N.verbMiss), track, trouble: trouble.slice(0, HUB_N.trouble) };
   }, null);
 
   // ── the grammar course's rules
