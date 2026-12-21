@@ -110,14 +110,19 @@ for (const sc of SCENARIOS) {
       const key = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && _learnWord(k) && /^(der|die|das) /.test(gameForm(_learnWord(k))));
       Object.assign(S.words[key], { wrong: 6, correct: 2, streak: 0, mastered: false, mx: { gender: 3, spelling: 1 }, mh: [[addDays(today, -9), "path", "spelling", "x"], [addDays(today, -2), "path", "gender", "die falsch"], [today, "drill", "gender", "der falsch"]] });
       window.__attnKey = key;
-      // Review's lists: a new word missed once but right 3 times in a row since (settled: not listed), and an old
-      // word (Known once) missed two days ago (slipping)
+      // Review's lists: a new word missed, then recalled unaided on 3 days since (settled: not listed); one missed
+      // once against 7 right (fine: not listed); one missed twice, recalled on 2 days and once BEFORE its last miss
+      // (listed, 2 days counted); and an old word (Known once) missed two days ago (slipping)
       const free = k => k !== key && !S.words[k].mh && _learnWord(k);
       const settled = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && !S.words[k].mastered && free(k));
-      Object.assign(S.words[settled], { wrong: 1, correct: 5, streak: 3, mx: { meaning: 1 }, mh: [[addDays(today, -4), "path", "meaning", "etwas"]] });
-      const slip = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 5 && free(k) && k !== settled);
+      Object.assign(S.words[settled], { wrong: 2, correct: 3, streak: 3, mx: { meaning: 2 }, mh: [[addDays(today, -4), "path", "meaning", "etwas"]], td: [addDays(today, -3), addDays(today, -1), today] });
+      const fine = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && !S.words[k].mastered && free(k) && k !== settled);
+      Object.assign(S.words[fine], { wrong: 1, correct: 7, streak: 0, mx: { confused: 1 }, mh: [[addDays(today, -1), "path", "confused", "etwas"]] });
+      const half = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 3 && !S.words[k].mastered && free(k) && ![settled, fine].includes(k));
+      Object.assign(S.words[half], { wrong: 2, correct: 6, streak: 2, mx: { confused: 2 }, mh: [[addDays(today, -5), "path", "confused", "etwas"]], td: [addDays(today, -6), addDays(today, -2), today] });
+      const slip = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st === 5 && free(k) && ![settled, fine, half].includes(k));
       Object.assign(S.words[slip], { wrong: 1, correct: 9, streak: 0, mastered: true, mx: { confused: 1 }, mh: [[addDays(today, -2), "path", "confused", "anders"]] });
-      window.__listKeys = { settled, slip };
+      window.__listKeys = { settled, fine, half, slip };
       // a verb form missed this week (conjugation trouble) — and one that only left out its umlaut (never counts)
       migrateLearn();
       S.learn.verbs.machen = { t: { pf: [3, 2] }, pe: {}, mx: { participle: 2 }, mh: [[addDays(today, -3), "pf", "ich", "habe gemacht en", "habe gemacht", "participle"], [today, "pf", "er", "hat machen", "hat gemacht", "participle"]] };
@@ -184,17 +189,31 @@ for (const sc of SCENARIOS) {
       ok(j.verbs && Array.isArray(j.verbs.weak) && Array.isArray(j.verbs.misses), "verbs: weak cells and recent misses (lists)");
       // Review's lists (Dec 2026): new words that trip me up, hardest first; old words slipping; examples per mistake
       // type; verbs whose forms I miss.
-      const lf = await p.evaluate(() => { const L = window.__listKeys; return { settled: gameForm(_learnWord(L.settled)), slip: gameForm(_learnWord(L.slip)) }; });
+      // the days counted: a recall (typed or said from its English, no hint) marks today once; a choice, a hint or
+      // the German→English card never does
+      const td = await p.evaluate(() => {
+        const k = Object.keys(S.words).find(k => /^a1_/.test(k) && S.words[k].st && !S.words[k].td), w = _learnWord(k), ws = S.words[k], r = [];
+        applyCorrect(ws, { w, kind: "recognition", quiet: true }); r.push((ws.td || []).length);
+        applyCorrect(ws, { w, kind: "recall", rev: true, quiet: true }); r.push((ws.td || []).length);
+        applyCorrect(ws, { w, kind: "recall", quiet: true }); applyCorrect(ws, { w, kind: "recall", quiet: true }); r.push((ws.td || []).join());
+        ws.td = ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05", "2026-01-06"]; noteRecallDay(ws, "2026-01-07"); r.push(ws.td.length, ws.td[0]);
+        return [...r, todayISO()];
+      });
+      ok(td[0] === 0 && td[1] === 0 && td[2] === td[5] && td[3] === 6 && td[4] === "2026-01-02", "recall days: unaided recall marks the day once; choice, hint and DE→EN don't; the last 6 kept", JSON.stringify(td));
+      const lf = await p.evaluate(() => { const L = window.__listKeys; const f = k => gameForm(_learnWord(k)); return { settled: f(L.settled), fine: f(L.fine), half: f(L.half), slip: f(L.slip) }; });
       const nw = (j.learning || []).find(x => x.w === forms[0]);
-      ok(nw && nw.tier && nw.bad > 0 && nw.run === 0 && typeof nw.verb === "boolean" && nw.last[0].gave === "der falsch", "learning: a new word missed lately is listed, with its last wrong answers", JSON.stringify(nw));
-      ok(!(j.learning || []).some(x => x.w === lf.settled), "learning: right 3 times in a row since its miss → not listed", lf.settled);
+      ok(nw && nw.tier && nw.bad > 0 && nw.td === 0 && typeof nw.verb === "boolean" && nw.last[0].gave === "der falsch", "learning: a new word missed lately is listed, with its last wrong answers", JSON.stringify(nw));
+      ok(!(j.learning || []).some(x => x.w === lf.settled), "learning: recalled unaided on 3 days since its miss → not listed", lf.settled);
+      ok(!(j.learning || []).some(x => x.w === lf.fine), "learning: one miss against 7 right → not listed (a mix-up counts like any miss)", lf.fine);
+      const hw = (j.learning || []).find(x => x.w === lf.half);
+      ok(hw && hw.td === 2, "learning: only the days recalled after its last miss count", JSON.stringify(hw));
       ok(!(j.learning || []).some(x => accentForms.includes(x.w)), "learning: a word missed only without ä/ö/ü/ß is not listed");
-      ok((j.learning || []).every(x => x.bad > 0 && x.run < 3 && ["learning", "familiar"].includes(x.tier)), "learning: only missed words, not settled, never Known");
+      ok((j.learning || []).every(x => x.bad > 0 && x.td < 3 && x.bad * 7 > x.ok && ["learning", "familiar"].includes(x.tier)), "learning: only missed words, not settled, never Known");
       ok(new Set((j.learning || []).map(x => x.w)).size === (j.learning || []).length, "learning: each word once");
       const sl = (j.slipping || []).find(x => x.w === lf.slip);
       ok(sl && sl.last[0].gave === "anders" && sl.lastMiss === addDaysJs(j.day, -2), "slipping: an old word missed two days ago is listed", JSON.stringify(sl));
       ok(!(j.slipping || []).some(x => x.w === forms[1]), "slipping: an old word with no miss for months is not");
-      ok(j.review && j.review.settle === 3 && j.review.slipDays === 14 && j.review.troubleDays === 21, "review: the lists' own rules are sent", JSON.stringify(j.review));
+      ok(j.review && j.review.days === 3 && j.review.okPerMiss === 7 && j.review.slipDays === 14 && j.review.troubleDays === 21, "review: the lists' own rules are sent", JSON.stringify(j.review));
       const exs = (j.mistakes || []).flatMap(m => m.ex || []);
       ok((j.mistakes || []).every(m => Array.isArray(m.ex) && m.ex.length <= 6 && m.ex.every((e, i, a) => typeof e.w === "string" && typeof e.gave === "string" && (!i || a[i - 1].d >= e.d))),
         `mistakes: each type with my latest examples, newest first (${exs.length})`, JSON.stringify((j.mistakes || []).map(m => [m.t, (m.ex || []).length])));

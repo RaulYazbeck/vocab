@@ -307,4 +307,11 @@ ok(m.path.sessionLen === "long" && m.quests.tokens === 1, "nothing new in the cl
   const tick = merge(wr({ ...live, c: "2026-12-04" }), wr(live)).writing[2026][0];
   ok(tick.c === "2026-12-04" && !("x" in tick) && tick.t === "asdf asdf", "writing: a tick merges; no x appears", J(tick));
 }
+// ── a word's days recalled unaided (ws.td): both devices' days, once each, sorted, the last 6 ──
+{
+  const w1 = { st: 2, correct: 3, wrong: 1, lastAnsweredAt: 5000, td: ["2026-12-10", "2026-12-12"] };
+  const w2 = { st: 2, correct: 2, wrong: 1, lastAnsweredAt: 4000, td: ["2026-12-11", "2026-12-12"] };
+  const mm = merge({ savedAt: 2, words: { a1_1: w1 } }, { savedAt: 1, words: { a1_1: w2 } }, { localWins: true });
+  ok(J(mm.words.a1_1.td) === J(["2026-12-10", "2026-12-11", "2026-12-12"]), "recall days: both sides', once each", J(mm.words.a1_1.td));
+}
 console.log(`merge: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

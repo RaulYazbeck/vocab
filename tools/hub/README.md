@@ -50,10 +50,16 @@ instead of Firestore — for tests, or if the agent fetches the docs another way
 ## The summary (v1)
 `day`, `sv` (the save it describes), `streak`, `words` (met, total, known, due, fix, overdue, tiers, next 7 days, by
 level), `dueWords` (≤ 40, to fix first, then the longest waiting), `mixups` (≤ 12 pairs), `hardWords` (≤ 25 words that need most attention: the learning log's score, recent misses weigh more, a Strong word with no miss for 3 weeks drops out; each with its kinds of mistakes, last wrong answers, flags, due, plural), `mistakes` (types: 14 days · all),
-`verbs` (accuracy by tense, weakest forms, last misses, verb track), `rules` (learned / started / total, ≤ 25 to fix or
+`learning` (≤ 80: 40 verbs, 40 other words — the Hub's Review › New verbs / New words: words never Known that I keep
+missing, more than one miss per `HUB_OK_PER_MISS` (7) right answers, a mix-up counting like any miss; a word leaves once
+it's Known or recalled unaided — typed or said from its English, no hint, no choices, not the German→English card — on
+`WORD_RECALL_DAYS` (3) separate days since its last miss: `srs.js` `noteRecallDay` keeps those days in `ws.td`, the
+last 6, merged across devices; each word carries `td`, its days so far), `slipping` (≤ 30: Known once, missed in the
+last 14 days, until the same 3 days), `review` (`days`, `okPerMiss`, `slipDays`, `troubleDays`: the lists' rules),
+`verbs` (accuracy by tense, weakest forms, last misses, verb track, `trouble`), `rules` (learned / started / total, ≤ 25 to fix or
 due with their text and last misses, lessons done), `exam` (the 🎓 Exam screen's verdict), `writing` (total, open, this
 week, and `prompts`: title, task, level, kind, theme for every text, so old texts get their titles too), `days`
-(the last 14: active minutes, answers, right). The Hub validates it (`GermanSummary` in its `shared/schemas.ts`); add
+(the last 14: active minutes, answers, right). The Hub validates it (`GermanSummary` in its `shared/germanSummary.ts`); add
 fields as optional, and bump `v` only for a breaking change.
 
 ## Tests

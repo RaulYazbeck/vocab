@@ -29,10 +29,13 @@ const HUB_V = 1;
 const HUB_WRITE_GAP_MS = 60e3;    // the summary: at most once a minute
 const HUB_MARKS_GAP_MS = 120e3;   // the agent's ticks: read at most every 2 minutes
 const HUB_N = { due: 40, hard: 25, mix: 12, mistakes: 8, verbWeak: 12, verbMiss: 15, sheetWeak: 6, rules: 25, days: 14,
-  learning: 60, slipping: 30, mistakeEx: 6, trouble: 15 };
+  learning: 80, slipping: 30, mistakeEx: 6, trouble: 15 };
 // Review's word lists (asked for Dec 2026: "the ones I'm struggling with the most, whether day one or later"):
-// a word I'm learning leaves once it's Known, or once it's right this many times in a row since its last miss.
-const HUB_SETTLED_RUN = 3;
+// Review's lists. A word I'm learning is on it while I miss it more than once per HUB_OK_PER_MISS right answers
+// (one miss against 7 right is fine) — a mix-up is a miss like any other. It leaves once it's Known, or once I've
+// recalled it unaided (typed or said from its English: no hint, no choices) on WORD_RECALL_DAYS separate days
+// since its last miss (srs.js noteRecallDay: ws.td).
+const HUB_OK_PER_MISS = 7;
 const HUB_SLIP_DAYS = 14;   // Slipping: an old word (it reached Known once) missed in the last 14 days
 const HUB_TROUBLE_DAYS = 21; // Conjugation trouble: a verb whose forms I missed in the last 3 weeks
 
@@ -124,25 +127,26 @@ function hubSummary() {
         lastMiss, flags, due: isDue(ws, now), ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
         _s: score + (recent ? 2 : 0) });
     }
-    // Review's lists: words I'm still learning that tripped me up (never reached Known), and old words (Known once)
-    // missed lately. Both drop a word once it's right HUB_SETTLED_RUN times in a row — a word always right is never
-    // listed. Same shape as hardWords, so the Hub shows them with the same rows and detail.
-    const bad = cw.wrong + (ws.g ? ws.g[1] || 0 : 0);
-    const run = ws.streak || 0;
+    // Review's lists: words I'm still learning that I keep missing (never reached Known), and old words (Known
+    // once) missed lately. Both drop a word once it's recalled unaided on WORD_RECALL_DAYS days since its last miss
+    // (see HUB_OK_PER_MISS). Same shape as hardWords, so the Hub shows them with the same rows and detail.
+    const bad = cw.wrong + (ws.g ? ws.g[1] || 0 : 0), okN = (ws.correct || 0) + (ws.g ? ws.g[0] || 0 : 0);
+    const td = (Array.isArray(ws.td) ? ws.td : []).filter(d => typeof d === "string" && d > String(lastMiss).slice(0, 10)).length;
     const old = !!ws.mastered || ws.st >= STAGE_KNOWN;
-    const isNew = !old && ws.st < STAGE_KNOWN && bad > 0 && run < HUB_SETTLED_RUN;
-    const isSlip = old && !!lastMiss && lastMiss >= slipFrom && run < HUB_SETTLED_RUN;
+    const isNew = !old && bad > 0 && bad * HUB_OK_PER_MISS > okN && td < WORD_RECALL_DAYS;
+    const isSlip = old && !!lastMiss && lastMiss >= slipFrom && td < WORD_RECALL_DAYS;
     if (isNew || isSlip) {
       const types = Object.entries(cw.mx).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const inf = verbOf({ ...w, deckId: w.deckId, idx: w.idx });
-      const item = { w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: (ws.correct || 0) + (ws.g ? ws.g[0] || 0 : 0), bad,
+      const item = { w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: okN, bad,
         mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
         types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
         last: hist.slice(-4).reverse().map(h => ({ d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "" })),
         lastMiss, flags: [ws.rp && "repair", ws.fl && "flagged", (ws.k || 1) < EASE.HARD_K && "hard"].filter(Boolean), due: isDue(ws, now),
         ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
-        verb: !!inf || /^to /i.test(w.en || ""), ...(inf ? { inf } : {}), met: ws.metOn || "", run,
-        _s: score + (lastMiss && lastMiss >= weekFrom ? 2 : lastMiss && lastMiss >= slipFrom ? 1 : 0) };
+        verb: !!inf || /^to /i.test(w.en || ""), ...(inf ? { inf } : {}), met: ws.metOn || "", td,
+        // struggle first: how often I miss it (the share of my answers), how many times, lately — less each day I got it
+        _s: bad / Math.max(1, bad + okN) * 10 + Math.min(bad, 8) + (lastMiss && lastMiss >= weekFrom ? 2 : lastMiss && lastMiss >= slipFrom ? 1 : 0) - td * 1.5 };
       (isNew ? learning : slipping).push(item);
     }
   });
@@ -161,7 +165,7 @@ function hubSummary() {
   out.learning = [...lrn.filter(x => x.verb).slice(0, half), ...lrn.filter(x => !x.verb).slice(0, half)].sort(hardest).map(({ _s, ...x }) => x);
   out.slipping = slipping.sort(hardest).filter(once()).slice(0, HUB_N.slipping).map(({ _s, ...x }) => x);
   // the lists' own rules, so the Hub can say them without hard-coding the app's numbers
-  out.review = { settle: HUB_SETTLED_RUN, slipDays: HUB_SLIP_DAYS, troubleDays: HUB_TROUBLE_DAYS };
+  out.review = { days: WORD_RECALL_DAYS, okPerMiss: HUB_OK_PER_MISS, slipDays: HUB_SLIP_DAYS, troubleDays: HUB_TROUBLE_DAYS };
 
   // ── mix-ups: two words I take for each other. Three signals, all the app's own:
   //   open pairs Today is practising (ws.mix, path.js MIX-UPS) · typed answers that were the other word

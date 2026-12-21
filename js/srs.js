@@ -305,6 +305,10 @@ function applyCorrect(ws, opts = {}) {
   S.totalCorrect++;
   // A conjugation card typed right fills its verb's cell in the ledger.
   if (opts.w && (opts.kind || "recall") === "recall" && typeof vxCardRight === "function") vxCardRight(opts.w);
+  // A day it was recalled unaided (typed or said from its English, no hint, no
+  // multiple choice, not the German→English card): the Hub's Review drops a
+  // word once it has WORD_RECALL_DAYS of them since its last miss. Last few only.
+  if (opts.w && (opts.kind || "recall") === "recall" && !opts.rev) noteRecallDay(ws);
   const res = srsReview(ws, true, opts.kind || "recall", Date.now(), { ms: opts.ms });
   // (a slip that waited — slipWaits — is over once it's really put right:
   // a recognition answer leaves it waiting)
@@ -317,6 +321,12 @@ function applyCorrect(ws, opts = {}) {
   else if (!_comboRunHit) { _comboRunHit = true; S.comboRuns = (S.comboRuns || 0) + 1; }
   checkAchievements({ type: "answer", hour: new Date().getHours() });
   return res;
+}
+const WORD_RECALL_DAYS = 3, WORD_TD_KEEP = 6;
+function noteRecallDay(ws, day = todayISO()) {
+  const td = Array.isArray(ws.td) ? ws.td : [];
+  if (td.includes(day)) return;
+  ws.td = [...td, day].sort().slice(-WORD_TD_KEEP);
 }
 function applyWrong(ws, opts = {}) {
   ws.lastAnsweredAt = Date.now();
