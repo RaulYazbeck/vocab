@@ -738,7 +738,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     // Extra practice follows the normal rules (a word near its review can
     // step up early); a repair-round word already back on track moves nothing.
     if (it.practice && it.repair) { ws.lastAnsweredAt = Date.now(); ws.correct++; ws.streak++; ws.displayStreak++; S.totalCorrect++; }
-    else res = applyCorrect(ws, { quiet: true, kind, w, ms: Date.now() - s.shownAt });
+    else res = applyCorrect(ws, { quiet: true, kind, w, ms: Date.now() - s.shownAt, rev: it.t === "reverse" });
     if (it.plural) { delete ws.fx; if (it.watch) pluralRight(ws); } // its plural typed right: repaired
     if (it.agree) delete ws.fx; // its agreement typed right: repaired
     // Fixed = back on schedule (a hint-aided answer leaves it to fix later).

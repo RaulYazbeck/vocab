@@ -191,6 +191,7 @@ function syncMergeWord(a, b, preferA, bc) {
   if (p.pk !== undefined || q.pk !== undefined) m.pk = Math.max(syncNum(p.pk), syncNum(q.pk));
   ["mx", "sf", "g"].forEach(k => { if (p[k] !== undefined || q[k] !== undefined) m[k] = syncDeepMax(p[k], q[k]); });
   if (p.mh || q.mh) m.mh = syncUnionList(p.mh, q.mh, SYNC_MH_CAP);
+  if (p.td || q.td) m.td = syncUnionList(p.td, q.td, 6); // days recalled unaided (srs.js WORD_TD_KEEP)
   return m;
 }
 // Something done on a quest day: right answers, game answers, a quest done.
