@@ -128,16 +128,16 @@ cxPack({
           { q: "Paul est assis derrière moi.", hl: "derrière", a: ["Paul est assis devant moi."], r: ["prp.front"] },
         ] },
         { id: "fx.prp.3", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: la preposición, el *de* o el artículo.", place: false, fix: true, items: [
-          { q: "Le livre est en la table.", a: ["Le livre est sur la table."], r: ["prp.on"] },
-          { q: "La banque est à côté de le cinéma.", a: ["La banque est à côté du cinéma."], r: ["prp.de"] },
-          { q: "Je t'attends devant de la gare.", a: ["Je t'attends devant la gare."], r: ["prp.front"] },
+          { q: "Le journal est en la table.", a: ["Le journal est sur la table."], r: ["prp.on"] },
+          { q: "Le parc est à côté de le musée.", a: ["Le parc est à côté du musée."], r: ["prp.de"] },
+          { q: "On se retrouve devant de l'hôtel.", a: ["On se retrouve devant l'hôtel."], r: ["prp.front"] },
           { q: "Elle habite dans Lyon.", a: ["Elle habite à Lyon."], r: ["prp.dans"] },
           { q: "Le chat est sous de la chaise.", a: ["Le chat est sous la chaise."], r: ["prp.on"] },
           { q: "Il y a un café près la gare.", a: ["Il y a un café près de la gare."], r: ["prp.de"] },
-          { q: "Les enfants jouent en la rue.", a: ["Les enfants jouent dans la rue."], r: ["prp.dans"] },
-          { q: "Le jardin est derrière de la maison.", a: ["Le jardin est derrière la maison."], r: ["prp.front"] },
+          { q: "On mange en la cuisine.", a: ["On mange dans la cuisine."], r: ["prp.dans"] },
+          { q: "La piscine est derrière de l'école.", a: ["La piscine est derrière l'école."], r: ["prp.front"] },
           { q: "L'école est en face les magasins.", a: ["L'école est en face des magasins."], r: ["prp.de"] },
-          { q: "Je suis en le bus.", a: ["Je suis dans le bus."], r: ["prp.dans"] },
+          { q: "J'ai laissé mon sac en le train.", a: ["J'ai laissé mon sac dans le train."], r: ["prp.dans"] },
         ] },
         // ── 10.4: production — answer ──
         { id: "f10.4", ex: "10.4", t: "answer", end: true, title: "¿Dónde está?", how: "Contesta con una oración completa y lo que hay en el paréntesis.", items: [
@@ -154,7 +154,7 @@ cxPack({
         ] },
         // ── 10.5: production — build ──
         { id: "f10.5", ex: "10.5", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga el verbo y contrae **de** + **le / les** si hace falta.", d: ["du", "en"], items: [
-          { w: ["la banque", "être", "à côté de", "le cinéma"], a: ["La banque est à côté du cinéma."], r: ["prp.de"] },
+          { w: ["la poste", "être", "à côté de", "le marché"], a: ["La poste est à côté du marché."], r: ["prp.de"] },
           { w: ["le chat", "dormir", "sur", "le canapé"], a: ["Le chat dort sur le canapé."], r: ["prp.on"] },
           { w: ["nous", "habiter", "près de", "le parc"], a: ["Nous habitons près du parc."], r: ["prp.de"] },
           { w: ["il y a", "un café", "en face de", "l'hôtel"], a: ["Il y a un café en face de l'hôtel.", "En face de l'hôtel, il y a un café."], r: ["prp.de"] },

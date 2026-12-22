@@ -1396,6 +1396,70 @@ December: 618,366 of the 900,000 guard.
 **Left for later.** A native speaker has not read or heard these lessons, and
 nobody has listened to the new clips.
 
+### Session 6 audit — 22 Dec 2026
+
+Run on the learner's request, on the pushed session (`400feb9`). Read again in
+full: the seven packs, every sheet, rule, drill, message, and the writing
+prompts. **One reader (Claude), not a native speaker; nothing listened to.**
+
+**1 · Content — found and mended.**
+- **A hint that made another answer right:** *Je pars une semaine à Rome* was
+  refused though its hint allowed it. The hint is clearer and both ways pass.
+- **Right answers refused:** *Les dimanches, nous mangions…*; *Il leur faut du
+  temps*.
+- **The same sentence too often:** 44 sentences were in two or more sets of a
+  lesson, some in four. 28 are left, never in more than two (chosen once,
+  written later).
+- **Thin rules:** *car* had 4 sentences and none written whole; *se laver les
+  mains, comí = he comido, pour + tiempo* 6–7. And one of Session 4 («vous
+  también es ustedes») had 3. Now 6 at least, 7 for Session 6.
+- Items now: s1.prep 96 · s1.time 104 · s1.conj 103 · s1.modal 99 · s1.savoir
+  70 · s1.refl 101 · s1.im 54 + tables · s1.pcim 84 · s1.verbprep 91 = **802**
+  (the table above is the session as first pushed). Glosses 2,677 of 2,677.
+
+**2 · Tracking and logs — nothing wrong.** Checked in the real app by a new
+test, `tools/course-fr/t-upgrade-fr.mjs` (`fr.t-upgrade` in check-all): real
+progress made without the last session's packs, then the update.
+- 1,011 words and rules, the lessons done, XP, days and texts: unchanged. The
+  nine lessons come next, in order. An older app opening the newer state (a
+  phone not updated yet) keeps the new lessons and rules. The same run against
+  the whole pre-Session-6 app: passes too.
+- All 89 drill sets played to their end with a miss in each: no right answer
+  refused, no wrong one passed, nothing wider than 360 px.
+- Each new rule climbs to learned; a first miss opens its 🩹 repair, a second
+  one takes it down a stage; both come back the same day. A miss counts
+  against the rule the checker recognises, else the sentence's first `r`.
+- The learning log quotes what was written with the right sentence; the usage
+  log says the same; the verb log counts présent and imparfait, right and wrong.
+
+**3 · Scale.** The saved state with every word met and every rule of the course
+at its fullest: about 1.7 MB in the phone; in the cloud its largest part (the
+rules) about 420 KB of the 1 MB a document may hold. The French course files:
+888 KB, 220 KB compressed. The French voice: 169 MB. **To watch: the
+repository's history is 1.6 GB**, since a re-recorded voice file stays in it for
+good: record once per session, at the end.
+
+**4 · Style.** The lesson page, 📖 Curso and ✍️ Escritura at 360 px match the
+earlier lessons; same number of sheets, rules and questions a lesson. Nothing
+added to any screen. Seen and left: in 📖 Curso at 360 px «Conversación»
+touches its date by 1 px (shared style; from 390 px it doesn't).
+
+**5 · German.** No German lesson, deck, voice or shared engine file is changed.
+The red line of Session 6 (`day.t-sounds`) was the **test**: it tapped 🧵 Verb
+Thread's buttons at random and sometimes never pressed Check with a word
+chosen. Now it plays as a person does. The French 🎧 check waited a fixed half
+second; it now waits for the word.
+
+**6 · Guards for Sessions 7–11** (`fr.validate`): from Session 6 on, each rule
+has **7 sentences or more, 2 of them written whole**, and no sentence is in 3
+sets of a lesson; earlier lessons at least 6. `fr.t-upgrade` picks up the newest
+session by itself.
+
+**Checks.** `fr.validate` 60,118 → 61,276, `fr.t-unit` 429, `de.validate`
+107,103, `de.t-unit` 945 as before; full `check-all`: **98 / 98**.
+
+**Voice.** 50 clips (1,487 characters), none refused; 51,080 / 51,080.
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
@@ -1437,6 +1501,8 @@ nobody has listened to the new clips.
   characters); 51,032 / 51,032. **December 618,366 — about 281,000 left** for
   Session 7+. Still to record: `thread-ear` (about 216,000). Run `runtime.mjs
   --lang fr` first: `run_all.py` alone doesn't see new lessons.
+- 22 Dec 2026 (Session 6 audit): the new sentences (1,487 characters); 51,080 /
+  51,080. **December 619,853 — about 280,000 left** for Session 7+.
 
 ---
 
@@ -1593,3 +1659,6 @@ nobody has listened to the new clips.
 - 22 Dec 2026 (Session 6) — s1.prep has **one** sheet and s1.time **two** (the
   plan estimated the reverse): Spanish *hace* and *en* need the room, places
   don't. The total stays at 138.
+- 22 Dec 2026 (Session 6 audit) — A rule needs at least **7 sentences, 2 of them
+  written whole**, and a sentence is in at most 2 sets of a lesson: reviews last
+  months, and with few sentences I'd learn them by heart, not the rule.

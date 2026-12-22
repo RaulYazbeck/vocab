@@ -94,11 +94,11 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | Exercise | Type · items | Status | Our drill set | Lesson · session |
 |---|---|---|---|---|
 | 3.1 | fill · 10 | mirrored | `f3.1` ¿Qué pronombre es? · 12 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
-| 3.2 | transform · 10 | mirrored | `f3.2` ¿tu o vous? · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
+| 3.2 | transform · 10 | mirrored | `f3.2` ¿tu o vous? · 11 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.3 | transform · 10 | mirrored | `f3.3` De nous a on · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.4 | answer · 10 | mirrored | `f3.4` Contesta con el pronombre · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.5 | compose · 8 | mirrored | `f3.5` Constrúyela tú · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
-| 3.6 | translate · 8 | mirrored | `f3.6` Dilo en francés · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
+| 3.6 | translate · 8 | mirrored | `f3.6` Dilo en francés · 11 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.7 | write-own · 6 | mirrored | `f3.7` Escribe la tuya · 8 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.8 | fill · 10 | mirrored | `f3.8` ¿C'est, il est o elle est? · 10 | A1 · C'est / il est · il y a · S4 |
 | 3.9 | transform · 10 | mirrored | `f3.9` Completa la presentación · 10 | A1 · C'est / il est · il y a · S4 |
@@ -277,7 +277,7 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | 9.23 | transform · 10 | mirrored | `f9.23` Ayer · 9 | A2 · Verbos pronominales · S6 |
 | 9.24 | answer · 10 | mirrored | `f9.24` Contesta · 9 | A2 · Verbos pronominales · S6 |
 | 9.25 | compose · 8 | mirrored | `f9.25` Constrúyela tú · 8 | A2 · Verbos pronominales · S6 |
-| 9.26 | translate · 8 | mirrored | `f9.26` Dilo en francés · 10 | A2 · Verbos pronominales · S6 |
+| 9.26 | translate · 8 | mirrored | `f9.26` Dilo en francés · 11 | A2 · Verbos pronominales · S6 |
 | 9.27 | write-own · 6 | mirrored | `f9.27` Escribe la tuya · 8 | A2 · Verbos pronominales · S6 |
 | 9.28 | fill · 10 | mirrored | `f9.28` El imparfait en la oración · 10 | A2 · Imparfait · S6 |
 | 9.29 | transform · 10 | mirrored | `f9.29` Ahora → antes · 10 | A2 · Imparfait · S6 |
@@ -285,7 +285,7 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | 9.31 | write-own · 6 | mirrored | `f9.31` Escribe la tuya · 8 | A2 · Imparfait · S6 |
 | 9.32 | fill · 10 | mirrored | `f9.32` El tiempo de cada verbo · 10 | A2 · Contraste: passé composé o imparfait · S6 |
 | 9.33 | transform · 10 | mirrored | `f9.33` Cuéntalo en pasado · 9 | A2 · Contraste: passé composé o imparfait · S6 |
-| 9.34 | translate · 8 | mirrored | `f9.34` Dilo en francés · 10 | A2 · Contraste: passé composé o imparfait · S6 |
+| 9.34 | translate · 8 | mirrored | `f9.34` Dilo en francés · 12 | A2 · Contraste: passé composé o imparfait · S6 |
 | 9.35 | write-own · 6 | mirrored | `f9.35` Cuenta tu historia · 8 | A2 · Contraste: passé composé o imparfait · S6 |
 | 9.36 | fill · 10 | waits | — | A2 · Futur simple · S7 |
 | 9.37 | transform · 10 | waits | — | A2 · Futur simple · S7 |
@@ -334,7 +334,7 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | 10.7 | write-own · 6 | mirrored | `f10.7` Escribe la tuya · 8 | A2 · Preposiciones de lugar · S6 |
 | 10.8 | fill · 10 | mirrored | `f10.8` depuis, il y a o pendant · 10 | A2 · Contraste: depuis · il y a · pendant · pour · en · dans · S6 |
 | 10.9 | transform · 10 | mirrored | `f10.9` Agrega el tiempo · 10 | A2 · Contraste: depuis · il y a · pendant · pour · en · dans · S6 |
-| 10.10 | translate · 8 | mirrored | `f10.10` Dilo en francés · 11 | A2 · Contraste: depuis · il y a · pendant · pour · en · dans · S6 |
+| 10.10 | translate · 8 | mirrored | `f10.10` Dilo en francés · 13 | A2 · Contraste: depuis · il y a · pendant · pour · en · dans · S6 |
 | 10.11 | write-own · 6 | mirrored | `f10.11` Escribe la tuya · 8 | A2 · Contraste: depuis · il y a · pendant · pour · en · dans · S6 |
 | 10.12 | fill · 10 | mirrored | `f10.12` La preposición del verbo · 10 | A2 · Verbo + à / de: penser à, parler de · S6 |
 | 10.13 | transform · 10 | mirrored | `f10.13` Necesitar, tener ganas · 9 | A2 · Verbo + à / de: penser à, parler de · S6 |
@@ -352,8 +352,8 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | 11.2 | transform · 10 | mirrored | `f11.2` Une las dos · 10 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
 | 11.3 | transform · 10 | mirrored | `f11.3` Pienso que… · 8 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
 | 11.4 | answer · 10 | mirrored | `f11.4` ¿Por qué? · 10 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
-| 11.5 | compose · 8 | mirrored | `f11.5` Constrúyela tú · 8 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
-| 11.6 | translate · 8 | mirrored | `f11.6` Dilo en francés · 10 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
+| 11.5 | compose · 8 | mirrored | `f11.5` Constrúyela tú · 9 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
+| 11.6 | translate · 8 | mirrored | `f11.6` Dilo en francés · 11 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
 | 11.7 | write-own · 6 | mirrored | `f11.7` Escribe la tuya · 8 | A2 · et, mais, ou, donc, car, parce que, quand, si · S6 |
 | 11.8 | fill · 10 | waits | — | B1 · bien que, pour que, avant que · après que · S8 |
 | 11.9 | transform · 10 | waits | — | B1 · bien que, pour que, avant que · après que · S8 |

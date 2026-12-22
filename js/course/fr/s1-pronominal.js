@@ -112,7 +112,8 @@ cxPack({
           { q: "Je dois ___ dépêcher.", o: ["me", "se"], a: ["me"], r: ["rfl.inf"] },
           { q: "Les enfants ___ sont bien amusés.", o: ["se", "les"], a: ["se"], r: ["rfl.pc"] },
           { q: "Nous voulons ___ promener.", o: ["nous", "se"], a: ["nous"], r: ["rfl.inf"] },
-          { q: "Je me brosse ___ dents.", o: ["les", "à"], a: ["les"], r: ["rfl.body"] },
+          { q: "Je me brosse ___ dents.", o: ["les", "mes"], a: ["les"], r: ["rfl.body"] },
+          { q: "Elle se lave ___ cheveux.", o: ["les", "ses"], a: ["les"], r: ["rfl.body"] },
         ] },
         // ── 9.21: pronoun and verb ──
         { id: "f9.21", ex: "9.21", t: "type", title: "Pronombre y verbo", how: "Escribe el verbo del paréntesis en presente, con su pronombre. Después de otro verbo, en infinitivo.", items: [
@@ -174,10 +175,10 @@ cxPack({
         ] },
         { id: "fx.rfl.4", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: falta, sobra o no es el pronombre… o la preposición.", place: false, fix: true, items: [
           { q: "Nous se levons à sept heures.", a: ["Nous nous levons à sept heures."], r: ["rfl.match"], vf: [["se lever", "pr", "nous"]] },
-          { q: "Je me reste à la maison.", a: ["Je reste à la maison."], r: ["rfl.none"], vf: [["rester", "pr", "je"]] },
-          { q: "Je vais se coucher.", a: ["Je vais me coucher."], r: ["rfl.inf"] },
+          { q: "Je me reste au lit.", a: ["Je reste au lit."], r: ["rfl.none"], vf: [["rester", "pr", "je"]] },
+          { q: "Je vais se doucher.", a: ["Je vais me doucher."], r: ["rfl.inf"] },
           { q: "Elle s'a trompé.", a: ["Elle s'est trompée."], r: ["rfl.pc"], vf: [["se tromper", "pc", "elle"]] },
-          { q: "Je lève à six heures.", a: ["Je me lève à six heures."], r: ["rfl.match"], vf: [["se lever", "pr", "je"]] },
+          { q: "Je lève tard le dimanche.", a: ["Je me lève tard le dimanche."], r: ["rfl.match"], vf: [["se lever", "pr", "je"]] },
           { q: "Il s'est tombé dans la rue.", a: ["Il est tombé dans la rue."], r: ["rfl.none"], vf: [["tomber", "pc", "il"]] },
           { q: "Tu dois reposer un peu.", a: ["Tu dois te reposer un peu."], r: ["rfl.only", "rfl.inf"] },
           { q: "Elle s'est mariée à Paul.", a: ["Elle s'est mariée avec Paul."], r: ["rfl.prep"], vf: [["se marier", "pc", "elle"]] },
@@ -218,6 +219,7 @@ cxPack({
           { q: "Se casó con una francesa.", a: ["Il s'est marié avec une Française.", "Elle s'est mariée avec une Française.", "Il a épousé une Française.", "Elle a épousé une Française."], r: ["rfl.prep", "rfl.pc"] },
           { q: "Tienes que descansar.", a: ["Tu dois te reposer.", "Il faut que tu te reposes.", "Vous devez vous reposer.", "Il faut te reposer."], r: ["rfl.only", "rfl.inf"] },
           { q: "Me lavo los dientes.", a: ["Je me brosse les dents.", "Je me lave les dents."], r: ["rfl.body"] },
+          { q: "Lávate las manos.", a: ["Lave-toi les mains.", "Lavez-vous les mains."], r: ["rfl.body"] },
           { q: "Nos llevamos bien.", a: ["On s'entend bien.", "Nous nous entendons bien."], r: ["rfl.sense", "rfl.match"] },
         ] },
         // ── 9.27: production — write your own ──

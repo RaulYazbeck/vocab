@@ -13,10 +13,17 @@ Follow `plan-fr/CONTENT-RECIPE.md`.
 | **s2.sj** (M, verb) | drills for the subjonctif sheets — `gs:` rules, `vf` with `sj` | irregular *fasse, aille, puisse, sache, soit, ait, veuille* |
 | **s2.sjuse** (M, 2 sheets) | after *il faut que, vouloir que, aimer que, préférer que*, emotions (*content que, peur que*), doubt (*douter que*), *il est possible que*; *penser / croire que* + indicative, *ne pas penser que* + subj.; same subject → infinitive (*je veux partir*, not *je veux que je parte*) | where Spanish helps (*quiero que vengas* = *je veux que tu viennes*) and where it misleads: **espérer que + indicatif** (*espero que vengas* → *j'espère que tu viendras*); *il est probable que* + ind. |
 | **s2.conj** (M, 2 sheets) | + subjonctif: bien que, pour que, afin que, avant que, jusqu'à ce que, à condition que, sans que; + indicatif: parce que, pendant que, depuis que, dès que, après que, alors que; + inf when the subject is the same (*pour partir*, *avant de partir*) | **après que + indicatif** (Spanish *después de que* + subj.); *bien que* + ind. ✗; *pour que je parte* when the subject is the same ✗ |
-| **s2.quand** (M, contrast) | quand / lorsque + **futur** for the future (*quand tu arriveras, appelle-moi*); si + présent for a condition; quand + présent for a habit; *dès que / aussitôt que* + futur | Spanish *cuando llegues* (subj.) → *quand tu arrives* ✗ / *quand tu arrives* ✗ for a future → *arriveras*; *si tu viendras* ✗ |
+| **s2.quand** (M, contrast) | quand / lorsque + **futur** for the future (*quand tu arriveras, appelle-moi*); si + présent for a condition; quand + présent for a habit; *dès que / aussitôt que* + futur | Spanish *cuando llegues* (subj.) → *quand tu arrives* ✗ for a future → *arriveras*; *si tu viendras* ✗ |
 | **s2.indq** (M) | indirect questions: *si* (yes / no), *ce que* (*qu'est-ce que*), *ce qui*, *où, quand, comment, pourquoi*; **no inversion, no est-ce que** (*je ne sais pas où il habite*) | *je ne sais pas où habite-t-il* ✗; *je me demande qu'est-ce qu'il veut* ✗ → *ce qu'il veut*; *si il* ✗ → *s'il* |
 | **s2.disc** (M, 2 sheets) | reported speech: pronouns and possessives change; *dire que*, *demander si / de* + inf; tense shift after a past verb: présent → imparfait, PC → PQP, futur → conditionnel (*il a dit qu'il viendrait*); time words (*le lendemain, la veille*) | *il a dit qu'il viendra* (spoken, accepted where natural?) — decide and say; *il m'a demandé que je vienne* ✗ → *de venir* |
 
 ## Size guide
 
 ≈ 10 lessons, ≈ 17 sheets, ≈ 42 rules, ≈ 90 drill sets.
+
+## From the Session 6 audit (22 Dec 2026)
+
+- *il ne faut pas* is taught as a prohibition («no hay que», `mdl.faut`), never
+  «no hace falta»: *il ne faut pas que* + subjonctif keeps that.
+- *quand / si* + a normal sentence is taught (`cnj.quand`) with the present and
+  the past only: s2.quand is where the future comes in.

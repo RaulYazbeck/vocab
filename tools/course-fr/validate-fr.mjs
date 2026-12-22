@@ -408,7 +408,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f11.6", "Si ella quiere, vamos al cine.", "S'elle veut, on va au cinéma.", "cnj.sil", "il / ils"],
     ["f11.6", "No duermo por el ruido.", "Je ne dors pas parce que le bruit.", "cnj.acause", "à cause de"],
     ["f11.6", "Estoy segura de que es aquí.", "Je suis sûre de que c'est ici.", "cnj.que", "Sobra"],
-    ["fx.cnj.4", "Je mange pourquoi j'ai faim.", "Je mange pourquoi j'ai faim.", "cnj.parce", "pregunta"],
+    ["fx.cnj.4", "Je cours pourquoi je suis en retard.", "Je cours pourquoi je suis en retard.", "cnj.parce", "pregunta"],
     ["f9.14", "Tengo que trabajar mañana.", "Je dois de travailler demain.", "mdl.inf", "directo"],
     ["f9.14", "Tengo que trabajar mañana.", "J'ai que travailler demain.", "mdl.must", "devoir"],
     ["f9.14", "Lo quiero comprar.", "Je le veux acheter.", "mdl.pron", "infinitivo"],
@@ -429,7 +429,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f9.26", "Ella se equivocó de camión.", "Elle s'a trompée de bus.", "rfl.pc", "être"],
     ["f9.26", "¿Te acuerdas de mí?", "Tu te souviens moi ?", "rfl.prep", "Falta"],
     ["f9.26", "Me lavo los dientes.", "Je me brosse mes dents.", "rfl.body", "artículo"],
-    ["fx.rfl.4", "Je lève à six heures.", "Je lève à six heures.", "rfl.match", "Falta"],
+    ["fx.rfl.4", "Je lève tard le dimanche.", "Je lève tard le dimanche.", "rfl.match", "Falta"],
     ["f9.30", "Hacía frío.", "Il a fait froid.", "gs:im1.r1", "imparfait"],
     ["f9.29", "Nous mangeons à une heure.", "Nous mangeions à une heure.", "gs:im3.r1", "e"],
     ["f9.29", "Elle nage tous les matins.", "Elle nagait tous les matins.", "gs:im3.r1", "g"],
@@ -445,7 +445,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f10.17", "Mi hermana juega tenis.", "Ma sœur joue du tennis.", "vpr.jouer", "au"],
     ["f10.17", "Sueño con una casa en el campo.", "Je rêve avec une maison à la campagne.", "vpr.map", "rêver"],
     ["f10.17", "Ellos necesitan tiempo.", "Ils ont besoin du temps.", "vpr.part", "sin artículo"],
-    ["fx.vpr.3", "Nous avons besoin de du temps.", "Nous avons besoin de du temps.", "vpr.part", "desaparecen"],
+    ["fx.vpr.3", "Nous avons besoin de du lait.", "Nous avons besoin de du lait.", "vpr.part", "desaparecen"],
     ["f10.17", "Te necesito.", "J'ai besoin de te.", "vpr.pers", "toi"],
   ];
   cases.forEach(([s, key, typed, rule, word]) => {
@@ -515,6 +515,27 @@ Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.
   ok(!missing.length, `every visible string has its Spanish (${missing.length} missing: ${missing.slice(0, 5).map(t => `«${t}»`).join(" ")} — node tools/course-fr/strings.mjs)`);
   ok(C.cxT("Exercise {0}", "5.1") === "Ejercicio 5.1", "cxT fills its placeholders");
   ok(C.CXF.exam.name === "DELF B1", "the exam: DELF B1");
+}
+
+// ── enough practice for each rule, and no sentence over and over (audit of Session 6) ──
+// A rule comes back in review for months: with a handful of sentences I'd learn
+// the sentences, not the rule. The same sentence in three sets of a lesson is
+// the same trap. Lessons of Session 6 on; earlier ones are only kept from getting worse.
+{
+  const say = t => String(t).toLowerCase().replace(/[^a-zà-ÿœæ' ]/g, " ").replace(/\s+/g, " ").trim();
+  CX.sections.filter(s => s.built && s.sets.length).forEach(s => {
+    const sets = s.sets.map(C.cxSet).filter(x => x && !x.gen);
+    s.rules.forEach(r => {
+      const of = sets.flatMap(x => (x.items || []).filter(i => (i.r || x.r || []).includes(r)).map(() => x.t)).filter(t => t !== "write");
+      const prod = of.filter(t => ["answer", "compose", "translate"].includes(t)).length, min = s.ses >= 6 ? 7 : 6;
+      ok(of.length >= min, `${s.id} · ${r}: only ${of.length} sentences to practise it (at least ${min})`);
+      if (s.ses >= 6) ok(prod >= 2, `${s.id} · ${r}: ${prod} sentences where I write it all (at least 2)`);
+    });
+    if (s.ses < 6) return;
+    const at = new Map();
+    sets.forEach(x => (x.items || []).forEach(i => { const a = (i.a || [])[0]; if (!a || x.t === "write") return; const t = say(/___/.test(i.q || "") ? i.q.replace(/\([^)]*\)/g, "").replace("___", a) : a); if (t.split(" ").length > 2) (at.get(t) || at.set(t, new Set()).get(t)).add(x.id); }));
+    at.forEach((v, t) => ok(v.size < 3, `${s.id}: «${t}» in ${v.size} sets (${[...v].join(", ")})`));
+  });
 }
 
 if (bad.length) bad.slice(0, 60).forEach(m => console.log("✗ " + m));

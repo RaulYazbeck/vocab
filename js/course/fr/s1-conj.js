@@ -141,6 +141,7 @@ cxPack({
           { q: "Il ne dort pas ___ bruit.", o: ["à cause du", "parce que le"], a: ["à cause du"], r: ["cnj.acause"] },
           { q: "Elle est contente ___ elle a trouvé un travail.", o: ["parce qu'", "à cause d'"], a: ["parce qu'"], r: ["cnj.parce"] },
           { q: "J'ai réussi l'examen ___ toi.", o: ["grâce à", "parce que"], a: ["grâce à"], r: ["cnj.acause"] },
+          { q: "Pourquoi tu ris ? — ___ c'est drôle.", o: ["Parce que", "Car"], a: ["Parce que"], r: ["cnj.car", "cnj.parce"] },
           { q: "Le magasin est fermé ___ c'est dimanche.", o: ["parce que", "à cause de"], a: ["parce que"], r: ["cnj.parce"] },
           { q: "Je ne peux pas venir, ___ je suis malade. (en un correo formal)", o: ["car", "pourquoi", "à cause de"], a: ["car"], r: ["cnj.car"] },
         ] },
@@ -159,7 +160,7 @@ cxPack({
         ] },
         // ── 11.3: a sentence into que … ──
         { id: "f11.3", ex: "11.3", t: "transform", title: "Pienso que…", how: "Empieza con el paréntesis y une con **que** (o **qu'**).", place: false, d: ["de", "que"], items: [
-          { q: "Tu as raison. (je pense)", a: ["Je pense que tu as raison."], r: ["cnj.que"] },
+          { q: "Vous parlez trop vite. (je trouve)", a: ["Je trouve que vous parlez trop vite."], r: ["cnj.que"] },
           { q: "Il est malade. (je crois)", a: ["Je crois qu'il est malade."], r: ["cnj.que"] },
           { q: "Le musée est gratuit. (il dit)", a: ["Il dit que le musée est gratuit."], r: ["cnj.que"] },
           { q: "Elle va réussir. (je suis sûr)", a: ["Je suis sûr qu'elle va réussir."], r: ["cnj.que"] },
@@ -169,12 +170,12 @@ cxPack({
           { q: "Ils arrivent demain. (j'espère)", a: ["J'espère qu'ils arrivent demain."], r: ["cnj.que"] },
         ] },
         { id: "fx.cnj.4", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: falta algo, sobra algo o la palabra no es.", place: false, fix: true, items: [
-          { q: "Je pense tu as raison.", a: ["Je pense que tu as raison."], r: ["cnj.que"] },
+          { q: "Je crois il dort.", a: ["Je crois qu'il dort."], r: ["cnj.que"] },
           { q: "Si il pleut, je reste ici.", a: ["S'il pleut, je reste ici."], r: ["cnj.sil"] },
           { q: "Je dors mal parce que le bruit.", a: ["Je dors mal à cause du bruit."], r: ["cnj.acause"] },
           { q: "Je suis sûr de que c'est ici.", a: ["Je suis sûr que c'est ici."], r: ["cnj.que"] },
           { q: "S'elle vient, on mange ensemble.", a: ["Si elle vient, on mange ensemble."], r: ["cnj.sil"] },
-          { q: "Je mange pourquoi j'ai faim.", a: ["Je mange parce que j'ai faim."], r: ["cnj.parce"] },
+          { q: "Je cours pourquoi je suis en retard.", a: ["Je cours parce que je suis en retard."], r: ["cnj.parce"] },
           { q: "Je parle espagnol y français.", a: ["Je parle espagnol et français."], r: ["cnj.join"] },
           { q: "On est en retard à cause de il y a du monde.", a: ["On est en retard parce qu'il y a du monde."], r: ["cnj.parce"] },
           { q: "Quand suis fatigué, je bois un café.", a: ["Quand je suis fatigué, je bois un café."], r: ["cnj.quand"], diag: [{ t: "missing", tok: "^je$", count: true, rule: "cnj.quand", msg: "Falta el sujeto: después de **quand** también se dice, quand **je** suis." }] },
@@ -202,6 +203,7 @@ cxPack({
           { w: ["elle", "aimer", "la mer", "mais", "elle", "habiter", "loin"], a: ["Elle aime la mer, mais elle habite loin."], r: ["cnj.mais"] },
           { w: ["nous", "être", "en retard", "à cause de", "le bus"], a: ["Nous sommes en retard à cause du bus."], r: ["cnj.acause"] },
           { w: ["il", "faire", "froid", "donc", "je", "mettre", "un manteau"], a: ["Il fait froid, donc je mets un manteau."], r: ["cnj.join"] },
+          { w: ["nous", "prendre", "un taxi", "car", "il", "être", "tard"], a: ["Nous prenons un taxi, car il est tard."], r: ["cnj.car"] },
           { w: ["si", "elle", "vouloir", "elle", "pouvoir", "venir"], a: ["Si elle veut, elle peut venir.", "Elle peut venir si elle veut."], r: ["cnj.sil", "cnj.quand"] },
         ] },
         // ── 11.6: production — from Spanish ──
@@ -215,6 +217,7 @@ cxPack({
           { q: "¿Quieres té o café?", a: ["Tu veux du thé ou du café ?", "Tu veux un thé ou un café ?", "Vous voulez du thé ou du café ?", "Vous voulez un thé ou un café ?", "Thé ou café ?"], r: ["cnj.join"] },
           { q: "Es tarde, así que me voy.", a: ["Il est tard, donc je pars.", "Il est tard, donc je m'en vais.", "Il est tard, donc j'y vais.", "Il est tard, alors je pars.", "Il est tard, alors je m'en vais.", "Il est tard, alors j'y vais.", "Il est tard, donc je rentre."], r: ["cnj.join"] },
           { q: "Cuando tengo tiempo, cocino.", a: ["Quand j'ai le temps, je cuisine.", "Quand j'ai du temps, je cuisine.", "Je cuisine quand j'ai le temps.", "Je cuisine quand j'ai du temps.", "Lorsque j'ai le temps, je cuisine."], r: ["cnj.quand"] },
+          { q: "El museo está cerrado, pues es lunes. (escrito, con *car*)", a: ["Le musée est fermé, car c'est lundi.", "Le musée est fermé, car nous sommes lundi.", "Le musée est fermé, car on est lundi."], r: ["cnj.car"] },
           { q: "Si ella quiere, vamos al cine.", a: ["Si elle veut, on va au cinéma.", "Si elle veut, nous allons au cinéma.", "On va au cinéma si elle veut.", "Nous allons au cinéma si elle veut."], r: ["cnj.sil"] },
         ] },
         // ── 11.7: production — write your own ──

@@ -310,6 +310,8 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node ../course-fr/t-edge-fr.mjs   # the keyboard, «Casi», ✕ and resume, HTML typed in, a damaged state,
                                       # Grandma / Speak, another device, the day rolling over, a peek,
                                       # a day of Regular sessions only (the lesson comes whole, the same day)
+    node ../course-fr/t-upgrade-fr.mjs # the newest session arriving over real progress: nothing lost, its drills
+                                      # to their end, its rules up and down, the logs, an older app
     node session.mjs --lang fr N      # what French session N builds (DONE_FR in session.mjs)
     node coverage.mjs --lang fr [--write]   # the inventory, theme by theme (→ tools/course-fr/COVERAGE.md)
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)

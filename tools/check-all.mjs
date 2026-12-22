@@ -58,6 +58,7 @@ const course = lang => {
       C(p + "t-writing", lang, "tools/course/t-writing.mjs", []),
     ] : [
       C(p + "t-edge", lang, "tools/course-fr/t-edge-fr.mjs", [], { browser: true, needs }),
+      C(p + "t-upgrade", lang, "tools/course-fr/t-upgrade-fr.mjs", [], { browser: true, needs }),
     ]),
     C(p + "sim", lang, "tools/course/sim.mjs", lang === "fr" ? ["--app", "fr", "--on"] : [], { slow: true, needs }),
     C(p + "sim-app", lang, "tools/course/sim-app.mjs", [...L, "--days", "45"], { browser: true, slow: true, needs }),

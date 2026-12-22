@@ -177,16 +177,16 @@ cxPack({
           { q: "Ça fait vingt minutes que vous parlez.", a: ["Vous parlez depuis vingt minutes."], r: ["tmp.hace", "tmp.depuis"] },
         ] },
         { id: "fx.tmp.6", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: la palabra del tiempo o el verbo.", place: false, fix: true, items: [
-          { q: "J'habite ici il y a trois ans.", a: ["J'habite ici depuis trois ans."], r: ["tmp.depuis", "tmp.hace"] },
+          { q: "Nous vivons ici il y a six ans.", a: ["Nous vivons ici depuis six ans."], r: ["tmp.depuis", "tmp.hace"] },
           { q: "J'ai acheté ce vélo depuis un an.", a: ["J'ai acheté ce vélo il y a un an."], r: ["tmp.ilya", "tmp.hace"] },
           { q: "Je travaille ici depuis il y a deux mois.", a: ["Je travaille ici depuis deux mois."], r: ["tmp.hace"] },
           { q: "Je reviens en cinq minutes. (dentro de cinco minutos)", a: ["Je reviens dans cinq minutes."], r: ["tmp.dans"] },
           { q: "J'ai fini mes devoirs dans une heure.", a: ["J'ai fini mes devoirs en une heure."], r: ["tmp.en"] },
-          { q: "Je pars à Rome depuis une semaine. (el viaje es la semana que entra)", a: ["Je pars à Rome pour une semaine."], r: ["tmp.pour"] },
+          { q: "Je pars à Rome depuis une semaine. (el viaje dura una semana)", a: ["Je pars à Rome pour une semaine.", "Je pars une semaine à Rome.", "Je pars pour une semaine à Rome."], r: ["tmp.pour"] },
           { q: "J'ai appris le français depuis un an. (sigo aprendiendo)", a: ["J'apprends le français depuis un an."], r: ["tmp.depuis"], diag: [{ t: "swap", from: "^(ai|appris)$", to: "^apprends$", rule: "tmp.depuis", msg: "Todavía sigues: con **depuis** va el presente, **j'apprends**." }] },
           { q: "Hier, on a parlé depuis deux heures.", a: ["Hier, on a parlé pendant deux heures.", "Hier, on a parlé durant deux heures."], r: ["tmp.pend"] },
-          { q: "Le train part en dix minutes.", a: ["Le train part dans dix minutes."], r: ["tmp.dans"] },
-          { q: "Elle a appelé fait dix minutes.", a: ["Elle a appelé il y a dix minutes."], r: ["tmp.ilya"] },
+          { q: "On part à Rome en dix jours. (dentro de diez días)", a: ["On part à Rome dans dix jours."], r: ["tmp.dans"] },
+          { q: "Il est sorti fait un quart d'heure.", a: ["Il est sorti il y a un quart d'heure."], r: ["tmp.ilya"] },
         ] },
         // ── production — answer ──
         { id: "fx.tmp.7", t: "answer", end: true, title: "¿Cuánto? ¿Desde cuándo?", how: "Contesta con una oración completa. El número va con letras.", items: [
@@ -213,6 +213,8 @@ cxPack({
           { q: "Está enferma desde el lunes.", a: ["Elle est malade depuis lundi.", "Depuis lundi, elle est malade."], r: ["tmp.depuis"] },
           { q: "La película empieza en cinco minutos.", a: ["Le film commence dans cinq minutes."], r: ["tmp.dans"] },
           { q: "Conocí a Ana hace un año.", a: ["J'ai rencontré Ana il y a un an.", "J'ai connu Ana il y a un an.", "J'ai fait la connaissance d'Ana il y a un an.", "Il y a un an, j'ai rencontré Ana."], r: ["tmp.ilya"] },
+          { q: "Vengo por tres días.", a: ["Je viens pour trois jours.", "Je viens trois jours."], r: ["tmp.pour"] },
+          { q: "Vamos a rentar un coche por una semana.", a: ["On va louer une voiture pour une semaine.", "Nous allons louer une voiture pour une semaine."], r: ["tmp.pour"] },
           { q: "Leí el libro en una semana.", a: ["J'ai lu le livre en une semaine.", "J'ai lu ce livre en une semaine."], r: ["tmp.en"] },
         ] },
         // ── 10.11: production — write your own ──
