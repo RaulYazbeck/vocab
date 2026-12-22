@@ -1385,8 +1385,10 @@ before the exam, 8 did before, and 1 against 2 pass. Left as it is.
 
 **5 · Tests.** `fr.validate` 44,953 → 60,118, `fr.t-unit` 268 → 429,
 `t-course`, `t-edge`, `strings` pass; German `de.validate` 107,103 and
-`de.t-unit` 945, as before. The full `check-all` was still running at this
-commit: its result follows in the next one.
+`de.t-unit` 945, as before. Full `check-all`: **97 / 97**.
+The untouched copy gave 96 / 97: `day.t-sounds` (German) missed one line once
+and passed when run again, so it is intermittent. `fr.sim-app-long` now also
+asks for the nine lessons of Stage 1B: 105 days still reach them all.
 
 **Voice.** 1,391 clips (45,166 characters), none refused; 51,032 / 51,032.
 December: 618,366 of the 900,000 guard.
