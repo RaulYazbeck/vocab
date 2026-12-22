@@ -166,6 +166,11 @@ second sheet only where the rules can't fit four to a sheet.
 
 ## 5. Voice
 
+**⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
+free and **charges by itself** past that (US$30 a million). The scripts stop at
+900,000 a month, and no option can take them past 950,000.
+What doesn't fit waits for the next month.
+
 Record what the new lessons say once answered (every item's right sentence for
 each accepted answer, the sentences transformed, models, sheet examples,
 tables, quiz sentences): `runtime.mjs --lang fr --levels a1,a2,b1` (with the app

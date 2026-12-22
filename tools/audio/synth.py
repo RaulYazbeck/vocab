@@ -288,6 +288,11 @@ class RateLimiter:
             time.sleep(t - now)
 
 
+# NEVER SPEND MONEY (the learner's rule, 22 Dec 2026). Past 1,000,000 characters a
+# month Google charges by itself (US$30 a million). No option goes past this ceiling.
+HARD_CAP = 950_000
+
+
 class Ledger:
     """Characters sent this month from this work folder (the free-tier guard).
 
@@ -297,23 +302,32 @@ class Ledger:
 
     def __init__(self, cap):
         self.path = os.path.join(STATE, "usage.json")
-        self.cap = cap
+        self.cap = min(cap, HARD_CAP)
         self.month = datetime.now(timezone.utc).strftime("%Y-%m")
         self.lock = threading.Lock()
         os.makedirs(STATE, exist_ok=True)
 
     @property
     def used(self):
-        return load_json(self.path, {}).get(self.month, 0)
+        return self.read().get(self.month, 0)
+
+    def read(self):
+        # A damaged count must never read as "nothing sent yet".
+        if not os.path.exists(self.path):
+            return {}
+        data = load_json(self.path, None)
+        if not isinstance(data, dict):
+            raise SystemExit(f"STOPPED: {self.path} can't be read, so the month's count is unknown. Restore it from git.")
+        return data
 
     def take(self, n):
         with self.lock, open(self.path + ".lock", "w") as lf:
             fcntl.flock(lf, fcntl.LOCK_EX)
-            data = load_json(self.path, {})
+            data = self.read()
             used = data.get(self.month, 0)
             if used + n > self.cap:
                 raise Fatal(f"Monthly character cap reached ({used:,} sent + {n} > {self.cap:,}). "
-                            "Stopping so this stays inside Google's free tier. Next month, or raise --max-chars-month.")
+                            "Stopping so this stays inside Google's free tier. Wait for next month: never pay.")
             data[self.month] = used + n
             save_json(self.path, data)
 
@@ -362,7 +376,7 @@ def main():
     ap.add_argument("--part", help="i/n: do the i-th of n slices")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--per-minute", type=int, default=180, help="request rate (Google's default limit is 200/min)")
-    ap.add_argument("--max-chars-month", type=int, default=900_000, help="stop before sending more than this per month")
+    ap.add_argument("--max-chars-month", type=int, default=900_000, help=f"stop before sending more than this per month (never above {HARD_CAP:,}, whatever is asked)")
     ap.add_argument("--retry-failures", action="store_true", help="forget failures.json and try those texts again")
     ap.add_argument("--redo-cut", action="store_true", help="re-check every existing clip and make again the ones cut off mid-sound")
     ap.add_argument("--redo-file", help="text file, one deck text per line: make those clips again")

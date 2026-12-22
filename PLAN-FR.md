@@ -1462,6 +1462,11 @@ session by itself.
 
 ### Voice: what's left (French)
 
+**⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
+free and **charges by itself** past that (US$30 a million). The scripts stop at
+900,000 a month, and no option can take them past 950,000.
+What doesn't fit waits for the next month.
+
 *(kept up to date by every session that records)*
 
 - 14 Dec 2026 (Session 1): nothing — every text the French app can say has its
