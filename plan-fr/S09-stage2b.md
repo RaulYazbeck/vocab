@@ -27,3 +27,9 @@ it) — never half-build a lesson.
 ## Size guide
 
 ≈ 14 lessons, ≈ 20 sheets, ≈ 50 rules, ≈ 110 drill sets.
+
+## From the Session 6 audit (22 Dec 2026)
+
+- **A wrong option may be right in spoken French** (*je me suis mangé trois
+  tacos*): s2.oral and s2.neg3 will meet this in nearly every drill. Say in the
+  drill's instructions whether it asks for spoken or written French.

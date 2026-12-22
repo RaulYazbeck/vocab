@@ -35,6 +35,12 @@ No GPU and no model download: each text is one request to Google. The app side
    The first thing every run does is a free call (Google's voice list, no
    characters billed) that checks the key works and the voice exists.
 
+**⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
+free and **charges by itself** past that (US$30 a million). The scripts stop at
+900,000 a month, and no option can take them past 950,000.
+Never edit `state/usage.json` by hand, never raise the ceiling, never call Google outside
+these scripts. If a session doesn't fit in the month, it waits for the next one.
+
 **Cost.** Google's free tier for Chirp 3 HD is 1,000,000 characters a month.
 Both decks together are about **405,000** (German 244k, French 161k), so a full
 run is free, and later updates only send the new texts. As a guard, the scripts

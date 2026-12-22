@@ -127,6 +127,7 @@ cxPack({
           { q: "Al doctor:", o: ["Vous êtes libre lundi ?", "Tu es libre lundi ?"], a: ["Vous êtes libre lundi ?"], r: ["prn.tuvous"] },
           { q: "A una niña:", o: ["Tu as quel âge ?", "Vous avez quel âge ?"], a: ["Tu as quel âge ?"], r: ["prn.tuvous"] },
           { q: "A un señor en la calle:", o: ["Vous connaissez la rue Victor Hugo ?", "Tu connais la rue Victor Hugo ?"], a: ["Vous connaissez la rue Victor Hugo ?"], r: ["prn.tuvous"] },
+          { q: "A tus papás:", o: ["Vous êtes à la maison ?", "Tu es à la maison ?"], a: ["Vous êtes à la maison ?"], r: ["prn.pl"] },
           { q: "A tus amigos:", o: ["Vous jouez au foot ?", "Tu joues au foot ?"], a: ["Vous jouez au foot ?"], r: ["prn.pl"] },
           { q: "A tu jefa:", o: ["Vous avez une minute ?", "Tu as une minute ?"], a: ["Vous avez une minute ?"], r: ["prn.tuvous"] },
           { q: "A un compañero de clase:", o: ["Tu parles anglais ?", "Vous parlez anglais ?"], a: ["Tu parles anglais ?"], r: ["prn.tuvous"] },
@@ -168,6 +169,7 @@ cxPack({
           { q: "Où est la clé ? Il est là.", a: ["Où est la clé ? Elle est là."], r: ["prn.things"] },
           { q: "Ai deux enfants. (yo)", a: ["J'ai deux enfants."], r: ["prn.always"] },
           { q: "Bonjour monsieur, tu parles espagnol ?", a: ["Bonjour monsieur, vous parlez espagnol ?"], r: ["prn.tuvous"] },
+          { q: "Les enfants, tu as faim ?", a: ["Les enfants, vous avez faim ?"], r: ["prn.pl"] },
           { q: "Paul et Marie ? Elles arrivent.", a: ["Paul et Marie ? Ils arrivent."], r: ["prn.ils"] },
         ] },
         // ── 3.4: production — answer with a pronoun ──
@@ -208,6 +210,7 @@ cxPack({
           { q: "Mis hermanas trabajan. Están en la oficina.", a: ["Mes sœurs travaillent. Elles sont au bureau."], r: ["prn.ils"] },
           { q: "Es tarde.", a: ["Il est tard."], r: ["prn.always"] },
           { q: "¿Tienes hijos?", a: ["Tu as des enfants ?"], r: ["prn.tuvous"] },
+          { q: "Amigos, ¿tienen hambre?", a: ["Les amis, vous avez faim ?", "Mes amis, vous avez faim ?"], r: ["prn.pl"] },
         ] },
         // ── 3.7: production — write your own ──
         { id: "f3.7", ex: "3.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

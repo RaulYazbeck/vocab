@@ -357,7 +357,9 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     const said = []; const sp = window.speak; window.speak = t => said.push(t); window.__said = said; window.__sp = sp;
     renderCourseDrill("s0.sounds", "f1.3");
   });
-  await page.waitForTimeout(500);
+  // (as long as it takes: on a busy machine half a second wasn't always enough)
+  await page.waitForFunction(() => __said.length > 0, null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(300);
   await page.evaluate(() => {
     const cur = _cx.list[_cx.i], ear = document.querySelector("#cx-run .cx-ear");
     ok(!!ear && __said.length === 1 && __said[0] === cur.item.a[0], `🎧 the word plays once by itself («${__said}»)`);

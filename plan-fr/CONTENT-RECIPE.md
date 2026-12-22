@@ -71,6 +71,14 @@ lessons and *what* each must teach; this file says *how*.
   build / produce. Tag `r:` with **every** rule a sentence really exercises
   (not only the lesson's main one), so each rule has 2 or more questions at
   each step — `fr.t-unit` asks for 2 to build or say.
+  **At least 7 sentences a rule, 2 or more of them written whole** (answer,
+  compose, translate), and **no sentence in 3 sets of a lesson** (`fr.validate`
+  fails otherwise). Put the rule a sentence is mainly about **first** in `r:` — a
+  miss the checker doesn't recognise counts against that one. The small rules
+  are the ones that come out thin (*car*, *pour + tiempo*): count them first.
+- **A hint must leave one answer.** Read each hint and ask what else it makes
+  right (*(1 semana)* made *Je pars une semaine* right too): say it better, or
+  accept both.
 - **Glosses:** every answered sentence's Spanish in `js/course/fr/es.js`
   (`node tools/course/en.mjs --lang fr` lists the missing ones).
 - **Writing prompt(s)** in `js/course/fr/writing.js` when the lesson has a
@@ -137,7 +145,8 @@ second sheet only where the rules can't fit four to a sheet.
   rule Known by the date; the planner still lands. (The estimates are 1–2
   sheets, so `--grow` below 1 rounds back to them: the budget guard is the
   real limit.) `--matrix` once at the end: compare with Session 5's 41/54
-  (`PLAN-FR.md` §10) — no scenario that passed may fail.
+  (`PLAN-FR.md` §10; 40/54 at Session 6) — no scenario that passed may fail. If
+  one does, run that scenario over about 12 seeds before calling it chance.
 - `fr.sim-app-long` in `tools/check-all.mjs`: add the session's lessons to its
   `--must` list (and days, if they aren't reached). The 45-day run ends at the
   first Stage 1 lessons, so without this the new ones are never played day by
@@ -145,6 +154,10 @@ second sheet only where the rules can't fit four to a sheet.
 - `node tools/course-fr/t-edge-fr.mjs` — the keyboard, «Casi», ✕ and resume,
   HTML typed in, a damaged state, Grandma / Speak, another device, the day
   rolling over, a peek (in `check-all` as `fr.t-edge`).
+- `node tools/course-fr/t-upgrade-fr.mjs` — the session's lessons arriving over
+  real progress: nothing earlier changes, each drill is played to its end, the
+  rules rise and fall, the logs quote my mistakes, an older app keeps it all.
+  It finds the newest session by itself (`fr.t-upgrade` in `check-all`).
 - `node tools/course-fr/strings.mjs` — every new English string of the
   screens has its Spanish (placeholders included: they are attributes, the
   screens' text checks never see them).
@@ -153,12 +166,21 @@ second sheet only where the rules can't fit four to a sheet.
 
 ## 5. Voice
 
+**⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
+free and **charges by itself** past that (US$30 a million). The scripts stop at
+900,000 a month, and no option can take them past 950,000.
+What doesn't fit waits for the next month.
+
 Record what the new lessons say once answered (every item's right sentence for
 each accepted answer, the sentences transformed, models, sheet examples,
-tables, quiz sentences): `extract.mjs --lang fr` → `run_all.py full --langs fr`
+tables, quiz sentences): `runtime.mjs --lang fr --levels a1,a2,b1` (with the app
+served; without it the new lessons aren't seen) → `extract.mjs --lang fr` → `run_all.py full --langs fr`
 → `status.mjs --lang fr --strict` → audio tests. Within the month's room
 (`tools/audio/state/usage.json`, guard 900,000). Note clips, characters and
 the month's total in `PLAN-FR.md` §10 "Voice: what's left (French)".
+**Once, after the last reading:** each recording rewrites whole voice files
+(25 MB for 48 sentences) that stay in the repository's history for good (1.6 GB
+on 22 Dec 2026).
 
 ## 6. End
 

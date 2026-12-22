@@ -96,3 +96,12 @@ anything recorded twice or never used removed; the month's characters noted.
 The checklist has no open row; every test green; the pack complete; docs
 updated; pushed — all files together — with the final list of what was
 pushed and a last test checklist for the phone.
+
+## From the Session 6 audit (22 Dec 2026)
+
+- A native speaker has read none of the course and nobody has listened to its
+  voice: both still wanted before the closing.
+- `fr.validate` asks 7 sentences a rule from Session 6 on and 6 before: raise
+  the earlier ones to 7 (2 rules: `prn.pl`, `dmo.de`).
+- The repository's history was 1.6 GB on 22 Dec 2026, nearly all voice files.
+  Look at it again here (`du -sh .git`), with the learner, before it is a problem.

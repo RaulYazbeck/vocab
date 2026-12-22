@@ -377,6 +377,126 @@ globalThis.__today = "2026-12-14";
   }
 }
 
+// ── Session 6 · Stage 1B: right answers in their other natural forms, and close ones that stay wrong ──
+{
+  const say = (set, q, typed) => { const st = C.CX.sets[set], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q); return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null }; };
+  for (const [set, q, typed] of [
+    ["f10.6", "Hay un café enfrente de la iglesia.", "En face de l'eglise il y a un cafe"],
+    ["f10.6", "Las llaves están en mi bolsa.", "Mes clés sont dans mon sac."],
+    ["f10.6", "Te espero delante del museo.", "Je t'attends devant le musée"],
+    ["f10.6", "Vivo cerca del centro.", "J'habite près du centre-ville."],
+    ["f10.4", "Vous habitez où ? (loin de / le centre)", "On habite loin du centre."],
+    ["f10.4", "Où est ton téléphone ? (sur / la table)", "Il est sur la table"],
+    ["f10.10", "Vivo en Lyon desde hace dos años.", "Ça fait deux ans que j'habite à Lyon."],
+    ["f10.10", "Vivo en Lyon desde hace dos años.", "Depuis deux ans, j'habite à Lyon."],
+    ["f10.10", "Llevo una hora esperando.", "Il y a une heure que j'attends."],
+    ["f10.10", "Regreso en diez minutos.", "Dans dix minutes, je reviens."],
+    ["f10.10", "Me voy a México por tres semanas.", "Je vais trois semaines au Mexique."],
+    ["f10.10", "Está enferma desde el lunes.", "Depuis lundi, elle est malade."],
+    ["f10.10", "Leí el libro en una semana.", "J'ai lu ce livre en une semaine."],
+    ["f11.6", "Creo que tienes razón.", "Je crois que tu as raison."],
+    ["f11.6", "Creo que tienes razón.", "Je pense que vous avez raison."],
+    ["f11.6", "Si llueve, nos quedamos en la casa.", "S'il pleut, on reste chez nous."],
+    ["f11.6", "Es tarde, así que me voy.", "Il est tard, donc je m'en vais."],
+    ["f11.6", "¿Quieres té o café?", "Est-ce que tu veux du thé ou du café ?"],
+    ["f11.6", "No duermo por el ruido.", "Je dors pas à cause du bruit."],
+    ["f11.6", "No es lunes, sino martes.", "Ce n'est pas lundi mais mardi."],
+    ["f11.4", "Pourquoi vous restez à la maison ? (la pluie)", "À cause de la pluie."],
+    ["f11.2", "Il a le temps. Il vient avec nous. (si)", "Il vient avec nous s'il a le temps."],
+    ["f9.14", "Tengo que trabajar mañana.", "Demain, je dois travailler."],
+    ["f9.14", "No puedo ir.", "Je peux pas venir."],
+    ["f9.14", "¿Me puedes ayudar?", "Est-ce que tu peux m'aider ?"],
+    ["f9.14", "¿Me puedes ayudar?", "Peux-tu m'aider ?"],
+    ["f9.14", "¿Me puedes ayudar?", "Vous pouvez m'aider ?"],
+    ["f9.14", "¿Se puede pagar con tarjeta?", "Est-ce qu'on peut payer par carte ?"],
+    ["f9.14", "Hay que reservar.", "On doit réserver."],
+    ["f9.14", "No contesta: seguro está dormido.", "Il ne répond pas : il dort sûrement."],
+    ["f9.12", "Tu veux voir ce film ? (oui)", "Oui, je veux bien."],
+    ["f9.12", "Ils veulent parler à la directrice ? (oui)", "Oui, ils veulent lui parler."],
+    ["f9.13", "on devoir y aller", "On doit y aller."],
+    ["f9.19", "¿Conoces París?", "Est-ce que tu connais Paris ?"],
+    ["f9.19", "¿Conoces París?", "Connais-tu Paris ?"],
+    ["f9.19", "¿Sabes cocinar?", "Sais-tu cuisiner ?"],
+    ["f9.19", "Ya lo sé.", "Je le sais."],
+    ["f9.19", "No sé dónde está.", "Je sais pas où il est."],
+    ["f9.19", "¿Conoce un buen hotel? (de usted)", "Est-ce que vous connaissez un bon hôtel ?"],
+    ["f9.18", "Tu connais mes parents ? (oui)", "Oui, je les connais bien."],
+    ["f9.26", "Me lavo los dientes.", "Je me lave les dents."],
+    ["f9.26", "Nos levantamos temprano.", "On se lève tôt."],
+    ["f9.26", "Se casó con una francesa.", "Il s'est marié avec une Française."],
+    ["f9.26", "Tienes que descansar.", "Il faut que tu te reposes."],
+    ["f9.26", "Nos llevamos bien.", "On s'entend bien."],
+    ["f9.26", "¿Te acuerdas de mí?", "Est-ce que tu te souviens de moi ?"],
+    ["f9.26", "Ella se equivocó de camión.", "Elle s'est trompée d'autobus."],
+    ["f9.24", "Tu t'es lavé les mains ? (oui)", "Oui, je me suis lavé les mains."],
+    ["f9.23", "Les enfants ne s'amusent pas.", "Les enfants se sont pas amusés."],
+    ["f9.30", "Antes vivía en México.", "Avant, je vivais au Mexique."],
+    ["f9.30", "Cuando era niño, jugaba en la calle.", "Je jouais dans la rue quand j'étais petit."],
+    ["f9.30", "Los domingos comíamos con mi abuela.", "On mangeait chez ma grand-mère le dimanche."],
+    ["f9.30", "Había mucha gente.", "Il y avait beaucoup de monde."],
+    ["f9.34", "Llovía cuando salí.", "Quand je suis sorti, il pleuvait."],
+    ["f9.34", "Cuando era niña, vivía en Puebla.", "Quand j'étais petite j'habitais à Puebla"],
+    ["f9.34", "Estaba cansado, así que me quedé en la casa.", "J'étais fatigué, alors je suis resté à la maison."],
+    ["f9.34", "¿Qué estabas haciendo?", "Que faisais-tu ?"],
+    ["f9.34", "¿Qué estabas haciendo?", "Qu'est-ce que vous faisiez ?"],
+    ["f9.34", "Todavía no he comido.", "J'ai pas encore mangé."],
+    ["f9.34", "Estaba leyendo cuando llegaste.", "Quand tu es arrivé, je lisais."],
+    ["f9.34", "Antes íbamos al mar cada verano.", "Avant, on allait à la mer tous les étés."],
+    ["f9.34", "Antes íbamos al mar cada verano.", "Avant, on allait chaque été à la mer."],
+    ["f9.33", "Il pleut. Je prends un taxi.", "il pleuvait, j'ai pris un taxi"],
+    ["fx.pci.5", "Tu as vécu combien de temps à Paris ? (2 años)", "J'ai vécu deux ans à Paris."],
+    ["fx.pci.5", "Pourquoi tu n'es pas venu ? (être malade)", "Parce que j'étais malade."],
+    ["f10.17", "Necesito un doctor.", "Il me faut un docteur."],
+    ["f10.17", "Depende del clima.", "Ça dépend de la météo."],
+    ["f10.17", "Tengo ganas de dormir.", "J'ai envie de dormir."],
+    ["f10.17", "Sueño con una casa en el campo.", "Je rêve d'une maison à la campagne"],
+    ["f10.17", "Mi hermana juega tenis.", "Ma soeur joue au tennis."],
+    ["f10.15", "Tu te souviens de Paul ? (oui)", "Oui, je me souviens de lui."],
+    ["f10.15", "Vous avez besoin d'argent ? (non)", "Non, on n'a pas besoin d'argent."],
+    ["f10.15", "Tu penses à quoi ? (les vacances)", "Je pense aux vacances."],
+  ]) { const x = say(set, q, typed); ok(x.ok === true, `${set}: «${typed}» is right`, J(x)); }
+  for (const [set, q, typed] of [
+    ["f10.6", "La farmacia está al lado del cine.", "La pharmacie est à côté de cinéma."],
+    ["f10.6", "Los niños juegan en la calle.", "Les enfants jouent sur la rue."],
+    ["f10.10", "Vivo en Lyon desde hace dos años.", "J'ai habité à Lyon depuis deux ans."],
+    ["f10.10", "Regreso en diez minutos.", "Je reviens en dix minutes."],
+    ["f10.10", "Llegué hace tres días.", "Je suis arrivé ça fait trois jours."],
+    ["f11.6", "Si ella quiere, vamos al cine.", "S'elle veut, on va au cinéma."],
+    ["f11.6", "No duermo por el ruido.", "Je ne dors pas parce que le bruit."],
+    ["f9.14", "Lo quiero comprar.", "Je veux acheter le."],
+    ["f9.14", "Quisiera un café, por favor.", "Je voulais un café, s'il vous plaît."],
+    ["f9.19", "Conozco a tu hermana.", "Je sais ta sœur."],
+    ["f9.19", "¿Sabes cocinar?", "Tu peux cuisiner ?"],
+    ["f9.26", "Me quedo en la casa.", "Je me reste à la maison."],
+    ["f9.26", "Tienes que descansar.", "Tu dois reposer."],
+    ["f9.26", "Nos llevamos bien.", "On entend bien."],
+    ["f9.30", "Estábamos cansados.", "Nous avons été fatigués."],
+    ["f9.30", "Ellos tenían un perro.", "Ils avait un chien."],
+    ["f9.34", "Viví dos años en Francia.", "J'habitais deux ans en France."],
+    ["f9.34", "Estaba leyendo cuando llegaste.", "J'étais lisant quand tu es arrivé."],
+    ["f9.34", "Llovía cuando salí.", "Il pleuvait quand je sortais."],
+    ["f10.17", "Toco el piano.", "Je joue au piano."],
+    ["f10.17", "Hablamos de la película.", "On parle sur le film."],
+    ["f10.17", "Ellos necesitan tiempo.", "Ils ont besoin de du temps."],
+    ["f10.17", "Te necesito.", "Je te besoin."],
+  ]) { const x = say(set, q, typed); ok(x.ok === false, `${set}: «${typed}» is not`, J(x)); }
+  // the nine lessons are all built, production at the end
+  for (const id of ["s1.prep", "s1.time", "s1.conj", "s1.modal", "s1.savoir", "s1.refl", "s1.im", "s1.pcim", "s1.verbprep"]) {
+    const sets = Object.values(C.CX.sets).filter(s => s.sec === id);
+    ok(sets.length >= 7 && sets.filter(s => s.end).length >= 2, `${id}: ${sets.length} sets, production at the end`);
+  }
+  // imparfait or passé composé: the verb log learns both from the contrast lesson
+  const it = Object.values(C.CX.sets).filter(s => s.sec === "s1.pcim").flatMap(s => s.items || []).flatMap(x => x.vf || []);
+  const n = t => it.filter(v => v[1] === t).length;
+  ok(n("im") >= 20 && n("pc") >= 20, `s1.pcim: ${n("im")} imparfait, ${n("pc")} passé composé to the verb log`);
+}
+
+// a table's form typed with its pronoun is said as typed, also before é / ê (never «je j'écoute»)
+{
+  const bad = Object.values(C.CX.sets).filter(s => s.gen).flatMap(s => C.cxSayItems(s).flatMap(it => C.cxSayAll(it, s))).filter(t => /^(je|que) (j'|je )|^(\S+) \1 (?!\1)/i.test(t) && !/^(nous nous|vous vous) /.test(t));
+  ok(!bad.length, "a table says one subject only", bad.slice(0, 5).join(" | "));
+}
+
 // ── a verb lesson's sentences reach the verb log (cxfNoteVerbs) ──
 // J'ai, n'est, s'est are two words each, ne … pas and adverbs go inside the
 // form: a right sentence logs right, a wrong one logs what was written.
@@ -398,7 +518,7 @@ globalThis.__today = "2026-12-14";
   ]) { const x = note(vf, given, false); ok(x[3] === false && (wrote === null || x[4] === wrote), `verb log: «${given}» a miss («${x[4]}»)`, J(x)); }
   ok(note(["prendre", "pc", "je"], "", false)[3] === false, "verb log: a blank is a miss");
   // both verb lessons feed it: most of their written sentences name their verb
-  for (const id of ["s0.verbs", "s1.pc"]) {
+  for (const id of ["s0.verbs", "s1.pc", "s1.im"]) {
     const it = Object.values(V.CX.sets).filter(s => s.sec === id && !s.gen && !["pick", "write", "open"].includes(s.t)).flatMap(s => s.items);
     const n = it.filter(x => x.vf).length;
     ok(n / it.length >= 0.7, `${id}: ${n} of ${it.length} written sentences reach the verb log`);

@@ -310,14 +310,16 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node ../course-fr/t-edge-fr.mjs   # the keyboard, «Casi», ✕ and resume, HTML typed in, a damaged state,
                                       # Grandma / Speak, another device, the day rolling over, a peek,
                                       # a day of Regular sessions only (the lesson comes whole, the same day)
+    node ../course-fr/t-upgrade-fr.mjs # the newest session arriving over real progress: nothing lost, its drills
+                                      # to their end, its rules up and down, the logs, an older app
     node session.mjs --lang fr N      # what French session N builds (DONE_FR in session.mjs)
     node coverage.mjs --lang fr [--write]   # the inventory, theme by theme (→ tools/course-fr/COVERAGE.md)
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
     node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
-                                      # (--matrix: 41/54 since Session 5, 22 Dec 2026 — PLAN-FR.md §7)
+                                      # (--matrix: 40/54 at Session 6, 22 Dec 2026 — PLAN-FR.md §7, §10)
     node sim-app.mjs --lang fr --days 45
     node sim-app.mjs --lang fr --days 105 --must s1.order,s1.pc   # these lessons met, done and in review by the
-                                      # end (check-all: fr.sim-app-long, the ten of Stage 1A)
+                                      # end (check-all: fr.sim-app-long, Stages 1A and 1B)
     node ../course-fr/strings.mjs     # the screen strings still missing their Spanish
     APP=fr node ../sync/sim-two-devices.mjs   # S.course and S.writing across two devices (gv5_fr)
 

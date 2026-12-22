@@ -20,8 +20,8 @@ French app gets and why.
 |---|---|---|---|
 | Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | ~350 A1/A2 words, same topics (decks are parallel, prompts in Spanish) |
 | Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets (`verb-track-fr.js`, Spanish sheets) | **at par** — only polish |
-| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) and the first ten lessons of Stage 1 (Session 5: 14 sheets, 48 rules) | **the big gap**: the rest of Stages 1–3 and the bonus, Sessions 6–11 |
-| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 35 prompts, 12 themes (Sessions 4–5) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
+| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) and nineteen lessons of Stage 1 (Session 5: 14 sheets, 48 rules; Session 6: 14 sheets, 53 rules) | **the big gap**: the rest of Stages 1–3 and the bonus, Sessions 7–11 |
+| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 40 prompts, 12 themes (Sessions 4–6) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
 | 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
 | Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
 | Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** since Session 5 (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10) (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -1329,7 +1329,143 @@ The decks keep their 3,772 cards, order and headwords: progress is untouched.
 
 Still open: a human native speaker has not read or heard Stages 0 and 1A.
 
+### Session 6 — 22 Dec 2026 · Stage 1B: places, time, joining, modals, pronominal verbs, imparfait (`plan-fr/S06-stage1b.md`)
+
+**Branch.** `claude/eloquent-brown-h704z4`, on `main` with Session 5, its audit
+and the teacher's reading. No §2 decision open: no question asked. Baseline
+first, on an untouched copy.
+
+**1 · The lessons.** 7 packs in `js/course/fr/` (`s1-prep, s1-time, s1-conj,
+s1-modal, s1-pronominal, s1-imparfait, s1-verbprep`): **14 sheets, 53 rules, 89
+drill sets, 793 items** (2 of the sets are tables made by the verb engine).
+
+| Lesson | Sheets | Rules | Sets | Items |
+|---|---:|---:|---:|---:|
+| s1.prep · Preposiciones de lugar | 1 | 4 | 10 | 96 |
+| s1.time · depuis, il y a, pendant, pour, en, dans | 2 | 7 | 11 | 102 |
+| s1.conj · et, mais, donc, parce que, quand, si, que | 2 | 8 | 11 | 100 |
+| s1.modal · pouvoir, vouloir, devoir, il faut | 2 | 7 | 11 | 99 |
+| s1.savoir · savoir o connaître | 1 | 4 | 8 | 70 |
+| s1.refl · Verbos pronominales | 2 | 8 | 11 | 99 |
+| s1.im · Imparfait | (verb track) | (`gs:`) | 8 | 54 + tables |
+| s1.pcim · passé composé o imparfait | 2 | 8 | 9 | 82 |
+| s1.verbprep · Verbo + à / de | 2 | 7 | 10 | 91 |
+
+- From Spanish outwards: *hace* → **il y a** or **depuis**; *regreso en diez
+  minutos* → **dans**; *sino* → **mais**; *tengo que* → je dois, with nothing
+  between; *me quedo, se cayó* lose their *se*; *comí = he comido* = j'ai mangé;
+  *viví tres años* → j'ai habité; *pensar en* → penser **à**, *soñar con* →
+  rêver **de**.
+- `vf` on the written sentences of s1.im and s1.pcim: the verb log learns
+  whether the imparfait or the passé composé is the weak one.
+- **58 typical mistakes** in the validator, each named by its rule.
+- 736 new Spanish glosses (2,650 of 2,650). ✍️ 5 new A2 prompts (40 in all).
+- No deck addition: rare words were replaced; *skier* stays, glossed.
+- The inventory: 200 of 430 exercises covered (46.5 %).
+- Sheet budget: still 138 of 140 (s1.prep 1 sheet, s1.time 2: §11).
+
+**2 · Reading.** One reader (Claude), **not a native speaker**, for forms,
+naturalness and rules, and right answers refused. What it changed: *il ne faut
+pas* is a prohibition, not «no hace falta» (a drill had it wrong, the sheet now
+says it); *deux fois **par semaine*** is a habit, so imparfait; *besoin **du**
+livre de Paul* keeps its article; a wrong option that spoken French says (*je me
+suis mangé trois tacos*); about 55 more right answers accepted (*déjeunait*,
+*du coup*, the *vous* of a question, *quand…* first or last). All 5,632 accepted
+forms pass typed plainly; no wrong option and no «Corrige» prompt is accepted.
+
+**3 · A bug mended (French only, `js/course-fr.js`).** A table's form typed with
+its pronoun before *é / ê* was said «je j'écoute»: two such clips were in the
+pack since Session 4. Now said as typed, with a test.
+
+**4 · Pacing.** `sim --on` and `--arrive --grow 1.3` pass, the course done by 5
+July. `--matrix`: **40 / 54, one under the 41 asked**. The one that changed is
+«half the days skipped», seed 3 (17 July, was 13 July; 6 July + its margin). It
+looks like chance: over 12 seeds of that scenario 10 now finish the course
+before the exam, 8 did before, and 1 against 2 pass. Left as it is.
+
+**5 · Tests.** `fr.validate` 44,953 → 60,118, `fr.t-unit` 268 → 429,
+`t-course`, `t-edge`, `strings` pass; German `de.validate` 107,103 and
+`de.t-unit` 945, as before. Full `check-all`: **97 / 97**.
+The untouched copy gave 96 / 97: `day.t-sounds` (German) missed one line once
+and passed when run again, so it is intermittent. `fr.sim-app-long` now also
+asks for the nine lessons of Stage 1B: 105 days still reach them all.
+
+**Voice.** 1,391 clips (45,166 characters), none refused; 51,032 / 51,032.
+December: 618,366 of the 900,000 guard.
+
+**Left for later.** A native speaker has not read or heard these lessons, and
+nobody has listened to the new clips.
+
+### Session 6 audit — 22 Dec 2026
+
+Run on the learner's request, on the pushed session (`400feb9`). Read again in
+full: the seven packs, every sheet, rule, drill, message, and the writing
+prompts. **One reader (Claude), not a native speaker; nothing listened to.**
+
+**1 · Content — found and mended.**
+- **A hint that made another answer right:** *Je pars une semaine à Rome* was
+  refused though its hint allowed it. The hint is clearer and both ways pass.
+- **Right answers refused:** *Les dimanches, nous mangions…*; *Il leur faut du
+  temps*.
+- **The same sentence too often:** 44 sentences were in two or more sets of a
+  lesson, some in four. 28 are left, never in more than two (chosen once,
+  written later).
+- **Thin rules:** *car* had 4 sentences and none written whole; *se laver les
+  mains, comí = he comido, pour + tiempo* 6–7. And one of Session 4 («vous
+  también es ustedes») had 3. Now 6 at least, 7 for Session 6.
+- Items now: s1.prep 96 · s1.time 104 · s1.conj 103 · s1.modal 99 · s1.savoir
+  70 · s1.refl 101 · s1.im 54 + tables · s1.pcim 84 · s1.verbprep 91 = **802**
+  (the table above is the session as first pushed). Glosses 2,677 of 2,677.
+
+**2 · Tracking and logs — nothing wrong.** Checked in the real app by a new
+test, `tools/course-fr/t-upgrade-fr.mjs` (`fr.t-upgrade` in check-all): real
+progress made without the last session's packs, then the update.
+- 1,011 words and rules, the lessons done, XP, days and texts: unchanged. The
+  nine lessons come next, in order. An older app opening the newer state (a
+  phone not updated yet) keeps the new lessons and rules. The same run against
+  the whole pre-Session-6 app: passes too.
+- All 89 drill sets played to their end with a miss in each: no right answer
+  refused, no wrong one passed, nothing wider than 360 px.
+- Each new rule climbs to learned; a first miss opens its 🩹 repair, a second
+  one takes it down a stage; both come back the same day. A miss counts
+  against the rule the checker recognises, else the sentence's first `r`.
+- The learning log quotes what was written with the right sentence; the usage
+  log says the same; the verb log counts présent and imparfait, right and wrong.
+
+**3 · Scale.** The saved state with every word met and every rule of the course
+at its fullest: about 1.7 MB in the phone; in the cloud its largest part (the
+rules) about 420 KB of the 1 MB a document may hold. The French course files:
+888 KB, 220 KB compressed. The French voice: 169 MB. **To watch: the
+repository's history is 1.6 GB**, since a re-recorded voice file stays in it for
+good: record once per session, at the end.
+
+**4 · Style.** The lesson page, 📖 Curso and ✍️ Escritura at 360 px match the
+earlier lessons; same number of sheets, rules and questions a lesson. Nothing
+added to any screen. Seen and left: in 📖 Curso at 360 px «Conversación»
+touches its date by 1 px (shared style; from 390 px it doesn't).
+
+**5 · German.** No German lesson, deck, voice or shared engine file is changed.
+The red line of Session 6 (`day.t-sounds`) was the **test**: it tapped 🧵 Verb
+Thread's buttons at random and sometimes never pressed Check with a word
+chosen. Now it plays as a person does. The French 🎧 check waited a fixed half
+second; it now waits for the word.
+
+**6 · Guards for Sessions 7–11** (`fr.validate`): from Session 6 on, each rule
+has **7 sentences or more, 2 of them written whole**, and no sentence is in 3
+sets of a lesson; earlier lessons at least 6. `fr.t-upgrade` picks up the newest
+session by itself.
+
+**Checks.** `fr.validate` 60,118 → 61,276, `fr.t-unit` 429, `de.validate`
+107,103, `de.t-unit` 945 as before; full `check-all`: **98 / 98**.
+
+**Voice.** 50 clips (1,487 characters), none refused; 51,080 / 51,080.
+
 ### Voice: what's left (French)
+
+**⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
+free and **charges by itself** past that (US$30 a million). The scripts stop at
+900,000 a month, and no option can take them past 950,000.
+What doesn't fit waits for the next month.
 
 *(kept up to date by every session that records)*
 
@@ -1366,6 +1502,12 @@ Still open: a human native speaker has not read or heard Stages 0 and 1A.
   49,602 / 49,602. **December 566,572 — about 333,000 left** for Session 6+.
 - 22 Dec 2026 (teacher's reading): the rewritten sentences (6,628 characters);
   49,643 / 49,643. **December 573,200 — about 327,000 left** for Session 6+.
+- 22 Dec 2026 (Session 6): 1,391 clips — the nine Stage 1B lessons (45,166
+  characters); 51,032 / 51,032. **December 618,366 — about 281,000 left** for
+  Session 7+. Still to record: `thread-ear` (about 216,000). Run `runtime.mjs
+  --lang fr` first: `run_all.py` alone doesn't see new lessons.
+- 22 Dec 2026 (Session 6 audit): the new sentences (1,487 characters); 51,080 /
+  51,080. **December 619,853 — about 280,000 left** for Session 7+.
 
 ---
 
@@ -1519,3 +1661,9 @@ Still open: a human native speaker has not read or heard Stages 0 and 1A.
   point is to be able to write and say it.
 - 22 Dec 2026 (teacher's reading) — A card's Spanish word is frozen; when it is
   Spain's, the Mexican one goes in the hint («en México: …»).
+- 22 Dec 2026 (Session 6) — s1.prep has **one** sheet and s1.time **two** (the
+  plan estimated the reverse): Spanish *hace* and *en* need the room, places
+  don't. The total stays at 138.
+- 22 Dec 2026 (Session 6 audit) — A rule needs at least **7 sentences, 2 of them
+  written whole**, and a sentence is in at most 2 sets of a lesson: reviews last
+  months, and with few sentences I'd learn them by heart, not the rule.

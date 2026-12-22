@@ -19,3 +19,16 @@ Follow `plan-fr/CONTENT-RECIPE.md`.
 ## Size guide
 
 ≈ 9 lessons, ≈ 14 sheets, ≈ 35 rules, ≈ 75 drill sets.
+
+## From the Session 6 audit (22 Dec 2026)
+
+- **Built on what is there:** *je voudrais, vous pouvez… ?* are known as fixed
+  phrases (`mdl.ask`), *s'il / s'ils* (`cnj.sil`), *avoir envie / besoin de* +
+  infinitive and *rêver de* (`vpr.*`), the pronoun before the infinitive
+  (`mdl.pron`). s1.co and s1.inf go on from there, with new sentences.
+- **s1.fu:** *On part dans dix jours* is present for a near future: where the
+  hint doesn't ask for a tense, present, *aller* + infinitive and futur are all
+  right answers.
+- **Small rules come out thin** — *chacun*, *au lieu de*, colours that don't
+  agree, *avant que*: 7 sentences each, 2 written whole (`fr.validate`).
+- The checkpoint draws on every rule of Stage 1, Session 6's 53 included.

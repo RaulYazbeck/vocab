@@ -174,6 +174,7 @@ def main():
     ap.add_argument("--max-chars-month", type=int, default=900_000)
     ap.add_argument("--out-root", default=os.path.join(ROOT, "audio"), help="where the packs go (default: <repo>/audio)")
     args = ap.parse_args()
+    args.max_chars_month = min(args.max_chars_month, 950_000)  # never spend money: synth.py HARD_CAP
     args.langs = [l.strip() for l in args.langs.split(",") if l.strip()]
     if shutil.which("node") is None or shutil.which("ffmpeg") is None:
         sys.exit("node and ffmpeg are needed (see tools/audio/README.md).")

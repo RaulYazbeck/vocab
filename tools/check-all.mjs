@@ -58,11 +58,12 @@ const course = lang => {
       C(p + "t-writing", lang, "tools/course/t-writing.mjs", []),
     ] : [
       C(p + "t-edge", lang, "tools/course-fr/t-edge-fr.mjs", [], { browser: true, needs }),
+      C(p + "t-upgrade", lang, "tools/course-fr/t-upgrade-fr.mjs", [], { browser: true, needs }),
     ]),
     C(p + "sim", lang, "tools/course/sim.mjs", lang === "fr" ? ["--app", "fr", "--on"] : [], { slow: true, needs }),
     C(p + "sim-app", lang, "tools/course/sim-app.mjs", [...L, "--days", "45"], { browser: true, slow: true, needs }),
-    // (45 days end at the first Stage 1 lessons: a longer run plays the ten of Stage 1A too)
-    ...(lang === "fr" ? [C(p + "sim-app-long", lang, "tools/course/sim-app.mjs", [...L, "--days", "105", "--must", "s1.order,s1.neg2,s1.resp,s1.pc,s1.cod,s1.coi,s1.verbcod,s1.codcoi,s1.yen,s1.quel"], { browser: true, slow: true, needs })] : []),
+    // (45 days end at the first Stage 1 lessons: a longer run plays Stages 1A and 1B too)
+    ...(lang === "fr" ? [C(p + "sim-app-long", lang, "tools/course/sim-app.mjs", [...L, "--days", "105", "--must", "s1.order,s1.neg2,s1.resp,s1.pc,s1.cod,s1.coi,s1.verbcod,s1.codcoi,s1.yen,s1.quel,s1.prep,s1.time,s1.conj,s1.modal,s1.savoir,s1.refl,s1.im,s1.pcim,s1.verbprep"], { browser: true, slow: true, needs })] : []),
   ];
 };
 // (a script that serves its own copy gets a port of its own)
