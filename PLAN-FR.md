@@ -1383,7 +1383,7 @@ July. `--matrix`: **40 / 54, one under the 41 asked**. The one that changed is
 looks like chance: over 12 seeds of that scenario 10 now finish the course
 before the exam, 8 did before, and 1 against 2 pass. Left as it is.
 
-**5 · Tests.** `fr.validate` 44,953 → 60,123, `fr.t-unit` 268 → 429,
+**5 · Tests.** `fr.validate` 44,953 → 60,118, `fr.t-unit` 268 → 429,
 `t-course`, `t-edge`, `strings` pass; German `de.validate` 107,103 and
 `de.t-unit` 945, as before. The full `check-all` was still running at this
 commit: its result follows in the next one.
