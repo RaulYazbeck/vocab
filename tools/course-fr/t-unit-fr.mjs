@@ -283,5 +283,65 @@ globalThis.__today = "2026-12-14";
   ok(C.cxMockName("2026-12-a") === "mediados de diciembre" && C.cxMockName("2026-12-b") === "fin de diciembre", "a mock's name in Spanish", C.cxMockName("2026-12-b"));
 }
 
+// ── Session 5 · Stage 1A: right answers in their other natural forms, and close ones that stay wrong ──
+{
+  const say = (set, q, typed) => { const st = C.CX.sets[set], it = st && st.items.find(x => x.q === q); return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null }; };
+  for (const [set, q, typed] of [
+    ["f12.6", "Mañana trabajo en la casa.", "Je travaille à la maison demain."],
+    ["f12.6", "Dormí bien.", "j'ai bien dormi"],
+    ["f12.6", "Ayer trabajé mucho.", "J'ai beaucoup travaillé hier."],
+    ["f12.6", "¿Ya comiste?", "As-tu déjà mangé ?"],
+    ["f12.6", "¿Ya comiste?", "Est-ce que tu as déjà mangé ?"],
+    ["f12.6", "Siempre tomamos el metro.", "On prend toujours le métro."],
+    ["fn5.12", "Nunca fumo.", "Je fume jamais."],
+    ["fn5.12", "Nadie llamó.", "Personne n'a appelé."],
+    ["fn5.12", "No vimos a nadie.", "On n'a vu personne."],
+    ["fn5.12", "Solo tengo diez euros.", "J'ai seulement dix euros."],
+    ["f19.4", "De nada. (a una señora)", "De rien, madame."],
+    ["f19.4", "¡Con mucho gusto! (te invitan a cenar)", "Volontiers !"],
+    ["f9.7", "Fui al cine.", "Je suis allée au cinéma."],
+    ["f9.7", "¿Qué hiciste ayer?", "Qu'as-tu fait hier ?"],
+    ["f9.7", "¿Cómo te llamas?", "Comment t'appelles-tu ?"],
+    ["f9.7", "Vimos una buena película.", "On a vu un bon film."],
+    ["f8.6", "No lo veo.", "Je le vois pas."],
+    ["f8.6", "¿Puedes ayudarla?", "Est-ce que tu peux l'aider ?"],
+    ["f8.6", "¿Puedes ayudarla?", "Peux-tu l'aider ?"],
+    ["f8.6", "Quiero verlo. (a él)", "Je voudrais le voir."],
+    ["f8.13", "¿Me oyes?", "Est-ce que tu m'entends ?"],
+    ["f8.13", "¿Me oyes?", "M'entends-tu ?"],
+    ["f8.13", "Le hablé ayer. (a él)", "Hier, je lui ai parlé."],
+    ["f8.18", "¿Le contestaste a Marie?", "As-tu répondu à Marie ?"],
+    ["f8.18", "Llamo a mis papás los domingos.", "Le dimanche, j'appelle mes parents."],
+    ["f8.22", "Lo veo mañana. (a mi hermano)", "Demain, je le vois."],
+    ["f8.22", "No le contesto. (a ella)", "Je lui réponds pas."],
+    ["f8.29", "¿París? Nunca he ido.", "Paris ? Je n'y suis jamais allée."],
+    ["f8.29", "¡Vamos!", "Allons-y !"],
+    ["f8.27", "Tu vas au marché ? (oui)", "Oui j'y vais"],
+    ["f4.18", "¿Qué comes?", "Que manges-tu ?"],
+    ["f4.18", "¿Con quién vives?", "Avec qui vis-tu ?"],
+    ["f4.18", "¿Qué es eso?", "C'est quoi ça ?"],
+    ["f4.18", "¿Qué idiomas hablas?", "Quelles langues parles-tu ?"],
+    ["f4.18", "¿Qué pasa?", "Qu'est-ce qu'il se passe ?"],
+    ["f8.29", "¿El mercado? Voy los sábados.", "Le marché ? J'y vais tous les samedis."],
+  ]) { const x = say(set, q, typed); ok(x.ok === true, `${set}: «${typed}» is right`, J(x)); }
+  for (const [set, q, typed] of [
+    ["fx.cod.1", "La voiture ? Paul ___ vend.", "le"],
+    ["f8.8", "Tu écris à tes parents ? — Oui, je ___ écris.", "lui"],
+    ["f8.29", "¿Hermanos? Tengo tres.", "Des frères ? J'en trois ai."],
+    ["f8.18", "Te extraño.", "Je te manque."],
+    ["f9.7", "Tomé el tren.", "J'ai prendu le train."],
+    ["f19.4", "Yo tampoco.", "Moi aussi non."],
+    ["fn5.12", "No vimos a nadie.", "Nous n'avons pas vu personne."],
+    ["f12.6", "Todavía no termino.", "Je n'ai pas fini encore."],
+    ["f4.18", "¿A quién buscas?", "À qui tu cherches ?"],
+    ["f4.18", "¿Qué idiomas hablas?", "Quels langues tu parles ?"],
+  ]) { const x = say(set, q, typed); ok(x.ok === false, `${set}: «${typed}» is not`, J(x)); }
+  // the ten lessons are all built, and a day of drills on one-sheet progress ends in production
+  for (const id of ["s1.order", "s1.neg2", "s1.resp", "s1.pc", "s1.cod", "s1.coi", "s1.verbcod", "s1.codcoi", "s1.yen", "s1.quel"]) {
+    const sets = Object.values(C.CX.sets).filter(s => s.sec === id);
+    ok(sets.length >= 7 && sets.filter(s => s.end).length >= 2, `${id}: ${sets.length} sets, production at the end`);
+  }
+}
+
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

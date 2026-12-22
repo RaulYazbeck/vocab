@@ -1,0 +1,201 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 1 · jamais, rien, personne, plus, ne … que ──
+// One sheet, after the pilot (s0.neg): the words that take the place of pas,
+// their place in the passé composé, Personne / Rien as subjects, and ne … que
+// (only). The inventory's 5.9–5.13 (its ids f5.9 and f5.10 are the pilot's: fn5.…).
+cxPack({
+  id: "fr-s1-negation2",
+  sections: {
+    "s1.neg2": {
+      rules: {
+        "ngt.words": "jamais, rien, personne, plus en el lugar de pas",
+        "ngt.pc": "je n'ai rien vu, pero je n'ai vu personne",
+        "ngt.subj": "Personne ne… · Rien ne…: el ne se queda",
+        "ngt.que": "ne … que = solo",
+      },
+      sheets: [
+        { id: "cxf.ngt1", title: "Nunca, nada, nadie, ya no, solo", qn: 3,
+          struct: [["Je", "who"], ["ne / n'", "aux"], ["verbo", "verb"], ["jamais / rien / personne / plus", "aux"]],
+          why: "En español decimos *no veo nada*: dos negaciones. En francés también son dos piezas, pero la primera es **ne** y la segunda **sustituye a pas**: *je **ne** vois **rien***.",
+          rid: ["ngt.words", "ngt.pc", "ngt.subj", "ngt.que"],
+          rules: [
+            "**jamais, rien, personne** y **plus** ocupan el lugar de **pas**: Je **ne** fume **jamais** · Il **n'**habite **plus** ici. Nunca se juntan con pas. La cantidad queda en **de**: Je ne mange **jamais de** viande.",
+            "En passé composé, **jamais, rien** y **plus** van antes del participio: Je n'ai **rien** mangé. Pero **personne** va **después**: Je n'ai vu **personne**.",
+            "**Personne** y **Rien** pueden ser el sujeto, y el **ne** sigue ahí: **Personne ne** vient · **Rien n'**est facile. Sin pas.",
+            "**ne … que** no niega: quiere decir **solo**. El **que** va justo antes de lo que limitas, y el artículo no cambia: Je **n'**ai **que** dix euros · Il **ne** boit **que de l'**eau.",
+          ],
+          table: { head: ["Español", "Francés", "Ejemplo"], rows: [
+            ["nunca", "ne … **jamais**", "Il ne sort **jamais**."],
+            ["nada", "ne … **rien**", "Je ne vois **rien**."],
+            ["nadie", "ne … **personne**", "On ne voit **personne**."],
+            ["ya no", "ne … **plus**", "Elle ne fume **plus**."],
+            ["todavía no", "ne … **pas encore**", "Il ne dort **pas encore**."],
+            ["solo", "ne … **que**", "Je n'ai **qu'**un frère."],
+          ] },
+          ex: [
+            ["Il **n'**y a **plus de** lait.", "Ya no hay leche."],
+            ["Je **n'**ai **rien** acheté.", "No compré nada."],
+            ["**Personne n'**a téléphoné.", "Nadie llamó."],
+            ["On **ne** travaille **que** le matin.", "Solo trabajamos en la mañana."],
+          ],
+          trap: "*No veo nada* → ~~Je ne vois pas rien~~. Nuestro «no» ya es el **ne**: → Je **ne** vois **rien**. Y *nadie viene*, que en español no lleva «no», en francés sí lleva **ne**: Personne **ne** vient.",
+          quiz: [
+            { at: "r1", k: "pick", q: "Nunca fumo.", o: ["Je ne fume jamais.", "Je ne fume pas jamais.", "Je jamais ne fume."], a: 0, why: "**jamais** toma el lugar de pas." },
+            { at: "r1", k: "type", cx: true, q: "Il n'habite ___ ici. (ya no)", a: ["plus"], r: ["ngt.words"], why: "*Ya no* → ne … **plus**." },
+            { at: "r2", k: "pick", q: "No vi a nadie.", o: ["Je n'ai vu personne.", "Je n'ai personne vu."], a: 0, why: "**personne** va después del participio." },
+            { at: "r2", k: "order", q: "Arma la oración: No comí nada.", a: ["Je", "n'ai", "rien", "mangé"], why: "**rien** va antes del participio." },
+            { at: "r3", k: "pick", q: "Nadie viene.", o: ["Personne ne vient.", "Personne ne vient pas."], a: 0, why: "**Personne** ya niega: con **ne**, sin pas." },
+            { at: "r3", k: "type", cx: true, q: "Rien ___ est facile.", a: ["n'"], r: ["ngt.subj"], why: "Rien **ne** → **n'** antes de vocal." },
+            { at: "r4", k: "pick", q: "*Je n'ai que dix euros* quiere decir…", o: ["solo tengo diez euros", "no tengo diez euros", "ya no tengo diez euros"], a: 0, why: "**ne … que** = solo." },
+            { at: "r4", k: "type", cx: true, q: "Elle ne mange ___ des légumes. (solo)", a: ["que"], r: ["ngt.que"], why: "ne … **que** = solo." },
+            { at: "table", k: "pick", q: "todavía no", o: ["ne … pas encore", "ne … plus", "ne … jamais"], a: 0, why: "**plus** es *ya no*; **pas encore**, *todavía no*." },
+            { at: "trap", k: "pick", q: "No veo nada.", o: ["Je ne vois rien.", "Je ne vois pas rien."], a: 0, why: "**rien** toma el lugar de pas." },
+          ] },
+      ],
+      // What a wrong answer gives away — the first that fits names the rule.
+      diag: [
+        { t: "extra", count: true, tok: "^pas$", rule: "", msg: "Sobra **pas**: *jamais, rien, personne, plus* y *que* ocupan su lugar." },
+        { t: "extra", tok: "^pas$", rule: "", msg: "Sin **pas**: aquí la segunda pieza es otra palabra, no las dos." },
+        { t: "pos", tok: "^personne$", rule: "ngt.pc", msg: "**personne** va **después** del participio: aquí, {where}." },
+        { t: "pos", tok: "^(rien|jamais|plus)$", rule: "", msg: "**rien, jamais** y **plus** van justo después del verbo conjugado, antes del participio: aquí, {where}." },
+        { t: "missing", tok: "^(ne|n')$", rule: "", msg: "Falta **ne** (n' antes de vocal), también cuando *Personne* o *Rien* abre la oración." },
+        { t: "swap", from: "^(du|des|la|un|une)$", to: "^(de|d')$", rule: "ngt.words", msg: "Después de *jamais* y *plus*, como después de pas, la cantidad queda en **{right}**." },
+        { t: "extra", tok: "^(la|l')$", rule: "ngt.words", msg: "Después de *jamais* y *plus* queda solo **de** (d' antes de vocal)." },
+        { t: "swap", from: "^jamais$", to: "^plus$", rule: "ngt.words", msg: "*Ya no* es **plus**; *nunca*, **jamais**." },
+        { t: "swap", from: "^plus$", to: "^(encore|jamais)$", rule: "ngt.words", msg: "**plus** es *ya no*. *Todavía no* es **pas encore**; *nunca*, **jamais**." },
+        { t: "swap", from: "^(de|d')$", to: "^(du|des|un|une)$", rule: "ngt.que", msg: "Con **ne … que** el artículo no cambia: **{right}**." },
+        { t: "missing", tok: "^(l'|la)$", rule: "ngt.que", msg: "Con **ne … que** el artículo no cambia: queda **de la, de l'**, no solo *de*." },
+        { t: "missing", tok: "^que$", rule: "ngt.que", msg: "Falta **que**: *solo* es **ne … que**." },
+        { t: "order", rule: "", msg: "Las palabras están bien; el orden no." },
+      ],
+      drills: [
+        // ── 5.9: which word ──
+        { id: "fn5.9", ex: "5.9", t: "pick", title: "¿jamais, rien, personne o plus?", how: "Completa con lo que dice el paréntesis.", o: ["jamais", "rien", "personne", "plus"], items: [
+          { q: "Il fait nuit : je ne vois ___. (nada)", a: ["rien"], r: ["ngt.words"] },
+          { q: "Elle ne boit ___ de café. (nunca)", a: ["jamais"], r: ["ngt.words"] },
+          { q: "Je ne connais ___ ici. (nadie)", a: ["personne"], r: ["ngt.words"] },
+          { q: "Il ne travaille ___ : il est retraité. (ya no)", a: ["plus"], r: ["ngt.words"] },
+          { q: "Nous n'avons ___ d'argent. (ya no)", a: ["plus"], r: ["ngt.words"] },
+          { q: "Mon fils ne mange ___ de légumes. (nunca)", a: ["jamais"], r: ["ngt.words"] },
+          { q: "Tu ne dis ___ ? (nada)", a: ["rien"], r: ["ngt.words"] },
+          { q: "Le dimanche, on ne voit ___ dans la rue. (nadie)", a: ["personne"], r: ["ngt.words"] },
+          { q: "Aujourd'hui, ___ ne marche. (nada)", a: ["rien"], r: ["ngt.subj"] },
+          { q: "Hier, ___ n'est venu à la fête. (nadie)", a: ["personne"], r: ["ngt.subj"] },
+        ] },
+        // ── which one is right ──
+        { id: "fx.ngt.1", t: "pick", title: "¿Cuál está bien?", how: "Elige la oración correcta.", items: [
+          { q: "No veo nada.", o: ["Je ne vois rien.", "Je ne vois pas rien."], a: ["Je ne vois rien."], r: ["ngt.words"] },
+          { q: "No vi a nadie.", o: ["Je n'ai vu personne.", "Je n'ai personne vu."], a: ["Je n'ai vu personne."], r: ["ngt.pc"] },
+          { q: "Él ya no vive aquí.", o: ["Il n'habite plus ici.", "Il ne plus habite ici."], a: ["Il n'habite plus ici."], r: ["ngt.words"] },
+          { q: "Nadie viene.", o: ["Personne ne vient.", "Personne ne vient pas."], a: ["Personne ne vient."], r: ["ngt.subj"] },
+          { q: "No comí nada.", o: ["Je n'ai rien mangé.", "Je n'ai mangé rien."], a: ["Je n'ai rien mangé."], r: ["ngt.pc"] },
+          { q: "Solo tengo diez euros.", o: ["Je n'ai que dix euros.", "Je n'ai dix euros que."], a: ["Je n'ai que dix euros."], r: ["ngt.que"] },
+          { q: "Nada es fácil.", o: ["Rien n'est facile.", "Rien n'est pas facile."], a: ["Rien n'est facile."], r: ["ngt.subj"] },
+          { q: "Ella nunca come carne.", o: ["Elle ne mange jamais de viande.", "Elle ne mange jamais de la viande."], a: ["Elle ne mange jamais de viande."], r: ["ngt.words"] },
+          { q: "Él solo toma agua.", o: ["Il ne boit que de l'eau.", "Il ne boit que d'eau."], a: ["Il ne boit que de l'eau."], r: ["ngt.que"] },
+          { q: "Nunca hemos ido a París.", o: ["On n'est jamais allés à Paris.", "On n'est allés jamais à Paris."], a: ["On n'est jamais allés à Paris."], r: ["ngt.pc"] },
+        ] },
+        // ── Personne ne · Rien ne ──
+        { id: "fx.ngt.2", t: "type", title: "Nadie y nada como sujeto", how: "Escribe la palabra que falta: **Personne**, **Rien**, **ne** o **n'**.", items: [
+          { q: "___ ne vient ce soir. (nadie)", a: ["Personne"], r: ["ngt.subj"] },
+          { q: "Personne ___ répond.", a: ["ne"], r: ["ngt.subj"] },
+          { q: "___ n'est ouvert le dimanche. (nada)", a: ["Rien"], r: ["ngt.subj"] },
+          { q: "Rien ___ est gratuit.", a: ["n'"], r: ["ngt.subj"] },
+          { q: "___ n'aime les examens. (nadie)", a: ["Personne"], r: ["ngt.subj"] },
+          { q: "Personne ___ a téléphoné.", a: ["n'"], r: ["ngt.subj"] },
+          { q: "___ ne marche dans cet appartement. (nada)", a: ["Rien"], r: ["ngt.subj"] },
+          { q: "Personne ___ comprend ce texte.", a: ["ne"], r: ["ngt.subj"] },
+        ] },
+        // ── 5.10: into the negative ──
+        { id: "fn5.10", ex: "5.10", t: "transform", title: "Dilo con jamais, rien, personne, plus", how: "Ponla en negativo con la palabra entre paréntesis.", place: false, d: ["pas", "du", "de la"], items: [
+          { q: "Je mange de la viande. (jamais)", a: ["Je ne mange jamais de viande."], r: ["ngt.words"] },
+          { q: "Il travaille ici. (plus)", a: ["Il ne travaille plus ici."], r: ["ngt.words"] },
+          { q: "Elle comprend tout. (rien)", a: ["Elle ne comprend rien."], r: ["ngt.words"] },
+          { q: "Nous connaissons quelqu'un ici. (personne)", a: ["Nous ne connaissons personne ici."], r: ["ngt.words"] },
+          { q: "J'ai du pain. (plus)", a: ["Je n'ai plus de pain."], r: ["ngt.words"] },
+          { q: "Tu fais du sport ? (jamais)", a: ["Tu ne fais jamais de sport ?"], r: ["ngt.words"] },
+          { q: "Ils habitent à Paris. (plus)", a: ["Ils n'habitent plus à Paris."], r: ["ngt.words"] },
+          { q: "On voit quelque chose. (rien)", a: ["On ne voit rien."], r: ["ngt.words"] },
+          { q: "Elle invite quelqu'un. (personne)", a: ["Elle n'invite personne."], r: ["ngt.words"] },
+          { q: "Je bois du café le soir. (jamais)", a: ["Je ne bois jamais de café le soir."], r: ["ngt.words"] },
+        ] },
+        // ── in the passé composé ──
+        { id: "fx.ngt.3", t: "transform", title: "En passé composé", how: "Ponla en negativo. ¿Antes o después del participio?", place: false, d: ["pas"], items: [
+          { q: "J'ai mangé quelque chose. (rien)", a: ["Je n'ai rien mangé."], r: ["ngt.pc"] },
+          { q: "J'ai vu quelqu'un. (personne)", a: ["Je n'ai vu personne."], r: ["ngt.pc"] },
+          { q: "Elle est allée à Paris. (jamais)", a: ["Elle n'est jamais allée à Paris."], r: ["ngt.pc"] },
+          { q: "Nous avons acheté quelque chose. (rien)", a: ["Nous n'avons rien acheté."], r: ["ngt.pc"] },
+          { q: "Il a répondu. (jamais)", a: ["Il n'a jamais répondu."], r: ["ngt.pc"] },
+          { q: "J'ai invité quelqu'un. (personne)", a: ["Je n'ai invité personne."], r: ["ngt.pc"] },
+          { q: "Tu as compris quelque chose ? (rien)", a: ["Tu n'as rien compris ?"], r: ["ngt.pc"] },
+          { q: "On a rencontré quelqu'un. (personne)", a: ["On n'a rencontré personne."], r: ["ngt.pc"] },
+          { q: "Ils ont dit quelque chose. (rien)", a: ["Ils n'ont rien dit."], r: ["ngt.pc"] },
+          { q: "J'ai mangé du fromage français. (jamais)", a: ["Je n'ai jamais mangé de fromage français."], r: ["ngt.pc", "ngt.words"] },
+        ] },
+        // ── seulement → ne … que ──
+        { id: "fx.ngt.4", t: "transform", title: "Solo: ne … que", how: "Di lo mismo sin **seulement**: usa **ne … que**.", d: ["pas", "de"], items: [
+          { q: "J'ai seulement dix euros.", a: ["Je n'ai que dix euros."], r: ["ngt.que"] },
+          { q: "Il boit seulement de l'eau.", a: ["Il ne boit que de l'eau."], r: ["ngt.que"] },
+          { q: "Nous avons seulement une voiture.", a: ["Nous n'avons qu'une voiture."], r: ["ngt.que"] },
+          { q: "Elle travaille seulement le matin.", a: ["Elle ne travaille que le matin."], r: ["ngt.que"] },
+          { q: "Le billet coûte seulement vingt euros.", a: ["Le billet ne coûte que vingt euros."], r: ["ngt.que"] },
+          { q: "On a seulement cinq minutes.", a: ["On n'a que cinq minutes."], r: ["ngt.que"] },
+          { q: "Je mange seulement des légumes le soir.", a: ["Je ne mange que des légumes le soir."], r: ["ngt.que"] },
+          { q: "Il y a seulement deux chaises.", a: ["Il n'y a que deux chaises."], r: ["ngt.que"] },
+          { q: "Ils ont seulement un enfant.", a: ["Ils n'ont qu'un enfant."], r: ["ngt.que"] },
+        ] },
+        // ── correct the mistake ──
+        { id: "fx.ngt.5", t: "transform", title: "Corrige el error", how: "Escribe la oración bien.", place: false, fix: true, items: [
+          { q: "Je ne vois pas rien.", a: ["Je ne vois rien."], r: ["ngt.words"] },
+          { q: "Je n'ai personne vu.", a: ["Je n'ai vu personne."], r: ["ngt.pc"] },
+          { q: "Il ne mange pas jamais de viande.", a: ["Il ne mange jamais de viande."], r: ["ngt.words"] },
+          { q: "Personne ne vient pas.", a: ["Personne ne vient."], r: ["ngt.subj"] },
+          { q: "Elle n'a mangé rien.", a: ["Elle n'a rien mangé."], r: ["ngt.pc"] },
+          { q: "Je n'ai plus du pain.", a: ["Je n'ai plus de pain."], r: ["ngt.words"] },
+          { q: "Je ne connais pas personne ici.", a: ["Je ne connais personne ici."], r: ["ngt.words"] },
+          { q: "Il ne boit que d'eau.", a: ["Il ne boit que de l'eau."], r: ["ngt.que"] },
+          { q: "Rien n'est pas facile.", a: ["Rien n'est facile."], r: ["ngt.subj"] },
+        ] },
+        // ── 5.11: answer with Non ──
+        { id: "fn5.11", ex: "5.11", t: "answer", end: true, title: "Contesta con Non", how: "Contesta con una oración completa que empiece con Non y use la palabra entre paréntesis.", items: [
+          { q: "Tu fumes ? (jamais)", a: ["Non, je ne fume jamais."], r: ["ngt.words"] },
+          { q: "Tu vois quelque chose ? (rien)", a: ["Non, je ne vois rien."], r: ["ngt.words"] },
+          { q: "Il travaille encore ici ? (plus)", a: ["Non, il ne travaille plus ici.", "Non, il ne travaille plus.", "Non, il n'y travaille plus."], r: ["ngt.words"] },
+          { q: "Vous connaissez quelqu'un à Lyon ? (personne)", a: ["Non, je ne connais personne à Lyon.", "Non, nous ne connaissons personne à Lyon.", "Non, on ne connaît personne à Lyon.", "Non, je ne connais personne.", "Non, nous ne connaissons personne.", "Non, je n'y connais personne."], r: ["ngt.words"] },
+          { q: "Tu as mangé quelque chose ? (rien)", a: ["Non, je n'ai rien mangé."], r: ["ngt.pc"] },
+          { q: "Quelqu'un a téléphoné ? (personne)", a: ["Non, personne n'a téléphoné."], r: ["ngt.subj"] },
+          { q: "Tu as déjà vu ce film ? (jamais)", a: ["Non, je n'ai jamais vu ce film.", "Non, je ne l'ai jamais vu."], r: ["ngt.pc"] },
+          { q: "Il y a encore du pain ? (plus)", a: ["Non, il n'y a plus de pain.", "Non, il n'y en a plus."], r: ["ngt.words"] },
+          { q: "Tu as parlé à quelqu'un ? (personne)", a: ["Non, je n'ai parlé à personne."], r: ["ngt.pc"] },
+          { q: "Elle est déjà arrivée ? (pas encore)", a: ["Non, elle n'est pas encore arrivée."], r: ["ngt.pc"] },
+        ] },
+        // ── 5.12: production — from Spanish ──
+        { id: "fn5.12", ex: "5.12", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. **ne** siempre, **pas** nunca con jamais, rien, personne, plus.", items: [
+          { q: "Nunca fumo.", a: ["Je ne fume jamais."], r: ["ngt.words"] },
+          { q: "No veo nada.", a: ["Je ne vois rien."], r: ["ngt.words"] },
+          { q: "No conozco a nadie aquí.", a: ["Je ne connais personne ici.", "Ici, je ne connais personne."], r: ["ngt.words"] },
+          { q: "Ya no trabajo los sábados.", a: ["Je ne travaille plus le samedi.", "Je ne travaille plus les samedis."], r: ["ngt.words"] },
+          { q: "No comí nada.", a: ["Je n'ai rien mangé."], r: ["ngt.pc"] },
+          { q: "Nadie llamó.", a: ["Personne n'a téléphoné.", "Personne n'a appelé."], r: ["ngt.subj"] },
+          { q: "Solo tengo diez euros.", a: ["Je n'ai que dix euros.", "J'ai seulement dix euros.", "J'ai juste dix euros."], r: ["ngt.que"] },
+          { q: "Ya no hay leche.", a: ["Il n'y a plus de lait."], r: ["ngt.words"] },
+          { q: "No vimos a nadie.", a: ["Nous n'avons vu personne.", "On n'a vu personne."], r: ["ngt.pc"] },
+          { q: "Nada está listo.", a: ["Rien n'est prêt."], r: ["ngt.subj"] },
+        ] },
+        // ── 5.13: production — write your own ──
+        { id: "fn5.13", ex: "5.13", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "Dos cosas que nunca comes o tomas.", model: ["Je ne mange jamais de poisson et je ne bois jamais de bière."], check: ["ne … jamais, sin pas", "jamais de + nombre"], r: ["ngt.words"] },
+          { q: "Algo que hacías antes y que ya no haces.", model: ["Je ne fume plus."], check: ["ne … plus = ya no"], r: ["ngt.words"] },
+          { q: "Un domingo aburrido: no hiciste nada y no viste a nadie.", model: ["Dimanche, je n'ai rien fait et je n'ai vu personne."], check: ["rien antes del participio", "personne después"], r: ["ngt.pc"] },
+          { q: "Tu calle a las tres de la mañana: qué está cerrado, quién hay.", model: ["Rien n'est ouvert et personne ne marche dans la rue."], check: ["Personne ne… · Rien ne…, sin pas"], r: ["ngt.subj"] },
+          { q: "Tienes poco dinero y poco tiempo: di cuánto, con ne … que.", model: ["Je n'ai que vingt euros et je n'ai que dix minutes."], check: ["que justo antes de la cantidad"], r: ["ngt.que"] },
+          { q: "Un país o una ciudad donde nunca has estado.", model: ["Je ne suis jamais allé au Canada."], check: ["jamais entre suis y allé(e)"], r: ["ngt.pc"] },
+          { q: "Tu refri está casi vacío: qué ya no hay y qué es lo único que hay.", model: ["Il n'y a plus de lait et plus de fromage : il n'y a que deux œufs."], check: ["plus de + nombre", "ne … que + lo que sí hay"], r: ["ngt.words", "ngt.que"] },
+          { q: "Llegas a una ciudad nueva: a quién conoces y qué entiendes.", model: ["Je ne connais personne et je ne comprends rien."], check: ["ne … personne, ne … rien, sin pas"], r: ["ngt.words"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({ "5.9": "fn5.9", "5.10": "fn5.10", "5.11": "fn5.11", "5.12": "fn5.12", "5.13": "fn5.13" });

@@ -20,8 +20,8 @@ French app gets and why.
 |---|---|---|---|
 | Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | ~350 A1/A2 words, same topics (decks are parallel, prompts in Spanish) |
 | Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets (`verb-track-fr.js`, Spanish sheets) | **at par** — only polish |
-| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) | **the big gap**: Stages 1–3 and the bonus, Sessions 5–11 |
-| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 30 prompts, 12 themes (Session 4) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
+| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) and the first ten lessons of Stage 1 (Session 5: 14 sheets, 48 rules) | **the big gap**: the rest of Stages 1–3 and the bonus, Sessions 6–11 |
+| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 35 prompts, 12 themes (Sessions 4–5) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
 | 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
 | Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
 | Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
@@ -1143,6 +1143,74 @@ are still English in the French app, as before the course.)
 **For the next sessions.** `CONTENT-RECIPE.md` §1 has the answers most often
 missed. Still open: a native speaker has not read or heard Stage 0.
 
+### Session 5 — 22 Dec 2026 · Stage 1A: order, negation, pronouns, questions (`plan-fr/S05-stage1a.md`)
+
+**Branch.** `claude/clever-faraday-9sya26`, on `main` with Session 4 and its
+audit (`f4fe86e`; §10 had both). No §2 decision open: no question asked.
+Baseline first, on an untouched copy: all green but `sync.test-hub` and
+`-fr` (one check, at random: see Tests).
+
+**1 · The lessons.** 7 packs in `js/course/fr/` (`s1-order, s1-negation2,
+s1-responses, s1-passe, s1-objects, s1-yen, s1-quel`; the four object-pronoun
+lessons share one): **14 sheets, 48 rules, 104 drill sets, 917 items** (4 of the
+sets are tables made by the verb engine, on top).
+
+| Lesson | Sheets | Rules | Sets | Items |
+|---|---:|---:|---:|---:|
+| s1.order · Orden de la oración | 2 | 6 | 12 | 112 |
+| s1.neg2 · jamais, rien, personne, plus, que | 1 | 4 | 10 | 94 |
+| s1.resp · si, moi aussi, saludos | 1 | 4 | 8 | 76 |
+| s1.pc · Passé composé completo | (verb track) | (`gs:`) | 13 | 86 + tables |
+| s1.cod · le, la, l', les | 2 | 6 | 12 | 109 |
+| s1.coi · lui, leur · me, te, nous, vous | 2 | 7 | 11 | 99 |
+| s1.verbcod · ¿directo o con à? | 1 | 4 | 8 | 74 |
+| s1.codcoi · Contraste | 1 | 3 | 7 | 64 |
+| s1.yen · y y en | 2 | 7 | 11 | 98 |
+| s1.quel · qui, que, quoi, quel, lequel | 2 | 7 | 12 | 105 |
+
+- Written from Spanish outwards: *sí, voy → oui, j'**y** vais*; *tengo dos →
+  j'**en** ai deux*; *le ayudo → je **l'**aide* but *le contesto → je **lui**
+  réponds*; *le doy el libro a Ana* without the doubled pronoun; *quiero verlo*
+  has one place in French; *te extraño → tu me manques*.
+- **53 typical mistakes** in the validator, typed as a Spanish speaker would,
+  each named by its rule (*je souvent mange, je ne vois pas rien, je n'ai
+  personne vu, j'ai allé, je m'ai levé, je veux voir le, je leurs écris, j'aide
+  à Marie, oui, je vais, j'ai deux, qu'est-ce qui tu fais*…).
+- The course's Spanish: 816 new lines (1,913 of 1,913).
+- ✍️ 5 new A2 prompts (35 in all), each opening with its lesson: habits, never /
+  no longer, a present, the market, an interview.
+- No deck addition was needed: every word of the lessons is in the A1–B1 decks.
+- The inventory: 148 of 430 exercises covered (34.4 %).
+
+**2 · Reading.** One reader (Claude), three separate passes, **not three
+people**: French forms; naturalness and rules; right answers refused. About 25
+fixes: *bonsoir* «desde la tarde» → «desde las seis, más o menos» (the Mexican
+*tarde* starts at noon), a wrong option that literary French allows, *Qu'est-ce
+qu'il se passe ?* now accepted, eight mistakes that were refused without saying
+why now say it. All 1,820 accepted forms pass typed plainly (lower case, no
+final point, *est-ce que*); no wrong option and no «Corrige» prompt is accepted.
+
+**3 · Tests.** `check-all` before (untouched copy) and after: 94 / 96 → 95 / 96. The only
+red, before and after, is one check of `sync.test-hub` (*the deleted text is
+gone*), at random: it saves several texts in the same millisecond and expects
+their order, which a random id decides. It passes when run again; the test is
+older than this session and was left as it is. Every German check passes as in
+the baseline (`de.validate` 107,102, `de.t-unit` 945), and no shared or German
+app file changed. French: `fr.validate` 28,186 → 44,621, `fr.t-unit` 115 → 171
+(Stage 1A's other right answers and close wrong ones), `t-course` (each new
+set right and wrong, each new sheet at 360 px, a saved profile unchanged),
+`t-edge`. Pacing: `sim --on` and `--arrive --grow 1.3` pass, the course done by
+5 July; `--matrix` 41 / 54 (39 at Session 4). Sheet budget still 138 of 140.
+
+**Voice.** 1,480 clips (39,979 characters), none refused; 49,575 /
+49,575. December: 565,548 of the 900,000 guard.
+
+**Left for later.**
+- A native speaker has not read or heard these lessons.
+- *Personne a téléphoné* (without *ne*) is taken as spoken French, as at A1.
+- The participle's agreement with *la / les* before it is only announced here;
+  the rule is s4.ppacc's.
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
@@ -1173,6 +1241,9 @@ missed. Still open: a native speaker has not read or heard Stage 0.
   (`thread-ear`, about 216,000).
 - 22 Dec 2026 (Session 4 audit): 33 clips (907 characters); 48,095 / 48,095.
   **December 525,422 — about 374,000 left** for Session 5+.
+- 22 Dec 2026 (Session 5): 1,480 clips — the ten Stage 1A lessons (39,979
+  characters); 49,575 / 49,575. **December 565,548 — about 334,000 left** for
+  Session 6+. Still to record: `thread-ear` (about 216,000).
 
 ---
 
@@ -1310,3 +1381,9 @@ missed. Still open: a native speaker has not read or heard Stage 0.
 - 22 Dec 2026 (Session 4) — Inside a set where the three question forms are
   the point (f4.1–f4.3, f4.9) only the asked one is right; everywhere else all
   three are.
+- 22 Dec 2026 (Session 5) — The four object-pronoun lessons share one pack
+  (`s1-objects.js`): their sets keep separate rules and diagnoses.
+- 22 Dec 2026 (Session 5) — Set ids: *f5.9* and *f5.10* belong to the pilot, so
+  the inventory's 5.9–5.13 are `fn5.9` … `fn5.13`.
+- 22 Dec 2026 (Session 5) — *Jamais* waits for s1.neg2: s1.order drills only
+  *pas, pas encore* and the short adverbs in the passé composé.

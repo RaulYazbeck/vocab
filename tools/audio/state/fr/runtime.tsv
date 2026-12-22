@@ -1566,7 +1566,6 @@ s	_course:s0.poss	Hugo parle avec ses amis.
 s	_course:s0.poss	Il part cette semaine.
 s	_course:s0.poss	Ils arrivent avec leurs enfants.
 s	_course:s0.poss	Ils jouent avec leurs enfants.
-s	_course:s0.poss	Ils vendent leur maison.
 s	_course:s0.poss	J'adore ce livre.
 s	_course:s0.poss	J'aime bien cette ville.
 s	_course:s0.poss	J'aime cette rue.
@@ -2206,6 +2205,1411 @@ s	_course:s0.wq	Ça coûte combien? Dix euros.
 s	_course:s0.wq	Ça coûte combien? Vous avez quelles couleurs?
 s	_course:s0.wq	Ça fait combien?
 s	_course:s0.wq	Ça fait combien? Vingt euros.
+s	_course:s1.cod	Ce film ? Je veux le voir.
+s	_course:s1.cod	Ce film est très connu et je veux le voir.
+s	_course:s1.cod	Ce film? Je l'ai déjà vu.
+s	_course:s1.cod	Ce livre? Je l'ai lu deux fois.
+s	_course:s1.cod	Ce livre? Je le lis en ce moment.
+s	_course:s1.cod	Ce pantalon est joli: je le prends.
+s	_course:s1.cod	Cette chanson? Je la chante souvent.
+s	_course:s1.cod	Elle a lu ton message.
+s	_course:s1.cod	Elle a vu ce film?
+s	_course:s1.cod	Elle aime ses enfants? Oui, elle les adore.
+s	_course:s1.cod	Elle attend le train.
+s	_course:s1.cod	Elle l'a lu.
+s	_course:s1.cod	Elle l'aime.
+s	_course:s1.cod	Elle l'attend.
+s	_course:s1.cod	Elle ne l'aime pas.
+s	_course:s1.cod	Elle ne le trouve pas.
+s	_course:s1.cod	Elle va inviter Paul.
+s	_course:s1.cod	Elle va l'inviter.
+s	_course:s1.cod	Il cherche ses lunettes.
+s	_course:s1.cod	Il les cherche.
+s	_course:s1.cod	Il les mange.
+s	_course:s1.cod	Il lit le journal? Oui, il le lit le matin.
+s	_course:s1.cod	Il ne l'a pas lu.
+s	_course:s1.cod	Il ne les mange pas.
+s	_course:s1.cod	Il ne peut pas les trouver.
+s	_course:s1.cod	Il ne peut pas trouver ses clés.
+s	_course:s1.cod	Ils la vendent.
+s	_course:s1.cod	Ils le savent.
+s	_course:s1.cod	Ils n'ont pas payé le loyer.
+s	_course:s1.cod	Ils ne l'ont pas payé.
+s	_course:s1.cod	Ils ne le savent pas.
+s	_course:s1.cod	Ils vendent leur maison.
+s	_course:s1.cod	J'ai envie de le voir.
+s	_course:s1.cod	J'ai rencontré Paul à Lyon.
+s	_course:s1.cod	J'ai un vélo, mais je ne le prends pas.
+s	_course:s1.cod	J'ai vu ce film.
+s	_course:s1.cod	J'aime ce pull : je le prends.
+s	_course:s1.cod	J'écoute cette chanson.
+s	_course:s1.cod	Je cherche mes clés et je ne les trouve pas. Tu les vois?
+s	_course:s1.cod	Je dois finir mes devoirs.
+s	_course:s1.cod	Je dois les finir.
+s	_course:s1.cod	Je l'ai rencontré à Lyon.
+s	_course:s1.cod	Je l'ai vu hier.
+s	_course:s1.cod	Je l'ai vu.
+s	_course:s1.cod	Je l'écoute.
+s	_course:s1.cod	Je la connais bien.
+s	_course:s1.cod	Je la regarde.
+s	_course:s1.cod	Je la trouve.
+s	_course:s1.cod	Je le paie.
+s	_course:s1.cod	Je le paye.
+s	_course:s1.cod	Je le vois.
+s	_course:s1.cod	Je les vois.
+s	_course:s1.cod	Je n'ai pas compris ce mot.
+s	_course:s1.cod	Je ne l'ai pas compris.
+s	_course:s1.cod	Je ne l'ai pas lu.
+s	_course:s1.cod	Je ne la trouve pas.
+s	_course:s1.cod	Je ne le connais pas.
+s	_course:s1.cod	Je ne le vois pas.
+s	_course:s1.cod	Je ne les comprends pas.
+s	_course:s1.cod	Je ne peux pas l'aider aujourd'hui.
+s	_course:s1.cod	Je ne veux pas la vendre.
+s	_course:s1.cod	Je ne veux pas vendre ma voiture.
+s	_course:s1.cod	Je paie le café.
+s	_course:s1.cod	Je regarde la télé.
+s	_course:s1.cod	Je vais les inviter.
+s	_course:s1.cod	Je veux la voir.
+s	_course:s1.cod	Je veux le voir.
+s	_course:s1.cod	Je veux voir ce film.
+s	_course:s1.cod	Je viens de le lire.
+s	_course:s1.cod	Je viens de lire ton message.
+s	_course:s1.cod	Je voudrais le voir.
+s	_course:s1.cod	La radio? Je l'écoute le matin.
+s	_course:s1.cod	La voiture? Paul la vend.
+s	_course:s1.cod	Le bus arrive ? On l'attend.
+s	_course:s1.cod	Le bus? Je ne le prends jamais.
+s	_course:s1.cod	Le café? J'adore ça.
+s	_course:s1.cod	Le café? J'aime beaucoup ça.
+s	_course:s1.cod	Le café? J'aime beaucoup.
+s	_course:s1.cod	Le café? Oui, j'aime ça.
+s	_course:s1.cod	Le chocolat? J'adore ça. Le sport? J'aime ça. Le ménage? Je n'aime pas ça.
+s	_course:s1.cod	Le lait? Je le bois froid.
+s	_course:s1.cod	Le ménage? Il déteste ça.
+s	_course:s1.cod	Le poisson? Je n'aime pas ça.
+s	_course:s1.cod	Les légumes? Nous les achetons au marché.
+s	_course:s1.cod	Les voisins? On les voit souvent.
+s	_course:s1.cod	Ma mère? Je la vois souvent et je l'appelle le dimanche.
+s	_course:s1.cod	Marie? Je l'attends.
+s	_course:s1.cod	Mes clefs? Je les cherche.
+s	_course:s1.cod	Mes clés ? Je ne les trouve pas.
+s	_course:s1.cod	Mes clés? Je les cherche.
+s	_course:s1.cod	Mes clés? Je suis en train de les chercher.
+s	_course:s1.cod	Mes lunettes? Je ne les trouve pas.
+s	_course:s1.cod	Mes voisins? Je vais les inviter. Mon chef? Je ne vais pas l'inviter.
+s	_course:s1.cod	Mon téléphone? Je le prends le matin et je le mets sur la table le soir.
+s	_course:s1.cod	Non, elle ne l'a pas vu.
+s	_course:s1.cod	Non, je ne la comprends pas.
+s	_course:s1.cod	Non, je ne le prends pas.
+s	_course:s1.cod	Non, nous ne la comprenons pas.
+s	_course:s1.cod	Non, on ne la comprend pas.
+s	_course:s1.cod	Nous allons les visiter.
+s	_course:s1.cod	Nous allons visiter les musées.
+s	_course:s1.cod	Nous avons pris le train.
+s	_course:s1.cod	Nous l'avons pris.
+s	_course:s1.cod	Nous la connaissons bien.
+s	_course:s1.cod	Nous le prenons.
+s	_course:s1.cod	Nous les connaissons.
+s	_course:s1.cod	Nous ne les connaissons pas.
+s	_course:s1.cod	On a mangé le gâteau.
+s	_course:s1.cod	On invite les voisins.
+s	_course:s1.cod	On l'a mangé.
+s	_course:s1.cod	On l'attend.
+s	_course:s1.cod	On les invite.
+s	_course:s1.cod	On ne l'attend pas.
+s	_course:s1.cod	On va acheter cette table.
+s	_course:s1.cod	On va l'acheter.
+s	_course:s1.cod	Oui, j'aime bien ça.
+s	_course:s1.cod	Oui, je l'ai lu.
+s	_course:s1.cod	Oui, je la connais.
+s	_course:s1.cod	Oui, je les invite.
+s	_course:s1.cod	Oui, je les regarde.
+s	_course:s1.cod	Oui, je vais l'acheter.
+s	_course:s1.cod	Oui, je veux bien les voir.
+s	_course:s1.cod	Oui, je veux les voir.
+s	_course:s1.cod	Oui, nous les invitons.
+s	_course:s1.cod	Oui, on les invite.
+s	_course:s1.cod	Où est Marie? Tout le monde l'attend.
+s	_course:s1.cod	Où est la carte? Je la cherche.
+s	_course:s1.cod	Tes chaussures? Tu les mets dans l'armoire.
+s	_course:s1.cod	Ton frère? Je ne le connais pas.
+s	_course:s1.cod	Ton message ? Je l'ai lu.
+s	_course:s1.cod	Ton message? Je ne l'ai pas lu.
+s	_course:s1.cod	Tu aimes la bière ? — Non, je n'aime pas ça.
+s	_course:s1.cod	Tu aimes le café? Oui, j'aime ça.
+s	_course:s1.cod	Tu aimes le chocolat?
+s	_course:s1.cod	Tu as fini ton travail?
+s	_course:s1.cod	Tu attends le bus? Oui, je l'attends.
+s	_course:s1.cod	Tu cherches la clé? Oui, je la cherche.
+s	_course:s1.cod	Tu connais Marie ? — Oui, je la connais bien.
+s	_course:s1.cod	Tu connais Marie?
+s	_course:s1.cod	Tu connais Paul? Oui, je le connais.
+s	_course:s1.cod	Tu connais mes parents?
+s	_course:s1.cod	Tu connais mon frère? Oui, je le connais.
+s	_course:s1.cod	Tu fermes la fenêtre? Oui, je la ferme.
+s	_course:s1.cod	Tu l'as fini?
+s	_course:s1.cod	Tu la comprends?
+s	_course:s1.cod	Tu les connais?
+s	_course:s1.cod	Tu mets le lait dans le frigo? Oui, je le mets dans le frigo.
+s	_course:s1.cod	Tu ne la comprends pas?
+s	_course:s1.cod	Tu peux fermer la porte?
+s	_course:s1.cod	Tu peux l'aider?
+s	_course:s1.cod	Tu peux la fermer?
+s	_course:s1.cod	Tu peux les prendre.
+s	_course:s1.cod	Tu prends le bus?
+s	_course:s1.cod	Tu regardes les infos?
+s	_course:s1.cod	Tu vas acheter ce pull?
+s	_course:s1.cod	Tu veux voir mes photos?
+s	_course:s1.cod	Tu vois la mer? Oui, je la vois!
+s	_course:s1.cod	Vous aimez danser? J'adore ça!
+s	_course:s1.cod	Vous comprenez cette phrase?
+s	_course:s1.cod	Vous comprenez la question?
+s	_course:s1.cod	Vous invitez Marie? Oui, nous l'invitons.
+s	_course:s1.cod	Vous invitez les voisins?
+s	_course:s1.cod	Vous la comprenez?
+s	_course:s1.cod	Vous pouvez la répéter?
+s	_course:s1.cod	Vous pouvez répéter la question?
+s	_course:s1.cod	Vous prenez les billets? Oui, on les prend.
+s	_course:s1.codcoi	C'est un livre. Je le donne à ma sœur. Je lui achète aussi des fleurs.
+s	_course:s1.codcoi	Ces chaussures? Je les donne à mon frère.
+s	_course:s1.codcoi	Cette lettre? Je l'envoie à ma tante.
+s	_course:s1.codcoi	Elle les montre à ses amis.
+s	_course:s1.codcoi	Elle leur montre la maison.
+s	_course:s1.codcoi	Elle montre la maison à ses amis.
+s	_course:s1.codcoi	Elle montre ses photos à ses amis.
+s	_course:s1.codcoi	Il va aider ses voisins.
+s	_course:s1.codcoi	Il va les aider.
+s	_course:s1.codcoi	Il va leur répondre.
+s	_course:s1.codcoi	Il va répondre à ses voisins.
+s	_course:s1.codcoi	J'ai parlé à Paul.
+s	_course:s1.codcoi	J'ai vu Paul.
+s	_course:s1.codcoi	Je donne la clé à Paul.
+s	_course:s1.codcoi	Je donne le livre à Paul.
+s	_course:s1.codcoi	Je l'aide avec ses sacs et je lui dis bonjour tous les matins.
+s	_course:s1.codcoi	Je l'aide.
+s	_course:s1.codcoi	Je l'appelle demain.
+s	_course:s1.codcoi	Je l'attends devant la gare.
+s	_course:s1.codcoi	Je l'attends ici.
+s	_course:s1.codcoi	Je l'attends à l'entrée.
+s	_course:s1.codcoi	Je l'envoie à ma chef et je lui téléphone après.
+s	_course:s1.codcoi	Je la donne à Paul.
+s	_course:s1.codcoi	Je la remercie.
+s	_course:s1.codcoi	Je le vois demain.
+s	_course:s1.codcoi	Je le vois le week-end, je lui écris tous les jours et je l'aide avec son anglais.
+s	_course:s1.codcoi	Je les aide, je leur téléphone et je les invite au restaurant.
+s	_course:s1.codcoi	Je les attends à la gare et je leur montre le centre-ville.
+s	_course:s1.codcoi	Je leur ai parlé.
+s	_course:s1.codcoi	Je leur dis la vérité.
+s	_course:s1.codcoi	Je lui dis la vérité.
+s	_course:s1.codcoi	Je lui donne la clef.
+s	_course:s1.codcoi	Je lui donne la clé.
+s	_course:s1.codcoi	Je lui donne le livre.
+s	_course:s1.codcoi	Je lui parle chaque jour.
+s	_course:s1.codcoi	Je lui parle tous les jours.
+s	_course:s1.codcoi	Je lui réponds demain.
+s	_course:s1.codcoi	Je lui réponds.
+s	_course:s1.codcoi	Je ne lui parle pas et je ne l'invite pas.
+s	_course:s1.codcoi	Je vais le voir demain.
+s	_course:s1.codcoi	La clé? Je la donne à Paul.
+s	_course:s1.codcoi	La directrice? On la cherche.
+s	_course:s1.codcoi	La directrice? On lui demande un rendez-vous.
+s	_course:s1.codcoi	La lettre? Je l'envoie à Paul.
+s	_course:s1.codcoi	La voisine? On la voit souvent au marché.
+s	_course:s1.codcoi	Le cadeau lui plaît.
+s	_course:s1.codcoi	Le chien a faim: tu lui donnes à manger?
+s	_course:s1.codcoi	Les clients? Je leur réponds ce matin.
+s	_course:s1.codcoi	Les photos? Je les montre à Marie.
+s	_course:s1.codcoi	Ma tante est malade: je lui envoie une lettre.
+s	_course:s1.codcoi	Mes amis arrivent: je les invite à dîner.
+s	_course:s1.codcoi	Mes amis arrivent: je leur montre la ville.
+s	_course:s1.codcoi	Mes amis? Je les invite samedi.
+s	_course:s1.codcoi	Mes amis? Je les invite.
+s	_course:s1.codcoi	Mes copains? Je les invite samedi.
+s	_course:s1.codcoi	Mes grands-parents? Je les aide.
+s	_course:s1.codcoi	Mes grands-parents? Je leur téléphone.
+s	_course:s1.codcoi	Mes parents? Je leur téléphone.
+s	_course:s1.codcoi	Mes sœurs? Je leur ressemble beaucoup.
+s	_course:s1.codcoi	Mes voisins ? Je les aide et ils m'invitent.
+s	_course:s1.codcoi	Mes voisins ? Je leur parle tous les jours.
+s	_course:s1.codcoi	Mon chat? Je l'adore, je lui donne du poisson et je le regarde dormir.
+s	_course:s1.codcoi	Mon frère? Je le vois demain.
+s	_course:s1.codcoi	Mon frère? Je lui parle demain.
+s	_course:s1.codcoi	Nous attendons Marie.
+s	_course:s1.codcoi	Nous l'attendons.
+s	_course:s1.codcoi	Nous lui écrivons.
+s	_course:s1.codcoi	Nous écrivons à Marie.
+s	_course:s1.codcoi	On les aide.
+s	_course:s1.codcoi	Paul attend : je lui envoie la lettre.
+s	_course:s1.codcoi	Paul est en retard: je l'attends.
+s	_course:s1.codcoi	Paul est en retard: je lui téléphone.
+s	_course:s1.codcoi	Tes enfants? Tu les regardes jouer.
+s	_course:s1.codcoi	Tes enfants? Tu leur dis la vérité.
+s	_course:s1.codcoi	Voilà la lettre : je l'envoie à Paul.
+s	_course:s1.coi	Bonjour, monsieur. Je peux vous aider?
+s	_course:s1.coi	C'est l'anniversaire de ma sœur: je lui achète un livre.
+s	_course:s1.coi	Demain, je vais lui dire que je suis malade.
+s	_course:s1.coi	Elle a écrit à ses parents.
+s	_course:s1.coi	Elle leur a écrit.
+s	_course:s1.coi	Elle leur écrit.
+s	_course:s1.coi	Elle m'a écrit.
+s	_course:s1.coi	Elle m'attend devant la gare.
+s	_course:s1.coi	Elle ne lui parle pas.
+s	_course:s1.coi	Elle ne parle pas à son frère.
+s	_course:s1.coi	Elle téléphone à ses parents?
+s	_course:s1.coi	Elle écrit à ses amis.
+s	_course:s1.coi	Elles aiment leurs enfants.
+s	_course:s1.coi	Elles nous invitent samedi.
+s	_course:s1.coi	Est-ce que je peux vous poser une question?
+s	_course:s1.coi	Hier, j'ai parlé à ma mère et je lui ai raconté mon week-end.
+s	_course:s1.coi	Il a donné la clé aux voisins.
+s	_course:s1.coi	Il donne un cadeau à Chloé.
+s	_course:s1.coi	Il donne un cadeau à Marie.
+s	_course:s1.coi	Il leur a donné la clé.
+s	_course:s1.coi	Il lui donne un cadeau.
+s	_course:s1.coi	Il lui donne un livre.
+s	_course:s1.coi	Il m'a écrit.
+s	_course:s1.coi	Il m'écrit tous les jours, mais je ne lui réponds pas toujours.
+s	_course:s1.coi	Il me parle en français.
+s	_course:s1.coi	Il nous a parlé.
+s	_course:s1.coi	Il t'a téléphoné?
+s	_course:s1.coi	Ils cherchent leurs clés.
+s	_course:s1.coi	Ils invitent leurs amis.
+s	_course:s1.coi	Ils nous invitent samedi.
+s	_course:s1.coi	J'achète un gâteau aux enfants.
+s	_course:s1.coi	J'ai parlé à la directrice.
+s	_course:s1.coi	J'aimerais te parler.
+s	_course:s1.coi	J'écris à mes parents.
+s	_course:s1.coi	Je donne le livre à Marie.
+s	_course:s1.coi	Je donne les clés à ma sœur.
+s	_course:s1.coi	Je leur ai montré la photo.
+s	_course:s1.coi	Je leur montre la photo.
+s	_course:s1.coi	Je leur téléphone le dimanche et je leur envoie des photos.
+s	_course:s1.coi	Je leur écris souvent.
+s	_course:s1.coi	Je leur écris une lettre.
+s	_course:s1.coi	Je leur écris.
+s	_course:s1.coi	Je lui achète des fleurs et je lui dis bon anniversaire.
+s	_course:s1.coi	Je lui ai parlé hier.
+s	_course:s1.coi	Je lui ai parlé.
+s	_course:s1.coi	Je lui ai répondu.
+s	_course:s1.coi	Je lui parle en français.
+s	_course:s1.coi	Je lui parle français.
+s	_course:s1.coi	Je lui parle.
+s	_course:s1.coi	Je montre la photo aux enfants.
+s	_course:s1.coi	Je n'ai pas répondu à Marie.
+s	_course:s1.coi	Je n'écris pas à mes cousins.
+s	_course:s1.coi	Je ne leur réponds pas.
+s	_course:s1.coi	Je ne leur écris pas.
+s	_course:s1.coi	Je ne lui ai pas répondu.
+s	_course:s1.coi	Je ne lui parle pas.
+s	_course:s1.coi	Je ne lui réponds pas.
+s	_course:s1.coi	Je ne veux pas lui parler.
+s	_course:s1.coi	Je ne veux pas parler à mon chef.
+s	_course:s1.coi	Je parle à Paul.
+s	_course:s1.coi	Je parle à ma mère.
+s	_course:s1.coi	Je peux vous aider, monsieur?
+s	_course:s1.coi	Je peux vous poser une question ?
+s	_course:s1.coi	Je peux vous poser une question, madame?
+s	_course:s1.coi	Je peux vous poser une question?
+s	_course:s1.coi	Je t'écris demain.
+s	_course:s1.coi	Je te donne mon numéro?
+s	_course:s1.coi	Je téléphone à ma mère : je lui téléphone le dimanche.
+s	_course:s1.coi	Je téléphone à mon frère et je lui explique mon problème.
+s	_course:s1.coi	Je vais lui parler.
+s	_course:s1.coi	Je vais lui téléphoner.
+s	_course:s1.coi	Je vais téléphoner à Paul.
+s	_course:s1.coi	Je vais vous expliquer le problème.
+s	_course:s1.coi	Je veux lui parler.
+s	_course:s1.coi	Je veux te parler.
+s	_course:s1.coi	Je voudrais te parler.
+s	_course:s1.coi	La voisine est gentille: je lui dis bonjour.
+s	_course:s1.coi	Le professeur parle aux élèves: il leur explique l'exercice.
+s	_course:s1.coi	Les enfants ont faim: je leur donne une pomme.
+s	_course:s1.coi	Les élèves ont fini leurs devoirs.
+s	_course:s1.coi	Marie? Je lui téléphone demain.
+s	_course:s1.coi	Mes grands-parents ? Je leur écris souvent.
+s	_course:s1.coi	Mes parents nous téléphonent le dimanche.
+s	_course:s1.coi	Mes voisins? Je leur dis bonjour le matin.
+s	_course:s1.coi	Mon amie Chloé m'aide: elle m'explique les mots difficiles.
+s	_course:s1.coi	Mon frère m'a écrit.
+s	_course:s1.coi	Non, je ne leur ai pas encore parlé.
+s	_course:s1.coi	Non, je ne leur ai pas parlé.
+s	_course:s1.coi	Non, je ne lui écris pas.
+s	_course:s1.coi	Nous avons montré la maison à nos amis.
+s	_course:s1.coi	Nous leur avons montré la maison.
+s	_course:s1.coi	Nous leur téléphonons.
+s	_course:s1.coi	Nous leur écrivons.
+s	_course:s1.coi	Nous téléphonons à nos parents.
+s	_course:s1.coi	On dit bonjour à la voisine.
+s	_course:s1.coi	On leur parle en français.
+s	_course:s1.coi	On lui a téléphoné.
+s	_course:s1.coi	On lui dit bonjour.
+s	_course:s1.coi	On nous invite samedi.
+s	_course:s1.coi	On veut acheter un cadeau à Chloé.
+s	_course:s1.coi	On veut lui acheter un cadeau.
+s	_course:s1.coi	Oui, elle leur téléphone.
+s	_course:s1.coi	Oui, il m'a téléphoné.
+s	_course:s1.coi	Oui, je leur parle.
+s	_course:s1.coi	Oui, je lui ressemble.
+s	_course:s1.coi	Oui, je peux t'aider.
+s	_course:s1.coi	Oui, je peux vous aider.
+s	_course:s1.coi	Oui, je te comprends.
+s	_course:s1.coi	Oui, je vais lui répondre.
+s	_course:s1.coi	Oui, je vous comprends.
+s	_course:s1.coi	Oui, nous allons lui répondre.
+s	_course:s1.coi	Oui, on va lui répondre.
+s	_course:s1.coi	Paul est malade: je lui téléphone ce soir.
+s	_course:s1.coi	Paul nous invite samedi.
+s	_course:s1.coi	Paul? Je lui parle souvent.
+s	_course:s1.coi	Puis-je vous poser une question?
+s	_course:s1.coi	Ses amis sont au Mexique: elle leur envoie des photos.
+s	_course:s1.coi	Tu as parlé aux enfants?
+s	_course:s1.coi	Tu envoies un message à Paul?
+s	_course:s1.coi	Tu leur donnes ton adresse?
+s	_course:s1.coi	Tu lui envoies un message?
+s	_course:s1.coi	Tu lui réponds?
+s	_course:s1.coi	Tu m'entends ? — Oui, je t'entends bien.
+s	_course:s1.coi	Tu m'entends?
+s	_course:s1.coi	Tu m'écoutes?
+s	_course:s1.coi	Tu m'écoutes? Oui, je t'écoute.
+s	_course:s1.coi	Tu me comprends?
+s	_course:s1.coi	Tu me vois?
+s	_course:s1.coi	Tu parles à Marie? Oui, je lui parle.
+s	_course:s1.coi	Tu parles à tes voisins?
+s	_course:s1.coi	Tu peux leur répondre?
+s	_course:s1.coi	Tu peux m'aider?
+s	_course:s1.coi	Tu peux répondre aux clients?
+s	_course:s1.coi	Tu ressembles à ta mère?
+s	_course:s1.coi	Tu ressembles à ton père? Oui, je lui ressemble beaucoup.
+s	_course:s1.coi	Tu réponds au professeur?
+s	_course:s1.coi	Tu écris à ta sœur?
+s	_course:s1.coi	Tu écris à tes parents? Oui, je leur écris.
+s	_course:s1.coi	Vous allez répondre au directeur?
+s	_course:s1.coi	Vous m'entendez?
+s	_course:s1.coi	Vous me comprenez? Oui, je vous comprends, madame.
+s	_course:s1.coi	Vous répondez aux clients? Oui, on leur répond.
+s	_course:s1.neg2	Aujourd'hui, rien ne marche.
+s	_course:s1.neg2	Dimanche, je n'ai rien fait et je n'ai vu personne.
+s	_course:s1.neg2	Elle comprend tout.
+s	_course:s1.neg2	Elle est allée à Paris.
+s	_course:s1.neg2	Elle est déjà arrivée?
+s	_course:s1.neg2	Elle invite quelqu'un.
+s	_course:s1.neg2	Elle n'a rien mangé.
+s	_course:s1.neg2	Elle n'est jamais allée à Paris.
+s	_course:s1.neg2	Elle n'invite personne.
+s	_course:s1.neg2	Elle ne boit jamais de café.
+s	_course:s1.neg2	Elle ne comprend rien.
+s	_course:s1.neg2	Elle ne mange jamais de viande.
+s	_course:s1.neg2	Elle ne travaille que le matin.
+s	_course:s1.neg2	Elle travaille seulement le matin.
+s	_course:s1.neg2	Hier, personne n'est venu à la fête.
+s	_course:s1.neg2	Ici, je ne connais personne.
+s	_course:s1.neg2	Il a répondu.
+s	_course:s1.neg2	Il boit seulement de l'eau.
+s	_course:s1.neg2	Il fait nuit: je ne vois rien.
+s	_course:s1.neg2	Il n'a jamais répondu.
+s	_course:s1.neg2	Il n'habite plus ici.
+s	_course:s1.neg2	Il n'y a plus de lait et plus de fromage: il n'y a que deux œufs.
+s	_course:s1.neg2	Il n'y a que deux chaises.
+s	_course:s1.neg2	Il ne boit que de l'eau.
+s	_course:s1.neg2	Il ne mange jamais de viande.
+s	_course:s1.neg2	Il ne travaille plus ici.
+s	_course:s1.neg2	Il ne travaille plus: il est retraité.
+s	_course:s1.neg2	Il travaille encore ici?
+s	_course:s1.neg2	Il travaille ici.
+s	_course:s1.neg2	Il y a seulement deux chaises.
+s	_course:s1.neg2	Ils n'habitent plus à Paris.
+s	_course:s1.neg2	Ils n'ont qu'un enfant.
+s	_course:s1.neg2	Ils n'ont rien dit.
+s	_course:s1.neg2	Ils ont dit quelque chose.
+s	_course:s1.neg2	Ils ont seulement un enfant.
+s	_course:s1.neg2	J'ai du pain.
+s	_course:s1.neg2	J'ai invité quelqu'un.
+s	_course:s1.neg2	J'ai juste dix euros.
+s	_course:s1.neg2	J'ai mangé du fromage français.
+s	_course:s1.neg2	J'ai mangé quelque chose.
+s	_course:s1.neg2	J'ai seulement dix euros.
+s	_course:s1.neg2	J'ai vu quelqu'un.
+s	_course:s1.neg2	Je mange seulement des légumes le soir.
+s	_course:s1.neg2	Je n'ai invité personne.
+s	_course:s1.neg2	Je n'ai jamais mangé de fromage français.
+s	_course:s1.neg2	Je n'ai plus de pain.
+s	_course:s1.neg2	Je n'ai que dix euros.
+s	_course:s1.neg2	Je n'ai que vingt euros et je n'ai que dix minutes.
+s	_course:s1.neg2	Je n'ai rien acheté.
+s	_course:s1.neg2	Je n'ai rien mangé.
+s	_course:s1.neg2	Je n'ai vu personne.
+s	_course:s1.neg2	Je ne bois jamais de café le soir.
+s	_course:s1.neg2	Je ne connais personne et je ne comprends rien.
+s	_course:s1.neg2	Je ne connais personne ici.
+s	_course:s1.neg2	Je ne fume jamais.
+s	_course:s1.neg2	Je ne mange jamais de poisson et je ne bois jamais de bière.
+s	_course:s1.neg2	Je ne mange jamais de viande.
+s	_course:s1.neg2	Je ne mange que des légumes le soir.
+s	_course:s1.neg2	Je ne suis jamais allé au Canada.
+s	_course:s1.neg2	Je ne travaille plus le samedi.
+s	_course:s1.neg2	Je ne travaille plus les samedis.
+s	_course:s1.neg2	Le billet coûte seulement vingt euros.
+s	_course:s1.neg2	Le billet ne coûte que vingt euros.
+s	_course:s1.neg2	Le dimanche, on ne voit personne dans la rue.
+s	_course:s1.neg2	Mon fils ne mange jamais de légumes.
+s	_course:s1.neg2	Non, elle n'est pas encore arrivée.
+s	_course:s1.neg2	Non, il n'y travaille plus.
+s	_course:s1.neg2	Non, il ne travaille plus ici.
+s	_course:s1.neg2	Non, il ne travaille plus.
+s	_course:s1.neg2	Non, je n'ai jamais vu ce film.
+s	_course:s1.neg2	Non, je n'ai parlé à personne.
+s	_course:s1.neg2	Non, je n'ai rien mangé.
+s	_course:s1.neg2	Non, je n'y connais personne.
+s	_course:s1.neg2	Non, je ne connais personne à Lyon.
+s	_course:s1.neg2	Non, je ne connais personne.
+s	_course:s1.neg2	Non, je ne fume jamais.
+s	_course:s1.neg2	Non, je ne l'ai jamais vu.
+s	_course:s1.neg2	Non, je ne vois rien.
+s	_course:s1.neg2	Non, nous ne connaissons personne à Lyon.
+s	_course:s1.neg2	Non, nous ne connaissons personne.
+s	_course:s1.neg2	Non, on ne connaît personne à Lyon.
+s	_course:s1.neg2	Non, personne n'a téléphoné.
+s	_course:s1.neg2	Nous avons acheté quelque chose.
+s	_course:s1.neg2	Nous avons seulement une voiture.
+s	_course:s1.neg2	Nous connaissons quelqu'un ici.
+s	_course:s1.neg2	Nous n'avons plus d'argent.
+s	_course:s1.neg2	Nous n'avons qu'une voiture.
+s	_course:s1.neg2	Nous n'avons rien acheté.
+s	_course:s1.neg2	Nous n'avons vu personne.
+s	_course:s1.neg2	Nous ne connaissons personne ici.
+s	_course:s1.neg2	On a rencontré quelqu'un.
+s	_course:s1.neg2	On a seulement cinq minutes.
+s	_course:s1.neg2	On n'a que cinq minutes.
+s	_course:s1.neg2	On n'a rencontré personne.
+s	_course:s1.neg2	On n'a vu personne.
+s	_course:s1.neg2	On n'est jamais allés à Paris.
+s	_course:s1.neg2	On ne travaille que le matin.
+s	_course:s1.neg2	On ne voit rien.
+s	_course:s1.neg2	On voit quelque chose.
+s	_course:s1.neg2	Personne n'a appelé.
+s	_course:s1.neg2	Personne n'a téléphoné.
+s	_course:s1.neg2	Personne n'aime les examens.
+s	_course:s1.neg2	Personne ne comprend ce texte.
+s	_course:s1.neg2	Personne ne répond.
+s	_course:s1.neg2	Personne ne vient ce soir.
+s	_course:s1.neg2	Personne ne vient.
+s	_course:s1.neg2	Quelqu'un a téléphoné?
+s	_course:s1.neg2	Rien n'est facile.
+s	_course:s1.neg2	Rien n'est gratuit.
+s	_course:s1.neg2	Rien n'est ouvert et personne ne marche dans la rue.
+s	_course:s1.neg2	Rien n'est ouvert le dimanche.
+s	_course:s1.neg2	Rien n'est prêt.
+s	_course:s1.neg2	Rien ne marche dans cet appartement.
+s	_course:s1.neg2	Tu as compris quelque chose?
+s	_course:s1.neg2	Tu as déjà vu ce film?
+s	_course:s1.neg2	Tu as mangé quelque chose?
+s	_course:s1.neg2	Tu as parlé à quelqu'un?
+s	_course:s1.neg2	Tu fais du sport?
+s	_course:s1.neg2	Tu fumes?
+s	_course:s1.neg2	Tu n'as rien compris?
+s	_course:s1.neg2	Tu ne dis rien?
+s	_course:s1.neg2	Tu ne fais jamais de sport?
+s	_course:s1.neg2	Tu vois quelque chose?
+s	_course:s1.neg2	Vous connaissez quelqu'un à Lyon?
+s	_course:s1.order	C'est un bon film français.
+s	_course:s1.order	C'est un bon film mexicain.
+s	_course:s1.order	C'est un film intéressant.
+s	_course:s1.order	C'est un film.
+s	_course:s1.order	C'est une femme.
+s	_course:s1.order	C'est une jeune femme intelligente.
+s	_course:s1.order	Ce soir, je reste à la maison. Demain, je travaille. Samedi, on va au marché.
+s	_course:s1.order	Ce soir, on mange au restaurant.
+s	_course:s1.order	Ce soir, on mange à la maison.
+s	_course:s1.order	Demain, je travaille chez moi.
+s	_course:s1.order	Demain, je travaille à la maison.
+s	_course:s1.order	Demain, je travaille.
+s	_course:s1.order	Demain, je vais travailler chez moi.
+s	_course:s1.order	Demain, je vais travailler à la maison.
+s	_course:s1.order	Demain, nous allons à la plage.
+s	_course:s1.order	Elle a déjà mangé.
+s	_course:s1.order	Elle a mangé.
+s	_course:s1.order	Elle a parlé lentement.
+s	_course:s1.order	Elle a un chat.
+s	_course:s1.order	Elle a un vieux chat noir.
+s	_course:s1.order	Elle a une petite voiture blanche.
+s	_course:s1.order	Elle achète une jolie robe bleue.
+s	_course:s1.order	Elle achète une robe.
+s	_course:s1.order	Elle arrive en retard.
+s	_course:s1.order	Elle arrive toujours en retard.
+s	_course:s1.order	Elle court souvent au parc le dimanche.
+s	_course:s1.order	Elle court souvent le dimanche au parc.
+s	_course:s1.order	Elle danse le samedi souvent.
+s	_course:s1.order	Elle danse le samedi.
+s	_course:s1.order	Elle danse souvent le samedi.
+s	_course:s1.order	Elle est déjà partie.
+s	_course:s1.order	Elle n'a pas encore mangé.
+s	_course:s1.order	Elle n'est pas encore partie.
+s	_course:s1.order	Elle parle bien français.
+s	_course:s1.order	Elle travaille beaucoup.
+s	_course:s1.order	Hier, j'ai beaucoup travaillé.
+s	_course:s1.order	Il a beaucoup mangé.
+s	_course:s1.order	Il a compris la question.
+s	_course:s1.order	Il a mal compris la question.
+s	_course:s1.order	Il a parlé lentement.
+s	_course:s1.order	Il a une petite voiture noire.
+s	_course:s1.order	Il n'a pas beaucoup mangé.
+s	_course:s1.order	Il n'a pas encore mangé.
+s	_course:s1.order	Il n'est pas encore arrivé.
+s	_course:s1.order	Il parle bien espagnol.
+s	_course:s1.order	Il parle espagnol.
+s	_course:s1.order	Il y a un petit restaurant mexicain ici.
+s	_course:s1.order	Il y a un restaurant ici.
+s	_course:s1.order	Ils habitent encore à Lyon.
+s	_course:s1.order	Ils n'ont pas bien compris l'exercice.
+s	_course:s1.order	Ils ont habité ici.
+s	_course:s1.order	Ils ont toujours habité ici.
+s	_course:s1.order	Ils ont un petit appartement calme.
+s	_course:s1.order	Ils ont une grande maison blanche.
+s	_course:s1.order	Ils ont une maison.
+s	_course:s1.order	J'ai dormi.
+s	_course:s1.order	J'ai déjà fini.
+s	_course:s1.order	J'ai déjà mangé et j'ai déjà travaillé, mais je n'ai pas encore fait les courses.
+s	_course:s1.order	J'ai fini mes devoirs.
+s	_course:s1.order	J'ai mal compris la question.
+s	_course:s1.order	J'ai mal dormi: il a fait trop chaud.
+s	_course:s1.order	J'ai presque fini mes devoirs.
+s	_course:s1.order	J'ai presque fini.
+s	_course:s1.order	J'ai souvent voyagé en train.
+s	_course:s1.order	J'ai un petit chat noir.
+s	_course:s1.order	J'ai un petit sac noir.
+s	_course:s1.order	J'ai une petite voiture rouge.
+s	_course:s1.order	J'ai voyagé en train.
+s	_course:s1.order	J'ai voyagé souvent en train.
+s	_course:s1.order	J'aime vraiment cette ville.
+s	_course:s1.order	J'habite encore chez mes parents.
+s	_course:s1.order	Je comprends la question.
+s	_course:s1.order	Je comprends mal la question.
+s	_course:s1.order	Je lis souvent le soir, je cuisine souvent et je cours parfois au parc.
+s	_course:s1.order	Je mange au restaurant souvent.
+s	_course:s1.order	Je mange ici souvent.
+s	_course:s1.order	Je mange souvent au restaurant.
+s	_course:s1.order	Je mange souvent ici.
+s	_course:s1.order	Je n'ai pas beaucoup aimé ce film.
+s	_course:s1.order	Je n'ai pas bien compris l'exercice de français.
+s	_course:s1.order	Je n'ai pas bien compris la question.
+s	_course:s1.order	Je n'ai pas bien compris.
+s	_course:s1.order	Je n'ai pas bien dormi cette nuit.
+s	_course:s1.order	Je n'ai pas encore fini.
+s	_course:s1.order	Je n'ai pas encore terminé.
+s	_course:s1.order	Je n'ai toujours pas fini.
+s	_course:s1.order	Je n'ai toujours pas terminé.
+s	_course:s1.order	Je prends le bus souvent.
+s	_course:s1.order	Je prends souvent le bus.
+s	_course:s1.order	Je prends toujours le train le lundi.
+s	_course:s1.order	Je suis rentré tard.
+s	_course:s1.order	Je suis rentrée tard.
+s	_course:s1.order	Je suis revenu tard.
+s	_course:s1.order	Je suis revenue tard.
+s	_course:s1.order	Je travaille demain à la maison.
+s	_course:s1.order	Je travaille demain.
+s	_course:s1.order	Je vais souvent au cinéma le dimanche.
+s	_course:s1.order	Je voudrais une bonne soupe chaude.
+s	_course:s1.order	Je voudrais une soupe.
+s	_course:s1.order	Le dimanche, elle court souvent au parc.
+s	_course:s1.order	Le lundi, je prends toujours le train.
+s	_course:s1.order	Le magasin est déjà ouvert.
+s	_course:s1.order	Le magasin n'est pas encore ouvert.
+s	_course:s1.order	Le matin, je bois toujours un café.
+s	_course:s1.order	Le soir, mon frère travaille beaucoup.
+s	_course:s1.order	Le train est déjà parti.
+s	_course:s1.order	Le train est parti.
+s	_course:s1.order	Le train n'est pas encore arrivé.
+s	_course:s1.order	Le train n'est pas encore parti.
+s	_course:s1.order	Les invités ne sont pas encore arrivés.
+s	_course:s1.order	Les invités sont déjà arrivés.
+s	_course:s1.order	Ma sœur parle bien anglais.
+s	_course:s1.order	Ma sœur parle bien l'anglais.
+s	_course:s1.order	Mon frère travaille beaucoup le soir.
+s	_course:s1.order	Mon frère travaille beaucoup.
+s	_course:s1.order	Nous allons demain à la plage.
+s	_course:s1.order	Nous allons à la plage demain.
+s	_course:s1.order	Nous arrivons toujours en retard.
+s	_course:s1.order	Nous avons beaucoup travaillé.
+s	_course:s1.order	Nous avons déjà payé.
+s	_course:s1.order	Nous avons mangé ici.
+s	_course:s1.order	Nous avons travaillé.
+s	_course:s1.order	Nous cherchons un appartement.
+s	_course:s1.order	Nous cherchons un grand appartement calme.
+s	_course:s1.order	Nous n'avons pas encore payé.
+s	_course:s1.order	Nous prenons toujours le métro.
+s	_course:s1.order	Nous sommes partis tôt.
+s	_course:s1.order	Nous travaillons beaucoup le matin.
+s	_course:s1.order	Nous travaillons le matin.
+s	_course:s1.order	On a beaucoup travaillé hier.
+s	_course:s1.order	On a dansé tard.
+s	_course:s1.order	On a dansé.
+s	_course:s1.order	On a déjà commandé.
+s	_course:s1.order	On a déjà mangé.
+s	_course:s1.order	On a mangé tard au restaurant, et on a trop mangé!
+s	_course:s1.order	On a mangé tard.
+s	_course:s1.order	On a trop mangé hier.
+s	_course:s1.order	On arrive toujours en retard.
+s	_course:s1.order	On mange ce soir au restaurant.
+s	_course:s1.order	On n'a pas encore commandé.
+s	_course:s1.order	On n'a pas souvent mangé ici.
+s	_course:s1.order	On prend toujours le métro.
+s	_course:s1.order	On sort le dimanche parfois.
+s	_course:s1.order	On sort le dimanche.
+s	_course:s1.order	On sort parfois le dimanche.
+s	_course:s1.order	On visite un musée.
+s	_course:s1.order	On visite un petit musée intéressant.
+s	_course:s1.order	Parfois, on sort le dimanche.
+s	_course:s1.order	Paul a déjà vu ce film.
+s	_course:s1.order	Paul n'a pas encore vu ce film.
+s	_course:s1.order	Samedi, je vais au cinéma.
+s	_course:s1.order	Ta sœur danse vraiment bien.
+s	_course:s1.order	Tu as bien dormi ?
+s	_course:s1.order	Tu as déjà fait les courses?
+s	_course:s1.order	Tu as déjà mangé?
+s	_course:s1.order	Tu manges toujours trop vite.
+s	_course:s1.order	Tu manges trop vite.
+s	_course:s1.order	Tu n'as pas assez travaillé.
+s	_course:s1.order	Tu n'as pas encore fait les courses?
+s	_course:s1.order	Vous avez bu.
+s	_course:s1.order	Vous avez trop bu.
+s	_course:s1.order	Vous n'avez pas encore répondu?
+s	_course:s1.pc	Ana et Marie sont sorties ensemble.
+s	_course:s1.pc	Asseyez-vous!
+s	_course:s1.pc	Chloé s'est habillée vite.
+s	_course:s1.pc	Elle a bu un café.
+s	_course:s1.pc	Elle est allée à Lyon.
+s	_course:s1.pc	Elle est allée à la plage.
+s	_course:s1.pc	Elle est arrivée tard.
+s	_course:s1.pc	Elle est née à Puebla.
+s	_course:s1.pc	Elle est venue.
+s	_course:s1.pc	Elle n'est pas venue.
+s	_course:s1.pc	Elle ne s'appelle pas Ana.
+s	_course:s1.pc	Elle s'appelle Ana.
+s	_course:s1.pc	Elle s'est couchée de bonne heure.
+s	_course:s1.pc	Elle s'est couchée tôt.
+s	_course:s1.pc	Elle s'est réveillée tôt.
+s	_course:s1.pc	Elle se réveille tôt.
+s	_course:s1.pc	Elle va à la plage.
+s	_course:s1.pc	Elles ont lu le journal.
+s	_course:s1.pc	Elles se sont promenées au parc.
+s	_course:s1.pc	Elles sont parties hier.
+s	_course:s1.pc	Elles sont parties à huit heures.
+s	_course:s1.pc	Habille-toi vite!
+s	_course:s1.pc	Hier, Ana est sortie, elle a vu un film et elle est rentrée tard.
+s	_course:s1.pc	Hier, elle est allée au cinéma.
+s	_course:s1.pc	Hier, qu'est-ce que tu as fait?
+s	_course:s1.pc	Hier, tu as fait quoi?
+s	_course:s1.pc	Il a de la chance.
+s	_course:s1.pc	Il a dû rester à la maison.
+s	_course:s1.pc	Il a eu de la chance.
+s	_course:s1.pc	Il a mis son manteau.
+s	_course:s1.pc	Il a ouvert la fenêtre.
+s	_course:s1.pc	Il a été malade.
+s	_course:s1.pc	Il met son manteau.
+s	_course:s1.pc	Il ne s'est pas levé tôt.
+s	_course:s1.pc	Il ne s'est pas réveillé.
+s	_course:s1.pc	Il s'est levé tôt.
+s	_course:s1.pc	Ils ont voyagé en train.
+s	_course:s1.pc	Ils ont écrit une lettre.
+s	_course:s1.pc	Ils partent en vacances.
+s	_course:s1.pc	Ils se promènent au parc.
+s	_course:s1.pc	Ils se sont amusés.
+s	_course:s1.pc	Ils se sont promenés au parc.
+s	_course:s1.pc	Ils sont partis en vacances.
+s	_course:s1.pc	J'ai pris le train.
+s	_course:s1.pc	Je me couche tard.
+s	_course:s1.pc	Je me couche à onze heures, mais hier, je me suis couché à minuit.
+s	_course:s1.pc	Je me couche à onze heures.
+s	_course:s1.pc	Je me suis couché tard.
+s	_course:s1.pc	Je me suis levé à six heures.
+s	_course:s1.pc	Je me suis levée à six heures.
+s	_course:s1.pc	Je me suis réveillé à sept heures, je me suis douché et j'ai pris un café.
+s	_course:s1.pc	Je ne me couche pas tard.
+s	_course:s1.pc	Je ne suis pas sorti parce que j'ai été malade.
+s	_course:s1.pc	Je suis allé au marché.
+s	_course:s1.pc	Je suis allée au cinéma.
+s	_course:s1.pc	Je suis né à Puebla en 1990 et ma mère est née à Mexico.
+s	_course:s1.pc	Je suis parti en train, je suis arrivé le soir et j'ai vu la mer.
+s	_course:s1.pc	La lettre est arrivée ce matin.
+s	_course:s1.pc	Le bus arrive en retard.
+s	_course:s1.pc	Le bus est arrivé en retard.
+s	_course:s1.pc	Les enfants se sont couchés tard.
+s	_course:s1.pc	Les trains sont arrivés en retard.
+s	_course:s1.pc	Levons-nous!
+s	_course:s1.pc	Lève-toi! Habille-toi! Dépêche-toi!
+s	_course:s1.pc	Ma grand-mère est née en 1940.
+s	_course:s1.pc	Ma sœur est venue hier.
+s	_course:s1.pc	Marie s'est levée à sept heures.
+s	_course:s1.pc	Mes amis sont restés chez nous.
+s	_course:s1.pc	Mes parents sont arrivés hier soir.
+s	_course:s1.pc	Mes parents sont restés chez eux.
+s	_course:s1.pc	Mes parents sont restés à la maison.
+s	_course:s1.pc	Mes sœurs sont sorties ce soir.
+s	_course:s1.pc	Mes sœurs sortent ce soir.
+s	_course:s1.pc	Mon grand-père est né à Mexico.
+s	_course:s1.pc	Ne t'inquiète pas!
+s	_course:s1.pc	Ne vous couchez pas trop tard!
+s	_course:s1.pc	Nous avons fait les courses.
+s	_course:s1.pc	Nous avons pris le métro.
+s	_course:s1.pc	Nous avons voyagé en avion.
+s	_course:s1.pc	Nous avons vu un bon film.
+s	_course:s1.pc	Nous ne sommes pas sortis.
+s	_course:s1.pc	Nous nous levons.
+s	_course:s1.pc	Nous sommes sortis.
+s	_course:s1.pc	On a marché deux heures.
+s	_course:s1.pc	On a pu entrer.
+s	_course:s1.pc	On a vu un bon film.
+s	_course:s1.pc	On n'a pas pu entrer.
+s	_course:s1.pc	Paul est resté chez lui.
+s	_course:s1.pc	Paul et Marie sont montés dans le bus.
+s	_course:s1.pc	Qu'as-tu fait hier?
+s	_course:s1.pc	Qu'est-ce que tu as fait hier?
+s	_course:s1.pc	Qu'est-ce que tu as fait samedi?
+s	_course:s1.pc	Repose-toi un peu!
+s	_course:s1.pc	Samedi, je suis allé au marché avec ma sœur.
+s	_course:s1.pc	Tu as fait quoi hier?
+s	_course:s1.pc	Tu as lu ce livre?
+s	_course:s1.pc	Tu es tombé dans l'escalier?
+s	_course:s1.pc	Tu lis ce livre?
+s	_course:s1.pc	Tu ne t'inquiètes pas.
+s	_course:s1.pc	Tu ne te lèves pas.
+s	_course:s1.pc	Tu t'habilles vite.
+s	_course:s1.pc	Tu te dépêches.
+s	_course:s1.pc	Tu te reposes un peu.
+s	_course:s1.pc	Vous avez vu ce film?
+s	_course:s1.pc	Vous ne vous couchez pas trop tard.
+s	_course:s1.pc	Vous ne vous êtes pas reposés?
+s	_course:s1.pc	Vous vous asseyez.
+s	_course:s1.pc	Vous vous êtes reposés?
+s	_course:s1.pc	vous vous êtes couché
+s	_course:s1.pc	vous vous êtes couchée
+s	_course:s1.pc	vous vous êtes douché
+s	_course:s1.pc	vous vous êtes douchée
+s	_course:s1.pc	vous vous êtes dépêché
+s	_course:s1.pc	vous vous êtes dépêchée
+s	_course:s1.pc	vous vous êtes habillé
+s	_course:s1.pc	vous vous êtes habillée
+s	_course:s1.pc	vous vous êtes levé
+s	_course:s1.pc	vous vous êtes levée
+s	_course:s1.pc	vous vous êtes reposé
+s	_course:s1.pc	vous vous êtes reposée
+w	_course:s1.pc	nous couchons
+w	_course:s1.pc	nous douchons
+w	_course:s1.pc	nous habillons
+w	_course:s1.pc	nous levons
+w	_course:s1.pc	nous sommes couchées
+w	_course:s1.pc	nous sommes couchés
+w	_course:s1.pc	nous sommes douchées
+w	_course:s1.pc	nous sommes douchés
+w	_course:s1.pc	nous sommes dépêchées
+w	_course:s1.pc	nous sommes dépêchés
+w	_course:s1.pc	nous sommes habillées
+w	_course:s1.pc	nous sommes habillés
+w	_course:s1.pc	nous sommes levées
+w	_course:s1.pc	nous sommes levés
+w	_course:s1.pc	nous sommes reposées
+w	_course:s1.pc	nous sommes reposés
+w	_course:s1.pc	vous couchez
+w	_course:s1.pc	vous douchez
+w	_course:s1.pc	vous habillez
+w	_course:s1.pc	vous levez
+w	_course:s1.pc	vous reposez
+w	_course:s1.pc	vous êtes couché
+w	_course:s1.pc	vous êtes couchée
+w	_course:s1.pc	vous êtes couchées
+w	_course:s1.pc	vous êtes couchés
+w	_course:s1.pc	vous êtes douché
+w	_course:s1.pc	vous êtes douchée
+w	_course:s1.pc	vous êtes douchées
+w	_course:s1.pc	vous êtes douchés
+w	_course:s1.pc	vous êtes dépêché
+w	_course:s1.pc	vous êtes dépêchée
+w	_course:s1.pc	vous êtes dépêchées
+w	_course:s1.pc	vous êtes dépêchés
+w	_course:s1.pc	vous êtes habillé
+w	_course:s1.pc	vous êtes habillée
+w	_course:s1.pc	vous êtes habillées
+w	_course:s1.pc	vous êtes habillés
+w	_course:s1.pc	vous êtes levé
+w	_course:s1.pc	vous êtes levée
+w	_course:s1.pc	vous êtes levées
+w	_course:s1.pc	vous êtes levés
+w	_course:s1.pc	vous êtes reposé
+w	_course:s1.pc	vous êtes reposée
+w	_course:s1.pc	vous êtes reposées
+w	_course:s1.pc	vous êtes reposés
+s	_course:s1.quel	Avec qui est-ce que tu habites?
+s	_course:s1.quel	Avec qui est-ce que tu pars?
+s	_course:s1.quel	Avec qui est-ce que tu vis?
+s	_course:s1.quel	Avec qui habites-tu?
+s	_course:s1.quel	Avec qui pars-tu?
+s	_course:s1.quel	Avec qui tu habites?
+s	_course:s1.quel	Avec qui tu habites? Avec deux amis.
+s	_course:s1.quel	Avec qui tu pars en vacances ?
+s	_course:s1.quel	Avec qui tu pars?
+s	_course:s1.quel	Avec qui tu vis?
+s	_course:s1.quel	Avec qui vis-tu?
+s	_course:s1.quel	Avec quoi est-ce que tu écris?
+s	_course:s1.quel	Avec quoi tu paies?
+s	_course:s1.quel	Avec quoi tu écris?
+s	_course:s1.quel	Avec quoi tu écris? Avec un stylo.
+s	_course:s1.quel	Avec quoi écris-tu?
+s	_course:s1.quel	C'est pour qui? C'est pour Marie.
+s	_course:s1.quel	C'est quoi ton numéro?
+s	_course:s1.quel	C'est quoi ça?
+s	_course:s1.quel	C'est quoi, ton numéro?
+s	_course:s1.quel	C'est quoi, votre adresse?
+s	_course:s1.quel	C'est quoi, votre numéro?
+s	_course:s1.quel	C'est quoi, ça?
+s	_course:s1.quel	C'est quoi?
+s	_course:s1.quel	Chez qui tu dors? Chez ma tante.
+s	_course:s1.quel	De ces deux robes, je préfère la bleue.
+s	_course:s1.quel	De quoi est-ce qu'ils parlent?
+s	_course:s1.quel	De quoi est-ce que tu parles?
+s	_course:s1.quel	De quoi ils parlent?
+s	_course:s1.quel	De quoi parle ce film? Qu'est-ce qui se passe à la fin?
+s	_course:s1.quel	De quoi parlent-ils?
+s	_course:s1.quel	De quoi parles-tu?
+s	_course:s1.quel	De quoi tu parles?
+s	_course:s1.quel	De quoi vous parlez ?
+s	_course:s1.quel	De quoi vous parlez? Du film d'hier.
+s	_course:s1.quel	Deux robes? Laquelle préfères-tu?
+s	_course:s1.quel	Deux robes? Laquelle tu préfères?
+s	_course:s1.quel	Elle a dit quoi?
+s	_course:s1.quel	Elle parle quelles langues?
+s	_course:s1.quel	Il se passe quoi?
+s	_course:s1.quel	Il veut quoi?
+s	_course:s1.quel	Il y a deux cafés ici. Lequel est le meilleur ?
+s	_course:s1.quel	Il y a deux chambres. Laquelle tu veux?
+s	_course:s1.quel	Il y a deux lits. Lequel tu veux?
+s	_course:s1.quel	Il y a deux pharmacies. Laquelle est ouverte?
+s	_course:s1.quel	Il y a deux vestes ici. Laquelle tu préfères?
+s	_course:s1.quel	Ils ont acheté quoi?
+s	_course:s1.quel	Ils parlent de quoi?
+s	_course:s1.quel	J'ai deux billets. Lequel est-ce que tu veux?
+s	_course:s1.quel	J'ai deux billets. Lequel tu veux?
+s	_course:s1.quel	J'ai deux billets. Lequel veux-tu?
+s	_course:s1.quel	J'ai deux billets. Tu veux lequel?
+s	_course:s1.quel	J'ai deux pulls. Lequel tu préfères?
+s	_course:s1.quel	J'ai deux tickets. Lequel tu veux?
+s	_course:s1.quel	J'ai deux tickets. Tu veux lequel?
+s	_course:s1.quel	J'aime ces chaussures. Lesquelles? Les noires?
+s	_course:s1.quel	J'aime les films français.
+s	_course:s1.quel	Je lis une histoire de Hugo.
+s	_course:s1.quel	Je mange une pizza.
+s	_course:s1.quel	Je parle de mon travail.
+s	_course:s1.quel	Je parle espagnol et anglais.
+s	_course:s1.quel	Je parle à Marie.
+s	_course:s1.quel	Je pars avec Paul.
+s	_course:s1.quel	Je prends le bus 12.
+s	_course:s1.quel	Je préfère la chambre bleue.
+s	_course:s1.quel	Je regarde un match de foot.
+s	_course:s1.quel	Laquelle est-ce que tu préfères?
+s	_course:s1.quel	Laquelle préfères-tu?
+s	_course:s1.quel	Laquelle tu préfères?
+s	_course:s1.quel	Mon adresse est 5, rue de Lyon.
+s	_course:s1.quel	Mon numéro est le 06 12.
+s	_course:s1.quel	Mon numéro est le 06 24.
+s	_course:s1.quel	Mon ordinateur ne marche pas.
+s	_course:s1.quel	On mange quoi ce soir?
+s	_course:s1.quel	Qu'est-ce qu'elle a dit?
+s	_course:s1.quel	Qu'est-ce qu'il se passe?
+s	_course:s1.quel	Qu'est-ce qu'il veut?
+s	_course:s1.quel	Qu'est-ce qu'il y a?
+s	_course:s1.quel	Qu'est-ce qu'ils ont acheté?
+s	_course:s1.quel	Qu'est-ce qu'on mange ce soir?
+s	_course:s1.quel	Qu'est-ce que Paul cherche?
+s	_course:s1.quel	Qu'est-ce que c'est ? — C'est un cadeau.
+s	_course:s1.quel	Qu'est-ce que c'est que ça?
+s	_course:s1.quel	Qu'est-ce que c'est? C'est pour qui?
+s	_course:s1.quel	Qu'est-ce que les enfants regardent?
+s	_course:s1.quel	Qu'est-ce que nous mangeons ce soir?
+s	_course:s1.quel	Qu'est-ce que tu fais dans la vie? Qu'est-ce que tu aimes faire le week-end? Quels films tu regardes?
+s	_course:s1.quel	Qu'est-ce que tu fais demain?
+s	_course:s1.quel	Qu'est-ce que tu manges ?
+s	_course:s1.quel	Qu'est-ce que tu vas faire demain?
+s	_course:s1.quel	Qu'est-ce que tu veux manger?
+s	_course:s1.quel	Qu'est-ce que tu veux manger? Qu'est-ce que tu ne manges pas?
+s	_course:s1.quel	Qu'est-ce que vous cherchez?
+s	_course:s1.quel	Qu'est-ce que vous prenez?
+s	_course:s1.quel	Qu'est-ce que vous voulez boire?
+s	_course:s1.quel	Qu'est-ce qui est important pour toi?
+s	_course:s1.quel	Qu'est-ce qui ne marche pas ?
+s	_course:s1.quel	Qu'est-ce qui ne marche pas?
+s	_course:s1.quel	Qu'est-ce qui se passe ici?
+s	_course:s1.quel	Qu'est-ce qui se passe?
+s	_course:s1.quel	Qu'est-ce qui se passe? Avec qui tu as parlé?
+s	_course:s1.quel	Qu'est-ce qui te fait rire?
+s	_course:s1.quel	Qu'est-ce qui te plaît dans cette ville?
+s	_course:s1.quel	Qu'est-ce qui te plaît ici?
+s	_course:s1.quel	Que se passe-t-il?
+s	_course:s1.quel	Quel bus est-ce que tu prends?
+s	_course:s1.quel	Quel bus prends-tu?
+s	_course:s1.quel	Quel bus prenez-vous?
+s	_course:s1.quel	Quel bus tu prends?
+s	_course:s1.quel	Quel bus vous prenez?
+s	_course:s1.quel	Quel est le problème?
+s	_course:s1.quel	Quel est ton nom de famille?
+s	_course:s1.quel	Quel est ton numéro de téléphone?
+s	_course:s1.quel	Quel est ton numéro?
+s	_course:s1.quel	Quel est votre nom? Quelle est votre adresse? Quel est votre numéro de téléphone?
+s	_course:s1.quel	Quel est votre numéro?
+s	_course:s1.quel	Quel film est-ce que tu préfères?
+s	_course:s1.quel	Quel film est-ce que tu veux voir?
+s	_course:s1.quel	Quel film préfères-tu?
+s	_course:s1.quel	Quel film tu préfères?
+s	_course:s1.quel	Quel film tu regardes?
+s	_course:s1.quel	Quel film tu veux voir?
+s	_course:s1.quel	Quel film veux-tu voir?
+s	_course:s1.quel	Quel match est-ce que tu regardes?
+s	_course:s1.quel	Quel match regardes-tu?
+s	_course:s1.quel	Quel match regardez-vous?
+s	_course:s1.quel	Quel match tu regardes?
+s	_course:s1.quel	Quel match vous regardez?
+s	_course:s1.quel	Quel temps fait-il à Paris ?
+s	_course:s1.quel	Quelle chambre est-ce que tu préfères?
+s	_course:s1.quel	Quelle chambre préfères-tu?
+s	_course:s1.quel	Quelle chambre préférez-vous?
+s	_course:s1.quel	Quelle chambre tu préfères?
+s	_course:s1.quel	Quelle chambre vous préférez?
+s	_course:s1.quel	Quelle est la couleur de ta voiture?
+s	_course:s1.quel	Quelle est ta profession ?
+s	_course:s1.quel	Quelle est votre adresse?
+s	_course:s1.quel	Quelle histoire est-ce que tu lis?
+s	_course:s1.quel	Quelle histoire lis-tu?
+s	_course:s1.quel	Quelle histoire lisez-vous?
+s	_course:s1.quel	Quelle histoire tu lis?
+s	_course:s1.quel	Quelle histoire vous lisez?
+s	_course:s1.quel	Quelles langues elle parle?
+s	_course:s1.quel	Quelles langues est-ce qu'elle parle?
+s	_course:s1.quel	Quelles langues parle-t-elle?
+s	_course:s1.quel	Quelles langues parlez-vous?
+s	_course:s1.quel	Quelles langues parlez-vous? Quels jours êtes-vous libre? Quelle est votre expérience?
+s	_course:s1.quel	Quelles langues vous parlez?
+s	_course:s1.quel	Quels films aimes-tu?
+s	_course:s1.quel	Quels films aimez-vous?
+s	_course:s1.quel	Quels films est-ce que tu aimes?
+s	_course:s1.quel	Quels films tu aimes?
+s	_course:s1.quel	Quels films vous aimez?
+s	_course:s1.quel	Quels jours est-ce que tu travailles?
+s	_course:s1.quel	Quels jours travailles-tu?
+s	_course:s1.quel	Quels jours tu travailles?
+s	_course:s1.quel	Quels sont tes loisirs?
+s	_course:s1.quel	Qui cherches-tu?
+s	_course:s1.quel	Qui est-ce que tu cherches?
+s	_course:s1.quel	Qui tu cherches?
+s	_course:s1.quel	Trois bus passent ici. Lequel va à la gare?
+s	_course:s1.quel	Tu aimes quels films?
+s	_course:s1.quel	Tu cherches quoi? Mes lunettes.
+s	_course:s1.quel	Tu fais quelle taille?
+s	_course:s1.quel	Tu fais quoi dans la vie? Je suis infirmier.
+s	_course:s1.quel	Tu habites avec qui?
+s	_course:s1.quel	Tu lis quelle histoire?
+s	_course:s1.quel	Tu parles de quoi?
+s	_course:s1.quel	Tu parles à qui?
+s	_course:s1.quel	Tu pars avec qui?
+s	_course:s1.quel	Tu prends quel bus?
+s	_course:s1.quel	Tu prends quel train?
+s	_course:s1.quel	Tu préfères laquelle?
+s	_course:s1.quel	Tu préfères quelle chambre?
+s	_course:s1.quel	Tu regardes quel match?
+s	_course:s1.quel	Tu travailles quels jours?
+s	_course:s1.quel	Tu vas faire quoi demain?
+s	_course:s1.quel	Tu veux ces livres? Lesquels? Les livres de Paul?
+s	_course:s1.quel	Tu veux voir quel film?
+s	_course:s1.quel	Tu vis avec qui?
+s	_course:s1.quel	Tu écris avec quoi?
+s	_course:s1.quel	Un de mes frères habite ici. Lequel?
+s	_course:s1.quel	Une de ces robes est à moi. Laquelle?
+s	_course:s1.quel	Vous cherchez quoi?
+s	_course:s1.quel	Vous lisez quelle histoire?
+s	_course:s1.quel	Vous parlez quelles langues?
+s	_course:s1.quel	Vous prenez quel bus?
+s	_course:s1.quel	Vous prenez quoi?
+s	_course:s1.quel	Vous préférez quelle chambre?
+s	_course:s1.quel	Vous regardez quel match?
+s	_course:s1.quel	Vous téléphonez à qui?
+s	_course:s1.quel	À qui est-ce que tu parles?
+s	_course:s1.quel	À qui est-ce que vous téléphonez?
+s	_course:s1.quel	À qui parles-tu?
+s	_course:s1.quel	À qui parles-tu? — À Marie.
+s	_course:s1.quel	À qui tu parles?
+s	_course:s1.quel	À qui tu parles? — À Marie.
+s	_course:s1.quel	À qui tu téléphones? À mon frère.
+s	_course:s1.quel	À qui téléphonez-vous?
+s	_course:s1.quel	À qui vous téléphonez?
+s	_course:s1.quel	À quoi tu joues? Au tennis.
+s	_course:s1.resp	Au revoir, bonne journée!
+s	_course:s1.resp	Avec grand plaisir!
+s	_course:s1.resp	Avec plaisir!
+s	_course:s1.resp	Avec plaisir! Merci beaucoup, c'est très gentil.
+s	_course:s1.resp	Bonjour, madame. Une baguette, s'il vous plaît. Merci, bonne journée!
+s	_course:s1.resp	Bonne journée!
+s	_course:s1.resp	Bonne journée, au revoir!
+s	_course:s1.resp	Bonne nuit!
+s	_course:s1.resp	Bonne nuit.
+s	_course:s1.resp	Bonsoir!
+s	_course:s1.resp	Bonsoir.
+s	_course:s1.resp	C'est ton vélo? Oui, c'est mon vélo.
+s	_course:s1.resp	De rien!
+s	_course:s1.resp	De rien, madame.
+s	_course:s1.resp	De rien.
+s	_course:s1.resp	Elle n'est pas mexicaine?
+s	_course:s1.resp	Elle n'habite pas à Lyon? Si, elle habite à Lyon.
+s	_course:s1.resp	Elle ne travaille pas le samedi.
+s	_course:s1.resp	Il est tard, je vais dormir. Bonne nuit!
+s	_course:s1.resp	Il n'est pas gentil.
+s	_course:s1.resp	Il n'est pas malade? Non, il est en forme.
+s	_course:s1.resp	Il n'y a pas de métro ici.
+s	_course:s1.resp	Il n'y a pas de quoi.
+s	_course:s1.resp	Il ne mange pas de viande. Moi non plus.
+s	_course:s1.resp	Ils n'ont pas de voiture?
+s	_course:s1.resp	Ils n'ont pas de voiture? Si, ils ont une voiture.
+s	_course:s1.resp	J'adore Paris. Moi aussi!
+s	_course:s1.resp	J'ai faim. Pas moi.
+s	_course:s1.resp	J'aime la mer. Moi aussi!
+s	_course:s1.resp	J'aime le lundi. Pas moi!
+s	_course:s1.resp	J'habite au centre-ville. Pas moi.
+s	_course:s1.resp	Je n'ai pas compris. Moi non plus.
+s	_course:s1.resp	Je n'ai pas de chien. Moi si, j'ai deux chiens.
+s	_course:s1.resp	Je n'ai pas le temps. Moi non plus.
+s	_course:s1.resp	Je n'aime pas l'hiver. Et toi?
+s	_course:s1.resp	Je n'aime pas le café. Moi si!
+s	_course:s1.resp	Je ne fume pas. Moi non plus.
+s	_course:s1.resp	Je ne sais pas nager. Moi si!
+s	_course:s1.resp	Je ne travaille pas demain. — Moi non plus.
+s	_course:s1.resp	Je pars demain. Moi aussi!
+s	_course:s1.resp	Je suis fatigué. Moi aussi.
+s	_course:s1.resp	Je vous en prie, madame.
+s	_course:s1.resp	Je vous en prie.
+s	_course:s1.resp	Le musée n'est pas ouvert.
+s	_course:s1.resp	Merci pour le dîner! Bonne nuit et à bientôt!
+s	_course:s1.resp	Merci! De rien.
+s	_course:s1.resp	Merci, madame. — Je vous en prie.
+s	_course:s1.resp	Merci, monsieur. Je vous en prie.
+s	_course:s1.resp	Moi aussi.
+s	_course:s1.resp	Moi non plus, je n'ai rien compris: ils parlent trop vite.
+s	_course:s1.resp	Moi non plus, je n'aime pas l'hiver.
+s	_course:s1.resp	Moi non plus, je n'aime pas ça.
+s	_course:s1.resp	Moi non plus.
+s	_course:s1.resp	Non, ils n'en ont pas.
+s	_course:s1.resp	Non, ils n'ont pas de voiture.
+s	_course:s1.resp	Non, je ne viens pas ce soir.
+s	_course:s1.resp	Non, je ne viens pas.
+s	_course:s1.resp	Oui, j'adore la musique.
+s	_course:s1.resp	Oui, j'adore ça.
+s	_course:s1.resp	Oui, j'aime beaucoup la musique.
+s	_course:s1.resp	Oui, j'aime beaucoup ça.
+s	_course:s1.resp	Oui, j'aime la musique.
+s	_course:s1.resp	Oui, j'aime ça.
+s	_course:s1.resp	Pas de souci!
+s	_course:s1.resp	Passez une bonne journée!
+s	_course:s1.resp	Salut!
+s	_course:s1.resp	Salut! D'accord, demain à sept heures, ça marche. À demain!
+s	_course:s1.resp	Si, c'est loin.
+s	_course:s1.resp	Si, elle est mexicaine.
+s	_course:s1.resp	Si, elle travaille le samedi.
+s	_course:s1.resp	Si, il est gentil.
+s	_course:s1.resp	Si, il est ouvert.
+s	_course:s1.resp	Si, il y a le métro ici.
+s	_course:s1.resp	Si, il y a un métro ici.
+s	_course:s1.resp	Si, il y a un métro.
+s	_course:s1.resp	Si, j'ai du travail.
+s	_course:s1.resp	Si, j'ai faim.
+s	_course:s1.resp	Si, j'ai fini.
+s	_course:s1.resp	Si, j'ai très faim.
+s	_course:s1.resp	Si, j'ai un travail.
+s	_course:s1.resp	Si, j'aime beaucoup la cuisine française, surtout le fromage!
+s	_course:s1.resp	Si, j'en ai un.
+s	_course:s1.resp	Si, j'habite ici.
+s	_course:s1.resp	Si, je comprends.
+s	_course:s1.resp	Si, je connais Paris.
+s	_course:s1.resp	Si, je connais.
+s	_course:s1.resp	Si, je parle espagnol.
+s	_course:s1.resp	Si, je parle français.
+s	_course:s1.resp	Si, je travaille: je suis professeur.
+s	_course:s1.resp	Si, le musée est ouvert.
+s	_course:s1.resp	Si, nous habitons ici.
+s	_course:s1.resp	Si, nous parlons espagnol.
+s	_course:s1.resp	Si, on habite ici.
+s	_course:s1.resp	Si, on parle espagnol.
+s	_course:s1.resp	Tu aimes le foot? Moi aussi. Tu ne cuisines pas? Moi non plus. Tu te lèves tôt? Pas moi!
+s	_course:s1.resp	Tu n'aimes pas le chocolat? Si, j'adore ça!
+s	_course:s1.resp	Tu n'aimes pas le fromage ? — Si, j'adore ça !
+s	_course:s1.resp	Tu n'as pas de travail.
+s	_course:s1.resp	Tu n'as pas faim?
+s	_course:s1.resp	Tu n'as pas faim? — Si, j'ai très faim.
+s	_course:s1.resp	Tu n'as pas fini.
+s	_course:s1.resp	Tu n'as pas froid? Si, j'ai très froid.
+s	_course:s1.resp	Tu ne comprends pas.
+s	_course:s1.resp	Tu ne connais pas Paris?
+s	_course:s1.resp	Tu ne dors pas? Si, je dors!
+s	_course:s1.resp	Tu ne parles pas français.
+s	_course:s1.resp	Tu ne travailles pas demain? Non, demain, je suis libre.
+s	_course:s1.resp	Tu ne viens pas ce soir?
+s	_course:s1.resp	Tu ne viens pas? — Si, j'arrive.
+s	_course:s1.resp	Tu parles français? Oui, un peu.
+s	_course:s1.resp	Un café ? — Volontiers !
+s	_course:s1.resp	Volontiers!
+s	_course:s1.resp	Vous n'avez pas faim? Si, j'ai très faim!
+s	_course:s1.resp	Vous n'habitez pas ici.
+s	_course:s1.resp	Vous ne parlez pas espagnol?
+s	_course:s1.resp	Vous êtes mexicain? Oui, je viens de Puebla.
+s	_course:s1.resp	À demain.
+s	_course:s1.resp	Ça marche!
+s	_course:s1.verbcod	Ce film plaît aux enfants.
+s	_course:s1.verbcod	Ce film plaît à Marie.
+s	_course:s1.verbcod	Ce quartier me plaît.
+s	_course:s1.verbcod	Ce travail lui plaît.
+s	_course:s1.verbcod	Ce travail plaît à Hugo.
+s	_course:s1.verbcod	Cette robe te plaît?
+s	_course:s1.verbcod	Cette ville me plaît beaucoup.
+s	_course:s1.verbcod	Elle aide les voisins.
+s	_course:s1.verbcod	Elle attend son mari.
+s	_course:s1.verbcod	Elle lui répond.
+s	_course:s1.verbcod	Elle ressemble à sa mère.
+s	_course:s1.verbcod	Elle répond à son mari.
+s	_course:s1.verbcod	Il lui plaît.
+s	_course:s1.verbcod	Il lui ressemble.
+s	_course:s1.verbcod	Il montre la photo au policier.
+s	_course:s1.verbcod	Il ressemble à son grand-père.
+s	_course:s1.verbcod	Il ressemble à son père.
+s	_course:s1.verbcod	Il téléphone aux clients.
+s	_course:s1.verbcod	J'aide Marie.
+s	_course:s1.verbcod	J'aide ma mère.
+s	_course:s1.verbcod	J'aide ma sœur.
+s	_course:s1.verbcod	J'aide mes parents.
+s	_course:s1.verbcod	J'aide mon voisin avec ses courses.
+s	_course:s1.verbcod	J'appelle mes parents le dimanche.
+s	_course:s1.verbcod	J'appelle mes parents tous les dimanches.
+s	_course:s1.verbcod	J'attends Paul.
+s	_course:s1.verbcod	J'attends le bus et je téléphone à un ami.
+s	_course:s1.verbcod	J'attends mes amis.
+s	_course:s1.verbcod	J'attends mon frère.
+s	_course:s1.verbcod	J'invite Chloé.
+s	_course:s1.verbcod	J'écoute la radio le matin.
+s	_course:s1.verbcod	J'écoute le professeur.
+s	_course:s1.verbcod	Je cherche le directeur.
+s	_course:s1.verbcod	Je cherche ma clé.
+s	_course:s1.verbcod	Je cherche mon chien.
+s	_course:s1.verbcod	Je cherche mon fils.
+s	_course:s1.verbcod	Je conseille ce restaurant à mes amis.
+s	_course:s1.verbcod	Je conseille ce restaurant à mon ami Paul.
+s	_course:s1.verbcod	Je demande de l'aide à mon frère.
+s	_course:s1.verbcod	Je demande l'adresse à un policier.
+s	_course:s1.verbcod	Je demande l'heure à Paul.
+s	_course:s1.verbcod	Je demande l'heure à une dame.
+s	_course:s1.verbcod	Je demande l'heure à une femme.
+s	_course:s1.verbcod	Je demande le chemin à un policier.
+s	_course:s1.verbcod	Je demande le prix au vendeur.
+s	_course:s1.verbcod	Je dis la vérité à Paul.
+s	_course:s1.verbcod	Je les aide.
+s	_course:s1.verbcod	Je leur conseille ce restaurant.
+s	_course:s1.verbcod	Je leur téléphone.
+s	_course:s1.verbcod	Je ressemble à ma mère.
+s	_course:s1.verbcod	Je ressemble à ma mère: on a les mêmes yeux.
+s	_course:s1.verbcod	Je ressemble à mon père.
+s	_course:s1.verbcod	Je réponds au client.
+s	_course:s1.verbcod	Je réponds au professeur.
+s	_course:s1.verbcod	Je suis en train d'attendre Paul.
+s	_course:s1.verbcod	Je téléphone à Chloé.
+s	_course:s1.verbcod	Je téléphone à Marie.
+s	_course:s1.verbcod	Je téléphone à mes parents le dimanche.
+s	_course:s1.verbcod	Je téléphone à mes parents tous les dimanches.
+s	_course:s1.verbcod	Je téléphone à mes parents.
+s	_course:s1.verbcod	Je vois Paul demain.
+s	_course:s1.verbcod	L'appartement te plaît?
+s	_course:s1.verbcod	Le Mexique me manque.
+s	_course:s1.verbcod	Le cadeau plaît à Marie.
+s	_course:s1.verbcod	Le matin, j'écoute la radio, je regarde mon téléphone et je parle à mon chat.
+s	_course:s1.verbcod	Lyon me plaît beaucoup parce que c'est une belle ville.
+s	_course:s1.verbcod	Ma famille me manque, et la cuisine mexicaine aussi.
+s	_course:s1.verbcod	Mes parents me manquent.
+s	_course:s1.verbcod	Nous attendons les enfants.
+s	_course:s1.verbcod	Nous les remercions.
+s	_course:s1.verbcod	Nous remercions les voisins.
+s	_course:s1.verbcod	Nous sommes en train d'écouter de la musique.
+s	_course:s1.verbcod	Nous écoutons de la musique.
+s	_course:s1.verbcod	On demande l'addition au serveur.
+s	_course:s1.verbcod	On est en train d'écouter de la musique.
+s	_course:s1.verbcod	On lui demande l'addition.
+s	_course:s1.verbcod	On regarde le match.
+s	_course:s1.verbcod	On écoute de la musique.
+s	_course:s1.verbcod	On écoute la radio.
+s	_course:s1.verbcod	On écoute le professeur.
+s	_course:s1.verbcod	Oui, cette robe me plaît.
+s	_course:s1.verbcod	Oui, elle me plaît beaucoup.
+s	_course:s1.verbcod	Oui, elle me plaît.
+s	_course:s1.verbcod	Oui, j'aide mes parents.
+s	_course:s1.verbcod	Oui, j'écoute le professeur.
+s	_course:s1.verbcod	Oui, je l'écoute.
+s	_course:s1.verbcod	Oui, je les aide.
+s	_course:s1.verbcod	Oui, je lui réponds.
+s	_course:s1.verbcod	Oui, je réponds à mon chef.
+s	_course:s1.verbcod	Oui, nous l'écoutons.
+s	_course:s1.verbcod	Oui, nous écoutons le professeur.
+s	_course:s1.verbcod	Oui, on l'écoute.
+s	_course:s1.verbcod	Oui, on écoute le professeur.
+s	_course:s1.verbcod	Son chien lui manque.
+s	_course:s1.verbcod	Tu aides tes parents?
+s	_course:s1.verbcod	Tu as répondu à Marie?
+s	_course:s1.verbcod	Tu as répondu à ton chef ?
+s	_course:s1.verbcod	Tu attends qui?
+s	_course:s1.verbcod	Tu cherches le directeur?
+s	_course:s1.verbcod	Tu cherches qui?
+s	_course:s1.verbcod	Tu demandes l'adresse à qui?
+s	_course:s1.verbcod	Tu l'écoutes?
+s	_course:s1.verbcod	Tu me manques.
+s	_course:s1.verbcod	Tu ressembles à qui?
+s	_course:s1.verbcod	Tu réponds à ton chef?
+s	_course:s1.verbcod	Tu téléphones à qui?
+s	_course:s1.verbcod	Tu écoutes ta sœur?
+s	_course:s1.verbcod	Vous me manquez.
+s	_course:s1.verbcod	Vous écoutez le professeur?
+s	_course:s1.verbcod	À un policier.
+s	_course:s1.yen	Allons-y!
+s	_course:s1.yen	Au cinéma? Oui, j'y vais.
+s	_course:s1.yen	Ce restaurant est bon : on y mange souvent.
+s	_course:s1.yen	Ces croissants sont bons! J'en prends un.
+s	_course:s1.yen	Combien de langues tu parles? J'en parle trois.
+s	_course:s1.yen	De l'argent? Je n'en ai pas.
+s	_course:s1.yen	Des enfants? J'en ai deux.
+s	_course:s1.yen	Des frères et sœurs? J'en ai trois.
+s	_course:s1.yen	Des frères? J'en ai trois.
+s	_course:s1.yen	Des frères? J'en ai un. Des cousins? J'en ai beaucoup!
+s	_course:s1.yen	Des pommes? J'en prends un kilo, s'il vous plaît.
+s	_course:s1.yen	Des pommes? J'en veux un kilo, s'il vous plaît.
+s	_course:s1.yen	Des pommes? J'en voudrais un kilo, s'il vous plaît.
+s	_course:s1.yen	Des pommes? J'en voudrais un kilo.
+s	_course:s1.yen	Des tomates ? J'en voudrais un kilo.
+s	_course:s1.yen	Du café? Oui, j'en veux un peu.
+s	_course:s1.yen	Du lait? Il n'y en a plus.
+s	_course:s1.yen	Du lait? Il y en a. Des œufs? Il n'y en a plus.
+s	_course:s1.yen	Du pain? Oui, j'en veux bien.
+s	_course:s1.yen	Du pain? Oui, j'en veux.
+s	_course:s1.yen	Du sucre? Je n'en prends pas.
+s	_course:s1.yen	Elle habite chez sa tante.
+s	_course:s1.yen	Elle habite à Lyon? Oui, elle y habite.
+s	_course:s1.yen	Elle n'a pas de voiture.
+s	_course:s1.yen	Elle n'en a pas.
+s	_course:s1.yen	Elle n'est jamais allée en France.
+s	_course:s1.yen	Elle n'y est jamais allée.
+s	_course:s1.yen	Elle y habite.
+s	_course:s1.yen	Elle y travaille.
+s	_course:s1.yen	Il a une voiture? Oui, il en a une.
+s	_course:s1.yen	Il boit de l'eau.
+s	_course:s1.yen	Il en a quatre.
+s	_course:s1.yen	Il en boit.
+s	_course:s1.yen	Il est chez le médecin? Oui, il y est.
+s	_course:s1.yen	Il travaille à Marseille.
+s	_course:s1.yen	Il y a des places.
+s	_course:s1.yen	Il y a des étudiants? Oui, il y en a beaucoup.
+s	_course:s1.yen	Il y a du lait ? — Oui, il y en a.
+s	_course:s1.yen	Il y a du pain? Non, il n'y en a plus.
+s	_course:s1.yen	Il y en a.
+s	_course:s1.yen	Il y travaille.
+s	_course:s1.yen	Ils sont allés au Canada.
+s	_course:s1.yen	Ils y sont allés.
+s	_course:s1.yen	J'aime le parc: j'y vais le dimanche avec mes amis et on y mange.
+s	_course:s1.yen	J'en ai trois.
+s	_course:s1.yen	J'en bois deux le matin, mais je n'en bois plus le soir.
+s	_course:s1.yen	J'en veux.
+s	_course:s1.yen	J'en voudrais un kilo.
+s	_course:s1.yen	J'y reste.
+s	_course:s1.yen	J'y vais demain.
+s	_course:s1.yen	J'y vais le dimanche.
+s	_course:s1.yen	J'y vais.
+s	_course:s1.yen	Je n'en ai pas.
+s	_course:s1.yen	Je n'en veux plus, merci.
+s	_course:s1.yen	Je n'y suis jamais allé.
+s	_course:s1.yen	Je n'y vais pas.
+s	_course:s1.yen	Je ne connais pas la Belgique. Je n'y suis jamais allé, mais je veux y aller.
+s	_course:s1.yen	Je ne vais pas au bureau.
+s	_course:s1.yen	Je reste à la maison.
+s	_course:s1.yen	Je vais acheter du pain.
+s	_course:s1.yen	Je vais en acheter.
+s	_course:s1.yen	Je vais à la boulangerie.
+s	_course:s1.yen	Je veux du fromage.
+s	_course:s1.yen	Je veux y aller.
+s	_course:s1.yen	Je voudrais un kilo de tomates.
+s	_course:s1.yen	Le concert? J'ai envie d'y aller.
+s	_course:s1.yen	Le concert? J'aimerais y aller.
+s	_course:s1.yen	Le concert? Je veux y aller.
+s	_course:s1.yen	Le concert? Je voudrais y aller.
+s	_course:s1.yen	Le marché? J'y vais le samedi.
+s	_course:s1.yen	Le marché? J'y vais tous les samedis.
+s	_course:s1.yen	Les billets? Je les ai.
+s	_course:s1.yen	Les tickets? Je les ai.
+s	_course:s1.yen	Mes clés? Je les ai. Des clés du voisin? Je n'en ai pas.
+s	_course:s1.yen	Non, il n'y en a pas.
+s	_course:s1.yen	Non, je n'en ai pas.
+s	_course:s1.yen	Non, je n'y vais pas demain.
+s	_course:s1.yen	Non, je n'y vais pas.
+s	_course:s1.yen	Non, nous n'en avons pas.
+s	_course:s1.yen	Non, on n'en a pas.
+s	_course:s1.yen	Non, on n'y va pas.
+s	_course:s1.yen	Nous en mangeons beaucoup.
+s	_course:s1.yen	Nous mangeons beaucoup de légumes.
+s	_course:s1.yen	Nous mangeons dans ce restaurant.
+s	_course:s1.yen	Nous voulons y aller.
+s	_course:s1.yen	Nous y mangeons.
+s	_course:s1.yen	On a pris deux cafés.
+s	_course:s1.yen	On en a pris deux.
+s	_course:s1.yen	On n'y mange pas.
+s	_course:s1.yen	On va aller à la mer.
+s	_course:s1.yen	On va y aller.
+s	_course:s1.yen	On va à la plage? D'accord, on y va!
+s	_course:s1.yen	On y va ?
+s	_course:s1.yen	On y va!
+s	_course:s1.yen	Oui, il y en a.
+s	_course:s1.yen	Oui, j'en bois beaucoup.
+s	_course:s1.yen	Oui, j'en veux bien.
+s	_course:s1.yen	Oui, j'en veux un peu.
+s	_course:s1.yen	Oui, j'en veux.
+s	_course:s1.yen	Oui, j'y mange souvent.
+s	_course:s1.yen	Oui, j'y suis allé.
+s	_course:s1.yen	Oui, j'y suis allée.
+s	_course:s1.yen	Oui, j'y suis déjà allé.
+s	_course:s1.yen	Oui, j'y suis déjà allée.
+s	_course:s1.yen	Oui, j'y vais.
+s	_course:s1.yen	Oui, je vais en acheter.
+s	_course:s1.yen	Paris? Je n'y suis jamais allé.
+s	_course:s1.yen	Paris? Je n'y suis jamais allée.
+s	_course:s1.yen	Tes clés sont dans ton sac? Oui, elles y sont.
+s	_course:s1.yen	Tu as des billets? Oui, j'en ai.
+s	_course:s1.yen	Tu as des frères?
+s	_course:s1.yen	Tu as des frères? Oui, j'en ai deux.
+s	_course:s1.yen	Tu as les billets? Oui, je les ai.
+s	_course:s1.yen	Tu bois beaucoup d'eau? Oui, j'en bois beaucoup.
+s	_course:s1.yen	Tu bois beaucoup de café?
+s	_course:s1.yen	Tu cherches ton livre? Oui, je le cherche.
+s	_course:s1.yen	Tu en fais?
+s	_course:s1.yen	Tu es déjà allé au Canada?
+s	_course:s1.yen	Tu manges du fromage? Oui, j'en mange tous les jours.
+s	_course:s1.yen	Tu manges souvent dans ce restaurant?
+s	_course:s1.yen	Tu prends cette veste? Oui, je la prends.
+s	_course:s1.yen	Tu prends de la salade? Oui, j'en prends.
+s	_course:s1.yen	Tu vas acheter des fruits?
+s	_course:s1.yen	Tu vas au marché?
+s	_course:s1.yen	Tu vas au marché? Oui, j'y vais.
+s	_course:s1.yen	Tu vas à Paris demain?
+s	_course:s1.yen	Tu vas à la piscine ? — Oui, j'y vais le lundi.
+s	_course:s1.yen	Tu veux aller au cinéma?
+s	_course:s1.yen	Tu veux du dessert?
+s	_course:s1.yen	Tu veux du gâteau? — Oui, j'en veux bien un peu.
+s	_course:s1.yen	Tu veux du thé? Oui, j'en veux bien.
+s	_course:s1.yen	Tu veux y aller?
+s	_course:s1.yen	Un café? Non merci, j'en ai déjà bu deux.
+s	_course:s1.yen	Vous avez des enfants ? — Oui, j'en ai trois.
+s	_course:s1.yen	Vous avez des enfants? Oui, j'en ai deux.
+s	_course:s1.yen	Vous avez des tomates? J'en voudrais un kilo. Et des œufs? J'en prends six.
+s	_course:s1.yen	Vous avez une voiture?
+s	_course:s1.yen	Vous avez une voiture? Oui, j'en ai une.
+s	_course:s1.yen	Vous connaissez mes parents? Oui, je les connais.
+s	_course:s1.yen	Vous pouvez en prendre deux.
+s	_course:s1.yen	Vous voulez des frites? Oui, j'en veux bien.
+s	_course:s1.yen	À Lyon? J'y habite.
 s	_idioms	Acheter la robe avant la bague ? C'est mettre la charrue avant les bœufs.
 s	_idioms	Allez, deux pages à lire, ce n'est pas la mer à boire.
 s	_idioms	Appelons un chat un chat : c'est un échec.
@@ -2413,6 +3817,9 @@ s	_sheet:cp2	si tu étais venu
 s	_sheet:cxf.art1	J'aime le thé.
 s	_sheet:cxf.art1	L'école commence à huit heures.
 s	_sheet:cxf.art1	Tu as une idée?
+s	_sheet:cxf.cco1	Marie? Je lui ressemble.
+s	_sheet:cxf.cco1	Mes amis? Je leur écris souvent.
+s	_sheet:cxf.cco1	Paul veut la clé. Je lui donne la clé.
 s	_sheet:cxf.cet1	C'est bon.
 s	_sheet:cxf.cet1	C'est un ami.
 s	_sheet:cxf.cet1	C'est un bon film.
@@ -2422,6 +3829,29 @@ s	_sheet:cxf.cet1	Le café est à droite.
 s	_sheet:cxf.cet1	Le français, c'est facile!
 s	_sheet:cxf.cet1	Paul? Il est médecin.
 s	_sheet:cxf.cet1	Regarde, c'est ma sœur.
+s	_sheet:cxf.cod1	Je l'attends.
+s	_sheet:cxf.cod1	Je la cherche.
+s	_sheet:cxf.cod1	Je le prends.
+s	_sheet:cxf.cod1	Je ne les trouve pas.
+s	_sheet:cxf.cod1	La clé? Je la cherche.
+s	_sheet:cxf.cod1	Le bus? Je le prends ici.
+s	_sheet:cxf.cod1	Le lait? Je le mets dans le frigo.
+s	_sheet:cxf.cod1	Nous l'invitons.
+s	_sheet:cxf.cod1	Tes parents? Je les connais.
+s	_sheet:cxf.cod2	J'aime ça.
+s	_sheet:cxf.cod2	Je vais l'acheter.
+s	_sheet:cxf.cod2	Le sport? Je déteste ça.
+s	_sheet:cxf.cod2	Tu aimes le chocolat? Oui, j'aime ça!
+s	_sheet:cxf.coi1	Ils aiment leurs enfants.
+s	_sheet:cxf.coi1	Je donne le livre à Ana.
+s	_sheet:cxf.coi1	Je lui écris.
+s	_sheet:cxf.coi1	Marie? Je lui parle souvent.
+s	_sheet:cxf.coi1	Mes amis? Je leur écris.
+s	_sheet:cxf.coi1	leur
+s	_sheet:cxf.coi2	Il ne m'a pas répondu.
+s	_sheet:cxf.coi2	Il nous parle.
+s	_sheet:cxf.coi2	Je peux vous aider, madame?
+s	_sheet:cxf.coi2	Vous me comprenez? Oui, je vous comprends.
 s	_sheet:cxf.dmo1	C'est la voiture d'Ana.
 s	_sheet:cxf.dmo1	Cet homme parle espagnol.
 s	_sheet:cxf.dmo1	Cette femme est médecin.
@@ -2443,6 +3873,22 @@ s	_sheet:cxf.neg1	Il ne boit pas d'eau.
 s	_sheet:cxf.neg1	Il y a de l'eau? Non, il n'y a pas d'eau.
 s	_sheet:cxf.neg1	Je n'ai pas de vélo.
 s	_sheet:cxf.neg1	Je n'aime pas le thé.
+s	_sheet:cxf.ngt1	Elle ne fume plus.
+s	_sheet:cxf.ngt1	Elle ne mange que des légumes.
+s	_sheet:cxf.ngt1	Il ne dort pas encore.
+s	_sheet:cxf.ngt1	Il ne sort jamais.
+s	_sheet:cxf.ngt1	Je n'ai qu'un frère.
+s	_sheet:cxf.ngt1	On ne voit personne.
+s	_sheet:cxf.ord1	C'est un bon restaurant français.
+s	_sheet:cxf.ord1	Elle parle bien anglais.
+s	_sheet:cxf.ord1	Il parle bien français.
+s	_sheet:cxf.ord1	Je mange toujours ici.
+s	_sheet:cxf.ord1	Je prends toujours le métro.
+s	_sheet:cxf.ord1	On mange une pizza à la maison.
+s	_sheet:cxf.ord1	Samedi, je travaille.
+s	_sheet:cxf.ord2	J'ai déjà mangé.
+s	_sheet:cxf.ord2	Je n'ai pas encore mangé.
+s	_sheet:cxf.ord2	On a mangé ici.
 s	_sheet:cxf.plc1	Elle travaille en Espagne.
 s	_sheet:cxf.plc1	Il habite au Canada.
 s	_sheet:cxf.plc2	Où sont les toilettes? Je vais aux toilettes.
@@ -2478,6 +3924,20 @@ s	_sheet:cxf.ptf1	Le matin, je bois du café.
 s	_sheet:cxf.ptf2	Elle a beaucoup de livres.
 s	_sheet:cxf.ptf2	un kilo de pommes
 s	_sheet:cxf.ptf2	un verre de lait
+s	_sheet:cxf.qel1	Avec quoi?
+s	_sheet:cxf.qel1	De quoi tu parles? De mon travail.
+s	_sheet:cxf.qel1	Qu'est-ce que tu vois ?
+s	_sheet:cxf.qel1	Qu'est-ce qui se passe ?
+s	_sheet:cxf.qel1	Que faites-vous?
+s	_sheet:cxf.qel1	Qui tu vois ?
+s	_sheet:cxf.qel1	Qui vient ?
+s	_sheet:cxf.qel1	Tu manges quoi? Une pizza.
+s	_sheet:cxf.qel1	À qui tu penses ?
+s	_sheet:cxf.qel1	À qui tu téléphones? À ma mère.
+s	_sheet:cxf.qel1	À quoi tu penses ?
+s	_sheet:cxf.qel2	Il y a trois trains. Lequel va à Lyon?
+s	_sheet:cxf.qel2	J'ai deux robes. Laquelle tu préfères?
+s	_sheet:cxf.qel2	Quels livres? Les livres de Paul.
 s	_sheet:cxf.qst1	C'est loin ?
 s	_sheet:cxf.qst1	Est-ce qu'il a faim ?
 s	_sheet:cxf.qst1	Est-ce qu'il vient?
@@ -2495,10 +3955,19 @@ s	_sheet:cxf.qst2	Est-elle là?
 s	_sheet:cxf.qst2	Parle-t-il anglais ?
 s	_sheet:cxf.qst2	Parle-t-il anglais?
 s	_sheet:cxf.qst2	Paul vient-il ?
+s	_sheet:cxf.rsp1	Bonjour, madame.
+s	_sheet:cxf.rsp1	J'habite à Lyon. Moi aussi!
+s	_sheet:cxf.rsp1	Moi si.
+s	_sheet:cxf.rsp1	Pas moi.
+s	_sheet:cxf.rsp1	Tu as faim? Oui, j'ai très faim.
+s	_sheet:cxf.rsp1	Tu ne viens pas? Si, j'arrive!
 s	_sheet:cxf.tme1	le cinq juin
 s	_sheet:cxf.tme1	le premier mai
 s	_sheet:cxf.tme1	quatre heures et demie
 s	_sheet:cxf.tme1	trois heures moins le quart
+s	_sheet:cxf.vco1	Ce film me plaît.
+s	_sheet:cxf.vco1	Je cherche Paul.
+s	_sheet:cxf.vco1	Paul? Je lui demande l'heure.
 s	_sheet:cxf.wqs1	Combien d'enfants avez-vous?
 s	_sheet:cxf.wqs1	Comment arrive-t-il ?
 s	_sheet:cxf.wqs1	Comment est-ce qu'il arrive ?
@@ -2511,6 +3980,17 @@ s	_sheet:cxf.wqs1	Quand pars-tu ?
 s	_sheet:cxf.wqs1	Que fais-tu ?
 s	_sheet:cxf.wqs1	Quel est ton nom?
 s	_sheet:cxf.wqs1	Tu fais quoi ce soir?
+s	_sheet:cxf.yen1	Il y habite.
+s	_sheet:cxf.yen1	Tu vas au cinéma? — Oui, j'y vais.
+s	_sheet:cxf.yen1	Tu vas chez le médecin? Oui, j'y vais.
+s	_sheet:cxf.yen1	Tu vas à Paris? Oui, j'y vais demain.
+s	_sheet:cxf.yen2	Il n'en a pas.
+s	_sheet:cxf.yen2	On va en acheter.
+s	_sheet:cxf.yen2	Tu as de l'argent? — Oui, j'en ai.
+s	_sheet:cxf.yen2	Tu as des clés? Oui, j'en ai.
+s	_sheet:cxf.yen2	Tu as des frères? Oui, j'en ai trois.
+s	_sheet:cxf.yen2	Tu as mes clés? Oui, je les ai.
+s	_sheet:cxf.yen2	Tu veux du café? Oui, j'en veux bien.
 s	_sheet:fp1	Il va aller chez le médecin.
 s	_sheet:fp1	Il va pleuvoir.
 s	_sheet:fp1	Ils ne vont pas sortir.
@@ -2996,7 +4476,7 @@ s	_sheet:pr8	Nous ne nous dépêchons pas.
 s	_sheet:pr8	Nous nous promenons au parc.
 s	_sheet:pr8	elle s'occupe de son fils
 s	_sheet:pr8	nous promenons
-s	_sheet:pr8	nous reposons
+w	_sheet:pr8	nous reposons
 s	_sheet:pv1	Ici, on parle français.
 s	_sheet:pv1	La porte est fermée.
 s	_sheet:pv1	La salle est décorée pour la fête.
