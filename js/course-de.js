@@ -2092,6 +2092,7 @@ function cxMockKeyAt(day) {
 function cxMockName(k, short = false) {
   if (!/^\d{4}-\d{2}-[ab]$/.test(String(k || ""))) return "";
   if (short) return `${+cxMockBy(k).slice(8, 10)} ${cxMonthName(k.slice(0, 7), false)}`;
+  if (CX_FR) return `${k.endsWith("-a") ? "mediados" : "fin"} de ${cxMonthName(k.slice(0, 7))}`;
   return `${k.endsWith("-a") ? "Mid" : "End-of"}-${cxMonthName(k.slice(0, 7))}`;
 }
 // The mocks kept: { open, hist } — the monthly ones of before (key

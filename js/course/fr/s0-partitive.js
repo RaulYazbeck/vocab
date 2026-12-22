@@ -42,7 +42,7 @@ cxPack({
             { at: "r1", k: "pick", q: "Je mange ___ salade.", o: ["de la", "du", "de l'"], a: 0, why: "salade es femenino: **de la**." },
             { at: "r1", k: "type", cx: true, q: "Tu bois ___ eau ? (cantidad sin precisar)", a: ["de l'"], r: ["ptf.forms"], why: "eau empieza con vocal: **de l'**eau." },
             { at: "r2", k: "pick", q: "Quiero pan.", o: ["Je veux du pain.", "Je veux pain.", "Je veux de pain."], a: 0, why: "El hueco del español se llena con **du**." },
-            { at: "r2", k: "pick", q: "J'ai ___ chance !", o: ["de la", "la", "une"], a: 0, why: "*Tengo suerte*: también con ideas, **de la** chance." },
+            { at: "r2", k: "pick", q: "J'ai ___ chance !", o: ["de la", "la", "de"], a: 0, why: "*Tengo suerte*: también con ideas, **de la** chance." },
             { at: "r3", k: "pick", q: "J'adore ___ chocolat.", o: ["le", "du", "de"], a: 0, why: "adorer habla de la cosa en general: **le**." },
             { at: "r3", k: "pick", q: "Le matin, je bois ___ café.", o: ["du", "le", "de"], a: 0, why: "Tomas una parte, no todo el café del mundo: **du**." },
             { at: "table", k: "pick", q: "Elle achète ___ fruits.", o: ["des", "du", "de la"], a: 0, why: "Varios, se cuentan: **des**." },

@@ -139,7 +139,7 @@ cxPack({
           { q: "Es un buen restaurante.", a: ["C'est un bon restaurant."], r: ["cet.noun"] },
           { q: "Paul es mesero. Es amable.", a: ["Paul est serveur. Il est gentil.", "Paul est serveur. Il est sympa.", "Paul est serveur. Il est sympathique.", "Paul est serveur. Il est aimable."], r: ["cet.il"] },
           { q: "¿Hay leche?", a: ["Il y a du lait ?", "Est-ce qu'il y a du lait ?", "Y a-t-il du lait ?"], r: ["cet.ilya"] },
-          { q: "El francés es difícil. (en general)", a: ["Le français, c'est difficile.", "Le français est difficile.", "C'est difficile, le français."], r: ["cet.adj"] },
+          { q: "El francés es difícil. (en general)", a: ["Le français, c'est difficile.", "Le français est difficile.", "C'est difficile, le français.", "Le français, c'est dur."], r: ["cet.adj"] },
           { q: "Son mis papás.", a: ["Ce sont mes parents.", "C'est mes parents."], r: ["cet.noun"] },
         ] },
         // ── 3.12: production — write your own ──

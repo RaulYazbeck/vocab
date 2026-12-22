@@ -185,7 +185,7 @@ cxPack({
         { id: "f4.6", ex: "4.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Vale cualquiera de las tres formas.", items: [
           { q: "¿Tienes hambre?", a: ["Tu as faim ?"], r: ["qst.int", "qst.est"] },
           { q: "¿Habla usted inglés?", a: ["Vous parlez anglais ?"], r: ["qst.int", "qst.est", "qst.inv"] },
-          { q: "¿Está lejos?", a: ["C'est loin ?", "Est-ce loin ?", "Est-ce que c'est loin ?"], r: ["qst.int", "qst.est"] },
+          { q: "¿Está lejos?", a: ["C'est loin ?", "Est-ce loin ?", "Est-ce que c'est loin ?", "C'est loin d'ici ?", "Est-ce loin d'ici ?", "Est-ce que c'est loin d'ici ?"], r: ["qst.int", "qst.est"] },
           { q: "¿Hay una farmacia aquí?", a: ["Il y a une pharmacie ici ?", "Il y a une pharmacie par ici ?", "Y a-t-il une pharmacie ici ?", "Y a-t-il une pharmacie par ici ?", "Est-ce qu'il y a une pharmacie ici ?", "Est-ce qu'il y a une pharmacie par ici ?"], r: ["qst.est", "qst.t"] },
           { q: "¿Tiene usted una habitación?", a: ["Vous avez une chambre ?"], r: ["qst.int", "qst.inv"] },
           { q: "¿Marie viene mañana?", a: ["Marie vient demain ?", "Est-ce que Marie vient demain ?", "Marie vient-elle demain ?"], r: ["qst.est", "qst.noun"] },

@@ -3,7 +3,7 @@
 // test suite the German and the French app have, serves the repo itself, and
 // prints one line a check (pass / FAIL, seconds, its last line of output).
 //
-//   node tools/check-all.mjs                 # everything (≈ 25–40 minutes)
+//   node tools/check-all.mjs                 # everything (over an hour)
 //   node tools/check-all.mjs --fast          # without the long sims and the slow browser runs
 //   node tools/check-all.mjs --only de       # the German app's checks (and the shared ones)
 //   node tools/check-all.mjs --only fr       # the French app's checks (and the shared ones)
@@ -63,6 +63,8 @@ const course = lang => {
     C(p + "sim-app", lang, "tools/course/sim-app.mjs", [...L, "--days", "45"], { browser: true, slow: true, needs }),
   ];
 };
+// (a script that serves its own copy gets a port of its own)
+let _port = 8900; const xport = () => String(_port++);
 const CHECKS = [
   ...course("de"),
   ...course("fr"),
@@ -92,6 +94,19 @@ const CHECKS = [
   // the French decks: append-only and no gap with the German decks (tools/decks)
   C("decks.parity", "fr", "tools/decks/parity.mjs", ["--check"]),
   C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
+  // the rest of the browser and sync tests, one name a script — here so none
+  // goes stale unseen (three had, 22 Dec 2026)
+  ...["t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  ...["test-hub", "test-hub-marks", "test-usage-archive", "test-voice-log"].map(n => C("sync." + n, "de", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  ...["t-adopt", "t-alwayson", "t-drill", "t-drillsweep", "t-flows", "t-forms", "t-gamesweep", "t-gameverbs", "t-logs", "t-plan", "t-plural", "t-quiz", "t-review", "t-sentences", "t-session", "t-sheetday", "t-slots-edge", "t-slots-tense", "t-strays", "t-switch", "t-tense", "t-typing", "t-umlaut", "test-sync"].map(n => C("vt." + n, "de", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  ...["t-adopt", "t-alwayson", "t-drill", "t-drillsweep", "t-forms", "t-gameverbs", "t-plan", "t-session", "t-sheetday", "t-tense"].map(n => C(`vt.${n}-fr`, "fr", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr" } })),
+  // (every game × rank takes over ten minutes: in parts, by game)
+  C("vt.t-gamematrix-menu", "de", "tools/verb-track/t-gamematrix.mjs", [], { browser: true, slow: true, env: { PART: "menu,runs" } }),
+  ...["match,blitz,rain", "gender,listen,plural", "cloze,scramble,builder", "cases,conj,timeline,boss", "thread,truefalse,typerush,timer"].map((g, i) =>
+    C("vt.t-gamematrix-" + (i + 1), "de", "tools/verb-track/t-gamematrix.mjs", [], { browser: true, slow: true, env: { PART: "ranks,twists,bonus,rankup", ONLY: g } })),
+  C("day.t-sounds-fr", "fr", "tools/day/t-sounds.mjs", [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } }),
+  C("sync.test-hub-fr", "fr", "tools/sync/test-hub.mjs", [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } }),
   // voice (both apps)
   C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "runtime"], { slow: true }),
 ];

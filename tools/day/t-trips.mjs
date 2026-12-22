@@ -29,6 +29,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { serveRepo } from "./serve.mjs";
+import { closePage } from "./close-page.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
@@ -91,7 +92,7 @@ async function net(dev, on) {
 }
 // Opens the app afresh (the app was closed) at moment t in time zone tz.
 async function open(dev, t, tz = dev.tz, { seed } = {}) {
-  if (dev.page) { await dev.page.close({ runBeforeUnload: true }); dev.page = null; }
+  if (dev.page) { await closePage(dev.page); dev.page = null; }
   if (tz !== dev.tz) { await dev.ctx.close(); throw new Error("a context's time zone is fixed: use move()"); }
   const page = await dev.ctx.newPage();
   dev.t = t;
@@ -111,7 +112,7 @@ async function open(dev, t, tz = dev.tz, { seed } = {}) {
 // the same storage (the phone's clock switches zone; its data stays).
 async function move(dev, cloud, tz) {
   const st = dev.page ? await dev.page.context().storageState() : await dev.ctx.storageState();
-  if (dev.page) { await dev.page.close({ runBeforeUnload: true }); dev.page = null; }
+  if (dev.page) { await closePage(dev.page); dev.page = null; }
   await dev.ctx.close();
   const nd = await device(cloud, dev.name, tz);
   // storage carried over: localStorage of the app's origin
@@ -210,7 +211,7 @@ const scenarios = {
     await at(s.phone, PLANE); await wake(s.phone.page);
     const pl = await answer(s.phone.page, 60);
     ok(pl.day === "2026-12-12", "on the plane: still Saturday", pl);
-    await s.phone.page.close({ runBeforeUnload: true }); s.phone.page = null;
+    await closePage(s.phone.page); s.phone.page = null;
     // landed: the phone switches to Frankfurt time and gets the network back
     await move(s.phone, s.cloud, "Europe/Berlin");
     await net(s.phone, true);
@@ -244,7 +245,7 @@ const scenarios = {
     const pl = await answer(s.phone.page, 60);
     ok(pl.day === "2026-12-12", "on the plane: still Saturday", pl);
     await settle(s.phone.page); // in-flight wifi: the plane session reaches the cloud
-    await s.phone.page.close({ runBeforeUnload: true }); s.phone.page = null;
+    await closePage(s.phone.page); s.phone.page = null;
     // the laptop first: opened in Frankfurt, the cloud's day still Saturday
     await move(s.laptop, s.cloud, "Europe/Berlin");
     await open(s.laptop, Z("2026-12-13T13:00:00Z")); await settle(s.laptop.page);
@@ -252,7 +253,7 @@ const scenarios = {
     checkDay("laptop in Frankfurt", lp, "2026-12-13");
     ok(lp.start > PLANE, "laptop: Sunday began after the plane session", lp.startIso);
     await answer(s.laptop.page, 10); await settle(s.laptop.page);
-    await s.laptop.page.close({ runBeforeUnload: true }); s.laptop.page = null;
+    await closePage(s.laptop.page); s.laptop.page = null;
     // then the phone, in Frankfurt
     await move(s.phone, s.cloud, "Europe/Berlin");
     await open(s.phone, LAND); await settle(s.phone.page);
@@ -268,7 +269,7 @@ const scenarios = {
     await net(s.phone, false);
     await at(s.phone, PLANE); await wake(s.phone.page);
     await answer(s.phone.page, 60);
-    await s.phone.page.close({ runBeforeUnload: true }); s.phone.page = null;
+    await closePage(s.phone.page); s.phone.page = null;
     await move(s.phone, s.cloud, "Europe/Berlin");
     // landed, still no network: Sunday studied offline
     await open(s.phone, LAND);
@@ -294,7 +295,7 @@ const scenarios = {
     await open(s.phone, Z("2026-12-21T08:00:00Z")); await answer(s.phone.page, 40); await settle(s.phone.page);
     // the plane home (still on Frankfurt time): more of Monday
     await at(s.phone, Z("2026-12-21T12:00:00Z")); await answer(s.phone.page, 30); await settle(s.phone.page);
-    await s.phone.page.close({ runBeforeUnload: true }); s.phone.page = null;
+    await closePage(s.phone.page); s.phone.page = null;
     // landed in Mexico at 7 PM Monday… and opened at 1 AM (still Monday by the clock), then 5 AM Tuesday
     await move(s.phone, s.cloud, "America/Mexico_City");
     await open(s.phone, Z("2026-12-22T01:00:00Z")); await settle(s.phone.page);
@@ -318,7 +319,7 @@ const scenarios = {
     const s = await setup();
     await open(s.laptop, Z("2026-12-13T12:00:00Z")); // 6 AM Sunday in Mexico
     await answer(s.laptop.page, 25); await settle(s.laptop.page);
-    await s.laptop.page.close({ runBeforeUnload: true }); s.laptop.page = null;
+    await closePage(s.laptop.page); s.laptop.page = null;
     await open(s.phone, Z("2026-12-13T15:00:00Z")); await settle(s.phone.page); // 9 AM
     const a = await look(s.phone.page);
     checkDay("phone at 9 AM", a, "2026-12-13", { tookMax: 25 });

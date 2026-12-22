@@ -654,7 +654,7 @@ w	_agree	les tribunaux
 w	_agree	les trous
 w	_agree	les virus
 w	_agree	les voix
-s	_course:s0.art	Bonjour, je voudrais un café et une baguette, s'il vous plaît.
+s	_course:s0.art	Bonjour, je voudrais un café et un croissant, s'il vous plaît.
 s	_course:s0.art	C'est un bon restaurant.
 s	_course:s0.art	C'est un livre.
 s	_course:s0.art	C'est une photo.
@@ -707,6 +707,7 @@ s	_course:s0.art	Je n'aime pas les lundis.
 s	_course:s0.art	Je préfère l'été, parce que j'aime la chaleur.
 s	_course:s0.art	Je préfère l'été.
 s	_course:s0.art	Je préfère le thé.
+s	_course:s0.art	Je veux du café et un croissant.
 s	_course:s0.art	Je veux un café et un croissant.
 s	_course:s0.art	Je vois l'église.
 s	_course:s0.art	Je vois une église.
@@ -717,6 +718,7 @@ s	_course:s0.art	L'école est petite.
 s	_course:s0.art	L'école est proche.
 s	_course:s0.art	L'école est près d'ici.
 s	_course:s0.art	L'école est près.
+s	_course:s0.art	L'école est tout près.
 s	_course:s0.art	L'école est à côté de la gare.
 s	_course:s0.art	L'école est à côté.
 s	_course:s0.art	L'école n'est pas loin.
@@ -834,6 +836,7 @@ s	_course:s0.cest	La pharmacie est à droite.
 s	_course:s0.cest	Le film est bien?
 s	_course:s0.cest	Le français est difficile.
 s	_course:s0.cest	Le français, c'est difficile.
+s	_course:s0.cest	Le français, c'est dur.
 s	_course:s0.cest	Le jean est joli, mais il est trop petit.
 s	_course:s0.cest	Le musée est dans cette rue.
 s	_course:s0.cest	Ma maison est près de la gare. Il y a un marché à côté.
@@ -917,6 +920,7 @@ s	_course:s0.gender	On cherche le bureau du directeur.
 s	_course:s0.gender	On va à la mer cet été?
 s	_course:s0.gender	Où est la station de métro?
 s	_course:s0.gender	Où est le musée?
+s	_course:s0.gender	Où est-ce que se trouve le musée?
 s	_course:s0.gender	Où se trouve le musée?
 s	_course:s0.gender	Paul est serveur et Chloé est infirmière.
 w	_course:s0.gender	un acteur
@@ -1105,10 +1109,12 @@ s	_course:s0.num	Aujourd'hui, nous sommes le 1er mai.
 s	_course:s0.num	Aujourd'hui, nous sommes le premier mai.
 s	_course:s0.num	Aujourd'hui, on est le 1er mai.
 s	_course:s0.num	Aujourd'hui, on est le premier mai.
+s	_course:s0.num	C'est le 1er mai aujourd'hui.
 s	_course:s0.num	C'est le 1er mai.
 s	_course:s0.num	C'est le 5 juin.
 s	_course:s0.num	C'est le cinq juin.
 s	_course:s0.num	C'est le premier janvier.
+s	_course:s0.num	C'est le premier mai aujourd'hui.
 s	_course:s0.num	C'est le premier mai.
 s	_course:s0.num	C'est soixante-dix euros.
 s	_course:s0.num	Cela coûte soixante-dix euros.
@@ -1128,9 +1134,12 @@ s	_course:s0.num	Il est midi.
 s	_course:s0.num	Il est minuit.
 s	_course:s0.num	Il est neuf heures et quart.
 s	_course:s0.num	Il est onze heures moins le quart.
+s	_course:s0.num	Il est quatorze heures.
 s	_course:s0.num	Il est quatre heures quarante-cinq.
+s	_course:s0.num	Il est seize heures quarante-cinq.
 s	_course:s0.num	Il est sept heures moins dix.
 s	_course:s0.num	Il est six heures et demie.
+s	_course:s0.num	Il est treize heures trente.
 s	_course:s0.num	Il est trois heures.
 s	_course:s0.num	Il est une heure et demie.
 s	_course:s0.num	Il est une heure trente.
@@ -1154,17 +1163,25 @@ s	_course:s0.num	Le samedi, je fais les courses à dix heures et je vais au cin�
 s	_course:s0.num	Le ticket coûte quatre-vingt-dix euros.
 s	_course:s0.num	Le train part à midi.
 s	_course:s0.num	Le train part à neuf heures.
+s	_course:s0.num	Le train part à vingt heures.
 s	_course:s0.num	Les chaussures coûtent cent euros.
 s	_course:s0.num	Ma mère a soixante-deux ans et mon grand-père a quatre-vingt-dix ans.
+s	_course:s0.num	Mon anniversaire est le 3 juin.
 s	_course:s0.num	Mon anniversaire est le trois juin.
+s	_course:s0.num	Mon anniversaire, c'est le 3 juin.
 s	_course:s0.num	Mon anniversaire, c'est le douze octobre.
 s	_course:s0.num	Mon anniversaire, c'est le premier mai.
 s	_course:s0.num	Mon anniversaire, c'est le trois juin.
 s	_course:s0.num	Mon grand-père a quatre-vingts ans.
 s	_course:s0.num	Nous déjeunons à midi et quart.
+s	_course:s0.num	Nous déjeunons à midi quinze.
 s	_course:s0.num	Nous mangeons à midi et quart.
+s	_course:s0.num	Nous mangeons à midi quinze.
 s	_course:s0.num	On déjeune à midi et quart.
+s	_course:s0.num	On déjeune à midi quinze.
 s	_course:s0.num	On mange à midi et quart.
+s	_course:s0.num	On mange à midi quinze.
+s	_course:s0.num	Tous les lundis, je travaille.
 s	_course:s0.num	Zéro six, soixante-quinze, vingt et un, quatre-vingts, quatorze.
 s	_course:s0.num	À huit heures, le train part.
 s	_course:s0.num	Ça coûte soixante-dix euros.
@@ -1658,6 +1675,7 @@ s	_course:s0.pron	J'habite à Paris.
 s	_course:s0.pron	Je suis Mexicain.
 s	_course:s0.pron	Je suis mexicain et j'habite à Paris.
 s	_course:s0.pron	Je suis mexicaine. J'habite à Lyon. Je travaille dans un restaurant.
+s	_course:s0.pron	La clé est où? Elle est sur la table.
 s	_course:s0.pron	La soupe est chaude?
 s	_course:s0.pron	Le film commence? Oui, il commence.
 s	_course:s0.pron	Le week-end, on va au parc et on joue au foot.
@@ -1760,6 +1778,7 @@ s	_course:s0.q	Avez-vous l'heure?
 s	_course:s0.q	Avez-vous une chambre pour deux personnes? Est-ce qu'il y a le wifi?
 s	_course:s0.q	Avez-vous une chambre?
 s	_course:s0.q	Avez-vous une table pour deux ?
+s	_course:s0.q	C'est loin d'ici?
 s	_course:s0.q	C'est loin.
 s	_course:s0.q	C'est loin?
 s	_course:s0.q	Ce n'est pas loin? Si, c'est très loin.
@@ -1767,6 +1786,7 @@ s	_course:s0.q	Elle est mexicaine?
 s	_course:s0.q	Elle parle anglais.
 s	_course:s0.q	Elle parle anglais?
 s	_course:s0.q	Elle travaille ici.
+s	_course:s0.q	Est-ce loin d'ici?
 s	_course:s0.q	Est-ce loin?
 s	_course:s0.q	Est-ce qu'elle parle anglais?
 s	_course:s0.q	Est-ce qu'elle travaille ici?
@@ -1778,6 +1798,7 @@ s	_course:s0.q	Est-ce qu'ils habitent à Paris?
 s	_course:s0.q	Est-ce qu'on prend le métro?
 s	_course:s0.q	Est-ce que Marie vient demain?
 s	_course:s0.q	Est-ce que Marie vient?
+s	_course:s0.q	Est-ce que c'est loin d'ici?
 s	_course:s0.q	Est-ce que c'est loin?
 s	_course:s0.q	Est-ce que le magasin est ouvert le dimanche?
 s	_course:s0.q	Est-ce que le musée est ouvert?
@@ -1980,6 +2001,7 @@ s	_course:s0.verbs	Le train vient de partir.
 s	_course:s0.verbs	Les enfants veulent jouer.
 s	_course:s0.verbs	Ma grand-mère a quatre-vingts ans.
 s	_course:s0.verbs	Mes amis viennent ce soir.
+s	_course:s0.verbs	Mes copains viennent ce soir.
 s	_course:s0.verbs	Mes parents vont au marché.
 s	_course:s0.verbs	N'ayez pas peur!
 s	_course:s0.verbs	Ne fume pas ici!
@@ -2003,6 +2025,7 @@ s	_course:s0.verbs	Parlez !
 s	_course:s0.verbs	Parlons !
 s	_course:s0.verbs	Partons maintenant!
 s	_course:s0.verbs	Pourriez-vous répéter?
+s	_course:s0.verbs	Pouvez-vous répéter, s'il vous plaît?
 s	_course:s0.verbs	Prends !
 s	_course:s0.verbs	Prenez !
 s	_course:s0.verbs	Prenez le métro!
@@ -2036,6 +2059,7 @@ s	_course:s0.verbs	Vous avez choisi?
 s	_course:s0.verbs	Vous avez soif?
 s	_course:s0.verbs	Vous faites quoi?
 s	_course:s0.verbs	Vous n'avez pas peur.
+s	_course:s0.verbs	Vous pouvez répéter, s'il vous plaît?
 s	_course:s0.verbs	Vous pouvez répéter?
 s	_course:s0.verbs	Vous prenez le métro.
 s	_course:s0.verbs	Vous venez de rentrer?
@@ -2057,8 +2081,11 @@ s	_course:s0.wq	C'est qui?
 s	_course:s0.wq	C'est qui? C'est mon voisin.
 s	_course:s0.wq	C'est quoi ton adresse?
 s	_course:s0.wq	C'est quoi, ton adresse?
+s	_course:s0.wq	Combien as-tu d'enfants?
 s	_course:s0.wq	Combien cela coûte-t-il?
 s	_course:s0.wq	Combien cela coûte?
+s	_course:s0.wq	Combien coûte-t-elle?
+s	_course:s0.wq	Combien coûte-t-il?
 s	_course:s0.wq	Combien d'enfants as-tu?
 s	_course:s0.wq	Combien d'enfants tu as?
 s	_course:s0.wq	Combien de frères as-tu?
@@ -2072,6 +2099,7 @@ s	_course:s0.wq	Combien de frères tu as?
 s	_course:s0.wq	Combien est-ce que c'est?
 s	_course:s0.wq	Combien est-ce que ça coûte?
 s	_course:s0.wq	Combien ça coûte?
+s	_course:s0.wq	Combien ça fait?
 s	_course:s0.wq	Comment est-ce qu'elle arrive?
 s	_course:s0.wq	Comment est-ce que tu t'appelles?
 s	_course:s0.wq	Comment t'appelles-tu?
@@ -2080,7 +2108,9 @@ s	_course:s0.wq	Comment vous appelez-vous? D'où venez-vous? Où travaillez-vous
 s	_course:s0.wq	Comment était le voyage? Qu'est-ce que tu veux manger?
 s	_course:s0.wq	Elle achète quelles chaussures?
 s	_course:s0.wq	Elle arrive comment?
+s	_course:s0.wq	Elle coûte combien?
 s	_course:s0.wq	Elle part quand? Lundi.
+s	_course:s0.wq	Il coûte combien?
 s	_course:s0.wq	Il est quelle heure?
 s	_course:s0.wq	Il habite où?
 s	_course:s0.wq	Il s'appelle comment? Hugo.
@@ -2121,6 +2151,7 @@ s	_course:s0.wq	Quand est-ce que tu pars?
 s	_course:s0.wq	Quand est-ce que tu pars? Demain.
 s	_course:s0.wq	Quand est-ce que vous partez?
 s	_course:s0.wq	Quand le train part-il?
+s	_course:s0.wq	Quand le train part?
 s	_course:s0.wq	Quand pars-tu?
 s	_course:s0.wq	Quand part le train?
 s	_course:s0.wq	Quand tu pars?
@@ -2401,7 +2432,7 @@ s	_sheet:cxf.dmo1	ces hôtels
 s	_sheet:cxf.dmo1	le vélo de Paul
 s	_sheet:cxf.gnr1	Le fromage est bon.
 s	_sheet:cxf.gnr1	Le gâteau est petit.
-s	_sheet:cxf.gnr2	J'ai mal à la dent.
+s	_sheet:cxf.gnr2	La dent est blanche.
 s	_sheet:cxf.nbr1	deux euros cinquante
 s	_sheet:cxf.nbr1	quatre-vingt-trois
 s	_sheet:cxf.nbr1	quatre-vingt-un

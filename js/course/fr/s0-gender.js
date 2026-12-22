@@ -77,7 +77,7 @@ cxPack({
             { at: "r1", k: "pick", q: "la leche → ___ lait", o: ["le", "la"], a: 0, why: "En francés es masculino: **le** lait." },
             { at: "r1", k: "type", cx: true, q: "la nariz → ___ nez", a: ["le"], r: ["gnr.lait"], why: "la nariz, pero **le** nez." },
             { at: "r2", k: "pick", q: "el mar → ___ mer", o: ["la", "le"], a: 0, why: "el mar, pero **la** mer." },
-            { at: "r2", k: "pick", q: "J'ai mal à ___ dent.", o: ["la", "le"], a: 0, why: "el diente, pero **la** dent." },
+            { at: "r2", k: "pick", q: "___ dent est blanche.", o: ["La", "Le"], a: 0, why: "el diente, pero **la** dent." },
             { at: "r3", k: "pick", q: "¿Cuál es masculino?", o: ["le vendeur", "le chaleur", "le couleur"], a: 0, why: "Una persona en -eur: **le** vendeur. Calor y color son **la**." },
             { at: "r3", k: "type", cx: true, q: "___ couleur est jolie. (le / la)", a: ["La"], r: ["gnr.eur"], why: "-eur para una cosa: **la** couleur." },
             { at: "table", k: "pick", q: "¿Cuál tiene el mismo género en los dos idiomas?", o: ["le voyage", "la dent", "le nez"], a: 0, why: "el viaje, **le** voyage: igual." },
@@ -202,7 +202,7 @@ cxPack({
           { q: "El viaje es largo.", a: ["Le voyage est long."], r: ["gnr.le"] },
           { q: "El carro es rojo.", a: ["La voiture est rouge."], r: ["gnr.la", "gnr.mer"] },
           { q: "Es una amiga.", a: ["C'est une amie."], r: ["gnr.pers"] },
-          { q: "¿Dónde está el museo?", a: ["Où est le musée ?", "Le musée est où ?", "Où se trouve le musée ?"], r: ["gnr.la"] },
+          { q: "¿Dónde está el museo?", a: ["Où est le musée ?", "Le musée est où ?", "Où se trouve le musée ?", "Où est-ce que se trouve le musée ?"], r: ["gnr.la"] },
         ] },
         // ── 1.12: production — write your own ──
         { id: "f1.12", ex: "1.12", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

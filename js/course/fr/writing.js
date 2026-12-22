@@ -37,7 +37,7 @@ cxJournalThemes([
     A2: "Explícale a un amigo cómo llegar a tu casa desde la estación.",
     B1: "¿Hay que prohibir los carros en el centro de las ciudades? Da tu opinión y tus razones." },
   { id: "travel", ico: "🧳", name: "Viajes", de: "En voyage",
-    A1: "Un lugar que te gusta: dónde está, qué hay y qué tiempo hace.",
+    A1: "Un lugar que te gusta: dónde está, qué hay y cómo es el clima.",
     A2: "Tu último viaje: a dónde fuiste, con quién, qué viste y qué comiste.",
     B1: "Un viaje en el que algo salió mal: cuenta qué pasó, cómo te sentiste y cómo terminó." },
   { id: "free", ico: "🎨", name: "Tiempo libre", de: "Mon temps libre",
@@ -79,7 +79,7 @@ cxJournal([
 
   // ── A2 · 80 words ──
   { id: "w.yesterday", th: "day", lv: "A2", de: "Hier", t: "Cuenta tu día de ayer, de la mañana a la noche: qué hiciste, a quién viste, qué comiste y cómo te fue.", help: ["Hier matin, j'ai …", "Ensuite, je suis allé(e) …", "À midi, …", "Le soir, …"], sec: "s1.pc" },
-  { id: "w.trip", th: "travel", lv: "A2", de: "Une carte postale", t: "Estás de viaje. Escríbele a un amigo: dónde estás, qué tiempo hace, qué has visto y qué vas a hacer mañana.", help: ["Cher … / Chère …,", "Je suis en vacances à …", "Hier, j'ai visité …", "Demain, on va …", "Bises,"] },
+  { id: "w.trip", th: "travel", lv: "A2", de: "Une carte postale", t: "Estás de viaje. Escríbele a un amigo: dónde estás, cómo está el clima, qué has visto y qué vas a hacer mañana.", help: ["Cher … / Chère …,", "Je suis en vacances à …", "Hier, j'ai visité …", "Demain, on va …", "Bises,"] },
   { id: "w.apology", th: "people", lv: "A2", de: "Désolé, je ne peux pas venir", t: "Un amigo te invitó a su cumpleaños y no puedes ir. Dale las gracias, discúlpate, explica por qué y propón otro día.", help: ["Merci pour ton invitation !", "Malheureusement, je ne peux pas …", "parce que …", "On peut se voir … ?"] },
   { id: "w.recipe", th: "food", lv: "A2", de: "Une recette de chez moi", t: "Un amigo francés quiere cocinar algo mexicano. Dale una receta: qué necesita, qué hace primero y qué después.", help: ["Il faut …", "D'abord, …", "Ensuite, tu ajoutes …", "À la fin, …", "Bon appétit !"] },
   { id: "w.landlord", th: "admin", lv: "A2", de: "Un problème dans l'appartement", t: "En tu departamento algo no funciona. Escríbele al dueño: qué pasa, desde cuándo, y pide que alguien vaya.", help: ["Madame, Monsieur,", "Je vous écris parce que …", "Depuis lundi, …", "Est-ce que quelqu'un peut … ?", "Cordialement,"] },

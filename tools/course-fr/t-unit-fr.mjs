@@ -261,5 +261,27 @@ globalThis.__today = "2026-12-14";
   ok(sx.checkpoint && sx.checkpoint.n === 20 && sx.checkpoint.pass === 0.8, "the checkpoint: 20 questions, 80 %");
 }
 
+// ── right answers a learner really gives, and close ones that stay wrong ──
+// (second reading of Stage 0, 22 Dec 2026: 24-hour times, everyday synonyms)
+{
+  const say = (set, q, typed) => {
+    const st = C.CX.sets[set], it = st && st.items.find(x => x.q === q);
+    return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null };
+  };
+  for (const [set, q, typed] of [
+    ["f6.6", "Son las dos.", "Il est quatorze heures."], ["f6.6", "El tren sale a las ocho.", "Le train part à vingt heures."],
+    ["f6.6", "Los lunes trabajo.", "Tous les lundis, je travaille."], ["f4.6", "¿Está lejos?", "C'est loin d'ici ?"],
+    ["f4.11", "¿Cuánto cuesta?", "Combien ça fait ?"], ["f3.6", "¿Dónde está la llave? Está en la mesa.", "Où est la clef ? Elle est sur la table."],
+    ["f9.3", "Mis amigos vienen hoy en la noche.", "Mes copains viennent ce soir."]]) {
+    const r = say(set, q, typed); ok(r.ok === true, `${set}: «${typed}» is right`, J(r));
+  }
+  for (const [set, q, typed] of [["f6.6", "Son las dos.", "Il est 2 heures."], ["f6.6", "Son las dos.", "Il est quatorze heure."], ["f6.6", "Son las dos.", "Il est douze heures."],
+    ["f3.16", "Es la bicicleta de Marie.", "C'est le vélo à Marie."], ["f4.11", "¿Cuánto cuesta?", "Comment ça coûte ?"]]) {
+    const r = say(set, q, typed); ok(r.ok === false, `${set}: «${typed}» is not`, J(r));
+  }
+  ok(/letras/.test(say("f6.6", "Son las dos.", "Il est 2 heures.").msg || J(say("f6.6", "Son las dos.", "Il est 2 heures."))), "a number in digits: told to write it out");
+  ok(C.cxMockName("2026-12-a") === "mediados de diciembre" && C.cxMockName("2026-12-b") === "fin de diciembre", "a mock's name in Spanish", C.cxMockName("2026-12-b"));
+}
+
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

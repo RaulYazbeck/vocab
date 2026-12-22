@@ -28,6 +28,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
 import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
+import { closePage } from "../day/close-page.mjs";
 const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["summary", "quiet", "broken", "marks", "deletes", "french"];
 function chrome() {
@@ -70,7 +71,7 @@ async function device(cloud, name) {
   return dev;
 }
 async function open(dev, { seed, app = "de" } = {}) {
-  if (dev.page) await dev.page.close({ runBeforeUnload: true });
+  if (dev.page) await closePage(dev.page);
   const page = await dev.ctx.newPage();
   page.on("pageerror", e => { fail++; console.log(`  ✗ [${dev.name}] page error`, String(e).slice(0, 200)); });
   await page.goto(`${BASE}/${app}/index.html`);

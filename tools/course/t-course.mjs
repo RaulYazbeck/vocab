@@ -550,7 +550,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   await page.click("#cx-jsave");
   await page.evaluate(() => {
     const t = document.getElementById("main-screen").innerText;
-    ok(/Good job — 3\d words/.test(t) && /learning log/.test(t), "saved: good job, it's in the learning log");
+    ok(/Good job — 3\d words/.test(t) && /goes to your Hub \(German › Corrections\)/.test(t) && /ticked here once corrected/.test(t), "saved: good job, it goes to the Hub to be corrected");
     const L = buildLearningReport();
     ok(/## MY WRITING \(1 text since/.test(L) && /Please correct/.test(L) && /Ich heiße <b>Raul<\/b>/.test(L) && /"writing":\[\[/.test(L), "the learning log carries the text (and its JSON)");
     { const m = buildUsageReport().match(/✍️(\d+) \((\d+)w\)/); ok(m && +m[1] >= 2 && +m[2] >= 30, `the usage report counts the day's texts (the drills' and this one) and their words (${m && m[0]})`); }

@@ -324,7 +324,7 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
 One command runs every check of both apps and sums them up (pass / FAILED,
 seconds, the last line of each); each check's whole output goes to the log folder.
 
-    node tools/check-all.mjs                  # everything (about an hour; browser checks need :8765)
+    node tools/check-all.mjs                  # everything (over an hour; browser checks need :8765)
     node tools/check-all.mjs --fast           # without the long sims
     node tools/check-all.mjs --only de|fr     # one app's checks (and those of both)
     node tools/check-all.mjs --list           # what it runs, with each command
@@ -335,7 +335,10 @@ It runs: the German course (validate, t-unit, t-course, t-ux, t-edge, t-fixes ×
 t-stage1, t-writing, sim, sim-app 45), the French course (the same with
 `--lang fr`, once `js/course-fr.js` exists), the verb track, the study day,
 quests (both apps), sync (merge, two devices — and in French) and the audio
-tests. Every session runs it before pushing; the German part must match the
+tests. Since 22 Dec 2026 also every other `t-*` / `test-*` script of
+`tools/day`, `tools/quests`, `tools/sync` and `tools/verb-track` (slow ones: left
+out by `--fast`): a new test script goes on its list, or nobody will see it break.
+A script that opens page after page closes them with `tools/day/close-page.mjs`. Every session runs it before pushing; the German part must match the
 last run.
 
 The older browser scripts (`tools/verb-track`, `tools/quests`) count Today's cards

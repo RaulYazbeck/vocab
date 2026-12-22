@@ -39,7 +39,7 @@ const CXF_PUNCT = /[.,!?;:„“"«»‚()…–—]/g;
 // apostrophe don't count.
 function cxfStrict(s) {
   return String(s || "").normalize("NFC").toLowerCase().replace(CXF_APOS, "'").replace(CXF_PUNCT, " ")
-    .replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim();
+    .replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim().replace(/(^| )clef(s?)(?= |$)/g, "$1clé$2"); // (clef: the same word, its older spelling)
 }
 // The words as written (accents kept): an elided word is a word of its own
 // (j' · ai), a hyphen splits (viens · tu).

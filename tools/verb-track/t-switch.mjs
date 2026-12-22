@@ -23,3 +23,4 @@ const out = await page.evaluate(() => {
 console.log(JSON.stringify(out, null, 1));
 console.log("errors:", errors);
 await browser.close();
+if (errors.length) process.exit(1);

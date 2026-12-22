@@ -87,6 +87,7 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
+        { t: "swap", from: "^\\d+$", to: "^[a-z-]+$", rule: "", msg: "El número va con letras.", hard: true },
         { t: "swap", from: "^heure$", to: "^heures$", rule: "tme.heure", msg: "Desde las dos, **heures** lleva **-s**.", hard: true },
         { t: "swap", from: "^heures$", to: "^heure$", rule: "tme.heure", msg: "Una sola hora: **une heure**, sin -s.", hard: true },
         { t: "missing", tok: "^heures?$", rule: "tme.heure", msg: "Falta **heure(s)**: en francés nunca se quita." },
@@ -193,14 +194,14 @@ cxPack({
         ] },
         // ── 6.6: production — the hour and the date ──
         { id: "f6.6", ex: "6.6", t: "translate", end: true, title: "La hora y la fecha en francés", how: "Traduce. Escribe la hora con letras.", items: [
-          { q: "Son las dos.", a: ["Il est deux heures."], r: ["tme.heure"] },
-          { q: "Es la una y media.", a: ["Il est une heure et demie.", "Il est une heure trente."], r: ["tme.heure", "tme.quart"] },
-          { q: "El tren sale a las ocho.", a: ["Le train part à huit heures.", "À huit heures, le train part."], r: ["tme.heure"] },
-          { q: "Es cuarto para las cinco.", a: ["Il est cinq heures moins le quart.", "Il est quatre heures quarante-cinq."], r: ["tme.quart"] },
-          { q: "Hoy es primero de mayo.", a: ["Aujourd'hui, c'est le premier mai.", "Aujourd'hui, c'est le 1er mai.", "Aujourd'hui, nous sommes le premier mai.", "Aujourd'hui, nous sommes le 1er mai.", "Aujourd'hui, on est le premier mai.", "Aujourd'hui, on est le 1er mai."], r: ["tme.date"] },
-          { q: "Los lunes trabajo.", a: ["Le lundi, je travaille."], r: ["tme.date"] },
-          { q: "Comemos a las doce y cuarto.", a: ["On mange à midi et quart.", "Nous mangeons à midi et quart.", "On déjeune à midi et quart.", "Nous déjeunons à midi et quart."], r: ["tme.heure", "tme.quart"] },
-          { q: "Mi cumpleaños es el tres de junio.", a: ["Mon anniversaire, c'est le trois juin.", "Mon anniversaire est le trois juin."], r: ["tme.date"] },
+          { q: "Son las dos.", a: ["Il est deux heures.", "Il est quatorze heures."], r: ["tme.heure"] },
+          { q: "Es la una y media.", a: ["Il est une heure et demie.", "Il est une heure trente.", "Il est treize heures trente."], r: ["tme.heure", "tme.quart"] },
+          { q: "El tren sale a las ocho.", a: ["Le train part à huit heures.", "Le train part à vingt heures.", "À huit heures, le train part."], r: ["tme.heure"] },
+          { q: "Es cuarto para las cinco.", a: ["Il est cinq heures moins le quart.", "Il est quatre heures quarante-cinq.", "Il est seize heures quarante-cinq."], r: ["tme.quart"] },
+          { q: "Hoy es primero de mayo.", a: ["Aujourd'hui, c'est le premier mai.", "Aujourd'hui, c'est le 1er mai.", "Aujourd'hui, nous sommes le premier mai.", "Aujourd'hui, nous sommes le 1er mai.", "Aujourd'hui, on est le premier mai.", "Aujourd'hui, on est le 1er mai.", "C'est le premier mai aujourd'hui.", "C'est le 1er mai aujourd'hui."], r: ["tme.date"] },
+          { q: "Los lunes trabajo.", a: ["Le lundi, je travaille.", "Tous les lundis, je travaille."], r: ["tme.date"] },
+          { q: "Comemos a las doce y cuarto.", a: ["On mange à midi et quart.", "On mange à midi quinze.", "Nous mangeons à midi et quart.", "Nous mangeons à midi quinze.", "On déjeune à midi et quart.", "On déjeune à midi quinze.", "Nous déjeunons à midi et quart.", "Nous déjeunons à midi quinze."], r: ["tme.heure", "tme.quart"] },
+          { q: "Mi cumpleaños es el tres de junio.", a: ["Mon anniversaire, c'est le trois juin.", "Mon anniversaire est le trois juin.", "Mon anniversaire, c'est le 3 juin.", "Mon anniversaire est le 3 juin."], r: ["tme.date"] },
         ] },
         // ── 6.7: production — write your own ──
         { id: "f6.7", ex: "6.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras y los números con letras. Se guarda para que Claude lo corrija.", items: [

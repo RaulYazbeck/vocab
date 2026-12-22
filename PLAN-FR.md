@@ -1068,11 +1068,9 @@ a day of Regular sessions only gets its whole lesson in session 5. Sims:
 of 140.
 German: every check as at the baseline (`de.t-unit` 945, two devices 126,
 merge 88; `de.validate` +3 only because it counts the shared files' functions,
-three more now). Red before and after, untouched: `de.t-course` (2, «saved:
-good job»), `day.t-dayend` («lastAnsweredAt» of null — today a Tuesday, so
-it isn't only Sundays). `day.t-trips` and, at the baseline, `sync.sim-two-devices`
-lose their browser at random in this container (`clock.install`, before any app
-code; the untouched code does it too): each of the six trips passes, 72 checks.
+three more now). Red before and after: `de.t-course` (2), `day.t-dayend`, and at random
+`day.t-trips` / `sync.sim-two-devices` — all five were wrong **tests**, not a
+wrong app; found and fixed in the audit below.
 `t-edge-fr` pressed the digit of an unshuffled option: the test was wrong, the
 app right; fixed. `audio.tests` green on the new pack.
 
@@ -1086,6 +1084,64 @@ of 70 shards changed: a phone with the pack downloads 50.6 MB, on a tap.
 - 30 prompts are about 10 weeks at 3 a week; after that the oldest come again.
 - `s0.verbs` drills the verb sheets' rules but has no sheet of its own, by
   design.
+
+### Session 4 audit — 22 Dec 2026
+
+Asked by the learner: the content again, simulations and edge cases, the logs,
+the tracking, the drills, the screens, and the German reds.
+
+**1 · Content, second reading** (every Stage 0 pack and the writing prompts,
+one reader again). Fixed:
+- *¿Qué tiempo hace?* isn't said in Mexico → *¿Cómo está el clima?* (a drill,
+  two writing prompts).
+- *J'ai mal à la dent* → *La dent est blanche*; *J'ai ___ chance* offered
+  *une*, which exists in French → *de*; *un café et une baguette* in a café →
+  *un café et un croissant*.
+- **Right answers that were refused**, about 30 more now accepted: 24-hour
+  times (*Il est quatorze heures, Le train part à vingt heures*), *Tous les
+  lundis…*, *C'est loin d'ici ?*, *Combien ça fait ? · Combien coûte-t-il ?*,
+  *Combien as-tu d'enfants ?*, *La clé est où ?*, *Mes copains…*, *… s'il vous
+  plaît ?*, *dur*, *du café et un croissant*; *clef* counts as *clé* everywhere.
+- A number typed in digits where letters are asked is still wrong, and now says
+  why («El número va con letras»).
+
+**2 · Logs and tracking.** Six days played in the real app, one answer in five
+wrong, 99 course answers: the drill counts of `S.course.ds` (77 right of 99),
+the usage report by mode and by day (✎), its «Mistakes by type: grammar 22»,
+the learning log's section and the rule words all say the same. A missed rule
+drops, comes back and is named to the tutor; test-outs, quiz scores, texts and
+the Journey's 📖 x / 81 agree. `sim-app` and the two-device sims check the cloud
+round trip and the merge. Fixed: a mock's name was half English in French
+(«End-of-diciembre» → «fin de diciembre»); three comments still said the course
+was German only.
+
+**3 · The German reds were wrong tests** — no German behaviour changed:
+- `de.t-course`: expected words the app stopped using («saved: good job»).
+- `day.t-dayend`: needed a typed word past 🌱 in a Quick session; some days
+  there is none. It now tries the longer ones.
+- `day.t-trips`, `sync.sim-two-devices`: opened a page while the last one was
+  still closing. `tools/day/close-page.mjs` waits for it; use it in new tests.
+- Found by running ~40 scripts `check-all` never ran: `t-lucky` (a 10 % dice
+  win reset its counter) and `t-alwayson` (counted the empty app's own log
+  line). All of them are in `check-all` now, 10 in French too (`sim-journey.mjs`, a
+  study tool for a real backup, stays apart; 8 days of it pass).
+
+**4 · Scale.** `--arrive`, and `--arrive --grow 1.3`, pass: the course done by 5
+July, at most 52 grammar questions a day, 57 rule reviews due at most, 43 ms of
+work on the slowest day. Weak spot: 30 % more sheets **and** 65 % right **and**
+a quarter of days skipped, all at once, ends 11 Aug with 202 of 486 rules
+Known; with the planned sheets the same learner lands. So the 140-sheet budget
+matters: **138 are used, 2 are free for Sessions 5–11.**
+
+**5 · Screens.** Today, 📖 Curso, a lesson, a sheet, quiz, drill, 🎧, ✍️, 🧩 and the
+Journey at 360 px, four of them on a desktop, beside German: same layout,
+nothing cut off, nothing added. (Today's quests and the Journey's own labels
+are still English in the French app, as before the course.)
+
+**Voice.** 33 clips, 907 characters; 48,095 / 48,095.
+
+**For the next sessions.** `CONTENT-RECIPE.md` §1 has the answers most often
+missed. Still open: a native speaker has not read or heard Stage 0.
 
 ### Voice: what's left (French)
 
@@ -1115,6 +1171,8 @@ of 70 shards changed: a phone with the pack downloads 50.6 MB, on a tap.
   cells, the 5 new cards; 48,064 / 48,064. **December 524,515 — about 375,000
   left** for Session 5+. Still to record: the 🎧 forms said alone
   (`thread-ear`, about 216,000).
+- 22 Dec 2026 (Session 4 audit): 33 clips (907 characters); 48,095 / 48,095.
+  **December 525,422 — about 374,000 left** for Session 5+.
 
 ---
 

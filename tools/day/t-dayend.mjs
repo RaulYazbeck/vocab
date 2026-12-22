@@ -24,9 +24,14 @@ const r = await page.evaluate(() => {
   at(10); pathRollDay(); questEnsureToday();
   // ── 1. a slip missed again in its repair round ──
   // a session: its first typed word missed, the repair round taken, missed again
-  startPathSession("quick", { noBonus: true });
+  // (what a quick session holds depends on the date: when none of its typed
+  // words is past Learning, the next, longer session is taken)
+  let w = null;
+  for (const len of ["quick", "regular", "long", "long"]) {
+  if (w) break;
+  startPathSession(len, { noBonus: true });
   const s = pathSession;
-  let w = null, guard = 0;
+  let guard = 0;
   while (pathSession === s && s.cur && guard++ < 200) {
     const it = s.cur;
     if (it.t === "repairOffer") { pathRepair(true); continue; }
@@ -41,6 +46,8 @@ const r = await page.evaluate(() => {
     pathNext();
   }
   if (pathSession) endPathSession(true);
+  }
+  if (!w) throw new Error("no session held a typed word past Learning to miss");
   const k = w && wordKey(w), ws = k && S.words[k];
   out.waits = !!ws && slipWaits(ws);
   invalidatePathScan();

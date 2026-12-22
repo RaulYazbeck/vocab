@@ -121,10 +121,10 @@ cxPack({
           { q: "Voy a trabajar mañana.", a: ["Je vais travailler demain."], r: ["gs:fp1.r1"] },
           { q: "Acabo de comer.", a: ["Je viens de manger.", "Je viens de déjeuner."], r: ["gs:fp2.r1"] },
           { q: "Hacemos el súper el sábado.", a: ["On fait les courses samedi.", "On fait les courses le samedi.", "Nous faisons les courses samedi.", "Nous faisons les courses le samedi."], r: ["gs:pr4.r2"] },
-          { q: "Mis amigos vienen hoy en la noche.", a: ["Mes amis viennent ce soir.", "Ce soir, mes amis viennent."], r: ["gs:pr4.r3"] },
+          { q: "Mis amigos vienen hoy en la noche.", a: ["Mes amis viennent ce soir.", "Ce soir, mes amis viennent.", "Mes copains viennent ce soir."], r: ["gs:pr4.r3"] },
           { q: "¡Espera! (a un amigo)", a: ["Attends !"], r: ["gs:ip1.r1"] },
           { q: "Comí pan.", a: ["J'ai mangé du pain."], r: ["gs:pc1.r1"] },
-          { q: "¿Puede usted repetir?", a: ["Vous pouvez répéter ?", "Pourriez-vous répéter ?"], r: ["gs:pr7.r3"] },
+          { q: "¿Puede usted repetir?", a: ["Vous pouvez répéter ?", "Pourriez-vous répéter ?", "Vous pouvez répéter, s'il vous plaît ?", "Pouvez-vous répéter, s'il vous plaît ?"], r: ["gs:pr7.r3"] },
           { q: "No voy a salir.", a: ["Je ne vais pas sortir."], r: ["gs:fp1.r4"] },
         ] },
         // ── 9.4: production — write your own ──

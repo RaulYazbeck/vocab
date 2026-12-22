@@ -40,6 +40,13 @@ lessons and *what* each must teach; this file says *how*.
   where both fit, *est-ce que* and inversion where the drill doesn't fix the
   form, with and without optional words). Missing a right answer is the most
   common bug of the German course: think about it item by item.
+  What the second reading of Stage 0 still found refused — check each item for
+  it: 24-hour times (*vingt heures*), *Tous les lundis* for *Le lundi*, the
+  question word at the end (*La clé est où ?*), *d'ici*, *s'il vous plaît*
+  added, *copain / ami*, *dur / difficile*, *du café / un café*, *Combien ça
+  fait ?*. And a wrong option of a choice must be impossible French, not just
+  another meaning (*J'ai une chance*).
+- **Mexican Spanish:** *¿Cómo está el clima?*, not *¿Qué tiempo hace?*.
 - **Prompts said aloud** must be sentences a French speaker would say (a
   transform's prompt is French too: «J'espère être en retard» is right
   grammar and a strange thing to say). Prompts wrong on purpose («Corrige el

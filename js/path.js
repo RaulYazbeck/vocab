@@ -1109,7 +1109,7 @@ function pathGrammarFit(room, scan) {
     const mine = lessonCards.filter(c => c.sec === sec), n = mine.reduce((k, x) => k + x.qn, 0);
     if (fits(n)) { cards.push(...mine); q += n; }
   });
-  // (without the course — the French app — the verb sheets keep coming on
+  // (without the course the verb sheets keep coming on
   // top of the length, as they always have)
   if (!course) sheets.push(...vxs);
   else for (const id of vxs) { const n = sheetQ(id); if (fits(n)) { sheets.push(id); q += n; } else break; }

@@ -126,7 +126,7 @@ function migrate() {
   migratePath();
   if (typeof migrateQuests === "function") migrateQuests();
   if (typeof migrateVerb === "function") migrateVerb(); // the verb track (both apps)
-  if (typeof migrateCourse === "function") migrateCourse(); // the course (German only)
+  if (typeof migrateCourse === "function") migrateCourse(); // the course (both apps)
   if (typeof migrateUsage === "function") migrateUsage();
   // The voice log (audio.js): its old per-device lists moved in, once.
   if (typeof migrateVoiceLog === "function") migrateVoiceLog();
