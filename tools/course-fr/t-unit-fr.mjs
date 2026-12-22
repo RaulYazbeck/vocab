@@ -279,7 +279,33 @@ globalThis.__today = "2026-12-14";
     ["f3.16", "Es la bicicleta de Marie.", "C'est le vélo à Marie."], ["f4.11", "¿Cuánto cuesta?", "Comment ça coûte ?"]]) {
     const r = say(set, q, typed); ok(r.ok === false, `${set}: «${typed}» is not`, J(r));
   }
-  ok(/letras/.test(say("f6.6", "Son las dos.", "Il est 2 heures.").msg || J(say("f6.6", "Son las dos.", "Il est 2 heures."))), "a number in digits: told to write it out");
+// (a number in digits, in any lesson: refused, and told the words)
+  const num = (typed, right) => (C.cxCheck({ q: "x", a: Array.isArray(right) ? right : [right], r: [] }, typed) || {}).msg || "";
+  for (const [typed, right, words] of [
+    ["Il est 2 heures.", "Il est deux heures.", "deux heures"], ["J'ai seulement 10 euros.", "J'ai seulement dix euros.", "dix"], ["J'ai 10€", "J'ai dix euros.", "dix"],
+    ["J'en ai 3.", "J'en ai trois.", "trois"], ["Le train part à 18h.", "Le train part à dix-huit heures.", "dix-huit heures"], ["Il est 4h30", "Il est quatre heures et demie.", "quatre heures et demie"],
+    ["Il est 2:45", "Il est trois heures moins le quart.", "trois heures moins le quart"], ["Il est 12h", "Il est midi.", "midi"], ["Elle a 21 ans.", "Elle a vingt et un ans.", "vingt et un"],
+    ["Elle a 92 ans.", "Elle a quatre-vingt-douze ans.", "quatre-vingt-douze"], ["Ça coûte 280 euros.", "Ça coûte deux cent quatre-vingts euros.", "deux cent quatre-vingts"], ["J'ai 1 frère.", "J'ai un frère.", "un"],
+    ["C'est le 1 mai.", "C'est le premier mai.", "premier"], ["C'est la 2e rue.", "C'est la deuxième rue.", "deuxième"], ["J'ai deux frères et 3 sœurs.", "J'ai deux frères et trois sœurs.", "trois"]]) {
+    const m = num(typed, right); ok(m === `El número va con letras: **${words}**.`, `«${typed}» is told «${words}»`, m);
+  }
+  for (const [typed, right] of [["J'ai 3 amis.", "J'ai une maison."], ["C'est 5 juin.", "C'est le 5 juin."], ["Il est dix heure.", "Il est dix heures."], ["C'est 3.", "Elle est unie."]])
+    ok(!/letras/.test(num(typed, right)), `«${typed}» for «${right}»: nothing said about digits`, num(typed, right));
+  ok(C.cxCheck({ q: "x", a: ["C'est le cinq juin.", "C'est le 5 juin."], r: [] }, "C'est le 5 juin").ok === true, "digits stay right where the answer accepts them");
+  // every answer of the course with a number in words, typed with digits instead: always told (or accepted)
+  {
+    let n = 0; const bad = [];
+    const W = { deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, quinze: 15, vingt: 20, trente: 30, cent: 100 };
+    for (const st of Object.values(C.CX.sets)) for (const it of st.items || []) for (const a of it.a || []) {
+      if (/^(order|pick|tiles)$/.test(it.k || st.t) || !/\s/.test(a)) continue;
+      const m = a.match(/(?<![\p{L}'-])(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|cent)(?= (?!et |cent|mille|heures?)\p{L})/u);
+      if (!m) continue;
+      const r = C.cxCheck(it, a.replace(m[0], W[m[0]]), C.cxSection(st.sec)); n++;
+      if (!r.ok && !/letras/.test(r.msg || "")) bad.push(`${st.id}: ${a} → ${r.msg || "-"}`);
+    }
+    ok(n > 20 && !bad.length, `a number typed in digits is explained in every lesson (${n} answers)`, bad.slice(0, 8).join(" | "));
+  }
+    ok(/letras/.test(say("f6.6", "Son las dos.", "Il est 2 heures.").msg || J(say("f6.6", "Son las dos.", "Il est 2 heures."))), "a number in digits: told to write it out");
   ok(C.cxMockName("2026-12-a") === "mediados de diciembre" && C.cxMockName("2026-12-b") === "fin de diciembre", "a mock's name in Spanish", C.cxMockName("2026-12-b"));
 }
 

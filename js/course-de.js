@@ -767,7 +767,9 @@ function cxCheck(item, typed, sec) {
   // almost — one more try.
   const miss = cxMinus(A, T), extra = cxMinus(T, A);
   if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !(CX_FR ? CXF.grammarTok : CX_GRAMMAR_TOK).test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
-  let d = cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  // (French: 10 euros, 18h — a number is written in words here, whatever the lesson)
+  const dig = CX_FR ? CXF.digits(t, best) : "";
+  let d = dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
   // (French: je ai, de le, ne il… — the elision is the mistake, whatever the lesson)
   if (!d && CX_FR) { const el = CXF.elision(T, A); if (el) d = { rule: (item.r || [])[0] || null, msg: cxT("{0} is elided before a vowel: **{1}**.", el.w, el.el + "…"), hard: true }; }
   // Only the verb form is off (du wohnt for du wohnst): say so — the item's

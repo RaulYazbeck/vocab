@@ -56,7 +56,7 @@ cxPack({
           rules: [
             "Femenino en español, **le** en francés: la leche → **le lait** · la nariz → **le nez** · la sangre → **le sang** · la cama → **le lit** · la miel → **le miel** · la sal → **le sel** · la duda → **le doute**.",
             "Masculino en español, **la** en francés: el mar → **la mer** · el diente → **la dent** · el miedo → **la peur** · el fin → **la fin** · el carro → **la voiture** · el minuto → **la minute** · el planeta → **la planète**.",
-            "**-eur** para una cosa o una idea es femenino: **la** coul**eur**, **la** chal**eur**, **la** doul**eur**, **la** fl**eur** (en español casi todas son masculinas). Para una persona o un aparato es masculino: **le** vend**eur**, **le** mot**eur**.",
+            "**-eur** para una cosa o una idea es femenino: **la** coul**eur**, **la** chal**eur**, **la** doul**eur**, **la** fl**eur** (en español casi todas son masculinas; excepción: **le** bonh**eur**). Para una persona o un aparato es masculino: **le** vend**eur**, **le** mot**eur**.",
           ],
           table: { head: ["Español", "Francés", "Pista"], rows: [
             ["la leche", "**le** lait", "cambia"],

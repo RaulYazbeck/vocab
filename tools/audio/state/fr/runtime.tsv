@@ -506,7 +506,6 @@ s	_agree	Ils sont maladroits.
 s	_agree	Ils sont mariés.
 s	_agree	Ils sont masculins.
 s	_agree	Ils sont meublés.
-s	_agree	Ils sont mexicains.
 s	_agree	Ils sont mignons.
 s	_agree	Ils sont mondiaux.
 s	_agree	Ils sont mortels.
@@ -833,6 +832,7 @@ s	_course:s0.cest	Je suis étudiante. C'est difficile, mais c'est intéressant.
 s	_course:s0.cest	La banque est à gauche.
 s	_course:s0.cest	La gare est à droite.
 s	_course:s0.cest	La pharmacie est à droite.
+s	_course:s0.cest	La pharmacie se trouve à droite.
 s	_course:s0.cest	Le film est bien?
 s	_course:s0.cest	Le français est difficile.
 s	_course:s0.cest	Le français, c'est difficile.
@@ -865,6 +865,7 @@ s	_course:s0.cest	Paul est serveur. Il est gentil.
 s	_course:s0.cest	Paul est serveur. Il est sympa.
 s	_course:s0.cest	Paul est serveur. Il est sympathique.
 s	_course:s0.cest	Qu'est-ce que c'est? C'est un cadeau.
+s	_course:s0.cest	Que c'est bon!
 s	_course:s0.cest	Quelle est la profession de Marie?
 s	_course:s0.cest	Qui est-ce?
 s	_course:s0.cest	Qui est-ce? C'est mon père.
@@ -962,7 +963,7 @@ s	_course:s0.neg	Ce n'est pas une voiture française.
 s	_course:s0.neg	Ce ne sont pas des touristes.
 s	_course:s0.neg	Ce sont des touristes.
 s	_course:s0.neg	Ce week-end, je ne travaille pas et je ne sors pas.
-s	_course:s0.neg	Dans ma rue, il y a une boulangerie, mais il n'y a pas de pharmacie et pas de parc.
+s	_course:s0.neg	Dans ma rue, il y a une boulangerie, mais il n'y a pas de pharmacie, et pas de parc non plus.
 s	_course:s0.neg	Elle a des frères.
 s	_course:s0.neg	Elle aime le fromage.
 s	_course:s0.neg	Elle boit de l'eau.
@@ -1033,7 +1034,7 @@ s	_course:s0.neg	Je ne sais pas nager.
 s	_course:s0.neg	Je ne travaille pas aujourd'hui.
 s	_course:s0.neg	Je ne veux pas de café.
 s	_course:s0.neg	Je ne veux pas de pain.
-s	_course:s0.neg	Je ne veux pas de sucre et pas de lait, merci.
+s	_course:s0.neg	Je ne veux pas de sucre, et pas de lait non plus, merci.
 s	_course:s0.neg	Je ne veux pas sortir.
 s	_course:s0.neg	Je parle allemand.
 s	_course:s0.neg	Je promets de ne pas rentrer tard.
@@ -1215,6 +1216,7 @@ s	_course:s0.partitif	Il mange de la viande.
 s	_course:s0.partitif	Il met de l'huile dans la salade.
 s	_course:s0.partitif	Il n'y a plus de lait.
 s	_course:s0.partitif	Il n'y a plus de pain.
+s	_course:s0.partitif	Il ne reste plus de pain.
 s	_course:s0.partitif	Il prend de la soupe.
 s	_course:s0.partitif	Il y a de l'eau dans le frigo.
 s	_course:s0.partitif	Il y a de l'eau.
@@ -1493,7 +1495,7 @@ s	_course:s0.plural	Les enfants sont petits.
 s	_course:s0.plural	Les journaux sont sur la table.
 s	_course:s0.plural	Les magasins sont fermés.
 s	_course:s0.plural	Les pommes sont vertes.
-s	_course:s0.plural	Les prix sont chers.
+s	_course:s0.plural	Les prix sont élevés.
 s	_course:s0.plural	Les rues sont jolies.
 s	_course:s0.plural	Les rues sont petites.
 s	_course:s0.plural	Les rues sont étroites, mais belles.
@@ -1684,6 +1686,7 @@ s	_course:s0.pron	Marie et Paul ? Ils sont au cinéma.
 s	_course:s0.pron	Mes parents habitent au Mexique. Ils ont une maison à Puebla.
 s	_course:s0.pron	Mes sœurs travaillent. Elles sont au bureau.
 s	_course:s0.pron	Mon amie s'appelle Ana. Elle est professeure.
+s	_course:s0.pron	Nous allons au ciné.
 s	_course:s0.pron	Nous allons au cinéma.
 s	_course:s0.pron	Nous allons au marché.
 s	_course:s0.pron	Nous arrivons demain.
@@ -1717,6 +1720,7 @@ s	_course:s0.pron	On parle français.
 s	_course:s0.pron	On prend le bus.
 s	_course:s0.pron	On prend une pizza?
 s	_course:s0.pron	On regarde un film.
+s	_course:s0.pron	On va au ciné.
 s	_course:s0.pron	On va au cinéma.
 s	_course:s0.pron	On va au cinéma?
 s	_course:s0.pron	On va au marché.
@@ -1874,6 +1878,9 @@ s	_course:s0.q	Si, j'aime le chocolat.
 s	_course:s0.q	Si, je suis français.
 s	_course:s0.q	Si, je suis française.
 s	_course:s0.q	Si, nous sommes français.
+s	_course:s0.q	Si, nous sommes françaises.
+s	_course:s0.q	Si, on est français.
+s	_course:s0.q	Si, on est françaises.
 s	_course:s0.q	Tes parents habitent ici.
 s	_course:s0.q	Tes parents habitent-ils ici?
 s	_course:s0.q	Tu aimes la musique?
@@ -1996,6 +2003,7 @@ s	_course:s0.verbs	Je vais travailler demain.
 s	_course:s0.verbs	Je veux voyager et je dois apprendre le français.
 s	_course:s0.verbs	Je viens de déjeuner.
 s	_course:s0.verbs	Je viens de prendre un café.
+s	_course:s0.verbs	Je viens juste de manger.
 s	_course:s0.verbs	Le train vient de partir.
 s	_course:s0.verbs	Les enfants veulent jouer.
 s	_course:s0.verbs	Ma grand-mère a quatre-vingts ans.
@@ -2395,7 +2403,7 @@ s	_course:s1.codcoi	Je l'appelle demain.
 s	_course:s1.codcoi	Je l'attends devant la gare.
 s	_course:s1.codcoi	Je l'attends ici.
 s	_course:s1.codcoi	Je l'attends à l'entrée.
-s	_course:s1.codcoi	Je l'envoie à ma chef et je lui téléphone après.
+s	_course:s1.codcoi	Je l'envoie à ma cheffe et je lui téléphone après.
 s	_course:s1.codcoi	Je la donne à Paul.
 s	_course:s1.codcoi	Je la remercie.
 s	_course:s1.codcoi	Je le vois demain.
@@ -2700,7 +2708,7 @@ s	_course:s1.neg2	Personne ne vient.
 s	_course:s1.neg2	Quelqu'un a téléphoné?
 s	_course:s1.neg2	Rien n'est facile.
 s	_course:s1.neg2	Rien n'est gratuit.
-s	_course:s1.neg2	Rien n'est ouvert et personne ne marche dans la rue.
+s	_course:s1.neg2	Rien n'est ouvert et personne ne passe dans la rue.
 s	_course:s1.neg2	Rien n'est ouvert le dimanche.
 s	_course:s1.neg2	Rien n'est prêt.
 s	_course:s1.neg2	Rien ne marche dans cet appartement.
@@ -2929,7 +2937,7 @@ s	_course:s1.pc	Je me suis levé à six heures.
 s	_course:s1.pc	Je me suis levée à six heures.
 s	_course:s1.pc	Je me suis réveillé à sept heures, je me suis douché et j'ai pris un café.
 s	_course:s1.pc	Je ne me couche pas tard.
-s	_course:s1.pc	Je ne suis pas sorti parce que j'ai été malade.
+s	_course:s1.pc	Je ne suis pas sorti parce qu'il a plu.
 s	_course:s1.pc	Je suis allé au marché.
 s	_course:s1.pc	Je suis allée au cinéma.
 s	_course:s1.pc	Je suis né à Puebla en 1990 et ma mère est née à Mexico.
@@ -3934,7 +3942,7 @@ s	_sheet:cxf.prn2	On est fatigués.
 s	_sheet:cxf.prn2	On part. Nous partons.
 s	_sheet:cxf.prn2	Vous venez ?
 s	_sheet:cxf.prn2	Vous venez avec nous?
-s	_sheet:cxf.prn2	Vous êtes médecin ?
+s	_sheet:cxf.prn2	Vous êtes libre lundi ?
 s	_sheet:cxf.pss1	Les voisins vendent leur maison.
 s	_sheet:cxf.pss1	Ma sœur s'appelle Ana.
 s	_sheet:cxf.pss1	Madame, voici votre passeport.
@@ -4031,7 +4039,7 @@ s	_sheet:fp1	Nous n'allons pas manger ici.
 s	_sheet:fp1	On va se voir demain ?
 s	_sheet:fp2	Il va appeler.
 s	_sheet:fp2	Il vient d'appeler.
-s	_sheet:fp2	Je viens d'écouter la nouvelle.
+s	_sheet:fp2	Je viens d'entendre la nouvelle.
 s	_sheet:fp2	Je viens de finir.
 s	_sheet:fp2	Je viens de manger.
 s	_sheet:fp2	Le train vient d'arriver.
@@ -4176,6 +4184,7 @@ w	_sheet:pc1	baissé
 w	_sheet:pc1	bloqué
 w	_sheet:pc1	bougé
 w	_sheet:pc1	branché
+w	_sheet:pc1	bricolé
 w	_sheet:pc1	brillé
 w	_sheet:pc1	brûlé
 w	_sheet:pc1	bénéficié
@@ -40167,9 +40176,7 @@ w	a1_naturaleza	pluie
 w	a1_naturaleza	poissons
 w	a1_naturaleza	sud le
 w	a1_naturaleza	temps
-w	a1_numeros	Cinquante
 w	a1_numeros	Deux cents
-w	a1_numeros	Dix
 w	a1_numeros	Trente
 w	a1_numeros	Un
 w	a1_numeros	Un demi-kilo
@@ -40385,10 +40392,12 @@ w	a1_verbos	signifie
 w	a1_verbos	utilise
 w	a1_verbos	Éteins
 w	a1_verbos	écoute
+w	a2_adjetivos_cosas	actuelle
 w	a2_adjetivos_cosas	claire
 w	a2_adjetivos_cosas	colorées
 w	a2_adjetivos_cosas	dangereuse
 w	a2_adjetivos_cosas	différents
+w	a2_adjetivos_cosas	exacte
 w	a2_adjetivos_cosas	grasse
 w	a2_adjetivos_cosas	géniales
 w	a2_adjetivos_cosas	occupée
@@ -40451,7 +40460,6 @@ w	a2_compras	crédit
 w	a2_compras	grand magasin
 w	a2_compras	marché
 w	a2_compras	marché aux puces
-w	a2_compras	mode
 w	a2_compras	papiers
 w	a2_compras	portefeuille
 w	a2_compras	pressing
@@ -40502,7 +40510,6 @@ w	a2_expresiones	heure
 w	a2_expresiones	raison
 w	a2_expresiones	Ça marche
 w	a2_funcion	Certains
-w	a2_funcion	Enfin
 w	a2_funcion	Espérons
 w	a2_funcion	Même
 w	a2_funcion	Naturellement
@@ -40597,7 +40604,7 @@ w	a2_participios	dépêchés
 w	a2_participios	montée
 w	a2_participios	partie
 w	a2_participios	sortis
-w	a2_personas	contact
+w	a2_personas	contacts
 w	a2_personas	couple
 w	a2_personas	cousin
 w	a2_personas	cousine
@@ -40707,12 +40714,13 @@ w	a2_verbos	Vérifiez
 w	a2_verbos	accompagne
 w	a2_verbos	adore
 w	a2_verbos	bavardé
-w	a2_verbos	bricolé
+w	a2_verbos	bricole
 w	a2_verbos	chante
 w	a2_verbos	cheval
 w	a2_verbos	collectionne
 w	a2_verbos	conseille
 w	a2_verbos	construisent
+w	a2_verbos	contrôle
 w	a2_verbos	coupe
 w	a2_verbos	crie
 w	a2_verbos	démissionné
@@ -40775,7 +40783,6 @@ w	b1_cantidades	La cause
 w	b1_cantidades	La comparaison
 w	b1_cantidades	La difficulté
 w	b1_cantidades	La différence
-w	b1_cantidades	La dizaine
 w	b1_cantidades	La force
 w	b1_cantidades	La forme
 w	b1_cantidades	La hauteur
@@ -40806,15 +40813,18 @@ w	b1_cantidades	Le poids
 w	b1_cantidades	Le pourcentage
 w	b1_cantidades	Le problème
 w	b1_cantidades	Le risque
-w	b1_cantidades	Le tiers
 w	b1_cantidades	Le total
 w	b1_cantidades	Le type
+w	b1_cantidades	dizaine
+w	b1_cantidades	douzaine
 w	b1_cantidades	effet
 w	b1_cantidades	espèce
 w	b1_cantidades	influence
 w	b1_cantidades	mesure
+w	b1_cantidades	morceau
 w	b1_cantidades	objet
 w	b1_cantidades	pèse
+w	b1_cantidades	tiers
 w	b1_cantidades	étude
 w	b1_colocaciones	jeter un coup
 w	b1_colocaciones	mettre fin
@@ -40831,7 +40841,6 @@ w	b1_comida	Le boucher
 w	b1_comida	Le buffet
 w	b1_comida	Le champignon
 w	b1_comida	Le chocolat chaud
-w	b1_comida	Le concombre
 w	b1_comida	Le dessert
 w	b1_comida	Le goût
 w	b1_comida	Le goûter
@@ -40850,6 +40859,8 @@ w	b1_comida	agneau
 w	b1_comida	ail
 w	b1_comida	aliment
 w	b1_comida	appétit
+w	b1_comida	miel
+w	b1_comida	pique-nique
 w	b1_comida	épice
 w	b1_compras	La ceinture
 w	b1_compras	La commande
@@ -40880,8 +40891,12 @@ w	b1_compras	Les bijoux
 w	b1_compras	Les soldes
 w	b1_compras	achat
 w	b1_compras	acheteur
+w	b1_compras	chaussette
 w	b1_compras	essayage
+w	b1_compras	gant
 w	b1_compras	main
+w	b1_compras	petite annonce
+w	b1_compras	pointure
 w	b1_compras	uniforme
 w	b1_compras	écharpe
 w	b1_concordancia	Elle est arrivée
@@ -40922,7 +40937,6 @@ w	b1_derecho	Le commissariat
 w	b1_derecho	Le consulat
 w	b1_derecho	Le crime
 w	b1_derecho	Le criminel
-w	b1_derecho	Le droit
 w	b1_derecho	Le juge
 w	b1_derecho	Le jugement
 w	b1_derecho	Le procès
@@ -40947,7 +40961,6 @@ w	b1_dinero	La carte de crédit
 w	b1_dinero	La cotisation
 w	b1_dinero	La facture
 w	b1_dinero	La perte
-w	b1_dinero	La retraite
 w	b1_dinero	La somme
 w	b1_dinero	Le billet de banque de
 w	b1_dinero	Le budget
@@ -40968,7 +40981,9 @@ w	b1_dinero	Les économies
 w	b1_dinero	assurance
 w	b1_dinero	distributeur de billets
 w	b1_dinero	impôt
+w	b1_dinero	pièce de monnaie
 w	b1_dinero	retirer de
+w	b1_dinero	retraite
 w	b1_educacion	La dictée
 w	b1_educacion	La fac
 w	b1_educacion	La grammaire
@@ -41007,6 +41022,7 @@ w	b1_educacion	exposé
 w	b1_educacion	institut
 w	b1_educacion	introduction
 w	b1_educacion	la langue étrangère la
+w	b1_educacion	licence
 w	b1_educacion	orthographe
 w	b1_educacion	écriture
 w	b1_empresa	La concurrence
@@ -41040,6 +41056,7 @@ w	b1_empresa	Les statistiques
 w	b1_empresa	administration
 w	b1_empresa	augmentation
 w	b1_empresa	avantage
+w	b1_empresa	collaboration
 w	b1_empresa	entrepôt
 w	b1_empresa	exportation
 w	b1_empresa	importation
@@ -41061,6 +41078,7 @@ w	b1_examen	Le commentaire
 w	b1_examen	Le connecteur
 w	b1_examen	Le registre
 w	b1_examen	argument
+w	b1_examen	plan
 w	b1_examen	épreuve
 w	b1_expresiones	Apparemment
 w	b1_expresiones	Au fait
@@ -41073,7 +41091,6 @@ w	b1_expresiones	La confiance
 w	b1_expresiones	La dispute
 w	b1_expresiones	La malchance
 w	b1_expresiones	Le but
-w	b1_expresiones	Le compromis
 w	b1_expresiones	Le conseil
 w	b1_expresiones	Le miracle
 w	b1_expresiones	Le succès
@@ -41083,6 +41100,7 @@ w	b1_expresiones	Tant pis
 w	b1_expresiones	Un jour
 w	b1_expresiones	ambiance
 w	b1_expresiones	astuce
+w	b1_expresiones	compromis
 w	b1_expresiones	effort
 w	b1_expresiones	exception
 w	b1_expresiones	humeur
@@ -41158,10 +41176,8 @@ w	b1_hogar	Le bouton
 w	b1_hogar	Le clou
 w	b1_hogar	Le coton
 w	b1_hogar	Le cuir
-w	b1_hogar	Le dentifrice
 w	b1_hogar	Le haut-parleur
 w	b1_hogar	Le marteau
-w	b1_hogar	Le mouchoir
 w	b1_hogar	Le métal
 w	b1_hogar	Le plastique
 w	b1_hogar	Le réveil
@@ -41174,9 +41190,13 @@ w	b1_hogar	allumette
 w	b1_hogar	ampoule
 w	b1_hogar	aspirateur
 w	b1_hogar	bol
+w	b1_hogar	boîte de conserve
+w	b1_hogar	briquet
+w	b1_hogar	brosse
+w	b1_hogar	dentifrice
 w	b1_hogar	emploi
-w	b1_hogar	la boîte de conserve de
 w	b1_hogar	le matériau le
+w	b1_hogar	mouchoir
 w	b1_hogar	outil
 w	b1_medios	La centrale nucléaire
 w	b1_medios	La chaîne
@@ -41245,7 +41265,6 @@ w	b1_naturaleza	Le cochon
 w	b1_naturaleza	Le danger
 w	b1_naturaleza	Le désert
 w	b1_naturaleza	Le froid
-w	b1_naturaleza	Le moustique
 w	b1_naturaleza	Le mouton
 w	b1_naturaleza	Le réchauffement climatique
 w	b1_naturaleza	Le sable
@@ -41260,10 +41279,11 @@ w	b1_naturaleza	herbe
 w	b1_naturaleza	incendie
 w	b1_naturaleza	inondation
 w	b1_naturaleza	insecte
-w	b1_naturaleza	le poison le
+w	b1_naturaleza	moustique
 w	b1_naturaleza	océan
 w	b1_naturaleza	ombre
 w	b1_naturaleza	or
+w	b1_naturaleza	poison
 w	b1_naturaleza	éclair
 w	b1_naturaleza	étoile
 w	b1_ocio	La Coupe du monde
@@ -41286,7 +41306,6 @@ w	b1_ocio	Le gagnant
 w	b1_ocio	Le jardinage
 w	b1_ocio	Le jeu de société
 w	b1_ocio	Le joueur
-w	b1_ocio	Le match nul
 w	b1_ocio	Le public
 w	b1_ocio	Le record
 w	b1_ocio	Le refuge
@@ -41306,6 +41325,7 @@ w	b1_ocio	attractions
 w	b1_ocio	aventure
 w	b1_ocio	déguisement
 w	b1_ocio	entraîneur
+w	b1_ocio	match nul
 w	b1_ocio	opéra
 w	b1_ocio	orchestre
 w	b1_ocio	perdant
@@ -41340,7 +41360,6 @@ w	b1_personas	Le héros
 w	b1_personas	Le jumeau
 w	b1_personas	Le membre le
 w	b1_personas	Le neveu
-w	b1_personas	Le papi
 w	b1_personas	Le petit ami
 w	b1_personas	Le respect
 w	b1_personas	Le veuf
@@ -41349,13 +41368,17 @@ w	b1_personas	Les personnes âgées
 w	b1_personas	adolescent
 w	b1_personas	adversaire
 w	b1_personas	amitié
+w	b1_personas	beaux-parents
 w	b1_personas	enfance
 w	b1_personas	enterrement
 w	b1_personas	habitant
 w	b1_personas	immigration
 w	b1_personas	immigré
 w	b1_personas	intégration
+w	b1_personas	mamie
+w	b1_personas	minorité
 w	b1_personas	origine
+w	b1_personas	papi
 w	b1_personas	éducation
 w	b1_plurales_irregulares	Les animaux
 w	b1_plurales_irregulares	Les bateaux
@@ -41445,7 +41468,6 @@ w	b1_relativos	est rencontrés
 w	b1_relativos	homme qui parle
 w	b1_relativos	le film qui me plaît le
 w	b1_salud	La blessure
-w	b1_salud	La coiffure
 w	b1_salud	La drogue
 w	b1_salud	La dépendance
 w	b1_salud	La guérison
@@ -41457,9 +41479,7 @@ w	b1_salud	Le cerveau
 w	b1_salud	Le cœur
 w	b1_salud	Le fumeur
 w	b1_salud	Le genou
-w	b1_salud	Le muscle
 w	b1_salud	Le patient
-w	b1_salud	Le poignet
 w	b1_salud	Le régime
 w	b1_salud	Le sang
 w	b1_salud	Le sommeil
@@ -41474,9 +41494,17 @@ w	b1_salud	alimentation
 w	b1_salud	allergie
 w	b1_salud	ambulance
 w	b1_salud	antidouleur
+w	b1_salud	carte Vitale
+w	b1_salud	cigarette
+w	b1_salud	coiffure
+w	b1_salud	crise cardiaque
 w	b1_salud	infection
+w	b1_salud	lèvres
+w	b1_salud	muscle
 w	b1_salud	opération
 w	b1_salud	os
+w	b1_salud	pansement
+w	b1_salud	poumons
 w	b1_salud	épaule
 w	b1_sentimientos	La capacité
 w	b1_sentimientos	La colère
@@ -41492,7 +41520,6 @@ w	b1_sentimientos	La pensée
 w	b1_sentimientos	La peur
 w	b1_sentimientos	La réalité
 w	b1_sentimientos	La solitude
-w	b1_sentimientos	La surprise
 w	b1_sentimientos	La tristesse
 w	b1_sentimientos	Le bonheur
 w	b1_sentimientos	Le doute
@@ -41505,12 +41532,16 @@ w	b1_sentimientos	Le souvenir
 w	b1_sentimientos	Le talent
 w	b1_sentimientos	Le vécu
 w	b1_sentimientos	avenir
+w	b1_sentimientos	courage
 w	b1_sentimientos	ennui
 w	b1_sentimientos	espoir
 w	b1_sentimientos	humour
 w	b1_sentimientos	imagination
 w	b1_sentimientos	intelligence
+w	b1_sentimientos	larme
 w	b1_sentimientos	malheur
+w	b1_sentimientos	repos
+w	b1_sentimientos	surprise
 w	b1_servicios	La crèche
 w	b1_servicios	La démarche
 w	b1_servicios	La laverie
@@ -41538,7 +41569,12 @@ w	b1_servicios	attente
 w	b1_servicios	enveloppe
 w	b1_servicios	installation
 w	b1_servicios	interprète
+w	b1_servicios	maison de retraite
 w	b1_servicios	office de tourisme
+w	b1_servicios	serrurier
+w	b1_siglas	CDI
+w	b1_siglas	CV
+w	b1_siglas	HLM
 w	b1_siglas	La BD
 w	b1_siglas	La SNCF
 w	b1_siglas	La TVA
@@ -41626,6 +41662,8 @@ w	b1_trabajo	apprentissage
 w	b1_trabajo	architecte
 w	b1_trabajo	arrêt maladie
 w	b1_trabajo	avocat
+w	b1_trabajo	congé
+w	b1_trabajo	démission
 w	b1_trabajo	entrepreneur
 w	b1_trabajo	entretien
 w	b1_trabajo	expert
@@ -41658,7 +41696,6 @@ w	b1_transporte	Le ferry
 w	b1_transporte	Le frein
 w	b1_transporte	Le parking
 w	b1_transporte	Le passager
-w	b1_transporte	Le piéton
 w	b1_transporte	Le port
 w	b1_transporte	Le péage
 w	b1_transporte	Le terminus
@@ -41674,9 +41711,10 @@ w	b1_transporte	embouteillage
 w	b1_transporte	essence
 w	b1_transporte	hôtesse de
 w	b1_transporte	immatriculation
+w	b1_transporte	piéton
+w	b1_transporte	sens unique
 w	b1_verbos_irregulares	convient
 w	b1_verbos_irregulares	grandissent
-w	b1_verbos_locuciones	aime faire exprès
 w	b1_verbos_locuciones	aime faire semblant
 w	b1_verbos_locuciones	aise
 w	b1_verbos_locuciones	avoir du mal
@@ -41716,7 +41754,6 @@ w	b1_vivienda	Le colocataire
 w	b1_vivienda	Le couloir
 w	b1_vivienda	Le coussin
 w	b1_vivienda	Le câble
-w	b1_vivienda	Le domicile
 w	b1_vivienda	Le gardien
 w	b1_vivienda	Le gaz
 w	b1_vivienda	Le lavabo
@@ -41729,8 +41766,12 @@ w	b1_vivienda	Le recyclage
 w	b1_vivienda	Le studio
 w	b1_vivienda	Le toit
 w	b1_vivienda	Le trou
+w	b1_vivienda	bail
+w	b1_vivienda	caution
+w	b1_vivienda	domicile
 w	b1_vivienda	emplacement
 w	b1_vivienda	immeuble
+w	b1_vivienda	terrain
 w	b1_vivienda	électricité
 w	b1_vivienda	étagère
 w	b1_vivienda	état des lieux

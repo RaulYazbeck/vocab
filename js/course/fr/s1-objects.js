@@ -770,7 +770,7 @@ cxPack({
           { q: "Tu mejor amigo: ¿lo ves seguido?, ¿le escribes?, ¿lo ayudas?", model: ["Je le vois le week-end, je lui écris tous les jours et je l'aide avec son anglais."], check: ["voir, aider → le, l'", "écrire à → lui"], r: ["cco.ask"] },
           { q: "Tus papás: tres cosas que haces por ellos.", model: ["Je les aide, je leur téléphone et je les invite au restaurant."], check: ["les sin à, leur con à"], r: ["cco.ask"] },
           { q: "Un regalo: qué es, a quién se lo das. Dos oraciones con pronombre.", model: ["C'est un livre. Je le donne à ma sœur. Je lui achète aussi des fleurs."], check: ["la cosa: le", "la persona: lui"], r: ["cco.both"] },
-          { q: "Tu jefa necesita un documento: ¿se lo mandas?, ¿le llamas?", model: ["Je l'envoie à ma chef et je lui téléphone après."], check: ["el documento: l'", "la persona: lui"], r: ["cco.both"] },
+          { q: "Tu jefa necesita un documento: ¿se lo mandas?, ¿le llamas?", model: ["Je l'envoie à ma cheffe et je lui téléphone après."], check: ["el documento: l'", "la persona: lui"], r: ["cco.both"] },
           { q: "Un vecino viejito: cómo lo ayudas y qué le dices.", model: ["Je l'aide avec ses sacs et je lui dis bonjour tous les matins."], check: ["aider → l'", "dire à → lui"], r: ["cco.le"] },
           { q: "Tu perro o tu gato: lo cuidas, le das de comer, lo miras…", model: ["Mon chat ? Je l'adore, je lui donne du poisson et je le regarde dormir."], check: ["adorer, regarder → l', le", "donner à → lui"], r: ["cco.both"] },
           { q: "Llegan amigos a tu ciudad: a dónde los llevas y qué les enseñas.", model: ["Je les attends à la gare et je leur montre le centre-ville."], check: ["attendre → les", "montrer à → leur"], r: ["cco.ask", "cco.both"] },

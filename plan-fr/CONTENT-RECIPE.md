@@ -96,6 +96,14 @@ lessons and *what* each must teach; this file says *how*.
   each on a third of the new lessons): wrong forms, unnatural sentences,
   rules that say something false, right answers not accepted, Spanish glosses
   that don't match. Fix everything they find; list the counts in §10.
+- **One more pass as a demanding French teacher**: «would anyone say this, here,
+  to this person?» (22 Dec 2026: the grammar was right, the situations weren't
+  always: *Vous êtes médecin ?* to one's doctor). Look above all for *le / la*
+  where French says *un / du / mon*, and check that a new deck card's example doesn't
+  just repeat the card's article. A hint about a sound must be true.
+- Glosses in Mexican Spanish (*departamento, camión, alberca, prender*).
+- Numbers typed in digits are explained by the engine (`cxfDigits`): no
+  detector to write in a lesson.
 
 ## 3. Place in the course
 

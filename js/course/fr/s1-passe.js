@@ -136,7 +136,7 @@ cxPack({
           { q: "¿Dónde y cuándo nacieron tú y una persona de tu familia?", model: ["Je suis né à Puebla en 1990 et ma mère est née à Mexico."], check: ["être né(e)", "née si es mujer"], r: ["gs:pc3.r2"] },
           { q: "La última vez que viajaste: cómo te fuiste, cuándo llegaste, qué viste.", model: ["Je suis parti en train, je suis arrivé le soir et j'ai vu la mer."], check: ["partir, arriver con être", "voir → vu, con avoir"], r: ["gs:pc3.r1", "gs:pc2.r1"] },
           { q: "Qué hizo ayer una amiga tuya: tres cosas.", model: ["Hier, Ana est sortie, elle a vu un film et elle est rentrée tard."], check: ["ella + être: participio con -e", "con avoir, sin -e"], r: ["gs:pc3.r2"] },
-          { q: "Algo que no hiciste ayer y por qué.", model: ["Je ne suis pas sorti parce que j'ai été malade."], check: ["ne … pas alrededor del auxiliar", "être → j'ai été"], r: ["gs:pc2.r3", "gs:pc3.r1"] },
+          { q: "Algo que no hiciste ayer y por qué.", model: ["Je ne suis pas sorti parce qu'il a plu."], check: ["ne … pas alrededor del auxiliar", "pleuvoir → il a plu"], r: ["gs:pc2.r3", "gs:pc3.r1"] },
           { q: "Tres órdenes a un amigo que va a llegar tarde.", model: ["Lève-toi ! Habille-toi ! Dépêche-toi !"], check: ["-toi con guion"], r: ["gs:ip3.r2"] },
           { q: "¿A qué hora te acuestas entre semana? ¿Y ayer?", model: ["Je me couche à onze heures, mais hier, je me suis couché à minuit."], check: ["je me couche → je me suis couché(e)"], r: ["gs:pr8.r1", "gs:pc4.r1"] },
         ] },

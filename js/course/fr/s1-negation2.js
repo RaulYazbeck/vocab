@@ -186,7 +186,7 @@ cxPack({
           { q: "Dos cosas que nunca comes o tomas.", model: ["Je ne mange jamais de poisson et je ne bois jamais de bière."], check: ["ne … jamais, sin pas", "jamais de + nombre"], r: ["ngt.words"] },
           { q: "Algo que hacías antes y que ya no haces.", model: ["Je ne fume plus."], check: ["ne … plus = ya no"], r: ["ngt.words"] },
           { q: "Un domingo aburrido: no hiciste nada y no viste a nadie.", model: ["Dimanche, je n'ai rien fait et je n'ai vu personne."], check: ["rien antes del participio", "personne después"], r: ["ngt.pc"] },
-          { q: "Tu calle a las tres de la mañana: qué está cerrado, quién hay.", model: ["Rien n'est ouvert et personne ne marche dans la rue."], check: ["Personne ne… · Rien ne…, sin pas"], r: ["ngt.subj"] },
+          { q: "Tu calle a las tres de la mañana: qué está cerrado, quién hay.", model: ["Rien n'est ouvert et personne ne passe dans la rue."], check: ["Personne ne… · Rien ne…, sin pas"], r: ["ngt.subj"] },
           { q: "Tienes poco dinero y poco tiempo: di cuánto, con ne … que.", model: ["Je n'ai que vingt euros et je n'ai que dix minutes."], check: ["que justo antes de la cantidad"], r: ["ngt.que"] },
           { q: "Un país o una ciudad donde nunca has estado.", model: ["Je ne suis jamais allé au Canada."], check: ["jamais entre suis y allé(e)"], r: ["ngt.pc"] },
           { q: "Tu refri está casi vacío: qué ya no hay y qué es lo único que hay.", model: ["Il n'y a plus de lait et plus de fromage : il n'y a que deux œufs."], check: ["plus de + nombre", "ne … que + lo que sí hay"], r: ["ngt.words", "ngt.que"] },

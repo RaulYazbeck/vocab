@@ -119,7 +119,7 @@ cxPack({
           { q: "Tengo treinta años.", a: ["J'ai trente ans."], r: ["gs:pr3.r3"], vf: [["avoir", "pr", "je"]] },
           { q: "¿Tienes hambre?", a: ["Tu as faim ?"], r: ["gs:pr3.r3"], vf: [["avoir", "pr", "tu"]] },
           { q: "Voy a trabajar mañana.", a: ["Je vais travailler demain."], r: ["gs:fp1.r1"], vf: [["travailler", "fp", "je"]] },
-          { q: "Acabo de comer.", a: ["Je viens de manger.", "Je viens de déjeuner."], r: ["gs:fp2.r1"], vf: [["venir", "pr", "je"]] },
+          { q: "Acabo de comer.", a: ["Je viens de manger.", "Je viens de déjeuner.", "Je viens juste de manger."], r: ["gs:fp2.r1"], vf: [["venir", "pr", "je"]] },
           { q: "Hacemos el súper el sábado.", a: ["On fait les courses samedi.", "On fait les courses le samedi.", "Nous faisons les courses samedi.", "Nous faisons les courses le samedi."], r: ["gs:pr4.r2"] },
           { q: "Mis amigos vienen hoy en la noche.", a: ["Mes amis viennent ce soir.", "Ce soir, mes amis viennent.", "Mes copains viennent ce soir."], r: ["gs:pr4.r3"], vf: [["venir", "pr", "ils"]] },
           { q: "¡Espera! (a un amigo)", a: ["Attends !"], r: ["gs:ip1.r1"], vf: [["attendre", "ip", "tu"]] },

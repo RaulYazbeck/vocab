@@ -126,7 +126,7 @@ cxPack({
           { q: "Elle a les ___ bleus. (œil)", a: ["yeux"], r: ["plr.al"] },
           { q: "Ils ont trois ___. (fils)", a: ["fils"], r: ["plr.s"] },
           { q: "On a des ___ pour toi. (cadeau)", a: ["cadeaux"], r: ["plr.x"] },
-          { q: "Les ___ sont chers. (prix)", a: ["prix"], r: ["plr.s"] },
+          { q: "Les ___ sont élevés. (prix)", a: ["prix"], r: ["plr.s"] },
           { q: "Il y a des ___ dans le port. (bateau)", a: ["bateaux"], r: ["plr.x"] },
           { q: "Les ___ jouent dans le parc. (enfant)", a: ["enfants"], r: ["plr.s"] },
         ] },

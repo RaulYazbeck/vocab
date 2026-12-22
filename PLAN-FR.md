@@ -1280,9 +1280,54 @@ at the end, not after every fix.
 **Voice.** 34 new texts, 1,024 characters.
 
 **For the next sessions.** `CONTENT-RECIPE.md` §1 and §4 and `S06-stage1b.md`
-carry these lessons. Still open: no native speaker has read or heard Stages 0
-and 1A; numbers typed in digits where words are asked are refused (Stage 1A
-doesn't say why, Stage 0 does).
+carry these lessons. Left open here and taken up in the next entry: a teacher's
+reading of everything, and the reason for refusing a number in digits.
+
+### Teacher's reading — 22 Dec 2026
+
+Asked by the learner: read all the material as a French teacher and judge it;
+explain why a number in digits is refused.
+
+**Read, in full:** the lessons of Stages 0 and 1A (sheets, quizzes, drills,
+models), every verb sheet and verb-track text, the 1,915 Spanish glosses, the
+writing journal, and the three decks (3,772 cards with their examples). The
+reader is the same AI that writes the course, playing the teacher: **it is not
+a native speaker, and nothing was listened to.**
+
+**Verdict.** The lessons are sound: the rules are true and the French is what
+one says. About 15 corrections in all. The decks were the weak spot, B1 above
+all.
+
+- **Decks: 153 French examples rewritten, 57 more Spanish glosses, 27 hints.** The
+  recurring fault: the card's *le / la* kept in an example where French wants
+  *un / du / mon* (*J'ai acheté la douzaine d'œufs*). A few outright errors
+  (*il n'a plus l'appétit*; *on a eu mauvais temps*; *en vélo* → *à vélo*).
+  Three hints taught a wrong sound (*record* and *budget* end silent, *outil*
+  has no final *l*). Glosses in Spain's Spanish now read as Mexican; where the
+  card's own word is Spain's (*piscina, ascensor*), the hint adds «en México:
+  la alberca», because the card itself is frozen (append-only).
+- **Lessons:** *Vous êtes médecin ?*, said to a doctor → *Vous êtes libre
+  lundi ?*; *Les prix sont chers* → *élevés*; *pas de lait **non plus***;
+  *personne ne **passe** dans la rue*; *à ma **cheffe***; *parce qu'il a plu*;
+  the exception *le bonheur*; *Quel est votre nom ?* glossed «nombre», as the
+  lessons do. Eight more right answers accepted (*Que c'est bon !*, *Je viens juste
+  de manger*, *Il ne reste plus de pain*…).
+- **Verb sheets:** *Je viens d'**entendre** la nouvelle*; *aimée de tous* says
+  that *par tous* is heard too.
+
+**Numbers in digits.** Still refused where the answer is in words, and now told
+the words in every French lesson: *J'ai 10 euros* → «El número va con letras:
+**dix**»; *18h* → **dix-huit heures**. One function (`cxfDigits`), so Sessions
+6–11 get it for nothing; the old detector of `s0.numbers` is gone. Answers that
+accept digits (*le 5 juin*) are untouched. A unit test types every spelled
+number of the course in digits.
+
+**Checks.** `check-all` **97 of 97** on the final code; `fr.validate`
+44,953, `fr.t-unit` 268. German: 80,874 altered answers, same verdict and
+message. `--on` and `--arrive --grow 1.3` pass; `--matrix` 41 of 54, as before.
+The decks keep their 3,772 cards, order and headwords: progress is untouched.
+
+Still open: a human native speaker has not read or heard Stages 0 and 1A.
 
 ### Voice: what's left (French)
 
@@ -1319,6 +1364,8 @@ doesn't say why, Stage 0 does).
   Session 6+. Still to record: `thread-ear` (about 216,000).
 - 22 Dec 2026 (Session 5 audit): the corrected sentences (1,024 characters);
   49,602 / 49,602. **December 566,572 — about 333,000 left** for Session 6+.
+- 22 Dec 2026 (teacher's reading): the rewritten sentences (6,628 characters);
+  49,643 / 49,643. **December 573,200 — about 327,000 left** for Session 6+.
 
 ---
 
@@ -1467,3 +1514,8 @@ doesn't say why, Stage 0 does).
   the passé composé is practised in sentences. German keeps its own mix.
 - 22 Dec 2026 (Session 5 audit) — A question asked with *tu* is answered with
   *te*, not *vous*; both are accepted only where the prompt leaves it open.
+- 22 Dec 2026 (teacher's reading) — A number in digits where the answer is in
+  words stays **wrong, with the reason**, in all lessons (`cxfDigits`): the
+  point is to be able to write and say it.
+- 22 Dec 2026 (teacher's reading) — A card's Spanish word is frozen; when it is
+  Spain's, the Mexican one goes in the hint («en México: …»).

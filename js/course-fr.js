@@ -124,6 +124,37 @@ function cxfEndingSlip(a, b) {
   return i >= 2 && end.test(a.slice(i)) && end.test(b.slice(i));
 }
 
+// ── A NUMBER TYPED IN DIGITS ──────────────────
+// «J'ai 10 euros», «Il part à 18h30»: refused where the answer has it in
+// words — and told so, with the words (an answer that accepts digits — le 5
+// juin — never gets here). "" when the answer holds no number in words.
+const CXF_NUM = { "zéro": 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, mille: 1000 };
+const CXF_NUM_RUN = (() => {
+  const n = `(?:${Object.keys(CXF_NUM).sort((a, b) => b.length - a.length).join("|")})`, num = `${n}(?:[- ](?:et[- ])?${n})*`;
+  // (a time whole: quatre heures et demie · trois heures moins le quart)
+  return new RegExp(`(?<![\\p{L}'])(?:(?:${num}) heures?|midi|minuit)(?: et (?:demie?|quart)| moins (?:le quart|${num})| ${num})?(?!\\p{L})|(?<![\\p{L}'])(?:premi(?:er|ère)|\\p{L}+ième|${num})(?!\\p{L})`, "giu");
+})();
+function cxfNumValue(w) {
+  let sum = 0;
+  for (const x of w.toLowerCase().split(/[- ]+/)) {
+    if (x === "et") continue;
+    const v = x === "midi" ? 12 : x === "minuit" ? 0 : /^premi/.test(x) ? 1 : CXF_NUM[x];
+    if (v === undefined) break;
+    sum = v === 1000 ? (sum || 1) * 1000 : v === 100 ? (sum || 1) * 100 : v === 20 && sum % 100 === 4 ? sum + 76 : sum + v;
+  }
+  return sum;
+}
+function cxfDigits(typed, right) {
+  const norm = s => String(s || "").normalize("NFC").replace(CXF_APOS, "'");
+  const digits = (norm(typed).match(/\d+/g) || []).map(Number);
+  if (!digits.length || /\d/.test(norm(right))) return "";
+  const plain = s => cxfLoose(s).toLowerCase(), T = ` ${plain(typed)} `;
+  // (the numbers of the answer that aren't in your line; un / une may be the plain article: only for a 1)
+  const runs = (norm(right).match(CXF_NUM_RUN) || []).filter(w => !T.includes(` ${plain(w)} `) && (!/^une?$/i.test(w) || digits.includes(1)));
+  const it = runs.find(w => digits.includes(cxfNumValue(w))) || runs[0];
+  return it ? `El número va con letras: **${it.toLowerCase()}**.` : "";
+}
+
 // ── WHAT IS SAID: SPANISH NEVER IS ────────────
 // Spanish words that never stand in a French sentence (the prompts and
 // labels are Spanish): a part made of them isn't said. (Words both
@@ -642,7 +673,7 @@ const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Compr
 const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, extraAccent: cxfExtraAccent, choice: cxfChoice,
-  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision,
+  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, digits: cxfDigits,
   orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
