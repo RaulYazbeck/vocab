@@ -74,9 +74,11 @@ function gsMineHtml(sh) {
 }
 function gsTableHtml(sh) {
   if (sh.table) {
-    const t = sh.table;
-    return `<div class="gs-table-wrap"><table class="gs-table"><thead><tr>${t.head.map(h => `<th>${gsMd(h)}</th>`).join("")}</tr></thead>
-      <tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${gsCellHtml(c)}</td>` : `<th scope="row">${gsMd(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const t = sh.table, fit = sh.cx && typeof CX_FR !== "undefined" && CX_FR;
+    // (French, cells that wrap: « ?» stays with its word, «-eau» in one piece — the text shown only, never what is said)
+    const keep = h => fit ? h.replace(/ ([?!:])(?=[^<>]*(<|$))/g, "\u00a0$1").replace(/(^|[\s>])-(?=[a-zéèê][^<>]*(<|$))/g, "$1-\u2060") : h;
+    return `<div class="gs-table-wrap"><table class="gs-table${fit ? " fit" : ""}"><thead><tr>${t.head.map(h => `<th>${keep(gsMd(h))}</th>`).join("")}</tr></thead>
+      <tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${keep(gsCellHtml(c))}</td>` : `<th scope="row">${keep(gsMd(c))}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   // A conversation (a course scenario's dialogue): [speaker, German line, English] —
   // the line plays on a tap (German app; the voice pack records it: gsLineSay,

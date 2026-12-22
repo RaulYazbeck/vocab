@@ -38,8 +38,11 @@ const r = await page.evaluate(() => {
   for (let d = 0; d < days; d++) { Q.luckyDay = ""; Q.lucky = 0; for (let k = 0; k < 7; k++) session(29); total += Q.lucky; }
   out.perDay = total / days;
   // 5. a game round's right answers count; a mock's don't
+  // (no luck in the dice here either: a chest won would start the count again)
+  Math.random = () => 0.5;
   fresh(); questEvent("game_end", { id: "gender", size: "bonus", stars: 1, result: { correct: 40, goalCorrect: 40 } });
   out.game = Q.luckPts + Q.luckySince * 40;
+  Math.random = rnd;
   fresh(); for (let i = 0; i < 60; i++) questEvent("answer", { mode: "grammar", ok: true, typed: true, mock: true });
   out.mock = Q.luckPts;
   // 6. a new day: points carried over are one roll at most

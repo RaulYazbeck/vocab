@@ -1,6 +1,6 @@
 // Edge cases of the French course in the real app (serve the repo root on
 // :8765, as for t-course-fr.mjs) — the German t-edge.mjs, on the French
-// pilot (ne … pas · pas de) and its Spanish screens:
+// course's first lesson and its Spanish screens:
 //   • the real keyboard: type + Enter checks, Enter goes on, Enter mashed
 //     after a miss never skips its feedback, digits pick an option
 //   • "Casi — inténtalo otra vez": the same answer sent again (a double
@@ -17,7 +17,6 @@
 //   • the sheet peeked over a question, then back to it with the keyboard
 //   • a day of Regular sessions only (the profile's length): the test-out
 //     lesson (≈ 25 questions) comes whole, the same day, within 6 sessions
-// (✍️ writing in Today comes with the French prompts, Session 4.)
 //   node tools/course-fr/t-edge-fr.mjs
 import { openApp } from "../verb-track/browser.mjs";
 
@@ -46,7 +45,7 @@ const SETUP = () => {
   await page.evaluate(() => { startPathSession("long", { noBonus: true }); ok(toCx("testout"), "Today reaches the test-out card"); });
   // a typed question: type it, Enter checks, Enter goes on
   const typed = async right => {
-    const a = await page.evaluate(() => { const cur = _cx.list[_cx.i]; if (cur.mode === "tiles" || cur.mode === "place") cxTypeInstead(); const k = cxItemKind(cxSet(cur.set), cur.item); return { k, a: cur.item.a[0], o: cur.item.o || cxSet(cur.set).o, input: !!document.getElementById("cx-input") }; });
+    const a = await page.evaluate(() => { const cur = _cx.list[_cx.i]; if (cur.mode === "tiles" || cur.mode === "place") cxTypeInstead(); const k = cxItemKind(cxSet(cur.set), cur.item); return { k, a: cur.item.a[0], o: (o => o && (cur.order || o.map((_, i) => i)).map(i => o[i]))(cur.item.o || cxSet(cur.set).o), input: !!document.getElementById("cx-input") }; });
     if (a.k === "pick" || a.k === "respond") { const opts = a.o, i = opts.indexOf(a.a); await page.keyboard.press(String((right ? i : (i + 1) % opts.length) + 1)); }
     else if (a.input) { await page.click("#cx-input"); await page.keyboard.type(right ? a.a : "<img src=x onerror=window.__x=1> non"); await page.keyboard.press("Enter"); }
     else await page.evaluate(r => cxAns(r), right);
@@ -138,7 +137,7 @@ const SETUP = () => {
   await page.evaluate(() => {
     ok(S.course && typeof S.course.sec === "object" && !Array.isArray(S.course.rot) && !("mins" in S.course) && typeof S.course.day === "string", "a damaged S.course is repaired at load");
     renderHome(); renderCourse(); renderCourseSection("s0.neg"); renderDrills(); renderJourney(); openSettingsPage("plan"); closeSettings();
-    // (a Quick session brings no new lesson — the German one only its writing card, which French gets in Session 4)
+    // (a Quick session brings no new lesson, only its writing card)
     startPathSession("long", { noBonus: true }); ok(pathSession.items.some(x => x.t === "cx" && x.part === "testout"), "and Today still brings the course"); endPathSession(true);
     startPathSession("quick", { noBonus: true }); ok(!!pathSession && pathSession.items.length > 0, "a Quick session draws too"); endPathSession(true);
   });
@@ -208,9 +207,10 @@ const SETUP = () => {
     window.mistakeHeld = () => false;
     ok(S.path.sessionLen === "regular", `the profile's length: ${S.path.sessionLen}`);
     let n = 0, whole = true;
-    for (; n < 8 && !cxSecDone("s0.neg"); n++) {
+    const sid = cxClockLesson().id;
+    for (; n < 8 && !cxSecDone(sid); n++) {
       startPathSession("regular", { noBonus: true });
-      const s = pathSession, parts = s.items.filter(x => x.t === "cx" && x.sec === "s0.neg").map(x => x.part);
+      const s = pathSession, parts = s.items.filter(x => x.t === "cx" && x.sec === sid).map(x => x.part);
       if (parts.length && parts.join() !== "testout,sheet,drill") whole = false;
       let g = 0;
       while (pathSession && s.cur && g++ < 400) {
@@ -227,7 +227,7 @@ const SETUP = () => {
       }
       if (pathSession) endPathSession(true);
     }
-    ok(cxSecDone("s0.neg") && n <= 6, `Regular sessions only: the lesson done the same day, in session ${n} (6 at most)`);
+    ok(cxSecDone(sid) && n <= 6, `Regular sessions only: the lesson (${sid}) done the same day, in session ${n} (6 at most)`);
     ok(whole, "it came whole (test-out, sheet and drill in one session), never cut");
   });
   report(await page.evaluate(() => ({ log: __log, fails: __fails })), "a day of Regular sessions");

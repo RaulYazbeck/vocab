@@ -118,6 +118,10 @@ CX.sections.filter(s => (s.book || []).length).forEach(s => {
   Object.keys(parity).filter(k => k !== "_").forEach(k => ok(deIds.includes(k), `parity: ${k} is a German section`));
 }
 
+// Spanish text: it says so (a word or letter French never has), or it holds a
+// word French doesn't know ("La cama es grande.", "Hablan mucho.").
+const spanish = t => C.CXF.foreign(t) || String(t).split(/[^\p{L}'’]+/u).some(w => w.length > 2 && !C.CXF.frenchish(w.toLowerCase()));
+
 // ── rules and sheets ──
 Object.values(CX.rules).forEach(r => {
   ok(!/_/.test(r.id), `rule id ${r.id}: no "_" (S.words keys are deck_id)`);
@@ -129,7 +133,7 @@ Object.values(CX.sheets).forEach(sh => {
   ok(/^cxf\.[a-z0-9]+$/.test(sh.id), `${sh.id}: a French course sheet id (cxf.…)`);
   ok(Array.isArray(sh.struct) && sh.struct.length >= 2, `${sh.id}: struct`);
   ok(!!sh.why && !!sh.trap && (sh.ex || []).length >= 3, `${sh.id}: why, trap, 3+ examples`);
-  (sh.ex || []).forEach(e => ok(Array.isArray(e) && e.length === 2 && C.CXF.frenchish(C.cxSayClean(e[0])) && C.CXF.foreign(e[1]), `${sh.id}: an example in French with its Spanish («${e[0]}»)`));
+  (sh.ex || []).forEach(e => ok(Array.isArray(e) && e.length === 2 && C.CXF.frenchish(C.cxSayClean(e[0])) && spanish(e[1]), `${sh.id}: an example in French with its Spanish («${e[0]}»)`));
   ok((sh.rules || []).length >= 2 && sh.rules.length <= 4 && sh.rid.length === sh.rules.length, `${sh.id}: 2–4 rules, each with an id`);
   const pts = C.gqPoints(sh);
   pts.forEach(at => ok(sh.quiz.some(q => q.at === at), `${sh.id}: a quiz question on ${at}`));
@@ -186,8 +190,8 @@ Object.values(CX.sets).forEach(set => {
     ok((it.r || []).every(r => !CX.rules[r] || CX.rules[r].sec === set.sec), `${t}: its rules are its section's`);
     const key = it.q || (it.w || []).join("/");
     ok(!!key && !qs.has(key), `${t}: a question, once`); qs.add(key);
-    if (k === "write" || k === "open") { ok((it.model || []).length > 0 && C.CXF.foreign(it.q), `${t}: a model answer, the task in Spanish`); return; }
-    if (k === "translate") ok(C.CXF.foreign(it.q) || /[¿¡]/.test(it.q), `${t}: translate from Spanish («${it.q}»)`);
+    if (k === "write" || k === "open") { ok((it.model || []).length > 0 && spanish(it.q), `${t}: a model answer, the task in Spanish`); return; }
+    if (k === "translate") ok(spanish(it.q), `${t}: translate from Spanish («${it.q}»)`);
     ok(Array.isArray(it.a) && it.a.length > 0, `${t}: answers`);
     it.a.forEach(a => {
       const r = C.cxCheck(it, a, sec);
@@ -288,11 +292,52 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f5.5", "Fumer ici.", "Ne fumer pas ici.", "neg.inf", "pas"],
     ["f5.7", "J'ai mangé.", "Je n'ai mangé pas.", "neg.nepas", "pas"],
     ["f5.2", "Nous habitons à Paris.", "Nous ne habitons pas à Paris.", "neg.nepas", "n'"],
+    // Session 4 · Stage 0
+    ["f1.4", "Ellos hablan francés.", "Ils parle français.", "snd.mute", "mudo"],
+    ["f1.8", "un vendeur", "une vendeur", "gnr.pers", "vendeuse"],
+    ["f1.8", "un infirmier", "une infirmier", "gnr.pers", "infirmière"],
+    ["f1.11", "La leche está en la mesa.", "La lait est sur la table.", "gnr.lait", "le"],
+    ["f1.11", "El problema es difícil.", "La problème est difficile.", "gnr.le", "masculino"],
+    ["f2.6", "Tengo amigos en Francia.", "J'ai amis en France.", "art.un", "des"],
+    ["f2.6", "Me gusta el queso.", "J'aime fromage.", "art.gen", "artículo"],
+    ["f2.6", "La escuela está cerca.", "La école est près d'ici.", "art.elis", "l'"],
+    ["f2.13", "Quiero pan.", "Je veux pain.", "ptf.forms", "hueco"],
+    ["f2.13", "Tengo muchos amigos.", "J'ai beaucoup des amis.", "ptf.qte", "de"],
+    ["f2.13", "No como carne.", "Je ne mange pas de la viande.", "ptf.neg", "de"],
+    ["f2.16", "l'animal", "les animals", "plr.al", "-aux"],
+    ["f2.16", "un bureau", "des bureaus", "plr.x", "-x"],
+    ["f2.20", "J'ai une voiture. (rouge)", "J'ai une rouge voiture.", "adj.pos", "color"],
+    ["f3.6", "Soy mexicano.", "Suis mexicain.", "prn.always", "sujeto"],
+    ["f3.3", "Nous sommes à la maison.", "On sommes à la maison.", "prn.on", "singular"],
+    ["f3.4", "Où sont Léa et Marie ? (au café)", "Ils sont au café.", "prn.ils", "elles"],
+    ["f3.11", "Ella es enfermera.", "Elle est une infirmière.", "cet.il", "sin artículo"],
+    ["f3.11", "Es mi hermana.", "Elle est ma sœur.", "cet.noun", "c'est"],
+    ["f3.11", "Hay una farmacia en la calle.", "Il a une pharmacie dans la rue.", "cet.ilya", "il y a"],
+    ["f4.2", "Il a faim.", "A il faim ?", "qst.t", "-t-"],
+    ["f4.3", "Marie vient.", "Vient Marie ?", "qst.noun", "pronombre"],
+    ["f4.4", "Tu n'aimes pas le chocolat ? (¡claro que sí!)", "Oui, j'aime le chocolat.", "qst.si", "si"],
+    ["f4.11", "¿Qué haces?", "Quoi tu fais ?", "wqs.que", "qu'est-ce que"],
+    ["f4.11", "¿Qué hora es?", "Que heure est-il ?", "wqs.quel", "quelle"],
+    ["f6.6", "Son las dos.", "Il est deux heure.", "tme.heure", "-s"],
+    ["f6.6", "Son las dos.", "Il est deux.", "tme.heure", "heure"],
+    ["f6.6", "Hoy es primero de mayo.", "Aujourd'hui, c'est le un mai.", "tme.date", "premier"],
+    ["f6.4", "Mi abuelo tiene ochenta años.", "Mon grand-père a quatre-vingt ans.", "nbr.s", "-s"],
+    ["f3.16", "Es mi amiga Ana.", "C'est ma amie Ana.", "pss.vowel", "mon"],
+    ["f3.16", "Mis papás venden su casa.", "Mes parents vendent sa maison.", "pss.leur", "leur"],
+    ["f3.16", "Este hotel es caro.", "Ce hôtel est cher.", "dmo.cet", "cet"],
+    ["f7.6", "Vivo en México. (el país)", "J'habite en Mexique.", "plc.au", "au"],
+    ["f7.6", "Voy al cine.", "Je vais à le cinéma.", "plc.contr", "au"],
+    ["f7.6", "Mañana voy con el doctor.", "Demain, je vais au médecin.", "plc.chez", "chez"],
+    ["f9.3", "Tengo treinta años.", "Je suis trente ans.", "gs:pr3.r3", "avoir"],
+    ["f9.2", "Je mange une pomme.", "Je vais à manger une pomme.", "gs:fp1.r2", "sin *à*"],
+    ["f9.3", "Acabo de comer.", "Je viens manger.", "gs:fp2.r1", "venir de"],
   ];
   cases.forEach(([s, key, typed, rule, word]) => {
     const it = find(s, key), r = it ? C.cxCheck(it, typed, C.cxSection(CX.sets[s].sec)) : {};
     ok(it && !r.ok && r.rule === rule && String(r.msg || "").includes(word), `diagnosis: "${typed}" → ${rule} (got ${r.rule}: ${r.msg})`);
   });
+  // (no message leaves a {right} unfilled)
+  cases.forEach(([s, key, typed]) => { const it = find(s, key); if (it) ok(!/[{}]/.test(C.cxCheck(it, typed, C.cxSection(CX.sets[s].sec)).msg || ""), `diagnosis: "${typed}": its message is filled in`); });
   // spoken French (ne dropped): right at A1, with its note
   const it = find("f5.2", "Je parle allemand."), r = C.cxCheck(it, "Je parle pas allemand.", C.cxSection("s0.neg"));
   ok(r.ok && r.soft.includes("spoken"), "«je parle pas»: right, with the note that writing keeps the ne");
@@ -306,7 +351,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
 {
   const clean = t => !/___|→|[()[\]{}<>=\/]|\*/.test(t) && !C.cxEnglish(t) && t === t.trim() && !/\s[.,!?]/.test(t) && !/' /.test(t);
   let n = 0;
-  Object.values(CX.sets).forEach(set => C.cxSayItems(set).forEach(it => C.cxSayAll(it, set).forEach(t => { n++; ok(clean(t), `${set.id}: says clean French «${t}»`); })));
+  Object.values(CX.sets).forEach(set => C.cxSayItems(set).forEach(it => C.cxSayAll(it, set).forEach(t => { n++; ok(clean(set.gen && set.gen.tense === "ip" ? t.replace(/ !$/, "!") : t), `${set.id}: says clean French «${t}»`); })));
   Object.values(CX.sheets).forEach(sh => (sh.quiz || []).forEach(Q => { const t = C.cxQuizSayText(Q); if (t) { n++; ok(clean(t) && C.cxGermanish(t), `${sh.id}: its quiz says clean French «${t}»`); } }));
   // a Spanish option or label is never said (it would be read with the French voice)
   ["con être el artículo se queda", "No tengo carro."].forEach(o => ok(C.cxQuizSayText({ k: "pick", q: "¿Cuál?", o: [o], a: 0 }) === "", `a Spanish option says nothing («${o}»)`));
@@ -314,11 +359,36 @@ Object.entries(CX.cov).forEach(([ex]) => {
   ok(n > 50, `the course says ${n} texts`);
 }
 
+// ── 🎧 items: the word is heard, its spelling picked ──
+Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.ear) return;
+  ok(C.cxItemKind(set, it) === "pick" && C.cxSayText(it, set) === it.a[0] && !!C.cxItemEn(it, set), `${set.id}: «${it.q}» says exactly its answer, and has its meaning for who can't listen`);
+}));
+
+// ── the writing journal (js/course/fr/writing.js) ──
+{
+  const J = CX.journal || [], T = CX.themes || [], LV = ["A1", "A2", "B1"];
+  ok(J.length >= 28, `writing prompts: ${J.length}`);
+  ok(new Set(J.map(p => p.id)).size === J.length, "every writing prompt id once");
+  LV.forEach(lv => ok(J.filter(p => p.lv === lv).length >= 8, `at least 8 prompts at ${lv}`));
+  ok(LV.map(lv => C.cxJournalMin({ lv })).join() === "40,80,160", "words asked: A1 40 · A2 80 · B1 160");
+  J.forEach(p => {
+    ok(/^w\.[a-z0-9.-]+$/.test(p.id) && LV.includes(p.lv) && T.some(t => t.id === p.th), `${p.id}: id w.<name>, a level, a theme`);
+    ok(p.t.length >= 40 && spanish(p.t), `${p.id}: the situation in Spanish`);
+    ok(!!p.de && !/[áíóúñ¿¡]/.test(p.de), `${p.id}: a French title`);
+    ok(Array.isArray(p.help) && p.help.length >= 3 && p.help.every(h => h.trim() && !/[áíóúñ¿¡]/.test(h)), `${p.id}: French starters`);
+    ok(!p.sec || (!!CX.byId[p.sec] && CX.byId[p.sec].level <= p.lv), `${p.id}: opens after a lesson of its level`);
+  });
+  ok(LV.every(lv => J.some(p => p.lv === lv && !p.sec)), "each level has prompts open from the start");
+  ok(T.length >= 10 && T.some(t => t.id === "free") && new Set(T.map(t => t.id)).size === T.length, `writing themes: ${T.length}, with "free"`);
+  T.forEach(t => { ok(t.ico && t.name && t.de && !/[áíóúñ¿¡]/.test(t.de), `theme ${t.id}: icon, Spanish name, French title`); LV.forEach(lv => ok(t[lv] && t[lv].length >= 30 && spanish(t[lv]), `theme ${t.id}: a task in Spanish at ${lv}`)); });
+}
+
 // ── in Spanish (js/course/fr/es.js, CX_ES) ──
 {
   const texts = enTexts(C, "fr"), missing = texts.filter(t => !C.cxEnOf(t));
   ok(!missing.length, `every answered sentence has its Spanish (${missing.length} missing: ${missing.slice(0, 5).map(t => `«${t}»`).join(" ")} — node tools/course/en.mjs --lang fr)`);
-  ok(Object.entries(C.CX_ES).every(([fr, es]) => typeof es === "string" && es.trim() && !/^\s|\s$/.test(es) && es !== fr && C.CXF.foreign(es)), "every Spanish line is plain Spanish text, trimmed");
+  const badEs = Object.entries(C.CX_ES).filter(([fr, es]) => !(typeof es === "string" && es.trim() && !/^\s|\s$/.test(es) && es !== fr && (spanish(es) || es.split(" ").length < 4)));
+  ok(!badEs.length, `every Spanish line is plain Spanish text, trimmed (${badEs.slice(0, 5).map(e => `«${e[0]}» → «${e[1]}»`).join(" ")})`);
   const alt = Object.values(CX.sets).flatMap(s => (s.items || []).map(i => [s, i])).find(([s, i]) => C.cxItemKind(s, i) !== "pick" && (i.a || []).length > 1);
   ok(!alt || C.cxItemEn(alt[1], alt[0], alt[1].a[1]) === C.cxItemEn(alt[1], alt[0]), "an alternative answer shows the item's Spanish");
 }

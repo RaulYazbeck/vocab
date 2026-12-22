@@ -1,0 +1,222 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 0 · Lugares: à, en, au, aux, chez ──
+// Two sheets: à + city, en / au / aux + country; then the contractions (au, aux,
+// du, des) and chez + a person. The inventory's 7.1–7.7.
+cxPack({
+  id: "fr-s0-places",
+  sections: {
+    "s0.place": {
+      testout: { n: 6, miss: 1 },
+      rules: {
+        "plc.city": "à + ciudad: à Paris, à Mexico",
+        "plc.en": "en + país femenino o con vocal: en France, en Iran",
+        "plc.au": "au + país masculino, aux + plural: au Mexique, aux États-Unis",
+        "plc.contr": "à + le = au, à + les = aux: au cinéma",
+        "plc.du": "de + le = du, de + les = des: je viens du bureau",
+        "plc.chez": "chez + persona: chez Paul, chez le médecin",
+      },
+      sheets: [
+        { id: "cxf.plc1", title: "à Paris · en France · au Mexique", qn: 3,
+          struct: [["à", "who"], ["Paris", "end"], ["·", "mid"], ["en", "verb"], ["France", "end"], ["·", "mid"], ["au", "aux"], ["Mexique", "end"]],
+          why: "El español dice *en* para todo: *en París, en Francia, en México*. El francés mira **qué** hay detrás: una ciudad, un país femenino o un país masculino. Y no distingue entre *en* y *a*: *je suis à Paris, je vais à Paris*.",
+          rid: ["plc.city", "plc.en", "plc.au"],
+          rules: [
+            "**Ciudades: à.** J'habite **à** Lyon · Je vais **à** Mexico. Ojo: **Mexico** es la ciudad; el país es **le Mexique**.",
+            "**Países femeninos: en.** Son casi todos los que terminan en **-e**: **en** France, **en** Espagne, **en** Italie, **en** Belgique. También los continentes (en Europe) y los masculinos que empiezan con vocal (en Iran).",
+            "**Países masculinos: au.** **au** Canada, **au** Japon, **au** Portugal, y **au** Mexique, que termina en -e pero es masculino. **Plurales: aux** États-Unis, aux Pays-Bas.",
+          ],
+          table: { head: ["Lugar", "Va con", "Ejemplo"], rows: [
+            ["ciudad", "**à**", "**à** Madrid"],
+            ["país en -e", "**en**", "**en** Espagne"],
+            ["país masculino", "**au**", "**au** Canada"],
+            ["le Mexique", "**au**", "**au** Mexique"],
+            ["país plural", "**aux**", "**aux** États-Unis"],
+          ] },
+          ex: [
+            ["J'habite **à** Lyon, **en** France.", "Vivo en Lyon, en Francia."],
+            ["Mes parents sont **au** Mexique.", "Mis papás están en México."],
+            ["Elle travaille **aux** États-Unis.", "Ella trabaja en Estados Unidos."],
+          ],
+          trap: "~~En Mexique~~ es el error de todos: *le Mexique* es masculino → **au** Mexique. Y para la ciudad: ~~en Paris~~ → **à** Paris.",
+          quiz: [
+            { at: "r1", k: "pick", q: "J'habite ___ Lyon.", o: ["à", "en", "au"], a: 0, why: "Una ciudad: **à**." },
+            { at: "r1", k: "pick", q: "¿Qué quiere decir *Je vais à Mexico*?", o: ["Voy a la capital, no al país.", "Voy al país.", "Vengo de la capital."], a: 0, why: "**Mexico** es la ciudad; el país es *le Mexique*." },
+            { at: "r2", k: "pick", q: "Elle travaille ___ Espagne.", o: ["en", "au", "à"], a: 0, why: "Femenino, en -e: **en**." },
+            { at: "r2", k: "type", cx: true, q: "Nous allons ___ Italie.", a: ["en"], r: ["plc.en"], why: "Italie es femenino: **en**." },
+            { at: "r3", k: "pick", q: "Il habite ___ Canada.", o: ["au", "en", "à"], a: 0, why: "Masculino: **au**." },
+            { at: "r3", k: "type", cx: true, q: "Ils vont ___ États-Unis.", a: ["aux"], r: ["plc.au"], why: "Plural: **aux**." },
+            { at: "table", k: "pick", q: "¿Cuál va con **au**?", o: ["le Japon", "la Belgique", "Madrid"], a: 0, why: "Es masculino: **au** Japon." },
+            { at: "trap", k: "pick", q: "Vivo en México.", o: ["J'habite au Mexique.", "J'habite en Mexique.", "J'habite à Mexique."], a: 0, why: "le Mexique es masculino: **au**." },
+          ] },
+        { id: "cxf.plc2", title: "au cinéma · du bureau · chez Paul", qn: 3,
+          struct: [["à + le", "who"], ["= au", "verb"], ["·", "mid"], ["de + le", "who"], ["= du", "verb"], ["·", "mid"], ["chez + persona", "end"]],
+          why: "Nosotros contraemos *a + el = al* y *de + el = del*. El francés hace lo mismo, y también en plural. Lo que no tenemos es **chez**: *en casa de* o *con* (el doctor, el dentista…).",
+          rid: ["plc.contr", "plc.du", "plc.chez"],
+          rules: [
+            "**à + le = au**, **à + les = aux**: Je vais **au** cinéma · Je parle **aux** enfants. Con **la** y **l'** no cambia nada: **à la** gare, **à l'**école.",
+            "**de + le = du**, **de + les = des**: Je viens **du** bureau · C'est près **des** magasins. Con **la** y **l'**, igual: **de la** gare, **de l'**hôpital.",
+            "Con una **persona** no va *à*, sino **chez**: **chez** Paul (en casa de Paul), **chez** le médecin (con el doctor), **chez** moi (en mi casa). Con el **lugar**, au / à la: **à la** boulangerie, pero **chez** le boulanger.",
+          ],
+          table: { head: ["", "à", "de"], rows: [
+            ["le bureau", "**au** bureau", "**du** bureau"],
+            ["la gare", "**à la** gare", "**de la** gare"],
+            ["l'école", "**à l'**école", "**de l'**école"],
+            ["les toilettes", "**aux** toilettes", "**des** toilettes"],
+          ] },
+          ex: [
+            ["On va **au** marché ?", "¿Vamos al mercado?"],
+            ["Il rentre **du** travail à six heures.", "Regresa del trabajo a las seis."],
+            ["Demain, je vais **chez** le médecin.", "Mañana voy con el doctor."],
+            ["On mange **chez** moi ce soir ?", "¿Cenamos en mi casa hoy en la noche?"],
+          ],
+          trap: "~~À le cinéma~~, ~~de le bureau~~ no existen: **au** cinéma, **du** bureau. Y ~~au médecin~~: el doctor es una persona → **chez** le médecin.",
+          quiz: [
+            { at: "r1", k: "pick", q: "On va ___ cinéma ?", o: ["au", "à le", "à la"], a: 0, why: "à + le = **au**." },
+            { at: "r1", k: "pick", q: "Les enfants sont ___ école.", o: ["à l'", "au", "à la"], a: 0, why: "Antes de vocal: **à l'**." },
+            { at: "r2", k: "pick", q: "Je viens ___ bureau.", o: ["du", "de le", "de la"], a: 0, why: "de + le = **du**." },
+            { at: "r2", k: "type", cx: true, q: "L'hôtel est près ___ gare.", a: ["de la"], r: ["plc.du"], why: "gare es femenino: **de la**, sin cambios." },
+            { at: "r3", k: "pick", q: "Demain, je vais ___ médecin.", o: ["chez le", "au", "à le"], a: 0, why: "Una persona: **chez**." },
+            { at: "r3", k: "type", cx: true, q: "Ce soir, on mange ___ Paul. (en casa de)", a: ["chez"], r: ["plc.chez"], why: "En casa de alguien: **chez**." },
+            { at: "table", k: "pick", q: "Où sont les toilettes ? Je vais ___ toilettes.", o: ["aux", "à les", "au"], a: 0, why: "à + les = **aux**." },
+            { at: "trap", k: "pick", q: "Voy al mercado.", o: ["Je vais au marché.", "Je vais à le marché.", "Je vais à marché."], a: 0, why: "à + le = **au**." },
+          ] },
+      ],
+      // What a wrong answer gives away — the first that fits names the rule.
+      diag: [
+        { t: "swap", from: "^en$", to: "^(au|aux)$", rule: "plc.au", msg: "Es un país masculino o plural: **{right}**, no *en*." },
+        { t: "swap", from: "^(au|aux)$", to: "^en$", rule: "plc.en", msg: "Es un país femenino o que empieza con vocal: **en**." },
+        { t: "swap", from: "^(en|au)$", to: "^a$", rule: "plc.city", msg: "Con una ciudad va **à**." },
+        { t: "swap", from: "^(a|au|aux)$", to: "^chez$", rule: "plc.chez", msg: "Con una persona va **chez**." },
+        { t: "swap", from: "^chez$", to: "^(a|au|aux)$", rule: "plc.contr", msg: "**chez** es para personas; con un lugar va **à / au**." },
+        { t: "swap", from: "^(a|le|les)$", to: "^(au|aux)$", rule: "plc.contr", msg: "**à + le** se contrae en **au**, **à + les** en **aux**." },
+        { t: "swap", from: "^(de|le|les)$", to: "^(du|des)$", rule: "plc.du", msg: "**de + le** se contrae en **du**, **de + les** en **des**." },
+      ],
+      drills: [
+        // ── 7.1: à, en, au or aux ──
+        { id: "f7.1", ex: "7.1", t: "pick", title: "¿à, en, au o aux?", how: "Ciudad, país femenino, masculino o plural.", o: ["à", "en", "au", "aux"], items: [
+          { q: "J'habite ___ Paris.", a: ["à"], r: ["plc.city"] },
+          { q: "Elle est ___ France.", a: ["en"], r: ["plc.en"] },
+          { q: "Mes parents habitent ___ Mexique.", a: ["au"], r: ["plc.au"] },
+          { q: "Il travaille ___ États-Unis.", a: ["aux"], r: ["plc.au"] },
+          { q: "Nous allons ___ Espagne.", a: ["en"], r: ["plc.en"] },
+          { q: "On va ___ Marseille ?", a: ["à"], r: ["plc.city"] },
+          { q: "Mon frère est ___ Canada.", a: ["au"], r: ["plc.au"] },
+          { q: "Elle étudie ___ Belgique.", a: ["en"], r: ["plc.en"] },
+          { q: "Tu vas ___ Mexico ?", a: ["à"], r: ["plc.city"] },
+          { q: "Ils habitent ___ Suisse.", a: ["en"], r: ["plc.en"] },
+          { q: "Je pars ___ Japon.", a: ["au"], r: ["plc.au"] },
+          { q: "Elle va ___ Angleterre.", a: ["en"], r: ["plc.en"] },
+        ] },
+        // ── 7.2: type it ──
+        { id: "f7.2", ex: "7.2", t: "type", title: "¿Dónde está? ¿A dónde va?", how: "Escribe **à**, **en**, **au** o **aux**.", items: [
+          { q: "Ana habite ___ Mexique.", a: ["au"], r: ["plc.au"] },
+          { q: "Hugo travaille ___ Lyon.", a: ["à"], r: ["plc.city"] },
+          { q: "On part ___ Italie.", a: ["en"], r: ["plc.en"] },
+          { q: "Léa est ___ États-Unis.", a: ["aux"], r: ["plc.au"] },
+          { q: "Mes amis vont ___ Portugal.", a: ["au"], r: ["plc.au"] },
+          { q: "Il fait froid ___ Allemagne.", a: ["en"], r: ["plc.en"] },
+          { q: "Tu travailles ___ Bruxelles ?", a: ["à"], r: ["plc.city"] },
+          { q: "Nous habitons ___ France.", a: ["en"], r: ["plc.en"] },
+          { q: "Elle étudie ___ Canada.", a: ["au"], r: ["plc.au"] },
+          { q: "Je vais ___ Madrid demain.", a: ["à"], r: ["plc.city"] },
+        ] },
+        // ── 7.5: the contractions ──
+        { id: "f7.5", ex: "7.5", t: "pick", title: "au, à la, à l', aux", how: "Completa: ¿a dónde va?", o: ["au", "à la", "à l'", "aux"], items: [
+          { q: "Je vais ___ marché.", a: ["au"], r: ["plc.contr"] },
+          { q: "Elle est ___ gare.", a: ["à la"], r: ["plc.contr"] },
+          { q: "Les enfants vont ___ école.", a: ["à l'"], r: ["plc.contr"] },
+          { q: "Tu vas ___ toilettes ?", a: ["aux"], r: ["plc.contr"] },
+          { q: "On mange ___ restaurant.", a: ["au"], r: ["plc.contr"] },
+          { q: "Il est ___ hôpital.", a: ["à l'"], r: ["plc.contr"] },
+          { q: "Nous allons ___ plage.", a: ["à la"], r: ["plc.contr"] },
+          { q: "Je parle ___ voisins.", a: ["aux"], r: ["plc.contr"] },
+          { q: "Paul est ___ bureau.", a: ["au"], r: ["plc.contr"] },
+          { q: "Vous allez ___ pharmacie ?", a: ["à la"], r: ["plc.contr"] },
+        ] },
+        // ── du, de la, de l', des ──
+        { id: "fx.plc.1", t: "type", title: "De dónde viene", how: "Escribe **du**, **de la**, **de l'** o **des**.", items: [
+          { q: "Je viens ___ bureau.", a: ["du"], r: ["plc.du"] },
+          { q: "Elle sort ___ gare.", a: ["de la"], r: ["plc.du"] },
+          { q: "Les enfants rentrent ___ école.", a: ["de l'"], r: ["plc.du"] },
+          { q: "L'hôtel est près ___ port.", a: ["du"], r: ["plc.du"] },
+          { q: "Il revient ___ marché.", a: ["du"], r: ["plc.du"] },
+          { q: "On habite loin ___ magasins.", a: ["des"], r: ["plc.du"] },
+          { q: "La banque est à côté ___ église.", a: ["de l'"], r: ["plc.du"] },
+          { q: "C'est en face ___ poste.", a: ["de la"], r: ["plc.du"] },
+        ] },
+        // ── chez or au ──
+        { id: "fx.plc.2", t: "pick", title: "¿chez o au / à la?", how: "¿Persona o lugar?", items: [
+          { q: "Je vais ___ médecin.", o: ["chez le", "au", "à la"], a: ["chez le"], r: ["plc.chez"] },
+          { q: "Elle est ___ hôpital.", o: ["à l'", "chez l'", "au"], a: ["à l'"], r: ["plc.contr"] },
+          { q: "On mange ___ Marie ?", o: ["chez", "à", "au"], a: ["chez"], r: ["plc.chez"] },
+          { q: "Il va ___ boulangerie.", o: ["à la", "chez la", "au"], a: ["à la"], r: ["plc.contr"] },
+          { q: "J'ai rendez-vous ___ dentiste.", o: ["chez le", "au", "à le"], a: ["chez le"], r: ["plc.chez"] },
+          { q: "Ce soir, je reste ___ moi.", o: ["chez", "à", "en"], a: ["chez"], r: ["plc.chez"] },
+          { q: "Vous allez ___ cinéma ?", o: ["au", "chez le", "à la"], a: ["au"], r: ["plc.contr"] },
+          { q: "Les enfants sont ___ leurs grands-parents.", o: ["chez", "à", "aux"], a: ["chez"], r: ["plc.chez"] },
+        ] },
+        // ── correct the mistake ──
+        { id: "fx.plc.3", t: "transform", title: "Corrige el error", how: "Escribe la oración bien.", place: false, fix: true, items: [
+          { q: "J'habite en Mexique.", a: ["J'habite au Mexique."], r: ["plc.au"] },
+          { q: "On va à le cinéma.", a: ["On va au cinéma."], r: ["plc.contr"] },
+          { q: "Je travaille en Paris.", a: ["Je travaille à Paris."], r: ["plc.city"] },
+          { q: "Il vient de le bureau.", a: ["Il vient du bureau."], r: ["plc.du"] },
+          { q: "Je vais au médecin.", a: ["Je vais chez le médecin."], r: ["plc.chez"] },
+          { q: "Elle habite à France.", a: ["Elle habite en France."], r: ["plc.en"] },
+          { q: "Ils vont en États-Unis.", a: ["Ils vont aux États-Unis."], r: ["plc.au"] },
+          { q: "Je parle à les enfants.", a: ["Je parle aux enfants."], r: ["plc.contr"] },
+        ] },
+        // ── 7.3: production — answer ──
+        { id: "f7.3", ex: "7.3", t: "answer", end: true, title: "Contesta: ¿dónde?", how: "Oración completa, con el lugar entre paréntesis.", items: [
+          { q: "Où est-ce que tu habites ? (Lyon)", a: ["J'habite à Lyon."], r: ["plc.city"] },
+          { q: "Où sont tes parents ? (le Mexique)", a: ["Ils sont au Mexique.", "Mes parents sont au Mexique."], r: ["plc.au"] },
+          { q: "Où est-ce que tu vas en juillet ? (l'Espagne)", a: ["Je vais en Espagne.", "En juillet, je vais en Espagne.", "Je vais en Espagne en juillet."], r: ["plc.en"] },
+          { q: "Où travaille Ana ? (les États-Unis)", a: ["Elle travaille aux États-Unis.", "Ana travaille aux États-Unis."], r: ["plc.au"] },
+          { q: "Dans quel pays est Paris ? (la France)", a: ["Paris est en France.", "C'est en France."], r: ["plc.en"] },
+          { q: "Où est ton frère ? (le Canada)", a: ["Il est au Canada.", "Mon frère est au Canada."], r: ["plc.au"] },
+          { q: "Où habite Hugo ? (Bruxelles)", a: ["Il habite à Bruxelles.", "Hugo habite à Bruxelles."], r: ["plc.city"] },
+          { q: "Où est-ce que vous allez ? (l'Italie, nous)", a: ["Nous allons en Italie.", "On va en Italie."], r: ["plc.en"] },
+        ] },
+        // ── 7.6: production — from Spanish ──
+        { id: "f7.6", ex: "7.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. *En* y *a* no siempre son la misma palabra.", items: [
+          { q: "Vivo en México. (el país)", a: ["J'habite au Mexique.", "Je vis au Mexique."], r: ["plc.au"] },
+          { q: "Voy al cine.", a: ["Je vais au cinéma."], r: ["plc.contr"] },
+          { q: "Ella trabaja en París.", a: ["Elle travaille à Paris."], r: ["plc.city"] },
+          { q: "Vamos a Francia en julio.", a: ["On va en France en juillet.", "Nous allons en France en juillet."], r: ["plc.en"] },
+          { q: "Mañana voy con el doctor.", a: ["Demain, je vais chez le médecin.", "Demain, je vais chez le docteur."], r: ["plc.chez"] },
+          { q: "Comemos en casa de Ana.", a: ["On mange chez Ana.", "Nous mangeons chez Ana.", "On déjeune chez Ana.", "Nous déjeunons chez Ana."], r: ["plc.chez"] },
+          { q: "Vengo de la oficina.", a: ["Je viens du bureau."], r: ["plc.du"] },
+          { q: "Los niños están en la escuela.", a: ["Les enfants sont à l'école."], r: ["plc.contr"] },
+          { q: "El hotel está cerca de la estación.", a: ["L'hôtel est près de la gare."], r: ["plc.du"] },
+          { q: "Mi hermana está en Estados Unidos.", a: ["Ma sœur est aux États-Unis."], r: ["plc.au"] },
+        ] },
+        // ── 7.4: production — countries and cities ──
+        { id: "f7.4", ex: "7.4", t: "write", end: true, title: "Tus lugares", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "¿Dónde vives? Di la ciudad y el país.", model: ["J'habite à Paris, en France."], check: ["à + ciudad", "en / au + país"], r: ["plc.city", "plc.en"] },
+          { q: "¿De qué ciudad eres y en qué país está?", model: ["Je suis de Puebla, au Mexique."], check: ["de + ciudad", "au Mexique"], r: ["plc.city", "plc.au"] },
+          { q: "Un viaje que quieres hacer: dos países.", model: ["Je voudrais aller en Italie et au Portugal."], check: ["en + femenino, au + masculino"], r: ["plc.en", "plc.au"] },
+          { q: "Tres personas que conoces y dónde viven.", model: ["Mon frère habite au Canada, ma sœur à Madrid et mon ami aux États-Unis."], check: ["à, en, au, aux: uno para cada lugar"], r: ["plc.city", "plc.au"] },
+          { q: "¿Dónde hace calor? ¿Dónde hace frío?", model: ["Il fait chaud au Mexique et il fait froid au Canada."], check: ["au + país masculino"], r: ["plc.au"] },
+          { q: "¿Qué idioma se habla en dos países?", model: ["Au Mexique, on parle espagnol. En Belgique, on parle français."], check: ["au / en + país"], r: ["plc.en", "plc.au"] },
+          { q: "¿Dónde trabaja o estudia alguien de tu familia?", model: ["Ma sœur étudie à Lyon et mon père travaille à Mexico."], check: ["à + ciudad"], r: ["plc.city"] },
+          { q: "Una ciudad que te gusta: dónde está y por qué.", model: ["J'aime Rome. C'est en Italie et c'est très beau."], check: ["c'est en / au + país"], r: ["plc.en"] },
+        ] },
+        // ── 7.7: production — your day ──
+        { id: "f7.7", ex: "7.7", t: "write", end: true, title: "Tu día", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "¿A dónde vas hoy? Tres lugares.", model: ["Je vais au bureau, à la banque et chez ma sœur."], check: ["au, à la, à l'", "chez + persona"], r: ["plc.contr", "plc.chez"] },
+          { q: "¿Dónde está tu casa? ¿Cerca de qué?", model: ["Ma maison est près du parc et à côté de l'école."], check: ["près du, de la, de l'"], r: ["plc.du"] },
+          { q: "Estás enfermo: ¿a dónde vas?", model: ["Je vais chez le médecin, puis à la pharmacie."], check: ["chez le médecin", "à la pharmacie"], r: ["plc.contr", "plc.chez"] },
+          { q: "¿Qué haces el sábado y dónde?", model: ["Samedi, je vais au marché et je mange chez mes parents."], check: ["au marché", "chez mes parents"], r: ["plc.contr", "plc.chez"] },
+          { q: "¿A qué hora sales del trabajo o de la escuela?", model: ["Je sors du bureau à six heures."], check: ["sortir du, de la, de l'"], r: ["plc.du"] },
+          { q: "Invita a alguien a tu casa.", model: ["Tu viens chez moi samedi ?"], check: ["chez moi, sin à"], r: ["plc.chez"] },
+          { q: "Un lugar para comer y uno para comprar.", model: ["On mange au restaurant et on achète le pain à la boulangerie."], check: ["au + m., à la + f."], r: ["plc.contr"] },
+          { q: "¿Dónde están ahora las personas de tu casa?", model: ["Mon mari est au travail et les enfants sont à l'école."], check: ["au travail, à l'école"], r: ["plc.contr"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({
+  "7.1": "f7.1", "7.2": "f7.2", "7.5": "f7.5", "7.3": "f7.3", "7.6": "f7.6", "7.4": "f7.4", "7.7": "f7.7",
+});

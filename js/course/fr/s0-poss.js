@@ -1,0 +1,233 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 0 · Posesivos y demostrativos ──
+// Two sheets: mon / ma / mes … leurs (they agree with the thing; mon amie; su =
+// son, sa, ses, leur, votre), then ce / cet / cette / ces and the owner with de.
+// The inventory's 3.13–3.19.
+cxPack({
+  id: "fr-s0-poss",
+  sections: {
+    "s0.poss": {
+      testout: { n: 7, miss: 1 },
+      rules: {
+        "pss.mon": "mon, ma, mes: según la cosa, no según el dueño",
+        "pss.vowel": "mon, ton, son antes de vocal, aunque sea femenino: mon amie",
+        "pss.son": "su (de él o de ella): son, sa, ses",
+        "pss.leur": "su (de ellos): leur, leurs · su (de usted): votre, vos",
+        "dmo.ce": "ce, cette, ces: este, esta, estos",
+        "dmo.cet": "cet antes de vocal o h muda: cet homme",
+        "dmo.de": "de + dueño: le vélo de Paul",
+      },
+      sheets: [
+        { id: "cxf.pss1", title: "mon, ma, mes · son, sa, ses, leur", qn: 3,
+          struct: [["mon", "who"], ["frère", "thing"], ["·", "mid"], ["ma", "aux"], ["sœur", "thing"], ["·", "mid"], ["mes", "end"], ["parents", "thing"]],
+          why: "El español dice *mi hermano, mi hermana*: una sola forma. El francés separa masculino y femenino: ***mon** frère, **ma** sœur*. Y nuestro *su*, que sirve para todos, se reparte en tres.",
+          rid: ["pss.mon", "pss.vowel", "pss.son", "pss.leur"],
+          rules: [
+            "Concuerda con **la cosa**, no con el dueño: **mon** livre (m), **ma** clé (f), **mes** livres (pl). Igual **ton, ta, tes**. Con *nosotros* y *ustedes / usted* solo hay singular y plural: **notre / nos**, **votre / vos**.",
+            "Antes de vocal o h muda, el femenino usa **mon, ton, son** para que no choquen dos vocales: **mon** amie, **ton** adresse, **son** histoire. La palabra sigue siendo femenina: mon amie est petit**e**.",
+            "**son, sa, ses** = *su* de una persona. No dice si es de él o de ella: **sa** voiture es el carro de Paul o el de Marie. Manda el carro (la voiture), no Paul.",
+            "*Su* de **ellos o ellas** → **leur** (una cosa), **leurs** (varias): **leur** maison, **leurs** enfants. *Su* de **usted** → **votre**, **vos**: votre passeport.",
+          ],
+          table: { head: ["", "m.", "f.", "pl."], rows: [
+            ["yo", "**mon**", "**ma**", "**mes**"],
+            ["tú", "**ton**", "**ta**", "**tes**"],
+            ["él, ella", "**son**", "**sa**", "**ses**"],
+            ["nosotros", "**notre**", "**notre**", "**nos**"],
+            ["usted(es)", "**votre**", "**votre**", "**vos**"],
+            ["ellos", "**leur**", "**leur**", "**leurs**"],
+          ] },
+          ex: [
+            ["**Mon** frère et **ma** sœur habitent au Mexique.", "Mi hermano y mi hermana viven en México."],
+            ["Paul cherche **sa** veste.", "Paul busca su chamarra."],
+            ["Ils vendent **leur** maison.", "Ellos venden su casa."],
+            ["Je te présente **mon** amie Léa.", "Te presento a mi amiga Léa."],
+          ],
+          trap: "~~Ma amie~~, ~~sa école~~: chocan dos vocales → **mon** amie, **son** école. Y *su casa* de ellos no es ~~sa maison~~, sino **leur** maison.",
+          quiz: [
+            { at: "r1", k: "pick", q: "___ sœur s'appelle Ana. (mi)", o: ["Ma", "Mon", "Mes"], a: 0, why: "sœur es femenino: **ma**." },
+            { at: "r1", k: "type", cx: true, q: "Où sont ___ clés ? (tus)", a: ["tes"], r: ["pss.mon"], why: "Plural: **tes**." },
+            { at: "r2", k: "pick", q: "C'est ___ amie Julie. (mi)", o: ["mon", "ma", "mes"], a: 0, why: "Femenino, pero empieza con vocal: **mon**." },
+            { at: "r2", k: "pick", q: "Quelle est ___ adresse ? (tu)", o: ["ton", "ta", "tes"], a: 0, why: "adresse empieza con vocal: **ton**." },
+            { at: "r3", k: "pick", q: "Paul aime ___ mère. (su, de él)", o: ["sa", "son", "ses"], a: 0, why: "mère es femenino: **sa**, aunque Paul sea hombre." },
+            { at: "r3", k: "why", q: "*Sa voiture* — ¿de quién es el carro?", o: ["de él o de ella: no se sabe", "de ella, porque dice sa", "de ellos"], a: 0, why: "**sa** concuerda con *voiture*, no con el dueño." },
+            { at: "r4", k: "pick", q: "Les voisins vendent ___ maison. (su, de ellos)", o: ["leur", "sa", "leurs"], a: 0, why: "De ellos, una casa: **leur**." },
+            { at: "r4", k: "type", cx: true, q: "Madame, voici ___ passeport. (su, de usted)", a: ["votre"], r: ["pss.leur"], why: "De usted: **votre**." },
+            { at: "table", k: "pick", q: "nosotros, varios amigos: ___ amis", o: ["nos", "notre", "nous"], a: 0, why: "Plural de notre: **nos**." },
+            { at: "trap", k: "pick", q: "su escuela (de Marie)", o: ["son école", "sa école", "leur école"], a: 0, why: "école empieza con vocal: **son** école." },
+          ] },
+        { id: "cxf.dmo1", title: "ce, cet, cette, ces · de Paul", qn: 3,
+          struct: [["ce", "who"], ["livre", "thing"], ["·", "mid"], ["cet", "aux"], ["homme", "thing"], ["·", "mid"], ["cette", "end"], ["rue", "thing"]],
+          why: "*Este, ese, aquel*: tres distancias en español. El francés usa **una sola palabra** para todas: *ce livre* es *este libro* y también *ese libro*.",
+          rid: ["dmo.ce", "dmo.cet", "dmo.de"],
+          rules: [
+            "**ce** (masculino), **cette** (femenino), **ces** (plural): ce livre, cette clé, ces livres. Con el tiempo: ce matin (esta mañana), **ce soir** (hoy en la noche), cette semaine.",
+            "Antes de vocal o h muda, **ce** se vuelve **cet**: **cet** homme, **cet** hôtel, **cet** après-midi. Se oye igual que *cette*. Solo en masculino singular: el plural es siempre **ces**.",
+            "El dueño va con **de**, como en español: le vélo **de** Paul, la maison **de** mes parents. Antes de vocal, **d'**: la voiture **d'**Ana. No existe nada como el *'s* del inglés.",
+          ],
+          table: { head: ["", "Uno", "Varios"], rows: [
+            ["masculino", "**ce** livre", "**ces** livres"],
+            ["m. + vocal", "**cet** hôtel", "**ces** hôtels"],
+            ["femenino", "**cette** rue", "**ces** rues"],
+          ] },
+          ex: [
+            ["**Ce** soir, on mange dans **cet** hôtel.", "Hoy en la noche cenamos en este hotel."],
+            ["**Cette** voiture est à vendre.", "Este carro está en venta."],
+            ["C'est le frère **de** Marie.", "Es el hermano de Marie."],
+          ],
+          trap: "~~Ce homme~~, ~~ce hôtel~~ → **cet** homme, **cet** hôtel. Y no escribas ~~cet femme~~: con femenino siempre **cette**, aunque suenen igual.",
+          quiz: [
+            { at: "r1", k: "pick", q: "___ robe est jolie.", o: ["Cette", "Cet", "Ce"], a: 0, why: "robe es femenino: **cette**." },
+            { at: "r1", k: "type", cx: true, q: "J'aime ___ chaussures. (estos)", a: ["ces"], r: ["dmo.ce"], why: "Plural: **ces**." },
+            { at: "r2", k: "pick", q: "___ homme parle espagnol.", o: ["Cet", "Ce", "Cette"], a: 0, why: "homme empieza con h muda: **cet**." },
+            { at: "r2", k: "type", cx: true, q: "On reste dans ___ hôtel ? (este)", a: ["cet"], r: ["dmo.cet"], why: "hôtel, masculino con h muda: **cet**." },
+            { at: "r3", k: "pick", q: "La bicicleta de Paul.", o: ["le vélo de Paul", "Paul vélo", "le Paul de vélo"], a: 0, why: "Como en español: la cosa **de** el dueño." },
+            { at: "r3", k: "type", cx: true, q: "C'est la voiture ___ Ana.", a: ["d'"], r: ["dmo.de"], why: "de → **d'** antes de vocal." },
+            { at: "table", k: "pick", q: "cet hôtel → ___ hôtels", o: ["ces", "cets", "cettes"], a: 0, why: "Plural, siempre **ces**." },
+            { at: "trap", k: "pick", q: "Esta mujer es doctora.", o: ["Cette femme est médecin.", "Cet femme est médecin.", "Ce femme est médecin."], a: 0, why: "femme es femenino: **cette**." },
+          ] },
+      ],
+      // What a wrong answer gives away — the first that fits names the rule.
+      diag: [
+        { t: "swap", from: "^(ma|ta|sa)$", to: "^(mon|ton|son)$", rule: "", msg: "Aquí va **{right}**: la palabra es masculina o empieza con vocal." },
+        { t: "swap", from: "^(mon|ton|son)$", to: "^(ma|ta|sa)$", rule: "pss.mon", msg: "La palabra es femenina: **{right}**." },
+        { t: "swap", from: "^(son|sa|ses)$", to: "^(leur|leurs)$", rule: "pss.leur", msg: "Es de ellos (varias personas): **{right}**." },
+        { t: "swap", from: "^(leur|leurs)$", to: "^(son|sa|ses)$", rule: "pss.son", msg: "Es de una sola persona: **{right}**." },
+        { t: "swap", from: "^(leur|leurs)$", to: "^(leur|leurs)$", rule: "pss.leur", msg: "**leur** para una cosa, **leurs** para varias." },
+        { t: "swap", from: "^(son|sa|ses)$", to: "^(votre|vos)$", rule: "pss.leur", msg: "Es de usted: **{right}**." },
+        { t: "swap", from: "^ce$", to: "^cet$", rule: "dmo.cet", msg: "Antes de vocal o h muda, **ce** se vuelve **cet**.", hard: true },
+        { t: "swap", from: "^(ce|cet|cette|ces)$", to: "^(ce|cet|cette|ces)$", rule: "dmo.ce", msg: "Aquí va **{right}**, no {typed}: mira el género y el número.", hard: true },
+        { t: "missing", tok: "^(de|d')$", rule: "dmo.de", msg: "El dueño va con **de** (**d'**): le vélo **de** Paul." },
+      ],
+      drills: [
+        // ── 3.13: mon, ma or mes ──
+        { id: "f3.13", ex: "3.13", t: "pick", title: "¿mon, ma o mes?", how: "Que concuerde con la cosa.", o: ["mon", "ma", "mes"], items: [
+          { q: "___ sœur", a: ["ma"], r: ["pss.mon"] },
+          { q: "___ père", a: ["mon"], r: ["pss.mon"] },
+          { q: "___ parents", a: ["mes"], r: ["pss.mon"] },
+          { q: "___ amie Julie", a: ["mon"], r: ["pss.vowel"] },
+          { q: "___ voiture", a: ["ma"], r: ["pss.mon"] },
+          { q: "___ chaussures", a: ["mes"], r: ["pss.mon"] },
+          { q: "___ adresse", a: ["mon"], r: ["pss.vowel"] },
+          { q: "___ vélo", a: ["mon"], r: ["pss.mon"] },
+          { q: "___ école", a: ["mon"], r: ["pss.vowel"] },
+          { q: "___ clés", a: ["mes"], r: ["pss.mon"] },
+          { q: "___ valise", a: ["ma"], r: ["pss.mon"] },
+          { q: "___ histoire", a: ["mon"], r: ["pss.vowel"] },
+        ] },
+        // ── 3.14: su — whose? ──
+        { id: "f3.14", ex: "3.14", t: "type", title: "su: ¿de quién?", how: "Escribe **son, sa, ses, leur, leurs, votre** o **vos**.", items: [
+          { q: "Paul aime ___ mère. (de él)", a: ["sa"], r: ["pss.son"] },
+          { q: "Marie cherche ___ sac. (de ella)", a: ["son"], r: ["pss.son"] },
+          { q: "Mes voisins adorent ___ chien. (de ellos, uno)", a: ["leur"], r: ["pss.leur"] },
+          { q: "Monsieur, ___ taxi est là. (de usted)", a: ["votre"], r: ["pss.leur"] },
+          { q: "Hugo parle avec ___ amis. (de él)", a: ["ses"], r: ["pss.son"] },
+          { q: "Ils jouent avec ___ enfants. (de ellos)", a: ["leurs"], r: ["pss.leur"] },
+          { q: "Léa habite avec ___ amie. (de ella)", a: ["son"], r: ["pss.vowel", "pss.son"] },
+          { q: "Ana téléphone à ___ frère. (de ella)", a: ["son"], r: ["pss.son"] },
+          { q: "Madame, ___ clés, s'il vous plaît. (de usted)", a: ["vos"], r: ["pss.leur"] },
+          { q: "Mes parents vendent ___ maison. (de ellos, una)", a: ["leur"], r: ["pss.leur"] },
+        ] },
+        // ── from Spanish su ──
+        { id: "fx.pss.1", t: "pick", title: "¿Cuál es el «su» correcto?", how: "Elige la traducción.", items: [
+          { q: "Paul y su hermana", o: ["Paul et sa sœur", "Paul et son sœur", "Paul et leur sœur"], a: ["Paul et sa sœur"], r: ["pss.son"] },
+          { q: "Marie y su hermano", o: ["Marie et son frère", "Marie et sa frère", "Marie et leur frère"], a: ["Marie et son frère"], r: ["pss.son"] },
+          { q: "mis vecinos y su perro", o: ["mes voisins et leur chien", "mes voisins et son chien", "mes voisins et leurs chien"], a: ["mes voisins et leur chien"], r: ["pss.leur"] },
+          { q: "Léa y su amiga", o: ["Léa et son amie", "Léa et sa amie", "Léa et leur amie"], a: ["Léa et son amie"], r: ["pss.vowel", "pss.son"] },
+          { q: "su pasaporte, señora", o: ["votre passeport, madame", "son passeport, madame", "vos passeport, madame"], a: ["votre passeport, madame"], r: ["pss.leur"] },
+          { q: "Hugo y sus papás", o: ["Hugo et ses parents", "Hugo et leurs parents", "Hugo et sa parents"], a: ["Hugo et ses parents"], r: ["pss.son"] },
+          { q: "mis papás y sus amigos", o: ["mes parents et leurs amis", "mes parents et ses amis", "mes parents et leur amis"], a: ["mes parents et leurs amis"], r: ["pss.leur"] },
+          { q: "nuestra casa", o: ["notre maison", "nos maison", "notres maison"], a: ["notre maison"], r: ["pss.mon"] },
+        ] },
+        // ── 3.15: le livre de Paul → son livre ──
+        { id: "f3.15", ex: "3.15", t: "transform", title: "De quién es, con un posesivo", how: "Cambia el dueño por **son, sa, ses, leur** o **leurs**.", d: ["de"], place: false, items: [
+          { q: "le livre de Paul", a: ["son livre"], r: ["pss.son"] },
+          { q: "la voiture de Marie", a: ["sa voiture"], r: ["pss.son"] },
+          { q: "les enfants de Paul et Marie", a: ["leurs enfants"], r: ["pss.leur"] },
+          { q: "la maison de mes parents", a: ["leur maison"], r: ["pss.leur"] },
+          { q: "l'amie de Hugo", a: ["son amie"], r: ["pss.vowel", "pss.son"] },
+          { q: "les amis de Léa", a: ["ses amis"], r: ["pss.son"] },
+          { q: "le frère d'Ana", a: ["son frère"], r: ["pss.son"] },
+          { q: "l'école de Marie", a: ["son école"], r: ["pss.vowel", "pss.son"] },
+          { q: "le chien des voisins", a: ["leur chien"], r: ["pss.leur"] },
+          { q: "la mère de Paul", a: ["sa mère"], r: ["pss.son"] },
+        ] },
+        // ── 3.17: ce, cet, cette or ces ──
+        { id: "f3.17", ex: "3.17", t: "pick", title: "¿ce, cet, cette o ces?", how: "Este, esta, estos: completa el hueco.", o: ["ce", "cet", "cette", "ces"], items: [
+          { q: "___ homme est très grand.", a: ["Cet"], r: ["dmo.cet"], o: ["Ce", "Cet", "Cette", "Ces"] },
+          { q: "Tu connais ___ femme ?", a: ["cette"], r: ["dmo.ce"] },
+          { q: "J'adore ___ livre.", a: ["ce"], r: ["dmo.ce"] },
+          { q: "On prend ___ hôtel ?", a: ["cet"], r: ["dmo.cet"] },
+          { q: "___ fleurs sont belles.", a: ["Ces"], r: ["dmo.ce"], o: ["Ce", "Cet", "Cette", "Ces"] },
+          { q: "Je travaille ___ après-midi.", a: ["cet"], r: ["dmo.cet"] },
+          { q: "Qu'est-ce que tu fais ___ soir ?", a: ["ce"], r: ["dmo.ce"] },
+          { q: "Il part ___ semaine.", a: ["cette"], r: ["dmo.ce"] },
+          { q: "Combien coûtent ___ chaussures ?", a: ["ces"], r: ["dmo.ce"] },
+          { q: "___ école est fermée.", a: ["Cette"], r: ["dmo.ce"], o: ["Ce", "Cet", "Cette", "Ces"] },
+        ] },
+        // ── the owner, or this one ──
+        { id: "fx.dmo.1", t: "type", title: "¿De quién? ¿Cuál?", how: "Escribe **de**, **d'**, **ce**, **cet**, **cette** o **ces**.", items: [
+          { q: "C'est le vélo ___ Paul.", a: ["de"], r: ["dmo.de"] },
+          { q: "C'est la sœur ___ Hélène.", a: ["d'"], r: ["dmo.de"] },
+          { q: "___ rue est calme. (esta)", a: ["Cette"], r: ["dmo.ce"] },
+          { q: "___ enfant a faim. (este)", a: ["Cet"], r: ["dmo.cet"] },
+          { q: "Voilà la maison ___ mes parents.", a: ["de"], r: ["dmo.de"] },
+          { q: "___ gâteaux sont délicieux. (estos)", a: ["Ces"], r: ["dmo.ce"] },
+          { q: "Je n'aime pas ___ film. (esta)", a: ["ce"], r: ["dmo.ce"] },
+          { q: "C'est l'ordinateur ___ Ana.", a: ["d'"], r: ["dmo.de"] },
+        ] },
+        // ── correct the mistake ──
+        { id: "fx.pss.2", t: "transform", title: "Corrige el error", how: "Escribe la oración bien.", place: false, fix: true, items: [
+          { q: "C'est ma amie Julie.", a: ["C'est mon amie Julie."], r: ["pss.vowel"] },
+          { q: "Ce homme est médecin.", a: ["Cet homme est médecin."], r: ["dmo.cet"] },
+          { q: "Mes parents vendent sa maison. (la de ellos)", a: ["Mes parents vendent leur maison."], r: ["pss.leur"] },
+          { q: "C'est Paul vélo.", a: ["C'est le vélo de Paul."], r: ["dmo.de"] },
+          { q: "J'aime cet rue.", a: ["J'aime cette rue."], r: ["dmo.ce"] },
+          { q: "Paul aime son mère.", a: ["Paul aime sa mère."], r: ["pss.son"] },
+          { q: "Ils arrivent avec leur enfants.", a: ["Ils arrivent avec leurs enfants."], r: ["pss.leur"] },
+          { q: "Quelle est ta adresse ?", a: ["Quelle est ton adresse ?", "C'est quoi ton adresse ?"], r: ["pss.vowel"] },
+        ] },
+        // ── 3.18: un → ce ──
+        { id: "f3.18", ex: "3.18", t: "transform", title: "De «un» a «este»", how: "Cambia un / une / des por **ce, cet, cette** o **ces**.", d: ["ce", "cette"], place: false, items: [
+          { q: "un livre", a: ["ce livre"], r: ["dmo.ce"] },
+          { q: "une rue", a: ["cette rue"], r: ["dmo.ce"] },
+          { q: "un hôtel", a: ["cet hôtel"], r: ["dmo.cet"] },
+          { q: "des fleurs", a: ["ces fleurs"], r: ["dmo.ce"] },
+          { q: "un ami", a: ["cet ami"], r: ["dmo.cet"] },
+          { q: "une idée", a: ["cette idée"], r: ["dmo.ce"] },
+          { q: "un homme", a: ["cet homme"], r: ["dmo.cet"] },
+          { q: "des enfants", a: ["ces enfants"], r: ["dmo.ce"] },
+          { q: "un appartement", a: ["cet appartement"], r: ["dmo.cet"] },
+          { q: "une église", a: ["cette église"], r: ["dmo.ce"] },
+        ] },
+        // ── 3.16: production — from Spanish ──
+        { id: "f3.16", ex: "3.16", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Cuidado con *su* y con las vocales.", items: [
+          { q: "Mi hermana vive en París.", a: ["Ma sœur habite à Paris.", "Ma sœur vit à Paris."], r: ["pss.mon"] },
+          { q: "Es mi amiga Ana.", a: ["C'est mon amie Ana."], r: ["pss.vowel"] },
+          { q: "¿Dónde están tus llaves?", a: ["Où sont tes clés ?", "Tes clés sont où ?", "Elles sont où, tes clés ?"], r: ["pss.mon"] },
+          { q: "Paul busca su maleta.", a: ["Paul cherche sa valise."], r: ["pss.son"] },
+          { q: "Mis papás venden su casa.", a: ["Mes parents vendent leur maison."], r: ["pss.leur"] },
+          { q: "Es la bicicleta de Marie.", a: ["C'est le vélo de Marie.", "C'est la bicyclette de Marie."], r: ["dmo.de"] },
+          { q: "Este hotel es caro.", a: ["Cet hôtel est cher."], r: ["dmo.cet"] },
+          { q: "Me gusta esta ciudad.", a: ["J'aime cette ville.", "J'aime bien cette ville.", "Cette ville me plaît."], r: ["dmo.ce"] },
+          { q: "Nuestros hijos hablan francés.", a: ["Nos enfants parlent français."], r: ["pss.mon"] },
+          { q: "Hoy en la noche trabajo.", a: ["Ce soir, je travaille."], r: ["dmo.ce"] },
+        ] },
+        // ── 3.19: production — write your own ──
+        { id: "f3.19", ex: "3.19", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "Tu familia: tres personas, con mon, ma o mes.", model: ["Mon père s'appelle José, ma mère Rosa et mes frères Luis et Hugo."], check: ["mon + m., ma + f., mes + pl."], r: ["pss.mon"] },
+          { q: "Tu mejor amiga: quién es y dónde vive.", model: ["Mon amie Ana habite à Lyon avec sa sœur."], check: ["mon amie, no ma", "sa / son según la cosa"], r: ["pss.vowel", "pss.son"] },
+          { q: "Habla de una pareja que conoces: su casa, sus hijos.", model: ["Mes voisins ont une belle maison. Leurs enfants sont petits et leur chien est gentil."], check: ["leur + una cosa, leurs + varias"], r: ["pss.leur"] },
+          { q: "¿Qué haces hoy en la noche? ¿Y esta semana?", model: ["Ce soir, je reste à la maison. Cette semaine, je travaille beaucoup."], check: ["ce soir, cette semaine"], r: ["dmo.ce"] },
+          { q: "En una tienda: di qué te gusta, con ce, cet, cette o ces.", model: ["J'aime cette veste et ces chaussures."], check: ["cet antes de vocal", "ces para varios"], r: ["dmo.ce", "dmo.cet"] },
+          { q: "¿De quién son dos cosas de tu casa?", model: ["C'est la chambre de mon fils et c'est le vélo d'Ana."], check: ["de + dueño, d' antes de vocal"], r: ["dmo.de"] },
+          { q: "Pídele a alguien, de usted, su nombre y su dirección.", model: ["Quel est votre nom ? Quelle est votre adresse ?"], check: ["votre, para usted"], r: ["pss.leur"] },
+          { q: "Presenta a alguien con cet homme o cette femme.", model: ["Cette femme, c'est ma professeure de français."], check: ["cette femme, cet homme"], r: ["dmo.ce", "dmo.cet"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({
+  "3.13": "f3.13", "3.14": "f3.14", "3.15": "f3.15", "3.17": "f3.17", "3.18": "f3.18", "3.16": "f3.16", "3.19": "f3.19",
+});

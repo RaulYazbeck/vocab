@@ -66,3 +66,4 @@ const out = await page.evaluate(() => {
 fs.writeFileSync(process.env.OUT || "/tmp/home-ab.json", JSON.stringify({ trail, state: out, errors }, null, 1));
 console.log(`home A/B: ${trail.length} checkpoints written, ${errors.length} page errors`);
 await browser.close(); server.close();
+if (errors.length) process.exit(1);

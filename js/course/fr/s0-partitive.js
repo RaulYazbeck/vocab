@@ -1,0 +1,232 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 0 · Partitivos: du, de la, de l', des ──
+// Two sheets: the article Spanish doesn't have (je mange du pain) against le / la
+// for liking; then de after a quantity and after a negation (the bridge to
+// s0.neg). The inventory's 2.8–2.14.
+cxPack({
+  id: "fr-s0-partitive",
+  sections: {
+    "s0.partitif": {
+      testout: { n: 6, miss: 1 },
+      rules: {
+        "ptf.forms": "du, de la, de l': según el género y la vocal",
+        "ptf.some": "quiero pan → je veux du pain: nunca sin artículo",
+        "ptf.gen": "gustar: le / la · comer, tomar, comprar: du / de la",
+        "ptf.qte": "beaucoup, trop, assez, peu, combien + de",
+        "ptf.cont": "un kilo de, un verre de, une bouteille de",
+        "ptf.neg": "con negación: pas de, plus de",
+      },
+      sheets: [
+        { id: "cxf.ptf1", title: "du, de la, de l': un poco de…", qn: 3,
+          struct: [["Je", "who"], ["mange", "verb"], ["du / de la / de l'", "aux"], ["pain, salade…", "thing"]],
+          why: "El español dice *como pan* sin nada en medio. El francés necesita decir «un poco de»: *je mange **du** pain*. Es un artículo que nosotros no tenemos.",
+          rid: ["ptf.forms", "ptf.some", "ptf.gen"],
+          rules: [
+            "Para una cantidad sin precisar de algo que no se cuenta: **du** (masculino): du pain · **de la** (femenino): de la salade · **de l'** (antes de vocal o h muda): de l'eau, de l'huile. Si son varias cosas que se cuentan, **des**: des pommes.",
+            "Donde el español no pone nada, el francés lo pone: *Quiero pan* → Je veux **du** pain. *¿Tienes dinero?* → Tu as **de l'**argent ? También con ideas: *Tengo suerte* → J'ai **de la** chance.",
+            "**aimer, adorer, préférer, détester** hablan de la cosa en general → **le, la, les**: J'aime **le** café. **manger, boire, prendre, vouloir, acheter, avoir** toman una parte → **du, de la, de l'**: Je bois **du** café.",
+          ],
+          table: { head: ["", "En general", "Una parte"], rows: [
+            ["masculino", "J'aime **le** pain.", "Je mange **du** pain."],
+            ["femenino", "J'aime **la** salade.", "Je mange **de la** salade."],
+            ["vocal", "J'aime **l'**eau.", "Je bois **de l'**eau."],
+            ["plural", "J'aime **les** fruits.", "Je mange **des** fruits."],
+          ] },
+          ex: [
+            ["Le matin, je bois **du** thé et je mange **du** pain.", "En la mañana tomo té y como pan."],
+            ["Tu veux **de la** salade ?", "¿Quieres ensalada?"],
+            ["Il y a **de l'**eau dans le frigo.", "Hay agua en el refri."],
+            ["J'adore **le** fromage. Je prends **du** fromage.", "Me encanta el queso. Voy a querer queso."],
+          ],
+          trap: "~~Je veux pain~~ no existe: → Je veux **du** pain. Y *je mange **le** pain* no es «como pan», sino «me como **el** pan» (ese pan, todo).",
+          quiz: [
+            { at: "r1", k: "pick", q: "Je mange ___ salade.", o: ["de la", "du", "de l'"], a: 0, why: "salade es femenino: **de la**." },
+            { at: "r1", k: "type", cx: true, q: "Tu bois ___ eau ? (cantidad sin precisar)", a: ["de l'"], r: ["ptf.forms"], why: "eau empieza con vocal: **de l'**eau." },
+            { at: "r2", k: "pick", q: "Quiero pan.", o: ["Je veux du pain.", "Je veux pain.", "Je veux de pain."], a: 0, why: "El hueco del español se llena con **du**." },
+            { at: "r2", k: "pick", q: "J'ai ___ chance !", o: ["de la", "la", "de"], a: 0, why: "*Tengo suerte*: también con ideas, **de la** chance." },
+            { at: "r3", k: "pick", q: "J'adore ___ chocolat.", o: ["le", "du", "de"], a: 0, why: "adorer habla de la cosa en general: **le**." },
+            { at: "r3", k: "pick", q: "Le matin, je bois ___ café.", o: ["du", "le", "de"], a: 0, why: "Tomas una parte, no todo el café del mundo: **du**." },
+            { at: "table", k: "pick", q: "Elle achète ___ fruits.", o: ["des", "du", "de la"], a: 0, why: "Varios, se cuentan: **des**." },
+            { at: "trap", k: "pick", q: "*Je mange **le** pain* quiere decir…", o: ["me como el pan (ese)", "como pan", "me gusta el pan"], a: 0, why: "Con **le**, es un pan que ya se conoce." },
+          ] },
+        { id: "cxf.ptf2", title: "Después de una cantidad: de", qn: 3,
+          struct: [["beaucoup", "aux"], ["un kilo", "aux"], ["pas", "aux"], ["de / d'", "verb"], ["pommes, lait…", "thing"]],
+          why: "En cuanto dices **cuánto** (mucho, un kilo, nada), *du, de la, des* desaparecen y queda solo **de**. Es más fácil de lo que parece: una sola forma para todo.",
+          rid: ["ptf.qte", "ptf.cont", "ptf.neg"],
+          rules: [
+            "**beaucoup de** (mucho), **trop de** (demasiado), **assez de** (bastante), **peu de** (poco), **un peu de** (un poco de), **combien de** (cuánto): siempre **de**, sin género ni plural. Antes de vocal, **d'**: beaucoup **d'**amis.",
+            "También con medidas y recipientes: un kilo **de** pommes, un litre **de** lait, une bouteille **d'**eau, un verre **de** vin, une tasse **de** thé, un morceau **de** fromage.",
+            "Con la negación, la cantidad es cero: **pas de**, **plus de** (ya no hay). Je ne mange **pas de** viande · Il n'y a **plus de** pain.",
+          ],
+          table: { head: ["Sin precisar", "Cantidad", "Cero"], rows: [
+            ["**du** lait", "un litre **de** lait", "pas **de** lait"],
+            ["**de la** salade", "beaucoup **de** salade", "pas **de** salade"],
+            ["**de l'**eau", "un verre **d'**eau", "pas **d'**eau"],
+            ["**des** pommes", "un kilo **de** pommes", "pas **de** pommes"],
+          ] },
+          ex: [
+            ["J'ai beaucoup **de** travail.", "Tengo mucho trabajo."],
+            ["Un kilo **de** tomates, s'il vous plaît.", "Un kilo de jitomates, por favor."],
+            ["Il n'y a plus **de** lait.", "Ya no hay leche."],
+            ["Vous avez combien **d'**enfants ?", "¿Cuántos hijos tiene?"],
+          ],
+          trap: "*Muchos amigos* no lleva nada en español; en francés, **de**: beaucoup **d'**amis. Nunca ~~beaucoup des amis~~ ni ~~beaucoup amis~~.",
+          quiz: [
+            { at: "r1", k: "pick", q: "J'ai beaucoup ___ amis.", o: ["d'", "des", "de les"], a: 0, why: "Después de beaucoup, **de** → **d'** antes de vocal." },
+            { at: "r1", k: "type", cx: true, q: "Il y a trop ___ voitures.", a: ["de"], r: ["ptf.qte"], why: "trop **de**, también en plural." },
+            { at: "r2", k: "pick", q: "un kilo ___ pommes", o: ["de", "des", "du"], a: 0, why: "Medida + **de**." },
+            { at: "r2", k: "type", cx: true, q: "une bouteille ___ eau", a: ["d'"], r: ["ptf.cont"], why: "de → **d'** antes de vocal." },
+            { at: "r3", k: "pick", q: "Je ne mange pas ___ viande.", o: ["de", "de la", "la"], a: 0, why: "de la viande → **pas de** viande." },
+            { at: "r3", k: "pick", q: "Il n'y a plus ___ pain.", o: ["de", "du", "le"], a: 0, why: "plus **de**: la cantidad es cero." },
+            { at: "table", k: "pick", q: "du lait → un verre ___ lait", o: ["de", "du", "de la"], a: 0, why: "Con el recipiente queda **de**." },
+            { at: "trap", k: "pick", q: "Ella tiene muchos libros.", o: ["Elle a beaucoup de livres.", "Elle a beaucoup des livres.", "Elle a beaucoup livres."], a: 0, why: "beaucoup **de**, siempre." },
+          ] },
+      ],
+      // What a wrong answer gives away — the first that fits names the rule.
+      diag: [
+        { t: "missing", tok: "^(du|des|de|d')$", rule: "", msg: "Falta algo antes del sustantivo: el francés no deja el hueco del español." },
+        { t: "swap", from: "^(du|des|la|le|les|l')$", to: "^(de|d')$", rule: "", msg: "Después de una cantidad o de una negación queda solo **de** ({right}), no {typed}." },
+        { t: "swap", from: "^(de|d')$", to: "^(du|des)$", rule: "", msg: "Aquí no hay cantidad ni negación: va **{right}**." },
+        { t: "swap", from: "^(le|la|l'|les)$", to: "^(du|des)$", rule: "ptf.gen", msg: "Es una parte, no la cosa en general: **{right}**." },
+        { t: "swap", from: "^(du|des)$", to: "^(le|la|l'|les)$", rule: "ptf.gen", msg: "Con un verbo de gusto se habla en general: **{right}**." },
+        { t: "extra", count: true, tok: "^(la|l')$", rule: "", msg: "Sobra {typed}: aquí queda solo **de** / **d'**." },
+      ],
+      drills: [
+        // ── 2.8: which partitive ──
+        { id: "f2.8", ex: "2.8", t: "pick", title: "¿du, de la, de l' o des?", how: "Una cantidad sin precisar: completa el hueco.", o: ["du", "de la", "de l'", "des"], items: [
+          { q: "Je mange ___ pain.", a: ["du"], r: ["ptf.forms"] },
+          { q: "Tu bois ___ eau ?", a: ["de l'"], r: ["ptf.forms"] },
+          { q: "Elle prend ___ salade.", a: ["de la"], r: ["ptf.forms"] },
+          { q: "On achète ___ pommes.", a: ["des"], r: ["ptf.forms"] },
+          { q: "Il y a ___ lait dans le frigo.", a: ["du"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Tu as ___ argent ?", a: ["de l'"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Vous voulez ___ viande ?", a: ["de la"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Je voudrais ___ fromage.", a: ["du"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Il met ___ huile dans la salade.", a: ["de l'"], r: ["ptf.forms"] },
+          { q: "Nous avons ___ chance.", a: ["de la"], r: ["ptf.some"] },
+          { q: "Ils mangent ___ légumes.", a: ["des"], r: ["ptf.forms"] },
+          { q: "Je mets ___ sucre dans mon café.", a: ["du"], r: ["ptf.forms"] },
+        ] },
+        // ── liking or eating ──
+        { id: "fx.ptf.1", t: "pick", title: "¿Te gusta o te lo comes?", how: "En general (le, la, les) o una parte (du, de la, des).", items: [
+          { q: "J'aime ___ café.", o: ["le", "du"], a: ["le"], r: ["ptf.gen"] },
+          { q: "Je bois ___ café.", o: ["du", "le"], a: ["du"], r: ["ptf.gen"] },
+          { q: "Elle déteste ___ viande.", o: ["la", "de la"], a: ["la"], r: ["ptf.gen"] },
+          { q: "Ce soir, on mange ___ poisson.", o: ["du", "le"], a: ["du"], r: ["ptf.gen"] },
+          { q: "Les enfants adorent ___ fruits.", o: ["les", "des"], a: ["les"], r: ["ptf.gen"] },
+          { q: "J'achète ___ confiture.", o: ["de la", "la"], a: ["de la"], r: ["ptf.gen"] },
+          { q: "Tu préfères ___ thé ?", o: ["le", "du"], a: ["le"], r: ["ptf.gen"] },
+          { q: "Il prend ___ soupe.", o: ["de la", "la"], a: ["de la"], r: ["ptf.gen"] },
+          { q: "Vous voulez ___ vin ?", o: ["du", "le"], a: ["du"], r: ["ptf.gen"] },
+          { q: "Mon père aime ___ musique.", o: ["la", "de la"], a: ["la"], r: ["ptf.gen"] },
+        ] },
+        // ── 2.9: type it ──
+        { id: "f2.9", ex: "2.9", t: "type", title: "Escribe el partitivo", how: "Escribe **du**, **de la**, **de l'** o **des**.", items: [
+          { q: "Le matin, je mange ___ pain.", a: ["du"], r: ["ptf.forms"] },
+          { q: "Il y a ___ soupe pour tout le monde.", a: ["de la"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Tu veux ___ eau ?", a: ["de l'"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Elle fait ___ sport.", a: ["du"], r: ["ptf.some"] },
+          { q: "J'écoute ___ musique.", a: ["de la"], r: ["ptf.some"] },
+          { q: "On prend ___ frites ?", a: ["des"], r: ["ptf.forms"] },
+          { q: "Vous avez ___ sel ?", a: ["du"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Il a ___ travail aujourd'hui.", a: ["du"], r: ["ptf.some"] },
+          { q: "Je voudrais ___ jambon, s'il vous plaît.", a: ["du"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Elle gagne ___ argent.", a: ["de l'"], r: ["ptf.some"] },
+        ] },
+        // ── 2.10: de after a quantity ──
+        { id: "f2.10", ex: "2.10", t: "type", title: "¿Cuánto?", how: "Escribe **de** o **d'**.", items: [
+          { q: "J'ai beaucoup ___ travail.", a: ["de"], r: ["ptf.qte"] },
+          { q: "un kilo ___ tomates", a: ["de"], r: ["ptf.cont"] },
+          { q: "une bouteille ___ eau", a: ["d'"], r: ["ptf.cont"] },
+          { q: "Il y a trop ___ sel.", a: ["de"], r: ["ptf.qte"] },
+          { q: "Tu veux un verre ___ jus ?", a: ["de"], r: ["ptf.cont"] },
+          { q: "Vous avez assez ___ argent ?", a: ["d'"], r: ["ptf.qte"] },
+          { q: "Je voudrais une tasse ___ thé.", a: ["de"], r: ["ptf.cont"] },
+          { q: "Elle a combien ___ enfants ?", a: ["d'"], r: ["ptf.qte"] },
+          { q: "Un morceau ___ fromage, s'il vous plaît.", a: ["de"], r: ["ptf.cont"] },
+          { q: "J'ai peu ___ temps.", a: ["de"], r: ["ptf.qte"] },
+        ] },
+        // ── du or de? ──
+        { id: "fx.ptf.2", t: "pick", title: "¿du, de la, des o de?", how: "Fíjate: ¿hay una cantidad o una negación?", items: [
+          { q: "Je ne bois pas ___ vin.", o: ["de", "du", "le"], a: ["de"], r: ["ptf.neg"] },
+          { q: "Je bois ___ vin.", o: ["du", "de"], a: ["du"], r: ["ptf.forms"] },
+          { q: "Il mange beaucoup ___ pain.", o: ["de", "du", "des"], a: ["de"], r: ["ptf.qte"] },
+          { q: "Il n'y a plus ___ lait.", o: ["de", "du", "le"], a: ["de"], r: ["ptf.neg"] },
+          { q: "Il y a ___ fromage.", o: ["du", "de"], a: ["du"], r: ["ptf.forms"] },
+          { q: "Je n'ai pas ___ argent.", o: ["d'", "de l'", "l'"], a: ["d'"], r: ["ptf.neg"] },
+          { q: "On achète un kilo ___ oranges.", o: ["d'", "des", "de"], a: ["d'"], r: ["ptf.cont"] },
+          { q: "On achète ___ oranges.", o: ["des", "d'"], a: ["des"], r: ["ptf.forms"] },
+          { q: "Elle a beaucoup ___ amis.", o: ["d'", "des"], a: ["d'"], r: ["ptf.qte"] },
+          { q: "Tu prends ___ salade ?", o: ["de la", "de"], a: ["de la"], r: ["ptf.forms"] },
+        ] },
+        // ── 2.11: with the quantity given ──
+        { id: "f2.11", ex: "2.11", t: "transform", title: "Con la cantidad", how: "Escribe la oración otra vez, con la cantidad entre paréntesis.", d: ["des", "du"], place: false, items: [
+          { q: "J'ai des amis. (beaucoup)", a: ["J'ai beaucoup d'amis."], r: ["ptf.qte"] },
+          { q: "Je voudrais du fromage. (un morceau)", a: ["Je voudrais un morceau de fromage."], r: ["ptf.cont"] },
+          { q: "Il y a de l'eau. (un litre)", a: ["Il y a un litre d'eau."], r: ["ptf.cont"] },
+          { q: "Elle mange des bonbons. (trop)", a: ["Elle mange trop de bonbons."], r: ["ptf.qte"] },
+          { q: "J'achète des pommes. (un kilo)", a: ["J'achète un kilo de pommes."], r: ["ptf.cont"] },
+          { q: "Nous avons du temps. (assez)", a: ["Nous avons assez de temps."], r: ["ptf.qte"] },
+          { q: "Tu bois du lait. (un verre)", a: ["Tu bois un verre de lait."], r: ["ptf.cont"] },
+          { q: "Il a de l'argent. (peu)", a: ["Il a peu d'argent."], r: ["ptf.qte"] },
+          { q: "Je mets du sucre. (un peu)", a: ["Je mets un peu de sucre."], r: ["ptf.qte"] },
+          { q: "On prend du vin. (une bouteille)", a: ["On prend une bouteille de vin."], r: ["ptf.cont"] },
+        ] },
+        // ── correct the mistake ──
+        { id: "fx.ptf.3", t: "transform", title: "Corrige el error", how: "Escribe la oración bien.", place: false, fix: true, items: [
+          { q: "Je veux pain.", a: ["Je veux du pain."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Elle a beaucoup des amis.", a: ["Elle a beaucoup d'amis."], r: ["ptf.qte"] },
+          { q: "Je bois eau.", a: ["Je bois de l'eau."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Je n'ai pas de l'argent.", a: ["Je n'ai pas d'argent."], r: ["ptf.neg"] },
+          { q: "J'aime du chocolat.", a: ["J'aime le chocolat."], r: ["ptf.gen"] },
+          { q: "Un kilo des tomates, s'il vous plaît.", a: ["Un kilo de tomates, s'il vous plaît."], r: ["ptf.cont"] },
+          { q: "Il mange viande.", a: ["Il mange de la viande."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Il y a trop voitures.", a: ["Il y a trop de voitures."], r: ["ptf.qte"] },
+          { q: "Tu as chance !", a: ["Tu as de la chance !"], r: ["ptf.some"] },
+          { q: "Il n'y a plus du lait.", a: ["Il n'y a plus de lait."], r: ["ptf.neg"] },
+        ] },
+        // ── 2.12: production — answer ──
+        { id: "f2.12", ex: "2.12", t: "answer", end: true, title: "Contesta", how: "Oración completa, con las palabras entre paréntesis.", items: [
+          { q: "Qu'est-ce que tu manges le matin ? (pain)", a: ["Je mange du pain.", "Le matin, je mange du pain.", "Je mange du pain le matin."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Qu'est-ce que tu bois ? (eau)", a: ["Je bois de l'eau."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Tu manges de la viande ? (non)", a: ["Non, je ne mange pas de viande.", "Non, je n'en mange pas."], r: ["ptf.neg"] },
+          { q: "Combien d'enfants est-ce que tu as ? (deux)", a: ["J'ai deux enfants.", "J'en ai deux."], r: ["ptf.qte"] },
+          { q: "Qu'est-ce que tu achètes ? (un kilo, pommes)", a: ["J'achète un kilo de pommes."], r: ["ptf.cont"] },
+          { q: "Qu'est-ce qu'il y a dans le frigo ? (lait)", a: ["Il y a du lait.", "Dans le frigo, il y a du lait.", "Il y a du lait dans le frigo."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Il y a encore du pain ? (non, plus)", a: ["Non, il n'y a plus de pain.", "Non, il n'y en a plus."], r: ["ptf.neg"] },
+          { q: "Tu as du travail ? (oui, beaucoup)", a: ["Oui, j'ai beaucoup de travail.", "Oui, j'en ai beaucoup."], r: ["ptf.qte"] },
+          { q: "Tu aimes le café ? (oui)", a: ["Oui, j'aime le café.", "Oui, j'aime bien le café.", "Oui, j'aime beaucoup le café."], r: ["ptf.gen"] },
+          { q: "Qu'est-ce que tu prends ? (soupe)", a: ["Je prends de la soupe.", "Je prends une soupe.", "Je prends la soupe."], r: ["ptf.forms", "ptf.some"] },
+        ] },
+        // ── 2.13: production — from Spanish ──
+        { id: "f2.13", ex: "2.13", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Llena el hueco que deja el español.", items: [
+          { q: "Quiero pan.", a: ["Je veux du pain."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Tomo agua.", a: ["Je bois de l'eau.", "Je prends de l'eau."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Tengo muchos amigos.", a: ["J'ai beaucoup d'amis."], r: ["ptf.qte"] },
+          { q: "¿Tienes dinero?", a: ["Tu as de l'argent ?"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Un kilo de manzanas, por favor.", a: ["Un kilo de pommes, s'il vous plaît.", "Un kilo de pommes, s'il te plaît."], r: ["ptf.cont"] },
+          { q: "No como carne.", a: ["Je ne mange pas de viande."], r: ["ptf.neg"] },
+          { q: "Hay leche en el refri.", a: ["Il y a du lait dans le frigo.", "Il y a du lait dans le réfrigérateur.", "Dans le frigo, il y a du lait."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Me gusta el café, pero tomo té.", a: ["J'aime le café, mais je bois du thé.", "J'aime le café, mais je prends du thé.", "J'aime bien le café, mais je bois du thé.", "J'aime bien le café, mais je prends du thé."], r: ["ptf.gen"] },
+          { q: "Ya no hay pan.", a: ["Il n'y a plus de pain."], r: ["ptf.neg"] },
+          { q: "Quisiera un vaso de agua.", a: ["Je voudrais un verre d'eau.", "J'aimerais un verre d'eau."], r: ["ptf.cont"] },
+        ] },
+        // ── 2.14: production — write your own ──
+        { id: "f2.14", ex: "2.14", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "¿Qué desayunas? Dos o tres cosas.", model: ["Le matin, je mange du pain avec de la confiture et je bois du café."], check: ["du, de la, de l' o des en cada cosa"], r: ["ptf.forms", "ptf.some"] },
+          { q: "Tu lista del súper: cuatro cosas con cantidad.", model: ["Un kilo de tomates, un litre de lait, une bouteille de vin et des œufs."], check: ["después de la cantidad: de", "sin cantidad: des, du, de la"], r: ["ptf.cont"] },
+          { q: "Algo que te gusta comer y algo que no comes.", model: ["J'aime le poisson, mais je ne mange pas de viande."], check: ["aimer + le / la", "pas de"], r: ["ptf.gen", "ptf.neg"] },
+          { q: "¿Qué hay en tu refri? ¿Y qué ya no hay?", model: ["Il y a du lait et des œufs, mais il n'y a plus de fromage."], check: ["du, de la, des con il y a", "plus de"], r: ["ptf.forms", "ptf.neg"] },
+          { q: "¿De qué tienes mucho? ¿De qué tienes poco?", model: ["J'ai beaucoup de livres, mais j'ai peu de temps."], check: ["beaucoup de, peu de: nunca des"], r: ["ptf.qte"] },
+          { q: "Pide en un restaurante: comida y bebida.", model: ["Je voudrais de la soupe, du poisson et une bouteille d'eau."], check: ["du, de la", "bouteille d'eau, con d'"], r: ["ptf.forms", "ptf.cont"] },
+          { q: "Algo que haces en tu tiempo libre (sport, musique…).", model: ["Le week-end, je fais du sport et j'écoute de la musique."], check: ["faire du sport, écouter de la musique"], r: ["ptf.some"] },
+          { q: "Invita a alguien a comer: di qué hay.", model: ["Tu viens manger chez moi ? Il y a du poulet et de la salade."], check: ["du poulet, de la salade: con partitivo"], r: ["ptf.forms", "ptf.some"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({
+  "2.8": "f2.8", "2.9": "f2.9", "2.10": "f2.10", "2.11": "f2.11", "2.12": "f2.12", "2.13": "f2.13", "2.14": "f2.14",
+});

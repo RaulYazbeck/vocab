@@ -41,6 +41,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(path.join(here, "../audio/tests/package.json"));
 const { chromium } = require("playwright-core");
 import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
+import { closePage } from "../day/close-page.mjs";
 const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const APP = process.env.APP === "fr" ? "fr" : "de", KEY = "gv5_" + APP;
 const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : APP === "fr" ? ["plain", "course"] : ["plain", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
@@ -95,7 +96,7 @@ async function device(cloud, name) {
 // Opens the app at time t. seed: run once on the origin first (localStorage);
 // during: right after the page starts, before the first load finishes.
 async function open(dev, t, { seed, during, waitLoad = true } = {}) {
-  if (dev.page) await dev.page.close({ runBeforeUnload: true });
+  if (dev.page) await closePage(dev.page);
   const page = await dev.ctx.newPage();
   await page.clock.install({ time: t });
   await page.clock.resume();

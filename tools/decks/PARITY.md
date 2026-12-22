@@ -11,8 +11,8 @@ append-only: every deck's first words (its size before Session 3) are what they 
 
 | Level | German | French before | French now | matched | covered elsewhere | added | not needed | grammar decks | gaps |
 |---|---|---|---|---|---|---|---|---|---|
-| A1 | 1001 | 835 | 875 | 700 | 37 | 24 | 29 | 211 | 0 |
-| A2 | 959 | 778 | 788 | 567 | 83 | 10 | 24 | 275 | 0 |
+| A1 | 1001 | 835 | 876 | 700 | 37 | 24 | 29 | 211 | 0 |
+| A2 | 959 | 778 | 792 | 567 | 83 | 10 | 24 | 275 | 0 |
 | B1 | 2149 | 2071 | 2104 | 1029 | 435 | 48 | 140 | 497 | 0 |
 
 ## A1
@@ -86,7 +86,7 @@ append-only: every deck's first words (its size before Session 3) are what they 
 **Covered elsewhere:** besuchen → *rendre visite* (b1_verbos_locuciones (B1)) · sich treffen → *se retrouver* (b1_verbos_pronominales (B1)) · gewinnen → *gagner* (a1_compras)
 **Not needed:** das Geburtsjahr (the year of birth) — «l'année de naissance» is built from known words; the place of birth card carries the form vocabulary
 
-### a1_adjectives (61) ↔ a1_adjetivos (61 → 62)
+### a1_adjectives (61) ↔ a1_adjetivos (61 → 63)
 
 **Added:** ganz (quite / completely / all) → *tout à fait*
 **Covered elsewhere:** laut → *bruyant* (b1_adjetivos_cosas (B1)) · noch → *encore* (a1_tiempo) · beide → *deux* (a1_numeros)
@@ -183,7 +183,7 @@ Every card matched in the twin deck.
 
 **Covered elsewhere:** die Band → *le groupe* (a2_personas) · das Fest → *la fête* (a1_ocio (A1)) · die Feier → *la fête* (a1_ocio (A1)) · die Mannschaft → *l'équipe* (a2_trabajo) · der Eintritt → *l'entrée* (a1_casa (A1)) · der Rundgang → *la visite guidée* (a1_ciudad (A1)) · die Messe → *le salon* (a2_casa)
 
-### a2_countries (16) ↔ a2_paises (20)
+### a2_countries (16) ↔ a2_paises (20 → 24)
 
 Every card matched in the twin deck.
 
@@ -498,3 +498,12 @@ What French life needs and no German card asks for (appended in Session 3 unless
 
 **a2_adjetivos_cosas:**
 - *laid* — feo: the standard word for «feo» («moche» is the familiar one)
+
+**a1_adjetivos:**
+- *trop* — demasiado: «trop de»: the quantity lesson (s0.partitif) asks it from the first weeks
+
+**a2_paises:**
+- *les États-Unis* — Estados Unidos: the plural country (aux États-Unis) of s0.place
+- *l'Italie* — Italia: en + a country with a vowel, in s0.place
+- *l'Allemagne* — Alemania: a neighbour of France, en + vowel, in s0.place
+- *l'Angleterre* — Inglaterra: a neighbour of France, en + vowel, in s0.place

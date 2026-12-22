@@ -33,7 +33,9 @@ const r = await page.evaluate(`(() => {
   out.ui = ["renderVerbSwitch", "vxSwitchGo", "vxSwitchLater", "vxConfirmOff", "vxSwitchCardHtml"].filter(f => typeof window[f] === "function");
   renderGrammar(); out.grammar = document.getElementById("main-screen").innerText;
   out.menu = settingsMenuHtml();
-  out.switchLogs = _usageLog().filter(e => e.e === "vx_switch").length;
+  // (openApp opens the empty app before it puts the profile in: that one,
+  // with nothing to carry over, is not the profile's switch)
+  out.switchLogs = _usageLog().filter(e => e.e === "vx_switch" && e.items > 0).length;
   saveState();
   out.saved = JSON.parse(localStorage.getItem(APP_CONFIG.storageKey)).verb.on;
   return out;
@@ -46,7 +48,7 @@ ok(!/new verb system|nuevo sistema|see what changes|mira qué cambia/i.test(r.to
 ok(!r.ui.length, "no switch screens left", r.ui.join());
 ok(!/switch|old verb cards|Volver|Cambiar|nuevo sistema|new verb system/i.test(r.grammar), "the Grammar screen has no switch", r.grammar.slice(0, 300));
 ok(!/new verb system|see what (it )?changes|nuevo sistema/i.test(r.menu), "☰ has no switch");
-ok(r.switchLogs <= 1, "switched on once", r.switchLogs);
+ok(r.switchLogs === 1, "switched on once", r.switchLogs);
 
 // 3 · a reload of the saved state: nothing more happens
 await page.reload();

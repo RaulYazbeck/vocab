@@ -1,0 +1,230 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 0 · Plural y concordancia del adjetivo ──
+// Two sheets: the plural you write and don't hear (-s, -x, -aux), then the
+// adjective: its feminine, its agreement, its place (the short ones before the
+// noun). The inventory's 2.15–2.21.
+cxPack({
+  id: "fr-s0-plurals",
+  sections: {
+    "s0.plural": {
+      testout: { n: 6, miss: 1 },
+      rules: {
+        "plr.s": "el plural lleva -s, pero no se oye",
+        "plr.x": "-eau, -eu → -x: les gâteaux, les jeux",
+        "plr.al": "-al → -aux: un cheval, des chevaux",
+        "adj.fem": "el femenino del adjetivo: -e, -euse, -ve, -che…",
+        "adj.agr": "el adjetivo concuerda: une maison grise, des maisons grises",
+        "adj.pos": "después del sustantivo, menos los cortos: petit, beau, bon…",
+      },
+      sheets: [
+        { id: "cxf.plr1", title: "El plural: se escribe, no se oye", qn: 3,
+          struct: [["les", "who"], ["chat**s**", "thing"], ["·", "mid"], ["gâteau**x**", "thing"], ["·", "mid"], ["chev**aux**", "end"]],
+          why: "En español el plural se oye: *gato, gato**s***. En francés casi nunca: *chat* y *chats* suenan igual, y es el artículo (**le / les**, **un / des**) el que avisa. Pero al escribir hay que ponerlo.",
+          rid: ["plr.s", "plr.x", "plr.al"],
+          rules: [
+            "Se agrega **-s**, muda: un livre → des livre**s**. Si la palabra ya termina en **-s, -x** o **-z**, no cambia: un fils → des fils, un prix → des prix, un nez → des nez.",
+            "Las que terminan en **-eau** y **-eu** llevan **-x** (también mudo): un gâteau → des gâteau**x**, un cadeau → des cadeau**x**, un jeu → des jeu**x** (pero bleu → bleu**s**). Igual unas pocas en **-ou**: un genou → des genou**x**.",
+            "**-al** → **-aux**, y este sí se oye: un cheval → des chev**aux**, un journal → des journ**aux**, un animal → des anim**aux** (pero des festival**s**). Aparte van: un œil → des **yeux**, monsieur → **messieurs**.",
+          ],
+          table: { head: ["Uno", "Varios", "Cambio"], rows: [
+            ["un livre", "des livre**s**", "+ s"],
+            ["un prix", "des prix", "igual"],
+            ["un gâteau", "des gâteau**x**", "+ x"],
+            ["un jeu", "des jeu**x**", "+ x"],
+            ["un cheval", "des chev**aux**", "-al → -aux"],
+          ] },
+          ex: [
+            ["Les enfant**s** mangent des gâteau**x**.", "Los niños comen pasteles."],
+            ["J'aime les anim**aux**, surtout les chev**aux**.", "Me gustan los animales, sobre todo los caballos."],
+            ["Il a les **yeux** bleus.", "Tiene los ojos azules."],
+          ],
+          trap: "~~Les chevals~~, ~~les journals~~: el reflejo español de agregar *-s* no sirve con **-al** → les chev**aux**, les journ**aux**. Y no olvides la **-s** aunque no la oigas: *les livre~~s~~* se escribe con **s**.",
+          quiz: [
+            { at: "r1", k: "type", cx: true, q: "un livre → des ___", a: ["livres"], r: ["plr.s"], why: "La -s se escribe, aunque no se oiga." },
+            { at: "r1", k: "pick", q: "un prix → des ___", o: ["prix", "prixs", "prixes"], a: 0, why: "Ya termina en -x: no cambia." },
+            { at: "r2", k: "type", cx: true, q: "un gâteau → des ___", a: ["gâteaux"], r: ["plr.x"], why: "-eau → **-eaux**." },
+            { at: "r2", k: "pick", q: "un jeu → des ___", o: ["jeux", "jeus", "jeaux"], a: 0, why: "-eu → **-eux**." },
+            { at: "r3", k: "type", cx: true, q: "un journal → des ___", a: ["journaux"], r: ["plr.al"], why: "-al → **-aux**." },
+            { at: "r3", k: "pick", q: "un œil → des ___", o: ["yeux", "œils", "œux"], a: 0, why: "Plural aparte: les **yeux**." },
+            { at: "table", k: "pick", q: "¿Cuál plural se oye distinto del singular?", o: ["chevaux", "livres", "gâteaux"], a: 0, why: "cheval / chev**aux**: cambia el sonido, no solo la letra." },
+            { at: "trap", k: "pick", q: "los caballos", o: ["les chevaux", "les chevals", "les cheveux"], a: 0, why: "-al → -aux. (Les cheveux es *el cabello*.)" },
+          ] },
+        { id: "cxf.plr2", title: "El adjetivo: concuerda, y va en su lugar", qn: 3,
+          struct: [["une", "who"], ["**petite**", "aux"], ["maison", "thing"], ["**blanche**", "end"]],
+          why: "Como en español, el adjetivo cambia con el género y el número. Lo nuevo: la diferencia a veces **solo se escribe** (*noir / noire*), y unos cuantos adjetivos muy usados van **antes**.",
+          rid: ["adj.fem", "adj.agr", "adj.pos"],
+          rules: [
+            "El femenino agrega **-e**: grand → grand**e**, petit → petit**e** (ahora la consonante sí suena). Si ya termina en -e, no cambia: rouge. Otros: heureux → heur**euse**, sportif → sport**ive**, blanc → blan**che**, bon → bo**nne**, italien → italie**nne**.",
+            "Concuerda siempre con el sustantivo, también después de **être**: La maison est grand**e** · Les maisons sont grand**es** · Les rues sont petit**es**. Con masculino y femenino juntos, masculino plural.",
+            "Color, forma, nacionalidad y casi todos van **después**: une voiture **rouge**. Los cortos de siempre van **antes**: beau, joli, jeune, vieux, nouveau, bon, mauvais, grand, petit, gros: une **petite** voiture.",
+          ],
+          table: { head: ["Masculino", "Femenino", "Plural"], rows: [
+            ["petit", "petit**e**", "petit**s** · petit**es**"],
+            ["rouge", "rouge", "rouge**s**"],
+            ["heureux", "heur**euse**", "heureux · heureu**ses**"],
+            ["blanc", "blan**che**", "blanc**s** · blan**ches**"],
+            ["beau", "b**elle**", "beau**x** · b**elles**"],
+          ] },
+          ex: [
+            ["J'ai une **petite** voiture **blanche**.", "Tengo un carro blanco chico."],
+            ["Les rues sont **étroites**, mais **belles**.", "Las calles son angostas, pero bonitas."],
+            ["C'est un **bon** restaurant **italien**.", "Es un buen restaurante italiano."],
+          ],
+          trap: "~~Une rouge voiture~~: el color va **después** → une voiture **rouge**. Y ~~une maison grand~~: *maison* es femenino y *grand* va antes → une **grande** maison.",
+          quiz: [
+            { at: "r1", k: "type", cx: true, q: "un sac blanc → une robe ___", a: ["blanche"], r: ["adj.fem"], why: "blanc → **blanche**." },
+            { at: "r1", k: "pick", q: "Il est heureux. Elle est ___.", o: ["heureuse", "heureuxe", "heureux"], a: 0, why: "-eux → **-euse**." },
+            { at: "r2", k: "pick", q: "Les rues sont ___.", o: ["petites", "petits", "petite"], a: 0, why: "rues: femenino plural → petit**es**." },
+            { at: "r2", k: "type", cx: true, q: "La maison est ___. (grand)", a: ["grande"], r: ["adj.agr"], why: "maison es femenino: grand**e**." },
+            { at: "r3", k: "pick", q: "¿Cuál está bien?", o: ["une voiture rouge", "une rouge voiture"], a: 0, why: "El color va después." },
+            { at: "r3", k: "pick", q: "¿Cuál está bien?", o: ["un bon café", "un café bon"], a: 0, why: "**bon** es de los cortos: va antes." },
+            { at: "table", k: "pick", q: "un beau jardin → une ___ maison", o: ["belle", "beau", "beaue"], a: 0, why: "beau → **belle**." },
+            { at: "trap", k: "pick", q: "una casa grande", o: ["une grande maison", "une maison grand", "une grand maison"], a: 0, why: "grand va antes y concuerda: **grande**." },
+          ] },
+      ],
+      // What a wrong answer gives away — the first that fits names the rule.
+      diag: [
+        { t: "swap", from: "\\w*als?", to: "\\w*aux", rule: "plr.al", hard: true, msg: "**-al** se vuelve **-aux**: {right}, no {typed}." },
+        { t: "swap", from: "\\w*(eau|eu)s?", to: "\\w*(eau|eu)x", rule: "plr.x", msg: "**-eau** y **-eu** hacen el plural con **-x**: {right}.", hard: true },
+        { t: "order", rule: "adj.pos", msg: "Las palabras están bien, el lugar no: el color y casi todos los adjetivos van después; los cortos (petit, grand, bon, beau…), antes.", whole: true },
+        { t: "grow", add: "^(e|es|te|tes|ne|nes|le|les)$", rule: "adj.agr", msg: "Falta la concordancia: **{right}**, no {typed}.", hard: true },
+        { t: "swap", from: "\\w+[^e]s", to: "\\w+es", rule: "adj.agr", msg: "Falta la concordancia: **{right}**, no {typed}.", hard: true },
+        { t: "grow", add: "^s$", rule: "plr.s", msg: "Falta la **-s** del plural: no se oye, pero se escribe.", hard: true },
+      ],
+      drills: [
+        // ── 2.15: which plural ──
+        { id: "f2.15", ex: "2.15", t: "pick", title: "¿Cuál es el plural?", how: "Elige el plural.", items: [
+          { q: "un livre → des ___", o: ["livres", "livrex", "livre"], a: ["livres"], r: ["plr.s"] },
+          { q: "un cheval → des ___", o: ["chevaux", "chevals", "chevales"], a: ["chevaux"], r: ["plr.al"] },
+          { q: "un gâteau → des ___", o: ["gâteaux", "gâteaus", "gâteau"], a: ["gâteaux"], r: ["plr.x"] },
+          { q: "un fils → des ___", o: ["fils", "filses", "filx"], a: ["fils"], r: ["plr.s"] },
+          { q: "un journal → des ___", o: ["journaux", "journals", "journales"], a: ["journaux"], r: ["plr.al"] },
+          { q: "un jeu → des ___", o: ["jeux", "jeus", "jeu"], a: ["jeux"], r: ["plr.x"] },
+          { q: "un prix → des ___", o: ["prix", "prixs", "prixes"], a: ["prix"], r: ["plr.s"] },
+          { q: "une clé → des ___", o: ["clés", "cléx", "cléaux"], a: ["clés"], r: ["plr.s"] },
+          { q: "un œil → des ___", o: ["yeux", "œils", "œil"], a: ["yeux"], r: ["plr.al"] },
+          { q: "un bateau → des ___", o: ["bateaux", "bateaus", "bateaues"], a: ["bateaux"], r: ["plr.x"] },
+        ] },
+        // ── 2.16: singular → plural ──
+        { id: "f2.16", ex: "2.16", t: "transform", title: "De uno a varios", how: "Ponlo en plural, con su artículo.", place: false, items: [
+          { q: "un ami", a: ["des amis"], r: ["plr.s"] },
+          { q: "le journal", a: ["les journaux"], r: ["plr.al"] },
+          { q: "un cadeau", a: ["des cadeaux"], r: ["plr.x"] },
+          { q: "la rue", a: ["les rues"], r: ["plr.s"] },
+          { q: "l'animal", a: ["les animaux"], r: ["plr.al"] },
+          { q: "un bureau", a: ["des bureaux"], r: ["plr.x"] },
+          { q: "le fils", a: ["les fils"], r: ["plr.s"] },
+          { q: "un jeu", a: ["des jeux"], r: ["plr.x"] },
+          { q: "l'hôpital", a: ["les hôpitaux"], r: ["plr.al"] },
+          { q: "une voiture", a: ["des voitures"], r: ["plr.s"] },
+        ] },
+        // ── plural in the sentence ──
+        { id: "fx.plr.1", t: "type", title: "El plural en la oración", how: "Escribe la palabra entre paréntesis en plural.", items: [
+          { q: "J'aime les ___. (animal)", a: ["animaux"], r: ["plr.al"] },
+          { q: "Elle achète des ___. (gâteau)", a: ["gâteaux"], r: ["plr.x"] },
+          { q: "Il lit deux ___. (journal)", a: ["journaux"], r: ["plr.al"] },
+          { q: "Tu as les ___ ? (clé)", a: ["clés"], r: ["plr.s"] },
+          { q: "Elle a les ___ bleus. (œil)", a: ["yeux"], r: ["plr.al"] },
+          { q: "Ils ont trois ___. (fils)", a: ["fils"], r: ["plr.s"] },
+          { q: "On a des ___ pour toi. (cadeau)", a: ["cadeaux"], r: ["plr.x"] },
+          { q: "Les ___ sont chers. (prix)", a: ["prix"], r: ["plr.s"] },
+          { q: "Il y a des ___ dans le port. (bateau)", a: ["bateaux"], r: ["plr.x"] },
+          { q: "Les ___ jouent dans le parc. (enfant)", a: ["enfants"], r: ["plr.s"] },
+        ] },
+        // ── masculine → feminine ──
+        { id: "fx.plr.2", t: "transform", title: "El adjetivo en femenino", how: "Cambia el sujeto y pon el adjetivo en femenino.", place: false, items: [
+          { q: "Il est grand. (elle)", a: ["Elle est grande."], r: ["adj.fem"] },
+          { q: "Il est heureux. (elle)", a: ["Elle est heureuse."], r: ["adj.fem"] },
+          { q: "Il est sportif. (elle)", a: ["Elle est sportive."], r: ["adj.fem"] },
+          { q: "Le sac est blanc. (la robe)", a: ["La robe est blanche."], r: ["adj.fem", "adj.agr"] },
+          { q: "Il est mexicain. (elle)", a: ["Elle est mexicaine."], r: ["adj.fem"] },
+          { q: "Le gâteau est bon. (la soupe)", a: ["La soupe est bonne."], r: ["adj.fem", "adj.agr"] },
+          { q: "Il est jeune. (elle)", a: ["Elle est jeune."], r: ["adj.fem"] },
+          { q: "Le jardin est beau. (la maison)", a: ["La maison est belle."], r: ["adj.fem", "adj.agr"] },
+          { q: "Il est italien. (elle)", a: ["Elle est italienne."], r: ["adj.fem"] },
+          { q: "Il est gentil. (elle)", a: ["Elle est gentille."], r: ["adj.fem"] },
+        ] },
+        // ── 2.17: agreement after être ──
+        { id: "f2.17", ex: "2.17", t: "type", title: "Que concuerde", how: "Escribe el adjetivo entre paréntesis en la forma correcta.", items: [
+          { q: "La maison est ___. (grand)", a: ["grande"], r: ["adj.agr"] },
+          { q: "Les enfants sont ___. (petit)", a: ["petits"], r: ["adj.agr"] },
+          { q: "Les rues sont ___. (joli)", a: ["jolies"], r: ["adj.agr"] },
+          { q: "La porte est ___. (ouvert)", a: ["ouverte"], r: ["adj.agr"] },
+          { q: "Mes sœurs sont ___. (heureux)", a: ["heureuses"], r: ["adj.fem", "adj.agr"] },
+          { q: "Les pommes sont ___. (vert)", a: ["vertes"], r: ["adj.agr"] },
+          { q: "Paul et Marie sont ___. (content)", a: ["contents"], r: ["adj.agr"] },
+          { q: "La voiture est ___. (blanc)", a: ["blanche"], r: ["adj.fem", "adj.agr"] },
+          { q: "Les magasins sont ___. (fermé)", a: ["fermés"], r: ["adj.agr"] },
+          { q: "Ta veste est ___. (beau)", a: ["belle"], r: ["adj.fem", "adj.agr"] },
+        ] },
+        // ── 2.19: before or after ──
+        { id: "f2.19", ex: "2.19", t: "pick", title: "¿Antes o después?", how: "Elige dónde va el adjetivo.", items: [
+          { q: "un carro rojo", o: ["une voiture rouge", "une rouge voiture"], a: ["une voiture rouge"], r: ["adj.pos"] },
+          { q: "un perro chico", o: ["un petit chien", "un chien petit"], a: ["un petit chien"], r: ["adj.pos"] },
+          { q: "una buena idea", o: ["une bonne idée", "une idée bonne"], a: ["une bonne idée"], r: ["adj.pos"] },
+          { q: "un amigo francés", o: ["un ami français", "un français ami"], a: ["un ami français"], r: ["adj.pos"] },
+          { q: "una casa bonita", o: ["une belle maison", "une maison belle"], a: ["une belle maison"], r: ["adj.pos"] },
+          { q: "una falda negra", o: ["une jupe noire", "une noire jupe"], a: ["une jupe noire"], r: ["adj.pos"] },
+          { q: "un vestido bonito", o: ["une jolie robe", "une robe jolie"], a: ["une jolie robe"], r: ["adj.pos"] },
+          { q: "una película interesante", o: ["un film intéressant", "un intéressant film"], a: ["un film intéressant"], r: ["adj.pos"] },
+          { q: "una ciudad grande", o: ["une grande ville", "une ville grande"], a: ["une grande ville"], r: ["adj.pos"] },
+          { q: "un mal día", o: ["une mauvaise journée", "une journée mauvaise"], a: ["une mauvaise journée"], r: ["adj.pos"] },
+        ] },
+        // ── 2.20: put the adjective in ──
+        { id: "f2.20", ex: "2.20", t: "transform", title: "Mete el adjetivo", how: "Escribe la oración con el adjetivo entre paréntesis, en su lugar y con su forma.", place: false, items: [
+          { q: "J'ai une voiture. (rouge)", a: ["J'ai une voiture rouge."], r: ["adj.pos"] },
+          { q: "Elle habite dans une maison. (petit)", a: ["Elle habite dans une petite maison."], r: ["adj.agr", "adj.pos"] },
+          { q: "C'est un restaurant. (bon)", a: ["C'est un bon restaurant."], r: ["adj.pos"] },
+          { q: "Il porte une chemise. (blanc)", a: ["Il porte une chemise blanche."], r: ["adj.fem", "adj.pos"] },
+          { q: "Nous avons une amie. (mexicain)", a: ["Nous avons une amie mexicaine."], r: ["adj.agr", "adj.pos"] },
+          { q: "C'est une ville. (grand)", a: ["C'est une grande ville."], r: ["adj.agr", "adj.pos"] },
+          { q: "Je cherche un livre. (intéressant)", a: ["Je cherche un livre intéressant."], r: ["adj.pos"] },
+          { q: "Elle a une robe. (joli)", a: ["Elle a une jolie robe."], r: ["adj.agr", "adj.pos"] },
+          { q: "Il achète des chaussures. (noir)", a: ["Il achète des chaussures noires."], r: ["adj.agr", "adj.pos"] },
+          { q: "C'est une question. (difficile)", a: ["C'est une question difficile."], r: ["adj.pos"] },
+        ] },
+        // ── correct the mistake ──
+        { id: "fx.plr.3", t: "transform", title: "Corrige el error", how: "Escribe la oración bien.", place: false, fix: true, items: [
+          { q: "Les chevals sont grands.", a: ["Les chevaux sont grands."], r: ["plr.al"] },
+          { q: "C'est une rouge voiture.", a: ["C'est une voiture rouge."], r: ["adj.pos"] },
+          { q: "La maison est grand.", a: ["La maison est grande."], r: ["adj.agr"] },
+          { q: "J'achète des gâteaus.", a: ["J'achète des gâteaux."], r: ["plr.x"] },
+          { q: "Mes amis sont content.", a: ["Mes amis sont contents."], r: ["adj.agr"] },
+          { q: "Il lit les journals.", a: ["Il lit les journaux."], r: ["plr.al"] },
+          { q: "C'est une idée bonne.", a: ["C'est une bonne idée."], r: ["adj.pos"] },
+          { q: "Elle est heureux.", a: ["Elle est heureuse."], r: ["adj.fem"] },
+          { q: "J'ai deux chat.", a: ["J'ai deux chats."], r: ["plr.s"] },
+          { q: "Il a une blanche chemise.", a: ["Il a une chemise blanche."], r: ["adj.pos"] },
+        ] },
+        // ── 2.18: production — from Spanish ──
+        { id: "f2.18", ex: "2.18", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Escribe también lo que no se oye.", items: [
+          { q: "Me gustan los animales.", a: ["J'aime les animaux.", "J'aime bien les animaux."], r: ["plr.al"] },
+          { q: "Las calles son chicas.", a: ["Les rues sont petites."], r: ["adj.agr"] },
+          { q: "Compro dos pasteles.", a: ["J'achète deux gâteaux."], r: ["plr.x"] },
+          { q: "Mis hermanas son altas.", a: ["Mes sœurs sont grandes."], r: ["adj.agr"] },
+          { q: "Los periódicos están en la mesa.", a: ["Les journaux sont sur la table."], r: ["plr.al"] },
+          { q: "Ella tiene los ojos verdes.", a: ["Elle a les yeux verts.", "Elle a des yeux verts."], r: ["plr.al", "adj.agr"] },
+          { q: "Tengo un carro blanco.", a: ["J'ai une voiture blanche."], r: ["adj.fem", "adj.pos"] },
+          { q: "Es una casa bonita.", a: ["C'est une belle maison.", "C'est une jolie maison."], r: ["adj.fem", "adj.pos"] },
+          { q: "Los niños tienen regalos.", a: ["Les enfants ont des cadeaux."], r: ["plr.s", "plr.x"] },
+          { q: "Es una buena amiga.", a: ["C'est une bonne amie."], r: ["adj.fem", "adj.pos"] },
+        ] },
+        // ── 2.21: production — write your own ──
+        { id: "f2.21", ex: "2.21", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "Describe tu casa o tu departamento con dos adjetivos.", model: ["J'habite dans un petit appartement moderne."], check: ["petit, grand, beau: antes", "los demás: después"], r: ["adj.pos"] },
+          { q: "¿Qué ropa traes hoy? Dos prendas con su color.", model: ["Je porte une chemise blanche et des chaussures noires."], check: ["el color después", "femenino: blanche, noire"], r: ["adj.fem", "adj.agr", "adj.pos"] },
+          { q: "Describe a una mujer de tu familia.", model: ["Ma sœur est grande, sportive et très gentille."], check: ["los adjetivos en femenino"], r: ["adj.fem", "adj.agr"] },
+          { q: "Tres animales que te gustan, en plural.", model: ["J'aime les chevaux, les chats et les oiseaux."], check: ["-al → -aux, -eau → -eaux", "la -s, aunque no suene"], r: ["plr.s", "plr.x", "plr.al"] },
+          { q: "Tu ciudad en dos oraciones.", model: ["C'est une grande ville. Les rues sont belles et les parcs sont verts."], check: ["grande antes de ville", "belles, verts: concuerdan"], r: ["adj.agr", "adj.pos"] },
+          { q: "¿Qué regalos te gustan?", model: ["J'aime les livres et les jeux."], check: ["les cadeaux, les jeux, con -x"], r: ["plr.s", "plr.x"] },
+          { q: "Describe a dos amigos o amigas juntos.", model: ["Paul et Marie sont jeunes et très sportifs."], check: ["plural en el adjetivo", "él + ella: masculino plural"], r: ["adj.agr"] },
+          { q: "Un buen restaurante que conozcas: cómo es.", model: ["Je connais un bon restaurant mexicain. La salle est petite, mais jolie."], check: ["bon antes, mexicain después"], r: ["adj.agr", "adj.pos"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({
+  "2.15": "f2.15", "2.16": "f2.16", "2.17": "f2.17", "2.19": "f2.19", "2.20": "f2.20", "2.18": "f2.18", "2.21": "f2.21",
+});

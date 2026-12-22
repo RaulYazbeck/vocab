@@ -477,6 +477,10 @@ const DECKS_A2 = {
         { en:"mexicano (adjetivo)", fr:"mexicain", hint:"adjetivo", examples:[{fr:"J'adore la cuisine mexicaine.",en:"Me encanta la cocina mexicana."}] },
         { en:"el europeo", fr:"l'Européen", g:"m", hint:"sustantivo — con mayúscula", examples:[{fr:"Beaucoup d'Européens aiment voyager.",en:"A muchos europeos les gusta viajar."}] },
         { en:"europeo (adjetivo)", fr:"européen", hint:"adjetivo", examples:[{fr:"On visite beaucoup de villes européennes.",en:"Visitamos muchas ciudades europeas."}] },
+        { en:"Estados Unidos", fr:"les États-Unis", hint:"país — siempre en plural, con artículo", examples:[{fr:"Mon frère travaille aux États-Unis.",en:"Mi hermano trabaja en Estados Unidos."}] },
+        { en:"Italia", fr:"l'Italie", g:"f", hint:"país — con artículo", examples:[{fr:"Cet été, on va en Italie.",en:"Este verano vamos a Italia."}] },
+        { en:"Alemania", fr:"l'Allemagne", g:"f", hint:"país — con artículo", examples:[{fr:"Ma cousine étudie en Allemagne.",en:"Mi prima estudia en Alemania."}] },
+        { en:"Inglaterra", fr:"l'Angleterre", g:"f", hint:"país — con artículo", examples:[{fr:"Il pleut souvent en Angleterre.",en:"En Inglaterra llueve seguido."}] },
       ]
     },
 

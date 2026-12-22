@@ -291,6 +291,12 @@ of the book: `tools/course-fr/inventory.json` (our own exercises, in the
 blueprint's shape, themes t1–t20) and `tools/course-fr/parity.json` (every
 German lesson → its French ids, or dropped with its reason).
 
+French packs only (Session 4): a pick item with `ear: true` is a 🎧 item — its right
+answer is said when the card opens and on 🔊 Escuchar, its Spanish one tap away for who
+can't listen (`cxEarHtml`, course-ui.js); its `q` names the two spellings, its first option
+is the one said. The words a text of ✍️ Escritura asks: `CXF.journalMin` (A1 40 · A2 80 ·
+B1 160), or the prompt's own `min`. Sheet tables wrap on a narrow phone (`gs-table fit`).
+
 Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes:
 
     node validate.mjs --lang fr       # tools/course-fr/validate-fr.mjs: files and order, skeleton, inventory,
@@ -318,7 +324,7 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
 One command runs every check of both apps and sums them up (pass / FAILED,
 seconds, the last line of each); each check's whole output goes to the log folder.
 
-    node tools/check-all.mjs                  # everything (about an hour; browser checks need :8765)
+    node tools/check-all.mjs                  # everything (over an hour; browser checks need :8765)
     node tools/check-all.mjs --fast           # without the long sims
     node tools/check-all.mjs --only de|fr     # one app's checks (and those of both)
     node tools/check-all.mjs --list           # what it runs, with each command
@@ -329,7 +335,10 @@ It runs: the German course (validate, t-unit, t-course, t-ux, t-edge, t-fixes ×
 t-stage1, t-writing, sim, sim-app 45), the French course (the same with
 `--lang fr`, once `js/course-fr.js` exists), the verb track, the study day,
 quests (both apps), sync (merge, two devices — and in French) and the audio
-tests. Every session runs it before pushing; the German part must match the
+tests. Since 22 Dec 2026 also every other `t-*` / `test-*` script of
+`tools/day`, `tools/quests`, `tools/sync` and `tools/verb-track` (slow ones: left
+out by `--fast`): a new test script goes on its list, or nobody will see it break.
+A script that opens page after page closes them with `tools/day/close-page.mjs`. Every session runs it before pushing; the German part must match the
 last run.
 
 The older browser scripts (`tools/verb-track`, `tools/quests`) count Today's cards

@@ -20,8 +20,8 @@ French app gets and why.
 |---|---|---|---|
 | Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | ~350 A1/A2 words, same topics (decks are parallel, prompts in Spanish) |
 | Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets (`verb-track-fr.js`, Spanish sheets) | **at par** — only polish |
-| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | **none** — `cxOn()` is German-only | **the big gap** |
-| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | none | full |
+| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) | **the big gap**: Stages 1–3 and the bonus, Sessions 5–11 |
+| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 30 prompts, 12 themes (Session 4) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
 | 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
 | Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
 | Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
@@ -991,6 +991,158 @@ de`, ~2,000 characters). No override needed for the new words.
 
 **Left for later.** Nothing of the session's list. See «Voice: what's left».
 
+### Session 4 — 22 Dec 2026 · Stage 0 · Lo básico (A1) whole, and ✍️ Escritura (`plan-fr/S04-stage0.md`)
+
+**Branch.** `claude/admiring-ritchie-9nni1k`, on `main` with Session 3 and its
+audit (`e9f8cc4`; §10 had both). No §2 decision open: no question asked.
+Baseline first, on a clean clone: 37 / 40 — `de.t-course` (2, «saved: good
+job»), `day.t-dayend`, `sync.sim-two-devices` red before any change.
+
+**1 · The lessons.** 14 packs in `js/course/fr/` (`s0-sounds … s0-verbs`,
+`s0-recap`), beside the pilot: **20 new sheets, 66 rules, 130 drill sets,
+1,148 items** (9 of the sets are tables made by the verb engine). Stage 0 is
+now 15 lessons, 21 sheets, 70 rules, 142 sets, 1,266 items.
+
+| Lesson | Sheets | Rules | Sets | Items |
+|---|---:|---:|---:|---:|
+| s0.sounds · Sonidos y ortografía | 1 | 4 | 8 | 86 |
+| s0.gender · Género y sus pistas | 2 | 6 | 9 | 94 |
+| s0.art · Artículos | 1 | 4 | 9 | 90 |
+| s0.partitif · Partitivos | 2 | 6 | 10 | 100 |
+| s0.plural · Plural y adjetivo | 2 | 6 | 10 | 98 |
+| s0.pron · Pronombres sujeto | 2 | 6 | 10 | 100 |
+| s0.cest · C'est / il est · il y a | 1 | 4 | 8 | 70 |
+| s0.q · Preguntas sí / no | 2 | 6 | 10 | 86 |
+| s0.wq · Palabras interrogativas | 1 | 4 | 8 | 70 |
+| s0.num · Números, hora y fechas | 2 | 7 | 10 | 84 |
+| s0.poss · Posesivos y demostrativos | 2 | 7 | 10 | 94 |
+| s0.place · Lugares | 2 | 6 | 10 | 90 |
+| s0.verbs · los verbos del A1 | (verb track) | (`gs:`) | 18 | 86 + tables |
+| s0.recap · Prueba | — | 20 questions, 80 % | — | — |
+
+- Written from Spanish outwards, not from the German course: *su* → son / sa /
+  leur / votre, *la leche → le lait*, *tengo amigos → j'ai **des** amis*, *en
+  México → **au** Mexique*, *son las dos → il est deux heures*.
+- **38 typical mistakes** in the validator, each typed as a Spanish speaker
+  would and required to name its rule (*la problème, j'aime fromage, suis
+  mexicain, il a une pharmacie, a il faim, il est deux, le un mai, ma amie, je
+  vais à le cinéma, je suis trente ans, je viens manger*…); no message may keep
+  an unfilled `{right}` / `{typed}`.
+- **🎧 items** (18, in f1.3 and fx.nbr.1): the word is said when the card
+  opens and on 🔊 Escuchar, and the spelling is picked by ear (*vous / vu*,
+  *62 / 72*). Who can't listen taps to see what it means.
+- 5 cards appended (`tools/decks/additions-s4.mjs`): *trop, les États-Unis,
+  l'Italie, l'Allemagne, l'Angleterre* — words the lessons use.
+- Fixed in the adapter: *café* and *mis* were taken for Spanish words, so *Il
+  n'aime pas le café* was never said aloud.
+
+**2 · ✍️ Escritura** (`js/course/fr/writing.js`): **30 prompts** (12 A1 · 10 A2
+· 8 B1, the B1 ones DELF-shaped: forum, complaint, article, story), 12 themes
+with a line per level, 🎲. Tasks in Spanish, titles and starters in French;
+40 · 80 · 160 words; 12 prompts open with their lesson. Writing days come in
+Today; texts are saved to `S.writing` and listed in the learning log.
+
+**3 · The review** (every pack read again in full, one reader — not the three
+independent ones the recipe asks for: no subagents were used). Fixed: *Elle est
+une bonne amie* and *Elle est une amie* accepted though s0.cest corrects them;
+*vous* accepted for a plain *¿Tienes…?*; the silent *-r* of *parler* missing
+from the sheet that says final *r* sounds; *bleus, festivals, la crème* missing
+as exceptions; an option that said Spanish with the French voice; prices read
+out with their label (*«12 €: Le menu…»*); right answers refused (*À huit
+heures, le train part; Ce soir, mes amis viennent; Cette ville me plaît; Non,
+je n'en mange pas; Y a-t-il du lait ?*); messages missing on *les animals, des
+bureaus, on sommes, sœurs grands*.
+
+**4 · Screens.** 15 of the 21 sheet tables were wider than a 360 px phone and
+scrolled sideways, the pilot's included: in French the cells now wrap
+(`gs-table fit`), and t-course checks every sheet at 360 px. «corregido en tu
+Hub» → «lo corrige Claude» (no French Hub, D4).
+
+**5 · Tests.** `course (fr)` 28,018 (8,312 before), `t-unit` 101 (77), `t-course`
+(progress intact, a lesson end to end, every drill set right and wrong, 🎧,
+✍️, a writing day, the checkpoint, every sheet at 360 px) and `t-edge` green;
+a day of Regular sessions only gets its whole lesson in session 5. Sims:
+`--on`, `--arrive --grow 1.3` and `sim-app` pass — Stage 0 ends about 23 Jan
+2027, the course on 5 July (target 6 July), 27.7 grammar questions a day;
+`--matrix` 39 / 54, the same scenarios as before the session. Sheet budget 138
+of 140.
+German: every check as at the baseline (`de.t-unit` 945, two devices 126,
+merge 88; `de.validate` +3 only because it counts the shared files' functions,
+three more now). Red before and after: `de.t-course` (2), `day.t-dayend`, and at random
+`day.t-trips` / `sync.sim-two-devices` — all five were wrong **tests**, not a
+wrong app; found and fixed in the audit below.
+`t-edge-fr` pressed the digit of an unshuffled option: the test was wrong, the
+app right; fixed. `audio.tests` green on the new pack.
+
+**Voice.** 1,483 clips (35,395 characters by the list; the month's count went from
+489,042 to **524,515**), 48,064 / 48,064, none refused, none silent or cut. 20
+of 70 shards changed: a phone with the pack downloads 50.6 MB, on a tap.
+
+**Left for later.**
+- The three independent readers of the recipe (above): worth doing in the
+  audit, a native speaker's ear above all.
+- 30 prompts are about 10 weeks at 3 a week; after that the oldest come again.
+- `s0.verbs` drills the verb sheets' rules but has no sheet of its own, by
+  design.
+
+### Session 4 audit — 22 Dec 2026
+
+Asked by the learner: the content again, simulations and edge cases, the logs,
+the tracking, the drills, the screens, and the German reds.
+
+**1 · Content, second reading** (every Stage 0 pack and the writing prompts,
+one reader again). Fixed:
+- *¿Qué tiempo hace?* isn't said in Mexico → *¿Cómo está el clima?* (a drill,
+  two writing prompts).
+- *J'ai mal à la dent* → *La dent est blanche*; *J'ai ___ chance* offered
+  *une*, which exists in French → *de*; *un café et une baguette* in a café →
+  *un café et un croissant*.
+- **Right answers that were refused**, about 30 more now accepted: 24-hour
+  times (*Il est quatorze heures, Le train part à vingt heures*), *Tous les
+  lundis…*, *C'est loin d'ici ?*, *Combien ça fait ? · Combien coûte-t-il ?*,
+  *Combien as-tu d'enfants ?*, *La clé est où ?*, *Mes copains…*, *… s'il vous
+  plaît ?*, *dur*, *du café et un croissant*; *clef* counts as *clé* everywhere.
+- A number typed in digits where letters are asked is still wrong, and now says
+  why («El número va con letras»).
+
+**2 · Logs and tracking.** Six days played in the real app, one answer in five
+wrong, 99 course answers: the drill counts of `S.course.ds` (77 right of 99),
+the usage report by mode and by day (✎), its «Mistakes by type: grammar 22»,
+the learning log's section and the rule words all say the same. A missed rule
+drops, comes back and is named to the tutor; test-outs, quiz scores, texts and
+the Journey's 📖 x / 81 agree. `sim-app` and the two-device sims check the cloud
+round trip and the merge. Fixed: a mock's name was half English in French
+(«End-of-diciembre» → «fin de diciembre»); three comments still said the course
+was German only.
+
+**3 · The German reds were wrong tests** — no German behaviour changed:
+- `de.t-course`: expected words the app stopped using («saved: good job»).
+- `day.t-dayend`: needed a typed word past 🌱 in a Quick session; some days
+  there is none. It now tries the longer ones.
+- `day.t-trips`, `sync.sim-two-devices`: opened a page while the last one was
+  still closing. `tools/day/close-page.mjs` waits for it; use it in new tests.
+- Found by running ~40 scripts `check-all` never ran: `t-lucky` (a 10 % dice
+  win reset its counter) and `t-alwayson` (counted the empty app's own log
+  line). All of them are in `check-all` now, 10 in French too (`sim-journey.mjs`, a
+  study tool for a real backup, stays apart; 8 days of it pass).
+
+**4 · Scale.** `--arrive`, and `--arrive --grow 1.3`, pass: the course done by 5
+July, at most 52 grammar questions a day, 57 rule reviews due at most, 43 ms of
+work on the slowest day. Weak spot: 30 % more sheets **and** 65 % right **and**
+a quarter of days skipped, all at once, ends 11 Aug with 202 of 486 rules
+Known; with the planned sheets the same learner lands. So the 140-sheet budget
+matters: **138 are used, 2 are free for Sessions 5–11.**
+
+**5 · Screens.** Today, 📖 Curso, a lesson, a sheet, quiz, drill, 🎧, ✍️, 🧩 and the
+Journey at 360 px, four of them on a desktop, beside German: same layout,
+nothing cut off, nothing added. (Today's quests and the Journey's own labels
+are still English in the French app, as before the course.)
+
+**Voice.** 33 clips, 907 characters; 48,095 / 48,095.
+
+**For the next sessions.** `CONTENT-RECIPE.md` §1 has the answers most often
+missed. Still open: a native speaker has not read or heard Stage 0.
+
 ### Voice: what's left (French)
 
 *(kept up to date by every session that records)*
@@ -1015,6 +1167,12 @@ de`, ~2,000 characters). No override needed for the new words.
   characters; December 486,920); 46,581 / 46,581. Same day, German's 107
   unrecorded verb forms (2,122 characters): **December 489,042 — about
   411,000 left** for Sessions 4+.
+- 22 Dec 2026 (Session 4): 1,483 clips — Stage 0's sentences, quizzes and table
+  cells, the 5 new cards; 48,064 / 48,064. **December 524,515 — about 375,000
+  left** for Session 5+. Still to record: the 🎧 forms said alone
+  (`thread-ear`, about 216,000).
+- 22 Dec 2026 (Session 4 audit): 33 clips (907 characters); 48,095 / 48,095.
+  **December 525,422 — about 374,000 left** for Session 5+.
 
 ---
 
@@ -1142,3 +1300,13 @@ de`, ~2,000 characters). No override needed for the new words.
   recorded; the 🎧 forms said alone (`thread-ear`, about 216,000 characters for
   A1–B1) stay on the phone's voice, as at A1, so December keeps room for the
   content sessions' lessons; they go in a month with room to spare.
+- 22 Dec 2026 (Session 4) — **s0.art is one sheet**, not two: definite,
+  indefinite and *en general* fit together; the course is at 138 paced sheets
+  of 140, so two are free for Stages 1–2.
+- 22 Dec 2026 (Session 4) — The words a French text asks are fixed by level (40
+  · 80 · 160, `CXF.journalMin`); German's own rule is unchanged.
+- 22 Dec 2026 (Session 4) — 🎧 items are a French-only mark on a pick item
+  (`ear: true`), always with a way through for who can't listen.
+- 22 Dec 2026 (Session 4) — Inside a set where the three question forms are
+  the point (f4.1–f4.3, f4.9) only the asked one is right; everywhere else all
+  three are.

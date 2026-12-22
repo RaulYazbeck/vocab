@@ -21,7 +21,7 @@ const chk = (a, typed, extra = {}) => C.cxCheck({ q: "x", a: [].concat(a), r: ["
 
 // ── the French side is on ──
 ok(C.CX_FR && C.cxOn() && C.CX_LANG === "fr", "CXF loaded: the course is on in French");
-ok(C.CX.sections.length >= 75 && C.CX.sections.filter(s => s.built).map(s => s.id).join() === "s0.neg", "the whole skeleton, the pilot built", C.CX.sections.filter(s => s.built).map(s => s.id));
+ok(C.CX.sections.length >= 75 && C.CX.sections.filter(s => s.stage === 0).every(s => s.built), "the whole skeleton, Stage 0 built", C.CX.sections.filter(s => s.built).map(s => s.id));
 
 // ── tokenizer ──
 ok(J(C.cxToks("J'ai l'école aujourd'hui.")) === J(["j'", "ai", "l'", "ecole", "aujourd'", "hui"]) || J(C.cxToks("J'ai l'école aujourd'hui.")) === J(["j'", "ai", "l'", "ecole", "aujourd'hui"]), "apostrophes join: j' · ai, l' · école", J(C.cxToks("J'ai l'école aujourd'hui.")));
@@ -224,6 +224,63 @@ globalThis.__today = "2026-12-14";
   ok(C.cxEnOf("Je n'ai pas de voiture.") === "No tengo carro.", "an answered sentence shows its Spanish");
   ok(C.cxSayClean("Il n' habite pas") === "Il n'habite pas", "said: an elided word joins the next");
   ok(C.cxEnglish("No tengo carro.") && !C.cxEnglish("Je n'ai pas de voiture."), "Spanish is never said with the French voice");
+}
+
+// ── Session 4 · Stage 0: right answers in their other natural forms ──
+{
+  const find = (set, key) => C.CX.sets[set].items.find(it => it.q === key || (it.w || []).join("/") === key);
+  const right = [
+    ["f2.6", "¿Tienes hijos?", "Est-ce que tu as des enfants ?"], ["f2.6", "¿Tienes hijos?", "As-tu des enfants?"],
+    ["f3.6", "¿Habla usted español?", "Parlez-vous espagnol ?"], ["f4.5", "il/habiter/à Paris", "Habite-t-il à Paris ?"],
+    ["f4.5", "ils/avoir/des enfants", "Est-ce qu'ils ont des enfants ?"], ["f4.6", "¿Él tiene hijos?", "A-t-il des enfants ?"],
+    ["f6.6", "Los lunes trabajo.", "Je travaille le lundi."], ["f7.6", "Mañana voy con el doctor.", "Je vais chez le médecin demain."],
+    ["f7.6", "Vamos a Francia en julio.", "En juillet, nous allons en France."], ["f9.3", "Mis amigos vienen hoy en la noche.", "Ce soir, mes amis viennent."],
+    ["f9.3", "¿Puede usted repetir?", "Pouvez-vous répéter ?"], ["f3.11", "¿Hay leche?", "Y a-t-il du lait ?"],
+    ["f2.13", "No como carne.", "Je mange pas de viande"], ["f6.4", "Tengo veintiún años.", "J'ai vingt-et-un ans"],
+    ["f4.10", "Je m'appelle Ana. (comment)", "comment t'appelles tu"], ["f6.2", "70 = soixante-___", "soixante-dix"],
+    ["fx.snd.2", "p___ (pan) — ¿ain o an?", "pain"],
+  ];
+  right.forEach(([s, k, t]) => { const it = find(s, k), r = it && C.cxCheck(it, t, C.cxSection(C.CX.sets[s].sec)); ok(r && r.ok, `right: «${t}» for «${k}»`, J(r)); });
+  // a set that fixes the form keeps it
+  const it = find("f4.2", "Vous avez l'heure."), r = C.cxCheck(it, "Est-ce que vous avez l'heure ?", C.cxSection("s0.q"));
+  ok(!r.ok, "the inversion set wants the inversion");
+}
+
+// ── 🎧 items, the journal, the checkpoint ──
+{
+  const ear = Object.values(C.CX.sets).flatMap(s => (s.items || []).filter(i => i.ear).map(i => [s, i]));
+  ok(ear.length >= 15 && ear.every(([s, i]) => C.cxSayText(i, s) === i.a[0]), `🎧 items say their answer (${ear.length})`);
+  ok(["A1", "A2", "B1"].map(lv => C.cxJournalMin({ lv })).join() === "40,80,160" && C.cxJournalMin({ lv: "A1", min: 25 }) === 25, "the words a text asks: 40 · 80 · 160, or its own");
+  fresh();
+  const first = C.cxJournalPick();
+  ok(first && first.lv === "A1" && !first.sec, "the first text: A1, one that needs no lesson", first && first.id);
+  ok(!C.cxJournalPool("food", "A1").includes("w.notlike"), "a lesson's prompt waits for its lesson");
+  C.S.course.sec["s0.neg"] = { st: 3 };
+  ok(!C.cxSecDone("s0.neg") || C.cxJournalPool("food", "A1").includes("w.notlike"), "…and opens with it");
+  const sx = C.cxSection("s0.recap");
+  ok(sx.checkpoint && sx.checkpoint.n === 20 && sx.checkpoint.pass === 0.8, "the checkpoint: 20 questions, 80 %");
+}
+
+// ── right answers a learner really gives, and close ones that stay wrong ──
+// (second reading of Stage 0, 22 Dec 2026: 24-hour times, everyday synonyms)
+{
+  const say = (set, q, typed) => {
+    const st = C.CX.sets[set], it = st && st.items.find(x => x.q === q);
+    return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null };
+  };
+  for (const [set, q, typed] of [
+    ["f6.6", "Son las dos.", "Il est quatorze heures."], ["f6.6", "El tren sale a las ocho.", "Le train part à vingt heures."],
+    ["f6.6", "Los lunes trabajo.", "Tous les lundis, je travaille."], ["f4.6", "¿Está lejos?", "C'est loin d'ici ?"],
+    ["f4.11", "¿Cuánto cuesta?", "Combien ça fait ?"], ["f3.6", "¿Dónde está la llave? Está en la mesa.", "Où est la clef ? Elle est sur la table."],
+    ["f9.3", "Mis amigos vienen hoy en la noche.", "Mes copains viennent ce soir."]]) {
+    const r = say(set, q, typed); ok(r.ok === true, `${set}: «${typed}» is right`, J(r));
+  }
+  for (const [set, q, typed] of [["f6.6", "Son las dos.", "Il est 2 heures."], ["f6.6", "Son las dos.", "Il est quatorze heure."], ["f6.6", "Son las dos.", "Il est douze heures."],
+    ["f3.16", "Es la bicicleta de Marie.", "C'est le vélo à Marie."], ["f4.11", "¿Cuánto cuesta?", "Comment ça coûte ?"]]) {
+    const r = say(set, q, typed); ok(r.ok === false, `${set}: «${typed}» is not`, J(r));
+  }
+  ok(/letras/.test(say("f6.6", "Son las dos.", "Il est 2 heures.").msg || J(say("f6.6", "Son las dos.", "Il est 2 heures."))), "a number in digits: told to write it out");
+  ok(C.cxMockName("2026-12-a") === "mediados de diciembre" && C.cxMockName("2026-12-b") === "fin de diciembre", "a mock's name in Spanish", C.cxMockName("2026-12-b"));
 }
 
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);

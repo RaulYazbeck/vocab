@@ -650,7 +650,7 @@ function mergeStates(local, cloud, opts = {}) {
     }
     out.verb = V;
   }
-  // The course (course-de.js, German only): each section as far as either
+  // The course (course-de.js, both apps): each section as far as either
   // side got it (state, quiz and test-out scores), drill-set counts and
   // quiz misses — the higher; when it started — the earlier; minutes and
   // rotations — the side whose settings win; today's parts — the later

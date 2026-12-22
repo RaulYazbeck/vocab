@@ -2092,6 +2092,7 @@ function cxMockKeyAt(day) {
 function cxMockName(k, short = false) {
   if (!/^\d{4}-\d{2}-[ab]$/.test(String(k || ""))) return "";
   if (short) return `${+cxMockBy(k).slice(8, 10)} ${cxMonthName(k.slice(0, 7), false)}`;
+  if (CX_FR) return `${k.endsWith("-a") ? "mediados" : "fin"} de ${cxMonthName(k.slice(0, 7))}`;
   return `${k.endsWith("-a") ? "Mid" : "End-of"}-${cxMonthName(k.slice(0, 7))}`;
 }
 // The mocks kept: { open, hist } — the monthly ones of before (key
@@ -2351,6 +2352,7 @@ function cxLevel() {
 // level written so far (cxWriteDone) — a prompt's own min first.
 function cxJournalMin(p) {
   if (p && p.min) return p.min;
+  if (CX_FR) return CXF.journalMin[p && p.lv] || CXF.journalMin.A1;
   const r = p && CX_WRITE_RAMP[p.lv];
   if (!r) return (p && CX_JOURNAL_MIN[p.lv]) || 30;
   return Math.min(r[1], r[0] + 5 * Math.floor(cxWriteDone(p.lv) / r[2]));
