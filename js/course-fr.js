@@ -381,7 +381,7 @@ function cxfGenSay(item, a) {
   const ans = String(a || "").trim();
   if (item.t === "ip") return cxfCap(ans.replace(/-/g, " ")) + " !";
   // (an answer typed with its pronoun already: as it is)
-  if (/^(je|j'|tu|il|elle|on|nous|vous|ils|elles|que|qu')\b/i.test(ans.replace(CXF_APOS, "'"))) return ans;
+  if (/^(?:j'|qu'|(?:je|tu|il|elle|on|nous|vous|ils|elles|que)\b)/i.test(ans.replace(CXF_APOS, "'"))) return ans;
   return VXF.join(VXF.pron(item.t, item.p, ans), ans);
 }
 // A verb's stem, to tell its forms from another word.
