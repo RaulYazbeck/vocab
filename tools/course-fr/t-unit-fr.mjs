@@ -323,6 +323,11 @@ globalThis.__today = "2026-12-14";
     ["f4.18", "¿Qué idiomas hablas?", "Quelles langues parles-tu ?"],
     ["f4.18", "¿Qué pasa?", "Qu'est-ce qu'il se passe ?"],
     ["f8.29", "¿El mercado? Voy los sábados.", "Le marché ? J'y vais tous les samedis."],
+    // (Session 5 audit, 22 Dec 2026)
+    ["f8.29", "¿El mercado? Voy los sábados.", "Le marché ? Le samedi, j'y vais."],
+    ["f8.29", "¿Pan? Sí, quiero.", "Du pain ? Oui, je veux bien."],
+    ["f8.5", "Tu connais Marie ? (oui)", "Oui, je la connais bien."],
+    ["f8.22", "Le hablo todos los días. (a mi hermana)", "Tous les jours, je lui parle."],
   ]) { const x = say(set, q, typed); ok(x.ok === true, `${set}: «${typed}» is right`, J(x)); }
   for (const [set, q, typed] of [
     ["fx.cod.1", "La voiture ? Paul ___ vend.", "le"],
@@ -335,12 +340,60 @@ globalThis.__today = "2026-12-14";
     ["f12.6", "Todavía no termino.", "Je n'ai pas fini encore."],
     ["f4.18", "¿A quién buscas?", "À qui tu cherches ?"],
     ["f4.18", "¿Qué idiomas hablas?", "Quels langues tu parles ?"],
+    // (a question with tu is answered with te; «je veux» alone is unfinished)
+    ["f8.11", "Tu me comprends ? (oui)", "Oui, je vous comprends."],
+    ["f8.29", "¿Pan? Sí, quiero.", "Du pain ? Oui, je veux."],
   ]) { const x = say(set, q, typed); ok(x.ok === false, `${set}: «${typed}» is not`, J(x)); }
   // the ten lessons are all built, and a day of drills on one-sheet progress ends in production
   for (const id of ["s1.order", "s1.neg2", "s1.resp", "s1.pc", "s1.cod", "s1.coi", "s1.verbcod", "s1.codcoi", "s1.yen", "s1.quel"]) {
     const sets = Object.values(C.CX.sets).filter(s => s.sec === id);
     ok(sets.length >= 7 && sets.filter(s => s.end).length >= 2, `${id}: ${sets.length} sets, production at the end`);
   }
+}
+
+// ── a verb lesson's sentences reach the verb log (cxfNoteVerbs) ──
+// J'ai, n'est, s'est are two words each, ne … pas and adverbs go inside the
+// form: a right sentence logs right, a wrong one logs what was written.
+{
+  const V = loadCourse({ lang: "fr", extra: "var __vl = []; function learnNoteVerb(F, t, p, ok, given, right) { __vl.push([F.inf, t, p, ok, given, right]); }" });
+  const note = (vf, given, good) => { V.__vl.length = 0; V.CXF.noteVerbs({ vf: [vf] }, good, given); return V.__vl[0] || []; };
+  for (const [vf, given] of [
+    [["aller", "pc", "je"], "Je suis allée au cinéma."], [["prendre", "pc", "je"], "J'ai pris le train."],
+    [["venir", "pc", "elle"], "Elle n'est pas venue."], [["se lever", "pc", "je"], "Je me suis levé à six heures."],
+    [["s'habiller", "ip", "tu"], "Habille-toi vite !"], [["avoir", "pr", "je"], "J'ai trente ans."],
+  ]) {
+    const a = note(vf, given, true), b = note(vf, given.replace(/ (cinéma|train|six|trente)/, " xx"), false);
+    ok(a[3] === true, `verb log: «${given}» right`, J(a));
+    ok(b[3] === true, `verb log: «${given}», another word wrong: the verb still right`, J(b));
+  }
+  for (const [vf, given, wrote] of [
+    [["prendre", "pc", "je"], "J'ai prendu le train.", "ai prendu"], [["aller", "pc", "je"], "J'ai allé au cinéma.", "ai allé"],
+    [["se lever", "pc", "je"], "Je m'ai levé.", "m'ai levé"], [["avoir", "pr", "je"], "Je suis trente ans.", null],
+  ]) { const x = note(vf, given, false); ok(x[3] === false && (wrote === null || x[4] === wrote), `verb log: «${given}» a miss («${x[4]}»)`, J(x)); }
+  ok(note(["prendre", "pc", "je"], "", false)[3] === false, "verb log: a blank is a miss");
+  // both verb lessons feed it: most of their written sentences name their verb
+  for (const id of ["s0.verbs", "s1.pc"]) {
+    const it = Object.values(V.CX.sets).filter(s => s.sec === id && !s.gen && !["pick", "write", "open"].includes(s.t)).flatMap(s => s.items);
+    const n = it.filter(x => x.vf).length;
+    ok(n / it.length >= 0.7, `${id}: ${n} of ${it.length} written sentences reach the verb log`);
+  }
+}
+// a mixed day: 6 questions, two of them a verb lesson's once one is done
+{
+  const M = loadCourse({ lang: "fr", extra: "function vxSheetPassed(id) { return !!globalThis.__vdone; }" });
+  M.S.course = null; M.migrateCourse();
+  M.CX.sections.filter(s => s.built && !s.verb && s.stage === 0).forEach(s => { M.S.course.sec[s.id] = { st: 3 }; });
+  const isV = e => !!M.cxSection(M.CX.sets[e.set].sec).verb;
+  const run = done => { M.__vdone = done; return M.cxPartList({ part: "review", contrast: true, rules: [] }); };
+  const a = run(false), b = run(true);
+  ok(a.length === 6 && !a.some(isV), "mixed day, no verb lesson done: 6, none of theirs", J(a.map(e => e.set)));
+  ok(b.length === 6 && b.filter(isV).length === 2, "mixed day, verb lessons done: still 6, two of theirs", J(b.map(e => e.set)));
+  ok(new Set(b.map(e => e.set + "#" + e.i)).size === 6, "mixed day: no question twice");
+}
+// every rule of Stage 1 can be reviewed once it's strong: two build-or-produce sentences at least
+for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (const r of sec.rules) {
+  const n = Object.values(C.CX.sets).filter(s => !s.gen).flatMap(s => s.items.filter(i => (i.r || []).includes(r) && ["transform", "order", "answer", "compose", "translate"].includes(i.k || s.t))).length;
+  ok(n >= 2, `${r}: ${n} sentences to build or say`);
 }
 
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);

@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** (German 54/54); the 15 misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** since Session 5 (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -1194,7 +1194,7 @@ final point, *est-ce que*); no wrong option and no «Corrige» prompt is accepte
 red, before and after, is one check of `sync.test-hub` (*the deleted text is
 gone*), at random: it saves several texts in the same millisecond and expects
 their order, which a random id decides. It passes when run again; the test is
-older than this session and was left as it is. Every German check passes as in
+older than this session and was left as it is (mended in the audit below). Every German check passes as in
 the baseline (`de.validate` 107,102, `de.t-unit` 945), and no shared or German
 app file changed. French: `fr.validate` 28,186 → 44,621, `fr.t-unit` 115 → 171
 (Stage 1A's other right answers and close wrong ones), `t-course` (each new
@@ -1210,6 +1210,79 @@ set right and wrong, each new sheet at 360 px, a saved profile unchanged),
 - *Personne a téléphoné* (without *ne*) is taken as spoken French, as at A1.
 - The participle's agreement with *la / les* before it is only announced here;
   the rule is s4.ppacc's.
+
+### Session 5 audit — 22 Dec 2026
+
+Asked by the learner: verify content and scale, simulations and edge cases, the
+logs, the tracking, the drills and how they fit in, the screens, and German.
+
+**1 · Content** (all ten lessons read again, by the same one reader; 13,417
+altered answers put through the checker). Fixed:
+- Two things that taught something wrong: *Bonne nuit* as the goodbye after a
+  dinner, against the lesson's own sheet (→ *Bonne soirée*); *Oui, je **vous**
+  comprends* accepted as the answer to a question asked with *tu*. The second
+  now says why it's wrong.
+- About 30 right answers that were refused (*Le marché ? Le samedi, j'y vais*;
+  *Oui, je veux bien*; *est-ce que vous…*; *Oui, je la connais bien*; other
+  ways to mend a «Corrige»).
+- Explanations that weren't true of the sentence shown: *personne* and *rien /
+  jamais* spoke of a participle that wasn't there; the agreement message
+  corrected *heures*. And «d' eau» is written «d'eau» in every explanation.
+
+**2 · Tracking.** The rules of the nine rule lessons rise, fall, come back when due and
+survive the cloud round trip. Two gaps found and closed:
+- **The verb lessons left almost nothing in the verb log.** The code expected
+  one-word forms; in French *j'ai pris, n'est pas venue, s'est levée* are
+  several. French has its own reader now (`cxfNoteVerbs`), and 80 more
+  sentences of `s0.verbs` and `s1.pc` say which form they check. *J'ai allé* now
+  shows up as a miss of *aller* in the learning log.
+- **Five rules had too few questions of the right level** once strong (*lui /
+  leur*, *le / la / les*, *y*, *en*, greetings), so review repeated them: 30
+  sentences that already exercised them now count for them, and 2 greetings are new.
+
+**3 · Drills in the day.** Played for 105 days in the real app, the nine rule lessons
+get 47–120 answers each. The passé composé got **2**: a verb lesson has no
+drill day, its sentences come only in the mixed days (German too). In French, 2
+of a mixed day's 6 questions are now a verb lesson's: same length, no extra load.
+
+**4 · The logs** (this plan, the inventory, the voice count, the learning and
+usage reports) agree with the app. Corrected here: the matrix figure (39 → 41
+of 54) in three places.
+
+**5 · Tests.**
+- **The new lessons had never been played day by day:** `fr.sim-app` stops at
+  45 days, at the first two. `fr.sim-app-long` (105 days, in `check-all`) fails
+  if one of the ten isn't reached, done and asked.
+- `sync.test-hub`, red at random in both apps, was a wrong test: it wrote
+  several texts in one millisecond and expected an order nothing promises. The
+  app was right.
+- `sim-app` under stress (65 % right, days skipped, constant mix-ups) reported
+  a word pushed back by a verb: two separate queues; the test now compares like
+  with like. That learner gets 19 lessons in 105 days instead of 32, as the
+  clock is meant to do.
+- German: its lessons and behaviour are unchanged. Shared code (`course-de.js`)
+  was touched in six places; 80,874 altered German answers give the same
+  verdict and message as before. `check-all`: **96 of 97** in
+  one run on the final code; the red, `de.t-fixes`, was one more wrong test (a
+  weight that grows with time, compared exactly at two different milliseconds)
+  and passes three times out of three since it was mended. French: `fr.validate`
+  44,899, `fr.t-unit` 247.
+
+**6 · Style and scale.** A sheet averages 574 characters of rules (German 619),
+4 table rows, 4 examples; 10 sets a lesson (German 9): nothing crowded. The
+course done by 5 July in `--on` and `--arrive --grow 1.3`, 54 grammar questions
+a day at most; `--matrix` 41 of 54, as before. Sheets 138 of 140. **To watch: the size of
+the voices.** The app's files are 433 MB (audio 429); the git history is
+1.5 GB, as each recording session rewrites whole voice files (about 4 MB each).
+No limit is near for the app itself, but Sessions 6–11 should record once,
+at the end, not after every fix.
+
+**Voice.** 34 new texts, 1,024 characters.
+
+**For the next sessions.** `CONTENT-RECIPE.md` §1 and §4 and `S06-stage1b.md`
+carry these lessons. Still open: no native speaker has read or heard Stages 0
+and 1A; numbers typed in digits where words are asked are refused (Stage 1A
+doesn't say why, Stage 0 does).
 
 ### Voice: what's left (French)
 
@@ -1244,6 +1317,8 @@ set right and wrong, each new sheet at 360 px, a saved profile unchanged),
 - 22 Dec 2026 (Session 5): 1,480 clips — the ten Stage 1A lessons (39,979
   characters); 49,575 / 49,575. **December 565,548 — about 334,000 left** for
   Session 6+. Still to record: `thread-ear` (about 216,000).
+- 22 Dec 2026 (Session 5 audit): the corrected sentences (1,024 characters);
+  49,602 / 49,602. **December 566,572 — about 333,000 left** for Session 6+.
 
 ---
 
@@ -1387,3 +1462,8 @@ set right and wrong, each new sheet at 360 px, a saved profile unchanged),
   the inventory's 5.9–5.13 are `fn5.9` … `fn5.13`.
 - 22 Dec 2026 (Session 5) — *Jamais* waits for s1.neg2: s1.order drills only
   *pas, pas encore* and the short adverbs in the passé composé.
+- 22 Dec 2026 (Session 5 audit) — **French mixed days keep 2 of their 6
+  questions for the verb lessons done** (`CX_CONTRAST_VERB`): same length, and
+  the passé composé is practised in sentences. German keeps its own mix.
+- 22 Dec 2026 (Session 5 audit) — A question asked with *tu* is answered with
+  *te*, not *vous*; both are accepted only where the prompt leaves it open.

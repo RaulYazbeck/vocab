@@ -2299,8 +2299,10 @@ s	_course:s1.cod	Mes clés? Je suis en train de les chercher.
 s	_course:s1.cod	Mes lunettes? Je ne les trouve pas.
 s	_course:s1.cod	Mes voisins? Je vais les inviter. Mon chef? Je ne vais pas l'inviter.
 s	_course:s1.cod	Mon téléphone? Je le prends le matin et je le mets sur la table le soir.
+s	_course:s1.cod	Non, elle ne l'a pas encore vu.
 s	_course:s1.cod	Non, elle ne l'a pas vu.
 s	_course:s1.cod	Non, je ne la comprends pas.
+s	_course:s1.cod	Non, je ne le prends jamais.
 s	_course:s1.cod	Non, je ne le prends pas.
 s	_course:s1.cod	Non, nous ne la comprenons pas.
 s	_course:s1.cod	Non, on ne la comprend pas.
@@ -2320,8 +2322,9 @@ s	_course:s1.cod	On les invite.
 s	_course:s1.cod	On ne l'attend pas.
 s	_course:s1.cod	On va acheter cette table.
 s	_course:s1.cod	On va l'acheter.
-s	_course:s1.cod	Oui, j'aime bien ça.
+s	_course:s1.cod	Oui, je l'ai déjà lu.
 s	_course:s1.cod	Oui, je l'ai lu.
+s	_course:s1.cod	Oui, je la connais bien.
 s	_course:s1.cod	Oui, je la connais.
 s	_course:s1.cod	Oui, je les invite.
 s	_course:s1.cod	Oui, je les regarde.
@@ -2445,6 +2448,7 @@ s	_course:s1.codcoi	Paul est en retard: je l'attends.
 s	_course:s1.codcoi	Paul est en retard: je lui téléphone.
 s	_course:s1.codcoi	Tes enfants? Tu les regardes jouer.
 s	_course:s1.codcoi	Tes enfants? Tu leur dis la vérité.
+s	_course:s1.codcoi	Tous les jours, je lui parle.
 s	_course:s1.codcoi	Voilà la lettre : je l'envoie à Paul.
 s	_course:s1.coi	Bonjour, monsieur. Je peux vous aider?
 s	_course:s1.coi	C'est l'anniversaire de ma sœur: je lui achète un livre.
@@ -2549,13 +2553,13 @@ s	_course:s1.coi	On veut acheter un cadeau à Chloé.
 s	_course:s1.coi	On veut lui acheter un cadeau.
 s	_course:s1.coi	Oui, elle leur téléphone.
 s	_course:s1.coi	Oui, il m'a téléphoné.
+s	_course:s1.coi	Oui, je leur parle souvent.
 s	_course:s1.coi	Oui, je leur parle.
+s	_course:s1.coi	Oui, je lui ressemble beaucoup.
 s	_course:s1.coi	Oui, je lui ressemble.
 s	_course:s1.coi	Oui, je peux t'aider.
-s	_course:s1.coi	Oui, je peux vous aider.
 s	_course:s1.coi	Oui, je te comprends.
 s	_course:s1.coi	Oui, je vais lui répondre.
-s	_course:s1.coi	Oui, je vous comprends.
 s	_course:s1.coi	Oui, nous allons lui répondre.
 s	_course:s1.coi	Oui, on va lui répondre.
 s	_course:s1.coi	Paul est malade: je lui téléphone ce soir.
@@ -2585,7 +2589,6 @@ s	_course:s1.coi	Tu réponds au professeur?
 s	_course:s1.coi	Tu écris à ta sœur?
 s	_course:s1.coi	Tu écris à tes parents? Oui, je leur écris.
 s	_course:s1.coi	Vous allez répondre au directeur?
-s	_course:s1.coi	Vous m'entendez?
 s	_course:s1.coi	Vous me comprenez? Oui, je vous comprends, madame.
 s	_course:s1.coi	Vous répondez aux clients? Oui, on leur répond.
 s	_course:s1.neg2	Aujourd'hui, rien ne marche.
@@ -3074,8 +3077,10 @@ s	_course:s1.quel	De quoi parles-tu?
 s	_course:s1.quel	De quoi tu parles?
 s	_course:s1.quel	De quoi vous parlez ?
 s	_course:s1.quel	De quoi vous parlez? Du film d'hier.
+s	_course:s1.quel	Deux robes? Laquelle est-ce que tu préfères?
 s	_course:s1.quel	Deux robes? Laquelle préfères-tu?
 s	_course:s1.quel	Deux robes? Laquelle tu préfères?
+s	_course:s1.quel	Deux robes? Tu préfères laquelle?
 s	_course:s1.quel	Elle a dit quoi?
 s	_course:s1.quel	Elle parle quelles langues?
 s	_course:s1.quel	Il se passe quoi?
@@ -3092,7 +3097,9 @@ s	_course:s1.quel	J'ai deux billets. Lequel tu veux?
 s	_course:s1.quel	J'ai deux billets. Lequel veux-tu?
 s	_course:s1.quel	J'ai deux billets. Tu veux lequel?
 s	_course:s1.quel	J'ai deux pulls. Lequel tu préfères?
+s	_course:s1.quel	J'ai deux tickets. Lequel est-ce que tu veux?
 s	_course:s1.quel	J'ai deux tickets. Lequel tu veux?
+s	_course:s1.quel	J'ai deux tickets. Lequel veux-tu?
 s	_course:s1.quel	J'ai deux tickets. Tu veux lequel?
 s	_course:s1.quel	J'aime ces chaussures. Lesquelles? Les noires?
 s	_course:s1.quel	J'aime les films français.
@@ -3122,6 +3129,7 @@ s	_course:s1.quel	Qu'est-ce qu'on mange ce soir?
 s	_course:s1.quel	Qu'est-ce que Paul cherche?
 s	_course:s1.quel	Qu'est-ce que c'est ? — C'est un cadeau.
 s	_course:s1.quel	Qu'est-ce que c'est que ça?
+s	_course:s1.quel	Qu'est-ce que c'est, ça?
 s	_course:s1.quel	Qu'est-ce que c'est? C'est pour qui?
 s	_course:s1.quel	Qu'est-ce que les enfants regardent?
 s	_course:s1.quel	Qu'est-ce que nous mangeons ce soir?
@@ -3145,6 +3153,7 @@ s	_course:s1.quel	Qu'est-ce qui te plaît dans cette ville?
 s	_course:s1.quel	Qu'est-ce qui te plaît ici?
 s	_course:s1.quel	Que se passe-t-il?
 s	_course:s1.quel	Quel bus est-ce que tu prends?
+s	_course:s1.quel	Quel bus est-ce que vous prenez?
 s	_course:s1.quel	Quel bus prends-tu?
 s	_course:s1.quel	Quel bus prenez-vous?
 s	_course:s1.quel	Quel bus tu prends?
@@ -3163,12 +3172,14 @@ s	_course:s1.quel	Quel film tu regardes?
 s	_course:s1.quel	Quel film tu veux voir?
 s	_course:s1.quel	Quel film veux-tu voir?
 s	_course:s1.quel	Quel match est-ce que tu regardes?
+s	_course:s1.quel	Quel match est-ce que vous regardez?
 s	_course:s1.quel	Quel match regardes-tu?
 s	_course:s1.quel	Quel match regardez-vous?
 s	_course:s1.quel	Quel match tu regardes?
 s	_course:s1.quel	Quel match vous regardez?
 s	_course:s1.quel	Quel temps fait-il à Paris ?
 s	_course:s1.quel	Quelle chambre est-ce que tu préfères?
+s	_course:s1.quel	Quelle chambre est-ce que vous préférez?
 s	_course:s1.quel	Quelle chambre préfères-tu?
 s	_course:s1.quel	Quelle chambre préférez-vous?
 s	_course:s1.quel	Quelle chambre tu préfères?
@@ -3177,12 +3188,14 @@ s	_course:s1.quel	Quelle est la couleur de ta voiture?
 s	_course:s1.quel	Quelle est ta profession ?
 s	_course:s1.quel	Quelle est votre adresse?
 s	_course:s1.quel	Quelle histoire est-ce que tu lis?
+s	_course:s1.quel	Quelle histoire est-ce que vous lisez?
 s	_course:s1.quel	Quelle histoire lis-tu?
 s	_course:s1.quel	Quelle histoire lisez-vous?
 s	_course:s1.quel	Quelle histoire tu lis?
 s	_course:s1.quel	Quelle histoire vous lisez?
 s	_course:s1.quel	Quelles langues elle parle?
 s	_course:s1.quel	Quelles langues est-ce qu'elle parle?
+s	_course:s1.quel	Quelles langues est-ce que vous parlez?
 s	_course:s1.quel	Quelles langues parle-t-elle?
 s	_course:s1.quel	Quelles langues parlez-vous?
 s	_course:s1.quel	Quelles langues parlez-vous? Quels jours êtes-vous libre? Quelle est votre expérience?
@@ -3190,6 +3203,7 @@ s	_course:s1.quel	Quelles langues vous parlez?
 s	_course:s1.quel	Quels films aimes-tu?
 s	_course:s1.quel	Quels films aimez-vous?
 s	_course:s1.quel	Quels films est-ce que tu aimes?
+s	_course:s1.quel	Quels films est-ce que vous aimez?
 s	_course:s1.quel	Quels films tu aimes?
 s	_course:s1.quel	Quels films vous aimez?
 s	_course:s1.quel	Quels jours est-ce que tu travailles?
@@ -3199,6 +3213,7 @@ s	_course:s1.quel	Quels sont tes loisirs?
 s	_course:s1.quel	Qui cherches-tu?
 s	_course:s1.quel	Qui est-ce que tu cherches?
 s	_course:s1.quel	Qui tu cherches?
+s	_course:s1.quel	Ton adresse, c'est quoi?
 s	_course:s1.quel	Trois bus passent ici. Lequel va à la gare?
 s	_course:s1.quel	Tu aimes quels films?
 s	_course:s1.quel	Tu cherches quoi? Mes lunettes.
@@ -3208,10 +3223,12 @@ s	_course:s1.quel	Tu habites avec qui?
 s	_course:s1.quel	Tu lis quelle histoire?
 s	_course:s1.quel	Tu parles de quoi?
 s	_course:s1.quel	Tu parles à qui?
+s	_course:s1.quel	Tu parles à qui? — À Marie.
 s	_course:s1.quel	Tu pars avec qui?
 s	_course:s1.quel	Tu prends quel bus?
 s	_course:s1.quel	Tu prends quel train?
 s	_course:s1.quel	Tu préfères laquelle?
+s	_course:s1.quel	Tu préfères quel film?
 s	_course:s1.quel	Tu préfères quelle chambre?
 s	_course:s1.quel	Tu regardes quel match?
 s	_course:s1.quel	Tu travailles quels jours?
@@ -3241,7 +3258,9 @@ s	_course:s1.quel	À qui téléphonez-vous?
 s	_course:s1.quel	À qui vous téléphonez?
 s	_course:s1.quel	À quoi tu joues? Au tennis.
 s	_course:s1.resp	Au revoir, bonne journée!
+s	_course:s1.resp	Au revoir, à demain!
 s	_course:s1.resp	Avec grand plaisir!
+s	_course:s1.resp	Avec joie!
 s	_course:s1.resp	Avec plaisir!
 s	_course:s1.resp	Avec plaisir! Merci beaucoup, c'est très gentil.
 s	_course:s1.resp	Bonjour, madame. Une baguette, s'il vous plaît. Merci, bonne journée!
@@ -3250,6 +3269,8 @@ s	_course:s1.resp	Bonne journée, au revoir!
 s	_course:s1.resp	Bonne nuit!
 s	_course:s1.resp	Bonne nuit.
 s	_course:s1.resp	Bonsoir!
+s	_course:s1.resp	Bonsoir, madame.
+s	_course:s1.resp	Bonsoir, monsieur.
 s	_course:s1.resp	Bonsoir.
 s	_course:s1.resp	C'est ton vélo? Oui, c'est mon vélo.
 s	_course:s1.resp	De rien!
@@ -3284,7 +3305,8 @@ s	_course:s1.resp	Je suis fatigué. Moi aussi.
 s	_course:s1.resp	Je vous en prie, madame.
 s	_course:s1.resp	Je vous en prie.
 s	_course:s1.resp	Le musée n'est pas ouvert.
-s	_course:s1.resp	Merci pour le dîner! Bonne nuit et à bientôt!
+s	_course:s1.resp	Merci pour le dîner! Bonne soirée et à bientôt!
+s	_course:s1.resp	Merci pour le pain, madame. Bonne journée!
 s	_course:s1.resp	Merci! De rien.
 s	_course:s1.resp	Merci, madame. — Je vous en prie.
 s	_course:s1.resp	Merci, monsieur. Je vous en prie.
@@ -3301,6 +3323,8 @@ s	_course:s1.resp	Oui, j'adore la musique.
 s	_course:s1.resp	Oui, j'adore ça.
 s	_course:s1.resp	Oui, j'aime beaucoup la musique.
 s	_course:s1.resp	Oui, j'aime beaucoup ça.
+s	_course:s1.resp	Oui, j'aime bien la musique.
+s	_course:s1.resp	Oui, j'aime bien ça.
 s	_course:s1.resp	Oui, j'aime la musique.
 s	_course:s1.resp	Oui, j'aime ça.
 s	_course:s1.resp	Pas de souci!
@@ -3315,6 +3339,7 @@ s	_course:s1.resp	Si, il est ouvert.
 s	_course:s1.resp	Si, il y a le métro ici.
 s	_course:s1.resp	Si, il y a un métro ici.
 s	_course:s1.resp	Si, il y a un métro.
+s	_course:s1.resp	Si, il y en a un.
 s	_course:s1.resp	Si, j'ai du travail.
 s	_course:s1.resp	Si, j'ai faim.
 s	_course:s1.resp	Si, j'ai fini.
@@ -3381,6 +3406,7 @@ s	_course:s1.verbcod	J'aide ma mère.
 s	_course:s1.verbcod	J'aide ma sœur.
 s	_course:s1.verbcod	J'aide mes parents.
 s	_course:s1.verbcod	J'aide mon voisin avec ses courses.
+s	_course:s1.verbcod	J'appelle mes parents chaque dimanche.
 s	_course:s1.verbcod	J'appelle mes parents le dimanche.
 s	_course:s1.verbcod	J'appelle mes parents tous les dimanches.
 s	_course:s1.verbcod	J'attends Paul.
@@ -3415,6 +3441,7 @@ s	_course:s1.verbcod	Je réponds au professeur.
 s	_course:s1.verbcod	Je suis en train d'attendre Paul.
 s	_course:s1.verbcod	Je téléphone à Chloé.
 s	_course:s1.verbcod	Je téléphone à Marie.
+s	_course:s1.verbcod	Je téléphone à mes parents chaque dimanche.
 s	_course:s1.verbcod	Je téléphone à mes parents le dimanche.
 s	_course:s1.verbcod	Je téléphone à mes parents tous les dimanches.
 s	_course:s1.verbcod	Je téléphone à mes parents.
@@ -3465,9 +3492,7 @@ s	_course:s1.verbcod	Tu ressembles à qui?
 s	_course:s1.verbcod	Tu réponds à ton chef?
 s	_course:s1.verbcod	Tu téléphones à qui?
 s	_course:s1.verbcod	Tu écoutes ta sœur?
-s	_course:s1.verbcod	Vous me manquez.
 s	_course:s1.verbcod	Vous écoutez le professeur?
-s	_course:s1.verbcod	À un policier.
 s	_course:s1.yen	Allons-y!
 s	_course:s1.yen	Au cinéma? Oui, j'y vais.
 s	_course:s1.yen	Ce restaurant est bon : on y mange souvent.
@@ -3488,6 +3513,7 @@ s	_course:s1.yen	Du lait? Il n'y en a plus.
 s	_course:s1.yen	Du lait? Il y en a. Des œufs? Il n'y en a plus.
 s	_course:s1.yen	Du pain? Oui, j'en veux bien.
 s	_course:s1.yen	Du pain? Oui, j'en veux.
+s	_course:s1.yen	Du pain? Oui, je veux bien.
 s	_course:s1.yen	Du sucre? Je n'en prends pas.
 s	_course:s1.yen	Elle habite chez sa tante.
 s	_course:s1.yen	Elle habite à Lyon? Oui, elle y habite.
@@ -3539,6 +3565,7 @@ s	_course:s1.yen	Le concert? Je veux y aller.
 s	_course:s1.yen	Le concert? Je voudrais y aller.
 s	_course:s1.yen	Le marché? J'y vais le samedi.
 s	_course:s1.yen	Le marché? J'y vais tous les samedis.
+s	_course:s1.yen	Le marché? Le samedi, j'y vais.
 s	_course:s1.yen	Les billets? Je les ai.
 s	_course:s1.yen	Les tickets? Je les ai.
 s	_course:s1.yen	Mes clés? Je les ai. Des clés du voisin? Je n'en ai pas.

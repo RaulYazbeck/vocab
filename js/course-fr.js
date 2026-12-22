@@ -306,6 +306,37 @@ function cxfGenQ(x, t, p) {
   const lab = CXF_GEN_LABEL[p] || p;
   return t === "sj" ? `que ${p === "je" ? "je · j'" : lab} ___ (${x.inf})` : t === "ge" ? `en ___ (${x.inf})` : `${lab} ___ (${x.inf})`;
 }
+// A verb lesson's own sentence → the verb log (the German engine does the same
+// in cxRecordAnswer): each form it checks (item.vf) is right when the sentence
+// is, or when the form is in it whatever else went wrong; a miss logs what I
+// wrote in its place. French needs its own: j'ai, n'est and s'est are two words
+// each, and ne … pas or an adverb may stand inside the form (n'est pas venue).
+const CXF_AUX = new Set(["ai", "as", "a", "avons", "avez", "ont", "suis", "es", "est", "sommes", "etes", "sont"]);
+const CXF_INSIDE = new Set(["ne", "n'", "pas", "jamais", "plus", "rien", "encore", "deja", "bien", "mal", "beaucoup", "trop", "toujours", "souvent"]);
+function cxfNoteVerbs(item, ok, given = "") {
+  if (typeof learnNoteVerb !== "function" || typeof vxVerb !== "function" || typeof vxForm !== "function") return;
+  const key = w => cxfToks(w).join(" ");
+  const W = String(given || "").replace(CXF_APOS, "'").replace(/[.,!?;:«»()…–—"]/g, " ").replace(/'/g, "' ").split(/\s+/).filter(w => key(w) && !CXF_INSIDE.has(key(w)));
+  const T = W.map(key), split = a => String(a).replace(CXF_APOS, "'").replace(/'/g, "' ").split(/\s+/).map(key).filter(Boolean);
+  (item.vf || []).forEach(([inf, t, p]) => {
+    const x = vxVerb(inf), f = x && vxForm(x, t, p);
+    if (!f) return;
+    const tense = (typeof VX_KIND_TENSE !== "undefined" && VX_KIND_TENSE[t]) || t;
+    if (typeof VX_TENSE_LABEL !== "undefined" && !VX_TENSE_LABEL[tense]) return;
+    const has = a => { let i = 0; return split(a).every(w => { while (i < T.length && T[i] !== w) i++; return i++ < T.length; }); };
+    const right = !!ok || (T.length > 0 && (f.acc || [f.ans]).some(has));
+    let wrote = String(given || "");
+    if (!right && T.length) {
+      const want = split(f.ans), aux = T.findIndex(w => CXF_AUX.has(w));
+      let k = 0;
+      T.forEach((w, i) => { if (cxLev(w, want[0]) < cxLev(T[k], want[0])) k = i; });
+      // a compound form: from its auxiliary (and the pronoun before it: me suis levé)
+      if (want.length > 1 && aux >= 0) k = Math.max(0, aux - Math.max(0, want.length - 2));
+      if (want.length > 1 ? aux >= 0 : cxLev(T[k], want[0]) <= 2) wrote = W.slice(k, k + want.length).join(" ").replace(/' /g, "'");
+    }
+    learnNoteVerb(x.F, tense, p, right, wrote, f.ans);
+  });
+}
 // The form, and the same with its pronoun (j'aime, tu aimes) — both right.
 function cxfGenForm(x, t, p) {
   const f = vxForm(x, t, p);
@@ -615,7 +646,7 @@ const CXF = {
   orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
-  genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem,
+  genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem, noteVerbs: cxfNoteVerbs,
   namePersons: ["je", "tu", "nous", "vous"], verbTenses: ["pr", "pc", "im", "fu", "co"],
   genderName: { le: "masculino", la: "femenino" },
   t: cxfT, es: CXF_ES, exam: CXF_EXAM,

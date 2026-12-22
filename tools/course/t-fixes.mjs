@@ -152,9 +152,10 @@ const HELP = () => {
     ok(S.words[A[0]].st === STAGE_LOCKED && pathSpotWeight(S.words[A[0]]) < w0 / 50 && !pathSpotOk(S.words[A[0]]), `answered right in a game: still 💎, weight ${w0.toFixed(3)} → ${pathSpotWeight(S.words[A[0]]).toFixed(5)}, blocked 14 days`);
     // an "≈ Almost" (Today sets lastAnsweredAt and near): the odds don't drop
     lock(A[10], { wrong: 2, sAt: now - 60 * day });
-    const w1 = pathSpotWeight(S.words[A[10]]);
+    // (weighed at the same instant: the weight grows with time, a millisecond is enough to differ)
+    const t1 = Date.now() + 1000, w1 = pathSpotWeight(S.words[A[10]], t1);
     Object.assign(S.words[A[10]], { lastAnsweredAt: Date.now(), near: 1 });
-    ok(pathSpotWeight(S.words[A[10]]) === w1 && pathSpotOk(S.words[A[10]]), "an ≈ Almost: its odds unchanged, it can still come");
+    ok(pathSpotWeight(S.words[A[10]], t1) === w1 && pathSpotOk(S.words[A[10]]), "an ≈ Almost: its odds unchanged, it can still come");
     // a 💎 word missed in a multiple choice (the real srs.js): flagged → owed a typed check as a fix, never a spot check
     lock(A[11], { wrong: 0, sAt: now - 60 * day });
     applyWrong(S.words[A[11]], { kind: "recognition" });

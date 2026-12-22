@@ -16,6 +16,16 @@ Follow `plan-fr/CONTENT-RECIPE.md`.
 | **s1.pcim** (M, contrast, 2 sheets) | passé composé = an event, a step forward; imparfait = the setting, a habit, what was going on; both in one story (*Il pleuvait quand je suis sorti*); the Spanish map: pretérito ≈ passé composé, copretérito ≈ imparfait; *he comido* = also passé composé | *j'étais malade hier* vs *j'ai été malade*; *quand j'étais petit, j'ai joué* ✗ (habit); story drills: pick the tense for each verb of a short text, then write one |
 | **s1.verbprep** (M, 2 sheets) | penser à, parler de, avoir besoin de, avoir envie de, s'occuper de, jouer à (sport) / de (music), se souvenir de, rêver de, s'intéresser à, participer à, dépendre de | *je pense en toi* ✗ (Spanish *pensar en*); *j'ai besoin un* ✗; *je joue le piano* ✗; *rêver avec* ✗ |
 
+## From the Session 5 audit (22 Dec 2026)
+
+- `s1.im` and any drill of `s1.refl` / `s1.pcim` with a verb form: `vf` on every
+  written sentence (recipe §1, Verb lessons). In `s1.pcim` that is what tells
+  the verb log whether *imparfait* or *passé composé* is the weak one.
+- Put the nine lessons in `fr.sim-app-long`'s `--must` and raise its days until
+  it reaches them all.
+- *depuis / il y a / pendant* and *pour / en / dans*: a detector's message must
+  hold for every sentence of the lesson; prefer item-level `diag` there.
+
 ## Size guide
 
 ≈ 9 lessons, ≈ 15 sheets, ≈ 38 rules, ≈ 80 drill sets.

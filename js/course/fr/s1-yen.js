@@ -147,11 +147,11 @@ cxPack({
         ] },
         // ── 8.25: a place → y ──
         { id: "f8.25", ex: "8.25", t: "transform", title: "El lugar → y", how: "Cambia lo marcado por **y**, en su lugar.", place: false, d: ["en", "là", "le"], items: [
-          { q: "Je vais à la boulangerie.", hl: "à la boulangerie", a: ["J'y vais."], r: ["yen.y"] },
+          { q: "Je vais à la boulangerie.", hl: "à la boulangerie", a: ["J'y vais."], r: ["yen.y", "yen.must"] },
           { q: "Il travaille à Marseille.", hl: "à Marseille", a: ["Il y travaille."], r: ["yen.y"] },
           { q: "Nous mangeons dans ce restaurant.", hl: "dans ce restaurant", a: ["Nous y mangeons."], r: ["yen.y"] },
           { q: "Elle habite chez sa tante.", hl: "chez sa tante", a: ["Elle y habite."], r: ["yen.y"] },
-          { q: "Je ne vais pas au bureau.", hl: "au bureau", a: ["Je n'y vais pas."], r: ["yen.yplace"] },
+          { q: "Je ne vais pas au bureau.", hl: "au bureau", a: ["Je n'y vais pas."], r: ["yen.yplace", "yen.must"] },
           { q: "On va aller à la mer.", hl: "à la mer", a: ["On va y aller."], r: ["yen.yplace"] },
           { q: "Ils sont allés au Canada.", hl: "au Canada", a: ["Ils y sont allés."], r: ["yen.yplace"] },
           { q: "Tu veux aller au cinéma ?", hl: "au cinéma", a: ["Tu veux y aller ?"], r: ["yen.yplace"] },
@@ -160,14 +160,14 @@ cxPack({
         ] },
         // ── 8.26: du / des / a number → en ──
         { id: "f8.26", ex: "8.26", t: "transform", title: "La cosa → en", how: "Cambia lo marcado por **en**. Si hay una cantidad, se queda al final.", place: false, d: ["y", "les", "le"], items: [
-          { q: "Je veux du fromage.", hl: "du fromage", a: ["J'en veux."], r: ["yen.en"] },
+          { q: "Je veux du fromage.", hl: "du fromage", a: ["J'en veux."], r: ["yen.en", "yen.les"] },
           { q: "Il boit de l'eau.", hl: "de l'eau", a: ["Il en boit."], r: ["yen.en"] },
           { q: "J'ai trois chats.", hl: "chats", a: ["J'en ai trois."], r: ["yen.num"] },
           { q: "Nous mangeons beaucoup de légumes.", hl: "de légumes", a: ["Nous en mangeons beaucoup."], r: ["yen.num"] },
           { q: "Elle n'a pas de voiture.", hl: "de voiture", a: ["Elle n'en a pas."], r: ["yen.enplace"] },
-          { q: "Je vais acheter du pain.", hl: "du pain", a: ["Je vais en acheter."], r: ["yen.enplace"] },
+          { q: "Je vais acheter du pain.", hl: "du pain", a: ["Je vais en acheter."], r: ["yen.enplace", "yen.les"] },
           { q: "On a pris deux cafés.", hl: "cafés", a: ["On en a pris deux."], r: ["yen.enplace", "yen.num"] },
-          { q: "Tu fais du sport ?", hl: "du sport", a: ["Tu en fais ?"], r: ["yen.en"] },
+          { q: "Tu fais du sport ?", hl: "du sport", a: ["Tu en fais ?"], r: ["yen.en", "yen.les"] },
           { q: "Il y a des places.", hl: "des places", a: ["Il y en a."], r: ["yen.enplace"] },
           { q: "Je voudrais un kilo de tomates.", hl: "de tomates", a: ["J'en voudrais un kilo."], r: ["yen.num"] },
         ] },
@@ -185,14 +185,14 @@ cxPack({
         // ── 8.27: production — answer ──
         { id: "f8.27", ex: "8.27", t: "answer", end: true, title: "Contesta con y o en", how: "Contesta con una oración completa y **y** o **en** en lugar de lo que ya se dijo.", items: [
           { q: "Tu vas au marché ? (oui)", a: ["Oui, j'y vais."], r: ["yen.must"] },
-          { q: "Tu vas à Paris demain ? (non)", a: ["Non, je n'y vais pas demain.", "Non, je n'y vais pas."], r: ["yen.yplace"] },
+          { q: "Tu vas à Paris demain ? (non)", a: ["Non, je n'y vais pas demain.", "Non, je n'y vais pas."], r: ["yen.yplace", "yen.must"] },
           { q: "Tu es déjà allé au Canada ? (oui)", a: ["Oui, j'y suis déjà allé.", "Oui, j'y suis déjà allée.", "Oui, j'y suis allé.", "Oui, j'y suis allée."], r: ["yen.yplace"] },
           { q: "Tu manges souvent dans ce restaurant ? (oui)", a: ["Oui, j'y mange souvent."], r: ["yen.y"] },
-          { q: "Tu veux du dessert ? (oui)", a: ["Oui, j'en veux.", "Oui, j'en veux bien.", "Oui, j'en veux un peu."], r: ["yen.en"] },
+          { q: "Tu veux du dessert ? (oui)", a: ["Oui, j'en veux.", "Oui, j'en veux bien.", "Oui, j'en veux un peu."], r: ["yen.en", "yen.les"] },
           { q: "Tu as des frères ? (oui, 2)", a: ["Oui, j'en ai deux."], r: ["yen.num"] },
           { q: "Vous avez une voiture ? (non)", a: ["Non, je n'en ai pas.", "Non, nous n'en avons pas.", "Non, on n'en a pas."], r: ["yen.enplace"] },
           { q: "Il y a du lait ? (non)", a: ["Non, il n'y en a pas.", "Non, il n'y en a plus."], r: ["yen.enplace"] },
-          { q: "Tu vas acheter des fruits ? (oui)", a: ["Oui, je vais en acheter."], r: ["yen.enplace"] },
+          { q: "Tu vas acheter des fruits ? (oui)", a: ["Oui, je vais en acheter."], r: ["yen.enplace", "yen.les"] },
           { q: "Tu bois beaucoup de café ? (oui)", a: ["Oui, j'en bois beaucoup."], r: ["yen.num"] },
         ] },
         // ── 8.28: production — build ──
@@ -208,11 +208,11 @@ cxPack({
         ] },
         // ── 8.29: production — from Spanish ──
         { id: "f8.29", ex: "8.29", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Lo que el español calla, el francés lo dice.", items: [
-          { q: "¿El mercado? Voy los sábados.", a: ["Le marché ? J'y vais le samedi.", "Le marché ? J'y vais tous les samedis."], r: ["yen.must"] },
+          { q: "¿El mercado? Voy los sábados.", a: ["Le marché ? J'y vais le samedi.", "Le marché ? J'y vais tous les samedis.", "Le marché ? Le samedi, j'y vais."], r: ["yen.must"] },
           { q: "¡Vamos!", a: ["On y va !", "Allons-y !"], r: ["yen.must"] },
-          { q: "¿París? Nunca he ido.", a: ["Paris ? Je n'y suis jamais allé.", "Paris ? Je n'y suis jamais allée."], r: ["yen.yplace"] },
+          { q: "¿París? Nunca he ido.", a: ["Paris ? Je n'y suis jamais allé.", "Paris ? Je n'y suis jamais allée."], r: ["yen.yplace", "yen.must"] },
           { q: "¿El concierto? Quiero ir.", a: ["Le concert ? Je veux y aller.", "Le concert ? J'ai envie d'y aller.", "Le concert ? Je voudrais y aller.", "Le concert ? J'aimerais y aller."], r: ["yen.yplace"] },
-          { q: "¿Pan? Sí, quiero.", a: ["Du pain ? Oui, j'en veux.", "Du pain ? Oui, j'en veux bien."], r: ["yen.en"] },
+          { q: "¿Pan? Sí, quiero.", a: ["Du pain ? Oui, j'en veux.", "Du pain ? Oui, j'en veux bien.", "Du pain ? Oui, je veux bien."], r: ["yen.en", "yen.les"], diag: [{ t: "missing", tok: "^(bien|en)$", rule: "yen.en", msg: "*Oui, je veux* solo queda incompleto: → oui, j'**en** veux. (Para aceptar también se dice *je veux bien*.)" }] },
           { q: "¿Hermanos? Tengo tres.", a: ["Des frères ? J'en ai trois.", "Des frères et sœurs ? J'en ai trois."], r: ["yen.num"] },
           { q: "¿Dinero? No tengo.", a: ["De l'argent ? Je n'en ai pas."], r: ["yen.enplace"] },
           { q: "¿Manzanas? Quiero un kilo, por favor.", a: ["Des pommes ? J'en voudrais un kilo, s'il vous plaît.", "Des pommes ? J'en veux un kilo, s'il vous plaît.", "Des pommes ? J'en prends un kilo, s'il vous plaît."], r: ["yen.num"] },

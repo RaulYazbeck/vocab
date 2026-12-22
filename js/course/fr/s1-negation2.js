@@ -55,8 +55,8 @@ cxPack({
       diag: [
         { t: "extra", count: true, tok: "^pas$", rule: "", msg: "Sobra **pas**: *jamais, rien, personne, plus* y *que* ocupan su lugar." },
         { t: "extra", tok: "^pas$", rule: "", msg: "Sin **pas**: aquí la segunda pieza es otra palabra, no las dos." },
-        { t: "pos", tok: "^personne$", rule: "ngt.pc", msg: "**personne** va **después** del participio: aquí, {where}." },
-        { t: "pos", tok: "^(rien|jamais|plus)$", rule: "", msg: "**rien, jamais** y **plus** van justo después del verbo conjugado, antes del participio: aquí, {where}." },
+        { t: "pos", tok: "^personne$", rule: "ngt.pc", msg: "Como objeto, **personne** va después de todo el verbo (*je n'ai vu personne*); como sujeto, al principio. Aquí, {where}." },
+        { t: "pos", tok: "^(rien|jamais|plus)$", rule: "", msg: "**rien, jamais** y **plus** van justo después del verbo conjugado (en passé composé, antes del participio); *Rien* como sujeto, al principio. Aquí, {where}." },
         { t: "missing", tok: "^(ne|n')$", rule: "", msg: "Falta **ne** (n' antes de vocal), también cuando *Personne* o *Rien* abre la oración." },
         { t: "swap", from: "^(du|des|la|un|une)$", to: "^(de|d')$", rule: "ngt.words", msg: "Después de *jamais* y *plus*, como después de pas, la cantidad queda en **{right}**." },
         { t: "extra", tok: "^(la|l')$", rule: "ngt.words", msg: "Después de *jamais* y *plus* queda solo **de** (d' antes de vocal)." },
