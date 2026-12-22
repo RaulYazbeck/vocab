@@ -281,9 +281,12 @@ for (const sc of SCENARIOS) {
     let p = await open(web, { seed: seedProfile });
     await settle(p);
     const ids = await p.evaluate(() => {
+      // (a millisecond apart, as a person's texts are: a text's id starts with its time,
+      // and the sync orders a day's texts by id — in the same one, chance would order them)
+      const tick = () => { const t = Date.now(); while (Date.now() <= t); };
       cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich.");
-      cxJournalSave("w.day", "Am Morgen trinke ich Kaffee.");
-      cxJournalSave("w.home", "Meine Wohnung ist klein.");
+      tick(); cxJournalSave("w.day", "Am Morgen trinke ich Kaffee.");
+      tick(); cxJournalSave("w.home", "Meine Wohnung ist klein.");
       const l = cxJournalList(); l[2].c = "2026-11-30"; // ticked by hand
       saveState();
       return l.map(e => e.id);
@@ -327,9 +330,12 @@ for (const sc of SCENARIOS) {
     let p = await open(web, { seed: seedProfile });
     await settle(p);
     const ids = await p.evaluate(() => {
+      // (a millisecond apart, as a person's texts are: a text's id starts with its time,
+      // and the sync orders a day's texts by id — in the same one, chance would order them)
+      const tick = () => { const t = Date.now(); while (Date.now() <= t); };
       cxJournalSave("w.me", "Ich heiße Raul und wohne in Zürich.");
-      cxJournalSave("w.day", "asdf asdf asdf asdf");
-      cxJournalSave("w.home", "Meine Wohnung ist klein.");
+      tick(); cxJournalSave("w.day", "asdf asdf asdf asdf");
+      tick(); cxJournalSave("w.home", "Meine Wohnung ist klein.");
       saveState();
       return cxJournalList().map(e => e.id);
     });

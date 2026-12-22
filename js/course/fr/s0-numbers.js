@@ -87,7 +87,6 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
-        { t: "swap", from: "^\\d+$", to: "^[a-z-]+$", rule: "", msg: "El número va con letras.", hard: true },
         { t: "swap", from: "^heure$", to: "^heures$", rule: "tme.heure", msg: "Desde las dos, **heures** lleva **-s**.", hard: true },
         { t: "swap", from: "^heures$", to: "^heure$", rule: "tme.heure", msg: "Una sola hora: **une heure**, sin -s.", hard: true },
         { t: "missing", tok: "^heures?$", rule: "tme.heure", msg: "Falta **heure(s)**: en francés nunca se quita." },

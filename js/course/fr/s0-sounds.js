@@ -16,7 +16,7 @@ cxPack({
       },
       sheets: [
         { id: "cxf.snd1", title: "Se escribe una cosa, se dice otra", qn: 3,
-          struct: [["peti", "who"], ["t", "mid"], ["→ «ptí»", "verb"], ["les‿amis", "end"], ["→ «lesamí»", "verb"]],
+          struct: [["peti", "who"], ["t", "mid"], ["→ «ptí»", "verb"], ["les‿amis", "end"], ["→ «lezamí»", "verb"]],
           why: "En español lees lo que ves. El francés guarda letras que **ya no suenan**. No son muchas reglas: con estas cuatro puedes leer casi cualquier palabra en voz alta.",
           rid: ["snd.mute", "snd.liais", "snd.vow", "snd.acc"],
           rules: [

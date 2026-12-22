@@ -207,7 +207,7 @@ cxPack({
           { q: "No como carne.", a: ["Je ne mange pas de viande."], r: ["ptf.neg"] },
           { q: "Hay leche en el refri.", a: ["Il y a du lait dans le frigo.", "Il y a du lait dans le réfrigérateur.", "Dans le frigo, il y a du lait."], r: ["ptf.forms", "ptf.some"] },
           { q: "Me gusta el café, pero tomo té.", a: ["J'aime le café, mais je bois du thé.", "J'aime le café, mais je prends du thé.", "J'aime bien le café, mais je bois du thé.", "J'aime bien le café, mais je prends du thé."], r: ["ptf.gen"] },
-          { q: "Ya no hay pan.", a: ["Il n'y a plus de pain."], r: ["ptf.neg"] },
+          { q: "Ya no hay pan.", a: ["Il n'y a plus de pain.", "Il ne reste plus de pain."], r: ["ptf.neg"] },
           { q: "Quisiera un vaso de agua.", a: ["Je voudrais un verre d'eau.", "J'aimerais un verre d'eau."], r: ["ptf.cont"] },
         ] },
         // ── 2.14: production — write your own ──

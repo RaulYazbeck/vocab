@@ -59,7 +59,7 @@ cxPack({
           ],
           table: { head: ["Hablas con…", "Dices", "Ejemplo"], rows: [
             ["un amigo", "**tu**", "**Tu** viens ?"],
-            ["un doctor", "**vous**", "**Vous** êtes médecin ?"],
+            ["un doctor", "**vous**", "**Vous** êtes libre lundi ?"],
             ["dos amigos", "**vous**", "**Vous** venez ?"],
             ["de nosotros", "**on** · **nous**", "**On** part. **Nous** partons."],
           ] },
@@ -204,7 +204,7 @@ cxPack({
           { q: "Hace frío.", a: ["Il fait froid."], r: ["prn.always"] },
           { q: "¿Dónde está la llave? Está en la mesa.", a: ["Où est la clé ? Elle est sur la table.", "Où est la clé ? — Elle est sur la table.", "La clé est où ? Elle est sur la table."], r: ["prn.things"] },
           { q: "¿Habla usted español?", a: ["Vous parlez espagnol ?"], r: ["prn.tuvous"] },
-          { q: "Vamos al cine.", a: ["On va au cinéma.", "Nous allons au cinéma.", "Allons au cinéma !"], r: ["prn.always", "prn.on"] },
+          { q: "Vamos al cine.", a: ["On va au cinéma.", "Nous allons au cinéma.", "Allons au cinéma !", "On va au ciné.", "Nous allons au ciné."], r: ["prn.always", "prn.on"] },
           { q: "Mis hermanas trabajan. Están en la oficina.", a: ["Mes sœurs travaillent. Elles sont au bureau."], r: ["prn.ils"] },
           { q: "Es tarde.", a: ["Il est tard."], r: ["prn.always"] },
           { q: "¿Tienes hijos?", a: ["Tu as des enfants ?"], r: ["prn.tuvous"] },

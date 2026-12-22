@@ -124,6 +124,37 @@ function cxfEndingSlip(a, b) {
   return i >= 2 && end.test(a.slice(i)) && end.test(b.slice(i));
 }
 
+// ── A NUMBER TYPED IN DIGITS ──────────────────
+// «J'ai 10 euros», «Il part à 18h30»: refused where the answer has it in
+// words — and told so, with the words (an answer that accepts digits — le 5
+// juin — never gets here). "" when the answer holds no number in words.
+const CXF_NUM = { "zéro": 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, cents: 100, mille: 1000 };
+const CXF_NUM_RUN = (() => {
+  const n = `(?:${Object.keys(CXF_NUM).sort((a, b) => b.length - a.length).join("|")})`, num = `${n}(?:[- ](?:et[- ])?${n})*`;
+  // (a time whole: quatre heures et demie · trois heures moins le quart)
+  return new RegExp(`(?<![\\p{L}'])(?:(?:${num}) heures?|midi|minuit)(?: et (?:demie?|quart)| moins (?:le quart|${num})| ${num})?(?!\\p{L})|(?<![\\p{L}'])(?:premi(?:er|ère)|\\p{L}+ième|${num})(?!\\p{L})`, "giu");
+})();
+function cxfNumValue(w) {
+  let sum = 0;
+  for (const x of w.toLowerCase().split(/[- ]+/)) {
+    if (x === "et") continue;
+    const v = x === "midi" ? 12 : x === "minuit" ? 0 : /^premi/.test(x) ? 1 : CXF_NUM[x];
+    if (v === undefined) break;
+    sum = v === 1000 ? (sum || 1) * 1000 : v === 100 ? (sum || 1) * 100 : v === 20 && sum % 100 === 4 ? sum + 76 : sum + v;
+  }
+  return sum;
+}
+function cxfDigits(typed, right) {
+  const norm = s => String(s || "").normalize("NFC").replace(CXF_APOS, "'");
+  const digits = (norm(typed).match(/\d+/g) || []).map(Number);
+  if (!digits.length || /\d/.test(norm(right))) return "";
+  const plain = s => cxfLoose(s).toLowerCase(), T = ` ${plain(typed)} `;
+  // (the numbers of the answer that aren't in your line; un / une may be the plain article: only for a 1)
+  const runs = (norm(right).match(CXF_NUM_RUN) || []).filter(w => !T.includes(` ${plain(w)} `) && (!/^une?$/i.test(w) || digits.includes(1)));
+  const it = runs.find(w => digits.includes(cxfNumValue(w))) || runs[0];
+  return it ? `El número va con letras: **${it.toLowerCase()}**.` : "";
+}
+
 // ── WHAT IS SAID: SPANISH NEVER IS ────────────
 // Spanish words that never stand in a French sentence (the prompts and
 // labels are Spanish): a part made of them isn't said. (Words both
@@ -305,6 +336,37 @@ function cxfGenQ(x, t, p) {
   if (t === "ip") return `(${p}) ___ ! (${x.inf})`;
   const lab = CXF_GEN_LABEL[p] || p;
   return t === "sj" ? `que ${p === "je" ? "je · j'" : lab} ___ (${x.inf})` : t === "ge" ? `en ___ (${x.inf})` : `${lab} ___ (${x.inf})`;
+}
+// A verb lesson's own sentence → the verb log (the German engine does the same
+// in cxRecordAnswer): each form it checks (item.vf) is right when the sentence
+// is, or when the form is in it whatever else went wrong; a miss logs what I
+// wrote in its place. French needs its own: j'ai, n'est and s'est are two words
+// each, and ne … pas or an adverb may stand inside the form (n'est pas venue).
+const CXF_AUX = new Set(["ai", "as", "a", "avons", "avez", "ont", "suis", "es", "est", "sommes", "etes", "sont"]);
+const CXF_INSIDE = new Set(["ne", "n'", "pas", "jamais", "plus", "rien", "encore", "deja", "bien", "mal", "beaucoup", "trop", "toujours", "souvent"]);
+function cxfNoteVerbs(item, ok, given = "") {
+  if (typeof learnNoteVerb !== "function" || typeof vxVerb !== "function" || typeof vxForm !== "function") return;
+  const key = w => cxfToks(w).join(" ");
+  const W = String(given || "").replace(CXF_APOS, "'").replace(/[.,!?;:«»()…–—"]/g, " ").replace(/'/g, "' ").split(/\s+/).filter(w => key(w) && !CXF_INSIDE.has(key(w)));
+  const T = W.map(key), split = a => String(a).replace(CXF_APOS, "'").replace(/'/g, "' ").split(/\s+/).map(key).filter(Boolean);
+  (item.vf || []).forEach(([inf, t, p]) => {
+    const x = vxVerb(inf), f = x && vxForm(x, t, p);
+    if (!f) return;
+    const tense = (typeof VX_KIND_TENSE !== "undefined" && VX_KIND_TENSE[t]) || t;
+    if (typeof VX_TENSE_LABEL !== "undefined" && !VX_TENSE_LABEL[tense]) return;
+    const has = a => { let i = 0; return split(a).every(w => { while (i < T.length && T[i] !== w) i++; return i++ < T.length; }); };
+    const right = !!ok || (T.length > 0 && (f.acc || [f.ans]).some(has));
+    let wrote = String(given || "");
+    if (!right && T.length) {
+      const want = split(f.ans), aux = T.findIndex(w => CXF_AUX.has(w));
+      let k = 0;
+      T.forEach((w, i) => { if (cxLev(w, want[0]) < cxLev(T[k], want[0])) k = i; });
+      // a compound form: from its auxiliary (and the pronoun before it: me suis levé)
+      if (want.length > 1 && aux >= 0) k = Math.max(0, aux - Math.max(0, want.length - 2));
+      if (want.length > 1 ? aux >= 0 : cxLev(T[k], want[0]) <= 2) wrote = W.slice(k, k + want.length).join(" ").replace(/' /g, "'");
+    }
+    learnNoteVerb(x.F, tense, p, right, wrote, f.ans);
+  });
 }
 // The form, and the same with its pronoun (j'aime, tu aimes) — both right.
 function cxfGenForm(x, t, p) {
@@ -611,11 +673,11 @@ const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Compr
 const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, extraAccent: cxfExtraAccent, choice: cxfChoice,
-  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision,
+  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, digits: cxfDigits,
   orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
-  genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem,
+  genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem, noteVerbs: cxfNoteVerbs,
   namePersons: ["je", "tu", "nous", "vous"], verbTenses: ["pr", "pc", "im", "fu", "co"],
   genderName: { le: "masculino", la: "femenino" },
   t: cxfT, es: CXF_ES, exam: CXF_EXAM,

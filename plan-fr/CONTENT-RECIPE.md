@@ -46,6 +46,13 @@ lessons and *what* each must teach; this file says *how*.
   added, *copain / ami*, *dur / difficile*, *du café / un café*, *Combien ça
   fait ?*. And a wrong option of a choice must be impossible French, not just
   another meaning (*J'ai une chance*).
+  And from the second reading of Stage 1A: *est-ce que* with **vous** too when
+  the drill takes *tu* or *vous*; the time phrase first **inside** an «X ? …»
+  answer (*Le marché ? Le samedi, j'y vais*); a small natural word added to a
+  short answer (*bien, souvent, déjà, encore, jamais*); in a «Corrige» set,
+  every other way to mend the sentence. The reverse too: a question asked with
+  *tu* (*Tu me comprends ?*) is answered with *te*, never *vous*, and *¿Me
+  oyes?* is *tu* — don't accept what the prompt rules out.
 - **Mexican Spanish:** *¿Cómo está el clima?*, not *¿Qué tiempo hace?*.
 - **Prompts said aloud** must be sentences a French speaker would say (a
   transform's prompt is French too: «J'espère être en retard» is right
@@ -53,12 +60,28 @@ lessons and *what* each must teach; this file says *how*.
   error») go in a set marked `fix: true`.
 - **Diagnosis:** `diag` detectors for the lesson's typical Spanish-speaker
   mistakes; add each to the validator's French "typical mistakes" list.
+  **The message must be true of every sentence the detector can fire on**, not
+  only the one you had in mind: a `pos` message that speaks of the participle
+  is false in a sentence without one; a `grow` detector needs `tok` (the words
+  it may speak about) or it corrects *heures* as if it were a participle; a
+  `seq` one stays quiet when the right answer holds the same words. Something
+  true of one sentence only goes on that item (`diag` on the item).
+- **Every rule can come back many ways.** Review picks its question by the
+  rule's stage: 1–2 pick / type / build, 3–4 type / build / produce, 5 and up
+  build / produce. Tag `r:` with **every** rule a sentence really exercises
+  (not only the lesson's main one), so each rule has 2 or more questions at
+  each step — `fr.t-unit` asks for 2 to build or say.
 - **Glosses:** every answered sentence's Spanish in `js/course/fr/es.js`
   (`node tools/course/en.mjs --lang fr` lists the missing ones).
 - **Writing prompt(s)** in `js/course/fr/writing.js` when the lesson has a
   natural one (Spanish instruction, French model, the level's word count).
 - **Verb lessons:** drills only (their sheets live in the verb track); rules
   are the sheets' points (`gs:pc3.r2`); a miss names that sheet's rule.
+  Their rules don't live in the course's review but in the verb track, so a
+  sentence counts only through `vf: [["aller", "pc", "je"]]` (the infinitive as
+  the engine has it, tense, person: *on* is `il`): it feeds the verb log and the
+  weak verbs. **Put `vf` on every written sentence that shows its verb**, the
+  «Corrige», transform and translate sets too (`fr.t-unit`: 70 % at least).
 - **Inventory:** every exercise of the lesson gets a status — built ·
   generated · skipped (reason) · planned (a later session that builds it).
 
@@ -73,6 +96,14 @@ lessons and *what* each must teach; this file says *how*.
   each on a third of the new lessons): wrong forms, unnatural sentences,
   rules that say something false, right answers not accepted, Spanish glosses
   that don't match. Fix everything they find; list the counts in §10.
+- **One more pass as a demanding French teacher**: «would anyone say this, here,
+  to this person?» (22 Dec 2026: the grammar was right, the situations weren't
+  always: *Vous êtes médecin ?* to one's doctor). Look above all for *le / la*
+  where French says *un / du / mon*, and check that a new deck card's example doesn't
+  just repeat the card's article. A hint about a sound must be true.
+- Glosses in Mexican Spanish (*departamento, camión, alberca, prender*).
+- Numbers typed in digits are explained by the engine (`cxfDigits`): no
+  detector to write in a lesson.
 
 ## 3. Place in the course
 
@@ -105,8 +136,12 @@ second sheet only where the rules can't fit four to a sheet.
 - `node tools/course/sim.mjs --app fr --on` and `--arrive --grow 1.3`: every
   rule Known by the date; the planner still lands. (The estimates are 1–2
   sheets, so `--grow` below 1 rounds back to them: the budget guard is the
-  real limit.) `--matrix` once at the end: compare with the audit's 39/54
+  real limit.) `--matrix` once at the end: compare with Session 5's 41/54
   (`PLAN-FR.md` §10) — no scenario that passed may fail.
+- `fr.sim-app-long` in `tools/check-all.mjs`: add the session's lessons to its
+  `--must` list (and days, if they aren't reached). The 45-day run ends at the
+  first Stage 1 lessons, so without this the new ones are never played day by
+  day in the real app.
 - `node tools/course-fr/t-edge-fr.mjs` — the keyboard, «Casi», ✕ and resume,
   HTML typed in, a damaged state, Grandma / Speak, another device, the day
   rolling over, a peek (in `check-all` as `fr.t-edge`).

@@ -767,7 +767,9 @@ function cxCheck(item, typed, sec) {
   // almost — one more try.
   const miss = cxMinus(A, T), extra = cxMinus(T, A);
   if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !(CX_FR ? CXF.grammarTok : CX_GRAMMAR_TOK).test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
-  let d = cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  // (French: 10 euros, 18h — a number is written in words here, whatever the lesson)
+  const dig = CX_FR ? CXF.digits(t, best) : "";
+  let d = dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
   // (French: je ai, de le, ne il… — the elision is the mistake, whatever the lesson)
   if (!d && CX_FR) { const el = CXF.elision(T, A); if (el) d = { rule: (item.r || [])[0] || null, msg: cxT("{0} is elided before a vowel: **{1}**.", el.w, el.el + "…"), hard: true }; }
   // Only the verb form is off (du wohnt for du wohnst): say so — the item's
@@ -861,7 +863,7 @@ function cxWhere(A, tok, orig = null) {
   if (i < 0) return "";
   if (i === A.length - 1) return cxT("at the very end");
   const W = orig && orig.length === A.length ? orig : A;
-  return cxT("right before «{0}»", `${W.slice(i + 1, i + 3).join(" ")}${A.length > i + 3 ? " …" : ""}`);
+  return cxT("right before «{0}»", `${W.slice(i + 1, i + 3).join(" ").replace(/['’] /g, "'")}${A.length > i + 3 ? " …" : ""}`);
 }
 // A noun's article, from the word decks (das Café) — null if unknown.
 const CX_GENDER_NAME = { der: "masculine", die: "feminine", das: "neuter" };
@@ -893,7 +895,7 @@ function cxMovedWord(T, A, orig = null) {
     for (let j = 0; j < A.length; j++) {
       if (A[j] !== T[i] || !same(t2, A.filter((_, k) => k !== j))) continue;
       const word = W[j];
-      const where = j === A.length - 1 ? cxT("at the very end") : j === 0 ? cxT("first") : cxT("right before «{0}»", `${W.slice(j + 1, j + 3).join(" ")}${A.length > j + 3 ? " …" : ""}`);
+      const where = j === A.length - 1 ? cxT("at the very end") : j === 0 ? cxT("first") : cxT("right before «{0}»", `${W.slice(j + 1, j + 3).join(" ").replace(/['’] /g, "'")}${A.length > j + 3 ? " …" : ""}`);
       return cxT("«{0}» goes {1}", word, where);
     }
   }
@@ -925,7 +927,7 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "") {
       }
     } else if (d.t === "seq") {
       const [a, b] = d.seq.map(cxRx);
-      for (let i = 0; i + 1 < T.length; i++) if (a.test(T[i]) && b.test(T[i + 1])) { o = { typed: T[i] + " " + T[i + 1] }; break; }
+      for (let i = 0; i + 1 < T.length; i++) if (a.test(T[i]) && b.test(T[i + 1]) && !A.some((x, k) => a.test(x) && k + 1 < A.length && b.test(A[k + 1]))) { o = { typed: T[i] + " " + T[i + 1] }; break; }
     } else if (d.t === "pos") {
       const re = cxRx(d.tok);
       if (cxBagEq(T, A) && T.some(x => re.test(x)) && T.findIndex(x => re.test(x)) !== A.findIndex(x => re.test(x))) o = { where: cxWhere(A, d.tok, orig) };
@@ -957,9 +959,10 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "") {
       else if (T.some(x => re.test(x)) && !A.some(x => re.test(x)) && cxMinus(T, A).filter(x => !re.test(x)).length <= 1) o = {};
     } else if (d.t === "grow") {
       // grow { add }: the right word is the one you wrote plus an ending
-      // (des Auto → des Autos · des Mann → des Mannes) — add: a regex of endings.
+      // (des Auto → des Autos · des Mann → des Mannes) — add: a regex of endings;
+      // tok (optional): the right words it may speak about (a participle, not «heures»).
       const more = cxMinus(T, A), lost = cxMinus(A, T);
-      for (const x of more) { const at = lost.find(y => y.startsWith(x) && y.length > x.length && cxRx(d.add).test(y.slice(x.length))); if (at) { o = { typed: x, right: spell(at) }; break; } }
+      for (const x of more) { const at = lost.find(y => y.startsWith(x) && y.length > x.length && cxRx(d.add).test(y.slice(x.length)) && (!d.tok || cxRx(d.tok).test(y))); if (at) { o = { typed: x, right: spell(at) }; break; } }
     }
     // order: the right words in another order — the lesson says which order
     // it teaches (the verb last in a side sentence) instead of the bare
@@ -1757,6 +1760,7 @@ function cxPartLive(p) {
 }
 // What a part asks, in order (course-ui.js runs it; sim.mjs answers it).
 const CX_CONTRAST_MIX = 6;    // mixed items a contrast day adds
+const CX_CONTRAST_VERB = 2;   // … of them from the verb lessons done (French only)
 // The sections mixed practice draws on: the lessons done — and the verb
 // lessons done whose book exercises have their drills here (their sheets
 // live in the verb track; these are the book's Übungen for them).
@@ -1788,6 +1792,13 @@ function cxPartList(p) {
     // Contrast: the day's reviews, then items from every section done, mixed.
     const mix = [];
     cxMixSections().forEach(s => mix.push(...cxDrillPlan(s.id, 4).filter(e => !["write", "open"].includes(cxItemKind(cxSet(e.set), e.item)))));
+    // (French: a verb lesson has no drill day of its own, so two of these are
+    // its sentences — passé composé, présent… — the ones asked least first)
+    if (CX_FR) {
+      const isV = e => cxIsVerb(cxSection(cxSet(e.set).sec)), asked = e => ((S.course.ds || {})[e.set] || [0, 0])[1] || 0;
+      const verb = shuffle(mix.filter(isV)).sort((a, b) => asked(a) - asked(b)).slice(0, CX_CONTRAST_VERB);
+      return [...reviews(), ...shuffle([...verb, ...shuffle(mix.filter(e => !isV(e))).slice(0, CX_CONTRAST_MIX - verb.length)])];
+    }
     return [...reviews(), ...shuffle(mix).slice(0, CX_CONTRAST_MIX)];
   }
   if (p.part === "write") return []; // the journal (course-ui.js cxJournalOpen)
@@ -1980,7 +1991,9 @@ function cxRecordAnswer(e, ok, res, opts = {}) {
   // A missing umlaut is never a mistake here either (see cxUmlautChoice):
   // fahrt for fährt counts right — unless the 1 / 2 choice was asked and I
   // picked the other form (res.umlaut: the form I picked).
-  if (item.vf && !item.inf && typeof learnNoteVerb === "function" && typeof vxVerb === "function") item.vf.forEach(([inf, t, p]) => {
+  // (French: its own, course-fr.js — j'ai is two words, ne … pas goes inside)
+  if (CX_FR) { if (item.vf && !item.inf) CXF.noteVerbs(item, ok, opts.given); }
+  else if (item.vf && !item.inf && typeof learnNoteVerb === "function" && typeof vxVerb === "function") item.vf.forEach(([inf, t, p]) => {
     const x = vxVerb(inf), f = x && typeof vxForm === "function" ? vxForm(x, t, p) : null;
     if (!f) return;
     const W = String(opts.given || "").replace(/[.,!?;:„“"«»()…–—]/g, " ").split(/\s+/).filter(Boolean), T = W.map(w => cxToks(w)[0] || "");

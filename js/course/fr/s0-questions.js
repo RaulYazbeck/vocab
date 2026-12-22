@@ -165,7 +165,7 @@ cxPack({
           { q: "Tu n'aimes pas le chocolat ? (¡claro que sí!)", a: ["Si, j'aime le chocolat.", "Si, j'aime bien le chocolat.", "Si, j'adore le chocolat.", "Si, j'aime beaucoup le chocolat."], r: ["qst.si"] },
           { q: "Avez-vous des enfants ? (oui, deux)", a: ["Oui, j'ai deux enfants.", "Oui, nous avons deux enfants.", "Oui, on a deux enfants.", "Oui, j'en ai deux."], r: ["qst.inv"] },
           { q: "Est-ce que le musée est ouvert ? (non)", a: ["Non, il n'est pas ouvert.", "Non, le musée n'est pas ouvert.", "Non, il est fermé.", "Non, le musée est fermé."], r: ["qst.est"] },
-          { q: "Vous n'êtes pas français ? (¡claro que sí!)", a: ["Si, je suis français.", "Si, je suis française.", "Si, nous sommes français."], r: ["qst.si"] },
+          { q: "Vous n'êtes pas français ? (¡claro que sí!)", a: ["Si, je suis français.", "Si, je suis française.", "Si, nous sommes français.", "Si, nous sommes françaises.", "Si, on est français.", "Si, on est françaises."], r: ["qst.si"] },
           { q: "Paul habite-t-il à Lyon ? (oui)", a: ["Oui, il habite à Lyon.", "Oui, Paul habite à Lyon."], r: ["qst.t", "qst.noun"] },
           { q: "Tu viens ce soir ? (oui)", a: ["Oui, je viens.", "Oui, je viens ce soir."], r: ["qst.int"] },
           { q: "Marie a-t-elle une voiture ? (non)", a: ["Non, elle n'a pas de voiture.", "Non, Marie n'a pas de voiture."], r: ["qst.t", "qst.noun"] },
