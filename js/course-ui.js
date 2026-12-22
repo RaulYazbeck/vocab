@@ -98,7 +98,7 @@ function cxRender() {
   if (k === "pick" || k === "respond") {
     const opts = item.o || set.o || [];
     if (!cur.order) cur.order = k === "pick" && !item.o ? opts.map((_, i) => i) : shuffle(opts.map((_, i) => i));
-    body = `<div class="gs-qtext">${cxQHtml(item)}</div><div class="gs-opts">${cur.order.map((oi, j) => `<button class="g-opt gs-opt" data-o="${oi}"><span class="g-key">${j + 1}</span><span class="g-opt-text">${escapeHtml(opts[oi])}</span></button>`).join("")}</div>`;
+    body = `<div class="gs-qtext">${cxQHtml(item)}</div>${item.ear ? cxEarHtml(cur, item, set) : ""}<div class="gs-opts">${cur.order.map((oi, j) => `<button class="g-opt gs-opt" data-o="${oi}"><span class="g-key">${j + 1}</span><span class="g-opt-text">${escapeHtml(opts[oi])}</span></button>`).join("")}</div>`;
   } else if (k === "write" || k === "open") {
     body = `<div class="gs-qtext">${gsMd(item.q)}</div><textarea class="german-input cx-text" id="cx-text" rows="3" placeholder="${cxT("Schreib hier…")}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="${CX_LANG}"></textarea>`;
   } else if (k === "order") {
@@ -138,6 +138,26 @@ function cxRender() {
     <div class="gs-step fwd" id="cx-step"><div class="gs-quiz">${pos}${how}${body}<div class="gs-qfb" id="cx-fb" aria-live="polite"></div>
       <div class="gs-qact" id="cx-act">${check ? `<button class="g-big-btn" id="cx-check" onclick="cxCheckCur()">${actLabel}</button>` : ""}${cur.mode === "tiles" || cur.mode === "place" ? `<button class="tc-link cx-typeit" onclick="cxTypeInstead()">⌨️ ${cxT("type it instead")}</button>` : ""}</div></div></div></div>`;
   cxBind();
+  if (k === "pick" && item.ear && !cur.eared) { cur.eared = true; setTimeout(() => { if (_cx === r && !r.answered && r.list[r.i] === cur) cxEarPlay(); }, 250); }
+}
+// 🎧 A pick item marked ear: the word is heard first, its spelling chosen by
+// ear. It plays once when the question comes, then on the button; without
+// sound (muted, in a meeting) its meaning says which word it is.
+function cxEarHtml(cur, item, set) {
+  const en = cxItemEn(item, set);
+  return `<div class="cx-ear"><button type="button" class="g-sec-btn cx-ear-play" onclick="cxEarPlay()">🔊 ${cxT("Listen")}</button>${!en ? "" : cur.earHint
+    ? `<span class="cx-ear-en">${cxT("It means: {0}", escapeHtml(en))}</span>` : `<button type="button" class="tc-link" onclick="cxEarHint()">${cxT("Can't listen now? See what it means")}</button>`}</div>`;
+}
+function cxEarPlay() {
+  const r = _cx, cur = r && r.list[r.i];
+  if (cur && !r.done && cur.item.ear && typeof speak === "function") speak(cxSayText(cur.item, cxSet(cur.set)));
+}
+function cxEarHint() {
+  const r = _cx, cur = r && r.list[r.i];
+  if (!cur || r.answered || !cur.item.ear) return;
+  cur.earHint = true;
+  const box = document.querySelector("#cx-run .cx-ear");
+  if (box) box.outerHTML = cxEarHtml(cur, cur.item, cxSet(cur.set));
 }
 // The first sentence of a rule's text (it states the rule on its own).
 function cxFirstSentence(t) {
@@ -933,7 +953,7 @@ function renderJournal() {
     <div class="cx-seg">${["A1", "A2", "B1"].map(l => `<button class="${l === lv ? "on" : ""}" onclick="cxJournalChoose('lv','${l}')"><b>${l}</b><small>${cxT("{0}+ words", cxJournalMin({ lv: l }))}</small></button>`).join("")}</div>
     <div class="cx-themes">${theme("", "🎲", cxT("Surprise me"))}${CX.themes.map(t => theme(t.id, t.ico, t.name)).join("")}</div>
     ${p ? `<div class="cx-jnext"><b>${escapeHtml(p.de)}</b>${escapeHtml(p.t)}</div>
-    <button class="g-big-btn cx-jgo" onclick="cxJournalStart()">✍️ ${cxT("Write")}</button>` : CX_FR && !CX.journal.length ? `<div class="set-note">⏳ ${cxT("The writing topics come with a later update.")}</div>` : ""}
+    <button class="g-big-btn cx-jgo" onclick="cxJournalStart()">✍️ ${cxT("Write")}</button>` : ""}
     <div class="gr-h cx-jh"><span>${cxT("My texts")}${open ? cxT(" · {0} to correct", open) : ""}</span>${list.length ? `<button class="tc-link" onclick="cxJournalCopy()">📋 ${cxT("Copy for Claude")}</button>` : ""}</div>
     ${list.length ? `<div class="cx-jlist">${list.map(e => `<details name="cxj" class="cx-jentry ${e.c ? "done" : ""}"><summary><span class="cx-jd">${escapeHtml(cxShortDate(e.d))}</span><span class="cx-jt">${escapeHtml(cxJournalTitle(e))}<small>${cxT("{0} words", e.w)} · ${cxT(e.c ? "corrected ✓" : "to correct")}</small></span></summary>
         <div class="cx-jbody">${escapeHtml(e.t)}</div>

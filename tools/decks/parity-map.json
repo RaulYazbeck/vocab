@@ -3401,6 +3401,15 @@
   },
   "a2_adjetivos_cosas": {
    "laid": "the standard word for «feo» («moche» is the familiar one)"
+  },
+  "a1_adjetivos": {
+   "trop": "«trop de»: the quantity lesson (s0.partitif) asks it from the first weeks"
+  },
+  "a2_paises": {
+   "les États-Unis": "the plural country (aux États-Unis) of s0.place",
+   "l'Italie": "en + a country with a vowel, in s0.place",
+   "l'Allemagne": "a neighbour of France, en + vowel, in s0.place",
+   "l'Angleterre": "a neighbour of France, en + vowel, in s0.place"
   }
  }
 }

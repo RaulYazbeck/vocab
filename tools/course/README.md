@@ -291,6 +291,12 @@ of the book: `tools/course-fr/inventory.json` (our own exercises, in the
 blueprint's shape, themes t1–t20) and `tools/course-fr/parity.json` (every
 German lesson → its French ids, or dropped with its reason).
 
+French packs only (Session 4): a pick item with `ear: true` is a 🎧 item — its right
+answer is said when the card opens and on 🔊 Escuchar, its Spanish one tap away for who
+can't listen (`cxEarHtml`, course-ui.js); its `q` names the two spellings, its first option
+is the one said. The words a text of ✍️ Escritura asks: `CXF.journalMin` (A1 40 · A2 80 ·
+B1 160), or the prompt's own `min`. Sheet tables wrap on a narrow phone (`gs-table fit`).
+
 Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes:
 
     node validate.mjs --lang fr       # tools/course-fr/validate-fr.mjs: files and order, skeleton, inventory,

@@ -128,7 +128,7 @@ function cxfEndingSlip(a, b) {
 // Spanish words that never stand in a French sentence (the prompts and
 // labels are Spanish): a part made of them isn't said. (Words both
 // languages have — la, de, que, en, un, tu, son, es, y, a, su — aren't listed.)
-const CXF_ES_WORDS = new Set(("el los las una unos unas yo él ella ellos ellas nosotros nosotras usted ustedes mis tus sus nuestro nuestra con para por pero porque cuando donde dónde cómo qué quién quiénes cuál cuáles este esta esto estos estas ese esa eso aquí allí muy más también hay está están estoy estás eres soy somos tiene tienes tengo tenemos quiero quieres puedo puedes hoy ayer mañana nunca siempre nada algo alguien nadie ya sin oración pregunta respuesta palabra palabras verbo sujeto negación negativa negativo forma frase escribe responde ejemplo correcto incorrecto no sí dice dijo hace hacer ser estar ir tener amigo amiga casa agua pan café trabajo coche carro hermano hermana mamá papá madre padre hijo hija dinero tiempo comer beber vivo vive vives vivimos trabajo trabaja trabajas como come comes bebo bebe necesito necesita gusta gustan prohibido fumar tomar tomo tomas toma carne leche huevos queso cerveza ventana acaba acabo acabas acabamos irse vengo vienes viene venimos gente general suena suenan igual iguales pasiva activa mismo misma mismos sonido pronuncia pronuncian futuro pasado presente condicional subjuntivo imperativo personas persona antes después " +
+const CXF_ES_WORDS = new Set(("el los las una unos unas yo él ella ellos ellas nosotros nosotras usted ustedes tus sus nuestro nuestra con para por pero porque cuando donde dónde cómo qué quién quiénes cuál cuáles este esta esto estos estas ese esa eso aquí allí muy más también hay está están estoy estás eres soy somos tiene tienes tengo tenemos quiero quieres puedo puedes hoy ayer mañana nunca siempre nada algo alguien nadie ya sin oración pregunta respuesta palabra palabras verbo sujeto negación negativa negativo forma frase escribe responde ejemplo correcto incorrecto no sí dice dijo hace hacer ser estar ir tener amigo amiga casa agua pan trabajo coche carro hermano hermana mamá papá madre padre hijo hija dinero tiempo comer beber vivo vive vives vivimos trabajo trabaja trabajas como come comes bebo bebe necesito necesita gusta gustan prohibido fumar tomar tomo tomas toma carne leche huevos queso cerveza ventana acaba acabo acabas acabamos irse vengo vienes viene venimos gente general suena suenan igual iguales pasiva activa mismo misma mismos sonido pronuncia pronuncian futuro pasado presente condicional subjuntivo imperativo personas persona antes después " +
   "the your his their its it is are what which who you he she we of to with and or this that").split(" "));
 // (Spanish letters French never writes — á í ó ú ñ ¿ ¡ — give it away at once)
 function cxfForeign(s) { const t = String(s || "").toLowerCase(); return /[áíóúñ¿¡]/.test(t) || t.split(/[^\p{L}]+/u).some(w => CXF_ES_WORDS.has(w)); }
@@ -436,7 +436,7 @@ const CXF_ES = {
   "{0}+ words": "{0}+ palabras",
   "another text today": "otro texto hoy",
   "text {0} of {1} this week": "texto {0} de {1} esta semana",
-  "corrected in your Hub": "corregido en tu Hub",
+  "corrected in your Hub": "lo corrige Claude",
   "Type:": "Tipo:",
   "↻ another topic": "↻ otro tema",
   "{0} words ✓": "{0} palabras ✓",
@@ -454,7 +454,10 @@ const CXF_ES = {
   "tomorrow": "mañana",
   "Surprise me": "Sorpréndeme",
   "Write": "Escribir",
-  "The writing topics come with a later update.": "Los temas de escritura llegan con una próxima actualización.",
+  // a word to hear before choosing its spelling (🎧, cxEarHtml)
+  "Listen": "Escuchar",
+  "Can't listen now? See what it means": "¿No puedes escuchar? Ver qué significa",
+  "It means: {0}": "Significa: {0}",
   "My texts": "Mis textos",
   " · {0} to correct": " · {0} por corregir",
   "Copy for Claude": "Copiar para Claude",
@@ -616,6 +619,8 @@ const CXF = {
   namePersons: ["je", "tu", "nous", "vous"], verbTenses: ["pr", "pc", "im", "fu", "co"],
   genderName: { le: "masculino", la: "femenino" },
   t: cxfT, es: CXF_ES, exam: CXF_EXAM,
+  // words a text of the journal asks, by level (DELF B1's essay: 160 and more)
+  journalMin: { A1: 40, A2: 80, B1: 160 },
   // the prompt of a translation: from Spanish
   fromFlag: "🇲🇽", answerNo: /^non\b/i, answerNoPh: "Non, …",
 };

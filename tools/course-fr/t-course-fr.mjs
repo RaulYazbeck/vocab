@@ -4,15 +4,18 @@
 //   • progress intact: the French test profile loads with every word record,
 //     verb sheet and tense exactly as saved; the course adds nothing until a
 //     lesson is learned (its rules live under their own key, cx_…)
-//   • Today: the pilot (ne … pas · pas de) — the test-out (missed) → the
+//   • Today: the first lesson of Stage 0 — the test-out (missed) → the
 //     sheet → its drill; a miss names its rule in Spanish (title, why, the
 //     sheet a tap away) and comes back once at the end; the lesson done, its
 //     rules in review; the count never changes; the next day they come back
 //   • the reports: the usage log's course line, the learning log's course
 //     misses; S.course and S.writing saved under gv5_fr and in a backup
 //   • the screens in Spanish, on a phone and a desktop with nothing cut off:
-//     📖 Curso, a lesson, the sheet, every drill set of the pilot right and
-//     wrong, 📚 Por tema and its theme, ✍️ (coming), no exam row
+//     📖 Curso, a lesson, the sheet, every built drill set right and wrong,
+//     📚 Por tema and its theme, no exam row
+//   • ✍️ Escritura: the levels, themes and prompts, a text written and saved,
+//     a writing day in Today; the 🎧 items; every sheet at 360 px; the
+//     checkpoint
 import { openApp } from "../verb-track/browser.mjs";
 
 let fails = 0;
@@ -26,7 +29,7 @@ const HELP = () => {
   if (typeof cxJournalSave === "function") { const d = addDays(studyToday(), -1); S.writing = { [d.slice(0, 4)]: [{ id: "t0", d, p: "w.me", t: "Je m'appelle Test et j'habite à Mexico.", w: 8 }] }; }
   window.__log = [], window.__fails = [];
   window.ok = (c, m) => { (c ? __log : __fails).push((c ? "✓ " : "✗ ") + m); };
-  // a wrong French answer: the typical slips of the pilot
+  // a wrong French answer: the typical slips of ne … pas
   window.cxWrong = a => {
     let w = a;
     if (/\bpas de\b/.test(w)) w = w.replace(/\bpas de\b/, "pas un");
@@ -67,7 +70,7 @@ const HELP = () => {
   window.wordsSnap = () => JSON.stringify(Object.keys(S.words).filter(k => !/^cx_/.test(k)).sort().map(k => [k, S.words[k].st, S.words[k].dueAt, S.words[k].correct, S.words[k].wrong]));
 };
 
-// ── 1 · progress intact, Today with the pilot ──
+// ── 1 · progress intact, Today with the first lesson ──
 {
   const { browser, page, errors } = await openApp({ app: "fr", course: true });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem(APP_CONFIG.storageKey)));
@@ -88,11 +91,11 @@ const HELP = () => {
     const L = cxClockLesson(), sh0 = L.sheets[0];
     renderHome();
     const line0 = ((document.querySelector(".cx-today") || {}).innerText || "").replace(/\s+/g, " ");
-    ok(line0.length > 0 && !ENGLISH.test(line0) && /ne … pas|lecci/i.test(line0), `Today's grammar line, in Spanish («${line0}»)`);
+    ok(line0.length > 0 && !ENGLISH.test(line0) && (/lecci/i.test(line0) || line0.includes(L.title)), `Today's grammar line, in Spanish («${line0}»)`);
     const jl = (renderJourney(), document.getElementById("main-screen").innerText);
     ok(/Curso|lecci/i.test(jl) && !/\bCourse\b/.test(jl), `the Journey: its course line in Spanish («${(jl.match(/.*(Curso|lecci).*/i) || [""])[0].slice(0, 90)}»)`);
     backToMenu();
-    ok(L.id === "s0.neg" && sh0 === "cxf.neg1", `the clock gives the pilot first (${L.id} · ${sh0})`);
+    ok(L === CX.sections.filter(s => s.built && s.sheets.length)[0] && L.stage === 0, `the clock gives the course's first lesson (${L.id} · ${sh0})`);
     startPathSession("long", { noBonus: true });
     const s = pathSession, cnt = () => (document.getElementById("p-count") || {}).textContent;
     const cx = s.items.filter(x => x.t === "cx");
@@ -110,7 +113,7 @@ const HELP = () => {
           const steps = [];
           while (_gs.step < _gs.steps.length) { steps.push(document.getElementById("main-screen").innerText); gsGo(1); }
           const shText = steps.join("\n");
-          ok(/ne … pas|ne\b.*\bpas\b/.test(shText) && /verbo/.test(shText), "the sheet speaks Spanish about French (verbo, ne … pas)");
+          ok(shText.includes(cxSheet(sh0).title) && /español|francés/i.test(shText), "the sheet speaks Spanish about French");
           ok(!ENGLISH.test(shText), `the sheet's steps: no English (${(shText.match(ENGLISH) || [""])[0]})`);
           ok(!/\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b/.test(shText), "the sheet's steps: no English dates");
           while (!_gs.quiz.done) { tick(); gsAnswerCur(true); gsQuizNext(); }
@@ -175,7 +178,7 @@ const HELP = () => {
     saveState(); saveLocalOnly();
     const st = JSON.parse(localStorage.getItem("gv5_fr"));
     ok(st.course && st.course.sec && st.course.sec[L.id] && st.writing && Object.keys(st.writing).length > 0, "S.course and S.writing are saved under gv5_fr");
-    ok(Object.keys(st.words).some(k => /^cx_neg\./.test(k)), "the pilot's rules are saved as review items (cx_neg.…)");
+    ok(L.rules.every(k => st.words["cx_" + k]), `the lesson's rules are saved as review items (cx_${L.rules[0]} …)`);
     ok(!localStorage.getItem("gv5") || !(JSON.parse(localStorage.getItem("gv5")).course || { sec: {} }).sec[L.id], "nothing written to the German key");
     // ── the Today line, the Journey ──
     backToMenu(); renderHome();
@@ -194,13 +197,13 @@ const HELP = () => {
     ok(d.fix.length + d.due.length > 0 && parts3.some(p => p.part === "warm" || p.part === "review"), `the next day its rules come back (${parts3.map(p => p.part + ":" + (p.rules || []).length)})`);
     return { log: __log, fails: __fails };
   }, [saved, ENGLISH.source]);
-  say(r, "Today: progress intact, the pilot test-out → sheet → drill");
+  say(r, "Today: progress intact, the first lesson's test-out → sheet → drill");
   if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
   // a backup carries the course
   const bk = await page.evaluate(() => {
     saveLocalOnly();
     const fn = "buildBackup", b = buildBackup(), st = JSON.parse(b.data.gv5_fr || "{}");
-    return { fn, has: !!(st.course && st.course.sec && st.course.sec["s0.neg"] && st.writing && Object.keys(st.writing).length) };
+    return { fn, has: !!(st.course && st.course.sec && Object.keys(st.course.sec).length && st.writing && Object.keys(st.writing).length) };
   });
   say({ log: bk.has ? [`✓ a backup (${bk.fn}) carries S.course and S.writing`] : [], fails: bk.has ? [] : [`✗ a backup (${bk.fn}) carries S.course and S.writing`] }, "backup");
   await browser.close();
@@ -262,7 +265,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     renderCourseSection("s0.neg");
   });
   await noOverflow("lesson"); await spanish("lesson");
-  await page.evaluate(() => { renderCourseSection("s0.art"); });
+  await page.evaluate(() => { renderCourseSection("s1.order"); });
   await noOverflow("a coming lesson"); await spanish("a coming lesson");
   await page.evaluate(() => { renderCourseSheet("cxf.neg1"); });
   await noOverflow("the sheet");
@@ -274,7 +277,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     renderDrills();
   });
   await noOverflow("Drills"); await spanish("Drills");
-  // every drill set of the pilot through the runner, right then wrong
+  // every built drill set through the runner, right then wrong
   await page.evaluate(EN => {
     const ENGLISH = new RegExp(EN), seen = new Set(), english = [];
     CX.sections.filter(s => s.built).forEach(sec => sec.sets.forEach(id => {
@@ -295,7 +298,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
       ok(_cx.done, `${id}: runs to its result`);
       if (ENGLISH.test(end)) english.push(`${id} result: «${end.match(ENGLISH)[0]}»`);
     }));
-    ok(!english.length, `the pilot's drills in Spanish (${english.slice(0, 4).join(" · ")})`);
+    ok(!english.length, `every drill in Spanish (${english.slice(0, 4).join(" · ")})`);
     ok(["pick:typed", "type:typed", "transform:tiles", "answer:typed", "translate:typed", "write:typed"].every(k => seen.has(k)), `formats met: ${[...seen].sort()}`);
     renderCourseDrill(null, null, "weak"); ok(_cx.list.length > 0, `weak rules drill: ${_cx.list.length} items`);
     renderCourseDrill(null, null, "mixed"); ok(_cx.list.length > 0, `mixed drill: ${_cx.list.length} items`);
@@ -328,15 +331,90 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   await page.evaluate(() => {
     showScreen("writing");
     const t = document.getElementById("main-screen").innerText;
-    ok(t.trim().length > 0 && !/undefined|NaN/.test(t), `✍️ the writing screen opens (${t.replace(/\s+/g, " ").slice(0, 80)})`);
+    ok(/Escritura/.test(t) && /40\+ palabras/.test(t) && /80\+/.test(t) && /160\+/.test(t) && !/undefined|NaN/.test(t), `✍️ Escritura: the three levels and their words (${t.replace(/\s+/g, " ").slice(0, 80)})`);
+    ok(document.querySelectorAll(".cx-theme").length === CX.themes.length + 1 && CX.themes.every(x => t.includes(x.name)), `its ${CX.themes.length} themes, with 🎲`);
   });
+  await noOverflow("Escritura"); await spanish("Escritura");
+  await page.evaluate(() => {
+    cxJournalChoose("lv", "B1"); cxJournalChoose("th", "admin");
+    ok(/reclamaci|Compraste/i.test(document.querySelector(".cx-jnext").innerText), "B1 · Trámites: its own prompt");
+    cxJournalChoose("lv", "A1"); cxJournalChoose("th", ""); cxJournalStart();
+  });
+  await noOverflow("a text"); await spanish("a text");
+  await page.evaluate(() => {
+    const ta = document.getElementById("cx-jtext"), btn = document.getElementById("cx-jsave"), n0 = cxJournalList().length;
+    ok(btn.disabled && /0 \/ 40 palabras/.test(document.getElementById("cx-wc").textContent), `40 words asked, Save waits («${document.getElementById("cx-wc").textContent}»)`);
+    document.querySelector(".cx-starters button").click();
+    ok(ta.value.trim().length > 2, `a starter types itself («${ta.value}»)`);
+    ta.value = "J'habite à Lyon et j'aime le café. ".repeat(8); ta.dispatchEvent(new Event("input"));
+    ok(!btn.disabled && /✓/.test(document.getElementById("cx-wc").textContent), `enough words: Save opens («${document.getElementById("cx-wc").textContent}»)`);
+    btn.click();
+    ok(cxJournalList().length === n0 + 1 && /J'habite à Lyon/.test(buildLearningReport()), "saved as written, and in the learning log for Claude");
+  });
+  await spanish("a text saved");
+  // 🎧: the word is heard, its meaning helps who can't listen
+  await page.evaluate(() => {
+    const said = []; const sp = window.speak; window.speak = t => said.push(t); window.__said = said; window.__sp = sp;
+    renderCourseDrill("s0.sounds", "f1.3");
+  });
+  await page.waitForTimeout(500);
+  await page.evaluate(() => {
+    const cur = _cx.list[_cx.i], ear = document.querySelector("#cx-run .cx-ear");
+    ok(!!ear && __said.length === 1 && __said[0] === cur.item.a[0], `🎧 the word plays once by itself («${__said}»)`);
+    ear.querySelector(".cx-ear-play").click();
+    ok(__said.length === 2, "🔊 Escuchar plays it again");
+    ear.querySelector(".tc-link").click();
+    ok(document.querySelector("#cx-run .cx-ear").innerText.includes(cxItemEn(cur.item, cxSet(cur.set))), "who can't listen sees what it means");
+  });
+  await noOverflow("🎧"); await spanish("🎧");
+  await page.evaluate(() => { cxAnswerCur(true); ok(_cx.answered && _cx.list[_cx.i].ok, "🎧 answered"); cxClose(); window.speak = __sp; });
   const r = await page.evaluate(() => ({ log: __log, fails: __fails }));
   say(r, `screens · ${tag}`);
   if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
   await browser.close();
 }
 
-// ── 4 · the German app: nothing of the French course ──
+// ── 4 · every sheet at 360 px: its table fits, nothing cut off ──
+{
+  const { browser, page, errors } = await openApp({ app: "fr", course: true, width: 360, height: 740 });
+  await page.evaluate(HELP);
+  await page.evaluate(() => {
+    const W = document.documentElement.clientWidth, bad = []; let n = 0;
+    Object.keys(CX.sheets).forEach(id => {
+      renderCourseSheet(id); let k = 0;
+      const look = () => {
+        document.querySelectorAll("#main-screen *").forEach(e => { const b = e.getBoundingClientRect(); if (b.width && b.right > W + 1) bad.push(`${id}:${_gs.step} ${e.className || e.tagName}`); });
+        document.querySelectorAll("#main-screen table").forEach(t => { n++; const box = t.parentElement; if (box.scrollWidth > box.clientWidth + 1) bad.push(`${id}: table ${box.scrollWidth} > ${box.clientWidth}`); });
+      };
+      look(); while (_gs.step < _gs.steps.length && k++ < 12) { gsGo(1); look(); }
+      cxClose();
+    });
+    ok(!bad.length && n >= Object.keys(CX.sheets).length, `${Object.keys(CX.sheets).length} sheets at 360 px, ${n} tables fit (${[...new Set(bad)].slice(0, 6).join(" · ")})`);
+  });
+  // a writing day in Today, and the checkpoint once Stage 0 is done
+  await page.evaluate(() => {
+    S.writing = {};
+    ok(cxWriteDue(), "nothing written: a writing day");
+    startPathSession("long", { noBonus: true });
+    const w = pathSession.items.find(x => x.t === "cx" && x.part === "write");
+    ok(!!w, "a writing day has its ✍️ card in Today");
+    let g = 0; while (pathSession.cur && pathSession.cur !== w && g++ < 400) { if (pathSession.cur.t === "bonus") pathBonus(false); else pathNext(); }
+    const t = document.getElementById("main-screen").innerText;
+    ok(!!document.getElementById("cx-jtext") && /palabras/.test(t) && !/\b(words|Save|topic|Writing|Hub)\b/.test(t), `the ✍️ card, in Spanish («${t.replace(/\s+/g, " ").slice(0, 140)}»)`);
+    document.getElementById("cx-jtext").value = "Je suis mexicain et j'habite à Paris. ".repeat(8); cxJournalCount(); cxJournalSubmit();
+    ok(cxJournalList().length === 1, "written in Today: saved");
+    endPathSession(true);
+    CX.sections.filter(s => s.stage === 0 && s.id !== "s0.recap").forEach(s => { S.course.sec[s.id] = { st: 3, sh: 100, ok: Object.fromEntries(s.sheets.map(i => [i, 100])) }; (s.verb || []).forEach(v => { S.verb.sh[v] = 100; }); s.rules.forEach(r => { S.words["cx_" + r] = Object.assign(S.words["cx_" + r] || { correct: 0, wrong: 0 }, { st: 2, lrn: Date.now() - 864e5 * 3, dueAt: Date.now() + 864e5 * 5 }); }); });
+    const L = cxNextSections(1)[0];
+    ok(L && L.id === "s0.recap", `Stage 0 done: the checkpoint is next (${L && L.id})`);
+  });
+  const r = await page.evaluate(() => ({ log: __log, fails: __fails }));
+  say(r, "360 px · a writing day · the checkpoint");
+  if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
+  await browser.close();
+}
+
+// ── 5 · the German app: nothing of the French course ──
 {
   const { browser, page, errors } = await openApp({ course: true });
   const r = await page.evaluate(() => {

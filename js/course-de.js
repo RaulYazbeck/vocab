@@ -2351,6 +2351,7 @@ function cxLevel() {
 // level written so far (cxWriteDone) — a prompt's own min first.
 function cxJournalMin(p) {
   if (p && p.min) return p.min;
+  if (CX_FR) return CXF.journalMin[p && p.lv] || CXF.journalMin.A1;
   const r = p && CX_WRITE_RAMP[p.lv];
   if (!r) return (p && CX_JOURNAL_MIN[p.lv]) || 30;
   return Math.min(r[1], r[0] + 5 * Math.floor(cxWriteDone(p.lv) / r[2]));

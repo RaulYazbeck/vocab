@@ -30,20 +30,20 @@ cxDefine({
   sections: [
 
     // ── Stage 0 — A1 · Lo básico (each lesson opens with a test-out) ──
-    { id: "s0.sounds", ses: 4, stage: 0, level: "A1", prio: "S", n: 1, title: "Sonidos y ortografía", book: [["t1", "Letras mudas, nasales, e muda, liaison y acentos"]] },
-    { id: "s0.gender", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, title: "Género: le / la y las pistas", book: [["t1", "Le o la: las pistas"], ["t1", "Géneros distintos del español"]] },
-    { id: "s0.art", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, after: ["s0.gender"], title: "Artículos: le, la, l', les · un, une, des", book: [["t2", "Artículos definidos y elisión"], ["t2", "Artículos indefinidos: un, une, des"]] },
-    { id: "s0.partitif", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, after: ["s0.art"], title: "Partitivos: du, de la, de l', des", book: [["t2", "Partitivos: du, de la, de l', des"]] },
-    { id: "s0.plural", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, after: ["s0.gender"], title: "Plural y concordancia del adjetivo", book: [["t2", "Plural y concordancia"], ["t2", "Adjetivos antes y después del nombre"]] },
-    { id: "s0.pron", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, title: "Pronombres sujeto: tu / vous, on, il / elle para cosas", book: [["t3", "Pronombres sujeto, tu / vous y on"]] },
-    { id: "s0.cest", ses: 4, stage: 0, level: "A1", prio: "M", n: 1, after: ["s0.pron", "s0.art"], title: "C'est / il est · il y a", book: [["t3", "C'est, il est, il y a"]] },
-    { id: "s0.q", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, title: "Preguntas sí/no: entonación, est-ce que, inversión", book: [["t4", "Preguntas sí/no: tres formas"]] },
-    { id: "s0.wq", ses: 4, stage: 0, level: "A1", prio: "M", n: 1, after: ["s0.q"], title: "Palabras interrogativas", book: [["t4", "Qui, que, où, quand, comment, combien, pourquoi"]] },
+    { id: "s0.sounds", ses: 4, stage: 0, level: "A1", prio: "S", title: "Sonidos y ortografía", book: [["t1", "Letras mudas, nasales, e muda, liaison y acentos"]] },
+    { id: "s0.gender", ses: 4, stage: 0, level: "A1", prio: "M", title: "Género: le / la y las pistas", book: [["t1", "Le o la: las pistas"], ["t1", "Géneros distintos del español"]] },
+    { id: "s0.art", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.gender"], title: "Artículos: le, la, l', les · un, une, des", book: [["t2", "Artículos definidos y elisión"], ["t2", "Artículos indefinidos: un, une, des"]] },
+    { id: "s0.partitif", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.art"], title: "Partitivos: du, de la, de l', des", book: [["t2", "Partitivos: du, de la, de l', des"]] },
+    { id: "s0.plural", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.gender"], title: "Plural y concordancia del adjetivo", book: [["t2", "Plural y concordancia"], ["t2", "Adjetivos antes y después del nombre"]] },
+    { id: "s0.pron", ses: 4, stage: 0, level: "A1", prio: "M", title: "Pronombres sujeto: tu / vous, on, il / elle para cosas", book: [["t3", "Pronombres sujeto, tu / vous y on"]] },
+    { id: "s0.cest", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.pron", "s0.art"], title: "C'est / il est · il y a", book: [["t3", "C'est, il est, il y a"]] },
+    { id: "s0.q", ses: 4, stage: 0, level: "A1", prio: "M", title: "Preguntas sí/no: entonación, est-ce que, inversión", book: [["t4", "Preguntas sí/no: tres formas"]] },
+    { id: "s0.wq", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.q"], title: "Palabras interrogativas", book: [["t4", "Qui, que, où, quand, comment, combien, pourquoi"]] },
     // the Session 1 pilot
     { id: "s0.neg", ses: 1, stage: 0, level: "A1", prio: "M", n: 1, title: "ne … pas · pas de", book: [["t5", "ne … pas · pas de"]] },
-    { id: "s0.num", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, title: "Números, hora y fechas", book: [["t6", "Números: soixante-dix, quatre-vingts"], ["t6", "La hora y las fechas"]] },
-    { id: "s0.poss", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, after: ["s0.art"], title: "Posesivos y demostrativos", book: [["t3", "Posesivos: mon, ma, mes · son, sa, leur"], ["t3", "Demostrativos y de: le vélo de Paul"]] },
-    { id: "s0.place", ses: 4, stage: 0, level: "A1", prio: "M", n: 2, after: ["s0.art"], title: "Lugares: à, en, au, aux, chez", book: [["t7", "Ciudades y países: à, en, au, aux"], ["t7", "Contracciones au, du · chez"]] },
+    { id: "s0.num", ses: 4, stage: 0, level: "A1", prio: "M", title: "Números, hora y fechas", book: [["t6", "Números: soixante-dix, quatre-vingts"], ["t6", "La hora y las fechas"]] },
+    { id: "s0.poss", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.art"], title: "Posesivos y demostrativos", book: [["t3", "Posesivos: mon, ma, mes · son, sa, leur"], ["t3", "Demostrativos y de: le vélo de Paul"]] },
+    { id: "s0.place", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.art"], title: "Lugares: à, en, au, aux, chez", book: [["t7", "Ciudades y países: à, en, au, aux"], ["t7", "Contracciones au, du · chez"]] },
     { id: "s0.verbs", ses: 4, stage: 0, level: "A1", prio: "M", kind: "verb", title: "Présent · futur proche · impératif · la estructura del passé composé", verb: ["pr1", "pr2", "pr3", "pr4", "pr5", "pr6", "pr7", "fp1", "fp2", "ip1", "ip2", "pc1"], book: [["t9", "Présent, futur proche e impératif"]] },
     { id: "s0.recap", ses: 4, stage: 0, level: "A1", prio: "M", kind: "recap", title: "Prueba: lo básico" },
 

@@ -725,6 +725,7 @@ const DECKS_A1 = {
         { en:"internacional", fr:"international", hint:"adjetivo", examples:[{fr:"C'est un cours international.",en:"Es un curso internacional."}] },
         { en:"cultural", fr:"culturel", hint:"adjetivo", examples:[{fr:"C'est un événement culturel.",en:"Es un evento cultural."}] },
         { en:"totalmente / exactamente", fr:"tout à fait", hint:"adverbio", examples:[{fr:"Tu as tout à fait raison.",en:"Tienes toda la razón."}] },
+        { en:"demasiado", fr:"trop", hint:"adverbio (más de lo que hace falta); antes de un sustantivo lleva de", examples:[{fr:"Il y a trop de monde dans le métro.",en:"Hay demasiada gente en el metro."}] },
       ]
     },
 

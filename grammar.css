@@ -63,6 +63,8 @@
 .gs-table th, .gs-table td { padding:8px 10px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.06); white-space:nowrap; }
 .gs-table thead th { font-size:12px; font-weight:800; letter-spacing:0.4px; color:hsl(var(--th) 85% 72%); background:hsl(var(--th) 70% 50% / 0.1); }
 .gs-table tbody th { color:var(--teal-hi); font-weight:700; font-size:13.5px; width:1%; }
+/* (the French course's tables: on a narrow phone the cells wrap, nothing to scroll sideways) */
+@media (max-width:430px) { .gs-table.fit th, .gs-table.fit td { white-space:normal; padding:8px 7px; } .gs-table.fit { font-size:14.5px; } }
 .gs-table tbody tr:last-child th, .gs-table tbody tr:last-child td { border-bottom:none; }
 /* Tables read like the structure: who (teal) · stem (the tense colour) · ending (accent). */
 .gs-table td { color:hsl(var(--th) 88% 72%); font-weight:600; }
@@ -433,6 +435,9 @@
 .cx-rtext { font-size:13px; color:var(--text-2); line-height:1.45; }
 .cx-rule .gs-qsee { margin-top:2px; }
 .cx-also, .cx-note, .cx-move { font-size:13px; color:var(--text-2); margin-top:6px; }
+.cx-ear { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:-4px 0 14px; }
+.cx-ear .cx-ear-play { flex:0 0 auto; min-height:44px; }
+.cx-ear-en { font-size:14px; color:var(--text-2); }
 .cx-heard { font-size:15px; color:var(--text); margin-top:8px; line-height:1.45; overflow-wrap:anywhere; }
 .cx-heard-lines > div { margin-top:4px; }
 /* the English of an answered sentence: a quiet line right under its German */
