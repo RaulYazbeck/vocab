@@ -24,7 +24,6 @@ const AUDIO_PREF  = "gv_audio_" + (typeof WORD_KEY === "string" ? WORD_KEY : "x"
 // (the voice log's old, per-device home — moved into S.voiceLog, migrateVoiceLog)
 const AUDIO_MISS  = "gv_audio_miss_" + (typeof WORD_KEY === "string" ? WORD_KEY : "x");
 const AUDIO_FLAGS = "gv_audio_flags_" + (typeof WORD_KEY === "string" ? WORD_KEY : "x");
-const AUDIO_LAST  = "gv_audio_lastcopy_" + (typeof WORD_KEY === "string" ? WORD_KEY : "x"); // the last "Copy voice log", this device
 const AUDIO_LOG_WARN = 0.6;          // share of the log's size bound (sync-merge.js) that asks for a copy
 const AUDIO_MEM_SHARDS = 4;          // decoded-free: raw bytes of the last few shards
 const AUDIO_PARALLEL = 3;
@@ -142,6 +141,7 @@ async function audioInit() {
       AUDIO.have = await _audioScanHave(cached);
     }
     AUDIO.ready = true;
+    audioLogTidy();
     _audioEmit();
     // Playing any <audio> makes iOS treat the page as a media player: it can
     // pause the user's music and let the app's chimes through the silent
@@ -315,6 +315,7 @@ async function audioDownload(kinds) {
     AUDIO.manifest = M;
     AUDIO.have = await _audioScanHave(M);
     AUDIO.mem.clear();
+    audioLogTidy();
     const p = audioPrefs();
     p.want = want; p.asked = true;
     audioSavePrefs();
@@ -473,13 +474,14 @@ function audioWarm(texts) {
 }
 // Where a text is in the pack: tries the text as given, then its clean
 // display form ("die Katze, -n" → "die Katze", via formOf in games-core).
-function audioFind(text) {
+function audioFindKey(text) {
   const m = AUDIO.manifest;
   if (!m) return null;
-  let e = m.idx[audioKey(text)];
-  if (!e && typeof formOf === "function") { const f = formOf(text); if (f !== text) e = m.idx[audioKey(f)]; }
-  return e || null;
+  let k = audioKey(text);
+  if (!m.idx[k] && typeof formOf === "function") { const f = formOf(text); if (f !== text) k = audioKey(f); }
+  return m.idx[k] ? k : null;
 }
+function audioFind(text) { const k = audioFindKey(text); return k ? AUDIO.manifest.idx[k] : null; }
 
 // Plays a recording of `text` if there is one on the device. Returns
 // true when it took the request (speak() must then stay silent), false
@@ -560,11 +562,11 @@ function _audioFallback(text, rate, then) {
 // Both live in S.voiceLog, so they sync like progress (its own cloud doc,
 // sync.js): flag on the phone, copy on the laptop — one list with every
 // device's entries and notes. Each flagging and noting gets its own id;
-// copying empties the log on every device by remembering the ids it held
-// ("done"), so a device that still has those entries drops them when it
-// syncs, while anything written since, on any device, stays — whatever its
-// clock says (sync-merge.js, syncMergeVoiceLog). The last copy is kept on
-// the device that made it, to copy again.
+// copying changes nothing. An entry leaves by itself once it's fixed
+// (audioLogTidy, audioQuietSpoke): its ids are remembered ("done"), so a
+// device that still has it drops it when it syncs, while anything written
+// since, on any device, stays — whatever its clock says (sync-merge.js,
+// syncMergeVoiceLog).
 // The lists used to be kept on each device only (AUDIO_MISS, AUDIO_FLAGS
 // in localStorage): migrateVoiceLog moves them in once.
 let _aLogAt = 0;
@@ -588,7 +590,7 @@ function _audioLogList(kind) {
   return l && typeof l === "object" && Array.isArray(l[kind]) ? l[kind] : [];
 }
 // Changes the log and saves it (synced). fn gets a full copy to change;
-// what it leaves is put in canonical order (and entries already copied out
+// what it leaves is put in canonical order (and entries already dealt with
 // dropped) by the same rule a sync uses.
 function _audioLogWrite(fn) {
   const log = syncMergeVoiceLog(S.voiceLog, null);
@@ -625,6 +627,7 @@ function migrateVoiceLog() {
     const canon = syncMergeVoiceLog(S.voiceLog, null);
     if (JSON.stringify(canon) !== JSON.stringify(S.voiceLog)) S.voiceLog = canon;
   }
+  audioLogTidy();
   if (!had) return;
   try {
     if (typeof saveLocalOnly === "function") saveLocalOnly();
@@ -634,6 +637,34 @@ function migrateVoiceLog() {
   } catch (e) {}
 }
 
+// What the pack on this device has fixed leaves the log: a flagged recording
+// made again since (or no longer in the pack), a phrase that now has one.
+// The manifest says so: `hist` lists the pack's versions, oldest first, and
+// `redo` the version (its place in hist) in which a clip was last replaced
+// (pack.mjs). Each flagging carries the version it was heard in, so one of
+// the NEW recording stays, and so does one from a version this pack doesn't
+// know (a device ahead of this one). Run after every state load (migrate)
+// and when a pack is loaded or installed; it only changes S — the next save
+// takes it along, and saving here, before the cloud is read, could make an
+// old copy look like the newest.
+function _audioFlagFixed(t, v) {
+  const m = AUDIO.manifest, hist = m && Array.isArray(m.hist) ? m.hist : [];
+  const at = v ? hist.lastIndexOf(v) : -1;
+  if (at < 0) return false;
+  const key = audioFindKey(t);
+  return key ? !!m.redo && m.redo[key] > at : at < hist.length - 1;
+}
+function audioLogTidy() {
+  if (typeof S !== "object" || !S || !S.voiceLog || !AUDIO.manifest) return;
+  const done = [];
+  _audioLogList("flags").forEach(f => f.ids.forEach(id => {
+    const i = id.indexOf("@");
+    if (_audioFlagFixed(f.t, i > 0 ? id.slice(i + 1) : f.v)) done.push(id);
+  }));
+  _audioLogList("misses").forEach(e => { if (!_audioStillMissing(e.t)) done.push(...e.ids); });
+  const had = new Set(_audioLogList("done"));
+  if (done.some(id => !had.has(id))) S.voiceLog = syncMergeVoiceLog(S.voiceLog, { done });
+}
 // A phrase is still without a recording if this device's pack doesn't
 // have it (a newer pack may have recorded what another device noted).
 function _audioStillMissing(t) { return !AUDIO.manifest || !audioFind(t); }
@@ -656,8 +687,8 @@ function audioMissText() { return _audioOpenMisses().map(e => e.t).join("\n"); }
 // place is noted in the voice log's third list, `quiet` ("Exercises that
 // said nothing": where, how often, the last example), so a place with no
 // voice shows up by itself. One entry per place; its ids (one per time,
-// the newest AUDIO_QUIET_IDS kept) give the count, and copying empties it
-// like the other lists. Places silent on purpose call audioQuietOk().
+// the newest AUDIO_QUIET_IDS kept) give the count, and it leaves once it
+// speaks again (audioQuietSpoke). Places silent on purpose call audioQuietOk().
 // audioExpectSay(place, ex, strong): strong comes from the exercise
 // itself and names it exactly; a weak one (questEvent's "answer", every
 // mode) only stands when no exercise named the answer.
@@ -692,8 +723,20 @@ function audioQuietLeft() {
 }
 function _audioQuietCheck() {
   const p = _aQuiet; _aQuiet = null;
-  if (!p || p.ok || !p.place || _aSaidAt >= p.at - AUDIO_QUIET_SAME_MS) return;
+  if (!p || p.ok || !p.place) return;
+  if (_aSaidAt >= p.at - AUDIO_QUIET_SAME_MS) return audioQuietSpoke(p.place);
   audioNoteQuiet(p.place, p.ex);
+}
+// A noted place that speaks again leaves the log — once the app has been
+// updated since it was last silent (a place silent only now and then isn't
+// fixed by its next word). The app's date is the page's Last-Modified (when
+// it was published); a server that sends none gives "now": not known.
+let _aAppAt = 0;
+try { const t = Date.parse(document.lastModified); if (Date.now() - t > 60000) _aAppAt = t; } catch (e) {}
+function audioQuietSpoke(place) {
+  const e = _audioLogList("quiet").find(q => q.t === String(place).replace(/\s+/g, " ").trim().slice(0, 120));
+  // (an id starts with its time, _audioLogId: the newest is the last silence)
+  if (e && Math.max(e.at || 0, ...e.ids.map(id => parseInt(id, 36) || 0)) < _aAppAt) _audioLogDone([], [], [e]);
 }
 function audioNoteQuiet(place, ex) {
   const t = String(place == null ? "" : place).replace(/\s+/g, " ").trim().slice(0, 120);
@@ -725,7 +768,7 @@ function audioFlag(text, note) {
   const v = AUDIO.manifest && AUDIO.manifest.v;
   _audioLogWrite(log => {
     const old = log.flags.find(f => f.t === t);
-    const at = _audioLogStamp(old && old.at), id = _audioLogId(at);
+    const at = _audioLogStamp(old && old.at), id = _audioLogId(at) + (v ? "@" + v : "");  // (the recording heard: audioLogTidy)
     const e = { t, at, ids: (old ? old.ids : []).concat([id]), ns: old ? old.ns.slice() : [], ov: old && old.ov ? old.ov.slice() : [] };
     if (v) e.v = v;
     if (n && (!old || n !== _audioNotesText(old))) {
@@ -738,7 +781,7 @@ function audioFlag(text, note) {
 function audioFlagNote(text) { const f = _audioLogList("flags").find(x => x.t === text); return f ? _audioNotesText(f) : null; }
 function audioFlagCount() { return _audioLogList("flags").length; }
 function audioFlagText() { return _audioLogList("flags").map(f => { const n = _audioNotesText(f); return f.t + (n ? " | " + n : ""); }).join("\n"); }
-// Marks these entries copied out — every id they hold: gone from the log
+// Marks these entries dealt with — every id they hold: gone from the log
 // here and, once synced, everywhere. Anything written after them (a new
 // id) stays.
 function _audioLogDone(flags, misses, quiet = []) {
@@ -951,28 +994,26 @@ function audioSettingsHtml() {
       ${err}
     </div>`;
 }
-// For developers (Account & data): flagged recordings and missing phrases.
-// When empty: the last copy, to copy again (the clipboard got overwritten
-// before it was pasted, say) — kept on the device that copied it.
-function audioVoiceLogRowHtml() {
-  if (!AUDIO.ready || !audioSupported()) return "";
+// For developers (Account & data): one tap copies everything waiting for
+// Claude — the voice log (flagged recordings, missing phrases, silent
+// places) and the learner's word edits. Copying changes nothing: an entry
+// leaves by itself once it's fixed (audioLogTidy, audioQuietSpoke), a word
+// edit once the deck files carry it (applyWordEdits).
+function _audioLogCounts() {
+  if (!AUDIO.ready || !audioSupported()) return { flags: 0, misses: 0, quiet: 0, n: 0 };
   const flags = audioFlagCount(), misses = audioInstalledKinds().length ? audioMissCount() : 0, quiet = audioQuietCount();
-  if (flags + misses + quiet) {
-    const full = audioLogNearlyFull() ? " The log is nearly full: copy it now." : "";
-    return setNavHtml("📝", `Copy voice log · ${flags + misses + quiet}`, [flags ? `${flags} flagged` : "", misses ? `${misses} without a recording` : "", quiet ? `${quiet} ${quiet === 1 ? "place" : "places"} that said nothing` : ""].filter(Boolean).join(", ") + ". Paste it to Claude." + full, "audioCopyLog()");
-  }
-  const last = _audioLastCopy();
-  return last ? setNavHtml("📝", "Copy the last voice log again", `Copied ${new Date(last.at).toLocaleString()}.`, "audioCopyLastAgain()") : "";
+  return { flags, misses, quiet, n: flags + misses + quiet };
+}
+function _audioEditCount() { return typeof wordEditCount === "function" ? wordEditCount() : 0; }
+function audioClaudeRowHtml() {
+  const { flags, misses, quiet, n } = _audioLogCounts(), edits = _audioEditCount();
+  if (!(n + edits)) return "";
+  const what = [n ? "voice log" : "", edits ? "word edits" : ""].filter(Boolean).join(" & ");
+  const parts = [flags ? `${flags} flagged` : "", misses ? `${misses} without a recording` : "", quiet ? `${quiet} ${quiet === 1 ? "place" : "places"} that said nothing` : "", edits ? `${edits} word ${edits === 1 ? "edit" : "edits"}` : ""];
+  const full = n && audioLogNearlyFull() ? " The log is nearly full: copy it now." : "";
+  return setNavHtml("📝", `Copy ${what} · ${n + edits}`, parts.filter(Boolean).join(", ") + ". Paste it to Claude." + full, "audioCopyForClaude()");
 }
 function audioLogNearlyFull() { return syncVoiceLogFill(S.voiceLog) >= AUDIO_LOG_WARN; }
-function _audioLastCopy() {
-  try { const x = JSON.parse(localStorage.getItem(AUDIO_LAST) || "null"); return x && typeof x.text === "string" && x.text ? x : null; } catch (e) { return null; }
-}
-function audioCopyLastAgain() {
-  const last = _audioLastCopy(); if (!last) return;
-  const ok = () => { if (typeof showCelebrateToast === "function") showCelebrateToast("📝", "Copied again", "Paste it to Claude"); };
-  try { navigator.clipboard.writeText(last.text).then(ok, () => prompt("Copy this list:", last.text)); } catch (e) { prompt("Copy this list:", last.text); }
-}
 // ["w","s"] as a JS literal that is safe inside a double-quoted onclick.
 function _audioKindsJs(kinds) { return "[" + kinds.map(k => `'${k}'`).join(",") + "]"; }
 async function audioRemoveConfirm() {
@@ -980,8 +1021,7 @@ async function audioRemoveConfirm() {
   if (ok) { await audioRemove(); if (typeof renderSettingsPanel === "function") renderSettingsPanel(); }
 }
 // One list for Claude: recordings flagged with ⚑ and phrases that had no
-// recording. Copying empties it (if the clipboard is refused, the text is
-// shown to copy by hand and nothing is emptied).
+// recording. If the clipboard is refused, the text is shown to copy by hand.
 function audioLogText() {
   const lang = WORD_KEY === "fr" ? "French" : "German";
   const out = [`Voice log (${lang}${AUDIO.manifest ? ", pack " + AUDIO.manifest.v : ""}):`];
@@ -990,20 +1030,17 @@ function audioLogText() {
   if (audioQuietCount()) out.push("Exercises that said nothing:", audioQuietText());
   return out.join("\n");
 }
-// Copying marks exactly what was copied as done (on every device, once
-// synced): an entry noted while the clipboard was busy stays. Phrases a
-// newer pack has recorded since they were noted are left out of the copy
-// and marked done with the rest.
-function audioCopyLog() {
-  const flags = _audioLogList("flags").slice(), misses = _audioLogList("misses").slice(), quiet = _audioLogList("quiet").slice();
-  const text = audioLogText();
-  const done = () => {
-    try { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); } catch (e) {}
-    _audioLogDone(flags, misses, quiet);
-    if (typeof showCelebrateToast === "function") showCelebrateToast("📝", "Copied", "Paste it to Claude");
-    if (typeof renderSettingsPanel === "function") renderSettingsPanel();
-  };
-  try { navigator.clipboard.writeText(text).then(done, () => prompt("Copy this list:", text)); } catch (e) { prompt("Copy this list:", text); }
+// The voice log (when it has anything), then the word edits (when there
+// are any), a blank line between. synth.py and extract.mjs read such a copy
+// as it is: they stop at the "WORD EDITS" line.
+function audioClaudeText() {
+  return [_audioLogCounts().n ? audioLogText() : "", _audioEditCount() ? buildWordEditsExport().trim() : ""].filter(Boolean).join("\n\n");
+}
+function audioCopyForClaude() {
+  const text = audioClaudeText();
+  if (!text) return;
+  const ok = () => { if (typeof showCelebrateToast === "function") showCelebrateToast("📝", "Copied", "Paste it to Claude"); };
+  try { navigator.clipboard.writeText(text).then(ok, () => prompt("Copy this list:", text)); } catch (e) { prompt("Copy this list:", text); }
 }
 // Keep the open Settings page in step with a running download: numbers
 // are painted in place (re-rendering would swallow a tap on "Stop").

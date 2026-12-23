@@ -168,7 +168,7 @@ const DECKS_A2 = {
         { en:"geography", de:"Geografie", hint:"school subject — feminine, but used without an article", examples:[{de:"In Geografie lernen wir die Länder Europas.",en:"In geography we learn the countries of Europe."}] },
         { en:"the history / the story", de:"die Geschichte", pl:"die Geschichten", hint:"noun — subject or tale", examples:[{de:"Erzählst du mir eine Geschichte?",en:"Will you tell me a story?"}] },
         { en:"religion (subject)", de:"Religion", hint:"school subject — feminine, but used without an article", examples:[{de:"In Religion sprechen wir über Feste.",en:"In religion we talk about festivals."}] },
-        { en:"social studies", de:"die Sozialkunde", hint:"school subject", examples:[{de:"In Sozialkunde diskutieren wir über Politik.",en:"In social studies we discuss politics."}] },
+        { en:"the social studies", de:"die Sozialkunde", hint:"school subject", examples:[{de:"In Sozialkunde diskutieren wir über Politik.",en:"In social studies we discuss politics."}] },
         { en:"Latin", de:"Latein", hint:"school subject — no article", examples:[{de:"Latein lernt man heute nur noch selten.",en:"Latin is rarely learned nowadays."}] },
         { en:"English (language)", de:"Englisch", hint:"language — no article", examples:[{de:"Sprichst du Englisch?",en:"Do you speak English?"}] },
         { en:"French (language)", de:"Französisch", hint:"language — no article", examples:[{de:"Ich spreche ein bisschen Französisch.",en:"I speak a little French."}] },

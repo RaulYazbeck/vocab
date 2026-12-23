@@ -25,7 +25,7 @@
 //            without one; the phone (with lists from before the log
 //            synced) gets them, copies the log out, flags another; the web,
 //            offline on its old copy, flags one more, then syncs — both
-//            end with only the two new flags, nothing copied comes back
+//            end with only the two new flags, nothing fixed comes back
 // Every scenario also checks the web's other changes (a setting, the
 // daily goal, game data) survive the phone's old copy.
 //
@@ -330,13 +330,16 @@ for (const sc of SCENARIOS) {
     ok(/die Straße/.test(s.cloud.gv5_de_voice) && /Ein alter Satz/.test(s.cloud.gv5_de_voice), "voice: the phone's old lists reach the cloud");
     // copy it out on the phone, then flag something new
     await s.phone.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
-    await s.phone.page.evaluate(() => audioCopyLog());
-    await s.phone.page.waitForFunction(() => audioFlagCount() + audioMissCount() === 0, null, { timeout: 5000 });
+    await s.phone.page.evaluate(() => { const o = showCelebrateToast; window.showCelebrateToast = (...a) => { window.__copied = true; o(...a); }; audioCopyForClaude(); });
+    await s.phone.page.waitForFunction(() => window.__copied, null, { timeout: 5000 });
     const clip = await s.phone.page.evaluate(() => navigator.clipboard.readText());
+    ok(await s.phone.page.evaluate(() => audioFlagCount() === 2 && audioMissCount() === 2), "voice: copying leaves the log as it is");
+    // …then all of it gets fixed
+    await s.phone.page.evaluate(() => _audioLogDone(_audioLogList("flags").slice(), _audioLogList("misses").slice()));
     ok(/die Straße \| cut off/.test(clip) && /der Vater \| accent/.test(clip) && /Ein alter Satz/.test(clip) && /Ein Satz vom Web/.test(clip), "voice: the copy has everything from both devices", clip);
     await s.phone.page.evaluate(() => audioFlag("das Haus", "too fast"));
     await settle(s.phone.page); await s.phone.page.close(); s.phone.page = null;
-    // the web, offline on its old copy (still holding what was copied), flags one more
+    // the web, offline on its old copy (still holding what was fixed), flags one more
     s.web.failReads = true;
     await open(s.web, today10 + 300e3, { waitLoad: false, during: pg => pg.waitForFunction(() => typeof audioFlag === "function" && typeof S === "object") });
     await s.web.page.waitForTimeout(1500);
@@ -354,8 +357,8 @@ for (const sc of SCENARIOS) {
     await open(s.phone, today10 + 400e3);
     await checkBoth(sc, s, (ph, wb) => {
       for (const [who, x] of [["phone", ph], ["web", wb]])
-        ok(x.voice.flags === both && x.voice.misses === "", `voice: ${who} ends with the new flags and every note, nothing copied comes back`, JSON.stringify(x.voice));
-      ok(!/der Vater|die Straße|Ein alter Satz|Ein Satz vom Web/.test(s.cloud.gv5_de_voice), "voice: the cloud holds nothing that was copied");
+        ok(x.voice.flags === both && x.voice.misses === "", `voice: ${who} ends with the new flags and every note, nothing fixed comes back`, JSON.stringify(x.voice));
+      ok(!/der Vater|die Straße|Ein alter Satz|Ein Satz vom Web/.test(s.cloud.gv5_de_voice), "voice: the cloud holds nothing that was fixed");
     }, async () => {
       // the admin "force download" replaces this copy with the cloud's — but
       // keeps a flag this device hadn't sent yet

@@ -15,7 +15,7 @@
 //   • the pronoun + form of conjugation-deck cards ("ich gehe")
 // Anything else (a verb form the games make up on the fly, say) still speaks
 // through the system voice; the app remembers such phrases and Settings →
-// Sound & voice → "Copy voice log" gives you the list. Feed it back with
+// Account → For developers → "Copy voice log" gives you the list. Feed it back with
 // --extra and re-run the pipeline: only new clips are made.
 
 import fs from "node:fs";
@@ -31,6 +31,10 @@ const extraFile = opt("extra");
 // One phrase per line, or the app's "Copy voice log" as it is: then only its
 // "Phrases without a recording:" part is used.
 let extra = extraFile ? fs.readFileSync(extraFile, "utf8").split(/\r?\n/).map(l => l.trim()).filter(Boolean) : [];
+// The word edits the app copies along ("WORD EDITS — …", to its end) are for
+// the deck files, never to be recorded.
+const editsAt = extra.findIndex(l => l.startsWith("WORD EDITS — "));
+if (editsAt >= 0) extra = extra.slice(0, editsAt);
 if (extra.length && extra[0].startsWith("Voice log (")) {
   let part = null; const keep = [];
   for (const l of extra.slice(1)) {

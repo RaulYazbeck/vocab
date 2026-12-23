@@ -412,6 +412,10 @@ def main():
         # one deck text per line, or the app's "Copy voice log" as it is: then
         # only its "Flagged recordings:" part ("text | note" lines) is used
         lines = [l.strip() for l in open(args.redo_file, encoding="utf8") if l.strip()]
+        # (the word edits copied along with it are for the deck files)
+        edits_at = next((i for i, l in enumerate(lines) if l.startswith("WORD EDITS — ")), None)
+        if edits_at is not None:
+            lines = lines[:edits_at]
         if lines and lines[0].startswith("Voice log ("):
             part, keep = None, []
             for l in lines[1:]:
