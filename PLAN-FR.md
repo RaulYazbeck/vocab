@@ -1862,8 +1862,9 @@ baseline.
 
 **Tests.** `tools/course-fr/natural.txt`: the answers tried by hand, right and
 wrong, run by `fr.t-unit` from now on. `fr.validate` 115,530, `fr.t-unit` 831 → 1,144,
-`fr.keys` 88,712, none refused. The full `check-all`: *still running when this was
-written*.
+`fr.keys` 88,712, none refused. The full `check-all`:
+**100 / 100**; the French checks run again after the last change pass too.
+`--matrix` 42 / 54, as at Sessions 8 and 9; `--on` and `--arrive --grow 1.3` pass.
 
 **Voice.** 67 texts (2,419 characters), none refused; 56,648 / 56,648. December:
 825,845 of the 900,000 guard.
