@@ -1794,7 +1794,8 @@ What doesn't fit waits for the next month.
   than this one: count about 100,000). Still to record: `thread-ear` (about
   216,000), in a month after the content sessions.
 - 23 Dec 2026 (Session 8 audit): the new right answers (2,315 characters);
-  54,646 / 54,646. **December 747,682 — about 152,000 left** for Session 9.
+  54,646 / 54,646. **December 747,953 — about 152,000 left** for Session 9 (with the 271
+  characters of the German re-recordings merged from main the same day).
 
 ---
 

@@ -40,9 +40,9 @@
 //   • Resets — "reset deck" / "reset all" leave a timestamp; words last
 //     studied before it are dropped on both sides, so a reset sticks.
 //   • The voice log (recordings flagged ⚑, phrases without a recording —
-//     audio.js) — every entry and note of both sides, minus those already
-//     copied on either side (by id), so copying the log on one device
-//     empties it on all of them, while anything written since, anywhere,
+//     audio.js) — every entry and note of both sides, minus those dealt
+//     with on either side (by id), so an entry fixed on one device leaves
+//     all of them, while anything written since, anywhere,
 //     stays (see syncMergeVoiceLog).
 //
 // ─────────────────────────────────────────────
@@ -322,7 +322,7 @@ function syncWritingUnion(a, b) {
 //           when first noted, the id of every time (the newest
 //           SYNC_VL_QUIET_IDS: the count shown), the last example. Only
 //           present when it has entries (logs from before it stay as they were).
-//   done    [id]  every entry id a copy held ("Copy voice log")
+//   done    [id]  every entry id dealt with (its recording replaced, say)
 // Every flagging and every noting gets its own id where it happens (time +
 // random, audio.js) — so nothing below depends on any device's clock.
 //
@@ -330,10 +330,9 @@ function syncWritingUnion(a, b) {
 //   • Every entry of every device is kept — one per phrase: a flag with the
 //     notes of every device (a note goes only when an edit replaced it on a
 //     device that had it — ov), a miss with the first time it was noted.
-//   • An entry leaves only once copies held ALL its ids. A device that
-//     still has an entry from before a copy drops it when it merges (its ids
-//     are done); a phrase flagged or noted again, or a note written, after
-//     the copy — anywhere, whatever that device's clock says — has a new id
+//   • An entry leaves only once ALL its ids are done. A device that still
+//     has it drops it when it merges; a phrase flagged or noted again, or a
+//     note written, since — anywhere, whatever that device's clock says — has a new id
 //     and stays.
 //   • The log is bounded by size (a Firestore doc holds 1 MB): past
 //     SYNC_VL_MAX_CHARS the oldest entries would go — far beyond any real
@@ -683,7 +682,7 @@ function mergeStates(local, cloud, opts = {}) {
     else { const src = ld > cd ? lc : cc; K.day = src.day || ""; ["dd", "dq"].forEach(k => { K[k] = syncIsObj(src[k]) ? syncClone(src[k]) : {}; }); }
     out.course = K;
   }
-  // The voice log: both sides' entries, minus what either side copied out.
+  // The voice log: both sides' entries, minus what is dealt with on either side.
   if (syncIsObj(local.voiceLog) || syncIsObj(cloud.voiceLog)) out.voiceLog = syncMergeVoiceLog(local.voiceLog, cloud.voiceLog);
   out.savedAt = Math.max(syncNum(local.savedAt), syncNum(cloud.savedAt));
   return out;

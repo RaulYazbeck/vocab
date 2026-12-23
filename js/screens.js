@@ -807,7 +807,7 @@ function settingsAnkiHtml() {
 function settingsAccountHtml() {
   const account = settingsAccountName();
   const lastSaved = S.savedAt ? new Date(S.savedAt).toLocaleString() : "never";
-  const editCount = Object.keys(S.wordEdits || {}).length;
+  const editCount = typeof wordEditCount === "function" ? wordEditCount() : 0;
   return `
     ${setNavHtml("👤", account ? `Signed in as ${escapeHtml(account)}` : "Sign in with Google", account ? "Tap to sign out" : "Sync your progress across devices", "handleAuth()")}
     ${setNavHtml("✏️", `My word edits${editCount ? ` (${editCount})` : ""}`, "Words whose text you corrected", "menuGo('edits')")}
@@ -815,7 +815,7 @@ function settingsAccountHtml() {
     <details class="set-dev"><summary>For developers</summary>
       ${typeof copyLearningReport !== "function" ? "" : setNavHtml("📚", "Copy learning log", "What you've learnt and where you slip — paste it into your German project in Claude for exercises made for you", "copyLearningReport()")}
       ${setNavHtml("📋", "Copy usage report", "Paste it to Claude for the next improvements", "copyUsageReport()")}
-      ${typeof audioVoiceLogRowHtml === "function" ? audioVoiceLogRowHtml() : ""}
+      ${typeof audioClaudeRowHtml === "function" ? audioClaudeRowHtml() : ""}
       ${typeof backupRowHtml === "function" ? backupRowHtml() : ""}
     </details>`;
 }

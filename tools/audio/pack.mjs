@@ -190,6 +190,32 @@ for (const kind of ["w", "s"]) {
 }
 if (!shards.length) { console.error("Nothing to pack: no WAV files yet. Run synth.py first."); process.exit(1); }
 
+const v = crypto.createHash("sha256").update(shards.map(s => s.h).join(",") + JSON.stringify(idx)).digest("hex").slice(0, 12);
+
+// ── which recordings are new ones ──
+// The app's voice log drops a flagged recording once it was replaced
+// (js/audio.js, audioLogTidy). hist: every version of this pack, oldest
+// first. redo: clip → the version (its place in hist) that last replaced it.
+// (Another format or bitrate changes every file, not what is said.)
+const hist = prev && Array.isArray(prev.hist) ? prev.hist.slice() : prev && prev.v ? [prev.v] : [];
+if (hist[hist.length - 1] !== v) hist.push(v);
+const redo = {};
+for (const [k, n] of Object.entries((prev && prev.redo) || {})) if (idx[k]) redo[k] = n;
+if (prev && prev.idx && prev.mime === FMT.mime && +prev.bitrate === bitrate) {
+  const same = new Set(shards.map(s => s.f)), was = {};
+  let n = 0;
+  for (const [k, at] of Object.entries(idx)) {
+    const o = prev.idx[k];
+    if (!o) continue;
+    const f = prev.shards[o[0]].f;
+    if (same.has(f)) continue;                             // that whole file is unchanged
+    if (!(f in was)) { const p = path.join(outDir, f); was[f] = fs.existsSync(p) ? fs.readFileSync(p) : null; }
+    if (!was[f]) continue;
+    if (!was[f].subarray(o[1], o[1] + o[2]).equals(shards[at[0]].buf.subarray(at[1], at[1] + at[2]))) { redo[k] = hist.length - 1; n++; }
+  }
+  if (n) console.log(`${lang}: ${n} recording(s) replaced — their flags leave the app's voice log with this pack`);
+}
+
 // ── write ──
 fs.mkdirSync(outDir, { recursive: true });
 const keep = new Set(["manifest.json"]);
@@ -199,12 +225,11 @@ for (const s of shards) {
   if (!fs.existsSync(p) || fs.statSync(p).size !== s.n) fs.writeFileSync(p, s.buf);
 }
 for (const f of fs.readdirSync(outDir)) if (!keep.has(f)) fs.unlinkSync(path.join(outDir, f));
-const v = crypto.createHash("sha256").update(shards.map(s => s.h).join(",") + JSON.stringify(idx)).digest("hex").slice(0, 12);
 const manifest = {
   fmt: 1, v, lang, mime: FMT.mime, voice, bitrate, buckets,
   tot: { w: { n: tot.w.n, b: tot.w.b }, s: { n: tot.s.n, b: tot.s.b } },
   shards: shards.map(({ f, k, n, h }) => ({ f, k, n, h })),
-  idx,
+  hist, redo, idx,
 };
 fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify(manifest));
 

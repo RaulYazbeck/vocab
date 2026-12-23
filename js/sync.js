@@ -478,7 +478,7 @@ function buildSyncDocs(state = S) {
   // history can grow without crowding the meta doc.
   if (learn) docs[STORAGE_KEY + "_learn"] = { learn };
   // The voice log (audio.js): its own doc, written only when a recording
-  // is flagged, a phrase without one is noted, or the log is copied out.
+  // is flagged, a phrase without one is noted, or one is fixed.
   if (voiceLog) docs[STORAGE_KEY + "_voice"] = { vl: voiceLog };
   // The writing journal (course-de.js): every text kept, one doc a year.
   Object.entries(writing && typeof writing === "object" ? writing : {}).forEach(([year, wr]) => {
