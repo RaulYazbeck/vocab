@@ -935,6 +935,16 @@ globalThis.__today = "2026-12-14";
   ok(a.length === 6 && !a.some(isV), "mixed day, no verb lesson done: 6, none of theirs", J(a.map(e => e.set)));
   ok(b.length === 6 && b.filter(isV).length === 2, "mixed day, verb lessons done: still 6, two of theirs", J(b.map(e => e.set)));
   ok(new Set(b.map(e => e.set + "#" + e.i)).size === 6, "mixed day: no question twice");
+  // thirty mixed days with every verb lesson done: each gets its turn, evenly (the passive once waited 215 days)
+  M.CX.sections.filter(s => s.verb && s.built).forEach(s => { M.S.course.sec[s.id] = { st: 3 }; });
+  M.S.course.ds = {};
+  const per = {}, all = M.CX.sections.filter(s => s.verb && M.cxMixSections().includes(s)).map(s => s.id); let two = true;
+  for (let d = 0; d < 30; d++) {
+    const v = run(true).filter(isV), ids = v.map(e => M.CX.sets[e.set].sec); if (new Set(ids).size !== 2) two = false;
+    v.forEach(e => { per[M.CX.sets[e.set].sec] = (per[M.CX.sets[e.set].sec] || 0) + 1; const x = M.S.course.ds[e.set] || (M.S.course.ds[e.set] = [0, 0, 0]); x[1]++; });
+  }
+  const n = all.map(id => per[id] || 0);
+  ok(all.length >= 9 && two && Math.max(...n) - Math.min(...n) <= 1, `mixed days: ${all.length} verb lessons take turns`, J(per));
 }
 // every rule of Stage 1 can be reviewed once it's strong: two build-or-produce sentences at least
 for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (const r of sec.rules) {

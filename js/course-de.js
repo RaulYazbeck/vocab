@@ -1875,10 +1875,14 @@ function cxPartList(p) {
     const mix = [];
     cxMixSections().forEach(s => mix.push(...cxDrillPlan(s.id, 4).filter(e => !["write", "open"].includes(cxItemKind(cxSet(e.set), e.item)))));
     // (French: a verb lesson has no drill day of its own, so two of these are
-    // its sentences — passé composé, présent… — the ones asked least first)
+    // its sentences — passé composé, présent… —, one each from the two lessons
+    // asked least: by exercise set, a late lesson could wait months for its turn)
     if (CX_FR) {
       const isV = e => cxIsVerb(cxSection(cxSet(e.set).sec)), asked = e => ((S.course.ds || {})[e.set] || [0, 0])[1] || 0;
-      const verb = shuffle(mix.filter(isV)).sort((a, b) => asked(a) - asked(b)).slice(0, CX_CONTRAST_VERB);
+      const secOf = e => cxSet(e.set).sec, total = id => cxSection(id).sets.reduce((n, x) => n + (cxSet(x).gen ? 0 : asked({ set: x })), 0);
+      const first = new Map();
+      shuffle(mix.filter(isV)).sort((a, b) => asked(a) - asked(b)).forEach(e => { if (!first.has(secOf(e))) first.set(secOf(e), e); });
+      const verb = [...first.values()].map(e => [total(secOf(e)), e]).sort((a, b) => a[0] - b[0]).slice(0, CX_CONTRAST_VERB).map(x => x[1]);
       return [...reviews(), ...shuffle([...verb, ...shuffle(mix.filter(e => !isV(e))).slice(0, CX_CONTRAST_MIX - verb.length)])];
     }
     return [...reviews(), ...shuffle(mix).slice(0, CX_CONTRAST_MIX)];

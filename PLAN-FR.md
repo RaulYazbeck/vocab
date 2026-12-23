@@ -1954,6 +1954,11 @@ it didn't use. What was logged before is left as it is. The rest agrees: every r
 a second one drops it; learning, usage and verb logs say the same; an older app keeps
 what it doesn't know. The upgrade test now types a real mistake in **every** new lesson (it did in four of seven).
 
+**6b · A verb lesson that never came back.** The long simulation (215 days) found it: on mixed days two
+questions come from the verb lessons, picked by exercise set, so with ten lessons the **passive** (s2.pv) was
+never asked once done. Now one question each from the two lessons asked least (`cxPartList`, French only):
+three seeds, 3 to 8 answers a lesson, none left out.
+
 **7 · Scale.** French course files: 2.23 MB, 566 KB compressed (German 2.4 MB). Saved state in the
 upgrade test: 419 KB of the 1 MB a cloud document holds. A wrong answer is checked in about 1 ms
 (44 ms the first time). The site: 529 MB of the 1 GB GitHub Pages allows (213 MB is the French voice);
@@ -1966,10 +1971,11 @@ units: 2, 7, 7–13, 71–132). An accepted line with a slip showed the same sen
 the shared files gained is behind `CX_FR`. `de.validate` 107,117 and `de.t-unit` 958: the baseline plus one check each, both new.
 `de.keys` 98,842, as before.
 
-**Tests.** `natural.txt` holds the new answers; `fr.t-unit` 1,425 → 1,935, `fr.validate` 130,636,
+**Tests.** `natural.txt` holds the new answers; `fr.t-unit` 1,425 → 1,936, `fr.validate` 130,635,
 `fr.keys` 106,117, none refused. `--matrix` 43 / 54 (the misses are the long breaks and the late starts, as always);
-`--on` and `--arrive --grow 1.3` pass. The full `check-all`: still running on the final
-code when this was first pushed.
+`--on` and `--arrive --grow 1.3` pass. The full `check-all`: 99 / 100, the miss being 6b;
+mended, then every French check and the quick German ones run again: 
+**33 / 33** and **19 / 19**.
 
 **Voice.** Nothing recorded, nothing needed: 58,478 / 58,478. December stays at 893,685.
 
