@@ -317,6 +317,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
       // (a verb lesson's rules are the verb track's: here its drill sentences count, asked in the mixes)
       const n = verb ? sec.sets.reduce((a, x) => a + ((S.course.ds[x] || [])[1] || 0), 0) : st.reduce((a, w) => a + (w.correct || 0) + (w.wrong || 0), 0);
       if (!cxSecDone(id)) fail(`${id}: not done in ${DAYS} days`);
+      if (sec.checkpoint) return `${id}: the checkpoint, done`; // (it asks the other lessons' rules: none of its own)
       const none = sec.rules.filter((x, i) => !st[i].st);
       if (none.length) fail(`${id}: rules never started: ${none.join(", ")}`);
       const still = sec.rules.filter((x, i) => st[i].st && !(st[i].correct || st[i].wrong));

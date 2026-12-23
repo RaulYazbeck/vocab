@@ -27,3 +27,13 @@ Follow `plan-fr/CONTENT-RECIPE.md`.
   «no hace falta»: *il ne faut pas que* + subjonctif keeps that.
 - *quand / si* + a normal sentence is taught (`cnj.quand`) with the present and
   the past only: s2.quand is where the future comes in.
+
+## From Session 7 (23 Dec 2026)
+
+- **Already taught, build on it:** *quand* + futur in both halves (`gs:fu3.r4`,
+  fx.fu.2: s2.quand goes on with *dès que, lorsque* and si / quand); *donne-le-moi,
+  dis-le-lui* (`ipn.moi`: s2.dpron adds the order before the verb); *pour, sans,
+  avant de* + infinitive (`ifv.*`: s2.conj adds the *que* half, and the choice
+  between them); the pronoun before an infinitive (`ifv.pron`).
+- The seq detector looks at **two neighbouring words** only; an `extra` or a
+  `missing` message can't quote the word ({typed}, {right} stay empty there).

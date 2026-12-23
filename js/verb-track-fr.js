@@ -103,8 +103,8 @@ function vxfImp(x, p) {
   if (VXF_IP_IRR[base]) f = VXF_IP_IRR[base][j];
   else {
     f = F.pr[[1, 3, 4][j]];
-    // tu parles → parle!, tu vas → va!, tu ouvres → ouvre!
-    if (j === 0 && (F.group === "er" || x.k.ouvr || base === "aller") && /s$/.test(f)) f = f.slice(0, -1);
+    // tu parles → parle!, tu vas → va!, tu ouvres → ouvre!, tu envoies → envoie!
+    if (j === 0 && (F.group === "er" || x.k.ouvr || base === "aller" || base === "envoyer") && /s$/.test(f)) f = f.slice(0, -1);
   }
   return F.refl ? `${f}-${["toi", "nous", "vous"][j]}` : f;
 }
@@ -506,7 +506,7 @@ function vxfRuleHtml(x, kind, p) {
       return `📏 ${b(aux)}${why} + participio ${b(F.pp)}${x.k.ppIrr ? " (irregular)" : ""}.`;
     }
     case "sj": return x.k.sjIrr ? `📏 ${b(base)} tiene subjonctif propio.` : i === 3 || i === 4 ? `📏 nous / vous = el imparfait: ${b(F.im[i])}.` : `📏 ils ${b(F.pr[5])} → raíz ${b(F.pr[5].replace(/ent$/, ""))}- + ${b(["e", "es", "e", "", "", "ent"][i])}.`;
-    case "ip": return x.k.ipIrr ? `📏 ${b(base)} toma su imperativo del subjonctif.` : `📏 El presente sin pronombre${p === "tu" && (F.group === "er" || x.k.ouvr || base === "aller") ? " — y en -er, tu pierde la s" : ""}.`;
+    case "ip": return x.k.ipIrr ? `📏 ${b(base)} toma su imperativo del subjonctif.` : `📏 El presente sin pronombre${p === "tu" && (F.group === "er" || x.k.ouvr || base === "aller" || base === "envoyer") ? " — y en -er, tu pierde la s" : ""}.`;
     case "ge": return x.k.geIrr ? `📏 Irregular: ${b(VXF_GE_IRR[base])}.` : `📏 nous ${b(F.pr[3])} → en ${b(F.impStem)}${b("ant")}.`;
     case "pvpr": case "pvpc": case "pvfu": return `📏 être en el tiempo + participio que concuerda con el sujeto.`;
   }

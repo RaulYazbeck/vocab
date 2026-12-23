@@ -491,6 +491,108 @@ globalThis.__today = "2026-12-14";
   ok(n("im") >= 20 && n("pc") >= 20, `s1.pcim: ${n("im")} imparfait, ${n("pc")} passé composé to the verb log`);
 }
 
+// ── Session 7 · Stage 1C: right answers in their other natural forms, and close ones that stay wrong ──
+{
+  const say = (set, q, typed) => { const st = C.CX.sets[set], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q); return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null }; };
+  for (const [set, q, typed] of [
+    ["f9.38", "Mañana trabajaré en la casa.", "Demain je travaillerai à la maison"],
+    ["f9.38", "¿Vendrás con nosotros?", "Est-ce que tu viendras avec nous ?"],
+    ["f9.38", "¿Vendrás con nosotros?", "Viendras-tu avec nous ?"],
+    ["f9.38", "Hará calor el domingo.", "Dimanche il fera chaud"],
+    ["f9.38", "Te escribiré cuando llegue.", "Je t'écrirai quand j'arriverai"],
+    ["fx.fu.4", "On se verra quand ? (mardi)", "Nous nous verrons mardi"],
+    ["f9.42", "¿Me podría ayudar? (de usted)", "Est-ce que vous pourriez m'aider ?"],
+    ["f9.42", "¿Me podría ayudar? (de usted)", "Pourriez-vous m'aider ?"],
+    ["f9.42", "¿Me podría ayudar? (de usted)", "Pourriez-vous m'aider, s'il vous plaît ?"],
+    ["f9.42", "Si tuviera dinero, compraría una casa.", "Si j'avais de l'argent j'achèterais une maison"],
+    ["f12.13", "Soy más alto que mi papá.", "Je suis plus grand que mon papa"],
+    ["f12.13", "Hoy me siento mejor.", "Aujourd'hui je me sens mieux."],
+    ["f12.13", "París es la ciudad más grande de Francia.", "Paris est la ville la plus grande de France"],
+    ["f12.13", "Hay más gente que ayer.", "Il y a plus de monde qu'hier."],
+    ["f12.11", "Qui est plus grand, toi ou ton frère ? (mon frère)", "Mon frère est plus grand que moi."],
+    ["f12.11", "Le métro est plus rapide que le bus ? (oui)", "Oui, le métro est plus rapide."],
+    ["f12.18", "Habla más despacio, por favor. (a un amigo)", "Parle plus doucement, s'il te plaît."],
+    ["f12.18", "De verdad me gusta esta canción.", "J'aime vraiment cette chanson"],
+    ["f12.18", "Es una buena idea.", "C'est une bonne idee"],
+    ["f12.18", "Por desgracia, estoy enfermo.", "Malheureusement je suis malade"],
+    ["f12.18", "Por desgracia, estoy enfermo.", "Malheureusement, je suis malade."],
+    ["fx.avb.5", "Tu as passé une bonne nuit ? (non / dormir / mauvais)", "Non, j'ai mal dormi cette nuit."],
+    ["fx.avb.3", "C'est une conductrice prudente.", "Elle conduit prudemment"],
+    ["f2.27", "Es un viejo amigo.", "C'est un vieil ami"],
+    ["f2.27", "Ella tiene los ojos cafés.", "Elle a les yeux marron"],
+    ["f2.27", "Quiero mi propio cuarto.", "Je veux ma propre chambre"],
+    ["f2.27", "Mi hermana es muy trabajadora y muy seria.", "Ma sœur est très sérieuse et très travailleuse."],
+    ["f2.25", "Quand est-ce que vous partez ? (el mes próximo)", "Le mois prochain, je pars."],
+    ["f2.25", "Comment est ta sœur ? (grand, sportif)", "Elle est grande et sportive"],
+    ["f13.6", "Olvidé comprar leche.", "J'ai oublié d'acheter le lait."],
+    ["f13.6", "Voy a llamarte mañana.", "Je vais t'appeler demain"],
+    ["f13.6", "Se fue sin pagar.", "Elle est partie sans payer"],
+    ["f13.6", "Vine para ayudarte.", "Je suis venue pour t'aider"],
+    ["f13.6", "Trabaja en lugar de descansar. (él)", "Il travaille au lieu de se reposer"],
+    ["f13.6", "Tomo un café antes de trabajar.", "Je bois un café avant de travailler."],
+    ["f13.6", "Después de comer, salimos a caminar.", "Après avoir mangé, nous sommes sortis nous promener."],
+    ["f13.6", "Después de comer, salimos a caminar.", "Après avoir mangé, on est allés marcher."],
+    ["f13.4", "Pourquoi est-ce que tu apprends le français ? (pour / travailler au Canada)", "Pour travailler au Canada."],
+    ["f2.32", "Trabajo todos los sábados.", "Tous les samedis, je travaille."],
+    ["f2.32", "Todo el mundo habla inglés aquí.", "Tout le monde parle anglais ici"],
+    ["f2.32", "Llovió toda la tarde.", "Il a plu toute l'après-midi"],
+    ["f2.32", "Compré unas cuantas manzanas.", "J'ai acheté quelques pommes"],
+    ["f2.31", "Tu as compris la leçon ? (oui / todo)", "Oui, j'ai tout compris"],
+    ["f2.31", "Tes amis sont venus ? (oui / todos)", "Oui, tout le monde est venu."],
+    ["f2.31", "Vos filles ont une chambre ? (oui / cada una / su cuarto)", "Oui, chacune a sa chambre"],
+    ["f8.34", "Escúchame.", "Écoute moi"],
+    ["f8.34", "¿El boleto? Muéstramelo.", "Le billet ? Montre-le-moi !"],
+    ["f8.34", "No te preocupes.", "T'inquiète pas."],
+    ["f8.34", "No lo compres, es muy caro.", "Ne l'achète pas, c'est trop cher."],
+    ["f8.34", "Tus llaves están en la mesa, tómalas.", "Tes clés sont sur la table : prends-les"],
+    ["fx.ipn.5", "J'achète ces chaussures ? (oui)", "Oui, achète-les"],
+    ["fx.ipn.5", "Je te donne la clé ? (oui)", "Oui, donne-la-moi"],
+    ["fx.ipn.5", "Je vais chez le médecin ? (oui)", "Oui, vas-y !"],
+    ["fx.ipn.5", "Je prends du dessert ? (oui)", "Oui, prends-en !"],
+    ["f8.31", "Marie est triste : parle-___ !", "lui"],
+    ["f12.17", "poliment elle a répondu", "Elle a poliment répondu."],
+    ["f13.1", "J'essaie ___ arriver à l'heure.", "d'"],
+    ["fx.cmp.3", "Le temps est ___ qu'hier. (peor)", "plus mauvais"],
+  ]) { const x = say(set, q, typed); ok(x.ok === true, `${set}: «${typed}» is right`, J(x)); }
+  for (const [set, q, typed] of [
+    ["f9.38", "Te escribiré cuando llegue.", "Je t'écris quand j'arrive."],
+    ["f9.38", "No podré venir el lunes.", "Je ne pourrais pas venir lundi."],
+    ["f9.42", "Quisiera reservar una mesa para dos.", "Je voudrai réserver une table pour deux."],
+    ["f9.42", "Si tuviera dinero, compraría una casa.", "Si j'avais de l'argent, j'achèterai une maison."],
+    ["f12.13", "Mi café es mejor que el tuyo. (el tuyo = le tien)", "Mon café est meilleure que le tien."],
+    ["f12.13", "Trabajo tanto como ella.", "Je travaille autant comme elle."],
+    ["f12.13", "Ella corre tan rápido como tú.", "Elle court aussi rapide que toi."],
+    ["f12.13", "París es la ciudad más grande de Francia.", "Paris est la plus grande ville en France."],
+    ["f12.18", "Es una buena idea.", "C'est une bon idée."],
+    ["f12.18", "Ellos se mudaron recientemente.", "Ils ont déménagé récamment."],
+    ["f12.18", "Entendiste mal mi pregunta.", "Tu as compris mal ma question."],
+    ["f2.27", "Tengo un departamento nuevo.", "J'ai un nouvelle appartement."],
+    ["f2.27", "Mi ex profesora vive en Lyon.", "Mon ancien professeure habite à Lyon."],
+    ["f2.27", "Quiero mi propio cuarto.", "Je veux ma chambre propre."],
+    ["f2.27", "Es la última vez.", "C'est la fois dernière."],
+    ["f13.6", "Decidimos no comprarlo.", "Nous n'avons pas décidé de l'acheter."],
+    ["f13.6", "Tomo un café antes de trabajar.", "Je prends un café avant de le travail."],
+    ["f13.6", "Empiezo a entender.", "Je commence comprendre."],
+    ["f13.6", "Después de comer, salimos a caminar.", "Après avoir manger, nous sommes sortis marcher."],
+    ["f2.32", "Todo el mundo habla inglés aquí.", "Tous le monde parle anglais ici."],
+    ["f2.32", "Cada una de ellas tiene un perro.", "Chaque d'elles a un chien."],
+    ["f2.32", "Vinieron todos. (ellos)", "Ils sont venus tous les."],
+    ["f8.34", "¡Vamos! (allá)", "Allons !"],
+    ["f8.34", "¿El boleto? Muéstramelo.", "Le billet ? Me le montre."],
+    ["f8.34", "No te preocupes.", "Ne t'inquiète-toi pas."],
+    ["f8.34", "Díganle que estoy aquí.", "Dites-lui je suis ici."],
+  ]) { const x = say(set, q, typed); ok(x.ok === false, `${set}: «${typed}» is not`, J(x)); }
+  // the eight lessons are all built, production at the end; the checkpoint waits for the rest of the stage
+  for (const id of ["s1.fu", "s1.comp", "s1.adv", "s1.adj", "s1.inf", "s1.co", "s1.tout", "s1.impron"]) {
+    const sets = Object.values(C.CX.sets).filter(s => s.sec === id);
+    ok(sets.length >= 7 && sets.filter(s => s.end).length >= 2, `${id}: ${sets.length} sets, production at the end`);
+  }
+  // tu envoies → envoie ! (irregular, but its tu ends like -er)
+  for (const [v, w] of [["envoyer", "envoie"], ["aller", "va"], ["ouvrir", "ouvre"], ["finir", "finis"]]) ok(C.vxForm(C.vxVerb(v), "ip", "tu").ans === w, `imperative of ${v}: ${w}`, J(C.vxForm(C.vxVerb(v), "ip", "tu")));
+  const rc = C.cxSection("s1.recap");
+  ok(rc && rc.built && rc.checkpoint && rc.checkpoint.n === 20 && rc.checkpoint.pass === 0.8, "s1.recap: the checkpoint, 20 questions, 80 %", J(rc && rc.checkpoint));
+}
+
 // a table's form typed with its pronoun is said as typed, also before é / ê (never «je j'écoute»)
 {
   const bad = Object.values(C.CX.sets).filter(s => s.gen).flatMap(s => C.cxSayItems(s).flatMap(it => C.cxSayAll(it, s))).filter(t => /^(je|que) (j'|je )|^(\S+) \1 (?!\1)/i.test(t) && !/^(nous nous|vous vous) /.test(t));
@@ -518,7 +620,7 @@ globalThis.__today = "2026-12-14";
   ]) { const x = note(vf, given, false); ok(x[3] === false && (wrote === null || x[4] === wrote), `verb log: «${given}» a miss («${x[4]}»)`, J(x)); }
   ok(note(["prendre", "pc", "je"], "", false)[3] === false, "verb log: a blank is a miss");
   // both verb lessons feed it: most of their written sentences name their verb
-  for (const id of ["s0.verbs", "s1.pc", "s1.im"]) {
+  for (const id of ["s0.verbs", "s1.pc", "s1.im", "s1.fu", "s1.co"]) {
     const it = Object.values(V.CX.sets).filter(s => s.sec === id && !s.gen && !["pick", "write", "open"].includes(s.t)).flatMap(s => s.items);
     const n = it.filter(x => x.vf).length;
     ok(n / it.length >= 0.7, `${id}: ${n} of ${it.length} written sentences reach the verb log`);
