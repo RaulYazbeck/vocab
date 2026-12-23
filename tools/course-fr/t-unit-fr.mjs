@@ -611,6 +611,102 @@ globalThis.__today = "2026-12-14";
   ok(!C.CXF.elision(["je", "m'", "acheterais"], ["je", "m'", "acheterais"]) && !!C.CXF.elision(["je", "ai", "faim"], ["j'", "ai", "faim"]), "the elision message only where the full word stands before a vowel");
 }
 
+// ── Session 8 · Stage 2A: right answers in their other natural forms, and close ones that stay wrong ──
+{
+  const say = (set, q, typed) => { const st = C.CX.sets[set], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q); return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null }; };
+  for (const [set, q, typed] of [
+    ["f14.6", "Tengo un hermano que vive en Canadá.", "J'ai un frère qui vit au Canada"],
+    ["f14.6", "El día que llegué a Francia, nevaba.", "Il neigeait le jour où je suis arrivée en France"],
+    ["f14.6", "Es el restaurante donde comemos los domingos.", "C'est le restaurant où on mange les dimanches"],
+    ["f14.6", "¿Dónde está la llave que te di?", "Elle est où, la clé que je t'ai donnée ?"],
+    ["f14.6", "¿Dónde está la llave que te di?", "Où est la clef que je t'ai donnée"],
+    ["f14.13", "Dime lo que pasó.", "Dis-moi ce qui est arrivé"],
+    ["f14.13", "Compré todo lo que necesitamos.", "J'ai acheté tout ce qu'il nous faut"],
+    ["f14.13", "La chica con la que vivo es alemana.", "La fille avec qui j'habite est allemande"],
+    ["f8.39", "¿El examen? Pienso en eso todos los días.", "J'y pense tous les jours"],
+    ["f8.39", "¿De qué tienes miedo?", "Tu as peur de quoi ?"],
+    ["f8.39", "¿Esa canción? Sí, me acuerdo.", "Oui, je m'en souviens."],
+    ["f8.39", "¿Los boletos? Yo me encargo.", "C'est moi qui m'en occupe."],
+    ["f8.44", "¿El libro? Se lo doy mañana. (a ella)", "Le livre ? Demain, je le lui donne."],
+    ["f8.44", "¿Me lo puedes explicar?", "Est-ce que tu peux me l'expliquer ?"],
+    ["f8.44", "¿Manzanas? Hay cuatro.", "Il y en a quatre"],
+    ["fx.dpr.4", "Il y a encore du café ? (oui / un peu)", "Oui, il y en a encore"],
+    ["fx.dpr.4", "Tu me prêtes ton stylo ? (oui)", "Bien sûr, je te le prête."],
+    ["fx.dpr.4", "Le serveur vous a apporté l'addition ? (non)", "Non, il nous l'a pas apportée."],
+    ["f15.3", "Tengo que irme.", "Il faut que j'y aille"],
+    ["f15.3", "Tenemos que hacer la limpieza.", "Il faut qu'on fasse le ménage"],
+    ["f15.3", "Quisiera que me escribieras.", "J'aimerais bien que tu m'écrives"],
+    ["f15.10", "Espero que vengas el sábado.", "J'espère que samedi tu viendras"],
+    ["f15.10", "Me da gusto que estés aquí. (dicho por una mujer)", "Je suis très contente que tu sois là"],
+    ["f15.10", "Es posible que haga frío.", "Il se peut qu'il fasse froid"],
+    ["f15.10", "Más vale que salgamos temprano.", "Il vaudrait mieux qu'on parte tôt"],
+    ["f15.10", "¡Qué lástima que no puedas venir!", "Dommage que tu puisses pas venir !"],
+    ["f15.10", "No creo que él lo sepa.", "Je crois pas qu'il le sache"],
+    ["f11.13", "Aunque es tarde, no tengo sueño.", "Quoiqu'il soit tard, je n'ai pas sommeil"],
+    ["f11.13", "Aunque es tarde, no tengo sueño.", "Même s'il est tard, je n'ai pas envie de dormir"],
+    ["f11.13", "Come antes de que se enfríe. (la sopa)", "Mange avant qu'elle ne refroidisse"],
+    ["f11.13", "Salió sin que nadie lo viera. (él)", "Il est sorti sans que personne ne le voie"],
+    ["f11.13", "Salió sin que nadie lo viera. (él)", "Il est sorti sans que personne l'ait vu"],
+    ["f11.13", "Espera aquí hasta que regrese yo.", "Attends-moi ici jusqu'à ce que je revienne"],
+    ["f11.12", "les enfants ranger avant que leur père revenir", "Les enfants rangent avant que leur pere revienne"],
+    ["f11.17", "Cuando llegues, te enseñaré la casa.", "Je te montrerai la maison quand tu seras là"],
+    ["f11.17", "En cuanto termine, salgo.", "Dès que j'aurai terminé, je pars"],
+    ["f11.17", "En cuanto puedas, mándame la dirección.", "Envoie-moi l'adresse dès que tu peux"],
+    ["f11.17", "Si hace buen tiempo mañana, iremos a la playa.", "Demain, s'il fait beau, on ira à la plage"],
+    ["f11.17", "¿Qué vas a hacer cuando seas grande?", "Tu feras quoi quand tu seras grande ?"],
+    ["f4.23", "Dime qué pasó.", "Dis-moi ce qu'il s'est passé"],
+    ["f4.23", "¿Me puede decir qué hora es?", "Pourriez-vous me dire quelle heure il est, s'il vous plaît ?"],
+    ["f4.23", "¿Sabes dónde vive Marie?", "Sais-tu où Marie habite ?"],
+    ["f4.23", "No sé qué hacen mis vecinos.", "Je ne sais pas ce que mes voisins font"],
+    ["f4.22", "vous savoir où être la gare ?", "Vous savez où est la gare"],
+    ["f17.6", "Al día siguiente, me llamó. (ella)", "Le jour suivant, elle m'a appelé"],
+    ["f17.6", "Me preguntó qué hacía. (él a mí)", "Il m'a demandé ce que j'étais en train de faire"],
+    ["f17.6", "Preguntaron si había un hotel cerca. (ellos)", "Ils ont demandé s'il y avait un hôtel à côté"],
+    ["f17.4", "Hugo : « Je suis malade. » Qu'est-ce qu'il a dit ?", "Il m'a dit qu'il était malade"],
+    ["f17.4", "Ton chef : « Ne soyez pas en retard ! » Qu'est-ce qu'il t'a dit ?", "Il m'a demandé de ne pas être en retard"],
+  ]) { const x = say(set, q, typed); ok(x.ok === true, `${set}: «${typed}» is right`, J(x)); }
+  for (const [set, q, typed] of [
+    ["f14.6", "Tengo un hermano que vive en Canadá.", "J'ai un frère que vit au Canada."],
+    ["f14.6", "Busco la calle donde está el museo.", "Je cherche la rue que est le musée."],
+    ["f14.13", "Lo que me molesta es el ruido.", "Ce que me dérange, c'est le bruit."],
+    ["f14.13", "Tengo un amigo cuyo papá es cocinero.", "J'ai un ami dont son père est cuisinier."],
+    ["f14.13", "Es una pregunta en la que pienso seguido.", "C'est une question dont je pense souvent."],
+    ["f8.39", "¿El examen? Pienso en eso todos los días.", "L'examen ? J'en pense tous les jours."],
+    ["f8.39", "¿Paul? Hablamos de él ayer.", "Paul ? Nous en avons parlé hier."],
+    ["f8.39", "¿Mis hermanas? Pienso mucho en ellas.", "Mes sœurs ? Je leur pense beaucoup."],
+    ["f8.44", "¿Las llaves? Me las dio ayer. (él)", "Les clés ? Il les m'a données hier."],
+    ["f8.44", "¿El secreto? No se lo digas. (a él)", "Le secret ? Ne dis-le-lui pas."],
+    ["f15.3", "Quiero que vengas conmigo.", "Je veux que tu vienne avec moi."],
+    ["f15.3", "Tienen que tener paciencia. (ustedes)", "Il faut que vous avez de la patience."],
+    ["f15.10", "Espero que vengas el sábado.", "J'espère que tu viennes samedi."],
+    ["f15.10", "Dudo que este restaurante sea bueno.", "Je doute que ce restaurant est bon."],
+    ["f15.10", "Es posible que haga frío.", "Il est possible qu'il fera froid."],
+    ["f11.13", "Salió sin decir nada. (él)", "Il est parti sans dire rien."],
+    ["f11.13", "Desde que trabajo aquí, estoy contento.", "Depuis que je travaille ici, je sois content."],
+    ["f11.13", "Salió sin que nadie lo viera. (él)", "Il est parti sans que personne le voit."],
+    ["f11.17", "Cuando llegues, te enseñaré la casa.", "Quand tu arrives, je te montrerai la maison."],
+    ["f11.17", "Si llegas tarde, llámame.", "Si tu arriveras en retard, appelle-moi."],
+    ["f11.17", "Cuando estoy cansado, tomo café. (siempre)", "Quand je serai fatigué, je bois du café."],
+    ["f4.23", "¿Sabes dónde vive Marie?", "Tu sais où est-ce que Marie habite ?"],
+    ["f4.23", "No sé qué hacen mis vecinos.", "Je ne sais pas que font mes voisins."],
+    ["f17.6", "Me dijo que estaba cansada.", "Elle m'a dit qu'elle est fatiguée."],
+    ["f17.6", "Le dije que no viniera. (a él)", "Je lui ai dit de ne venir pas."],
+    ["f17.6", "Dijeron que vendrían. (ellos)", "Ils ont dit qu'ils viendront."],
+  ]) { const x = say(set, q, typed); ok(x.ok === false && !!x.msg, `${set}: «${typed}» is not, and is told why`, J(x)); }
+  // «avant qu'il ne parte»: that ne is optional — leaving it out is no "spoken" slip
+  const x = say("f11.12", "les enfants ranger avant que leur père revenir", "Les enfants rangent avant que leur pere revienne.");
+  ok(x.soft && !x.soft.includes("spoken"), "«avant que … revienne» without the optional ne: no note about ne", J(x));
+  // the ten lessons are built, production at the end; each rule is built or
+  // produced at least twice (compose, answer, translate), not only recognised
+  for (const id of ["s2.rel", "s2.relprep", "s2.yen", "s2.dpron", "s2.sj", "s2.sjuse", "s2.conj", "s2.quand", "s2.indq", "s2.disc"]) {
+    const sets = Object.values(C.CX.sets).filter(s => s.sec === id), sec = C.cxSection(id);
+    ok(sets.length >= 7 && sets.filter(s => s.end).length >= 2, `${id}: ${sets.length} sets, production at the end`);
+    const made = sets.filter(s => ["answer", "compose", "translate"].includes(s.t)).flatMap(s => s.items);
+    const thin = (sec.rules || []).filter(r => made.filter(it => it.r.includes(r)).length < 2);
+    ok(!thin.length, `${id}: every rule is produced at least twice`, thin.join(" "));
+  }
+}
+
 // ── no asterisk reaches the screen ──
 // Names (lessons, sheets, sets, rules) are shown as they are: no markup in
 // them. Everything else goes through the app's own gsMd: nothing left over.
@@ -647,7 +743,7 @@ globalThis.__today = "2026-12-14";
 
 // a table's form typed with its pronoun is said as typed, also before é / ê (never «je j'écoute»)
 {
-  const bad = Object.values(C.CX.sets).filter(s => s.gen).flatMap(s => C.cxSayItems(s).flatMap(it => C.cxSayAll(it, s))).filter(t => /^(je|que) (j'|je )|^(\S+) \1 (?!\1)/i.test(t) && !/^(nous nous|vous vous) /.test(t));
+  const bad = Object.values(C.CX.sets).filter(s => s.gen).flatMap(s => C.cxSayItems(s).flatMap(it => C.cxSayAll(it, s))).filter(t => /^(que )?je (j'|je )|^(\S+) \1 (?!\1)/i.test(t) && !/^(nous nous|vous vous) /.test(t));
   ok(!bad.length, "a table says one subject only", bad.slice(0, 5).join(" | "));
 }
 
@@ -672,7 +768,7 @@ globalThis.__today = "2026-12-14";
   ]) { const x = note(vf, given, false); ok(x[3] === false && (wrote === null || x[4] === wrote), `verb log: «${given}» a miss («${x[4]}»)`, J(x)); }
   ok(note(["prendre", "pc", "je"], "", false)[3] === false, "verb log: a blank is a miss");
   // both verb lessons feed it: most of their written sentences name their verb
-  for (const id of ["s0.verbs", "s1.pc", "s1.im", "s1.fu", "s1.co"]) {
+  for (const id of ["s0.verbs", "s1.pc", "s1.im", "s1.fu", "s1.co", "s2.sj"]) {
     const it = Object.values(V.CX.sets).filter(s => s.sec === id && !s.gen && !["pick", "write", "open"].includes(s.t)).flatMap(s => s.items);
     const n = it.filter(x => x.vf).length;
     ok(n / it.length >= 0.7, `${id}: ${n} of ${it.length} written sentences reach the verb log`);
@@ -694,6 +790,26 @@ globalThis.__today = "2026-12-14";
 for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (const r of sec.rules) {
   const n = Object.values(C.CX.sets).filter(s => !s.gen).flatMap(s => s.items.filter(i => (i.r || []).includes(r) && ["transform", "order", "answer", "compose", "translate"].includes(i.k || s.t))).length;
   ok(n >= 2, `${r}: ${n} sentences to build or say`);
+}
+
+// an answer without its Oui, / Non, (23 Dec 2026) — but not where oui / non / si is what's trained
+{
+  const find = (set, re) => C.cxSet(set).items.find(x => x.a && x.a.some(a => re.test(a)));
+  const chk = (set, re, t) => C.cxCheck(find(set, re), t, C.cxSection(C.cxSet(set).sec));
+  const y = chk("f8.38", /^Oui, j'y pense/, "J'y pense souvent.");
+  ok(y.ok && /^Oui, /.test(y.right), "«J'y pense souvent.» answers it; the full answer is shown", J(y));
+  ok(!chk("f8.38", /^Oui, j'y pense/, "Non, j'y pense souvent.").ok && !chk("f8.38", /^Oui, j'y pense/, "Oui.").ok, "…not with the opposite word, nor «Oui.» alone");
+  ok(!chk("f8.38", /^Oui, je me souviens d'elle/, "Je m'en souviens.").ok && /persona/.test(chk("f8.38", /^Oui, je me souviens d'elle/, "Je m'en souviens.").msg), "…a mistake in it still gets its message: a person is not *en*");
+  const si = C.cxSet("f19.3").items.find(x => (x.a || []).some(a => /^(Oui|Non|Si), /.test(a)));
+  ok(si && !C.cxCheck(si, si.a[0].replace(/^(Oui|Non|Si), /, ""), C.cxSection("s1.resp")).ok, "…in the lesson on oui / non / si it is asked");
+  ok(chk("f8.38", /je n'y crois pas/, "Je ne crois pas à la chance.").lead === "Non, " && !chk("f8.38", /je n'y crois pas/, "Non, je ne crois pas à la chance.").lead, "…and its missing Non, is not marked as a mistake");
+  // hyphens left out
+  const at = C.cxSet("f4.2").items.find(x => (x.a || []).some(a => /^A-t-il/.test(a)));
+  ok(C.cxCheck(at, "A t il faim ?", null).ok && !C.cxCheck(at, "A il faim ?", null).ok, "«A t il faim ?» lacks only its hyphens; «A il faim ?» its -t-");
+  // Stage 2A: explanations that must be true of what was written
+  ok(/que/.test(chk("f11.13", /^J'y vais à condition que/, "J'y vais si tu m'accompagnes.").msg) && !/bien que\*\* no lleva/.test(chk("f11.13", /^J'y vais à condition que/, "J'y vais si tu m'accompagnes.").msg), "si for à condition que: not told about bien que");
+  ok(/No repitas/.test(chk("f8.38", /je n'y crois pas/, "Non, je ne crois pas à la chance.").msg), "the thing repeated: «no repitas la cosa»");
+  ok(/orden/.test(chk("fx.dpr.4", /^Oui, envoie-les-moi/, "Oui, tu peux me les envoyer.").msg), "«tu peux me les envoyer»: right French, but an order is asked");
 }
 
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);

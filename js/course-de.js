@@ -255,10 +255,14 @@ function cxDueRules(now = Date.now()) {
 // for a verb form that is ambiguous without it, see cxUmlautChoice.
 function cxStrict(s) {
   if (CX_FR) return CXF.strict(s);
-  return String(s || "").normalize("NFC").toLowerCase().replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").replace(/\s+/g, " ").trim();
+  // (geht's · geht’s, as a phone types it · gehts: all three are the same word)
+  return String(s || "").normalize("NFC").toLowerCase().replace(/([a-zäöüß]) ?['’‘`´ʼ] ?s(?![a-zäöüß])/g, "$1s")
+    .replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").replace(/\s+/g, " ").trim();
 }
 // (any accent, as everywhere in the app: cafe = Café, Muller = Müller)
 function cxLoose(s) { if (CX_FR) return CXF.loose(s); return cxStrict(s).replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC"); }
+// (German: a hyphen left out is a spelling, not a mistake — E-Mail, E Mail, Email)
+function cxSame(s) { return CX_FR ? cxLoose(s) : cxLoose(s).replace(/(^| )email/g, "$1e mail").replace(/-/g, " ").replace(/\s+/g, " ").trim(); }
 function cxToks(s) { if (CX_FR) return CXF.toks(s); return cxLoose(s).split(" ").filter(Boolean); }
 // An umlaut in what was typed where the answer has the plain vowel (the
 // two equal otherwise): → { typed, right } — the two words — or null.
@@ -716,7 +720,46 @@ function cxQuizSayText(Q) {
   if (CX_FR && CXF.tensePart.test(s.replace(/[.!?]$/, "").trim())) return "";
   return s.replace(CX_NOT_LET, "").length < 2 || !cxGermanish(s) ? "" : s;
 }
+// ── «JA, …» LEFT OUT ──
+// A question answered in a whole sentence, without the Ja, / Nein, (Oui, /
+// Non,) in front: «Hast du ein Auto? (nein)» — «Ich habe kein Auto.» That is
+// a right answer, in both languages. Only in the drills that ask a question
+// (t: "answer"); Doch, and Si, stay: there the little word is the answer.
+// (oui / non / si is what the French lesson s1.resp trains: there too it stays.)
+// (one word alone — Ja, bitte. — is no sentence without it: it stays too.)
+// → { item: the same item with answers without it, full: answer → as listed }, or null.
+const CX_LEAD = CX_FR ? /^(Oui|Non), +/ : /^(Ja|Nein), +/;
+const CX_LEAD_TYPED = CX_FR ? /^\s*(oui|non|si\s*,|mais oui|mais non|bien s[uû]r)(?![a-zà-ÿ])/i : /^\s*(ja|nein|doch)(?![a-zäöüß])/i;
+let _cxAskItems = null;
+function cxLeadless(item, typed) {
+  if (!item || item.o || !typed || CX_LEAD_TYPED.test(typed)) return null;
+  if (!_cxAskItems) {
+    _cxAskItems = new WeakSet();
+    Object.values(CX.sets).forEach(set => { if (set.t === "answer" && set.sec !== "s1.resp") (set.items || []).forEach(it => _cxAskItems.add(it)); });
+  }
+  if (!_cxAskItems.has(item) || !(item.a || []).some(a => CX_LEAD.test(a))) return null;
+  const full = new Map(), a = (item.a || []).map(x => { let y = x.replace(CX_LEAD, "").replace(/^./, c => c.toUpperCase()); if (cxToks(y).length < 2) y = x; if (!full.has(y)) full.set(y, x); return y; });
+  return { item: Object.assign({}, item, { a: [...new Set(a)] }), full: x => full.get(x) || x };
+}
+// «Also right»: at most three, the ones that say it most differently — an item
+// may accept eighty (every word order), and a wall of them teaches nothing.
+// → { list, more: how many are not shown }.
+const CX_ALSO_MAX = 3;
+function cxAlso(item, right) {
+  const all = (item.a || []).filter(a => a !== right);
+  if (all.length <= CX_ALSO_MAX) return { list: all, more: 0 };
+  const T = new Map([right, ...all].map(a => [a, cxToks(a)])), list = [];
+  const far = a => Math.min(...[right, ...list].map(b => cxMinus(T.get(a), T.get(b)).length + cxMinus(T.get(b), T.get(a)).length));
+  while (list.length < CX_ALSO_MAX) {
+    let best = null, d = -1;
+    all.forEach(a => { if (list.includes(a)) return; const x = Math.min(far(a), 4); if (x > d) { d = x; best = a; } }); // (a tie: the first listed)
+    list.push(best);
+  }
+  return { list: all.filter(a => list.includes(a)), more: all.length - list.length };
+}
 function cxCheck(item, typed, sec) {
+  const ll = cxLeadless(item, typed);
+  if (ll) { const r = cxCheck(ll.item, typed, sec), right = ll.full(r.right); return Object.assign(r, { right, lead: (right.match(CX_LEAD) || [""])[0] }); }
   const fills = cxGapFills(item), answers = [...cxAnswers(item), ...fills, ...(item.k === "order" || item.fixed ? [] : cxOrders(item))];
   let t = String(typed || "").trim(), inner = null;
   if (t && !answers.some(a => cxLoose(a) === cxLoose(t))) { inner = cxGapInner(item, t); if (inner) t = inner.text; }
@@ -737,7 +780,7 @@ function cxCheck(item, typed, sec) {
   if (CX_FR) for (const a of answers) if (CXF.spokenNe(a, t)) return { ok: true, soft: ["spoken"], right: a };
   let extraUml = null;
   for (const a of answers) {
-    if (cxLoose(a) === cxLoose(t)) {
+    if (cxSame(a) === cxSame(t)) {
       // An umlaut typed where the answer has none is no forgiven slip: it
       // makes another word (müssten for mussten, schön for schon) — umlauts
       // are never needed, so one typed is meant (as in the verb track).
@@ -775,7 +818,7 @@ function cxCheck(item, typed, sec) {
   // Only the verb form is off (du wohnt for du wohnst): say so — the item's
   // rule is about something else (a pronoun, the word order) and was right.
   // (a lesson's own diagnosis comes first: it names the rule behind the slip)
-  const v = d ? "" : cxVerbSlip(item, T, A);
+  const v = d ? "" : cxVerbSlip(item, T, A, t);
   if (d) { res.rule = d.rule; res.msg = d.msg; if (d.hard) delete res.near; }
   else if (v) { res.msg = v; res.verb = true; delete res.near; }
   if (!res.rule) res.rule = (item.r || [])[0] || null;
@@ -785,11 +828,13 @@ function cxCheck(item, typed, sec) {
 // generated item's inf): the message naming the right form, else "".
 // The words you wrote instead must be forms of the same verb (another
 // person or tense) — a different word is a different mistake.
-function cxVerbSlip(item, T, A) {
+function cxVerbSlip(item, T, A, raw) {
   if (typeof vxVerb !== "function" || typeof vxForm !== "function") return "";
   const vf = item.inf ? [[item.inf, item.t || "pr", item.p || "er"]] : item.vf || [];
   const miss = cxMinus(A, T), extra = cxMinus(T, A);
   if (!miss.length || !extra.length) return "";
+  // (quoted as written, umlauts and accents kept: «du fährt» is not told "not fahrt")
+  const own = CX_FR ? CXF.words(raw) : cxStrict(raw).split(" "), wrote = w => (own.find(o => cxLoose(o) === w) || w).toLowerCase();
   const persons = typeof VX_PERSONS !== "undefined" && VX_PERSONS.length ? VX_PERSONS : ["ich", "du", "er", "wir", "ihr", "sie"];
   for (const [inf, t, p] of vf) {
     const x = vxVerb(inf); let f = null;
@@ -803,7 +848,7 @@ function cxVerbSlip(item, T, A) {
     const stem = CX_FR ? CXF.stem(x.inf) : cxLoose(x.inf).replace(/^sich /, "").replace(/(e?n)$/, "");
     const isForm = w => forms.has(w) || (stem.length >= 3 && w.startsWith(stem.slice(0, Math.max(3, stem.length - 1))));
     if (!extra.every(isForm)) continue;
-    const right = (f.acc || [f.ans])[0], typed = extra.join(" ");
+    const right = (f.acc || [f.ans])[0], typed = extra.map(wrote).join(" ");
     // (ich, du, wir, ihr name the subject; er and sie can stand for many)
     return (CX_FR ? CXF.namePersons : ["ich", "du", "wir", "ihr"]).includes(p) ? cxT("With **{0}**, the verb is **{1}**, not {2}.", p, right, typed)
       : cxT("The verb form here is **{0}**, not {1}.", right, typed);
@@ -821,6 +866,8 @@ function cxVerbSlip(item, T, A) {
 // didn't say which. Picking right is right; picking the other is a miss.
 // Tiles never ask (they carry the umlaut). → the choice + the word typed, or null.
 function cxUmlautChoice(item, typed) {
+  const ll = cxLeadless(item, typed);
+  if (ll) item = ll.item;
   // French: à / où / là / dû / sûr typed without the accent (course-fr.js)
   if (CX_FR) return CXF.choice(item, typed, cxAnswers(item));
   if (typeof vxUmlautChoice !== "function" || typeof vxVerb !== "function" || typeof vxForm !== "function") return null;

@@ -47,6 +47,7 @@ const course = lang => {
   return [
     C(p + "validate", lang, "tools/course/validate.mjs", L, { needs }),
     C(p + "t-unit", lang, "tools/course/t-unit.mjs", L, { needs }),
+    C(p + "keys", lang, "tools/course/keys.mjs", L, { needs }),
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
@@ -63,7 +64,7 @@ const course = lang => {
     C(p + "sim", lang, "tools/course/sim.mjs", lang === "fr" ? ["--app", "fr", "--on"] : [], { slow: true, needs }),
     C(p + "sim-app", lang, "tools/course/sim-app.mjs", [...L, "--days", "45"], { browser: true, slow: true, needs }),
     // (45 days end at the first Stage 1 lessons: a longer run plays the whole of Stage 1 too)
-    ...(lang === "fr" ? [C(p + "sim-app-long", lang, "tools/course/sim-app.mjs", [...L, "--days", "135", "--must", "s1.order,s1.neg2,s1.resp,s1.pc,s1.cod,s1.coi,s1.verbcod,s1.codcoi,s1.yen,s1.quel,s1.prep,s1.time,s1.conj,s1.modal,s1.savoir,s1.refl,s1.im,s1.pcim,s1.verbprep,s1.fu,s1.comp,s1.adv,s1.adj,s1.inf,s1.co,s1.tout,s1.impron,s1.recap"], { browser: true, slow: true, needs })] : []),
+    ...(lang === "fr" ? [C(p + "sim-app-long", lang, "tools/course/sim-app.mjs", [...L, "--days", "170", "--must", "s1.order,s1.neg2,s1.resp,s1.pc,s1.cod,s1.coi,s1.verbcod,s1.codcoi,s1.yen,s1.quel,s1.prep,s1.time,s1.conj,s1.modal,s1.savoir,s1.refl,s1.im,s1.pcim,s1.verbprep,s1.fu,s1.comp,s1.adv,s1.adj,s1.inf,s1.co,s1.tout,s1.impron,s1.recap,s2.rel,s2.relprep,s2.yen,s2.dpron,s2.sj,s2.sjuse,s2.conj,s2.quand,s2.indq,s2.disc"], { browser: true, slow: true, needs })] : []),
   ];
 };
 // (a script that serves its own copy gets a port of its own)

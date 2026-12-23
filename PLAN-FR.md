@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Session 7 (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7 and 8 (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -1598,6 +1598,142 @@ the old test (1 game in 28), 0 in 28 with the mended one; both languages pass.
 **Voice.** 99 clips (3,587 characters), none refused; 52,664 / 52,664.
 December: 671,198 of the 900,000 guard.
 
+### Session 8 — 23 Dec 2026 · Stage 2A: relatives, y / en, two pronouns, subjonctif, conjunctions, quand, indirect questions, reported speech (`plan-fr/S08-stage2a.md`)
+
+**Branch.** `claude/beautiful-cannon-wk113f`, on `main` with Session 7 and its
+audit. No §2 decision open: no question asked. Baseline first, on an untouched
+copy.
+
+**1 · The lessons: the first ten of B1.** 7 packs in `js/course/fr/` (`s2-rel,
+s2-relprep, s2-yen, s2-dpron, s2-subj, s2-conj, s2-disc`): **14 sheets, 53
+rules, 94 drill sets, 812 items** (2 of the sets are tables made by the verb
+engine).
+
+| Lesson | Sheets | Rules | Sets | Items |
+|---|---:|---:|---:|---:|
+| s2.rel · Relativos: qui, que, où | 2 | 7 | 11 | 103 |
+| s2.relprep · dont, ce qui / ce que, lequel | 2 | 8 | 10 | 90 |
+| s2.yen · y / en con verbos | 1 | 4 | 9 | 81 |
+| s2.dpron · Dos pronombres: me le, le lui, y en | 1 | 4 | 9 | 79 |
+| s2.sj · Subjonctif | (verb track) | (`gs:`) | 9 | 63 + tables |
+| s2.sjuse · ¿Indicativo o subjuntivo? | 2 | 7 | 10 | 88 |
+| s2.conj · bien que, pour que, avant que · après que | 2 | 7 | 10 | 87 |
+| s2.quand · Contraste: quand + futur · si o quand | 1 | 4 | 8 | 67 |
+| s2.indq · Preguntas indirectas: si, ce que, où | 1 | 4 | 8 | 69 |
+| s2.disc · Discurso indirecto y concordancia | 2 | 8 | 10 | 85 |
+
+- From Spanish outwards: *que* is **qui** or **que**; *el día **que*** → le jour
+  **où**; *lo que* → **ce qui / ce que**; *pienso **en** eso* → j'**y** pense; *se
+  lo doy* → je **le lui** donne; *espero que vengas* → j'espère que +
+  **indicatif**; *cuando llegues* → quand + **futur**; *aunque* → **bien que**
+  + subjonctif, **même si** + indicatif; *me pidió que cerrara* → il m'a
+  demandé **de fermer**.
+- **76 typical mistakes** in the validator, each named by its rule and
+  a word of its message; 50 right variants and 26 close wrong ones in `fr.t-unit`;
+  every rule is produced at least twice (compose, answer, translate).
+- 803 new Spanish glosses (4,182, none missing). ✍️ 6 new B1 prompts (51 in all).
+- No deck addition. The inventory: 302 of 430 exercises covered (70.2 %).
+- Sheet budget: still 138 of 140.
+
+**2 · Reading.** One reader (Claude), **not a native speaker**: forms, rules,
+naturalness, right answers refused, then each message on a wrong answer. Changed
+on the way: sentences where the two subjects were the same person after *avant
+que* and *à condition que* (against the sheet's own rule); an accepted-looking
+wrong option; many more natural answers (*il se peut que, ce qu'il s'est passé,
+le jour suivant, demain, s'il fait beau*…); messages that spoke of another
+mistake (*dont … en, avant de que, peur que je*…). `slips.mjs 8`: 41,120 answers
+with one slip, none let pass.
+
+**3 · Engine (French only).** The optional *ne* of *avant qu'il **ne** parte* is
+no negation: leaving it out no longer gets the «ne dropped» note.
+
+**4 · Tests that were wrong, mended.** The table check took *que je parle* for
+two subjects; the upgrade test wanted the first right answer in the log, where
+the app rightly quotes the nearest one.
+
+**5 · Pacing.** `sim --on` and `--arrive --grow 1.3` pass, all rules Known.
+`--matrix` **42 / 54**, as at Session 7. `fr.sim-app-long` now runs **170 days**
+and asks for these ten lessons too.
+
+**6 · Tests.** `fr.validate` 76,950 → 95,842 (give or take a few: random draws),
+`fr.t-unit` 576 → 673, `t-course`, `t-edge`, `t-upgrade` (the new lessons over
+real progress: nothing earlier changes), `strings` pass. German `de.validate`
+107,103 and `de.t-unit` 948, as before; no German file changed. Full `check-all`
+on the untouched copy: 98 / 98; on this tree, see the audit below.
+
+**Voice.** 1,957 clips (74,169 characters), none refused; 54,621 / 54,621.
+December: 745,367 of the 900,000 guard.
+
+**Left for later.** A native speaker has not read or heard these lessons, and
+nobody has listened to the new clips. The plus-que-parfait of reported speech is
+shown ready-made (*avait / était* + participle): its own lesson is Session 9's.
+
+### Session 8 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`b0fd576`). Read again in
+full: the ten lessons, every sheet, rule, quiz, all 812 items. Then tried by
+machine: 139 natural answers written on purpose, 41,500 answers with one
+slip and their messages read, every right answer of both courses typed the way
+phones type it (170,000). **One reader (Claude), not a native speaker; nothing
+listened to.**
+
+**1 · Bugs in both apps, there before Session 8, mended.**
+- **An answer without its *Oui, / Non,* (*Ja, / Nein,*) was refused:** «Tu penses
+  souvent à ton pays ? (oui)» — *J'y pense souvent.* 496 French and 190 German
+  answers. Now right, and the full answer is shown. Not where the little word is
+  the point (*si*, *doch*, the lesson s1.resp), and never with the opposite word.
+- **Wie geht’s with the curly apostrophe was refused in German:** iPhones
+  type that one by default. *geht's, geht’s, gehts* are all right now.
+- *E Mail, Email* for *E-Mail*; *A t il faim ?* without its hyphens: right (in
+  French with the note about the hyphen).
+- **The verb message dropped the accents of what I wrote** (*du fährt* → «not
+  fahrt»): it quotes it as written.
+- New check for all this: `tools/course/keys.mjs` (`de.keys`, `fr.keys`).
+
+**2 · Content of Session 8 — found and mended.**
+- **Correct French called wrong:** *appelle-moi quand tu arrives* and *dès que tu
+  arrives*. The sheet now says they are heard, and the drill asks another
+  sentence.
+- **Explanations that weren't true of what was written:** *si tu m'accompagnes*
+  was told about *bien que*; *je m'en souviens* (of a person) about à / de; the
+  thing repeated was called a missing *lo*; *dè que*, «sobra de»; *ce que est
+  arrivé*, about *qu'est-ce que*; *votres*, about the subjonctif; *Elle est où*
+  without its *où*, about relatives.
+- **Odd answers accepted:** *soyez patient* said to several people, *je sache
+  français*.
+- **More right answers:** about 25 (*c'est possible que, la fête où je suis
+  invité, puisse m'entendre, dès que j'ai fini*…).
+- **Rules made exact:** the *si* of a condition never takes the futur, the *si*
+  of «no sé si» does; *il est probable que* + indicatif is the usual, the
+  subjonctif is sometimes seen.
+
+**3 · Tracking and logs — nothing wrong.** `fr.t-upgrade`: words, rules, XP, days
+and texts unchanged by the update; every new rule climbs, a first miss opens its
+🩹 repair, a second takes it down a stage; the learning log, the usage log and the
+verb log agree; an older app keeps what it doesn't know.
+
+**4 · Scale.** French course files: 1.55 MB, 385 KB compressed (1.21 / 300 at
+Session 7); the German ones are 2.7 MB / 716 KB. Saved state in the upgrade
+test: 401 KB of the 1 MB a cloud document holds. The voice: 188 MB.
+`--matrix` 42 / 54, as before.
+
+**5 · Style.** **«También correcto» was a wall:** it listed every accepted answer,
+up to 81 sentences (200 French and 100 German items had more than three). Now the
+three that differ most, and «+22» for the rest. A *Non,* left out is no longer
+marked as a mistake in the correction. Nothing added to any screen. A Session 8 lesson has 1.5 sheets, 6
+rules and 81 questions (Session 7: 1.5, 6, 98). Nothing wider than 360 px.
+
+**6 · German.** No lesson, deck or voice is changed; the mends of point 1
+only accept more or quote better, and point 5 shortens a list. `de.t-unit` 948 → 957.
+
+**Checks.** `fr.validate` 95,988, `fr.t-unit` 682, `fr.keys` 71,440, `de.validate`
+107,110 (it varies by a few), `de.t-unit` 957, `de.keys` 98,842; both courses' `t-course`, `t-edge`
+and `sim` pass. The full `check-all` on the final tree: **100 / 100**
+(the 98 of before, all as in the baseline, and `de.keys`, `fr.keys`).
+
+**Voice.** 2,315 characters, none refused; 54,646 / 54,646. December:
+747,682 of the 900,000 guard.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -1652,6 +1788,14 @@ What doesn't fit waits for the next month.
   for a month after the content sessions.
 - 23 Dec 2026 (Session 7 audit): the new right answers (3,587 characters);
   52,664 / 52,664. **December 671,198 — about 228,000 left** for Session 8+.
+- 23 Dec 2026 (Session 8): 1,957 clips — the ten lessons of Stage 2A, their
+  longer sentences and more right answers (74,169 characters); 54,621 / 54,621.
+  **December 745,367 — about 154,000 left** for Session 9 (four more lessons
+  than this one: count about 100,000). Still to record: `thread-ear` (about
+  216,000), in a month after the content sessions.
+- 23 Dec 2026 (Session 8 audit): the new right answers (2,315 characters);
+  54,646 / 54,646. **December 747,953 — about 152,000 left** for Session 9 (with the 271
+  characters of the German re-recordings merged from main the same day).
 
 ---
 
@@ -1817,3 +1961,18 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 7 audit) — When two right answers are equally far from
   what I wrote, the feedback compares with the one **spelt nearest** (French
   only).
+- 23 Dec 2026 (Session 8) — *Il a dit qu'il **viendra*** is said and correct when
+  the thing is still to come: the sheet says so. The drills train the agreement
+  of tenses (*viendrait*), which always works, and refuse the other with the reason.
+- 23 Dec 2026 (Session 8) — *Je m'en rappelle* is heard a lot, but the drills ask
+  for the standard *je m'en souviens* / *je me la rappelle*. A pronoun answer is
+  right without repeating the «Le livre ?» of the question.
+- 23 Dec 2026 (Session 8 audit) — **An answer without its *Oui, / Non,* (*Ja, /
+  Nein,*) is right** in both courses, only in the drills that ask a question; the
+  full answer is shown. *Si* and *doch* stay asked, and s1.resp asks them all.
+- 23 Dec 2026 (Session 8 audit) — *Quand* and *dès que* + présent are heard, above
+  all in orders: the sheet says so, the drills train the futur. *Il est probable
+  que* is taught with the indicatif.
+- 23 Dec 2026 (Session 8 audit) — «Also right / También correcto» shows **three
+  answers at most**, the ones that differ most, in both courses (`cxAlso`): accept as
+  many as are right, the screen stays short.

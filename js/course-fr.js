@@ -50,7 +50,8 @@ function cxfWords(s) {
 // Loose key: no accents, no hyphens — a soft slip, said in the feedback.
 // (an apostrophe left out — «je n ai», easy on a phone — is a soft slip: n ai = n'ai)
 function cxfLoose(s) {
-  return cxfWords(cxfStrict(s).replace(/(^| )(j|l|m|t|s|n|c|d|qu) (?=[aeiouyhéèêàâîôûœ])/g, "$1$2'")).join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFC");
+  // (a t il, parle t elle: the hyphens left out — not an elided te)
+  return cxfWords(cxfStrict(s).replace(/ t (?=(il|elle|on)( |$))/g, "-t-").replace(/(^| )(j|l|m|t|s|n|c|d|qu) (?=[aeiouyhéèêàâîôûœ])/g, "$1$2'")).join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFC");
 }
 function cxfToks(s) { return cxfLoose(s).split(" ").filter(Boolean); }
 const cxfPlain = w => String(w).normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
@@ -106,6 +107,9 @@ function cxfSpokenNe(a, t) {
   // (only around a conjugated verb: "ne pas sortir" — ne right before its
   // negative word, an infinitive's block — keeps its ne even when spoken)
   if (/\bne (pas|jamais|plus|rien|point)\b/.test(A)) return false;
+  // (and one with a negative word of its own: «avant qu'il ne parte» has none
+  // — that ne is optional, its answer without it is listed)
+  if (!/\b(ne\b|n').*\b(pas|jamais|plus|rien|personne|que|aucune?|ni)\b/.test(A) && !/\b(jamais|rien|personne|aucune?|ni)\b.*\b(ne\b|n')/.test(A)) return false;
   // (je n'ai pas → j'ai pas: the elision moves to the word before — compared unelided)
   const unel = s => s.replace(/\b([jmtslcd])' ?/g, "$1e ").replace(/\s+/g, " ").trim();
   const drop = A.replace(/\bne /g, "").replace(/\bn' ?/g, "").replace(/\s+/g, " ").trim();
