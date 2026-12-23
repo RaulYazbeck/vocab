@@ -19,7 +19,7 @@ cxPack({
   sections: {
     "s1.comp": {
       rules: {
-        "cmp.que": "plus / moins / aussi … que: *como* también es que",
+        "cmp.que": "plus / moins / aussi … que: «como» también es que",
         "cmp.qte": "plus de, moins de, autant de + sustantivo",
         "cmp.verb": "il travaille plus, autant que moi (nunca «que je»)",
         "cmp.num": "más de diez → plus de dix",
@@ -115,7 +115,8 @@ cxPack({
         { t: "swap", from: "^(de|d'|du)$", to: "^(que|qu')$", rule: "cmp.que", msg: "Lo que comparas va después de **que**: aquí, **{right}**.", hard: true },
         { t: "missing", tok: "^(de|d')$", rule: "", msg: "Falta **de**: con un sustantivo o un número es **plus de, moins de, autant de**." },
         { t: "missing", tok: "^(que|qu')$", rule: "cmp.que", msg: "Falta **que**: une las dos cosas que comparas." },
-        { t: "grow", add: "e|s|es", rule: "", msg: "Falta la concordancia: **{right}**.", hard: true },
+        // (only adjectives: «moin», «plu» are slips, not agreements)
+        { t: "grow", add: "e|s|es", tok: "(bel|autr|calm|cher|fort|grand|gentil|haut|lourd|jeun|petit|rapid|venu|vieil|long)l?e?s?", rule: "", msg: "Falta la concordancia: **{right}**.", hard: true },
       ],
       drills: [
         { id: "fx.cmp.1", t: "pick", title: "¿Cuál va?", how: "Más, menos, tan, tanto… y lo que sigue.", items: [
@@ -212,10 +213,10 @@ cxPack({
           { q: "Tu travailles autant que ton collègue ? (non, −)", a: ["Non, je travaille moins.", "Non, je travaille moins que lui.", "Non, je travaille moins que mon collègue."], r: ["cmp.verb"] },
           { q: "Quel est le plus beau quartier de ta ville ? (le centre)", a: ["Le centre est le plus beau quartier.", "Le centre est le plus beau quartier de ma ville.", "Le plus beau quartier est le centre.", "Le plus beau quartier, c'est le centre.", "Le plus beau quartier de ma ville est le centre.", "Le plus beau quartier de ma ville, c'est le centre."], r: ["cmp.sup", "cmp.de"], diag: SUP },
           { q: "Tu cuisines mieux que ta mère ? (non, elle)", a: ["Non, elle cuisine mieux.", "Non, elle cuisine mieux que moi.", "Non, ma mère cuisine mieux.", "Non, ma mère cuisine mieux que moi.", "Non, c'est elle qui cuisine mieux.", "Non, c'est elle qui cuisine le mieux.", "Non, c'est ma mère qui cuisine mieux.", "Non, c'est ma mère qui cuisine le mieux."], r: ["cmp.mieux", "cmp.verb"] },
-          { q: "Le pain est bon ici ? (oui / meilleur / au supermarché)", a: ["Oui, il est meilleur qu'au supermarché.", "Oui, le pain est meilleur qu'au supermarché.", "Oui, le pain ici est meilleur qu'au supermarché."], r: ["cmp.meil"] },
+          { q: "Le pain est bon ici ? (oui / meilleur / au supermarché)", a: ["Oui, il est meilleur qu'au supermarché.", "Oui, le pain est meilleur qu'au supermarché.", "Oui, le pain ici est meilleur qu'au supermarché.", "Oui, il est meilleur ici qu'au supermarché.", "Oui, le pain est meilleur ici qu'au supermarché.", "Oui, il est bien meilleur qu'au supermarché."], r: ["cmp.meil"] },
           { q: "Combien de personnes sont venues ? (más de 50)", a: ["Plus de cinquante personnes sont venues.", "Plus de cinquante.", "Plus de cinquante personnes.", "Il y avait plus de cinquante personnes.", "Il y a eu plus de cinquante personnes.", "Il est venu plus de cinquante personnes."], r: ["cmp.num"] },
           { q: "Il y a autant de monde que ce matin ? (non, +)", a: ["Non, il y a plus de monde.", "Non, il y a plus de monde que ce matin.", "Non, il y a plus de gens.", "Non, il y a plus de gens que ce matin.", "Non, il y en a plus.", "Non, il y en a plus que ce matin."], r: ["cmp.qte"] },
-          { q: "C'est loin, chez toi ? (− / chez Paul)", a: ["C'est moins loin que chez Paul.", "Non, c'est moins loin que chez Paul."], r: ["cmp.que"] },
+          { q: "C'est loin, chez toi ? (− / chez Paul)", a: ["C'est moins loin que chez Paul.", "Non, c'est moins loin que chez Paul.", "Chez moi, c'est moins loin que chez Paul."], r: ["cmp.que"] },
           { q: "Quel est le meilleur moment de ta journée ? (le matin)", a: ["Le meilleur moment, c'est le matin.", "Le meilleur moment est le matin.", "Le meilleur moment de ma journée, c'est le matin.", "Le meilleur moment de ma journée est le matin.", "Le matin est le meilleur moment.", "Le matin est le meilleur moment de ma journée.", "Le matin, c'est le meilleur moment.", "Le matin, c'est le meilleur moment de ma journée."], r: ["cmp.meil", "cmp.de"], diag: SUP },
         ] },
         // ── 12.12: production — build ──
@@ -236,7 +237,7 @@ cxPack({
           { q: "Tengo menos tiempo que antes.", a: ["J'ai moins de temps qu'avant."], r: ["cmp.qte"] },
           { q: "Es el mejor restaurante de la ciudad.", a: ["C'est le meilleur restaurant de la ville."], r: ["cmp.meil", "cmp.de"], diag: SUP },
           { q: "Hoy me siento mejor.", a: ["Aujourd'hui, je me sens mieux.", "Aujourd'hui, je vais mieux.", "Aujourd'hui, ça va mieux.", "Je me sens mieux aujourd'hui.", "Je vais mieux aujourd'hui.", "Ça va mieux aujourd'hui."], r: ["cmp.mieux"] },
-          { q: "París es la ciudad más grande de Francia.", a: ["Paris est la plus grande ville de France.", "Paris est la ville la plus grande de France."], r: ["cmp.sup", "cmp.de"], diag: SUP },
+          { q: "París es la ciudad más grande de Francia.", a: ["Paris est la plus grande ville de France.", "Paris est la ville la plus grande de France.", "Paris, c'est la plus grande ville de France.", "Paris, c'est la ville la plus grande de France."], r: ["cmp.sup", "cmp.de"], diag: SUP },
           { q: "Trabajo tanto como ella.", a: ["Je travaille autant qu'elle."], r: ["cmp.verb"] },
           { q: "Este libro cuesta más de cien pesos.", a: ["Ce livre coûte plus de cent pesos."], r: ["cmp.num"] },
           { q: "Mi café es mejor que el tuyo. (el tuyo = le tien)", a: ["Mon café est meilleur que le tien.", "Mon café est meilleur que le vôtre."], r: ["cmp.meil"] },

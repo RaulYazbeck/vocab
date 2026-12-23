@@ -2298,20 +2298,25 @@ s	_course:s1.adj	J'ai ma propre chambre.
 s	_course:s1.adj	J'ai mangé le dernier gâteau.
 s	_course:s1.adj	J'ai mangé le gâteau.
 s	_course:s1.adj	J'ai mis mes vieilles chaussures.
+s	_course:s1.adj	J'ai un appart neuf.
 s	_course:s1.adj	J'ai un appartement neuf.
+s	_course:s1.adj	J'ai un nouvel appart.
 s	_course:s1.adj	J'ai un nouvel appartement.
 s	_course:s1.adj	J'ai un nouvel ordinateur.
 s	_course:s1.adj	J'ai une nouvelle adresse.
 s	_course:s1.adj	J'aime les fleurs blanches.
 s	_course:s1.adj	J'y suis allé la semaine dernière.
 s	_course:s1.adj	J'étais au Mexique la semaine dernière.
+s	_course:s1.adj	J'étais au Mexique la semaine passée.
 s	_course:s1.adj	Je cherche des bottes marron.
 s	_course:s1.adj	Je descends à la prochaine station.
 s	_course:s1.adj	Je descends à la station.
 s	_course:s1.adj	Je pars le mois prochain.
 s	_course:s1.adj	Je partirai le mois prochain.
 s	_course:s1.adj	Je suis arrivé la semaine dernière.
+s	_course:s1.adj	Je suis arrivé la semaine passée.
 s	_course:s1.adj	Je suis arrivée la semaine dernière.
+s	_course:s1.adj	Je suis arrivée la semaine passée.
 s	_course:s1.adj	Je vais partir le mois prochain.
 s	_course:s1.adj	Je veux avoir ma propre chambre.
 s	_course:s1.adj	Je veux ma propre chambre.
@@ -2331,6 +2336,7 @@ s	_course:s1.adj	La semaine dernière, nous nous sommes vus.
 s	_course:s1.adj	La semaine dernière, on s'est vu.
 s	_course:s1.adj	La semaine dernière, on s'est vues.
 s	_course:s1.adj	La semaine dernière, on s'est vus.
+s	_course:s1.adj	La semaine passée, j'étais au Mexique.
 s	_course:s1.adj	La semaine prochaine, ils reviennent.
 s	_course:s1.adj	La soupe est bonne?
 s	_course:s1.adj	La valise marron est à moi.
@@ -2348,10 +2354,8 @@ s	_course:s1.adj	Ma sœur est grande et très sportive.
 s	_course:s1.adj	Ma sœur est sportive et grande.
 s	_course:s1.adj	Ma sœur est sportive et très gentille.
 s	_course:s1.adj	Ma sœur est sérieuse.
-s	_course:s1.adj	Ma sœur est très sérieuse et très sérieuse.
 s	_course:s1.adj	Ma sœur est très sérieuse et très travailleuse.
 s	_course:s1.adj	Ma sœur est très travailleuse et très sérieuse.
-s	_course:s1.adj	Ma sœur est très travailleuse et très travailleuse.
 s	_course:s1.adj	Ma tante est vieille.
 s	_course:s1.adj	Ma veste est gris foncé.
 s	_course:s1.adj	Ma voisine est curieuse et gentille.
@@ -2371,24 +2375,31 @@ s	_course:s1.adj	Mon vieil ami Paul habite à Nice.
 s	_course:s1.adj	Non, c'est un hôtel vieux.
 s	_course:s1.adj	Non, c'est un vieil hôtel.
 s	_course:s1.adj	Non, cet hôtel est vieux.
+s	_course:s1.adj	Non, elle est froide et elle est trop salée.
 s	_course:s1.adj	Non, elle est froide et trop salée.
 s	_course:s1.adj	Non, elle est trop salée et froide.
 s	_course:s1.adj	Non, il est vieux.
 s	_course:s1.adj	Non, j'ai ma propre chambre.
 s	_course:s1.adj	Non, l'hôtel est vieux.
+s	_course:s1.adj	Non, la soupe est froide et trop salée.
 s	_course:s1.adj	Nous allons partir le mois prochain.
 s	_course:s1.adj	Nous avons notre propre maison.
 s	_course:s1.adj	Nous cherchons une vieille maison à la campagne.
 s	_course:s1.adj	Nous nous sommes vues la semaine dernière.
+s	_course:s1.adj	Nous nous sommes vues la semaine passée.
 s	_course:s1.adj	Nous nous sommes vus la semaine dernière.
+s	_course:s1.adj	Nous nous sommes vus la semaine passée.
 s	_course:s1.adj	Nous partirons le mois prochain.
 s	_course:s1.adj	Nous partons le mois prochain.
 s	_course:s1.adj	On a deux fauteuils marron.
 s	_course:s1.adj	On part le mois prochain.
 s	_course:s1.adj	On partira le mois prochain.
 s	_course:s1.adj	On s'est vu la semaine dernière.
+s	_course:s1.adj	On s'est vu la semaine passée.
 s	_course:s1.adj	On s'est vues la semaine dernière.
+s	_course:s1.adj	On s'est vues la semaine passée.
 s	_course:s1.adj	On s'est vus la semaine dernière.
+s	_course:s1.adj	On s'est vus la semaine passée.
 s	_course:s1.adj	On se voit le mois prochain.
 s	_course:s1.adj	On va partir le mois prochain.
 s	_course:s1.adj	Qu'est-ce que tu as acheté?
@@ -2396,6 +2407,7 @@ s	_course:s1.adj	Quand est-ce que tu es arrivé?
 s	_course:s1.adj	Quel beau jour!
 s	_course:s1.adj	Quelle belle journée!
 s	_course:s1.adj	Quelle belle surprise!
+s	_course:s1.adj	Quelle jolie journée!
 s	_course:s1.adj	Qui est cette femme?
 s	_course:s1.adj	Sa grand-mère est très gentille.
 s	_course:s1.adj	Ses yeux sont marron.
@@ -2412,6 +2424,7 @@ s	_course:s1.adv	C'est un train très rapide.
 s	_course:s1.adv	C'est un travailleur sérieux.
 s	_course:s1.adv	C'est une conductrice prudente.
 s	_course:s1.adv	C'est une mauvaise chanteuse.
+s	_course:s1.adv	Calmement, les enfants jouent dans le jardin.
 s	_course:s1.adv	Ce sont de bons cuisiniers.
 s	_course:s1.adv	Cette chanson me plaît vraiment.
 s	_course:s1.adv	Cette nuit, j'ai bien dormi.
@@ -2474,6 +2487,7 @@ s	_course:s1.adv	Ils vont très bien.
 s	_course:s1.adv	J'ai bien dormi cette nuit.
 s	_course:s1.adv	J'ai complètement oublié ton anniversaire.
 s	_course:s1.adv	J'ai complètement oublié!
+s	_course:s1.adv	J'ai dormi très mal.
 s	_course:s1.adv	J'ai déménagé récemment.
 s	_course:s1.adv	J'ai mal dormi cette nuit.
 s	_course:s1.adv	J'ai mal dormi.
@@ -2501,6 +2515,7 @@ s	_course:s1.adv	Le bus avance lentement.
 s	_course:s1.adv	Le professeur explique clairement.
 s	_course:s1.adv	Le professeur explique de façon claire.
 s	_course:s1.adv	Le voyage s'est bien passé?
+s	_course:s1.adv	Lentement, le bus avance.
 s	_course:s1.adv	Les enfants jouent calmement dans le jardin.
 s	_course:s1.adv	Les enfants jouent dans le jardin calmement.
 s	_course:s1.adv	Ma fille travaille sérieusement.
@@ -2516,6 +2531,7 @@ s	_course:s1.adv	Mon grand-père entend mal.
 s	_course:s1.adv	Mon grand-père marche lentement.
 s	_course:s1.adv	Non, il s'est mal passé.
 s	_course:s1.adv	Non, il s'est très mal passé.
+s	_course:s1.adv	Non, j'ai dormi très mal.
 s	_course:s1.adv	Non, j'ai mal dormi cette nuit.
 s	_course:s1.adv	Non, j'ai mal dormi.
 s	_course:s1.adv	Non, j'ai très mal dormi cette nuit.
@@ -2546,6 +2562,7 @@ s	_course:s1.adv	Parle moins vite, s'il te plaît.
 s	_course:s1.adv	Parle plus doucement, s'il te plaît.
 s	_course:s1.adv	Parle plus lentement, s'il te plaît.
 s	_course:s1.adv	Quand est-ce que tu as vu Marie?
+s	_course:s1.adv	Récemment, ils ont déménagé.
 s	_course:s1.adv	S'il te plaît, parle moins vite.
 s	_course:s1.adv	S'il te plaît, parle plus doucement.
 s	_course:s1.adv	S'il te plaît, parle plus lentement.
@@ -2605,11 +2622,14 @@ s	_course:s1.co	J'achèterais cette maison si elle était plus grande.
 s	_course:s1.co	J'achèterais un bateau si j'étais riche.
 s	_course:s1.co	J'achèterais un bateau.
 s	_course:s1.co	J'achèterais une maison si j'avais de l'argent.
+s	_course:s1.co	J'aimerais bien boire un thé.
 s	_course:s1.co	J'aimerais bien habiter à la campagne.
+s	_course:s1.co	J'aimerais bien réserver une table pour deux.
 s	_course:s1.co	J'aimerais bien un thé, s'il vous plaît.
 s	_course:s1.co	J'aimerais bien un thé.
 s	_course:s1.co	J'aimerais bien visiter Marseille.
 s	_course:s1.co	J'aimerais bien vivre à la campagne.
+s	_course:s1.co	J'aimerais boire un thé.
 s	_course:s1.co	J'aimerais habiter à la campagne.
 s	_course:s1.co	J'aimerais réserver une table pour deux personnes.
 s	_course:s1.co	J'aimerais réserver une table pour deux.
@@ -2621,6 +2641,7 @@ s	_course:s1.co	J'attendrais à ta place.
 s	_course:s1.co	J'attendrais, à ta place.
 s	_course:s1.co	J'irais à pied, à ta place.
 s	_course:s1.co	Je ferai mes devoirs ce soir, c'est promis.
+s	_course:s1.co	Je m'achèterais une maison si j'avais de l'argent.
 s	_course:s1.co	Je me lèverais tard, il ferait beau et nous mangerions des tacos sur la plage.
 s	_course:s1.co	Je parlerais mieux français si j'habitais à Paris.
 s	_course:s1.co	Je parlerais mieux français si je vivais à Paris.
@@ -2630,9 +2651,13 @@ s	_course:s1.co	Je partirais en voyage avec mille euros.
 s	_course:s1.co	Je partirais en voyage.
 s	_course:s1.co	Je prendrais bien un thé, s'il vous plaît.
 s	_course:s1.co	Je prendrais bien un thé.
+s	_course:s1.co	Je prendrais un thé.
 s	_course:s1.co	Je serais content si tu venais.
+s	_course:s1.co	Je souhaiterais réserver une table pour deux.
 s	_course:s1.co	Je suis fatigué. Qu'est-ce que je devrais faire?
 s	_course:s1.co	Je veux un thé.
+s	_course:s1.co	Je voudrais bien boire un thé.
+s	_course:s1.co	Je voudrais bien réserver une table pour deux.
 s	_course:s1.co	Je voudrais bien un thé, s'il vous plaît.
 s	_course:s1.co	Je voudrais bien un thé.
 s	_course:s1.co	Je voudrais boire un thé, s'il vous plaît.
@@ -2656,7 +2681,9 @@ s	_course:s1.co	Nous pourrions aller au cinéma ce soir.
 s	_course:s1.co	Nous pourrions aller au cinéma.
 s	_course:s1.co	Nous pourrions aller à la mer.
 s	_course:s1.co	Nous pourrions aller à la plage.
+s	_course:s1.co	Nous voudrions boire un thé.
 s	_course:s1.co	Nous voudrions rester une nuit de plus.
+s	_course:s1.co	Nous voudrions un thé.
 s	_course:s1.co	Nous voulons réserver une table.
 s	_course:s1.co	On pourrait aller au cinéma ce soir.
 s	_course:s1.co	On pourrait aller au marché samedi, et dimanche, on pourrait manger au bord de la rivière.
@@ -2665,10 +2692,13 @@ s	_course:s1.co	On pourrait aller à la plage.
 s	_course:s1.co	On pourrait manger dehors ce soir.
 s	_course:s1.co	On pourrait prendre le bus.
 s	_course:s1.co	On veut payer, s'il vous plaît.
+s	_course:s1.co	On voudrait boire un thé.
 s	_course:s1.co	On voudrait payer, s'il vous plaît.
+s	_course:s1.co	On voudrait un thé.
 s	_course:s1.co	Oui, j'en changerais.
 s	_course:s1.co	Oui, je changerais de travail si je pouvais.
 s	_course:s1.co	Oui, je changerais de travail.
+s	_course:s1.co	Oui, je changerais.
 s	_course:s1.co	Oui, je viendrais avec plaisir.
 s	_course:s1.co	Oui, je viendrais avec toi.
 s	_course:s1.co	Oui, je viendrais bien avec toi.
@@ -2693,6 +2723,7 @@ s	_course:s1.co	S'il faisait beau, on mangerait dehors.
 s	_course:s1.co	Serait-ce possible de changer de chambre?
 s	_course:s1.co	Serait-il possible de changer de chambre?
 s	_course:s1.co	Si j'avais de l'argent, j'achèterais une maison.
+s	_course:s1.co	Si j'avais de l'argent, je m'achèterais une maison.
 s	_course:s1.co	Si j'avais l'argent, j'achèterais une maison.
 s	_course:s1.co	Si j'avais le temps, je ferais du sport.
 s	_course:s1.co	Si j'habitais à Paris, je parlerais mieux français.
@@ -2723,6 +2754,7 @@ s	_course:s1.co	Tu devrais dormir plus.
 s	_course:s1.co	Tu devrais dormir un peu.
 s	_course:s1.co	Tu devrais manger des légumes.
 s	_course:s1.co	Tu devrais plus dormir.
+s	_course:s1.co	Tu devrais prendre du repos.
 s	_course:s1.co	Tu devrais prendre un taxi.
 s	_course:s1.co	Tu devrais te coucher plus tôt, tu ne devrais pas boire de café le soir et tu pourrais faire un peu de sport.
 s	_course:s1.co	Tu devrais te coucher tôt.
@@ -3192,6 +3224,7 @@ s	_course:s1.comp	Cette nuit, j'ai mieux dormi.
 s	_course:s1.comp	Cette rue est aussi calme que la campagne.
 s	_course:s1.comp	Cette soupe est meilleure que l'autre.
 s	_course:s1.comp	Cette ville a plus de mille ans.
+s	_course:s1.comp	Chez moi, c'est moins loin que chez Paul.
 s	_course:s1.comp	Combien de personnes sont venues?
 s	_course:s1.comp	Elle a autant de chance que lui.
 s	_course:s1.comp	Elle boit autant de café que moi.
@@ -3315,15 +3348,20 @@ s	_course:s1.comp	Nous travaillons moins que vous.
 s	_course:s1.comp	Nous travaillons.
 s	_course:s1.comp	Oui, c'est plus rapide que le bus.
 s	_course:s1.comp	Oui, c'est plus rapide.
+s	_course:s1.comp	Oui, il est bien meilleur qu'au supermarché.
+s	_course:s1.comp	Oui, il est meilleur ici qu'au supermarché.
 s	_course:s1.comp	Oui, il est meilleur qu'au supermarché.
 s	_course:s1.comp	Oui, il est plus rapide que le bus.
 s	_course:s1.comp	Oui, il est plus rapide.
 s	_course:s1.comp	Oui, le métro est plus rapide que le bus.
 s	_course:s1.comp	Oui, le métro est plus rapide.
+s	_course:s1.comp	Oui, le pain est meilleur ici qu'au supermarché.
 s	_course:s1.comp	Oui, le pain est meilleur qu'au supermarché.
 s	_course:s1.comp	Oui, le pain ici est meilleur qu'au supermarché.
 s	_course:s1.comp	Paris est la plus grande ville de France.
 s	_course:s1.comp	Paris est la ville la plus grande de France.
+s	_course:s1.comp	Paris, c'est la plus grande ville de France.
+s	_course:s1.comp	Paris, c'est la ville la plus grande de France.
 s	_course:s1.comp	Paul est plus grand que moi.
 s	_course:s1.comp	Plus de cinquante personnes sont venues.
 s	_course:s1.comp	Plus de cinquante personnes.
@@ -3547,6 +3585,7 @@ s	_course:s1.fu	Dans dix ans, j'habiterai au bord de la mer et j'aurai deux chie
 s	_course:s1.fu	Demain matin, il fera froid. L'après-midi, il pleuvra et le soir, il y aura du vent.
 s	_course:s1.fu	Demain, je travaillerai chez moi.
 s	_course:s1.fu	Dimanche, il fera chaud.
+s	_course:s1.fu	Dès que j'arriverai, je t'écrirai.
 s	_course:s1.fu	Elle achètera une voiture.
 s	_course:s1.fu	Elle arrivera lundi prochain.
 s	_course:s1.fu	Elle arrivera lundi.
@@ -3580,6 +3619,7 @@ s	_course:s1.fu	J'irai au marché demain.
 s	_course:s1.fu	J'irai à Marseille avec ma sœur. Nous verrons la mer et nous mangerons du poisson.
 s	_course:s1.fu	Je dormirai samedi.
 s	_course:s1.fu	Je dormirai.
+s	_course:s1.fu	Je ne pourrai pas venir ce lundi.
 s	_course:s1.fu	Je ne pourrai pas venir lundi.
 s	_course:s1.fu	Je ne pourrai pas venir samedi.
 s	_course:s1.fu	Je parlerai bien français un jour.
@@ -3590,6 +3630,8 @@ s	_course:s1.fu	Je t'appellerai tous les dimanches, je viendrai te voir et je ne
 s	_course:s1.fu	Je t'apporterai du chocolat du Mexique.
 s	_course:s1.fu	Je t'apporterai du chocolat mexicain.
 s	_course:s1.fu	Je t'apporterai du chocolat.
+s	_course:s1.fu	Je t'écrirai dès que j'arriverai.
+s	_course:s1.fu	Je t'écrirai lorsque j'arriverai.
 s	_course:s1.fu	Je t'écrirai quand j'arriverai.
 s	_course:s1.fu	Je t'écrirai quand je serai arrivé.
 s	_course:s1.fu	Je t'écrirai quand je serai arrivée.
@@ -3602,6 +3644,7 @@ s	_course:s1.fu	Je travaillerai à la maison demain.
 s	_course:s1.fu	Je viendrai te voir quand j'aurai le temps.
 s	_course:s1.fu	Les enfants dormiront. On regardera un film.
 s	_course:s1.fu	Les enfants iront à la piscine mercredi.
+s	_course:s1.fu	Lorsque j'arriverai, je t'écrirai.
 s	_course:s1.fu	Lundi, je ne pourrai pas venir.
 s	_course:s1.fu	Mes parents seront contents.
 s	_course:s1.fu	Mes parents seront heureux.
@@ -3637,6 +3680,7 @@ s	_course:s1.fu	On va partir à sept heures.
 s	_course:s1.fu	On va savoir la réponse lundi.
 s	_course:s1.fu	Oui, bien sûr, je viendrai.
 s	_course:s1.fu	Oui, j'aurai assez d'argent.
+s	_course:s1.fu	Oui, j'aurai assez.
 s	_course:s1.fu	Oui, j'en aurai assez.
 s	_course:s1.fu	Oui, je viendrai avec plaisir.
 s	_course:s1.fu	Oui, je viendrai à ta fête.
@@ -3811,6 +3855,8 @@ s	_course:s1.impron	Assois-toi ici.
 s	_course:s1.impron	Attendez-les!
 s	_course:s1.impron	Attendez-moi ici, s'il vous plaît.
 s	_course:s1.impron	Attends-nous.
+s	_course:s1.impron	C'est trop cher, ne l'achète pas.
+s	_course:s1.impron	C'est très cher, ne l'achète pas.
 s	_course:s1.impron	Ce fromage est bon, goûte-le !
 s	_course:s1.impron	Ce gâteau est délicieux: goûte-le!
 s	_course:s1.impron	Ce verre est sale: ne le prends pas!
@@ -3886,7 +3932,10 @@ s	_course:s1.impron	Ne m'écoutez pas.
 s	_course:s1.impron	Ne me regarde pas.
 s	_course:s1.impron	Ne me téléphone pas.
 s	_course:s1.impron	Ne nous attends pas.
+s	_course:s1.impron	Ne sois pas inquiet.
+s	_course:s1.impron	Ne sois pas inquiète.
 s	_course:s1.impron	Ne t'arrête pas.
+s	_course:s1.impron	Ne t'en fais pas.
 s	_course:s1.impron	Ne t'inquiète pas.
 s	_course:s1.impron	Ne te fais pas de souci.
 s	_course:s1.impron	Ne te lève pas.
@@ -3940,6 +3989,14 @@ s	_course:s1.impron	Écris à ta grand-mère.
 s	_course:s1.impron	Écris-lui.
 s	_course:s1.impron	Écrivez-nous une lettre.
 s	_course:s1.inf	Appelle-moi avant de venir.
+s	_course:s1.inf	Après avoir déjeuné, nous sommes allés marcher.
+s	_course:s1.inf	Après avoir déjeuné, nous sommes allés nous promener.
+s	_course:s1.inf	Après avoir déjeuné, nous sommes sortis marcher.
+s	_course:s1.inf	Après avoir déjeuné, nous sommes sortis nous promener.
+s	_course:s1.inf	Après avoir déjeuné, on est allés marcher.
+s	_course:s1.inf	Après avoir déjeuné, on est allés se promener.
+s	_course:s1.inf	Après avoir déjeuné, on est sortis marcher.
+s	_course:s1.inf	Après avoir déjeuné, on est sortis se promener.
 s	_course:s1.inf	Après avoir fini le travail, je cours.
 s	_course:s1.inf	Après avoir fini ses études, il a voyagé.
 s	_course:s1.inf	Après avoir lu la lettre, elle a pleuré.
@@ -3948,26 +4005,31 @@ s	_course:s1.inf	Après avoir mangé, il boit un café.
 s	_course:s1.inf	Après avoir mangé, j'ai dormi.
 s	_course:s1.inf	Après avoir mangé, nous sommes allées marcher.
 s	_course:s1.inf	Après avoir mangé, nous sommes allées nous promener.
+s	_course:s1.inf	Après avoir mangé, nous sommes allés faire une promenade.
 s	_course:s1.inf	Après avoir mangé, nous sommes allés marcher.
 s	_course:s1.inf	Après avoir mangé, nous sommes allés nous promener.
 s	_course:s1.inf	Après avoir mangé, nous sommes sorties marcher.
 s	_course:s1.inf	Après avoir mangé, nous sommes sorties nous promener.
+s	_course:s1.inf	Après avoir mangé, nous sommes sortis faire une promenade.
 s	_course:s1.inf	Après avoir mangé, nous sommes sortis marcher.
 s	_course:s1.inf	Après avoir mangé, nous sommes sortis nous promener.
 s	_course:s1.inf	Après avoir mangé, on est allé marcher.
 s	_course:s1.inf	Après avoir mangé, on est allé se promener.
 s	_course:s1.inf	Après avoir mangé, on est allées marcher.
 s	_course:s1.inf	Après avoir mangé, on est allées se promener.
+s	_course:s1.inf	Après avoir mangé, on est allés faire une promenade.
 s	_course:s1.inf	Après avoir mangé, on est allés marcher.
 s	_course:s1.inf	Après avoir mangé, on est allés se promener.
 s	_course:s1.inf	Après avoir mangé, on est sorti marcher.
 s	_course:s1.inf	Après avoir mangé, on est sorti se promener.
 s	_course:s1.inf	Après avoir mangé, on est sorties marcher.
 s	_course:s1.inf	Après avoir mangé, on est sorties se promener.
+s	_course:s1.inf	Après avoir mangé, on est sortis faire une promenade.
 s	_course:s1.inf	Après avoir mangé, on est sortis marcher.
 s	_course:s1.inf	Après avoir mangé, on est sortis se promener.
 s	_course:s1.inf	Après avoir payé, il est parti.
 s	_course:s1.inf	Après avoir vu le film, nous avons dîné.
+s	_course:s1.inf	Après le travail, j'ai mangé, puis j'ai dormi.
 s	_course:s1.inf	Après être arrivés à Lyon, ils ont cherché un hôtel.
 s	_course:s1.inf	Après être arrivés, ils ont mangé.
 s	_course:s1.inf	Après être rentrée, elle a pris une douche.
@@ -3976,6 +4038,9 @@ s	_course:s1.inf	Au lieu d'étudier, il regarde la télé.
 s	_course:s1.inf	Au lieu de conduire, je prends le bus.
 s	_course:s1.inf	Au lieu de marcher, ils prennent la voiture.
 s	_course:s1.inf	Au lieu de se reposer, il travaille.
+s	_course:s1.inf	Au lieu de travailler, il dort.
+s	_course:s1.inf	Avant de me coucher, je prends ma douche.
+s	_course:s1.inf	Avant de me coucher.
 s	_course:s1.inf	Avant de sortir, elle met son manteau.
 s	_course:s1.inf	Avant de sortir, je mange.
 s	_course:s1.inf	Avant de sortir, je prends mes clés et j'éteins les lumières.
@@ -3988,6 +4053,7 @@ s	_course:s1.inf	Ce soir, je vais rester à la maison.
 s	_course:s1.inf	Ce soir, nous allons rester à la maison.
 s	_course:s1.inf	Ce soir, on va rester à la maison.
 s	_course:s1.inf	Demain, je vais t'appeler.
+s	_course:s1.inf	Demain, je vais vous appeler.
 s	_course:s1.inf	Elle a choisi de rester à Lyon.
 s	_course:s1.inf	Elle a décidé de changer de travail.
 s	_course:s1.inf	Elle a pris une douche après être rentrée.
@@ -4051,7 +4117,9 @@ s	_course:s1.inf	J'ai décidé de ne pas acheter de voiture cette année.
 s	_course:s1.inf	J'ai décidé de ne pas partir.
 s	_course:s1.inf	J'ai décidé de partir.
 s	_course:s1.inf	J'ai lu ton message, puis je t'ai appelé.
+s	_course:s1.inf	J'ai mangé et ensuite j'ai dormi.
 s	_course:s1.inf	J'ai mangé et j'ai dormi.
+s	_course:s1.inf	J'ai mangé, ensuite j'ai dormi.
 s	_course:s1.inf	J'ai mangé, puis j'ai dormi.
 s	_course:s1.inf	J'ai oublié d'acheter du lait.
 s	_course:s1.inf	J'ai oublié d'acheter du pain.
@@ -4063,6 +4131,7 @@ s	_course:s1.inf	J'ai peur de prendre l'avion.
 s	_course:s1.inf	J'ai réussi à ouvrir la porte.
 s	_course:s1.inf	J'ai réussi à trouver un taxi.
 s	_course:s1.inf	J'aide ma mère à cuisiner.
+s	_course:s1.inf	J'apprends le français pour pouvoir travailler au Canada.
 s	_course:s1.inf	J'apprends le français pour travailler au Canada.
 s	_course:s1.inf	J'apprends à cuisiner.
 s	_course:s1.inf	J'apprends à jouer de la guitare et j'ai arrêté de fumer il y a deux ans.
@@ -4087,17 +4156,22 @@ s	_course:s1.inf	Je la prends avant de me coucher.
 s	_course:s1.inf	Je mange avant de sortir.
 s	_course:s1.inf	Je mange. Après, je sors.
 s	_course:s1.inf	Je me couche après m'être lavé les dents.
+s	_course:s1.inf	Je me douche avant de me coucher.
 s	_course:s1.inf	Je n'ai pas réussi à dormir.
 s	_course:s1.inf	Je prends le bus au lieu de conduire.
 s	_course:s1.inf	Je prends ma douche avant de me coucher.
+s	_course:s1.inf	Je prends un café avant d'aller travailler.
 s	_course:s1.inf	Je prends un café avant de travailler.
+s	_course:s1.inf	Je prends un café avant le travail.
 s	_course:s1.inf	Je prends une douche avant de me coucher.
 s	_course:s1.inf	Je préfère ne pas le savoir.
 s	_course:s1.inf	Je rêve de vivre près de la mer et j'espère changer de travail l'année prochaine.
+s	_course:s1.inf	Je suis venu afin de t'aider.
 s	_course:s1.inf	Je suis venu pour t'aider.
 s	_course:s1.inf	Je suis venu pour vous aider.
 s	_course:s1.inf	Je suis venu t'aider.
 s	_course:s1.inf	Je suis venu vous aider.
+s	_course:s1.inf	Je suis venue afin de t'aider.
 s	_course:s1.inf	Je suis venue pour t'aider.
 s	_course:s1.inf	Je suis venue pour vous aider.
 s	_course:s1.inf	Je suis venue t'aider.
@@ -4133,6 +4207,7 @@ s	_course:s1.inf	Non, je marche au lieu de conduire.
 s	_course:s1.inf	Non, je marche au lieu de prendre la voiture.
 s	_course:s1.inf	Non, je marche au lieu de venir en voiture.
 s	_course:s1.inf	Non, je ne sais pas nager, mais j'apprends.
+s	_course:s1.inf	Non, je suis en train d'apprendre à nager.
 s	_course:s1.inf	Non, je viens à pied au lieu de conduire.
 s	_course:s1.inf	Non, je viens à pied au lieu de prendre la voiture.
 s	_course:s1.inf	Non, mais j'apprends à nager.
@@ -4154,13 +4229,19 @@ s	_course:s1.inf	Nous avons dîné après avoir vu le film.
 s	_course:s1.inf	Nous avons vu le film, puis nous avons dîné.
 s	_course:s1.inf	Nous espérons partir demain.
 s	_course:s1.inf	Nous partons demain.
+s	_course:s1.inf	Nous rentrons avant de dîner.
 s	_course:s1.inf	Nous rentrons avant le dîner.
+s	_course:s1.inf	Nous sommes allés marcher après avoir mangé.
+s	_course:s1.inf	Nous sommes allés nous promener après avoir mangé.
+s	_course:s1.inf	Nous sommes sortis marcher après avoir mangé.
 s	_course:s1.inf	Nous voulons le voir.
 s	_course:s1.inf	Nous voulons voir le musée.
 s	_course:s1.inf	Nous économisons pour pouvoir voyager.
 s	_course:s1.inf	Nous économisons pour voyager.
 s	_course:s1.inf	Nous économisons. Nous voulons voyager.
 s	_course:s1.inf	On a décidé de ne pas l'acheter.
+s	_course:s1.inf	On est allés se promener après avoir mangé.
+s	_course:s1.inf	On est sortis marcher après avoir mangé.
 s	_course:s1.inf	On mange.
 s	_course:s1.inf	On se voit avant le film?
 s	_course:s1.inf	On va rester à la maison ce soir.
@@ -4169,6 +4250,7 @@ s	_course:s1.inf	On vient manger.
 s	_course:s1.inf	Parfois, je regarde des vidéos au lieu de travailler.
 s	_course:s1.inf	Pense à les appeler.
 s	_course:s1.inf	Pense à prendre ton passeport.
+s	_course:s1.inf	Pour pouvoir travailler au Canada.
 s	_course:s1.inf	Pour travailler au Canada.
 s	_course:s1.inf	Qu'est-ce que tu as fait après le travail?
 s	_course:s1.inf	Qu'est-ce que tu as oublié?
@@ -5943,9 +6025,12 @@ s	_course:s1.tout	Chaque chambre a une fenêtre.
 s	_course:s1.tout	Chaque chambre a une télé.
 s	_course:s1.tout	Chaque invité a apporté un cadeau.
 s	_course:s1.tout	Chaque jour, je prends le métro.
+s	_course:s1.tout	Chaque matin, je bois du café.
 s	_course:s1.tout	Chaque pays a un drapeau.
+s	_course:s1.tout	Chaque personne a son opinion.
 s	_course:s1.tout	Chaque pièce a une fenêtre et, dans toutes les chambres, il y a quelques livres.
 s	_course:s1.tout	Chaque samedi, je travaille.
+s	_course:s1.tout	Chaque soir, il téléphone à sa mère.
 s	_course:s1.tout	Chaque élève a un ordinateur.
 s	_course:s1.tout	Chaque étage a deux appartements.
 s	_course:s1.tout	Combien de temps est-ce que tu as attendu?
@@ -6025,14 +6110,19 @@ s	_course:s1.tout	Oui, chacune a une chambre.
 s	_course:s1.tout	Oui, elles ont chacune leur chambre.
 s	_course:s1.tout	Oui, elles ont chacune une chambre.
 s	_course:s1.tout	Oui, il en reste quelques tranches.
+s	_course:s1.tout	Oui, il en reste quelques-unes.
 s	_course:s1.tout	Oui, il reste encore quelques tranches.
+s	_course:s1.tout	Oui, il reste quelques tranches de pain.
 s	_course:s1.tout	Oui, il reste quelques tranches.
 s	_course:s1.tout	Oui, il y a encore quelques tranches.
 s	_course:s1.tout	Oui, il y a quelques tranches.
 s	_course:s1.tout	Oui, ils sont tous venus.
+s	_course:s1.tout	Oui, j'ai compris toute la leçon.
 s	_course:s1.tout	Oui, j'ai déjà visité Paris plusieurs fois.
+s	_course:s1.tout	Oui, j'ai déjà visité plusieurs fois Paris.
 s	_course:s1.tout	Oui, j'ai tout compris.
 s	_course:s1.tout	Oui, j'ai visité Paris plusieurs fois.
+s	_course:s1.tout	Oui, j'ai visité plusieurs fois Paris.
 s	_course:s1.tout	Oui, j'en fais tous les jours.
 s	_course:s1.tout	Oui, j'y suis allé plusieurs fois.
 s	_course:s1.tout	Oui, j'y suis allée plusieurs fois.
@@ -6042,20 +6132,25 @@ s	_course:s1.tout	Oui, je l'ai déjà visitée plusieurs fois.
 s	_course:s1.tout	Oui, je l'ai visité plusieurs fois.
 s	_course:s1.tout	Oui, je l'ai visitée plusieurs fois.
 s	_course:s1.tout	Oui, mes amis sont tous venus.
+s	_course:s1.tout	Oui, plusieurs fois.
 s	_course:s1.tout	Oui, tous les jours, je fais du sport.
 s	_course:s1.tout	Oui, tous les jours.
 s	_course:s1.tout	Oui, tous mes amis sont venus.
 s	_course:s1.tout	Oui, tous sont venus.
 s	_course:s1.tout	Oui, tout le monde est venu.
+s	_course:s1.tout	Quelques personnes n'aiment pas le fromage.
 s	_course:s1.tout	Quelques rues sont fermées.
+s	_course:s1.tout	Quelques-uns préfèrent le thé, d'autres le café.
 s	_course:s1.tout	Qui paie le repas?
 s	_course:s1.tout	Samedi, j'ai travaillé toute la journée: j'ai tout nettoyé et j'ai lavé tous les vêtements.
 s	_course:s1.tout	Tes amis sont venus?
+s	_course:s1.tout	Tous les ans, elle voyage.
 s	_course:s1.tout	Tous les invités ont apporté un cadeau.
 s	_course:s1.tout	Tous les jours, je me lève tôt.
 s	_course:s1.tout	Tous les jours, je promène mon chien et, chaque semaine, je dîne avec mes parents.
 s	_course:s1.tout	Tous les pays ont un drapeau.
 s	_course:s1.tout	Tous les samedis, je travaille.
+s	_course:s1.tout	Tous les samedis, nous dansons.
 s	_course:s1.tout	Tous les élèves ont un ordinateur.
 s	_course:s1.tout	Tous sont venus.
 s	_course:s1.tout	Tout le monde aime le chocolat.
@@ -6065,6 +6160,8 @@ s	_course:s1.tout	Tout le monde est venu.
 s	_course:s1.tout	Tout le monde parle anglais ici.
 s	_course:s1.tout	Tout le monde parle l'anglais ici.
 s	_course:s1.tout	Toutes les chambres ont une fenêtre.
+s	_course:s1.tout	Toutes les semaines, on se voit.
+s	_course:s1.tout	Toutes mes cousines sont venues.
 s	_course:s1.tout	Tu as compris la leçon?
 s	_course:s1.tout	Tu as d'autres idées?
 s	_course:s1.tout	Tu as déjà visité Paris?

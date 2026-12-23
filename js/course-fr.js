@@ -199,8 +199,30 @@ function cxfFrenchish(s) {
   if (!toks.length) return !cxfForeign(s);
   return !cxfForeign(s) && toks.filter(t => K.has(t)).length * 2 >= toks.length;
 }
-// A first word written small in the tiles: every word but a name.
-function cxfSmallStart(w) { const k = String(w || "").toLowerCase(); return !/^[A-ZÀ-Ý]/.test(String(w || "")) || cxfKnown().has(k) || cxfKnown().has(k.replace(/'$/, "'")); }
+// The names in the course's sentences (Marie, Paul, Lyon): more often with a
+// capital after a small word or a comma than written small («elle se marie»).
+let _cxfNames = null;
+function cxfNames() {
+  if (_cxfNames) return _cxfNames;
+  const n = {};
+  Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => [...(it.a || []), ...(it.w || []), ...(it.model || [])].forEach(t => {
+    const s = String(t || "");
+    for (const m of s.matchAll(/[A-Za-zÀ-ÖØ-öø-ÿœŒ]+/g)) {
+      const k = m[0].toLowerCase();
+      if (!/^[A-ZÀ-ÖØ-ÞŒ]/.test(m[0])) n[k] = (n[k] || 0) - 1;
+      else if (/[a-zß-öø-ÿœ,]\s$|[a-z]['’]$/.test(s.slice(0, m.index))) n[k] = (n[k] || 0) + 1;
+    }
+  })));
+  return (_cxfNames = new Set(Object.keys(n).filter(k => n[k] > 0)));
+}
+// A first word written small in the tiles: every word but a name («j'ai»,
+// «est-ce» too: a capital in the bank would say which tile goes first).
+function cxfSmallStart(w) {
+  const s = String(w || "");
+  if (!/^[A-ZÀ-ÖØ-ÞŒ]/.test(s)) return true;
+  const parts = cxfWords(s).map(x => x.toLowerCase());
+  return !parts.some(x => cxfNames().has(x)) && parts.every(x => /'$/.test(x) || cxfKnown().has(x));
+}
 
 // ── THE WORD-ORDER RULES ───────────────────────
 // More than one order is right. From each answer the checker builds the
@@ -387,9 +409,17 @@ function cxfGenSay(item, a) {
 // A verb's stem, to tell its forms from another word.
 function cxfStem(inf) { return cxfLoose(inf).replace(/^(se |s' )/, "").replace(/(er|ir|re|oir)$/, ""); }
 // ne, me, te… before a vowel lose their e — the elision rule's own message.
+// Two right answers as many words away: the one spelt nearer is the one you
+// meant («Quelle joli journée»: jolie, not belle). 0 … under 1.
+function cxfNearness(miss, extra) {
+  if (!miss.length || !extra.length) return 0;
+  return 0.9 * miss.reduce((n, a) => n + Math.max(0, ...extra.map(b => 1 - cxLev(a, b) / Math.max(a.length, b.length))), 0) / miss.length;
+}
 function cxfElision(T, A) {
   const full = { "j'": "je", "n'": "ne", "l'": "le", "d'": "de", "qu'": "que", "m'": "me", "t'": "te", "s'": "se", "c'": "ce" };
-  for (const [el, w] of Object.entries(full)) if (A.includes(el) && T.includes(w) && !A.includes(w)) return { el, w };
+  // (only where it was really written before a vowel: «je m'achèterais» for «j'achèterais» is no elision left out)
+  const before = w => T.some((x, i) => x === w && /^[aeiouyhàâäéèêëîïôöûüœæ]/i.test(T[i + 1] || ""));
+  for (const [el, w] of Object.entries(full)) if (A.includes(el) && !A.includes(w) && before(w)) return { el, w };
   return null;
 }
 
@@ -673,7 +703,7 @@ const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Compr
 const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, extraAccent: cxfExtraAccent, choice: cxfChoice,
-  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, digits: cxfDigits,
+  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, nearness: cxfNearness, digits: cxfDigits,
   orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,

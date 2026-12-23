@@ -54,7 +54,7 @@ cxPack({
       diag: [
         { t: "seq", seq: ["(le|la|les|lui|leur|moi|toi|me|te|nous|y|en)", "pas"], rule: "ipn.neg", msg: "En negativo, el pronombre vuelve **antes** del verbo y sin guion: ne **le** touche pas, ne **me** regarde pas." },
         { t: "swap", from: "^va$", to: "^vas$", rule: "ipn.yen", msg: "Antes de **y** vuelve la **-s**: **vas-y**.", hard: true },
-        { t: "swap", from: "^(?!le$)\\w+e$", to: "^\\w+es$", rule: "ipn.yen", msg: "Antes de **y** y **en** vuelve la **-s**: **{right}**.", hard: true },
+        { t: "grow", add: "s", tok: "(mang|parl|achet|pens|donn|regard|apport)es", rule: "ipn.yen", msg: "Antes de **y** y **en** vuelve la **-s**: **{right}**.", hard: true },
         { t: "swap", from: "^(me|m'|mi)$", to: "^moi$", rule: "ipn.moi", msg: "Después de una orden afirmativa, *me* es **moi**.", hard: true },
         { t: "swap", from: "^(te|t'|ti|se)$", to: "^toi$", rule: "ipn.moi", msg: "Después de una orden afirmativa, *te* es **toi**.", hard: true },
         { t: "swap", from: "^moi$", to: "^(me|m')$", rule: "", msg: "Aquí va **{right}**: *moi* solo va al final de una orden afirmativa.", hard: true },
@@ -135,7 +135,7 @@ cxPack({
           { q: "Assieds-te ici.", a: ["Assieds-toi ici.", "Assois-toi ici."], tiles: ["assieds", "-toi", "ici"], r: ["ipn.moi"] },
           { q: "Les attendez !", a: ["Attendez-les !"], tiles: ["attendez", "-les"], r: ["ipn.after"] },
           { q: "N'oublie-moi pas.", a: ["Ne m'oublie pas."], r: ["ipn.neg"] },
-          { q: "Il y a du café : en bois !", a: ["Il y a du café : bois-en !"], tiles: ["il", "y", "a", "du", "café", "", "bois", "-en"], r: ["ipn.yen"] },
+          { q: "Il y a du café : en bois !", a: ["Il y a du café : bois-en !"], tiles: ["il", "y", "a", "du", "café", "bois", "-en"], r: ["ipn.yen"] },
           { q: "Mon adresse ? La note.", a: ["Mon adresse ? Note-la."], tiles: ["mon", "adresse", "?", "Note", "-la"], r: ["ipn.after"] },
         ] },
         // ── 8.33: the pieces in order ──
@@ -165,11 +165,11 @@ cxPack({
         { id: "f8.34", ex: "8.34", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Le hablas de *tú* a un amigo, o a varios (*ustedes*).", items: [
           { q: "Escúchame.", a: ["Écoute-moi."], tiles: ["écoute", "-moi"], r: ["ipn.moi"] },
           { q: "¿El boleto? Muéstramelo.", a: ["Le billet ? Montre-le-moi.", "Ton billet ? Montre-le-moi.", "Le ticket ? Montre-le-moi."], tiles: ["le", "billet", "?", "Montre", "-le", "-moi"], r: ["ipn.moi"] },
-          { q: "No lo compres, es muy caro.", a: ["Ne l'achète pas, c'est très cher.", "Ne l'achète pas, c'est trop cher.", "Ne l'achète pas, il est très cher.", "Ne l'achète pas, il est trop cher."], r: ["ipn.neg"] },
+          { q: "No lo compres, es muy caro.", a: ["Ne l'achète pas, c'est très cher.", "Ne l'achète pas, c'est trop cher.", "Ne l'achète pas, il est très cher.", "Ne l'achète pas, il est trop cher.", "C'est très cher, ne l'achète pas.", "C'est trop cher, ne l'achète pas."], r: ["ipn.neg"] },
           { q: "¡Vamos! (allá)", a: ["Allons-y !", "On y va !"], tiles: ["allons", "-y"], r: ["ipn.yen"] },
           { q: "Díganle que estoy aquí.", a: ["Dites-lui que je suis ici.", "Dites-lui que je suis là."], tiles: ["dites", "-lui", "que", "je", "suis", "ici"], r: ["ipn.after"] },
-          { q: "No te preocupes.", a: ["Ne t'inquiète pas.", "Ne te fais pas de souci."], r: ["ipn.neg"] },
-          { q: "Hay pan: ¡come! (un poco)", a: ["Il y a du pain : manges-en !", "Il y a du pain : manges-en un peu !"], tiles: ["il", "y", "a", "du", "pain", "", "manges", "-en"], r: ["ipn.yen"] },
+          { q: "No te preocupes.", a: ["Ne t'inquiète pas.", "Ne te fais pas de souci.", "Ne t'en fais pas.", "Ne sois pas inquiet.", "Ne sois pas inquiète."], r: ["ipn.neg"] },
+          { q: "Hay pan: ¡come! (un poco)", a: ["Il y a du pain : manges-en !", "Il y a du pain : manges-en un peu !"], tiles: ["il", "y", "a", "du", "pain", "manges", "-en"], r: ["ipn.yen"] },
           { q: "Espérenme aquí, por favor.", a: ["Attendez-moi ici, s'il vous plaît.", "S'il vous plaît, attendez-moi ici."], tiles: ["attendez", "-moi", "ici", "s'il", "vous", "plaît"], r: ["ipn.moi"] },
           { q: "Tus llaves están en la mesa, tómalas.", a: ["Tes clés sont sur la table, prends-les.", "Tes clefs sont sur la table, prends-les."], tiles: ["tes", "clés", "sont", "sur", "la", "table", "prends", "-les"], r: ["ipn.after"] },
           { q: "¿Los niños? No los despierten.", a: ["Les enfants ? Ne les réveillez pas."], r: ["ipn.neg"] },

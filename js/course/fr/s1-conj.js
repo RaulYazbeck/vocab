@@ -9,7 +9,7 @@ cxPack({
     "s1.conj": {
       rules: {
         "cnj.join": "et, ou, donc (así que): unen y el orden no cambia",
-        "cnj.mais": "mais es *pero* y también *sino*",
+        "cnj.mais": "mais es «pero» y también «sino»",
         "cnj.quand": "quand y si + oración normal: sujeto, verbo",
         "cnj.sil": "si + il / ils → s'il, s'ils; si elle, si on",
         "cnj.parce": "pourquoi pregunta, parce que + oración contesta",

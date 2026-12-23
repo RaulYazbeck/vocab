@@ -1526,6 +1526,74 @@ December: 667,611 of the 900,000 guard.
 **Left for later.** A native speaker has not read or heard these lessons, and
 nobody has listened to the new clips.
 
+### Session 7 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`58a1a6b`). Read again in
+full: the eight lessons, every sheet, rule, drill, message, the writing prompts.
+Then tried by machine: 135 natural answers written on purpose, and about 80,000
+answers with one slip in them. **One reader (Claude), not a native speaker;
+nothing listened to.**
+
+**1 · Content — found and mended.**
+- **Right answers refused:** about 100 more forms pass now (*la semaine passée,
+  lorsque / dès que, J'ai dormi très mal, Je prendrais un thé, avant de dîner,
+  après avoir déjeuné, Ne t'en fais pas*…).
+- **Wrong or odd answers accepted:** *très sérieuse et très sérieuse* (built by
+  combining alternatives). Out, with a test for every lesson.
+- **A sheet that called correct French wrong:** *la fois prochaine*. The
+  question asks something else now. The validator also held *J'ai dormi très mal*
+  as a mistake: it is right.
+- **A message about another mistake:** *moin* was told «falta la concordancia»;
+  *te clés* got the **-s** of *manges-en*; *entre elles* got *d'autres*.
+- **Compared with the wrong answer:** with several right answers, *Quelle joli
+  journée* was compared with *belle*. A tie now goes to the nearest spelling
+  (French only). A message quotes what I wrote with its accents.
+- Left as decided: *ne* dropped is right with a note, in all lessons; an answer
+  in another tense or a fragment, where the drill trains the form, is refused.
+
+**2 · Screens — two bugs since Session 4, mended.**
+- **A blank tile in the word bank**, in 178 French sentences: the space before
+  «?» or «:» became an empty piece. The bank also gave the first word away by its
+  capital (*J'ai, Est-ce*), and wrote *marie, paul* small.
+- **Asterisks shown as text** (*¿\*Bueno\* o bien?*) after «¿», before «…» and in
+  two rule names and a title. The shared `gsMd` opens italics there too; in German
+  no text had this, checked on every screen of the course.
+
+**3 · Tracking and logs — nothing wrong.** `fr.t-upgrade` over real progress:
+words, rules, XP, days and texts unchanged; every new rule climbs, a first miss
+opens its 🩹 repair, a second takes it down a stage; the learning log, the usage
+log and the verb log say the same. The verb log gets 56 sentences in futur, 48 in
+conditionnel. **The Stage 1 checkpoint, played in the app:** 20 different
+questions from 13–14 lessons; at 75 % it doesn't pass and comes back the next
+day; at 80 % it passes, and the next lesson is Stage 2's first.
+
+**4 · Scale.** French course files: 1.21 MB, 300 KB compressed (888 / 220 at
+Session 6): at this pace about 2.4 MB / 600 KB when the course is whole. The
+saved state grows only with rules met, about 170 bytes each: the
+Session 6 estimate stands (420 KB of the 1 MB a cloud document holds). The voice:
+177 MB. The repository: 1.65 GB. `--matrix` 42 / 54, as before.
+
+**5 · Style.** Nothing added to any screen. A Session 7 lesson has 1.5 sheets,
+6 rules, 98 questions, and 303 words a sheet (Session 6: 1.8, 6.6, 94, 329).
+Nothing wider than 360 px.
+
+**6 · German.** No German lesson, deck or voice is changed. Three shared places
+are: no blank tile (German had none), an endings pattern means only those
+endings, and italics after «¿». Its checks: `de.validate` 107,103 as before,
+`de.t-unit` 945 → 948 (three new ones). None of its tests needed mending.
+
+**7 · Guards for Sessions 8–11** (in `fr.t-unit`): no blank tile; no answer that
+says the same thing twice; no markup in a name, none left over in a text; the
+bank's capitals. And a new reader, `node tools/course-fr/slips.mjs`: every right
+answer of a session with one slip in it. Session 7: 26,474 slips, 2 let pass,
+both correct French (*J'ai d'autres projets demain*). The recipe's §2 asks for it.
+
+**Checks.** `fr.validate` 76,950, `fr.t-unit` 564 → 576, `de.validate` 107,103,
+`de.t-unit` 948. Full `check-all`: running when this was written.
+
+**Voice.** 99 clips (3,587 characters), none refused; 52,664 / 52,664.
+December: 671,198 of the 900,000 guard.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -1578,6 +1646,8 @@ What doesn't fit waits for the next month.
   (47,445 characters); 52,567 / 52,567. **December 667,611 — about 232,000
   left** for Session 8+. Still to record: `thread-ear` (about 216,000): leave it
   for a month after the content sessions.
+- 23 Dec 2026 (Session 7 audit): the new right answers (3,587 characters);
+  52,664 / 52,664. **December 671,198 — about 228,000 left** for Session 8+.
 
 ---
 
@@ -1740,3 +1810,6 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 7) — A lesson accepts the answer in the
   person its Spanish asks: *deberías* is *tu*, not *vous*. In s1.fu the futur
   proche is refused with the reason (both are future; the drill trains one).
+- 23 Dec 2026 (Session 7 audit) — When two right answers are equally far from
+  what I wrote, the feedback compares with the one **spelt nearest** (French
+  only).

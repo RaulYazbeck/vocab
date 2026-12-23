@@ -83,7 +83,7 @@ cxPack({
             { at: "r2", k: "pick", q: "una camisa limpia", o: ["une chemise propre", "une propre chemise"], a: 0, why: "Después: *limpio*." },
             { at: "r2", k: "order", q: "Arma la oración: Tengo mi propio cuarto.", a: ["J'ai", "ma", "propre", "chambre"], why: "Antes: *propio*." },
             { at: "r3", k: "pick", q: "el mes pasado", o: ["le mois dernier", "le dernier mois"], a: 0, why: "*Pasado* va después: le mois **dernier**." },
-            { at: "r3", k: "pick", q: "la próxima vez", o: ["la prochaine fois", "la fois prochaine"], a: 0, why: "*La siguiente* de una serie: antes." },
+            { at: "r3", k: "pick", q: "la próxima calle (la siguiente)", o: ["la prochaine rue", "la rue prochaine"], a: 0, why: "*La siguiente* de una serie: antes." },
             { at: "r4", k: "type", cx: true, q: "Elle porte des chaussures ___. (marron)", a: ["marron"], r: ["ajf.color"], why: "**marron** no cambia." },
             { at: "table", k: "pick", q: "una mesa antigua", o: ["une table ancienne", "une ancienne table"], a: 0, why: "Después: *antiguo*." },
             { at: "trap", k: "pick", q: "Llegué la semana pasada.", o: ["Je suis arrivé la semaine dernière.", "Je suis arrivé la dernière semaine."], a: 0, why: "*Pasada*: la semaine **dernière**." },
@@ -103,7 +103,8 @@ cxPack({
         { t: "pos", tok: "^(ancien(ne)?s?|grande?s?|pauvres?)$", rule: "ajf.old", msg: "El lugar cambia el sentido: aquí va {where}." },
         { t: "pos", tok: "^(propres?|chere?s?)$", rule: "ajf.own", msg: "El lugar cambia el sentido: aquí va {where}." },
         { t: "order", rule: "", msg: "Las palabras están bien; el lugar del adjetivo no." },
-        { t: "grow", add: "e|s|es", rule: "", msg: "Falta la concordancia: **{right}**.", hard: true },
+        // (only adjectives and the words that agree: «mèr» for mère is a slip, not an agreement)
+        { t: "grow", add: "e|s|es", tok: "les|quelle|(ancien|bel|nouvel|vieil|gentil|sportiv|travailleus|serieus|curieus|heureus)l?n?es?|(blanch|cher|etranger|fraich|froid|grand|gris|gross|joli|long|orang|passe|premier|dernier|prochain|propr|sale|vert|arrive|vu)e?s?", rule: "", msg: "Falta la concordancia: **{right}**.", hard: true },
       ],
       drills: [
         { id: "fx.ajf.1", t: "pick", title: "¿beau, bel o belle?", how: "Mira la palabra que sigue: ¿masculina o femenina?, ¿empieza con vocal?", items: [
@@ -188,7 +189,7 @@ cxPack({
           { q: "J'ai une nouveau adresse.", a: ["J'ai une nouvelle adresse."], r: ["ajf.fem"] },
           { q: "C'est un nouvel magasin.", a: ["C'est un nouveau magasin."], r: ["ajf.bel"] },
           { q: "Ma mère est très actif.", a: ["Ma mère est très active."], r: ["ajf.eux"] },
-          { q: "La dernière semaine, j'étais au Mexique. (la pasada)", a: ["La semaine dernière, j'étais au Mexique.", "J'étais au Mexique la semaine dernière."], r: ["ajf.last"] },
+          { q: "La dernière semaine, j'étais au Mexique. (la pasada)", a: ["La semaine dernière, j'étais au Mexique.", "J'étais au Mexique la semaine dernière.", "La semaine passée, j'étais au Mexique.", "J'étais au Mexique la semaine passée."], r: ["ajf.last"] },
           { q: "Il a des chaussures oranges.", a: ["Il a des chaussures orange."], r: ["ajf.color"] },
           { q: "La rue est très longe.", a: ["La rue est très longue."], r: ["ajf.irr"] },
           { q: "Elle est heureuxe ici.", a: ["Elle est heureuse ici."], r: ["ajf.eux"] },
@@ -200,12 +201,12 @@ cxPack({
           { q: "De quelle couleur sont tes yeux ? (marron)", a: ["Mes yeux sont marron.", "Ils sont marron.", "J'ai les yeux marron."], r: ["ajf.color"] },
           { q: "De quelle couleur est ta veste ? (gris foncé)", a: ["Ma veste est gris foncé.", "Elle est gris foncé."], r: ["ajf.color"] },
           { q: "Qui est cette femme ? (ancien = ex / voisine)", a: ["C'est mon ancienne voisine.", "C'est notre ancienne voisine.", "C'est une ancienne voisine."], r: ["ajf.old"] },
-          { q: "Quand est-ce que tu es arrivé ? (la semana pasada)", a: ["Je suis arrivé la semaine dernière.", "Je suis arrivée la semaine dernière.", "La semaine dernière, je suis arrivé.", "La semaine dernière, je suis arrivée."], r: ["ajf.last"] },
+          { q: "Quand est-ce que tu es arrivé ? (la semana pasada)", a: ["Je suis arrivé la semaine dernière.", "Je suis arrivée la semaine dernière.", "La semaine dernière, je suis arrivé.", "La semaine dernière, je suis arrivée.", "Je suis arrivé la semaine passée.", "Je suis arrivée la semaine passée."], r: ["ajf.last"] },
           { q: "Quand est-ce que vous partez ? (el mes próximo)", a: ["Je pars le mois prochain.", "Nous partons le mois prochain.", "On part le mois prochain.", "Je partirai le mois prochain.", "Nous partirons le mois prochain.", "On partira le mois prochain.", "Je vais partir le mois prochain.", "Nous allons partir le mois prochain.", "On va partir le mois prochain."], r: ["ajf.last"] },
           { q: "C'est un hôtel moderne ? (non, vieux)", a: ["Non, c'est un vieil hôtel.", "Non, il est vieux.", "Non, cet hôtel est vieux.", "Non, l'hôtel est vieux.", "Non, c'est un hôtel vieux."], r: ["ajf.bel"] },
           { q: "Tu partages ta chambre ? (non, propre = propio)", a: ["Non, j'ai ma propre chambre."], r: ["ajf.own"] },
           { q: "Comment est ta sœur ? (grand, sportif)", a: ["Elle est grande et sportive.", "Elle est grande et très sportive.", "Ma sœur est grande et sportive.", "Ma sœur est grande et très sportive.", "Elle est sportive et grande.", "Ma sœur est sportive et grande."], r: ["ajf.eux"] },
-          { q: "La soupe est bonne ? (non / froid / trop salé)", a: ["Non, elle est froide et trop salée.", "Non, elle est trop salée et froide."], r: ["ajf.irr"] },
+          { q: "La soupe est bonne ? (non / froid / trop salé)", a: ["Non, elle est froide et trop salée.", "Non, elle est trop salée et froide.", "Non, la soupe est froide et trop salée.", "Non, elle est froide et elle est trop salée."], r: ["ajf.irr"] },
         ] },
         // ── 2.26: production — build ──
         { id: "f2.26", ex: "2.26", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga en presente, elige la forma del adjetivo y ponlo en su lugar.", items: [
@@ -221,13 +222,13 @@ cxPack({
         // ── 2.27: production — from Spanish ──
         { id: "f2.27", ex: "2.27", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Cuida la forma del adjetivo y su lugar.", items: [
           { q: "Es un viejo amigo.", a: ["C'est un vieil ami."], r: ["ajf.bel"] },
-          { q: "Tengo un departamento nuevo.", a: ["J'ai un nouvel appartement.", "J'ai un appartement neuf."], r: ["ajf.bel"] },
+          { q: "Tengo un departamento nuevo.", a: ["J'ai un nouvel appartement.", "J'ai un appartement neuf.", "J'ai un nouvel appart.", "J'ai un appart neuf."], r: ["ajf.bel"] },
           { q: "Ella tiene los ojos cafés.", a: ["Elle a les yeux marron.", "Elle a des yeux marron.", "Ses yeux sont marron."], r: ["ajf.color"] },
           { q: "Mi ex profesora vive en Lyon.", a: ["Mon ancienne professeure habite à Lyon.", "Mon ancienne professeure vit à Lyon.", "Mon ancienne professeur habite à Lyon.", "Mon ancienne professeur vit à Lyon.", "Mon ancienne prof habite à Lyon.", "Mon ancienne prof vit à Lyon."], r: ["ajf.old"] },
-          { q: "Nos vimos la semana pasada.", a: ["On s'est vus la semaine dernière.", "On s'est vues la semaine dernière.", "On s'est vu la semaine dernière.", "Nous nous sommes vus la semaine dernière.", "Nous nous sommes vues la semaine dernière.", "La semaine dernière, on s'est vus.", "La semaine dernière, on s'est vues.", "La semaine dernière, on s'est vu.", "La semaine dernière, nous nous sommes vus.", "La semaine dernière, nous nous sommes vues."], r: ["ajf.last"] },
+          { q: "Nos vimos la semana pasada.", a: ["On s'est vus la semaine dernière.", "On s'est vues la semaine dernière.", "On s'est vu la semaine dernière.", "Nous nous sommes vus la semaine dernière.", "Nous nous sommes vues la semaine dernière.", "La semaine dernière, on s'est vus.", "La semaine dernière, on s'est vues.", "La semaine dernière, on s'est vu.", "La semaine dernière, nous nous sommes vus.", "La semaine dernière, nous nous sommes vues.", "On s'est vus la semaine passée.", "On s'est vues la semaine passée.", "On s'est vu la semaine passée.", "Nous nous sommes vus la semaine passée.", "Nous nous sommes vues la semaine passée."], r: ["ajf.last"] },
           { q: "Quiero mi propio cuarto.", a: ["Je veux ma propre chambre.", "Je veux avoir ma propre chambre.", "Je voudrais ma propre chambre.", "Je voudrais avoir ma propre chambre."], r: ["ajf.own"] },
-          { q: "Mi hermana es muy trabajadora y muy seria.", a: ["Ma sœur est très travailleuse et très sérieuse.", "Ma sœur est très travailleuse et très travailleuse.", "Ma sœur est très sérieuse et très sérieuse.", "Ma sœur est très sérieuse et très travailleuse."], r: ["ajf.eux"] },
-          { q: "¡Qué bonito día!", a: ["Quelle belle journée !", "Quel beau jour !"], r: ["ajf.fem"] },
+          { q: "Mi hermana es muy trabajadora y muy seria.", a: ["Ma sœur est très travailleuse et très sérieuse.", "Ma sœur est très sérieuse et très travailleuse."], r: ["ajf.eux"] },
+          { q: "¡Qué bonito día!", a: ["Quelle belle journée !", "Quel beau jour !", "Quelle jolie journée !"], r: ["ajf.fem"] },
           { q: "Es la última vez.", a: ["C'est la dernière fois."], r: ["ajf.last"] },
           { q: "Ella compró unos zapatos bonitos.", a: ["Elle a acheté de belles chaussures.", "Elle a acheté des belles chaussures.", "Elle a acheté de jolies chaussures.", "Elle a acheté des jolies chaussures."], r: ["ajf.fem"] },
         ] },

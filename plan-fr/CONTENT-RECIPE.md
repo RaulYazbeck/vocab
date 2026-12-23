@@ -112,6 +112,15 @@ lessons and *what* each must teach; this file says *how*.
 - Glosses in Mexican Spanish (*departamento, camión, alberca, prender*).
 - Numbers typed in digits are explained by the engine (`cxfDigits`): no
   detector to write in a lesson.
+- **Then by machine, and read what it prints** (Session 7 audit, 23 Dec 2026):
+  `node tools/course-fr/slips.mjs` types every right answer with one slip in it:
+  no slip may pass, and each message must speak about *that* slip. A `grow` or
+  `missing` detector needs a `tok` (the words it may speak about).
+- Write about 15 natural answers a lesson of your own (another order, *on / nous,
+  lorsque / quand, la semaine passée / dernière*, with *Oui,*) and check they pass.
+- When answers are built by combining alternatives, read the finished list:
+  *très sérieuse et très sérieuse* came out of one.
+- Names (lessons, sheets, sets, rules) are shown as written: no `*…*` in them.
 
 ## 3. Place in the course
 

@@ -1404,5 +1404,14 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   const plain = C.cxCheck({ q: "x", a: ["Ich sehe ihn heute nicht."], r: ["neg.kein"] }, "Ich sehe heute ihn nicht.", null);
   ok(/only one is out of place/.test(plain.msg || ""), "with no lesson message: «only one is out of place: …»", plain.msg);
 }
+// ── Shared with the French course (23 Dec 2026): no blank tile; the ends of an endings pattern ──
+{
+  const blank = Object.values(C.CX.sets).flatMap(s => (s.items || []).filter(it => ["transform", "compose"].includes(C.cxItemKind(s, it)) && C.cxTiles(s, it).tiles.some(w => !String(w).trim())).map(() => s.id));
+  ok(!blank.length, "no blank tile in any lesson's word bank", blank.slice(0, 5));
+  const r = C.cxDiagnose({ diag: [{ t: "grow", add: "e|s|es", msg: "+{right}" }] }, ["appart"], ["appartement"], null);
+  ok(!r || !/^\+/.test(r.msg || ""), "an endings pattern means only those endings (appart is not appartement minus an ending)", r);
+  const g = C.cxDiagnose({ diag: [{ t: "grow", add: "e|s|es", msg: "+{right}" }] }, ["auto"], ["autos"], null);
+  ok(g && g.msg === "+autos", "…and still finds the ending", g);
+}
 console.log(`course unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

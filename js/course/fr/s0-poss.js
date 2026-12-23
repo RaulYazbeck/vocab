@@ -19,7 +19,7 @@ cxPack({
       sheets: [
         { id: "cxf.pss1", title: "mon, ma, mes · son, sa, ses, leur", qn: 3,
           struct: [["mon", "who"], ["frère", "thing"], ["·", "mid"], ["ma", "aux"], ["sœur", "thing"], ["·", "mid"], ["mes", "end"], ["parents", "thing"]],
-          why: "El español dice *mi hermano, mi hermana*: una sola forma. El francés separa masculino y femenino: ***mon** frère, **ma** sœur*. Y nuestro *su*, que sirve para todos, se reparte en tres.",
+          why: "El español dice *mi hermano, mi hermana*: una sola forma. El francés separa masculino y femenino: **mon** frère, **ma** sœur. Y nuestro *su*, que sirve para todos, se reparte en tres.",
           rid: ["pss.mon", "pss.vowel", "pss.son", "pss.leur"],
           rules: [
             "Concuerda con **la cosa**, no con el dueño: **mon** livre (m), **ma** clé (f), **mes** livres (pl). Igual **ton, ta, tes**. Con *nosotros* y *ustedes / usted* solo hay singular y plural: **notre / nos**, **votre / vos**.",

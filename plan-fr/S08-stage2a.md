@@ -37,3 +37,13 @@ Follow `plan-fr/CONTENT-RECIPE.md`.
   between them); the pronoun before an infinitive (`ifv.pron`).
 - The seq detector looks at **two neighbouring words** only; an `extra` or a
   `missing` message can't quote the word ({typed}, {right} stay empty there).
+
+## From the Session 7 audit (23 Dec 2026)
+
+- **Whole paradigms of the same idea are right together:** *lorsque* = *quand*,
+  *la semaine passée* = *la semaine dernière*. s2.quand accepts *lorsque* and
+  *dès que* wherever the Spanish leaves it open.
+- s2.rel / s2.relprep build long answers by combining alternatives: read the
+  finished list, not the pieces.
+- The message for a missing *d'* now names both *d'autres* and *d'entre elles*;
+  s2.relprep will need its own for *dont*.

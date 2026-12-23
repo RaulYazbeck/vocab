@@ -30,7 +30,8 @@ function gsMd(s) {
     .replace(/\(\((.+?)\)\)/g, `<span class="gs-pr">$1</span>`)
     .replace(/\[\[(.+?)\]\]/g, `<b class="gs-v">$1</b>`)
     .replace(/~~(.+?)~~/g, "<s>$1</s>")
-    .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<i>$2</i>");
+    // (also after ¿ ¡ « “ and before … » ” : «¿*Bueno* o *bien*?»)
+    .replace(/(^|[\s(¿¡«“„])\*([^*\s][^*]*?)\*(?=[\s).,;:!?…»”“]|$)/g, "$1<i>$2</i>");
 }
 function gsUnitOf(sheet) {
   if (sheet.cx && typeof cxSection === "function") { const sec = cxSection(sheet.sec), st = sec && cxStage(sec.stage); return { hue: 38, sign: "📖", name: sec ? sec.title : "", stage: (typeof cxT === "function" ? cxT("Course") : "Course") + (st ? " · " + st.name : "") }; }

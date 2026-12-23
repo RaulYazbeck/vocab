@@ -133,13 +133,13 @@ cxPack({
         // ── 12.17: the words in order ──
         { id: "f12.17", ex: "12.17", t: "compose", title: "Pon las palabras en orden", how: "Usa todas las palabras. ¿Después del verbo, en medio o al principio?", items: [
           { w: ["bien", "j'ai", "cette nuit", "dormi"], a: ["J'ai bien dormi cette nuit.", "Cette nuit, j'ai bien dormi."], r: ["avb.pos", "avb.bien"] },
-          { w: ["lentement", "le bus", "avance"], a: ["Le bus avance lentement."], r: ["avb.pos"] },
+          { w: ["lentement", "le bus", "avance"], a: ["Le bus avance lentement.", "Lentement, le bus avance."], r: ["avb.pos"] },
           { w: ["vraiment", "ce film", "aimé", "nous avons"], a: ["Nous avons vraiment aimé ce film."], r: ["avb.pos"] },
           { w: ["malheureusement", "venir", "je", "ne peux pas"], a: ["Malheureusement, je ne peux pas venir.", "Je ne peux pas venir, malheureusement.", "Je ne peux malheureusement pas venir."], r: ["avb.pos"] },
           { w: ["poliment", "elle", "a", "répondu"], a: ["Elle a répondu poliment.", "Elle a poliment répondu."], r: ["avb.pos"] },
           { w: ["mal", "tu", "compris", "as", "mon message"], a: ["Tu as mal compris mon message."], r: ["avb.pos", "avb.bien"] },
           { w: ["complètement", "ton anniversaire", "j'ai", "oublié"], a: ["J'ai complètement oublié ton anniversaire."], r: ["avb.pos"] },
-          { w: ["calmement", "les enfants", "dans le jardin", "jouent"], a: ["Les enfants jouent calmement dans le jardin.", "Les enfants jouent dans le jardin calmement.", "Dans le jardin, les enfants jouent calmement."], r: ["avb.pos"] },
+          { w: ["calmement", "les enfants", "dans le jardin", "jouent"], a: ["Les enfants jouent calmement dans le jardin.", "Les enfants jouent dans le jardin calmement.", "Dans le jardin, les enfants jouent calmement.", "Calmement, les enfants jouent dans le jardin."], r: ["avb.pos"] },
         ] },
         { id: "fx.avb.4", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: la forma del adverbio, o su lugar.", place: false, fix: true, items: [
           { q: "Il chante très bon.", a: ["Il chante très bien."], r: ["avb.bien"] },
@@ -154,7 +154,7 @@ cxPack({
         ] },
         // ── production — answer ──
         { id: "fx.avb.5", t: "answer", end: true, title: "¿Cómo?", how: "Contesta con una oración completa y el adverbio que sale del paréntesis.", items: [
-          { q: "Tu as passé une bonne nuit ? (non / dormir / mauvais)", a: ["Non, j'ai mal dormi.", "Non, j'ai mal dormi cette nuit.", "Non, j'ai très mal dormi.", "Non, j'ai très mal dormi cette nuit."], r: ["avb.bien", "avb.pos"] },
+          { q: "Tu as passé une bonne nuit ? (non / dormir / mauvais)", a: ["Non, j'ai mal dormi.", "Non, j'ai mal dormi cette nuit.", "Non, j'ai très mal dormi.", "Non, j'ai très mal dormi cette nuit.", "Non, j'ai dormi très mal."], r: ["avb.bien", "avb.pos"] },
           { q: "Comment est-ce qu'il joue ? (bon)", a: ["Il joue bien.", "Il joue très bien."], r: ["avb.bien"] },
           { q: "Comment vont tes parents ? (bon)", a: ["Ils vont bien.", "Ils vont très bien.", "Mes parents vont bien.", "Mes parents vont très bien.", "Ils vont bien, merci."], r: ["avb.bien"] },
           { q: "Elle parle espagnol ? (oui / courant)", a: ["Oui, elle parle couramment espagnol.", "Oui, elle parle couramment l'espagnol.", "Oui, elle parle espagnol couramment.", "Oui, elle parle l'espagnol couramment.", "Oui, elle le parle couramment."], r: ["avb.amment"] },
@@ -167,12 +167,12 @@ cxPack({
         { id: "f12.18", ex: "12.18", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. ¿*Bueno* o *bien*? ¿Dónde va el adverbio?", items: [
           { q: "Ella habla muy bien francés.", a: ["Elle parle très bien français.", "Elle parle très bien le français.", "Elle parle français très bien."], r: ["avb.bien", "avb.pos"] },
           { q: "Habla más despacio, por favor. (a un amigo)", a: ["Parle plus lentement, s'il te plaît.", "Parle plus doucement, s'il te plaît.", "Parle moins vite, s'il te plaît.", "S'il te plaît, parle plus lentement.", "S'il te plaît, parle plus doucement.", "S'il te plaît, parle moins vite."], r: ["avb.ment"] },
-          { q: "Dormí muy mal.", a: ["J'ai très mal dormi."], r: ["avb.bien", "avb.pos"] },
+          { q: "Dormí muy mal.", a: ["J'ai très mal dormi.", "J'ai dormi très mal."], r: ["avb.bien", "avb.pos"] },
           { q: "De verdad me gusta esta canción.", a: ["J'aime vraiment cette chanson.", "Cette chanson me plaît vraiment."], r: ["avb.ment", "avb.pos"] },
           { q: "Afortunadamente, no llueve.", a: ["Heureusement, il ne pleut pas.", "Il ne pleut pas, heureusement.", "Heureusement qu'il ne pleut pas."], r: ["avb.ment", "avb.pos"] },
           { q: "Manejas demasiado rápido.", a: ["Tu conduis trop vite.", "Tu conduis trop rapidement.", "Tu roules trop vite.", "Tu roules trop rapidement."], r: ["avb.bien"] },
           { q: "Es una buena idea.", a: ["C'est une bonne idée."], r: ["avb.bien"] },
-          { q: "Ellos se mudaron recientemente.", a: ["Ils ont déménagé récemment.", "Ils ont récemment déménagé."], r: ["avb.amment", "avb.pos"] },
+          { q: "Ellos se mudaron recientemente.", a: ["Ils ont déménagé récemment.", "Ils ont récemment déménagé.", "Récemment, ils ont déménagé."], r: ["avb.amment", "avb.pos"] },
           { q: "Entendiste mal mi pregunta.", a: ["Tu as mal compris ma question."], r: ["avb.bien", "avb.pos"] },
           { q: "Por desgracia, estoy enfermo.", a: ["Malheureusement, je suis malade.", "Je suis malade, malheureusement.", "Je suis malheureusement malade."], r: ["avb.ment", "avb.pos"] },
         ] },

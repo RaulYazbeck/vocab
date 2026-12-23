@@ -593,6 +593,58 @@ globalThis.__today = "2026-12-14";
   ok(rc && rc.built && rc.checkpoint && rc.checkpoint.n === 20 && rc.checkpoint.pass === 0.8, "s1.recap: the checkpoint, 20 questions, 80 %", J(rc && rc.checkpoint));
 }
 
+// ── Session 7 audit · what a wrong answer is told ──
+// The message must speak about the slip you made, and compare it with the
+// right answer you were closest to.
+{
+  const msg = (set, find, typed) => { const st = C.CX.sets[set], it = st.items.find(x => C.cxAnswers(x).some(a => a.includes(find))); return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { msg: "(no item)", ok: null, right: "" }; };
+  let x = msg("f2.27", "Quelle jolie", "Quelle joli journée !");
+  ok(x.right === "Quelle jolie journée !" && /concordancia/.test(x.msg || ""), "the nearest right answer: jolie, not belle", J(x));
+  x = msg("f9.42", "j'achèterais une maison", "Si j'avais de l'argent, j'achèterai une maison.");
+  ok(/\*achèterai\*/.test(x.msg || ""), "a message quotes what you wrote with its accents", J(x));
+  x = msg("f12.11", "moins loin", "C'est moin loin.");
+  ok(x.ok === false && !/concordancia/.test(x.msg || ""), "«moin» is a slip, not an agreement", J(x));
+  x = msg("f8.34", "clés sont sur la table", "Te clés sont sur la table, prends-les.");
+  ok(x.ok === false && !/vuelve la/.test(x.msg || ""), "«te clés» is not the -s before y / en", J(x));
+  x = msg("f8.32", "Manges-en", "Mange-en !");
+  ok(/vuelve la \*\*-s\*\*/.test(x.msg || ""), "«Mange-en» is", J(x));
+  ok(!C.CXF.elision(["je", "m'", "acheterais"], ["je", "m'", "acheterais"]) && !!C.CXF.elision(["je", "ai", "faim"], ["j'", "ai", "faim"]), "the elision message only where the full word stands before a vowel");
+}
+
+// ── no asterisk reaches the screen ──
+// Names (lessons, sheets, sets, rules) are shown as they are: no markup in
+// them. Everything else goes through the app's own gsMd: nothing left over.
+{
+  const src = fs.readFileSync(new URL("../../js/grammar-ui.js", import.meta.url), "utf8").match(/function gsMd\(s\) \{[\s\S]*?\n\}/)[0];
+  const gsMd = new Function("escapeHtml", src + "; return gsMd;")(x => x);
+  const names = [...Object.entries(C.CX.rules).map(([k, r]) => [k, typeof r === "string" ? r : r.name || r.title || ""]), ...C.CX.sections.map(s => [s.id, s.title]),
+    ...Object.entries(C.CX.sheets).map(([k, s]) => [k, s.title || ""]), ...Object.values(C.CX.sets).map(s => [s.id, s.title || ""])];
+  const raw = names.filter(([, t]) => /[*~]|\{\{|\[\[|\(\(/.test(t));
+  ok(names.length > 700 && !raw.length, `${names.length} names shown without markup`, raw.slice(0, 4).join(" | "));
+  const left = [], walk = (o, at) => { if (typeof o === "string") { if (o.includes("*") && /\*/.test(gsMd(o))) left.push(at + ": " + o); } else if (Array.isArray(o)) o.forEach(x => walk(x, at)); else if (o && typeof o === "object" && !(o instanceof RegExp)) Object.entries(o).forEach(([k, v]) => { if (!/^(from|to|tok|stem|seq|add)$/.test(k)) walk(v, at); }); };
+  Object.entries(C.CX.sheets).forEach(([k, s]) => walk(s, k)); Object.values(C.CX.sets).forEach(s => walk(s, s.id)); C.CX.sections.forEach(s => walk(s.diag, s.id)); walk(C.CX.journal, "journal");
+  ok(!left.length, "bold and italics close everywhere (sheets, tasks, messages, writing)", left.slice(0, 4).join(" | "));
+}
+
+// ── every lesson, the word bank and the accepted answers ──
+{
+  const blank = [], twice = [];
+  for (const s of Object.values(C.CX.sets)) (s.items || []).forEach((it, i) => {
+    const k = C.cxItemKind(s, it);
+    if (k === "transform" || k === "compose") { const { tiles } = C.cxTiles(s, it); if (tiles.some(w => !String(w).trim())) blank.push(s.id + " " + (i + 1)); }
+    for (const a of it.a || []) if (/\b(\p{L}{4,}(?: \p{L}{4,})?) et \1\b/iu.test(a)) twice.push(s.id + " " + (i + 1) + " " + a);
+  });
+  ok(!blank.length, "no blank tile in any lesson's word bank", blank.slice(0, 5).join(" | "));
+  ok(!twice.length, "no accepted answer says the same thing twice («très sérieuse et très sérieuse»)", twice.slice(0, 5).join(" | "));
+  // the bank doesn't give the first word away by its capital, and a name keeps its own
+  const banks = Object.values(C.CX.sets).flatMap(s => (s.items || []).filter(it => ["transform", "compose"].includes(C.cxItemKind(s, it))).map(it => [s, C.cxTiles(s, it).tiles]));
+  // (a second sentence starts with its capital: «Marie ? Je l'attends»)
+  const big = banks.flatMap(([s, t]) => t.slice(0, 1).filter(w => /^(J'|C'|Est-ce|(Je|Tu|Il|Elle|On|Nous|Vous|Ils|Elles|Le|La|Les|Un|Une|Oui|Non)$)/.test(w)).map(w => s.id + " " + w));
+  ok(!big.length, "the first word's capital doesn't show in the bank", big.slice(0, 6).join(" | "));
+  const small = banks.flatMap(([s, t]) => t.filter((w, i) => /^(marie|paul|ana|paris|lyon|mexique)\b/.test(w) && !(w === "marie" && t[i - 1] === "se")).map(w => s.id + " " + w));
+  ok(!small.length, "a name keeps its capital in the bank", small.slice(0, 6).join(" | "));
+}
+
 // a table's form typed with its pronoun is said as typed, also before é / ê (never «je j'écoute»)
 {
   const bad = Object.values(C.CX.sets).filter(s => s.gen).flatMap(s => C.cxSayItems(s).flatMap(it => C.cxSayAll(it, s))).filter(t => /^(je|que) (j'|je )|^(\S+) \1 (?!\1)/i.test(t) && !/^(nous nous|vous vous) /.test(t));

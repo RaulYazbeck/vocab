@@ -477,7 +477,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f12.10", "C'est un petit pays. (le monde)", "C'est le plus petit pays de le monde.", "cmp.de", "du"],
     ["f12.18", "Ella habla muy bien francés.", "Elle parle très bon français.", "avb.bien", "bien"],
     ["f12.18", "Habla más despacio, por favor. (a un amigo)", "Parle plus lent, s'il te plaît.", "avb.ment", "lentement"],
-    ["f12.18", "Dormí muy mal.", "J'ai dormi très mal.", "avb.pos", "Está"],
+    ["fx.avb.5", "Tu as passé une bonne nuit ? (non / dormir / mauvais)", "Non, j'ai dormi mal.", "avb.pos", "Está"],
     ["f12.18", "Dormí muy mal.", "J'ai très mauvais dormi.", "avb.bien", "mal"],
     ["f12.18", "De verdad me gusta esta canción.", "J'aime vraiement cette chanson.", "avb.ment", "vraiment"],
     ["f12.18", "Manejas demasiado rápido.", "Tu conduis trop rapide.", "avb.bien", "vite"],
