@@ -67,8 +67,10 @@ const r = await page.evaluate(async () => {
         // Verb Thread: a choice in the open column, then Check, as a person plays it. (Random taps among its
         // 14 buttons sometimes never reached Check with something chosen: no answer at all, a red run
         // with nothing wrong in the game — 22 Dec 2026.)
+        // (Scramble: a free letter or Reveal — random taps on the filled slots and ⌫ take letters back, and
+        // some runs never finished a word — 23 Dec 2026.)
         const check = scr.querySelector("#vt-check:not([disabled])");
-        const bs = [...scr.querySelectorAll(scr.querySelector("#vt-wrap") ? ".vt-row.on .vt-chip" : "#g-stage button, #g-stage [role=button], #g-stage .tf-btn")].filter(b => b.offsetParent && !b.disabled);
+        const bs = [...scr.querySelectorAll(scr.querySelector("#vt-wrap") ? ".vt-row.on .vt-chip" : scr.querySelector(".sc-tile:not([disabled])") ? ".sc-tile, #sc-give" : "#g-stage button, #g-stage [role=button], #g-stage .tf-btn")].filter(b => b.offsetParent && !b.disabled);
         if (check && check.offsetParent) check.click();
         else if (bs.length) bs[Math.floor(Math.random() * bs.length)].click();
       }

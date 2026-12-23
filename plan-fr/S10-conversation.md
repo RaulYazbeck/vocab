@@ -27,3 +27,14 @@ line recorded and tappable, its Spanish in `es.js`.
 
 7 units, ≈ 14 sheets, ≈ 30 rules, ≈ 60 drill sets. The voice part is about
 the dialogues' lines (the German units took ≈ 40k characters).
+
+## From Session 9 (23 Dec 2026)
+
+- **Spoken lines** (*T'as faim ?*, *Y a plus de pain*): s2.oral teaches them. An
+  item whose point is the written *ne* takes `ne: true`; elsewhere a dropped *ne*
+  is already right, with a note.
+- **Voice:** a *plus* that means *ya no* without its *ne* needs the sound hint
+  /ply/ in `tools/audio/overrides/fr.json` (as *Y a plus de lait*), or Google may
+  say *more*. December has about 77,000 characters left; January starts again at 0.
+- s2.connect teaches *à mon avis, selon moi, je trouve que*: s3.opinion builds on
+  them. *En effet* isn't taught anywhere yet: s3.opinion or s2.connect can take it.

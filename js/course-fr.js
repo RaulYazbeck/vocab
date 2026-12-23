@@ -103,13 +103,13 @@ function cxfChoice(item, typed, answers) {
 // pas / jamais / plus / rien / personne / que.
 function cxfSpokenNe(a, t) {
   const A = cxfLoose(a);
-  if (!/\bne\b|\bn'/.test(A) || !/\b(pas|jamais|plus|rien|personne|que|aucun|aucune|ni)\b/.test(A)) return false;
+  if (!/\bne\b|\bn'/.test(A) || !/\b(pas|jamais|plus|rien|personne|que|aucun|aucune|ni|nulle)\b/.test(A)) return false;
   // (only around a conjugated verb: "ne pas sortir" — ne right before its
   // negative word, an infinitive's block — keeps its ne even when spoken)
   if (/\bne (pas|jamais|plus|rien|point)\b/.test(A)) return false;
   // (and one with a negative word of its own: «avant qu'il ne parte» has none
   // — that ne is optional, its answer without it is listed)
-  if (!/\b(ne\b|n').*\b(pas|jamais|plus|rien|personne|que|aucune?|ni)\b/.test(A) && !/\b(jamais|rien|personne|aucune?|ni)\b.*\b(ne\b|n')/.test(A)) return false;
+  if (!/\b(ne\b|n').*\b(pas|jamais|plus|rien|personne|que|aucune?|ni|nulle)\b/.test(A) && !/\b(jamais|rien|personne|aucune?|ni|nulle)\b.*\b(ne\b|n')/.test(A)) return false;
   // (je n'ai pas → j'ai pas: the elision moves to the word before — compared unelided)
   const unel = s => s.replace(/\b([jmtslcd])' ?/g, "$1e ").replace(/\s+/g, " ").trim();
   const drop = A.replace(/\bne /g, "").replace(/\bn' ?/g, "").replace(/\s+/g, " ").trim();

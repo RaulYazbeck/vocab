@@ -6558,6 +6558,210 @@ s	_course:s1.yen	Vous connaissez mes parents? Oui, je les connais.
 s	_course:s1.yen	Vous pouvez en prendre deux.
 s	_course:s1.yen	Vous voulez des frites? Oui, j'en veux bien.
 s	_course:s1.yen	À Lyon? J'y habite.
+s	_course:s2.cond	Appelez-moi si vous avez un problème.
+s	_course:s2.cond	Appelle-moi si tu as un problème.
+s	_course:s2.cond	Comme si nous étions des enfants.
+s	_course:s2.cond	Comme si on était des enfants.
+s	_course:s2.cond	Comment il parle, le nouveau chef?
+s	_course:s2.cond	Elle chante comme si elle était seule.
+s	_course:s2.cond	Elle n'a pas ton numéro, donc elle ne t'appelle pas.
+s	_course:s2.cond	Elle parle français comme si elle était née ici.
+s	_course:s2.cond	Elle viendrait plus souvent si elle habitait près d'ici.
+s	_course:s2.cond	En juillet, je rentre au Mexique, sauf si les billets sont trop chers.
+s	_course:s2.cond	Et si nous commandions une pizza?
+s	_course:s2.cond	Et si nous louions une maison à la campagne cet été?
+s	_course:s2.cond	Et si nous prenions une pizza?
+s	_course:s2.cond	Et si on allait au cinéma? Et si on invitait Léa? Et si on dînait dans ce petit restaurant mexicain?
+s	_course:s2.cond	Et si on allait au marché?
+s	_course:s2.cond	Et si on allait au théâtre?
+s	_course:s2.cond	Et si on commandait une pizza?
+s	_course:s2.cond	Et si on commande une pizza?
+s	_course:s2.cond	Et si on faisait une pause?
+s	_course:s2.cond	Et si on invitait les voisins à dîner?
+s	_course:s2.cond	Et si on prenait un taxi?
+s	_course:s2.cond	Et si on prenait une pizza?
+s	_course:s2.cond	Et si on prend une pizza?
+s	_course:s2.cond	Et si on regardait un film ce soir?
+s	_course:s2.cond	Et si on regardait un film?
+s	_course:s2.cond	Et si tu appelais ta sœur ?
+s	_course:s2.cond	Et si tu rates ton avion?
+s	_course:s2.cond	Il dépense comme s'il était riche.
+s	_course:s2.cond	Il me regarde comme s'il ne me connaissait pas.
+s	_course:s2.cond	Il me regarde comme si j'étais un extraterrestre.
+s	_course:s2.cond	Il n'est pas là, donc on ne commence pas.
+s	_course:s2.cond	Il nous parle comme si nous étions des enfants.
+s	_course:s2.cond	Il nous parle comme si on était des enfants.
+s	_course:s2.cond	Il parle comme s'il était le chef.
+s	_course:s2.cond	Il parle comme si nous étions des enfants.
+s	_course:s2.cond	Il parle comme si on était des enfants.
+s	_course:s2.cond	Ils ne sont pas riches, donc ils n'achètent pas cette maison.
+s	_course:s2.cond	Ils se parlent comme s'ils se connaissaient depuis toujours.
+s	_course:s2.cond	J'accepterais si le salaire était bon et si ma famille pouvait venir avec moi.
+s	_course:s2.cond	J'achèterais une maison si je gagnais au loto.
+s	_course:s2.cond	J'achèterais une maison.
+s	_course:s2.cond	J'attendrai au café si le train a du retard.
+s	_course:s2.cond	J'attendrai au café.
+s	_course:s2.cond	J'attends au café.
+s	_course:s2.cond	J'habiterais au bord de la mer si je pouvais choisir.
+s	_course:s2.cond	J'habiterais au bord de la mer.
+s	_course:s2.cond	J'irais avec toi si j'avais le temps.
+s	_course:s2.cond	Je fais des pâtes, sauf si vous voulez autre chose.
+s	_course:s2.cond	Je n'ai pas de vélo, donc je marche.
+s	_course:s2.cond	Je peux t'aider si tu veux.
+s	_course:s2.cond	Je prendrai le suivant si je rate mon avion.
+s	_course:s2.cond	Je prendrai le suivant.
+s	_course:s2.cond	Je prends le suivant.
+s	_course:s2.cond	Je serais content s'ils restaient dîner.
+s	_course:s2.cond	Je t'aide si tu veux.
+s	_course:s2.cond	Je t'aiderai si je peux.
+s	_course:s2.cond	Je t'attends ici, sauf si tu préfères rentrer seule.
+s	_course:s2.cond	Je te prêterais ma chambre si tu voulais rester.
+s	_course:s2.cond	Je vais attendre au café.
+s	_course:s2.cond	Je vais prendre le suivant.
+s	_course:s2.cond	Je viendrais avec toi si j'avais le temps.
+s	_course:s2.cond	Mon voisin parle comme s'il savait tout. Sa femme rit comme si elle ne le connaissait pas.
+s	_course:s2.cond	Nous allons à la plage, sauf s'il pleut.
+s	_course:s2.cond	Nous allons à la plage, à moins qu'il ne pleuve.
+s	_course:s2.cond	Nous allons à la plage, à moins qu'il pleuve.
+s	_course:s2.cond	Nous arrivons à midi, sauf si le train a du retard.
+s	_course:s2.cond	Nous ferions le tour du Mexique.
+s	_course:s2.cond	Nous irons à la plage, sauf s'il pleut.
+s	_course:s2.cond	Nous ne savons pas nager, donc nous restons sur la plage.
+s	_course:s2.cond	Nous resterions chez nous s'il pleuvait.
+s	_course:s2.cond	Nous resterions à la maison s'il pleuvait.
+s	_course:s2.cond	Nous viendrions si nous avions une voiture.
+s	_course:s2.cond	On dîne dehors, sauf s'il pleut.
+s	_course:s2.cond	On ferait le tour du Mexique.
+s	_course:s2.cond	On ira à la plage, sauf s'il pleut.
+s	_course:s2.cond	On part en randonnée samedi, sauf s'il neige.
+s	_course:s2.cond	On resterait chez nous s'il pleuvait.
+s	_course:s2.cond	On resterait à la maison s'il pleuvait.
+s	_course:s2.cond	On va à la plage, sauf s'il pleut.
+s	_course:s2.cond	On va à la plage, à moins qu'il ne pleuve.
+s	_course:s2.cond	On va à la plage, à moins qu'il pleuve.
+s	_course:s2.cond	Oui, je viens dimanche sauf si je dois travailler.
+s	_course:s2.cond	Oui, je viens sauf si je dois travailler.
+s	_course:s2.cond	Oui, je viens, sauf si je dois travailler.
+s	_course:s2.cond	Oui, sauf si je dois travailler.
+s	_course:s2.cond	Où est-ce que tu habiterais si tu pouvais choisir?
+s	_course:s2.cond	Qu'est-ce que tu ferais si tu gagnais au loto ?
+s	_course:s2.cond	Qu'est-ce que tu ferais si tu gagnais au loto?
+s	_course:s2.cond	Qu'est-ce que tu ferais si tu étais président?
+s	_course:s2.cond	Qu'est-ce que tu ferais si tu étais présidente?
+s	_course:s2.cond	Qu'est-ce que tu feras si le train a du retard?
+s	_course:s2.cond	Qu'est-ce que vous feriez, toi et Paul, si vous aviez un mois de vacances?
+s	_course:s2.cond	Que ferais-tu si tu étais président?
+s	_course:s2.cond	Que ferais-tu si tu étais présidente?
+s	_course:s2.cond	S'il a du retard, j'attendrai au café.
+s	_course:s2.cond	S'il a du retard, j'attends au café.
+s	_course:s2.cond	S'il a du retard, je vais attendre au café.
+s	_course:s2.cond	S'il faisait beau, nous mangerions dehors.
+s	_course:s2.cond	S'il faisait beau, on sortirait.
+s	_course:s2.cond	S'il fait beau, j'irai au parc avec les enfants. S'il pleut, on fera un gâteau.
+s	_course:s2.cond	S'il fait beau, nous mangerons dehors.
+s	_course:s2.cond	S'il n'y avait pas de voitures, on respirerait mieux.
+s	_course:s2.cond	S'il ne pleuvait pas, on sortirait.
+s	_course:s2.cond	S'il pleut demain, on annulera le pique-nique.
+s	_course:s2.cond	S'il pleuvait, nous resterions chez nous.
+s	_course:s2.cond	S'il pleuvait, nous resterions à la maison.
+s	_course:s2.cond	S'il pleuvait, on resterait chez nous.
+s	_course:s2.cond	S'il était là, on commencerait.
+s	_course:s2.cond	S'ils venaient plus tôt, ils auraient une place assise.
+s	_course:s2.cond	S'ils viennent plus tôt, ils auront une place assise.
+s	_course:s2.cond	S'ils étaient plus prudents, ils auraient moins d'accidents.
+s	_course:s2.cond	S'ils étaient riches, ils achèteraient cette maison.
+s	_course:s2.cond	S'ils étaient riches, ils l'achèteraient.
+s	_course:s2.cond	Si elle avait le choix, elle resterait.
+s	_course:s2.cond	Si elle avait ton numéro, elle t'appellerait.
+s	_course:s2.cond	Si elle dormait mieux, elle serait de meilleure humeur.
+s	_course:s2.cond	Si elle trouvait un appartement, elle déménagerait.
+s	_course:s2.cond	Si elle trouve un appartement, elle déménagera.
+s	_course:s2.cond	Si j'ai le temps, je viendrai.
+s	_course:s2.cond	Si j'avais de l'argent, je voyagerais.
+s	_course:s2.cond	Si j'avais du temps, j'irais avec toi.
+s	_course:s2.cond	Si j'avais du temps, je t'accompagnerais.
+s	_course:s2.cond	Si j'avais du temps, je viendrais avec toi.
+s	_course:s2.cond	Si j'avais le temps, j'apprendrais le piano.
+s	_course:s2.cond	Si j'avais le temps, j'irais avec toi.
+s	_course:s2.cond	Si j'avais le temps, je t'accompagnerais.
+s	_course:s2.cond	Si j'avais le temps, je viendrais avec toi.
+s	_course:s2.cond	Si j'avais le temps, je viendrais.
+s	_course:s2.cond	Si j'avais ton âge, je partirais vivre à l'étranger.
+s	_course:s2.cond	Si j'avais un jardin, je planterais des tomates.
+s	_course:s2.cond	Si j'avais un vélo, je ne marcherais pas.
+s	_course:s2.cond	Si j'étais maire, il y aurait plus d'arbres et les bus seraient gratuits.
+s	_course:s2.cond	Si je gagnais au loto, j'achèterais une maison.
+s	_course:s2.cond	Si je le rate, je prendrai le suivant.
+s	_course:s2.cond	Si je le rate, je prends le suivant.
+s	_course:s2.cond	Si je le rate, je vais prendre le suivant.
+s	_course:s2.cond	Si je pouvais choisir, j'habiterais au bord de la mer.
+s	_course:s2.cond	Si je pouvais choisir, je vivrais dans les années soixante: j'irais à tous les concerts.
+s	_course:s2.cond	Si je pouvais, j'habiterais au bord de la mer.
+s	_course:s2.cond	Si je rate mon avion, je prendrai le suivant.
+s	_course:s2.cond	Si je rate mon avion, je prends le suivant.
+s	_course:s2.cond	Si je rate mon avion, je vais prendre le suivant.
+s	_course:s2.cond	Si le train a du retard, j'attendrai au café.
+s	_course:s2.cond	Si le train a du retard, j'attends au café.
+s	_course:s2.cond	Si le train a du retard, je vais attendre au café.
+s	_course:s2.cond	Si les loyers étaient moins chers, nous habiterions au centre.
+s	_course:s2.cond	Si les magasins sont fermés, on commandera sur Internet.
+s	_course:s2.cond	Si mes parents vivaient ici, ils adoreraient ce marché.
+s	_course:s2.cond	Si nous avions un mois de vacances, nous ferions le tour du Mexique.
+s	_course:s2.cond	Si nous habitions au bord de la mer, nous nagerions tous les jours.
+s	_course:s2.cond	Si nous savions nager, nous irions dans l'eau.
+s	_course:s2.cond	Si nous vendions la voiture, nous prendrions plus souvent le bus.
+s	_course:s2.cond	Si on avait un mois de vacances, on ferait le tour du Mexique.
+s	_course:s2.cond	Si on ne se dépêche pas, on ratera le début du film.
+s	_course:s2.cond	Si on prenait le train, on polluerait moins.
+s	_course:s2.cond	Si on prend le train, on polluera moins.
+s	_course:s2.cond	Si seulement il faisait beau!
+s	_course:s2.cond	Si seulement il faisait moins chaud !
+s	_course:s2.cond	Si seulement j'avais plus de temps! Si seulement les loyers étaient moins chers! Si seulement ma famille habitait ici!
+s	_course:s2.cond	Si seulement j'avais une journée de libre!
+s	_course:s2.cond	Si seulement je pouvais dormir!
+s	_course:s2.cond	Si seulement je savais où sont mes clés!
+s	_course:s2.cond	Si seulement mes voisins faisaient moins de bruit!
+s	_course:s2.cond	Si seulement nous habitions plus près l'un de l'autre!
+s	_course:s2.cond	Si seulement nous habitions plus près!
+s	_course:s2.cond	Si seulement nous vivions plus près l'un de l'autre!
+s	_course:s2.cond	Si seulement nous vivions plus près!
+s	_course:s2.cond	Si seulement on habitait plus près l'un de l'autre!
+s	_course:s2.cond	Si seulement on habitait plus près!
+s	_course:s2.cond	Si seulement on vivait plus près l'un de l'autre!
+s	_course:s2.cond	Si seulement on vivait plus près!
+s	_course:s2.cond	Si seulement tu pouvais rester plus longtemps!
+s	_course:s2.cond	Si seulement tu étais là!
+s	_course:s2.cond	Si tu as mal à la tête, prends un médicament.
+s	_course:s2.cond	Si tu as un problème, appelle-moi.
+s	_course:s2.cond	Si tu m'écoutais, tu comprendrais.
+s	_course:s2.cond	Si tu prends ce bus, tu arriveras à l'heure.
+s	_course:s2.cond	Si tu te couches tôt, tu seras moins fatigué demain.
+s	_course:s2.cond	Si tu travaillais moins, tu serais plus heureux.
+s	_course:s2.cond	Si tu travailles moins, tu seras plus heureux.
+s	_course:s2.cond	Si tu venais avec moi, je serais content.
+s	_course:s2.cond	Si tu veux, je t'accompagne.
+s	_course:s2.cond	Si tu veux, je t'aide.
+s	_course:s2.cond	Si tu veux, je t'aiderai.
+s	_course:s2.cond	Si tu veux, je vais t'aider.
+s	_course:s2.cond	Si tu étais président, qu'est-ce que tu ferais?
+s	_course:s2.cond	Si tu étais président, que ferais-tu?
+s	_course:s2.cond	Si tu étais président, tu ferais quoi?
+s	_course:s2.cond	Si tu étais présidente, qu'est-ce que tu ferais?
+s	_course:s2.cond	Si tu étais présidente, que ferais-tu?
+s	_course:s2.cond	Si tu étais présidente, tu ferais quoi?
+s	_course:s2.cond	Si vous avez une question, appelez-moi.
+s	_course:s2.cond	Si vous faisiez du sport, vous dormiriez mieux.
+s	_course:s2.cond	Si vous parlez plus lentement, je comprendrai tout.
+s	_course:s2.cond	Si vous parliez plus lentement, je comprendrais tout.
+s	_course:s2.cond	Si vous étiez à ma place, qu'est-ce que vous feriez?
+s	_course:s2.cond	Tout ira mieux si nous nous parlons.
+s	_course:s2.cond	Tout irait mieux si nous nous parlions.
+s	_course:s2.cond	Tu conduis comme si tu étais seul sur la route!
+s	_course:s2.cond	Tu ferais quoi si tu étais président?
+s	_course:s2.cond	Tu ferais quoi si tu étais présidente?
+s	_course:s2.cond	Tu ne m'écoutes pas, donc tu ne comprends pas.
+s	_course:s2.cond	Tu viens dimanche?
+s	_course:s2.cond	Vous ne faites pas de sport, donc vous dormez mal.
 s	_course:s2.conj	Après que tu es partie, il a pleuré.
 s	_course:s2.conj	Attendez ici jusqu'à ce que je rentre.
 s	_course:s2.conj	Attendez ici jusqu'à ce que je revienne.
@@ -6764,6 +6968,400 @@ s	_course:s2.conj	Tu me prêtes ta moto?
 s	_course:s2.conj	Tu peux venir à condition d'être à l'heure.
 s	_course:s2.conj	Tu restes jusqu'à quelle heure?
 s	_course:s2.conj	Éteins ton téléphone avant que le film commence.
+s	_course:s2.connect	Bonjour à tous! À mon avis, il faut interdire les téléphones à l'école. D'abord, les élèves écoutent mieux quand leur téléphone est dans leur sac. De plus, pendant la pause, ils jouent et ils parlent ensemble. Je sais que les parents ont peur, car ils veulent pouvoir appeler leur enfant. Cependant, l'école a un téléphone, et ça suffit. Par contre, je pense que les plus grands peuvent l'utiliser à midi, puisqu'ils sont plus responsables. Dans l'école de ma fille, les téléphones sont interdits depuis un an. Grâce à cette règle, l'ambiance est plus calme et les notes sont meilleures. Pourtant, au début, tout le monde était contre! Bien sûr, un téléphone peut être utile pour chercher une information, mais il y a déjà des ordinateurs dans les classes. C'est pourquoi je suis pour cette interdiction. Enfin, n'oublions pas que les adultes doivent montrer l'exemple: si nous regardons notre écran pendant le dîner, nos enfants feront la même chose. Et vous, qu'en pensez-vous?
+s	_course:s2.connect	C'est cher et, en plus, c'est mauvais.
+s	_course:s2.connect	C'est cher. En outre, c'est mauvais.
+s	_course:s2.connect	C'est loin. C'est dangereux.
+s	_course:s2.connect	C'est loin. De plus, c'est dangereux.
+s	_course:s2.connect	C'est trop cher, selon moi.
+s	_course:s2.connect	C'est trop cher, à mon avis.
+s	_course:s2.connect	C'est trop cher. De plus, elle n'a pas de fenêtre.
+s	_course:s2.connect	C'est trop cher. De plus, il n'y a pas de fenêtre.
+s	_course:s2.connect	C'est un bon hôtel. De plus, c'est près de la plage.
+s	_course:s2.connect	C'est un bon hôtel. De plus, il est près de la plage.
+s	_course:s2.connect	C'est un bon hôtel. De plus, il est à côté de la plage.
+s	_course:s2.connect	C'est un bon hôtel. En outre, c'est près de la plage.
+s	_course:s2.connect	C'est un bon hôtel. En outre, il est près de la plage.
+s	_course:s2.connect	C'est un bon hôtel. En plus, c'est près de la plage.
+s	_course:s2.connect	C'est un bon hôtel. En plus, il est près de la plage.
+s	_course:s2.connect	C'est un bon hôtel. En plus, il est à côté de la plage.
+s	_course:s2.connect	C'est un petit village. Pourtant, il y a trois cinémas.
+s	_course:s2.connect	C'est une bonne solution, à mon avis.
+s	_course:s2.connect	C'est à cause de la pluie.
+s	_course:s2.connect	Cet appartement est trop petit. De plus, il n'y a pas de fenêtre dans la cuisine.
+s	_course:s2.connect	Comme il est malade, il reste au lit.
+s	_course:s2.connect	Comme il fait beau, on mange dehors.
+s	_course:s2.connect	Comme il fait froid, nous restons à la maison.
+s	_course:s2.connect	Comme il n'y avait plus de bus, nous sommes rentrés à pied.
+s	_course:s2.connect	Comme il n'y avait plus de bus, on est rentré à pied.
+s	_course:s2.connect	Comme il n'y avait plus de bus, on est rentrés à pied.
+s	_course:s2.connect	Comme il n'y avait plus de bus.
+s	_course:s2.connect	Comme il n'y avait plus de places, nous sommes rentrés.
+s	_course:s2.connect	Comme il y avait des travaux dans le métro, j'ai dû marcher. Donc, je suis arrivé en retard.
+s	_course:s2.connect	Comme j'étais malade, je suis restée chez moi.
+s	_course:s2.connect	Comme je n'avais pas faim, j'ai seulement bu un thé.
+s	_course:s2.connect	Comme je suis malade, je reste chez moi.
+s	_course:s2.connect	Comme je suis malade, je reste à la maison.
+s	_course:s2.connect	Comment tu as trouvé cet appartement?
+s	_course:s2.connect	D'abord, coupez les légumes.
+s	_course:s2.connect	D'abord, coupez les oignons. Ensuite, ajoutez les tomates, puis le piment. Enfin, laissez cuire vingt minutes.
+s	_course:s2.connect	D'abord, je me douche, puis je prends un café.
+s	_course:s2.connect	D'abord, je me douche. Ensuite, je prends un café.
+s	_course:s2.connect	D'abord, nous mangeons, après, nous regardons un film.
+s	_course:s2.connect	D'abord, nous mangeons, après, on regarde un film.
+s	_course:s2.connect	D'abord, nous mangeons, ensuite, nous regardons un film.
+s	_course:s2.connect	D'abord, nous mangeons, ensuite, on regarde un film.
+s	_course:s2.connect	D'abord, nous mangeons, puis, nous regardons un film.
+s	_course:s2.connect	D'abord, nous mangeons, puis, on regarde un film.
+s	_course:s2.connect	D'abord, on mange, après, nous regardons un film.
+s	_course:s2.connect	D'abord, on mange, après, on regarde un film.
+s	_course:s2.connect	D'abord, on mange, ensuite, nous regardons un film.
+s	_course:s2.connect	D'abord, on mange, ensuite, on regarde un film.
+s	_course:s2.connect	D'abord, on mange, puis on joue aux cartes.
+s	_course:s2.connect	D'abord, on mange, puis, nous regardons un film.
+s	_course:s2.connect	D'abord, on mange, puis, on regarde un film.
+s	_course:s2.connect	D'abord, on va manger, ensuite on va regarder un film.
+s	_course:s2.connect	D'abord, on va manger, puis on va regarder un film.
+s	_course:s2.connect	D'abord, ouvrez le document. Ensuite, imprimez-le.
+s	_course:s2.connect	D'après moi, c'est trop cher.
+s	_course:s2.connect	Donc, j'ai pris un taxi.
+s	_course:s2.connect	Elle aime la viande, alors que son mari est végétarien.
+s	_course:s2.connect	Elle est blonde, alors que sa sœur est brune.
+s	_course:s2.connect	Elle est malade et pourtant elle travaille.
+s	_course:s2.connect	Elle est malade, elle travaille pourtant.
+s	_course:s2.connect	Elle est malade. Elle travaille.
+s	_course:s2.connect	Elle est malade. Pourtant, elle travaille.
+s	_course:s2.connect	Elle est trop chère et, de plus, elle n'a pas de fenêtre.
+s	_course:s2.connect	Elle est trop chère et, de plus, il n'y a pas de fenêtre.
+s	_course:s2.connect	Elle est trop chère. De plus, elle n'a pas de fenêtre.
+s	_course:s2.connect	Elle est trop chère. De plus, il n'y a pas de fenêtre.
+s	_course:s2.connect	Elle habite en France depuis dix ans. Pourtant, elle a gardé son accent.
+s	_course:s2.connect	Elle parle bien français grâce à sa grand-mère.
+s	_course:s2.connect	En premier, coupez les légumes.
+s	_course:s2.connect	Grâce à ma tante, je sais faire du pain. Elle m'a tout montré quand j'avais dix ans.
+s	_course:s2.connect	Grâce à toi, j'ai tout compris.
+s	_course:s2.connect	Grâce à toi, j'ai trouvé un travail.
+s	_course:s2.connect	Grâce à une amie.
+s	_course:s2.connect	Grâce à vous, j'ai tout compris.
+s	_course:s2.connect	Il a beaucoup d'amis, mais il se sent seul.
+s	_course:s2.connect	Il a beaucoup d'amis. Pourtant, il se sent seul.
+s	_course:s2.connect	Il a beaucoup travaillé. Cependant, il a raté l'examen.
+s	_course:s2.connect	Il a beaucoup travaillé. Cependant, il a raté son examen.
+s	_course:s2.connect	Il a beaucoup travaillé. Cependant, il a échoué.
+s	_course:s2.connect	Il a beaucoup travaillé. Pourtant, il a raté l'examen.
+s	_course:s2.connect	Il a beaucoup travaillé. Pourtant, il a raté son examen.
+s	_course:s2.connect	Il a beaucoup travaillé. Pourtant, il a échoué.
+s	_course:s2.connect	Il a beaucoup travaillé. Toutefois, il a raté l'examen.
+s	_course:s2.connect	Il a beaucoup travaillé. Toutefois, il a raté son examen.
+s	_course:s2.connect	Il a beaucoup travaillé. Toutefois, il a échoué.
+s	_course:s2.connect	Il a beaucoup étudié. Cependant, il a raté l'examen.
+s	_course:s2.connect	Il a beaucoup étudié. Cependant, il a raté son examen.
+s	_course:s2.connect	Il a beaucoup étudié. Cependant, il a échoué.
+s	_course:s2.connect	Il a beaucoup étudié. Pourtant, il a raté l'examen.
+s	_course:s2.connect	Il a beaucoup étudié. Pourtant, il a raté son examen.
+s	_course:s2.connect	Il a beaucoup étudié. Pourtant, il a échoué.
+s	_course:s2.connect	Il a beaucoup étudié. Toutefois, il a raté l'examen.
+s	_course:s2.connect	Il a beaucoup étudié. Toutefois, il a raté son examen.
+s	_course:s2.connect	Il a beaucoup étudié. Toutefois, il a échoué.
+s	_course:s2.connect	Il a réussi grâce à son professeur.
+s	_course:s2.connect	Il a réussi son examen?
+s	_course:s2.connect	Il a tout préparé, mais personne n'est venu.
+s	_course:s2.connect	Il a tout préparé. Cependant, personne n'est venu.
+s	_course:s2.connect	Il a tout préparé. Pourtant, personne n'est venu.
+s	_course:s2.connect	Il est annulé à cause de la pluie.
+s	_course:s2.connect	Il est tard, je rentre donc.
+s	_course:s2.connect	Il est tard. Donc, je rentre.
+s	_course:s2.connect	Il fait beau. On mange dehors.
+s	_course:s2.connect	Il n'a pas d'argent. Pourtant, il voyage tout le temps.
+s	_course:s2.connect	Il pleut, alors je prends le bus.
+s	_course:s2.connect	Il pleut, donc je prends le bus.
+s	_course:s2.connect	Il pleut, du coup je prends le bus.
+s	_course:s2.connect	Il reste au lit parce qu'il est malade.
+s	_course:s2.connect	Il reste au lit, car il est malade.
+s	_course:s2.connect	Il y a une grève des trains, alors je prends la voiture.
+s	_course:s2.connect	Il y a une grève des trains, donc je prends la voiture.
+s	_course:s2.connect	Il y a une grève des trains, du coup je prends la voiture.
+s	_course:s2.connect	J'ai raté mon train, donc j'ai pris un taxi.
+s	_course:s2.connect	J'ai reçu une lampe cassée. C'est pourquoi je vous demande de m'en envoyer une autre.
+s	_course:s2.connect	J'ai réussi grâce à tes conseils.
+s	_course:s2.connect	J'ai réussi parce que tu m'as donné des conseils.
+s	_course:s2.connect	J'ai tout compris grâce à toi.
+s	_course:s2.connect	J'ai tout compris grâce à vous.
+s	_course:s2.connect	J'ai trouvé cet appartement grâce à une amie.
+s	_course:s2.connect	J'ai étudié toute la nuit. Cependant, j'ai raté l'examen.
+s	_course:s2.connect	J'ai étudié toute la nuit. Pourtant, j'ai raté l'examen.
+s	_course:s2.connect	J'ai étudié toute la nuit. Toutefois, j'ai raté l'examen.
+s	_course:s2.connect	J'aime le thé. Par contre, je déteste le café.
+s	_course:s2.connect	J'aime le vin, mais par contre je n'aime pas la bière.
+s	_course:s2.connect	J'aime le vin. Je n'aime pas la bière.
+s	_course:s2.connect	J'aime le vin. Par contre, je n'aime pas la bière.
+s	_course:s2.connect	J'aime lire, alors que mon frère préfère le foot.
+s	_course:s2.connect	J'aime lire, alors que mon frère préfère le football.
+s	_course:s2.connect	J'aime lire. En revanche, mon frère préfère le foot.
+s	_course:s2.connect	J'aime lire. En revanche, mon frère préfère le football.
+s	_course:s2.connect	J'aime lire. Par contre, mon frère préfère le foot.
+s	_course:s2.connect	J'aime lire. Par contre, mon frère préfère le football.
+s	_course:s2.connect	Je l'ai raté, donc j'ai pris un taxi.
+s	_course:s2.connect	Je l'ai trouvé grâce à une amie.
+s	_course:s2.connect	Je me douche d'abord, ensuite je prends un café.
+s	_course:s2.connect	Je n'ai pas d'argent, donc je reste chez moi.
+s	_course:s2.connect	Je n'ai pas dormi à cause de mes voisins.
+s	_course:s2.connect	Je n'ai pas dormi à cause des voisins.
+s	_course:s2.connect	Je n'aime pas ce quartier. De plus, les loyers sont chers.
+s	_course:s2.connect	Je n'aime pas ce quartier. En outre, les loyers sont chers.
+s	_course:s2.connect	Je n'aime pas ce quartier. En plus, les loyers sont chers.
+s	_course:s2.connect	Je ne viens pas, car je travaille demain matin.
+s	_course:s2.connect	Je pense que les villes sont trop bruyantes.
+s	_course:s2.connect	Je prends un parapluie, car il va pleuvoir.
+s	_course:s2.connect	Je prends un parapluie. Il va pleuvoir.
+s	_course:s2.connect	Je suis fatigué, alors je vais me coucher.
+s	_course:s2.connect	Je suis fatigué, donc je vais me coucher.
+s	_course:s2.connect	Je suis restée chez moi parce que j'étais malade.
+s	_course:s2.connect	Je trouve cette idée excellente.
+s	_course:s2.connect	Je trouve que c'est trop cher.
+s	_course:s2.connect	Je trouve que ce projet est trop cher.
+s	_course:s2.connect	Je trouve que cette idée est excellente.
+s	_course:s2.connect	Je trouve que cette loi est injuste.
+s	_course:s2.connect	Je vais au marché et après je cuisine.
+s	_course:s2.connect	Je vais au marché. Ensuite, je cuisine.
+s	_course:s2.connect	Je voudrais vivre à Lyon. D'abord, la ville est belle ; de plus, il y a du travail.
+s	_course:s2.connect	Le Mexique est magnifique. Les gens sont chaleureux. De plus, on y mange très bien. En outre, la vie n'est pas chère.
+s	_course:s2.connect	Le café est bon ici. Par contre, les gâteaux sont trop sucrés.
+s	_course:s2.connect	Le concert est annulé à cause de la pluie.
+s	_course:s2.connect	Le match est annulé parce qu'il y a de la pluie.
+s	_course:s2.connect	Le match est annulé à cause de la pluie.
+s	_course:s2.connect	Le matin, d'abord, je me douche. Ensuite, je prends un café.
+s	_course:s2.connect	Le musée était fermé, donc nous sommes allés au parc.
+s	_course:s2.connect	Le prix a augmenté, c'est pourquoi nous annulons notre commande.
+s	_course:s2.connect	Le prix a augmenté. Nous annulons notre commande.
+s	_course:s2.connect	Le travail est dur. De plus, le chef crie souvent.
+s	_course:s2.connect	Le vélo, c'est bon pour la santé. En outre, ça ne pollue pas.
+s	_course:s2.connect	Les gens travaillent trop, selon moi.
+s	_course:s2.connect	Les trains sont arrêtés à cause de la grève.
+s	_course:s2.connect	Ma sœur est très bavarde, alors que moi, je parle peu.
+s	_course:s2.connect	Moi, j'aime lire, alors que mon frère préfère le foot.
+s	_course:s2.connect	Moi, j'aime lire, alors que mon frère préfère le football.
+s	_course:s2.connect	Moi, j'aime lire. En revanche, mon frère préfère le foot.
+s	_course:s2.connect	Moi, j'aime lire. En revanche, mon frère préfère le football.
+s	_course:s2.connect	Moi, j'aime lire. Par contre, mon frère préfère le foot.
+s	_course:s2.connect	Moi, j'aime lire. Par contre, mon frère préfère le football.
+s	_course:s2.connect	Mon frère est très sportif. En revanche, moi, je déteste le sport.
+s	_course:s2.connect	Mon frère est très sportif. Par contre, moi, je déteste le sport.
+s	_course:s2.connect	Mon grand-père n'est jamais allé à l'école. Pourtant, il lit trois journaux par jour.
+s	_course:s2.connect	Non, et pourtant il a beaucoup travaillé.
+s	_course:s2.connect	Non, il a raté son examen. Pourtant, il a beaucoup travaillé.
+s	_course:s2.connect	Non, il a raté son examen. Pourtant, il avait beaucoup travaillé.
+s	_course:s2.connect	Non, il n'a pas réussi. Pourtant, il a beaucoup travaillé.
+s	_course:s2.connect	Non, il n'a pas réussi. Pourtant, il avait beaucoup travaillé.
+s	_course:s2.connect	Non, il ne l'a pas réussi. Pourtant, il a beaucoup travaillé.
+s	_course:s2.connect	Non, il ne l'a pas réussi. Pourtant, il avait beaucoup travaillé.
+s	_course:s2.connect	Non. Pourtant, il a beaucoup travaillé.
+s	_course:s2.connect	Non. Pourtant, il avait beaucoup travaillé.
+s	_course:s2.connect	Nous avons mangé, nous avons dansé et, enfin, nous avons coupé le gâteau.
+s	_course:s2.connect	Nous avons mangé, nous avons dansé et, finalement, nous avons coupé le gâteau.
+s	_course:s2.connect	Nous avons mangé, nous avons dansé et, pour finir, nous avons coupé le gâteau.
+s	_course:s2.connect	On a visité le musée, puis la cathédrale et enfin le vieux marché.
+s	_course:s2.connect	On est arrivés en retard à cause des embouteillages.
+s	_course:s2.connect	On mange d'abord, ensuite on regarde un film.
+s	_course:s2.connect	On mange d'abord, puis on regarde un film.
+s	_course:s2.connect	On n'entend rien parce qu'il y a du bruit.
+s	_course:s2.connect	On n'entend rien à cause du bruit.
+s	_course:s2.connect	Oui, donc j'ai pris un taxi.
+s	_course:s2.connect	Oui, j'aime bien. Par contre, je n'aime pas le bruit.
+s	_course:s2.connect	Oui, j'aime la ville. Par contre, je n'aime pas le bruit.
+s	_course:s2.connect	Oui, j'aime ça. Par contre, je n'aime pas le bruit.
+s	_course:s2.connect	Oui, je l'aime. Par contre, je n'aime pas le bruit.
+s	_course:s2.connect	Oui. Par contre, je n'aime pas le bruit.
+s	_course:s2.connect	Parce qu'elle est trop chère. De plus, elle n'a pas de fenêtre.
+s	_course:s2.connect	Parce qu'elle est trop chère. De plus, il n'y a pas de fenêtre.
+s	_course:s2.connect	Paul est grand, alors que son frère est petit.
+s	_course:s2.connect	Paul est grand. Son frère est petit.
+s	_course:s2.connect	Pour moi, c'est trop cher.
+s	_course:s2.connect	Pourquoi le concert est annulé?
+s	_course:s2.connect	Pourquoi vous ne prenez pas cette chambre?
+s	_course:s2.connect	Pourquoi vous êtes rentrés à pied, toi et Ana?
+s	_course:s2.connect	Premièrement, coupez les légumes.
+s	_course:s2.connect	Puisqu'il est malade, il reste au lit.
+s	_course:s2.connect	Puisque je suis malade, je reste chez moi.
+s	_course:s2.connect	Puisque je suis malade, je reste à la maison.
+s	_course:s2.connect	Puisque tu as déjà payé le café, je paie le taxi.
+s	_course:s2.connect	Puisque tu insistes, je viens.
+s	_course:s2.connect	Qu'est-ce que tu fais le matin?
+s	_course:s2.connect	Que pensez-vous du télétravail?
+s	_course:s2.connect	Selon moi, c'est trop cher.
+s	_course:s2.connect	Selon moi, c'est une erreur.
+s	_course:s2.connect	Selon moi, il faut agir vite.
+s	_course:s2.connect	Selon moi, les gens travaillent trop.
+s	_course:s2.connect	Selon moi, les villes sont trop bruyantes.
+s	_course:s2.connect	Selon moi, les écoles devraient ouvrir plus tard.
+s	_course:s2.connect	Tout d'abord, coupez les légumes.
+s	_course:s2.connect	Tout le monde dit que c'est un bon film. Pourtant, je me suis endormi.
+s	_course:s2.connect	Tout va mieux grâce aux voisins.
+s	_course:s2.connect	Tu aimes la ville?
+s	_course:s2.connect	Tu as raté ton train? Et alors?
+s	_course:s2.connect	Tu es là. Aide-moi.
+s	_course:s2.connect	Votre dossier est incomplet. C'est pourquoi nous ne pouvons pas l'accepter.
+s	_course:s2.connect	À la campagne, on respire, alors qu'en ville, il y a trop de voitures. Par contre, en ville, on trouve plus de travail.
+s	_course:s2.connect	À mon avis, c'est trop cher.
+s	_course:s2.connect	À mon avis, c'est une bonne solution.
+s	_course:s2.connect	À mon avis, c'est une erreur.
+s	_course:s2.connect	À mon avis, ce projet est trop cher.
+s	_course:s2.connect	À mon avis, il faut changer de stratégie.
+s	_course:s2.connect	À mon avis, le télétravail est une bonne solution.
+s	_course:s2.cp	Avec cent euros de plus, on aurait dormi dans un meilleur hôtel.
+s	_course:s2.cp	Avec plus d'argent, je serais allée au Japon avec ma sœur.
+s	_course:s2.cp	Elle aurait dû se coucher plus tôt.
+s	_course:s2.cp	Elle est fatiguée ce matin.
+s	_course:s2.cp	Elle est tombée, donc elle n'a pas gagné.
+s	_course:s2.cp	Elle serait restée plus de temps.
+s	_course:s2.cp	Elle serait restée plus longtemps.
+s	_course:s2.cp	Et sans GPS?
+s	_course:s2.cp	Il a fait froid, donc nous ne sommes pas sortis.
+s	_course:s2.cp	Il a plu tout le week-end: nous aurions dû rester à la maison!
+s	_course:s2.cp	Il n'a pas couru, donc il a raté le bus.
+s	_course:s2.cp	Il n'y a plus de billets!
+s	_course:s2.cp	Ils ne sont pas partis tôt, donc ils ont eu des embouteillages.
+s	_course:s2.cp	J'aurais adoré ce concert! Pourquoi tu ne m'as rien dit?
+s	_course:s2.cp	J'aurais bien aimé te voir.
+s	_course:s2.cp	J'aurais bien voulu te voir.
+s	_course:s2.cp	J'aurais dit la vérité à ta place.
+s	_course:s2.cp	J'aurais dit la vérité.
+s	_course:s2.cp	J'aurais dû apprendre le français plus jeune, quand j'avais plus de temps.
+s	_course:s2.cp	J'aurais dû manger moins de chocolat.
+s	_course:s2.cp	J'aurais dû manger moins de gâteau.
+s	_course:s2.cp	J'aurais dû manger moins.
+s	_course:s2.cp	J'aurais réservé l'hôtel avant et je serais parti une semaine plus tard.
+s	_course:s2.cp	J'aurais voulu te voir.
+s	_course:s2.cp	Je n'ai pas su, donc je ne suis pas venu.
+s	_course:s2.cp	Je n'aurais pas dit cela.
+s	_course:s2.cp	Je n'aurais pas dit ça.
+s	_course:s2.cp	Je n'aurais pas su répondre.
+s	_course:s2.cp	Je serais allé avec toi.
+s	_course:s2.cp	Je serais allée avec toi.
+s	_course:s2.cp	Je serais venu si j'avais pu.
+s	_course:s2.cp	Je serais venue si j'avais pu.
+s	_course:s2.cp	Je t'ai attendu une heure sous la pluie!
+s	_course:s2.cp	Ma mère serait venue si elle avait pu.
+s	_course:s2.cp	Moi, je n'aurais pas dit cela.
+s	_course:s2.cp	Moi, je n'aurais pas dit ça.
+s	_course:s2.cp	Nous aurions aimé venir, mais Paul était malade.
+s	_course:s2.cp	Nous aurions bien aimé venir, mais Paul était malade.
+s	_course:s2.cp	Nous aurions dû réserver avant.
+s	_course:s2.cp	Nous aurions dû réserver plus tôt.
+s	_course:s2.cp	Nous aurions dû réserver.
+s	_course:s2.cp	Nous aurions pris le métro si nous avions vu la pluie.
+s	_course:s2.cp	Nous aurions préféré un café.
+s	_course:s2.cp	Nous n'avons pas réservé, donc nous n'avons pas eu de table.
+s	_course:s2.cp	Nous nous serions perdues.
+s	_course:s2.cp	Nous nous serions perdus.
+s	_course:s2.cp	Nous serions allées à la plage s'il n'avait pas plu.
+s	_course:s2.cp	Nous serions allés à la plage s'il n'avait pas plu.
+s	_course:s2.cp	On aurait aimé venir, mais Paul était malade.
+s	_course:s2.cp	On aurait bien aimé venir, mais Paul était malade.
+s	_course:s2.cp	On aurait dû réserver avant.
+s	_course:s2.cp	On aurait dû réserver plus tôt.
+s	_course:s2.cp	On aurait dû réserver.
+s	_course:s2.cp	On se serait perdu.
+s	_course:s2.cp	On se serait perdues.
+s	_course:s2.cp	On se serait perdus.
+s	_course:s2.cp	On serait allés à la plage s'il n'avait pas plu.
+s	_course:s2.cp	Oui, j'aurais dû manger moins de chocolat.
+s	_course:s2.cp	Oui, j'aurais dû manger moins de gâteau.
+s	_course:s2.cp	Oui, j'aurais dû manger moins.
+s	_course:s2.cp	Oui, je serais venu si j'avais eu le temps.
+s	_course:s2.cp	Oui, je serais venue si j'avais eu le temps.
+s	_course:s2.cp	Oui, si j'avais eu le temps, je serais venu.
+s	_course:s2.cp	Oui, si j'avais eu le temps, je serais venue.
+s	_course:s2.cp	Oui, si j'avais eu le temps.
+s	_course:s2.cp	Pourquoi vous n'êtes pas venus à la fête?
+s	_course:s2.cp	Qu'est-ce que tu aurais fait à ma place?
+s	_course:s2.cp	S'il avait couru, il n'aurait pas raté le bus.
+s	_course:s2.cp	S'il avait plu, la terrasse aurait été mouillée.
+s	_course:s2.cp	S'il avait étudié, il aurait réussi.
+s	_course:s2.cp	S'il n'avait pas fait froid, nous serions sortis.
+s	_course:s2.cp	S'il n'avait pas plu, nous serions allées à la plage.
+s	_course:s2.cp	S'il n'avait pas plu, nous serions allés à la plage.
+s	_course:s2.cp	S'il n'avait pas plu, on serait allé à la plage.
+s	_course:s2.cp	S'il n'avait pas plu, on serait allées à la plage.
+s	_course:s2.cp	S'il n'avait pas plu, on serait allés à la plage.
+s	_course:s2.cp	S'ils avaient réservé, ils auraient eu une table.
+s	_course:s2.cp	S'ils étaient partis tôt, ils n'auraient pas eu d'embouteillages.
+s	_course:s2.cp	Sans GPS, nous nous serions perdues.
+s	_course:s2.cp	Sans GPS, nous nous serions perdus.
+s	_course:s2.cp	Sans GPS, on se serait perdu.
+s	_course:s2.cp	Sans GPS, on se serait perdues.
+s	_course:s2.cp	Sans GPS, on se serait perdus.
+s	_course:s2.cp	Sans toi, elle serait partie toute seule.
+s	_course:s2.cp	Si elle n'était pas tombée, elle aurait gagné.
+s	_course:s2.cp	Si elle était arrivée à l'heure, elle aurait vu le début.
+s	_course:s2.cp	Si j'avais eu ton adresse, je t'aurais envoyé une carte.
+s	_course:s2.cp	Si j'avais pu, je serais venu.
+s	_course:s2.cp	Si j'avais pu, je serais venue.
+s	_course:s2.cp	Si j'avais su, je serais resté chez moi.
+s	_course:s2.cp	Si j'étais né en France, j'aurais mangé plus de fromage et moins de piment.
+s	_course:s2.cp	Si je n'avais pas quitté Puebla, je n'aurais jamais rencontré ma femme.
+s	_course:s2.cp	Si le bus était passé, nous serions arrivées à l'heure.
+s	_course:s2.cp	Si le bus était passé, nous serions arrivés à l'heure.
+s	_course:s2.cp	Si mes parents étaient venus plus tôt, ils auraient vu ma sœur.
+s	_course:s2.cp	Si nous avions pris le train, nous serions arrivées avant.
+s	_course:s2.cp	Si nous avions pris le train, nous serions arrivées plus tôt.
+s	_course:s2.cp	Si nous avions pris le train, nous serions arrivés avant.
+s	_course:s2.cp	Si nous avions pris le train, nous serions arrivés plus tôt.
+s	_course:s2.cp	Si nous avions réservé, nous aurions eu une table.
+s	_course:s2.cp	Si on avait pris le train, on serait arrivé avant.
+s	_course:s2.cp	Si on avait pris le train, on serait arrivé plus tôt.
+s	_course:s2.cp	Si on avait pris le train, on serait arrivées avant.
+s	_course:s2.cp	Si on avait pris le train, on serait arrivées plus tôt.
+s	_course:s2.cp	Si on avait pris le train, on serait arrivés avant.
+s	_course:s2.cp	Si on avait pris le train, on serait arrivés plus tôt.
+s	_course:s2.cp	Si tu avais écouté, tu aurais compris.
+s	_course:s2.cp	Si tu m'avais appelé, je serais venu te chercher.
+s	_course:s2.cp	Si vous aviez réservé, vous auriez payé moins.
+s	_course:s2.cp	Si vous aviez écrit, on vous aurait répondu.
+s	_course:s2.cp	Tu as mal au ventre?
+s	_course:s2.cp	Tu as raté ton train? Tu aurais dû partir plus tôt!
+s	_course:s2.cp	Tu aurais dû m'appeler.
+s	_course:s2.cp	Tu aurais dû me dire.
+s	_course:s2.cp	Tu aurais dû me prévenir.
+s	_course:s2.cp	Tu aurais dû partir plus tôt. Si tu avais appelé, nous aurions attendu.
+s	_course:s2.cp	Tu aurais pu m'aider.
+s	_course:s2.cp	Tu aurais pu m'appeler.
+s	_course:s2.cp	Tu aurais pu me téléphoner! Je serais venue plus tard.
+s	_course:s2.cp	Tu n'as pas écouté, donc tu n'as pas compris.
+s	_course:s2.cp	Tu serais venu avec plus de temps?
+s	_course:s2.cp	Vous auriez aimé ce film, il était très drôle!
+s	_course:s2.cp	Vous auriez pu m'aider.
+s	_course:s2.cp	Vous auriez pu nous prévenir!
+s	_course:s2.cp	Vous n'avez pas écrit, donc on ne vous a pas répondu.
+s	_course:s2.cp	À sa place, je n'aurais rien dit et je serais resté chez moi.
+s	_course:s2.cp	À ta place, j'aurais dit la vérité.
+s	_course:s2.cp	À ta place, j'aurais dit non.
+s	_course:s2.cp	Ça m'aurait fait plaisir de te voir.
+s	_course:s2.cp	Ça m'aurait plu de te voir.
+w	_course:s2.cp	je serais allée
+w	_course:s2.cp	je serais partie
+w	_course:s2.cp	je serais restée
+w	_course:s2.cp	je serais venue
+w	_course:s2.cp	nous serions allées
+w	_course:s2.cp	nous serions parties
+w	_course:s2.cp	nous serions restées
+w	_course:s2.cp	nous serions venues
+w	_course:s2.cp	tu serais allée
+w	_course:s2.cp	tu serais partie
+w	_course:s2.cp	tu serais restée
+w	_course:s2.cp	tu serais venue
+w	_course:s2.cp	vous seriez allé
+w	_course:s2.cp	vous seriez allée
+w	_course:s2.cp	vous seriez allées
+w	_course:s2.cp	vous seriez parti
+w	_course:s2.cp	vous seriez partie
+w	_course:s2.cp	vous seriez parties
+w	_course:s2.cp	vous seriez resté
+w	_course:s2.cp	vous seriez restée
+w	_course:s2.cp	vous seriez restées
+w	_course:s2.cp	vous seriez venu
+w	_course:s2.cp	vous seriez venue
+w	_course:s2.cp	vous seriez venues
 s	_course:s2.disc	Anna me demande si je fume.
 s	_course:s2.disc	Anna me demande: Tu fumes?
 s	_course:s2.disc	Elle a demandé s'il neigerait.
@@ -7097,6 +7695,409 @@ s	_course:s2.dpron	Tu veux du thé? Je t'en sers.
 s	_course:s2.dpron	Une fois, j'ai cassé un vase. Je ne le leur ai jamais dit.
 s	_course:s2.dpron	Vos passeports? On vous les rend tout de suite.
 s	_course:s2.dpron	Vous cherchez le menu? Je vous l'apporte.
+s	_course:s2.faire	C'est ce film me fait pleurer.
+s	_course:s2.faire	C'est ce film qui me fait pleurer.
+s	_course:s2.faire	Ce film m'a fait pleurer.
+s	_course:s2.faire	Ce film me fait pleurer.
+s	_course:s2.faire	Ce film qui me fait pleurer.
+s	_course:s2.faire	Ce livre fait réfléchir les gens.
+s	_course:s2.faire	Ce qui me fait rire, ce sont les vidéos de chats.
+s	_course:s2.faire	Ce sont les vidéos de chats qui me font rire.
+s	_course:s2.faire	Ces chansons me font penser à mon enfance.
+s	_course:s2.faire	Chez Marco.
+s	_course:s2.faire	Elle a cousu sa robe elle-même?
+s	_course:s2.faire	Elle a fait traduire la lettre.
+s	_course:s2.faire	Elle ne laisse pas entrer le chien.
+s	_course:s2.faire	Elle ne le laisse pas entrer.
+s	_course:s2.faire	Elle s'est fait couper les cheveux très courts.
+s	_course:s2.faire	Il a fait construire une maison au bord de la mer.
+s	_course:s2.faire	Il a fait construire une maison près de la plage.
+s	_course:s2.faire	Il a fait construire une maison sur la plage.
+s	_course:s2.faire	Il a fait construire une maison à la mer.
+s	_course:s2.faire	Il a fait construire une maison à la plage.
+s	_course:s2.faire	Il fait rire ses collègues.
+s	_course:s2.faire	Il faut que je fasse réparer mon vélo.
+s	_course:s2.faire	Il les fait rire.
+s	_course:s2.faire	Il me fait rire.
+s	_course:s2.faire	Il ne m'a pas laissé finir ma phrase.
+s	_course:s2.faire	Il s'est fait construire une maison au bord de la mer.
+s	_course:s2.faire	Il s'est fait construire une maison près de la plage.
+s	_course:s2.faire	Il s'est fait construire une maison sur la plage.
+s	_course:s2.faire	Il s'est fait construire une maison à la mer.
+s	_course:s2.faire	Il s'est fait construire une maison à la plage.
+s	_course:s2.faire	Il s'est fait préparer un café.
+s	_course:s2.faire	Il s'est préparé un café.
+s	_course:s2.faire	Ils laissent leur fille sortir le samedi soir.
+s	_course:s2.faire	Ils me laissaient voir mes amis, mais ils ne me laissaient pas rentrer tard.
+s	_course:s2.faire	Ils ont changé la serrure.
+s	_course:s2.faire	Ils ont fait changer la serrure.
+s	_course:s2.faire	J'ai fait encadrer les photos.
+s	_course:s2.faire	Je dois faire réparer ma bicyclette.
+s	_course:s2.faire	Je dois faire réparer mon vélo.
+s	_course:s2.faire	Je fais réparer ma montre.
+s	_course:s2.faire	Je fais réparer ma voiture.
+s	_course:s2.faire	Je fais réparer mon ordinateur par un ami.
+s	_course:s2.faire	Je fais réparer mon vélo.
+s	_course:s2.faire	Je ferais construire une grande terrasse et je ferais changer toutes les fenêtres.
+s	_course:s2.faire	Je l'ai fait laver.
+s	_course:s2.faire	Je la fais réparer.
+s	_course:s2.faire	Je laisse dormir les enfants.
+s	_course:s2.faire	Je les ai fait encadrer.
+s	_course:s2.faire	Je les laisse dormir.
+s	_course:s2.faire	Je me coupe les cheveux.
+s	_course:s2.faire	Je me fais couper les cheveux chez Marco.
+s	_course:s2.faire	Je me fais couper les cheveux.
+s	_course:s2.faire	Je me fais livrer les courses à la maison.
+s	_course:s2.faire	Je me fais masser le dos une fois par mois.
+s	_course:s2.faire	Je me les fais couper chez Marco.
+s	_course:s2.faire	Je me suis fait couper les cheveux en mai. C'était trop court!
+s	_course:s2.faire	Je me suis fait couper les cheveux hier au salon.
+s	_course:s2.faire	Je me suis fait couper les cheveux hier chez le coiffeur.
+s	_course:s2.faire	Je me suis fait couper les cheveux hier.
+s	_course:s2.faire	Je me suis fait livrer une pizza.
+s	_course:s2.faire	Je peins les murs moi-même, mais je fais réparer la machine à laver.
+s	_course:s2.faire	Je peux dire quelque chose?
+s	_course:s2.faire	Je pleure parce que ce film me fait pleurer.
+s	_course:s2.faire	Je répare mon vélo.
+s	_course:s2.faire	Je vais faire laver la voiture.
+s	_course:s2.faire	Je vais laver la voiture.
+s	_course:s2.faire	La machine à laver est en panne: je la fais réparer.
+s	_course:s2.faire	La pluie fait grandir les plantes.
+s	_course:s2.faire	La pluie fait pousser les plantes.
+s	_course:s2.faire	La semaine prochaine, nous ferons peindre le salon.
+s	_course:s2.faire	La voiture? Je l'ai fait laver.
+s	_course:s2.faire	Laisse-moi dormir!
+s	_course:s2.faire	Laisse-moi finir, s'il te plaît! Tu ne me laisses jamais parler.
+s	_course:s2.faire	Laisse-moi parler.
+s	_course:s2.faire	Laisse-moi t'expliquer!
+s	_course:s2.faire	Laisse-moi tranquille, je travaille!
+s	_course:s2.faire	Laissez-moi parler.
+s	_course:s2.faire	Laissez-moi réfléchir un peu.
+s	_course:s2.faire	Le fromage fait grossir certaines personnes.
+s	_course:s2.faire	Le professeur nous laisse sortir plus tôt le vendredi.
+s	_course:s2.faire	Les oignons? Ils me font toujours pleurer.
+s	_course:s2.faire	Les vidéos de chats me font rire.
+s	_course:s2.faire	Les vidéos de chats.
+s	_course:s2.faire	Ma grand-mère me fait réfléchir parce qu'elle pose toujours de bonnes questions.
+s	_course:s2.faire	Ma grand-mère s'est fait opérer des yeux.
+s	_course:s2.faire	Mon neveu me fait rire. Les vieilles chansons mexicaines me font pleurer.
+s	_course:s2.faire	Ne le laisse pas sortir!
+s	_course:s2.faire	Ne le laisse pas sortir.
+s	_course:s2.faire	Ne le laissez pas sortir.
+s	_course:s2.faire	Non, elle l'a fait faire.
+s	_course:s2.faire	Non, elle se l'est fait faire.
+s	_course:s2.faire	Non, ils ne me laissaient jamais sortir le soir.
+s	_course:s2.faire	Non, ils ne me laissaient jamais sortir.
+s	_course:s2.faire	Non, jamais.
+s	_course:s2.faire	Non, je fais réparer ma voiture au garage.
+s	_course:s2.faire	Non, je la fais réparer au garage.
+s	_course:s2.faire	Non, laisse-moi finir d'abord!
+s	_course:s2.faire	Non, laisse-moi finir!
+s	_course:s2.faire	Non, laissez-moi finir d'abord!
+s	_course:s2.faire	Non, laissez-moi finir!
+s	_course:s2.faire	Non, mes parents ne me laissaient jamais sortir le soir.
+s	_course:s2.faire	Non, mes parents ne me laissaient jamais sortir.
+s	_course:s2.faire	Non, nous allons faire venir un peintre.
+s	_course:s2.faire	Non, nous faisons venir un peintre.
+s	_course:s2.faire	Non, on fait venir un peintre.
+s	_course:s2.faire	Non, on va faire venir un peintre.
+s	_course:s2.faire	Nos vieilles photos? Nous les faisons agrandir.
+s	_course:s2.faire	Nous avons fait venir le médecin.
+s	_course:s2.faire	Nous construisons une piscine.
+s	_course:s2.faire	Nous faisons construire une maison.
+s	_course:s2.faire	Nous faisons construire une piscine.
+s	_course:s2.faire	Nous l'avons fait venir.
+s	_course:s2.faire	Nous la faisons réparer demain.
+s	_course:s2.faire	On va faire goûter la soupe à Léo.
+s	_course:s2.faire	On va la faire goûter à Léo.
+s	_course:s2.faire	Où est-ce que tu te fais couper les cheveux?
+s	_course:s2.faire	Parce que ce film me fait pleurer.
+s	_course:s2.faire	Pour mon mariage, je me suis fait faire un costume chez un tailleur de Puebla.
+s	_course:s2.faire	Pourquoi tu pleures?
+s	_course:s2.faire	Tes parents te laissaient sortir le soir?
+s	_course:s2.faire	Tu me fais rire avec tes histoires!
+s	_course:s2.faire	Tu me fais rire.
+s	_course:s2.faire	Tu répares toi-même ta voiture?
+s	_course:s2.faire	Vous faites attendre le client?
+s	_course:s2.faire	Vous faites nettoyer les vitres?
+s	_course:s2.faire	Vous le faites attendre?
+s	_course:s2.faire	Vous me faites rire.
+s	_course:s2.faire	Vous nettoyez les vitres?
+s	_course:s2.faire	Vous peignez la cuisine vous-mêmes?
+s	_course:s2.ge	C'est un document contenant des informations importantes.
+s	_course:s2.ge	C'est un document qui contient des informations importantes.
+s	_course:s2.ge	Chut! Le bébé dort.
+s	_course:s2.ge	Comment elle s'est cassé la jambe?
+s	_course:s2.ge	Comment il a eu son accident?
+s	_course:s2.ge	Comment on peut faire des économies?
+s	_course:s2.ge	Comment tu as appris le français?
+s	_course:s2.ge	Comment vous êtes entrés, toi et Tom?
+s	_course:s2.ge	Elle a appris l'espagnol en regardant des séries.
+s	_course:s2.ge	Elle a appris l'espagnol: elle a regardé des séries.
+s	_course:s2.ge	Elle a maigri en buvant de l'eau.
+s	_course:s2.ge	Elle est devenue célèbre en écrivant des livres pour enfants.
+s	_course:s2.ge	Elle est partie en pleurant.
+s	_course:s2.ge	Elle s'est cassé la jambe en faisant du ski.
+s	_course:s2.ge	Elle s'est fait mal en jouant au tennis.
+s	_course:s2.ge	Elle se l'est cassée en faisant du ski.
+s	_course:s2.ge	En apprenant la nouvelle, elle a pleuré de joie.
+s	_course:s2.ge	En arrivant chez moi, j'ai allumé la lumière.
+s	_course:s2.ge	En arrivant à la maison, j'ai allumé la lumière.
+s	_course:s2.ge	En arrivant, j'ai vu Paul.
+s	_course:s2.ge	En ayant peur, on fait des erreurs.
+s	_course:s2.ge	En changeant de file.
+s	_course:s2.ge	En commençant tôt, vous finirez tôt.
+s	_course:s2.ge	En cuisinant, je chante.
+s	_course:s2.ge	En descendant du bus.
+s	_course:s2.ge	En entrant, elle a souri.
+s	_course:s2.ge	En faisant du ski.
+s	_course:s2.ge	En me levant, je bois un verre d'eau. En rentrant du travail, j'enlève mes chaussures.
+s	_course:s2.ge	En ouvrant mon sac, j'ai trouvé une vieille photo.
+s	_course:s2.ge	En partant, ferme la porte.
+s	_course:s2.ge	En partant, fermez la porte.
+s	_course:s2.ge	En partant, éteins la lumière.
+s	_course:s2.ge	En passant par la fenêtre.
+s	_course:s2.ge	En prenant le vélo.
+s	_course:s2.ge	En rentrant chez moi, j'ai allumé la lumière.
+s	_course:s2.ge	En rentrant à la maison, j'ai allumé la lumière.
+s	_course:s2.ge	En sachant la vérité, je ne peux pas me taire.
+s	_course:s2.ge	En sortant de la gare, tu verras un grand hôtel.
+s	_course:s2.ge	En sortant, fermez la porte.
+s	_course:s2.ge	En voyant la facture, j'ai eu peur.
+s	_course:s2.ge	En écoutant des chansons.
+s	_course:s2.ge	Ferme la porte en partant.
+s	_course:s2.ge	Fermez la porte en partant.
+s	_course:s2.ge	Fermez la porte en sortant.
+s	_course:s2.ge	Il a accepté ce travail en sachant bien que c'était difficile.
+s	_course:s2.ge	Il a eu son accident en changeant de file.
+s	_course:s2.ge	Il a eu un accident en changeant de file.
+s	_course:s2.ge	Il a perdu dix kilos en mangeant moins de sucre.
+s	_course:s2.ge	Il gagne sa vie en réparant des vélos.
+s	_course:s2.ge	Il gagne sa vie: il répare des vélos.
+s	_course:s2.ge	Il l'a eu en changeant de file.
+s	_course:s2.ge	Il s'est coupé le doigt en préparant les légumes.
+s	_course:s2.ge	Il travaille en écoutant de la musique.
+s	_course:s2.ge	Ils sont tombés en courant.
+s	_course:s2.ge	Ils sont tombés pendant qu'ils couraient.
+s	_course:s2.ge	J'ai allumé la lumière en arrivant chez moi.
+s	_course:s2.ge	J'ai allumé la lumière en arrivant à la maison.
+s	_course:s2.ge	J'ai allumé la lumière en rentrant chez moi.
+s	_course:s2.ge	J'ai allumé la lumière en rentrant à la maison.
+s	_course:s2.ge	J'ai appris en écoutant des chansons.
+s	_course:s2.ge	J'ai appris le français en regardant des films.
+s	_course:s2.ge	J'ai appris le français en voyant des films.
+s	_course:s2.ge	J'ai appris le français en écoutant des chansons.
+s	_course:s2.ge	J'ai compris en lisant la lettre.
+s	_course:s2.ge	J'ai perdu mes clés en descendant du bus.
+s	_course:s2.ge	J'apprends en lisant, en écoutant la radio et en parlant avec mes collègues.
+s	_course:s2.ge	Je cherche une personne aimant les animaux et ayant un travail stable.
+s	_course:s2.ge	Je cuisine en chantant.
+s	_course:s2.ge	Je cuisine et je chante.
+s	_course:s2.ge	Je l'ai appris en écoutant des chansons.
+s	_course:s2.ge	Je les ai perdues en descendant du bus.
+s	_course:s2.ge	Je mange.
+s	_course:s2.ge	Je me repose en lisant un roman.
+s	_course:s2.ge	Je me repose et je lis un roman.
+s	_course:s2.ge	Je ne peux pas parler, je suis en train de conduire.
+s	_course:s2.ge	Je prends mon petit-déjeuner en écoutant la radio.
+s	_course:s2.ge	Je repasse en regardant des séries et je conduis en chantant.
+s	_course:s2.ge	Je suis en train d'écrire, mon fils joue et ma femme est en train de lire.
+s	_course:s2.ge	Je suis en train de manger.
+s	_course:s2.ge	Je suis tombé en descendant l'escalier parce que je regardais mon téléphone.
+s	_course:s2.ge	Les clients attendant un colis doivent appeler ce numéro.
+s	_course:s2.ge	Les clients payant par carte passent à la caisse trois.
+s	_course:s2.ge	Les clients qui attendent un colis doivent appeler ce numéro.
+s	_course:s2.ge	Les clients qui paient par carte passent à la caisse trois.
+s	_course:s2.ge	Les personnes ayant un billet peuvent entrer.
+s	_course:s2.ge	Les personnes qui ont un billet peuvent entrer.
+s	_course:s2.ge	Les trains qui viennent de Paris sont en retard.
+s	_course:s2.ge	Les trains venant de Paris sont en retard.
+s	_course:s2.ge	Les voyageurs allant à Lille changent ici.
+s	_course:s2.ge	Les voyageurs qui vont à Lille changent ici.
+s	_course:s2.ge	Même en étant riche, il fait attention à ses dépenses.
+s	_course:s2.ge	Non, je suis en train de travailler.
+s	_course:s2.ge	Nous cherchons une personne parlant espagnol.
+s	_course:s2.ge	Nous cherchons une personne qui parle espagnol.
+s	_course:s2.ge	Nous parlons en mangeant.
+s	_course:s2.ge	Nous parlons et nous mangeons.
+s	_course:s2.ge	Nous sommes en train de chercher un appartement.
+s	_course:s2.ge	Nous sommes entrés en passant par la fenêtre.
+s	_course:s2.ge	On apprend beaucoup en faisant des erreurs.
+s	_course:s2.ge	On demande un cuisinier qui sait faire le pain.
+s	_course:s2.ge	On demande un cuisinier sachant faire le pain.
+s	_course:s2.ge	On est entré en passant par la fenêtre.
+s	_course:s2.ge	On est entrés en passant par la fenêtre.
+s	_course:s2.ge	On fait des économies en mangeant à la maison.
+s	_course:s2.ge	On gagne de l'argent en travaillant.
+s	_course:s2.ge	On ne se fait pas d'amis en étant toujours en retard.
+s	_course:s2.ge	On peut aider la planète en prenant moins l'avion et en éteignant la lumière.
+s	_course:s2.ge	On peut dépenser moins en mangeant à la maison et en achetant au marché.
+s	_course:s2.ge	On peut en faire en prenant le vélo.
+s	_course:s2.ge	On peut faire des économies en prenant le vélo.
+s	_course:s2.ge	Qu'est-ce que tu es en train de faire?
+s	_course:s2.ge	Quand elle est entrée, elle a souri.
+s	_course:s2.ge	Quand est-ce que tu as perdu tes clés?
+s	_course:s2.ge	Quand j'ai vu la facture, j'ai eu peur.
+s	_course:s2.ge	Quand tu pars, éteins la lumière.
+s	_course:s2.ge	Que faites-vous?
+s	_course:s2.ge	Sachant la vérité, je ne peux pas me taire.
+s	_course:s2.ge	Tu es en train de faire quoi?
+s	_course:s2.ge	Tu es parti en sachant que j'étais malade?
+s	_course:s2.ge	Tu fais quoi quand tu cuisines?
+s	_course:s2.ge	Tu peux venir m'aider?
+s	_course:s2.ge	Tu vas te rendre malade en buvant autant de café!
+s	_course:s2.ge	Vous gagnerez du temps en commençant par les questions faciles.
+w	_course:s2.ge	en en ayant
+w	_course:s2.ge	en en buvant
+w	_course:s2.ge	en en commençant
+w	_course:s2.ge	en en dormant
+w	_course:s2.ge	en en faisant
+w	_course:s2.ge	en en finissant
+w	_course:s2.ge	en en lisant
+w	_course:s2.ge	en en mangeant
+w	_course:s2.ge	en en parlant
+w	_course:s2.ge	en en prenant
+w	_course:s2.ge	en en sachant
+w	_course:s2.ge	en en voyant
+w	_course:s2.ge	en en écrivant
+w	_course:s2.ge	en en étant
+s	_course:s2.indef	Appelle-moi n'importe quand.
+s	_course:s2.indef	Arrête, tu dis n'importe quoi!
+s	_course:s2.indef	Avec ce travail, je peux vivre n'importe où dans le monde.
+s	_course:s2.indef	C'est quelqu'un d'autre a cassé la fenêtre.
+s	_course:s2.indef	C'est quelqu'un d'autre l'a cassée.
+s	_course:s2.indef	C'est quelqu'un d'autre qui a cassé la fenêtre.
+s	_course:s2.indef	C'est quelqu'un d'autre qui l'a cassée.
+s	_course:s2.indef	C'est quelqu'un d'autre.
+s	_course:s2.indef	C'est quelqu'un d'important.
+s	_course:s2.indef	C'est quelqu'un de calme.
+s	_course:s2.indef	C'est quelqu'un de très gentil.
+s	_course:s2.indef	C'est très facile, n'importe qui peut le faire.
+s	_course:s2.indef	Ce café est froid. Je peux en avoir un autre?
+s	_course:s2.indef	Cette chambre est trop bruyante. Est-ce que vous en avez une autre? Ou bien d'autres chambres au dernier étage?
+s	_course:s2.indef	Changeons de sujet.
+s	_course:s2.indef	Diego, c'est quelqu'un de généreux et de très drôle.
+s	_course:s2.indef	Est-ce que quelqu'un parle espagnol ici?
+s	_course:s2.indef	Il est comment, ton nouveau chef?
+s	_course:s2.indef	Il est quelqu'un de calme.
+s	_course:s2.indef	Il est quelque part dans la voiture.
+s	_course:s2.indef	Il n'a rien dit de nouveau.
+s	_course:s2.indef	Il n'y a que cette chambre?
+s	_course:s2.indef	Il n'y a rien d'intéressant ici.
+s	_course:s2.indef	Il n'y a rien d'intéressant à la télé.
+s	_course:s2.indef	Il n'y a rien de beau à vendre.
+s	_course:s2.indef	Il n'y a rien de neuf.
+s	_course:s2.indef	Il n'y a rien de nouveau.
+s	_course:s2.indef	Il s'endort n'importe où: dans le bus, au cinéma, au bureau.
+s	_course:s2.indef	Il y a d'autres solutions.
+s	_course:s2.indef	Il y a quelque chose dans ma soupe!
+s	_course:s2.indef	Il y a une belle maison à vendre.
+s	_course:s2.indef	J'ai déjà vu cet homme quelque part.
+s	_course:s2.indef	J'ai envie de manger quelque chose de bon.
+s	_course:s2.indef	J'ai envie de quelque chose de sucré, et de quelque chose de chaud à boire.
+s	_course:s2.indef	J'ai laissé mon sac quelque part.
+s	_course:s2.indef	J'ai lu ça quelque part, mais je ne sais plus où.
+s	_course:s2.indef	J'ai rencontré quelqu'un d'intéressant.
+s	_course:s2.indef	J'ai rencontré une personne intéressante.
+s	_course:s2.indef	J'aimerais boire quelque chose de frais.
+s	_course:s2.indef	J'aimerais manger quelque chose de bon.
+s	_course:s2.indef	J'aimerais quelque chose de frais.
+s	_course:s2.indef	Je cherche quelque chose de moins cher.
+s	_course:s2.indef	Je connais d'autres restaurants.
+s	_course:s2.indef	Je connais les mêmes restaurants.
+s	_course:s2.indef	Je l'ai déjà vue quelque part.
+s	_course:s2.indef	Je la connais de quelque part.
+s	_course:s2.indef	Je pourrais travailler n'importe où et n'importe quand, avec un ordinateur et un bon café.
+s	_course:s2.indef	Je veux boire quelque chose de frais.
+s	_course:s2.indef	Je veux manger quelque chose de bon.
+s	_course:s2.indef	Je veux quelque chose de frais.
+s	_course:s2.indef	Je voudrais boire quelque chose de frais.
+s	_course:s2.indef	Je voudrais le même gâteau.
+s	_course:s2.indef	Je voudrais manger quelque chose de bon.
+s	_course:s2.indef	Je voudrais quelque chose de frais.
+s	_course:s2.indef	Je voudrais un autre café, s'il vous plaît.
+s	_course:s2.indef	Je voudrais un autre gâteau.
+s	_course:s2.indef	La pharmacie est ouverte jour et nuit: on peut y aller n'importe quand.
+s	_course:s2.indef	Ma voisine est quelqu'un de très discret.
+s	_course:s2.indef	Mets ta valise n'importe où: il y a de la place partout.
+s	_course:s2.indef	Mon chargeur est quelque part dans la maison, mais je ne sais pas où.
+s	_course:s2.indef	Mon chien mange n'importe quoi, même du papier.
+s	_course:s2.indef	Mon nouveau chef est quelqu'un de calme.
+s	_course:s2.indef	Mon parapluie est quelque part dans la voiture.
+s	_course:s2.indef	Mon passeport est dans un endroit de la maison.
+s	_course:s2.indef	Mon passeport est quelque part dans la maison.
+s	_course:s2.indef	Mon passeport est quelque part à la maison.
+s	_course:s2.indef	N'importe où.
+s	_course:s2.indef	N'importe quand.
+s	_course:s2.indef	N'importe qui peut apprendre à cuisiner. Il faut juste un peu de patience.
+s	_course:s2.indef	N'importe qui peut apprendre à nager: enfants, adultes…
+s	_course:s2.indef	N'importe qui peut entrer.
+s	_course:s2.indef	N'importe qui peut faire ça.
+s	_course:s2.indef	N'importe qui peut gagner à ce jeu.
+s	_course:s2.indef	N'importe qui peut le faire.
+s	_course:s2.indef	Ne donne pas ton code à n'importe qui!
+s	_course:s2.indef	Non, il n'y avait rien d'intéressant.
+s	_course:s2.indef	Non, il y a d'autres chambres.
+s	_course:s2.indef	Non, il y en a d'autres.
+s	_course:s2.indef	Non, je n'ai rien acheté d'intéressant.
+s	_course:s2.indef	Non, je n'ai rien trouvé d'intéressant.
+s	_course:s2.indef	Non, je n'ai rien vu d'intéressant.
+s	_course:s2.indef	Non, nous avons d'autres chambres.
+s	_course:s2.indef	Non, nous en avons d'autres.
+s	_course:s2.indef	Non, on a d'autres chambres.
+s	_course:s2.indef	Non, rien d'intéressant.
+s	_course:s2.indef	Non, vous avez d'autres chambres.
+s	_course:s2.indef	Nous avons d'autres amis à Paris.
+s	_course:s2.indef	Nous avons d'autres projets pour cet été.
+s	_course:s2.indef	Nous pouvons manger n'importe où.
+s	_course:s2.indef	On a mangé quelque chose de bon.
+s	_course:s2.indef	On a mangé quelque chose de délicieux.
+s	_course:s2.indef	On a mangé une bonne soupe.
+s	_course:s2.indef	On parle d'autre chose
+s	_course:s2.indef	On parle d'autre chose?
+s	_course:s2.indef	On peut manger n'importe où.
+s	_course:s2.indef	On peut se garer n'importe où.
+s	_course:s2.indef	Où est ton parapluie?
+s	_course:s2.indef	Où est-ce qu'on peut se garer?
+s	_course:s2.indef	Parlons d'autre chose.
+s	_course:s2.indef	Passe à la maison n'importe quand: je ne sors pas aujourd'hui.
+s	_course:s2.indef	Paul est occupé. Demande à quelqu'un d'autre.
+s	_course:s2.indef	Qu'est-ce que tu veux boire?
+s	_course:s2.indef	Quand est-ce que je peux t'appeler?
+s	_course:s2.indef	Quelqu'un a frappé à la porte.
+s	_course:s2.indef	Quelqu'un a laissé un message pour toi.
+s	_course:s2.indef	Quelqu'un a sonné à la porte.
+s	_course:s2.indef	Quelqu'un a toqué à la porte.
+s	_course:s2.indef	Quelqu'un a téléphoné.
+s	_course:s2.indef	Quelqu'un d'autre a cassé la fenêtre.
+s	_course:s2.indef	Quelqu'un d'autre l'a cassée.
+s	_course:s2.indef	Quelqu'un d'autre.
+s	_course:s2.indef	Quelqu'un t'attend dehors.
+s	_course:s2.indef	Quelque chose de frais.
+s	_course:s2.indef	Quelque part dans la voiture.
+s	_course:s2.indef	Qui a cassé la fenêtre?
+s	_course:s2.indef	Rien de neuf.
+s	_course:s2.indef	Rien de nouveau.
+s	_course:s2.indef	Rien de spécial. Je n'ai vu personne et je n'ai rien fait d'intéressant.
+s	_course:s2.indef	Si on parlait d'autre chose
+s	_course:s2.indef	Si on parlait d'autre chose?
+s	_course:s2.indef	Tout le monde peut entrer.
+s	_course:s2.indef	Tu as acheté quelque chose au marché?
+s	_course:s2.indef	Tu dis n'importe quoi!
+s	_course:s2.indef	Tu peux te garer n'importe où.
+s	_course:s2.indef	Tu peux venir n'importe quand.
+s	_course:s2.indef	Tu peux venir à toutes les heures.
+s	_course:s2.indef	Tu racontes n'importe quoi!
+s	_course:s2.indef	Tu veux boire quelque chose de chaud ?
+s	_course:s2.indef	Tu veux encore un café?
+s	_course:s2.indef	Tu veux quelque chose avec ton café?
+s	_course:s2.indef	Tu veux un autre café?
+s	_course:s2.indef	Tu voudrais un autre café?
+s	_course:s2.indef	Une dame a téléphoné.
+s	_course:s2.indef	Vous désirez autre chose? Non, c'est tout.
+s	_course:s2.indef	Vous désirez quelque chose d'autre? Non, c'est tout.
+s	_course:s2.indef	Vous pouvez m'appeler n'importe quand.
+s	_course:s2.indef	Vous pouvez vous garer n'importe où.
 s	_course:s2.indq	Combien de langues parle-t-il?
 s	_course:s2.indq	Comment est-ce qu'on va à la gare?
 s	_course:s2.indq	Demande-lui ce qu'il veut.
@@ -7241,6 +8242,749 @@ s	_course:s2.indq	Vous savez où est la gare?
 s	_course:s2.indq	Vous savez où la gare est?
 s	_course:s2.indq	Vous savez à quelle heure le musée ouvre?
 s	_course:s2.indq	Vous savez à quelle heure ouvre le musée?
+s	_course:s2.modpf	Comment vous êtes rentrés après la fête?
+s	_course:s2.modpf	Elle a dû partir à midi.
+s	_course:s2.modpf	Elle n'a pas pu venir.
+s	_course:s2.modpf	Elle n'est pas là? Elle a dû rater son bus.
+s	_course:s2.modpf	Elle ne répond pas, elle a dû s'endormir.
+s	_course:s2.modpf	Elle voulait étudier la médecine, mais c'était trop cher.
+s	_course:s2.modpf	Elles auraient dû s'excuser.
+s	_course:s2.modpf	Elles ne se sont pas excusées.
+s	_course:s2.modpf	Hier, j'ai dû travailler jusqu'à minuit.
+s	_course:s2.modpf	Il a dû oublier le rendez-vous.
+s	_course:s2.modpf	Il a dû oublier notre rendez-vous.
+s	_course:s2.modpf	Il a dû oublier.
+s	_course:s2.modpf	Il a dû payer une amende.
+s	_course:s2.modpf	Il a dû perdre son téléphone. Ou il a dû s'endormir. Ou il n'a pas voulu me répondre.
+s	_course:s2.modpf	Il a dû se tromper.
+s	_course:s2.modpf	Il a fallu appeler les pompiers.
+s	_course:s2.modpf	Il a fallu appeler un docteur.
+s	_course:s2.modpf	Il a fallu appeler un médecin.
+s	_course:s2.modpf	Il a fallu attendre.
+s	_course:s2.modpf	Il a fallu changer de train.
+s	_course:s2.modpf	Il a fallu faire venir un médecin.
+s	_course:s2.modpf	Il a fallu marcher jusqu'à la maison.
+s	_course:s2.modpf	Il a fallu marcher.
+s	_course:s2.modpf	Il a fallu prendre rendez-vous, attendre deux mois et apporter dix papiers.
+s	_course:s2.modpf	Il a fallu tout payer d'avance.
+s	_course:s2.modpf	Il a fallu tout recommencer.
+s	_course:s2.modpf	Il aurait dû m'écouter.
+s	_course:s2.modpf	Il est où, Karim?
+s	_course:s2.modpf	Il fallait apporter un justificatif de domicile.
+s	_course:s2.modpf	Il fallait faire la queue pendant des heures.
+s	_course:s2.modpf	Il fallait porter un uniforme et on ne pouvait pas parler en classe.
+s	_course:s2.modpf	Il fallait se lever à cinq heures du matin.
+s	_course:s2.modpf	Il fallait se lever à cinq heures.
+s	_course:s2.modpf	Il fallait un justificatif de domicile.
+s	_course:s2.modpf	Il fallait y apporter un justificatif de domicile.
+s	_course:s2.modpf	Il faut changer de train.
+s	_course:s2.modpf	Il faut tout payer d'avance.
+s	_course:s2.modpf	Il n'y avait plus de train, nous avons dû prendre un taxi.
+s	_course:s2.modpf	Il ne m'a pas écouté.
+s	_course:s2.modpf	Ils n'ont pas pu entrer.
+s	_course:s2.modpf	Ils ont pu visiter le musée: il était ouvert.
+s	_course:s2.modpf	J'ai dû attendre pendant une heure.
+s	_course:s2.modpf	J'ai dû attendre une heure.
+s	_course:s2.modpf	J'ai dû me lever à cinq heures.
+s	_course:s2.modpf	J'ai dû partir.
+s	_course:s2.modpf	J'ai dû travailler.
+s	_course:s2.modpf	J'aurais dû faire plus de sport et j'aurais dû appeler ma grand-mère plus souvent.
+s	_course:s2.modpf	J'aurais dû prendre un parapluie.
+s	_course:s2.modpf	J'aurais voulu habiter à la montagne.
+s	_course:s2.modpf	Je devais aller à la banque, mais j'ai oublié.
+s	_course:s2.modpf	Je devais aller à la banque, mais je l'ai oublié.
+s	_course:s2.modpf	Je devais aller à la salle de sport, mais il pleuvait trop.
+s	_course:s2.modpf	Je devais arriver à midi, mais le train a eu du retard.
+s	_course:s2.modpf	Je devais arriver à midi, mais le train avait du retard.
+s	_course:s2.modpf	Je devais partir à Nice, mais il y avait une grève, alors j'ai dû rester à Lyon.
+s	_course:s2.modpf	Je dois attendre une heure.
+s	_course:s2.modpf	Je dois me lever à cinq heures.
+s	_course:s2.modpf	Je n'ai pas pris de parapluie.
+s	_course:s2.modpf	Je n'ai pas pu dormir.
+s	_course:s2.modpf	Je n'ai pas pu entrer chez moi: j'avais laissé mes clés au bureau.
+s	_course:s2.modpf	Je n'ai pas pu ouvrir la porte: elle était bloquée.
+s	_course:s2.modpf	Je ne suis pas venu parce que j'ai dû travailler.
+s	_course:s2.modpf	Je voulais devenir cuisinier quand j'étais petit.
+s	_course:s2.modpf	Je voulais devenir cuisinier.
+s	_course:s2.modpf	Je voulais être astronaute, mais j'avais peur de l'avion.
+s	_course:s2.modpf	Je voulais être cuisinier quand j'étais petit.
+s	_course:s2.modpf	Je voulais être cuisinier.
+s	_course:s2.modpf	Karim a dû oublier le rendez-vous.
+s	_course:s2.modpf	Karim a dû oublier notre rendez-vous.
+s	_course:s2.modpf	Karim a dû oublier.
+s	_course:s2.modpf	Le dernier bus était parti : nous avons dû marcher.
+s	_course:s2.modpf	Les enfants n'ont pas voulu manger.
+s	_course:s2.modpf	Les enfants ne veulent pas manger.
+s	_course:s2.modpf	Mardi, j'ai dû refaire tout le dossier parce que l'ordinateur était en panne.
+s	_course:s2.modpf	Non, nous n'avons pas pu entrer, c'était fermé.
+s	_course:s2.modpf	Non, nous n'avons pas pu y entrer, c'était fermé.
+s	_course:s2.modpf	Non, nous n'avons pas pu, c'était fermé.
+s	_course:s2.modpf	Non, on n'a pas pu entrer, c'était fermé.
+s	_course:s2.modpf	Non, on n'a pas pu y entrer, c'était fermé.
+s	_course:s2.modpf	Non, on n'a pas pu, c'était fermé.
+s	_course:s2.modpf	Nous aurions dû partir plus tôt.
+s	_course:s2.modpf	Nous aurions voulu rester plus longtemps, mais nos vacances étaient finies.
+s	_course:s2.modpf	Nous avons dû annuler la réunion.
+s	_course:s2.modpf	Nous devons annuler la réunion.
+s	_course:s2.modpf	Nous ne sommes pas partis plus tôt.
+s	_course:s2.modpf	Nous voulions sortir, mais il pleuvait.
+s	_course:s2.modpf	On aurait dû prendre une photo.
+s	_course:s2.modpf	On n'a pas pris de photo.
+s	_course:s2.modpf	On ne pouvait pas payer par carte, à cette époque.
+s	_course:s2.modpf	On voulait sortir, mais il pleuvait.
+s	_course:s2.modpf	Oui, je n'aurais pas dû le porter.
+s	_course:s2.modpf	Oui, je n'aurais pas dû porter ce carton.
+s	_course:s2.modpf	Parce que j'ai dû travailler.
+s	_course:s2.modpf	Petit, il voulait devenir pompier.
+s	_course:s2.modpf	Pourquoi tu n'es pas venu hier?
+s	_course:s2.modpf	Qu'est-ce qu'il fallait apporter à la mairie?
+s	_course:s2.modpf	Qu'est-ce que tu voulais faire quand tu étais petit?
+s	_course:s2.modpf	Quand j'étais petit, je devais toujours manger de la soupe.
+s	_course:s2.modpf	Quand j'étais petit, je voulais devenir cuisinier.
+s	_course:s2.modpf	Quand j'étais petit, je voulais être cuisinier.
+s	_course:s2.modpf	Quand j'étais petite, je devais rentrer avant sept heures.
+s	_course:s2.modpf	Tu as mal au dos?
+s	_course:s2.modpf	Tu as pu te reposer?
+s	_course:s2.modpf	Tu aurais dû appeler.
+s	_course:s2.modpf	Tu aurais dû me dire la vérité.
+s	_course:s2.modpf	Tu aurais dû me téléphoner.
+s	_course:s2.modpf	Tu aurais dû téléphoner.
+s	_course:s2.modpf	Tu aurais pu gagner.
+s	_course:s2.modpf	Tu aurais pu me prévenir !
+s	_course:s2.modpf	Tu aurais pu me prévenir, je t'ai attendu une heure!
+s	_course:s2.modpf	Tu n'as pas appelé.
+s	_course:s2.modpf	Tu ne m'as pas dit la vérité.
+s	_course:s2.modpf	Tu peux te reposer?
+s	_course:s2.modpf	Vous auriez dû goûter ce fromage, il était délicieux!
+s	_course:s2.modpf	Vous auriez dû réserver.
+s	_course:s2.modpf	Vous n'avez pas réservé.
+s	_course:s2.modpf	Vous n'êtes pas entrés dans le château, toi et Léa?
+s	_course:s2.modpf	À l'époque, il fallait écrire des lettres.
+s	_course:s2.modpf	À la frontière, il fallait montrer son passeport.
+s	_course:s2.modpf	À quelle heure tu devais arriver?
+s	_course:s2.neg3	Après cette histoire, je ne lui ai plus jamais parlé.
+s	_course:s2.neg3	Aucun bus ne passe le dimanche.
+s	_course:s2.neg3	Aucun de mes amis ne parle français.
+s	_course:s2.neg3	Aucun restaurant n'était ouvert.
+s	_course:s2.neg3	Aucun élève n'a répondu.
+s	_course:s2.neg3	Aucune de mes amies ne parle français.
+s	_course:s2.neg3	Ce soir, il ne va nulle part.
+s	_course:s2.neg3	Ce week-end, on ne va nulle part: on se repose.
+s	_course:s2.neg3	Ces lunettes? Je ne les ai vues nulle part.
+s	_course:s2.neg3	Dans mon village, il n'y a plus personne en hiver. L'école est fermée et il n'y a plus rien à faire.
+s	_course:s2.neg3	Elle est partie sans dire au revoir à personne.
+s	_course:s2.neg3	Elle est partie sans parler à personne.
+s	_course:s2.neg3	Elle est partie sans saluer personne.
+s	_course:s2.neg3	Elle est sortie sans rien dire.
+s	_course:s2.neg3	Elle n'a ni sœur ni frère.
+s	_course:s2.neg3	Elle ne parle ni français ni anglais.
+s	_course:s2.neg3	Elle ne va nulle part sans son chien.
+s	_course:s2.neg3	Est-ce qu'un magasin est ouvert le 1er janvier?
+s	_course:s2.neg3	Il est entré sans rien dire.
+s	_course:s2.neg3	Il est parti un matin, sans rien dire et sans prévenir personne.
+s	_course:s2.neg3	Il n'y a aucune raison de s'inquiéter.
+s	_course:s2.neg3	Il n'y a plus personne au bureau.
+s	_course:s2.neg3	Il n'y a plus rien à boire.
+s	_course:s2.neg3	Il n'y a plus rien à faire.
+s	_course:s2.neg3	Il n'y avait ni eau chaude ni savon. Aucune lampe ne marchait.
+s	_course:s2.neg3	Il ne boit ni bière ni vin.
+s	_course:s2.neg3	Il ne reste plus rien dans le frigo.
+s	_course:s2.neg3	Il ne va nulle part ce soir.
+s	_course:s2.neg3	Il reste du gâteau?
+s	_course:s2.neg3	Il va quelque part ce soir.
+s	_course:s2.neg3	Il y a encore quelque chose à boire.
+s	_course:s2.neg3	J'ai cherché ma bague partout, mais je ne l'ai trouvée nulle part.
+s	_course:s2.neg3	J'ai cherché partout, je ne le trouve nulle part.
+s	_course:s2.neg3	J'ai compris une question.
+s	_course:s2.neg3	J'ai un doute.
+s	_course:s2.neg3	Je connais encore quelqu'un ici.
+s	_course:s2.neg3	Je n'ai aucun doute.
+s	_course:s2.neg3	Je n'ai aucun doute: c'est le bon choix. Mais je n'ai aucune envie de déménager.
+s	_course:s2.neg3	Je n'ai aucun problème.
+s	_course:s2.neg3	Je n'ai aucune idée.
+s	_course:s2.neg3	Je n'ai aucune nouvelle de lui depuis un mois.
+s	_course:s2.neg3	Je n'ai compris aucune question.
+s	_course:s2.neg3	Je n'aime ni l'hiver ni la pluie.
+s	_course:s2.neg3	Je n'aime ni le froid ni la neige.
+s	_course:s2.neg3	Je ne bois ni café ni thé.
+s	_course:s2.neg3	Je ne connais plus personne ici.
+s	_course:s2.neg3	Je ne le reverrai jamais plus.
+s	_course:s2.neg3	Je ne le reverrai jamais.
+s	_course:s2.neg3	Je ne le reverrai plus jamais.
+s	_course:s2.neg3	Je ne le verrai jamais plus.
+s	_course:s2.neg3	Je ne le verrai plus jamais.
+s	_course:s2.neg3	Je ne mange ni fromage ni beurre.
+s	_course:s2.neg3	Je ne mange ni olives ni champignons, et je ne bois jamais de bière.
+s	_course:s2.neg3	Je ne mange ni viande ni poisson.
+s	_course:s2.neg3	Je ne prendrai jamais plus l'avion!
+s	_course:s2.neg3	Je ne prendrai plus jamais l'avion!
+s	_course:s2.neg3	Je ne prêterai plus jamais ma voiture: mon cousin me l'a rendue cassée.
+s	_course:s2.neg3	Je ne trouve mes clés nulle part.
+s	_course:s2.neg3	Je ne trouve mon portable nulle part.
+s	_course:s2.neg3	Je ne trouve mon téléphone nulle part.
+s	_course:s2.neg3	Je ne trouve nulle part mes clés.
+s	_course:s2.neg3	Je ne trouve nulle part mon portable.
+s	_course:s2.neg3	Je ne trouve nulle part mon téléphone.
+s	_course:s2.neg3	Je ne vais nulle part.
+s	_course:s2.neg3	Je ne vais plus jamais le revoir.
+s	_course:s2.neg3	Je ne veux ni sucre ni lait dans mon café.
+s	_course:s2.neg3	Je ne veux ni sucre ni lait.
+s	_course:s2.neg3	Je ne veux plus voir personne ce soir.
+s	_course:s2.neg3	Le dimanche, je ne vais nulle part et je ne vois personne. Je lis dans mon lit.
+s	_course:s2.neg3	Ni Ana ni Luis ne veulent venir.
+s	_course:s2.neg3	Ni Ana ni Luis ne veut venir.
+s	_course:s2.neg3	Ni Paul ni Léa ne sont venus.
+s	_course:s2.neg3	Ni l'un ni l'autre.
+s	_course:s2.neg3	Ni sucre ni lait dans mon café.
+s	_course:s2.neg3	Ni sucre ni lait.
+s	_course:s2.neg3	Non, aucun magasin n'est ouvert le 1er janvier.
+s	_course:s2.neg3	Non, aucun magasin n'est ouvert.
+s	_course:s2.neg3	Non, aucun n'est ouvert.
+s	_course:s2.neg3	Non, aucun.
+s	_course:s2.neg3	Non, aucune.
+s	_course:s2.neg3	Non, il n'y a plus rien.
+s	_course:s2.neg3	Non, il ne reste plus rien.
+s	_course:s2.neg3	Non, je n'ai aucune idée pour ce soir.
+s	_course:s2.neg3	Non, je n'ai aucune idée.
+s	_course:s2.neg3	Non, je n'en ai aucune.
+s	_course:s2.neg3	Non, je n'y connais plus personne.
+s	_course:s2.neg3	Non, je ne connais plus personne dans mon village.
+s	_course:s2.neg3	Non, je ne connais plus personne là-bas.
+s	_course:s2.neg3	Non, je ne connais plus personne.
+s	_course:s2.neg3	Non, je ne les ai trouvées nulle part.
+s	_course:s2.neg3	Non, je ne les ai vues nulle part.
+s	_course:s2.neg3	Non, je ne les trouve nulle part.
+s	_course:s2.neg3	Non, je ne parle ni allemand ni russe.
+s	_course:s2.neg3	Non, je ne parle ni l'allemand ni le russe.
+s	_course:s2.neg3	Non, je ne veux ni sucre ni lait dans mon café.
+s	_course:s2.neg3	Non, je ne veux ni sucre ni lait.
+s	_course:s2.neg3	Non, ni l'un ni l'autre.
+s	_course:s2.neg3	Non, ni sucre ni lait dans mon café.
+s	_course:s2.neg3	Non, ni sucre ni lait.
+s	_course:s2.neg3	Non, nous n'allons nulle part cet été.
+s	_course:s2.neg3	Non, nous n'allons nulle part.
+s	_course:s2.neg3	Non, nous ne partons nulle part cet été.
+s	_course:s2.neg3	Non, nous ne partons nulle part.
+s	_course:s2.neg3	Non, on ne part nulle part cet été.
+s	_course:s2.neg3	Non, on ne part nulle part.
+s	_course:s2.neg3	Non, on ne va nulle part cet été.
+s	_course:s2.neg3	Non, on ne va nulle part.
+s	_course:s2.neg3	Nous n'allons nulle part.
+s	_course:s2.neg3	Nous n'avons ni chat ni chien.
+s	_course:s2.neg3	Nous n'avons ni viande ni riz.
+s	_course:s2.neg3	Nous n'y retournerons jamais plus.
+s	_course:s2.neg3	Nous n'y retournerons plus jamais.
+s	_course:s2.neg3	Nous ne partons nulle part.
+s	_course:s2.neg3	Nous y retournerons.
+s	_course:s2.neg3	On a trouvé cette pièce quelque part.
+s	_course:s2.neg3	On n'a trouvé cette pièce nulle part.
+s	_course:s2.neg3	On n'a trouvé nulle part cette pièce.
+s	_course:s2.neg3	On ne part nulle part.
+s	_course:s2.neg3	On ne va nulle part.
+s	_course:s2.neg3	Plus jamais je ne le reverrai.
+s	_course:s2.neg3	Tu as trouvé mes lunettes?
+s	_course:s2.neg3	Tu as une idée pour ce soir?
+s	_course:s2.neg3	Tu connais encore des gens dans ton village?
+s	_course:s2.neg3	Vous partez quelque part cet été, toi et ta femme?
+s	_course:s2.neg3	À minuit, il n'y avait plus personne dans la rue.
+s	_course:s2.on	Attends, on frappe à la porte!
+s	_course:s2.on	Au Brésil, on parle portugais.
+s	_course:s2.on	Au Brésil, on y parle portugais.
+s	_course:s2.on	Au Québec, on parle français.
+s	_course:s2.on	Avec deux p.
+s	_course:s2.on	Ce fromage se mange avec du pain.
+s	_course:s2.on	Ce fromage, ça se mange comment?
+s	_course:s2.on	Ce mot s'écrit avec deux l.
+s	_course:s2.on	Ce mot s'écrit sans accent.
+s	_course:s2.on	Ce plat se mange avec les doigts.
+s	_course:s2.on	Ce soir, on va au restaurant.
+s	_course:s2.on	Ce verbe se conjugue avec être.
+s	_course:s2.on	Ce vin se boit très frais.
+s	_course:s2.on	Cela ne se dit pas.
+s	_course:s2.on	Ces gâteaux se vendent à la boulangerie.
+s	_course:s2.on	Comment tu sais que le magasin ferme?
+s	_course:s2.on	Elle s'est fait couper les cheveux au salon.
+s	_course:s2.on	Elle s'est fait couper les cheveux chez le coiffeur.
+s	_course:s2.on	Elle s'est fait couper les cheveux.
+s	_course:s2.on	Elle s'est fait insulter en pleine rue.
+s	_course:s2.on	Elle s'est fait opérer du genou.
+s	_course:s2.on	En France, on danse et on regarde le feu d'artifice.
+s	_course:s2.on	En France, on fait la bise pour dire bonjour.
+s	_course:s2.on	En été, on reste dehors jusqu'à minuit.
+s	_course:s2.on	Hola, ça s'écrit avec un h, mais le h ne se prononce pas.
+s	_course:s2.on	Ici, on mange bien.
+s	_course:s2.on	Il a eu un problème dans le métro?
+s	_course:s2.on	Il a eu une amende.
+s	_course:s2.on	Il a pris une amende.
+s	_course:s2.on	Il a reçu une amende.
+s	_course:s2.on	Il s'est fait mettre une amende.
+s	_course:s2.on	Il s'est fait mordre par un chien.
+s	_course:s2.on	Il s'est fait voler sa moto.
+s	_course:s2.on	Il s'est fait voler son ordinateur.
+s	_course:s2.on	Il se mange avec du pain.
+s	_course:s2.on	Ils disent qu'il va neiger.
+s	_course:s2.on	Ils disent que c'est très difficile.
+s	_course:s2.on	Ils m'ont volé mon téléphone.
+s	_course:s2.on	J'appelle la police parce qu'on m'a volé ma voiture.
+s	_course:s2.on	Je le sais parce qu'on me l'a dit.
+s	_course:s2.on	Je me suis fait couper les cheveux il y a deux semaines, chez un petit coiffeur du quartier.
+s	_course:s2.on	Je me suis fait couper les cheveux.
+s	_course:s2.on	Je me suis fait voler mon portefeuille.
+s	_course:s2.on	Le 14 juillet, on danse et on regarde le feu d'artifice.
+s	_course:s2.on	Le dimanche, au Mexique, on mange souvent un bon ragoût en famille.
+s	_course:s2.on	Le pozole, ça se mange très chaud, avec du citron et du piment. Ça se boit avec une bière.
+s	_course:s2.on	Le samedi, on va au marché, on déjeune ensemble et on joue aux cartes.
+s	_course:s2.on	Les gens mangent tard en Espagne.
+s	_course:s2.on	Les livres d'occasion se vendent bien.
+s	_course:s2.on	Les livres usagés se vendent bien.
+s	_course:s2.on	Les tomates ne se gardent pas au frigo.
+s	_course:s2.on	Léo s'est fait mordre par un chien.
+s	_course:s2.on	Ma mère s'est fait voler son sac.
+s	_course:s2.on	Mon frère s'est fait voler sa moto devant la maison. On n'a jamais retrouvé le voleur.
+s	_course:s2.on	Mon portefeuille a été volé.
+s	_course:s2.on	Nous sommes contents d'être là.
+s	_course:s2.on	Oiseau, ça se prononce comment?
+s	_course:s2.on	On a sonné, tu peux ouvrir?
+s	_course:s2.on	On a volé le sac de ma mère.
+s	_course:s2.on	On a volé ma voiture.
+s	_course:s2.on	On a volé mon vélo.
+s	_course:s2.on	On boit ce vin très frais.
+s	_course:s2.on	On danse et on regarde le feu d'artifice.
+s	_course:s2.on	On dit qu'il va neiger.
+s	_course:s2.on	On dit que Mexico est dangereuse, mais dans mon quartier, on vit très bien.
+s	_course:s2.on	On dit que c'est très difficile.
+s	_course:s2.on	On dit que c'est très dur.
+s	_course:s2.on	On dit que c'est vraiment difficile.
+s	_course:s2.on	On dit que c'est vraiment dur.
+s	_course:s2.on	On est content d'être là.
+s	_course:s2.on	On est contents d'être là.
+s	_course:s2.on	On est en retard.
+s	_course:s2.on	On l'écrit avec deux p.
+s	_course:s2.on	On le mange avec du pain.
+s	_course:s2.on	On lui a mis une amende.
+s	_course:s2.on	On m'a dit que tu déménageais.
+s	_course:s2.on	On m'a pris mes lunettes!
+s	_course:s2.on	On m'a volé ma voiture.
+s	_course:s2.on	On mange beaucoup de fromage en France.
+s	_course:s2.on	On mange bien ici.
+s	_course:s2.on	On mange tard en Espagne.
+s	_course:s2.on	On me l'a dit.
+s	_course:s2.on	On ne dit pas cela.
+s	_course:s2.on	On ne dit pas ça.
+s	_course:s2.on	On ne fait pas ça!
+s	_course:s2.on	On parle espagnol ici.
+s	_course:s2.on	On parle le portugais au Brésil.
+s	_course:s2.on	On parle le portugais.
+s	_course:s2.on	On parle portugais au Brésil.
+s	_course:s2.on	On parle portugais.
+s	_course:s2.on	On t'a laissé un message.
+s	_course:s2.on	On vend ces gâteaux à la boulangerie.
+s	_course:s2.on	On y parle portugais.
+s	_course:s2.on	On écrit ce mot sans accent.
+s	_course:s2.on	Oui, il s'est fait voler son portefeuille dans le métro.
+s	_course:s2.on	Oui, il s'est fait voler son portefeuille.
+s	_course:s2.on	Oui, je me suis fait couper les cheveux hier.
+s	_course:s2.on	Oui, je me suis fait couper les cheveux.
+s	_course:s2.on	Parce qu'on a volé ma voiture.
+s	_course:s2.on	Parce qu'on m'a volé ma voiture.
+s	_course:s2.on	Parce qu'on me l'a dit.
+s	_course:s2.on	Pour le 14 juillet, on danse et on regarde le feu d'artifice.
+s	_course:s2.on	Pourquoi tu appelles la police?
+s	_course:s2.on	Qu'est-ce qu'on fait en France pour le 14 juillet?
+s	_course:s2.on	Quand on est jeune, on n'a peur de rien.
+s	_course:s2.on	Quelle langue on parle au Brésil?
+s	_course:s2.on	Quelqu'un a volé mon vélo.
+s	_course:s2.on	Quelqu'un t'a laissé un message.
+s	_course:s2.on	Tu as changé de coiffure?
+s	_course:s2.on	Un chien a mordu Léo.
+s	_course:s2.on	Ça ne se dit pas.
+s	_course:s2.on	Ça ne se fait pas de parler la bouche pleine. On ne met pas les coudes sur la table et on ne regarde pas son téléphone.
+s	_course:s2.on	Ça ne se fait pas!
+s	_course:s2.on	Ça s'écrit avec deux p.
+s	_course:s2.on	Ça s'écrit comment, appeler?
+s	_course:s2.on	Ça se mange avec du pain.
+s	_course:s2.oral	Auriez-vous cinq minutes?
+s	_course:s2.oral	Avez-vous cinq minutes?
+s	_course:s2.oral	Bah, chais pas.
+s	_course:s2.oral	Bah, j'aime pas trop le foot, moi. On va plutôt au ciné?
+s	_course:s2.oral	Bah, j'sais pas.
+s	_course:s2.oral	Bah, je sais pas.
+s	_course:s2.oral	Ben, chais pas.
+s	_course:s2.oral	Ben, j'sais pas.
+s	_course:s2.oral	Ben, je sais pas, moi !
+s	_course:s2.oral	Ben, je sais pas.
+s	_course:s2.oral	Ben, on arrive!
+s	_course:s2.oral	Bonjour, avez-vous une chambre libre?
+s	_course:s2.oral	Bonjour, il n'y a que trois livres dans mon colis et je n'ai pas reçu la facture. Pouvez-vous vérifier?
+s	_course:s2.oral	Bonjour, je vous remercie de votre invitation. Malheureusement, je ne peux pas venir samedi. Bonne soirée.
+s	_course:s2.oral	C'est cher?
+s	_course:s2.oral	C'est nul, quoi!
+s	_course:s2.oral	C'est pas cher.
+s	_course:s2.oral	C'est pas grave.
+s	_course:s2.oral	C'est pas vrai.
+s	_course:s2.oral	Ce n'est pas vrai.
+s	_course:s2.oral	Ce soir, on mange chez Léa.
+s	_course:s2.oral	Chais pas.
+s	_course:s2.oral	Coucou! En fait, je peux pas venir samedi, j'ai trop de boulot. Du coup, on se voit dimanche?
+s	_course:s2.oral	Eh ben, chais pas.
+s	_course:s2.oral	Eh ben, j'sais pas.
+s	_course:s2.oral	Eh ben, je sais pas.
+s	_course:s2.oral	Elle a jamais vu la neige.
+s	_course:s2.oral	Elle n'a jamais vu la neige.
+s	_course:s2.oral	En fait, il est sympa, hein ?
+s	_course:s2.oral	En fait, je croyais que tu étais belge.
+s	_course:s2.oral	Est-ce qu'il y a quelqu'un?
+s	_course:s2.oral	Est-ce que vous avez cinq minutes?
+s	_course:s2.oral	Faut partir.
+s	_course:s2.oral	Faut qu'on parle, hein.
+s	_course:s2.oral	Faut réserver.
+s	_course:s2.oral	Faut y aller.
+s	_course:s2.oral	Il a genre vingt ans, pas plus.
+s	_course:s2.oral	Il est parti, du coup.
+s	_course:s2.oral	Il faut partir.
+s	_course:s2.oral	Il n'y a pas assez de transports.
+s	_course:s2.oral	Il reste du fromage?
+s	_course:s2.oral	Il y a du bruit.
+s	_course:s2.oral	Il y a pas de pain.
+s	_course:s2.oral	Il y a pas de problème.
+s	_course:s2.oral	Il y a quelqu'un?
+s	_course:s2.oral	J'ai raté mon train, du coup je suis en retard.
+s	_course:s2.oral	J'ai rien dit.
+s	_course:s2.oral	J'ai rien vu.
+s	_course:s2.oral	J'comprends pas.
+s	_course:s2.oral	J'comprends rien.
+s	_course:s2.oral	J'en sais rien.
+s	_course:s2.oral	J'sais pas.
+s	_course:s2.oral	Je comprends pas.
+s	_course:s2.oral	Je comprends rien.
+s	_course:s2.oral	Je n'ai pas fini.
+s	_course:s2.oral	Je n'ai pas terminé.
+s	_course:s2.oral	Je n'ai rien dit.
+s	_course:s2.oral	Je ne comprends pas.
+s	_course:s2.oral	Je ne comprends rien.
+s	_course:s2.oral	Je ne peux pas assister à la réunion.
+s	_course:s2.oral	Je ne peux pas venir demain.
+s	_course:s2.oral	Je ne pourrai pas venir demain.
+s	_course:s2.oral	Je ne suis pas d'accord, car il n'y a pas assez de bus dans mon quartier.
+s	_course:s2.oral	Je sais pas.
+s	_course:s2.oral	Non, c'est pas cher.
+s	_course:s2.oral	Non, il en reste plus.
+s	_course:s2.oral	Non, il reste plus de fromage.
+s	_course:s2.oral	Non, il y a plus de fromage.
+s	_course:s2.oral	Non, il y a plus.
+s	_course:s2.oral	Non, j'ai rien entendu.
+s	_course:s2.oral	Non, j'connais pas.
+s	_course:s2.oral	Non, j'fume plus.
+s	_course:s2.oral	Non, j'peux pas.
+s	_course:s2.oral	Non, je connais pas ce groupe.
+s	_course:s2.oral	Non, je connais pas.
+s	_course:s2.oral	Non, je fume plus.
+s	_course:s2.oral	Non, je le connais pas.
+s	_course:s2.oral	Non, je peux pas venir.
+s	_course:s2.oral	Non, je peux pas.
+s	_course:s2.oral	Non, on a pas le temps.
+s	_course:s2.oral	Non, on part jamais en vacances.
+s	_course:s2.oral	Non, on part jamais.
+s	_course:s2.oral	Non, y a plus de fromage.
+s	_course:s2.oral	Non, y a plus.
+s	_course:s2.oral	Non, y en a plus.
+s	_course:s2.oral	Nous n'avons pas encore reçu votre paiement.
+s	_course:s2.oral	Nous ne mangeons jamais ici.
+s	_course:s2.oral	Nous ne savons pas.
+s	_course:s2.oral	On mange jamais ici.
+s	_course:s2.oral	On ne sait pas.
+s	_course:s2.oral	On part, hein?
+s	_course:s2.oral	On s'en va, hein
+s	_course:s2.oral	On s'en va, hein?
+s	_course:s2.oral	On sait pas.
+s	_course:s2.oral	On vient plus.
+s	_course:s2.oral	On y va, hein
+s	_course:s2.oral	On y va, hein?
+s	_course:s2.oral	Où es-tu?
+s	_course:s2.oral	Où est-ce que tu es?
+s	_course:s2.oral	Pas de problème.
+s	_course:s2.oral	Pas de souci.
+s	_course:s2.oral	Pourquoi je ris? Bah, parce que c'est drôle!
+s	_course:s2.oral	Pourquoi je ris? Beh, parce que c'est drôle!
+s	_course:s2.oral	Pourquoi je ris? Ben, parce que c'est drôle!
+s	_course:s2.oral	Pourquoi je ris? Eh ben, parce que c'est drôle!
+s	_course:s2.oral	Pourquoi je ris? Eh bien, parce que c'est drôle!
+s	_course:s2.oral	T'as faim?
+s	_course:s2.oral	T'as faim? Moi, oui.
+s	_course:s2.oral	T'as fini?
+s	_course:s2.oral	T'as mal.
+s	_course:s2.oral	T'as pas compris.
+s	_course:s2.oral	T'as vu Paul?
+s	_course:s2.oral	T'es où?
+s	_course:s2.oral	T'es où? Je t'attends!
+s	_course:s2.oral	T'es où? Nous, on est au fond. Faut entrer par la petite porte, hein!
+s	_course:s2.oral	T'es pas fatiguée?
+s	_course:s2.oral	Tu as entendu quelque chose?
+s	_course:s2.oral	Tu as fini?
+s	_course:s2.oral	Tu connais ce groupe?
+s	_course:s2.oral	Tu es pas fatiguée?
+s	_course:s2.oral	Tu fumes encore?
+s	_course:s2.oral	Tu n'as pas compris.
+s	_course:s2.oral	Tu n'es pas fatiguée?
+s	_course:s2.oral	Tu sais quoi? J'ai raté le bus, du coup je suis venu à pied. Genre une heure de marche, quoi!
+s	_course:s2.oral	Tu viens, hein?
+s	_course:s2.oral	Vous auriez cinq minutes?
+s	_course:s2.oral	Vous avez cinq minutes?
+s	_course:s2.oral	Vous partez en vacances, toi et Zoé?
+s	_course:s2.oral	Vous restez dîner?
+s	_course:s2.oral	Y a du bruit.
+s	_course:s2.oral	Y a pas de pain.
+s	_course:s2.oral	Y a pas de problème.
+s	_course:s2.oral	Y a pas de souci.
+s	_course:s2.oral	Y a plus de bus, du coup on rentre à pied.
+s	_course:s2.oral	Y a plus de lait.
+s	_course:s2.oral	Y a quelqu'un?
+s	_course:s2.oral	Y a trop de monde ici!
+s	_course:s2.oral	Y a-t-il quelqu'un?
+s	_course:s2.oral	— T'as faim? — Ben, oui! — On mange où? — Je sais pas. Y a une pizzeria là-bas.
+w	_course:s2.oral	On part, hein
+s	_course:s2.pq	Avant d'habiter seul, je n'avais jamais fait la cuisine.
+s	_course:s2.pq	Avant de partir, nous avions mangé.
+s	_course:s2.pq	Avant de partir, on avait mangé.
+s	_course:s2.pq	Avant de sortir, nous avions mangé.
+s	_course:s2.pq	Avant de sortir, on avait mangé.
+s	_course:s2.pq	Ce jour-là, j'avais oublié mon parapluie.
+s	_course:s2.pq	Ce jour-là, je m'étais levé de bonne heure.
+s	_course:s2.pq	Ce jour-là, je m'étais levé tôt.
+s	_course:s2.pq	Ce jour-là, je m'étais levée de bonne heure.
+s	_course:s2.pq	Ce jour-là, je m'étais levée tôt.
+s	_course:s2.pq	Elle a eu une mauvaise note parce qu'elle avait oublié la leçon.
+s	_course:s2.pq	Elle avait mal aux pieds parce qu'elle était allée au travail à pied.
+s	_course:s2.pq	Elle n'avait jamais pris l'avion.
+s	_course:s2.pq	Elle pleurait parce qu'elle avait perdu son chat.
+s	_course:s2.pq	Elle pleurait. Elle a perdu son chat.
+s	_course:s2.pq	Elle s'était trompée de train.
+s	_course:s2.pq	Elle était contente car elle avait trouvé du travail.
+s	_course:s2.pq	Elle était contente car elle avait trouvé un emploi.
+s	_course:s2.pq	Elle était contente car elle avait trouvé un travail.
+s	_course:s2.pq	Elle était contente parce qu'elle avait trouvé du travail.
+s	_course:s2.pq	Elle était contente parce qu'elle avait trouvé un emploi.
+s	_course:s2.pq	Elle était contente parce qu'elle avait trouvé un travail.
+s	_course:s2.pq	Elle était heureuse car elle avait trouvé du travail.
+s	_course:s2.pq	Elle était heureuse car elle avait trouvé un emploi.
+s	_course:s2.pq	Elle était heureuse car elle avait trouvé un travail.
+s	_course:s2.pq	Elle était heureuse parce qu'elle avait trouvé du travail.
+s	_course:s2.pq	Elle était heureuse parce qu'elle avait trouvé un emploi.
+s	_course:s2.pq	Elle était heureuse parce qu'elle avait trouvé un travail.
+s	_course:s2.pq	Elle était triste parce qu'elle avait perdu son travail.
+s	_course:s2.pq	Elle était vide parce que tout le monde était sorti.
+s	_course:s2.pq	Elles étaient blanches parce qu'il avait neigé.
+s	_course:s2.pq	Elles étaient contentes: elles avaient gagné le match.
+s	_course:s2.pq	Elles étaient en retard parce qu'elles s'étaient levées tard.
+s	_course:s2.pq	Elles étaient en retard. Elles se sont levées tard.
+s	_course:s2.pq	Hier matin, tout était blanc: il avait neigé la veille.
+s	_course:s2.pq	Il faisait froid chez toi parce que tu avais laissé la fenêtre ouverte.
+s	_course:s2.pq	Il marchait mal parce qu'il était tombé dans l'escalier.
+s	_course:s2.pq	Il n'avait pas faim parce qu'il avait trop mangé à midi.
+s	_course:s2.pq	Il ne répondait pas parce qu'il était sorti.
+s	_course:s2.pq	Il ne répondait pas. Il est sorti.
+s	_course:s2.pq	Il nous a dit que sa fille était née en mai.
+s	_course:s2.pq	Il était fier parce que sa fille avait été première de la classe.
+s	_course:s2.pq	Ils avaient fermé le cinéma et la vieille école était devenue un hôtel.
+s	_course:s2.pq	Ils avaient froid parce qu'ils étaient restés dehors.
+s	_course:s2.pq	Ils n'avaient plus faim: ils avaient mangé au restaurant.
+s	_course:s2.pq	Ils ne se parlaient plus parce qu'ils s'étaient disputés.
+s	_course:s2.pq	Ils étaient déjà partis.
+s	_course:s2.pq	Ils étaient partis sans leurs clés.
+s	_course:s2.pq	J'étais allé au marché avant toi.
+s	_course:s2.pq	J'étais allée au marché avant toi.
+s	_course:s2.pq	J'étais fatigué hier parce que j'avais mal dormi.
+s	_course:s2.pq	J'étais fatigué parce que j'avais mal dormi.
+s	_course:s2.pq	J'étais fatigué. J'ai mal dormi.
+s	_course:s2.pq	J'étais fatiguée hier parce que j'avais mal dormi.
+s	_course:s2.pq	J'étais fatiguée parce que j'avais mal dormi.
+s	_course:s2.pq	J'étais tout rouge parce que j'avais couru pour attraper le bus.
+s	_course:s2.pq	J'étais très fatigué parce que j'avais travaillé tout le week-end.
+s	_course:s2.pq	Je m'étais couchée très tard. Le matin, j'étais de mauvaise humeur et j'ai cassé ma tasse préférée.
+s	_course:s2.pq	Je m'étais levé de bonne heure ce jour-là.
+s	_course:s2.pq	Je m'étais levé trop tard.
+s	_course:s2.pq	Je m'étais levé tôt ce jour-là.
+s	_course:s2.pq	Je m'étais levée de bonne heure ce jour-là.
+s	_course:s2.pq	Je m'étais levée trop tard.
+s	_course:s2.pq	Je m'étais levée tôt ce jour-là.
+s	_course:s2.pq	Je n'avais jamais vu de si beau jardin.
+s	_course:s2.pq	Je n'avais jamais vu la neige avant ce jour-là.
+s	_course:s2.pq	Je n'avais jamais vu un si beau jardin.
+s	_course:s2.pq	Je ne la reconnaissais pas parce qu'elle s'était coupé les cheveux.
+s	_course:s2.pq	Je ne la reconnaissais pas. Elle s'est coupé les cheveux.
+s	_course:s2.pq	Je suis arrivée en retard au bureau. Mon réveil n'avait pas sonné et j'avais raté le bus.
+s	_course:s2.pq	La maison était vide parce que tout le monde était sorti.
+s	_course:s2.pq	La neige était tombée toute la nuit.
+s	_course:s2.pq	La terrasse était mouillée parce qu'il avait plu.
+s	_course:s2.pq	La terrasse était mouillée. Il a plu.
+s	_course:s2.pq	Le train était déjà parti lorsque je suis arrivé.
+s	_course:s2.pq	Le train était déjà parti lorsque je suis arrivée.
+s	_course:s2.pq	Le train était déjà parti quand je suis arrivé.
+s	_course:s2.pq	Le train était déjà parti quand je suis arrivée.
+s	_course:s2.pq	Les enfants s'étaient endormis dans la voiture.
+s	_course:s2.pq	Les enfants étaient sales parce qu'ils avaient joué dans le jardin.
+s	_course:s2.pq	Les enfants étaient sales. Ils ont joué dans le jardin.
+s	_course:s2.pq	Les rues étaient blanches parce qu'il avait neigé.
+s	_course:s2.pq	Lorsque je suis arrivé, le train était déjà parti.
+s	_course:s2.pq	Lorsque je suis arrivée, le train était déjà parti.
+s	_course:s2.pq	Léa avait mal aux pieds parce qu'elle était allée au travail à pied.
+s	_course:s2.pq	Ma sœur était sortie avant moi.
+s	_course:s2.pq	Mes amis avaient tout préparé: ils avaient acheté un gâteau et ils étaient venus de loin.
+s	_course:s2.pq	Mes amis ne se parlaient plus parce qu'ils s'étaient disputés.
+s	_course:s2.pq	Mes parents s'étaient mariés à Puebla.
+s	_course:s2.pq	Mes voisins étaient bronzés: ils étaient rentrés de vacances la veille.
+s	_course:s2.pq	Nous avions mangé avant de partir.
+s	_course:s2.pq	Nous avions mangé avant de sortir.
+s	_course:s2.pq	Nous n'avions pas encore dîné.
+s	_course:s2.pq	Nous n'avions pas encore fini.
+s	_course:s2.pq	Nous n'avions pas encore terminé.
+s	_course:s2.pq	Nous n'avions pas faim: nous avions mangé avant.
+s	_course:s2.pq	Nous étions en retard parce que nous avions raté le bus.
+s	_course:s2.pq	Nous étions perdus parce que nous avions pris la mauvaise rue.
+s	_course:s2.pq	Nous étions perdus. Nous avons pris la mauvaise rue.
+s	_course:s2.pq	On avait mangé avant de partir.
+s	_course:s2.pq	On avait mangé avant de sortir.
+s	_course:s2.pq	On m'avait dit que le chef était sévère, mais il a été très gentil avec moi.
+s	_course:s2.pq	On n'avait pas encore fini.
+s	_course:s2.pq	On n'avait pas encore terminé.
+s	_course:s2.pq	On était en retard parce qu'on avait raté le bus.
+s	_course:s2.pq	Parce qu'elle avait perdu son travail.
+s	_course:s2.pq	Parce qu'elle était allée au travail à pied.
+s	_course:s2.pq	Parce qu'il avait neigé.
+s	_course:s2.pq	Parce qu'il avait trop mangé à midi.
+s	_course:s2.pq	Parce qu'ils s'étaient disputés.
+s	_course:s2.pq	Parce qu'on avait raté le bus.
+s	_course:s2.pq	Parce que j'avais mal dormi.
+s	_course:s2.pq	Parce que nous avions raté le bus.
+s	_course:s2.pq	Parce que tout le monde était sorti.
+s	_course:s2.pq	Pourquoi est-ce qu'elle était triste?
+s	_course:s2.pq	Pourquoi est-ce qu'il n'avait pas faim?
+s	_course:s2.pq	Pourquoi est-ce que Léa avait mal aux pieds?
+s	_course:s2.pq	Pourquoi est-ce que la maison était vide?
+s	_course:s2.pq	Pourquoi est-ce que les rues étaient blanches?
+s	_course:s2.pq	Pourquoi est-ce que tes amis ne se parlaient plus?
+s	_course:s2.pq	Pourquoi est-ce que tu étais fatigué hier?
+s	_course:s2.pq	Pourquoi est-ce que vous étiez en retard, tous les deux?
+s	_course:s2.pq	Quand j'ai appelé, elle était déjà partie.
+s	_course:s2.pq	Quand je suis arrivé, il était déjà parti.
+s	_course:s2.pq	Quand je suis arrivé, tout le monde était déjà parti et ils avaient mangé tout le gâteau.
+s	_course:s2.pq	Quand je suis arrivée, le train était déjà parti.
+s	_course:s2.pq	Quand nous sommes arrivés, le train était parti.
+s	_course:s2.pq	Toute la nuit, la neige était tombée.
+s	_course:s2.pq	Tu avais déjà été à Paris?
+s	_course:s2.pq	Tu avais peur parce que tu n'avais jamais pris l'avion.
+s	_course:s2.pq	Tu avais peur. Tu n'as jamais pris l'avion.
+s	_course:s2.pq	Tu t'étais trompé d'adresse.
+s	_course:s2.pq	Tu t'étais trompée d'adresse.
+s	_course:s2.pq	Tu étais déjà allé à Paris?
+s	_course:s2.pq	Tu étais déjà allée à Paris?
+s	_course:s2.pq	Tu étais déjà né quand ils ont acheté la maison?
+s	_course:s2.pq	Tu étais déjà venu à Paris?
+s	_course:s2.pq	Tu étais déjà venue à Paris?
+s	_course:s2.pq	Vous avez sonné parce que vous aviez oublié vos clés.
+s	_course:s2.pq	Vous aviez bien préparé le voyage.
+s	_course:s2.pq	Vous aviez soif parce que vous aviez marché longtemps.
+s	_course:s2.pq	Vous aviez soif. Vous avez marché longtemps.
+s	_course:s2.pq	Vous m'avez rendu le livre que je vous avais prêté.
+s	_course:s2.pq	vous vous étiez levé
+s	_course:s2.pq	vous vous étiez levée
+w	_course:s2.pq	nous étions levées
+w	_course:s2.pq	nous étions levés
+w	_course:s2.pq	vous étiez allé
+w	_course:s2.pq	vous étiez allée
+w	_course:s2.pq	vous étiez arrivé
+w	_course:s2.pq	vous étiez arrivée
+w	_course:s2.pq	vous étiez levé
+w	_course:s2.pq	vous étiez levée
+w	_course:s2.pq	vous étiez levées
+w	_course:s2.pq	vous étiez levés
+w	_course:s2.pq	vous étiez parti
+w	_course:s2.pq	vous étiez partie
+w	_course:s2.pq	vous étiez sorti
+w	_course:s2.pq	vous étiez sortie
+w	_course:s2.pq	vous étiez venu
+w	_course:s2.pq	vous étiez venue
+s	_course:s2.pv	Autrefois, cette rue était éclairée par des lampes à gaz.
+s	_course:s2.pv	Avant, les journaux étaient imprimés la nuit.
+s	_course:s2.pv	Ce roman a été écrit par un Mexicain.
+s	_course:s2.pv	Ce roman a été écrit par une femme.
+s	_course:s2.pv	Ce tableau a été peint par Picasso.
+s	_course:s2.pv	Ces chaussures sont fabriquées au Portugal.
+s	_course:s2.pv	Ces fromages sont fabriqués en Normandie.
+s	_course:s2.pv	Cette chanteuse est aimée de tout le monde.
+s	_course:s2.pv	Cette chanteuse est aimée par tout le monde.
+s	_course:s2.pv	Cette lettre a été écrite il y a cent ans.
+s	_course:s2.pv	Cette maison a été dessinée par un architecte mexicain.
+s	_course:s2.pv	Cette église a été construite en 1850.
+s	_course:s2.pv	Cette église a été construite en dix-huit cent cinquante.
+s	_course:s2.pv	Cette église a été construite en mille huit cent cinquante.
+s	_course:s2.pv	Demain, le nouveau pont sera ouvert au public.
+s	_course:s2.pv	Demain, les gagnants seront invités par le président.
+s	_course:s2.pv	Des étudiants organiseront la fête.
+s	_course:s2.pv	En Belgique, plusieurs langues sont parlées.
+s	_course:s2.pv	Hier, deux voitures ont été volées dans le quartier.
+s	_course:s2.pv	Hier, la gare a été fermée pendant deux heures.
+s	_course:s2.pv	Hier, le match a été annulé à cause de la pluie.
+s	_course:s2.pv	Hier, une nouvelle planète a été découverte par une équipe française.
+s	_course:s2.pv	J'adore ce tableau: il a été peint par Frida Kahlo en 1939.
+s	_course:s2.pv	Je me suis fait voler mon portable.
+s	_course:s2.pv	Je me suis fait voler mon téléphone.
+s	_course:s2.pv	L'accident a été vu par deux personnes.
+s	_course:s2.pv	L'école était fermée à cinq heures et les salles étaient nettoyées par deux dames.
+s	_course:s2.pv	La cathédrale de Mexico a été construite par les Espagnols. Elle a été terminée au dix-neuvième siècle.
+s	_course:s2.pv	La fête sera organisée par des étudiants.
+s	_course:s2.pv	La maison a été construite en 1920.
+s	_course:s2.pv	La nouvelle école sera ouverte en septembre.
+s	_course:s2.pv	La police a retrouvé les tableaux.
+s	_course:s2.pv	La tour a été construite en 1889.
+s	_course:s2.pv	La viande est coupée en petits morceaux. Le plat est servi avec du riz.
+s	_course:s2.pv	La vieille ville est visitée par les touristes.
+s	_course:s2.pv	La ville était protégée la nuit.
+s	_course:s2.pv	Le facteur a été mordu par un chien.
+s	_course:s2.pv	Le festival est ouvert par le maire.
+s	_course:s2.pv	Le jardin est entouré d'arbres.
+s	_course:s2.pv	Le maire ouvre le festival.
+s	_course:s2.pv	Le musée sera fermé demain pour travaux.
+s	_course:s2.pv	Le musée sera ouvert en mai.
+s	_course:s2.pv	Le petit-déjeuner est servi de sept heures à dix heures.
+s	_course:s2.pv	Le repas a été préparé par mon père.
+s	_course:s2.pv	Le roman a été écrit par un Mexicain.
+s	_course:s2.pv	Le village est entouré de montagnes et les toits sont couverts de neige.
+s	_course:s2.pv	Le vol pour Mexico a été annulé hier.
+s	_course:s2.pv	Le voleur a été arrêté hier soir.
+s	_course:s2.pv	Les chambres sont nettoyées tous les matins.
+s	_course:s2.pv	Les colis seront livrés demain matin.
+s	_course:s2.pv	Les enfants ont été soignés par une infirmière.
+s	_course:s2.pv	Les lettres sont écrites à la main.
+s	_course:s2.pv	Les montagnes sont couvertes de neige.
+s	_course:s2.pv	Les tableaux ont été retrouvés par la police.
+s	_course:s2.pv	Mes parents ont été invités au mariage.
+s	_course:s2.pv	Mon portable a été volé.
+s	_course:s2.pv	Mon téléphone a été fabriqué en Chine et mes chaussures sont fabriquées au Mexique.
+s	_course:s2.pv	Mon téléphone a été volé.
+s	_course:s2.pv	Mon téléphone portable a été volé.
+s	_course:s2.pv	Mon vélo a été volé.
+s	_course:s2.pv	Nous avons été invitées par les voisins.
+s	_course:s2.pv	Nous avons été invités par les voisins.
+s	_course:s2.pv	On a invité mes parents au mariage.
+s	_course:s2.pv	On a été invité par les voisins.
+s	_course:s2.pv	On a été invitées par les voisins.
+s	_course:s2.pv	On a été invités par les voisins.
+s	_course:s2.pv	On fabrique ces chaussures au Portugal.
+s	_course:s2.pv	On m'a volé mon portable.
+s	_course:s2.pv	On m'a volé mon portefeuille dans le métro!
+s	_course:s2.pv	On m'a volé mon téléphone portable.
+s	_course:s2.pv	On m'a volé mon téléphone.
+s	_course:s2.pv	On protégeait la ville la nuit.
+s	_course:s2.pv	Oui, on m'a volé mon sac dans le métro. Heureusement, il a été retrouvé.
+s	_course:s2.pv	Tous les jours, ces rues sont nettoyées par la ville.
+s	_course:s2.pv	Tous les jours, mille pizzas sont livrées à Lyon.
+s	_course:s2.pv	Tous les plats ont été préparés par ma grand-mère.
+s	_course:s2.pv	Tout le monde aime cette chanteuse.
+s	_course:s2.pv	Trois personnes ont été blessées dans un accident. La route sera fermée jusqu'à demain.
+s	_course:s2.pv	Un architecte mexicain a dessiné cette maison.
+s	_course:s2.pv	Un chien a mordu le facteur.
+s	_course:s2.pv	À cette époque, la porte était fermée à minuit.
 s	_course:s2.quand	Appelle-moi dès que tu seras chez toi.
 s	_course:s2.quand	Appelle-moi si tu arrives en retard.
 s	_course:s2.quand	Appelle-moi si tu arrives tard.
@@ -7767,6 +9511,137 @@ s	_course:s2.rel	Voilà l'hôtel. Ils ont dormi dans cet hôtel.
 s	_course:s2.rel	Voilà le parc où je cours le matin.
 s	_course:s2.rel	Voilà le vélo que mon père m'a offert.
 s	_course:s2.rel	Voilà le vélo. Mon père me l'a offert.
+s	_course:s2.relief	Allez-y sans moi! Moi, je préfère rester à la maison avec un bon livre.
+s	_course:s2.relief	C'est Marie que je cherche.
+s	_course:s2.relief	C'est avec Léa que je veux parler.
+s	_course:s2.relief	C'est avec toi que je veux parler.
+s	_course:s2.relief	C'est avec vous que je veux parler.
+s	_course:s2.relief	C'est ce modèle que je cherche, mais c'est en noir que je le voudrais.
+s	_course:s2.relief	C'est ce pull que je veux essayer.
+s	_course:s2.relief	C'est demain que je pars.
+s	_course:s2.relief	C'est en 2019 que nous nous sommes mariés.
+s	_course:s2.relief	C'est ici que j'habite.
+s	_course:s2.relief	C'est ici que je travaille.
+s	_course:s2.relief	C'est la robe bleue qu'elle préfère.
+s	_course:s2.relief	C'est le samedi qu'il fait le ménage.
+s	_course:s2.relief	C'est là que je travaille.
+s	_course:s2.relief	C'est ma mère qui m'a appris à cuisiner.
+s	_course:s2.relief	C'est ma mère qui m'a appris à lire et c'est mon oncle qui m'a appris à conduire.
+s	_course:s2.relief	C'est moi qui ai cassé le vase.
+s	_course:s2.relief	C'est moi qui ai gagné.
+s	_course:s2.relief	C'est moi qui ai la voiture aujourd'hui.
+s	_course:s2.relief	C'est moi qui ai mangé le gâteau.
+s	_course:s2.relief	C'est moi qui ai payé l'addition.
+s	_course:s2.relief	C'est moi qui fais les courses et c'est mon mari qui cuisine.
+s	_course:s2.relief	C'est moi qui l'ai mangé.
+s	_course:s2.relief	C'est moi qui paie!
+s	_course:s2.relief	C'est moi qui paye!
+s	_course:s2.relief	C'est moi.
+s	_course:s2.relief	C'est mon grand-père qui a construit cette maison.
+s	_course:s2.relief	C'est nous qui avons fait le gâteau.
+s	_course:s2.relief	C'est nous qui faisons la cuisine.
+s	_course:s2.relief	C'est nous qui la faisons.
+s	_course:s2.relief	C'est nous qui sommes les premiers.
+s	_course:s2.relief	C'est nous, les enfants, qui faisons la cuisine.
+s	_course:s2.relief	C'est nous, les enfants, qui la faisons.
+s	_course:s2.relief	C'est nous, les enfants.
+s	_course:s2.relief	C'est toi que je cherche.
+s	_course:s2.relief	C'est toi qui as choisi ce film?
+s	_course:s2.relief	C'est toi qui as les billets.
+s	_course:s2.relief	C'est toi qui as les tickets.
+s	_course:s2.relief	C'est toi qui es en retard.
+s	_course:s2.relief	C'est toi qui fais toujours la vaisselle.
+s	_course:s2.relief	C'est vous qui avez la clé?
+s	_course:s2.relief	C'est à Marseille que nous nous sommes rencontrés.
+s	_course:s2.relief	C'est à Oaxaca qu'on s'est connu.
+s	_course:s2.relief	C'est à Oaxaca qu'on s'est connus.
+s	_course:s2.relief	C'est à Oaxaca que nous nous sommes connus.
+s	_course:s2.relief	C'est à l'université que j'ai connu Pablo. C'est en 2015 que nous sommes devenus amis.
+s	_course:s2.relief	C'est à la gare que je l'ai rencontrée.
+s	_course:s2.relief	C'est à toi que je parle.
+s	_course:s2.relief	C'est à toi que je veux parler.
+s	_course:s2.relief	C'est à ton frère que je parle.
+s	_course:s2.relief	C'est à vous que je veux parler.
+s	_course:s2.relief	Ce cadeau est pour Emma?
+s	_course:s2.relief	Ce cadeau est pour toi.
+s	_course:s2.relief	Ce n'est pas moi qui ai cassé la lampe! Moi, j'étais dans le jardin.
+s	_course:s2.relief	Elle est plus grande que moi.
+s	_course:s2.relief	Elle est très calme, mais lui, il crie tout le temps.
+s	_course:s2.relief	Elle préfère la robe bleue.
+s	_course:s2.relief	Elle rentre chez elle.
+s	_course:s2.relief	Elle, elle adore danser; son frère, non.
+s	_course:s2.relief	Et toi, qu'en penses-tu?
+s	_course:s2.relief	Et toi, qu'est-ce que tu en penses?
+s	_course:s2.relief	Et toi, qu'est-ce que tu penses?
+s	_course:s2.relief	Et toi, que penses-tu?
+s	_course:s2.relief	Et toi, tu en penses quoi?
+s	_course:s2.relief	Et toi, tu penses quoi?
+s	_course:s2.relief	Il fait le ménage le samedi.
+s	_course:s2.relief	Il ne comprend rien, lui.
+s	_course:s2.relief	J'ai payé l'addition.
+s	_course:s2.relief	Je cherche Marie.
+s	_course:s2.relief	Je déteste ça, moi.
+s	_course:s2.relief	Je n'aime pas le poisson, moi.
+s	_course:s2.relief	Je ne bois pas de café, mais lui, oui.
+s	_course:s2.relief	Je ne bois pas de café, mais lui, si.
+s	_course:s2.relief	Je ne pars pas sans eux.
+s	_course:s2.relief	Je ne peux pas vivre sans eux.
+s	_course:s2.relief	Je parle à ton frère.
+s	_course:s2.relief	Je reste, mais il part, lui.
+s	_course:s2.relief	Je reste, mais lui, il part.
+s	_course:s2.relief	Je vais au cinéma avec eux.
+s	_course:s2.relief	Je vais chez mes parents. Je passe toujours Noël avec eux.
+s	_course:s2.relief	Lui, il ne comprend rien.
+s	_course:s2.relief	Lui, oui, mais moi, non.
+s	_course:s2.relief	Lui, oui, mais pas moi.
+s	_course:s2.relief	Moi, je déteste le sport.
+s	_course:s2.relief	Moi, je déteste ça.
+s	_course:s2.relief	Moi, je me lève tôt et je suis calme. Ma sœur, elle, elle dort jusqu'à midi et elle parle tout le temps.
+s	_course:s2.relief	Moi, je n'aime pas le poisson.
+s	_course:s2.relief	Moi, je ne bois pas de café, mais lui, il en boit.
+s	_course:s2.relief	Moi, je ne bois pas de café, mais lui, oui.
+s	_course:s2.relief	Moi, je ne bois pas de café, mais lui, si.
+s	_course:s2.relief	Moi, je ne prends pas de café, mais lui, il en prend.
+s	_course:s2.relief	Moi, je ne prends pas de café, mais lui, oui.
+s	_course:s2.relief	Moi, je ne prends pas de café, mais lui, si.
+s	_course:s2.relief	Moi, je paie!
+s	_course:s2.relief	Moi, je préfère rester ici.
+s	_course:s2.relief	Moi, je reste, mais lui, il part.
+s	_course:s2.relief	Mon grand-père a construit cette maison.
+s	_course:s2.relief	Mon mari cuisine très bien, mais moi, je brûle tout.
+s	_course:s2.relief	Mon mari est végétarien, mais moi, je ne le suis pas.
+s	_course:s2.relief	Mon mari est végétarien, mais moi, non.
+s	_course:s2.relief	Mon mari est végétarien, mais pas moi.
+s	_course:s2.relief	Mon mari, oui, mais moi, je ne suis pas végétarien.
+s	_course:s2.relief	Mon mari, oui, mais moi, je ne suis pas végétarienne.
+s	_course:s2.relief	Mon mari, oui, mais moi, non.
+s	_course:s2.relief	Mon mari, oui, mais pas moi.
+s	_course:s2.relief	Mon mari, oui, moi, non.
+s	_course:s2.relief	Non, c'est Léa que je cherche.
+s	_course:s2.relief	Nos voisins sont adorables: nous dînons souvent chez eux.
+s	_course:s2.relief	Nous nous sommes rencontrés à Marseille.
+s	_course:s2.relief	Nous sommes les premiers.
+s	_course:s2.relief	Oui, c'est pour elle.
+s	_course:s2.relief	Oui, ce cadeau est pour elle.
+s	_course:s2.relief	Oui, il est pour elle.
+s	_course:s2.relief	Oui, j'habite avec eux.
+s	_course:s2.relief	Oui, j'habite avec mes parents.
+s	_course:s2.relief	Où est-ce que vous vous êtes connus?
+s	_course:s2.relief	Qui a mangé le gâteau?
+s	_course:s2.relief	Qui fait la cuisine chez toi?
+s	_course:s2.relief	Tes cousins? Je ne pars plus en vacances avec eux.
+s	_course:s2.relief	Toi, tu as de la chance !
+s	_course:s2.relief	Toi, tu travailles trop.
+s	_course:s2.relief	Ton frère aime le sport. Et toi?
+s	_course:s2.relief	Tu as raison.
+s	_course:s2.relief	Tu cherches Paul?
+s	_course:s2.relief	Tu connais Paul? Je travaille avec lui.
+s	_course:s2.relief	Tu habites avec tes parents?
+s	_course:s2.relief	Tu travailles trop, toi.
+s	_course:s2.relief	Tu viens avec nous ou avec eux ?
+s	_course:s2.relief	Viens avec nous.
+s	_course:s2.relief	Vous partez sans nous? Attendez! D'accord, on ne part pas sans vous.
+s	_course:s2.relief	Vous êtes tous végétariens, chez vous?
 s	_course:s2.relprep	C'est celui dont je t'ai parlé hier.
 s	_course:s2.relprep	C'est exactement la voiture dont je rêve.
 s	_course:s2.relprep	C'est l'acteur dont tout le monde parle.
@@ -8712,11 +10587,41 @@ s	_sheet:cxf.cmp2	La plus belle plage du pays.
 s	_sheet:cxf.cmp2	Le café est meilleur ici.
 s	_sheet:cxf.cmp2	Tu vas mieux aujourd'hui?
 s	_sheet:cxf.cmp2	un meilleur prix
+s	_sheet:cxf.cnd1	Si elle réussit son examen, elle sera contente.
+s	_sheet:cxf.cnd1	Si j'avais le temps, je lirais plus.
+s	_sheet:cxf.cnd1	Si j'avais une voiture, je te conduirais à la gare.
+s	_sheet:cxf.cnd1	Si on avait un jardin, on aurait un chien.
+s	_sheet:cxf.cnd1	Si tu dormais plus, tu serais moins fatigué.
+s	_sheet:cxf.cnd2	Et si on allait à la plage?
+s	_sheet:cxf.cnd2	Et si on faisait des crêpes ce soir?
+s	_sheet:cxf.cnd2	Il me parle comme si j'étais un enfant.
+s	_sheet:cxf.cnd2	J'espère qu'il viendra demain.
+s	_sheet:cxf.cnd2	On part à huit heures, sauf si tu es fatiguée.
+s	_sheet:cxf.cnd2	Si seulement je pouvais!
+s	_sheet:cxf.cnd2	Si seulement je savais chanter!
+s	_sheet:cxf.cnd2	Si seulement tu habitais ici!
+s	_sheet:cxf.cnd2	Tu manges comme si tu avais très faim.
 s	_sheet:cxf.cnj1	C'est petit mais très joli.
 s	_sheet:cxf.cnj1	S'il pleut, je prends le métro.
 s	_sheet:cxf.cnj2	Je prends le bus parce qu'il pleut.
 s	_sheet:cxf.cnj2	Je suis sûre qu'ils viennent.
 s	_sheet:cxf.cnj2	Pourquoi tu dors? Parce que je suis fatigué.
+s	_sheet:cxf.cnx1	Comme je n'ai pas de voiture, je prends le train.
+s	_sheet:cxf.cnx1	D'abord, il faut lire le texte.
+s	_sheet:cxf.cnx1	D'abord, on mange. Ensuite, on fait la vaisselle.
+s	_sheet:cxf.cnx1	J'ai trouvé ce travail grâce à un ami.
+s	_sheet:cxf.cnx1	Je reste car il pleut.
+s	_sheet:cxf.cnx1	L'hôtel est sale. De plus, il est bruyant.
+s	_sheet:cxf.cnx1	On ne dort pas à cause du bruit.
+s	_sheet:cxf.cnx1	Puisque tu connais la ville, sois notre guide!
+s	_sheet:cxf.cnx1	grâce à toi
+s	_sheet:cxf.cnx2	Il a étudié. Pourtant, il a raté l'examen.
+s	_sheet:cxf.cnx2	Il est malade, donc il reste au lit.
+s	_sheet:cxf.cnx2	Il fait froid. Pourtant, elle sort sans manteau.
+s	_sheet:cxf.cnx2	J'ai raté le bus, donc je suis arrivé en retard.
+s	_sheet:cxf.cnx2	Je trouve que ce film est trop long.
+s	_sheet:cxf.cnx2	Le poisson est excellent. Par contre, le dessert est mauvais.
+s	_sheet:cxf.cnx2	Léa adore la mer, alors que Tom préfère la montagne.
 s	_sheet:cxf.cod1	Je l'attends.
 s	_sheet:cxf.cod1	Je la cherche.
 s	_sheet:cxf.cod1	Je le prends.
@@ -8774,9 +10679,24 @@ s	_sheet:cxf.dsc2	avait mangé
 s	_sheet:cxf.dsc2	m'appellerait
 s	_sheet:cxf.dsc2	était allé à Nice
 s	_sheet:cxf.dsc2	était fatiguée
+s	_sheet:cxf.fai1	Cette histoire fait rire les enfants.
+s	_sheet:cxf.fai1	J'ai fait peindre la cuisine.
+s	_sheet:cxf.fai1	Je laisse le chat dormir sur le lit.
+s	_sheet:cxf.fai1	Je me suis fait faire une robe.
+s	_sheet:cxf.fai1	La voiture? Je la fais réparer demain.
+s	_sheet:cxf.fai1	Laisse-moi voir.
+s	_sheet:cxf.fai1	Mon frère est drôle: il me fait rire.
 s	_sheet:cxf.gnr1	Le fromage est bon.
 s	_sheet:cxf.gnr1	Le gâteau est petit.
 s	_sheet:cxf.gnr2	La dent est blanche.
+s	_sheet:cxf.idf1	Il y a d'autres questions?
+s	_sheet:cxf.idf1	Il y a quelqu'un à la porte.
+s	_sheet:cxf.idf1	J'ai perdu mes lunettes quelque part.
+s	_sheet:cxf.idf1	Je n'ai rien de prévu ce soir.
+s	_sheet:cxf.idf1	Je veux quelque chose de sucré.
+s	_sheet:cxf.idf1	N'importe qui peut apprendre.
+s	_sheet:cxf.idf1	Tu peux m'appeler n'importe quand, même la nuit.
+s	_sheet:cxf.idf1	autre chose
 s	_sheet:cxf.ifv1	Il a oublié de payer.
 s	_sheet:cxf.ifv1	J'ai décidé de ne pas sortir.
 s	_sheet:cxf.ifv1	J'essaie de le faire.
@@ -8808,6 +10728,12 @@ s	_sheet:cxf.mdl1	On doit travailler.
 s	_sheet:cxf.mdl2	Il ne faut pas attendre.
 s	_sheet:cxf.mdl2	Je ne veux pas la voir.
 s	_sheet:cxf.mdl2	Tu veux me parler?
+s	_sheet:cxf.mpf1	Avant, il fallait faire la queue.
+s	_sheet:cxf.mpf1	Hier, j'ai dû aller chez le dentiste.
+s	_sheet:cxf.mpf1	Il a fallu attendre deux heures.
+s	_sheet:cxf.mpf1	Je devais t'appeler, mais j'ai oublié.
+s	_sheet:cxf.mpf1	Je n'ai pas pu dormir cette nuit.
+s	_sheet:cxf.mpf1	Vous auriez dû réserver!
 s	_sheet:cxf.nbr1	deux euros cinquante
 s	_sheet:cxf.nbr1	quatre-vingt-trois
 s	_sheet:cxf.nbr1	quatre-vingt-un
@@ -8818,12 +10744,22 @@ s	_sheet:cxf.neg1	Il ne boit pas d'eau.
 s	_sheet:cxf.neg1	Il y a de l'eau? Non, il n'y a pas d'eau.
 s	_sheet:cxf.neg1	Je n'ai pas de vélo.
 s	_sheet:cxf.neg1	Je n'aime pas le thé.
+s	_sheet:cxf.ngn1	Il n'a ni voiture ni vélo.
+s	_sheet:cxf.ngn1	Je n'ai aucune envie de sortir.
+s	_sheet:cxf.ngn1	Je ne trouve mes lunettes nulle part.
+s	_sheet:cxf.ngn1	Le frigo est vide: il n'y a plus rien.
 s	_sheet:cxf.ngt1	Elle ne fume plus.
 s	_sheet:cxf.ngt1	Elle ne mange que des légumes.
 s	_sheet:cxf.ngt1	Il ne dort pas encore.
 s	_sheet:cxf.ngt1	Il ne sort jamais.
 s	_sheet:cxf.ngt1	Je n'ai qu'un frère.
 s	_sheet:cxf.ngt1	On ne voit personne.
+s	_sheet:cxf.onn1	Au Mexique, on mange beaucoup de maïs.
+s	_sheet:cxf.onn1	Ce vin se boit frais.
+s	_sheet:cxf.onn1	Elle s'est fait voler sa voiture.
+s	_sheet:cxf.onn1	On m'a volé mon sac.
+s	_sheet:cxf.onn1	On t'a appelé.
+s	_sheet:cxf.onn1	Ça ne se dit pas!
 s	_sheet:cxf.ord1	C'est un bon restaurant français.
 s	_sheet:cxf.ord1	Elle parle bien anglais.
 s	_sheet:cxf.ord1	Il parle bien français.
@@ -8833,6 +10769,9 @@ s	_sheet:cxf.ord1	On mange une pizza à la maison.
 s	_sheet:cxf.ord1	Samedi, je travaille.
 s	_sheet:cxf.ord2	J'ai déjà mangé.
 s	_sheet:cxf.ord2	On a mangé ici.
+s	_sheet:cxf.orl1	Il fait froid, hein?
+s	_sheet:cxf.orl1	Il pleuvait, du coup on est restés à la maison.
+s	_sheet:cxf.orl1	T'as soif?
 s	_sheet:cxf.pci1	Enfant, je jouais au foot tous les jours.
 s	_sheet:cxf.pci1	Hier, j'ai acheté un livre.
 s	_sheet:cxf.pci1	J'ai pris un taxi.
@@ -8885,7 +10824,6 @@ s	_sheet:cxf.qel1	Avec quoi?
 s	_sheet:cxf.qel1	De quoi tu parles? De mon travail.
 s	_sheet:cxf.qel1	Qu'est-ce que tu vois ?
 s	_sheet:cxf.qel1	Qu'est-ce qui se passe ?
-s	_sheet:cxf.qel1	Que faites-vous?
 s	_sheet:cxf.qel1	Qui tu vois ?
 s	_sheet:cxf.qel1	Qui vient ?
 s	_sheet:cxf.qel1	Tu manges quoi? Une pizza.
@@ -8934,6 +10872,12 @@ s	_sheet:cxf.rfl2	Je dois me reposer.
 s	_sheet:cxf.rfl2	Je me souviens de toi.
 s	_sheet:cxf.rfl2	Je me suis trompé.
 s	_sheet:cxf.rfl2	On se promène au parc.
+s	_sheet:cxf.rlf1	C'est moi qui ai les clés.
+s	_sheet:cxf.rlf1	C'est nous qui avons gagné!
+s	_sheet:cxf.rlf1	Je vais avec lui.
+s	_sheet:cxf.rlf1	Mes parents? J'habite encore chez eux.
+s	_sheet:cxf.rlf1	Moi, je travaille et lui, il s'amuse.
+s	_sheet:cxf.rlf1	Toi, tu as toujours une bonne excuse!
 s	_sheet:cxf.rlp1	C'est le livre dont j'ai besoin.
 s	_sheet:cxf.rlp1	Prends tout ce que tu veux.
 s	_sheet:cxf.rlp1	ce que tu dis

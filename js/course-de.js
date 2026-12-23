@@ -777,7 +777,8 @@ function cxCheck(item, typed, sec) {
     }
   }
   // (French: «je parle pas» — the ne dropped as French speakers do: right at A1, with a note that writing keeps it)
-  if (CX_FR) for (const a of answers) if (CXF.spokenNe(a, t)) return { ok: true, soft: ["spoken"], right: a };
+  // (`ne: true` — the ne is what the item asks for: s2.oral's written French — it is a miss there)
+  if (CX_FR && !item.ne) for (const a of answers) if (CXF.spokenNe(a, t)) return { ok: true, soft: ["spoken"], right: a };
   let extraUml = null;
   for (const a of answers) {
     if (cxSame(a) === cxSame(t)) {

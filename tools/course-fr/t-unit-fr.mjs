@@ -707,6 +707,153 @@ globalThis.__today = "2026-12-14";
   }
 }
 
+// ── Session 9 · Stage 2B: right answers in their other natural forms, and close ones that stay wrong ──
+{
+  const say = (set, q, typed) => { const st = C.CX.sets[set], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q); return it ? C.cxCheck(it, typed, C.cxSection(st.sec)) : { ok: null }; };
+  for (const [set, q, typed] of [
+    ["f9.46", "Cuando llegué, el tren ya había salido.", "Quand je suis arrivé, le train était déjà parti"],
+    ["f9.46", "Cuando llegué, el tren ya había salido.", "Le train était déjà parti quand je suis arrivée."],
+    ["f9.46", "Nunca había visto el mar. (yo)", "J'avais jamais vu la mer"],
+    ["f9.46", "Estaba contenta porque había encontrado trabajo. (ella)", "Elle était contente parce qu'elle avait trouvé un emploi."],
+    ["f9.46", "Estaba contenta porque había encontrado trabajo. (ella)", "Elle était heureuse parce qu'elle avait trouvé du travail"],
+    ["f9.46", "Ese día me había levantado temprano.", "Je m'étais levée tôt ce jour-là."],
+    ["f9.46", "¿Ya habías ido a París? (tú)", "Est-ce que tu étais déjà allé à Paris ?"],
+    ["f9.46", "¿Ya habías ido a París? (tú)", "Étais-tu déjà allé à Paris ?"],
+    ["f9.46", "Todavía no habíamos terminado.", "On avait pas encore fini."],
+    ["f9.46", "Habíamos comido antes de salir.", "On avait mangé avant de sortir."],
+    ["f16.6", "Si tuviera tiempo, iría contigo.", "J'irais avec toi si j'avais le temps."],
+    ["f16.6", "Si tuviera tiempo, iría contigo.", "Si j'avais du temps, je t'accompagnerais."],
+    ["f16.6", "Si quieres, te ayudo.", "Je t'aide si tu veux"],
+    ["f16.6", "¿Qué harías si fueras presidente? (tú)", "Tu ferais quoi si tu étais président ?"],
+    ["f16.6", "¿Qué harías si fueras presidente? (tú)", "Si tu étais président, qu'est-ce que tu ferais ?"],
+    ["f16.6", "Vamos a la playa, a menos que llueva.", "On va à la plage sauf s'il pleut"],
+    ["f16.6", "Vamos a la playa, a menos que llueva.", "Nous allons à la plage, à moins qu'il pleuve."],
+    ["f16.6", "Si lloviera, nos quedaríamos en casa.", "Nous resterions à la maison s'il pleuvait."],
+    ["f16.6", "¡Ojalá viviéramos más cerca!", "Si seulement on vivait plus près !"],
+    ["f16.6", "¿Y si pedimos una pizza?", "Et si on commande une pizza ?"],
+    ["f16.10", "Me habría gustado verte.", "J'aurais aimé te voir."],
+    ["f16.10", "Me habría gustado verte.", "Ça m'aurait plu de te voir."],
+    ["f16.10", "Debiste haberme dicho. (tú)", "Tu aurais dû me dire."],
+    ["f16.10", "Debiste haberme dicho. (tú)", "Tu aurais dû me le dire !"],
+    ["f16.10", "Si hubiéramos tomado el tren, habríamos llegado antes.", "Si on avait pris le train, on serait arrivés plus tôt."],
+    ["f16.10", "Yo no habría dicho eso.", "J'aurais pas dit ça."],
+    ["f16.10", "Si no hubiera llovido, habríamos ido a la playa.", "Nous serions allés à la plage s'il n'avait pas plu."],
+    ["f16.10", "Si no hubiera llovido, habríamos ido a la playa.", "S'il avait pas plu, on serait allés à la plage."],
+    ["f16.10", "Si hubiera podido, habría venido. (yo)", "Je serais venue si j'avais pu"],
+    ["f9.50", "Aprendí francés viendo películas.", "J'ai appris le français en regardant des films"],
+    ["f9.50", "Al llegar a casa, encendí la luz.", "J'ai allumé la lumière en arrivant à la maison."],
+    ["f9.50", "¿Qué estás haciendo?", "Tu fais quoi"],
+    ["f9.50", "¿Qué estás haciendo?", "Que fais-tu ?"],
+    ["f9.50", "¿Qué estás haciendo?", "Qu'est-ce que vous faites ?"],
+    ["f9.50", "Al salir, cierra la puerta. (tú)", "Ferme la porte en partant."],
+    ["f9.50", "Al salir, cierra la puerta. (tú)", "Fermez la porte en sortant."],
+    ["f18.3", "Esta iglesia fue construida en 1850.", "Cette église a été construite en 1850"],
+    ["f18.3", "Me robaron el celular.", "Je me suis fait voler mon téléphone."],
+    ["f18.3", "El museo será abierto en mayo.", "Le musée sera ouvert en mai"],
+    ["f18.3", "Fuimos invitados por los vecinos.", "On a été invités par les voisins"],
+    ["f18.8", "Aquí se come bien.", "On mange bien ici"],
+    ["f18.8", "Eso no se dice.", "Ça se dit pas."],
+    ["f18.8", "¿Cómo se dice «ventana» en francés?", "Comment on dit ventana en français ?"],
+    ["f18.8", "¿Cómo se dice «ventana» en francés?", "Comment se dit « ventana » en français ?"],
+    ["f18.8", "Dicen que es muy difícil.", "On dit que c'est très difficile"],
+    ["f13.11", "Tengo que mandar arreglar mi bicicleta.", "Je dois faire réparer ma bicyclette."],
+    ["f13.11", "Tengo que mandar arreglar mi bicicleta.", "Il faut que je fasse réparer mon vélo"],
+    ["f13.11", "Déjame hablar.", "Laisse-moi parler !"],
+    ["f13.11", "Me corté el pelo ayer. (en el salón)", "Hier, je me suis fait couper les cheveux."],
+    ["f13.11", "¿El coche? Lo mandé lavar.", "La voiture, je l'ai fait laver."],
+    ["f13.11", "No lo dejes salir. (al perro)", "Le laisse pas sortir."],
+    ["f13.11", "Se hizo construir una casa en la playa. (él)", "Il a fait construire une maison à la mer."],
+    ["f9.55", "Tuve que esperar una hora.", "J'ai dû attendre une heure"],
+    ["f9.55", "Hubo que llamar a un médico.", "Il a fallu appeler un docteur."],
+    ["f9.55", "Se debe de haber equivocado. (él)", "Il a dû se tromper"],
+    ["f9.55", "Queríamos salir, pero llovía.", "On voulait sortir mais il pleuvait"],
+    ["f9.55", "No pudieron entrar. (ellos)", "Ils ont pas pu entrer"],
+    ["f11.24", "En mi opinión, es demasiado caro.", "À mon avis c'est trop cher"],
+    ["f11.24", "En mi opinión, es demasiado caro.", "Je trouve que c'est trop cher."],
+    ["f11.24", "Estudió mucho. Sin embargo, reprobó. (él)", "Il a beaucoup étudié. Pourtant, il a raté l'examen"],
+    ["f11.24", "Estudió mucho. Sin embargo, reprobó. (él)", "Il a beaucoup étudié, pourtant il a raté l'examen"],
+    ["f11.24", "Llueve, por lo tanto tomo el camión.", "Il pleut, donc je prends le bus"],
+    ["f11.24", "Gracias a ti, entendí todo.", "J'ai tout compris grâce à toi"],
+    ["f11.24", "Es un buen hotel. Además, está cerca de la playa.", "C'est un bon hôtel. En plus, il est à côté de la plage."],
+    ["f11.24", "A mí me gusta leer; en cambio, mi hermano prefiere el futbol.", "Moi, j'aime lire ; par contre, mon frère préfère le foot."],
+    ["f11.24", "Primero comemos, luego vemos una película.", "D'abord on mange, ensuite on regarde un film."],
+    ["f11.24", "Primero comemos, luego vemos una película.", "On mange d'abord, puis on regarde un film."],
+    ["f11.24", "No dormí por culpa de los vecinos.", "J'ai pas dormi à cause des voisins"],
+    ["f17.11", "(a un amigo) No entiendo.", "Je comprends pas"],
+    ["f17.11", "(a un amigo) ¿Tienes hambre?", "T'as faim"],
+    ["f17.11", "(a tu jefe) ¿Tiene usted cinco minutos?", "Est-ce que vous auriez cinq minutes ?"],
+    ["f17.11", "(a tu jefe) No puedo venir mañana.", "Demain, je ne peux pas venir."],
+    ["f17.11", "(a un amigo) Nos vamos, ¿eh?", "On y va, hein ?"],
+    ["f17.11", "(a un amigo) Pues, no sé.", "Bah je sais pas"],
+    ["f17.9", "Je ne sais pas.", "Je sais pas"],
+    ["f17.9", "Nous allons au cinéma.", "On va au ciné."],
+    ["f17.9", "Tu n'es pas fatiguée ?", "T'es pas fatiguée"],
+    ["fx.orl.2", "T'as pas compris.", "Tu n'as pas compris"],
+    ["f17.10", "Tu viens ce soir ? (non / pouvoir)", "Je peux pas"],
+    ["f17.10", "C'est cher ? (non / être)", "C'est pas cher"],
+    ["f17.10", "Tu as entendu quelque chose ? (non / rien)", "J'ai rien entendu"],
+    ["f3.23", "¡Yo pago!", "C'est moi qui paie"],
+    ["f3.23", "Yo no tomo café, pero él sí.", "Je bois pas de café, mais lui oui."],
+    ["f3.23", "Yo no tomo café, pero él sí.", "Moi, je ne bois pas de café, mais lui si."],
+    ["f3.23", "¿Y tú qué piensas? (con énfasis en *tú*)", "Et toi, qu'est-ce que tu penses ?"],
+    ["f3.23", "¿Y tú qué piensas? (con énfasis en *tú*)", "Et toi, tu penses quoi ?"],
+    ["f3.23", "Es contigo con quien quiero hablar.", "C'est avec toi que je veux parler"],
+    ["f3.23", "Ven con nosotros. (tú)", "Viens avec nous !"],
+    ["f5.17", "No como ni carne ni pescado.", "Je mange ni viande ni poisson."],
+    ["f5.17", "No tengo ningún problema.", "J'ai aucun problème."],
+    ["f5.17", "No vamos a ningún lado.", "On va nulle part."],
+    ["f5.17", "Nunca más lo volveré a ver. (a él)", "Je ne le verrai jamais plus."],
+    ["f5.17", "Nunca más lo volveré a ver. (a él)", "Je ne le reverrai jamais."],
+    ["f5.17", "No encuentro mi celular en ningún lado.", "Je trouve mon portable nulle part"],
+    ["f5.17", "Ya no hay nada que hacer.", "Il y a plus rien à faire."],
+    ["f5.17", "Ni Ana ni Luis quieren venir.", "Ni Ana, ni Luis ne veulent venir."],
+    ["f2.37", "Quiero comer algo bueno.", "J'aimerais manger quelque chose de bon."],
+    ["f2.37", "¿Quieres otro café? (tú)", "Tu veux un autre café"],
+    ["f2.37", "No hay nada nuevo.", "Il n'y a rien de nouveau"],
+    ["f2.37", "Podemos comer donde sea.", "Nous pouvons manger n'importe où"],
+    ["f2.37", "Hablemos de otra cosa.", "On parle d'autre chose ?"],
+    ["f2.37", "Hablemos de otra cosa.", "Changeons de sujet."],
+    ["f2.37", "¡Dices puras tonterías! (tú)", "Tu dis n'importe quoi"],
+    ["f2.37", "La conozco de algún lado. (a ella)", "Je l'ai déjà vue quelque part"],
+  ]) { const x = say(set, q, typed); ok(x.ok === true, `${set}: «${typed}» is right`, J(x)); }
+  for (const [set, q, typed] of [
+    ["f11.24", "Como estoy enfermo, me quedo en casa.", "Je reste chez moi comme je suis malade."],
+    ["f11.24", "No dormí por culpa de los vecinos.", "J'ai mal dormi à cause des voisins."],
+    ["f17.11", "(a un amigo) ¿Tienes hambre?", "Tu as faim ?"],
+    ["f17.11", "(a tu jefe) No puedo venir mañana.", "Je peux pas venir demain."],
+    ["f17.11", "(a un amigo) Pues, no sé.", "Ben, je ne sais pas."],
+    ["f17.9", "Nous ne mangeons jamais ici.", "On ne mange jamais ici."],
+    ["fx.orl.2", "T'as pas compris.", "T'as pas compris."],
+    ["fx.orl.2", "T'as pas compris.", "Tu as pas compris."],
+    ["fx.orl.2", "Y a plus de lait.", "Y a plus de lait"],
+    ["fx.orl.2", "Y a plus de lait.", "Il y a plus de lait"],
+    ["f17.10", "Tu viens ce soir ? (non / pouvoir)", "Non, je ne peux pas."],
+    ["f3.23", "¡Yo pago!", "Je paie !"],
+    ["f3.23", "Aquí es donde trabajo.", "C'est ici où je travaille."],
+    ["f5.17", "Se fue sin despedirse de nadie. (ella)", "Elle est partie sans dire au revoir."],
+  ]) { const x = say(set, q, typed); ok(x.ok === false, `${set}: «${typed}» is not`, J(x)); }
+  // `ne: true` (s2.oral): where the ne is what's asked, leaving it out is a miss, told so — everywhere else it stays right with its note
+  let x = say("fx.orl.2", "C'est pas vrai.", "C'est pas vrai.");
+  ok(x.ok === false && /\*\*ne\*\*/.test(x.msg || ""), "spoken → written: «c'est pas vrai» asks for its ne back", J(x));
+  x = say("f5.17", "No vamos a ningún lado.", "On va nulle part.");
+  ok(x.ok === true && x.soft.includes("spoken"), "«on va nulle part»: right, with the note that writing keeps the ne", J(x));
+  const flagged = Object.values(C.CX.sets).flatMap(s => (s.items || []).filter(it => it.ne).map(it => [s, it]));
+  ok(flagged.length >= 8 && flagged.every(([s, it]) => s.sec === "s2.oral" && C.cxAnswers(it).every(a => /\bne\b|\bn'/i.test(a))), "the ne flag: only in s2.oral, only where every answer has its ne", flagged.length);
+  // a message speaks about the slip that was made
+  x = say("f16.10", "Si hubiera podido, habría venido. (yo)", "Si j'avai pu, je serais venu.");
+  ok(x.ok === false && !/participio concuerda/.test(x.msg || ""), "«j'avai» is no agreement of the participle", J(x));
+  // the lessons are built, production at the end; each rule is produced at least twice
+  for (const id of ["s2.pq", "s2.cond", "s2.cp", "s2.ge", "s2.pv", "s2.on", "s2.faire", "s2.modpf", "s2.connect", "s2.oral", "s2.relief", "s2.neg3", "s2.indef"]) {
+    const sets = Object.values(C.CX.sets).filter(s => s.sec === id), sec = C.cxSection(id);
+    ok(sets.length >= 7 && sets.filter(s => s.end).length >= 2, `${id}: ${sets.length} sets, production at the end`);
+    const made = sets.filter(s => ["answer", "compose", "translate"].includes(s.t)).flatMap(s => s.items);
+    const thin = (sec.rules || []).filter(r => made.filter(it => it.r.includes(r)).length < 2);
+    ok(!thin.length, `${id}: every rule is produced at least twice`, thin.join(" "));
+  }
+  const rc = C.cxSection("s2.recap");
+  ok(rc && rc.built && rc.checkpoint && rc.checkpoint.n === 20 && rc.checkpoint.pass === 0.8, "s2.recap: the checkpoint, 20 questions, 80 %", J(rc && rc.checkpoint));
+}
+
 // ── no asterisk reaches the screen ──
 // Names (lessons, sheets, sets, rules) are shown as they are: no markup in
 // them. Everything else goes through the app's own gsMd: nothing left over.

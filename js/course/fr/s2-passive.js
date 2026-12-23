@@ -1,0 +1,245 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 2 · Voz pasiva · on, se + verbo, se faire + infinitivo ──
+// s2.pv: a verb lesson, drills only (its sheets: the verb track's pv1–pv3).
+// Spanish has the same passive (ser + participio) but hardly uses it; the work
+// is the agreement (elle a été construite) and par / de.
+// s2.on: what French says where Spanish says *se* or nobody: on, ça se + verb,
+// se faire + infinitive.
+// The inventory's 18.1–18.9.
+cxPack({
+  id: "fr-s2-passive",
+  sections: {
+    "s2.pv": {
+      diag: [
+        { t: "swap", from: "^(ete|etees|etee|etes)$", to: "^ete$", rule: "gs:pv2.r1", msg: "**été** nunca cambia; el que concuerda es el otro participio.", hard: true },
+        { t: "swap", from: "^(de|d'|avec|pour|a|des|du|por)$", to: "^par$", rule: "gs:pv3.r1", msg: "Quién lo hizo va con **par**: *peint **par** Picasso*.", hard: true },
+        { t: "swap", from: "^(par|avec|pour)$", to: "^(de|d'|des)$", rule: "gs:pv3.r2", msg: "Con un sentimiento o un estado (*aimé, connu, couvert, entouré*) lo normal es **de**.", hard: true },
+        { t: "swap", from: "^(as|a|ont|ai|avons|avez)$", to: "^(est|sont|suis|es|sommes|etes)$", rule: "gs:pv1.r1", msg: "La pasiva se hace con **être**: **{right}** + participio.", hard: true },
+        { t: "swap", from: "^(est|sont|etait|etaient)$", to: "^(a|ont)$", rule: "gs:pv2.r1", msg: "En passé composé la pasiva es **{right} été** + participio.", hard: true },
+        { t: "missing", tok: "^ete$", rule: "gs:pv2.r1", msg: "Falta **été**: *fue construido* → a **été** construit. Sin *été*, *a construit* es *construyó*." },
+        { t: "swap", from: "^(est|sont|etait|etaient|sera|seront)$", to: "^(est|sont|etait|etaient|sera|seront)$", rule: "", msg: "El tiempo y la persona los lleva **être**: aquí, **{right}**.", hard: true },
+        { t: "grow", add: "^(e|s|es)$", tok: "^(visit|fabriqu|constru|arret|publi|ecri|couver|ferm|servi|nettoy|annul|ouver|livr|imprim|prepar|parl|eclair|dessin|organis|aim|mordu|invit|proteg|retrouv|pein|vendu|vol|soign|decouver|entour|vu|connu|traduit|pris|fai)\\w*$", rule: "gs:pv1.r2", msg: "El participio concuerda con el sujeto: **{right}**." },
+        { t: "swap", from: "^(visit|fabriqu|constru|arret|publi|ecri|couver|ferm|servi|nettoy|annul|ouver|livr|imprim|prepar|parl|eclair|dessin|organis|aim|mordu|invit|proteg|retrouv|pein|vendu|vol|soign|decouver|entour|vu|connu|traduit|pris|fai)\\w*$", to: "^(visit|fabriqu|constru|arret|publi|ecri|couver|ferm|servi|nettoy|annul|ouver|livr|imprim|prepar|parl|eclair|dessin|organis|aim|mordu|invit|proteg|retrouv|pein|vendu|vol|soign|decouver|entour|vu|connu|traduit|pris|fai)\\w*$", rule: "gs:pv1.r2", msg: "Mira el sujeto: aquí el participio es **{right}**.", hard: true },
+      ],
+      drills: [
+        { id: "fx.pv.1", t: "pick", title: "¿Cuál participio?", how: "**être** + participio que concuerda con el sujeto.", items: [
+          { q: "La vieille ville est ___ par les touristes.", o: ["visitée", "visité", "visiter"], a: ["visitée"], r: ["gs:pv1.r2"] },
+          { q: "Ces fromages sont ___ en Normandie.", o: ["fabriqués", "fabriqué", "fabriquées"], a: ["fabriqués"], r: ["gs:pv1.r2"] },
+          { q: "La tour ___ en 1889.", o: ["a été construite", "a construite", "est été construite"], a: ["a été construite"], r: ["gs:pv2.r1"] },
+          { q: "Le voleur ___ hier soir.", o: ["a été arrêté", "a arrêté été", "est été arrêté"], a: ["a été arrêté"], r: ["gs:pv2.r1"] },
+          { q: "Les résultats ___ demain.", o: ["seront publiés", "seront publié", "auront publiés"], a: ["seront publiés"], r: ["gs:pv2.r2"] },
+          { q: "Ce roman a été écrit ___ une femme.", o: ["par", "de", "pour"], a: ["par"], r: ["gs:pv3.r1"] },
+          { q: "Les montagnes sont couvertes ___ neige.", o: ["de", "par", "avec"], a: ["de"], r: ["gs:pv3.r2"] },
+          { q: "À cette époque, la porte ___ à minuit.", o: ["était fermée", "avait fermée", "était fermé"], a: ["était fermée"], r: ["gs:pv2.r3"] },
+          { q: "___ volé mon portefeuille dans le métro !", o: ["On m'a", "M'a", "J'ai été"], a: ["On m'a"], r: ["gs:pv3.r3"] },
+        ] },
+        // ── 18.1: the form ──
+        { id: "f18.1", ex: "18.1", t: "type", title: "Escribe la pasiva", how: "Pon el verbo del paréntesis en pasiva, en el tiempo que indica.", items: [
+          { q: "Le petit-déjeuner ___ de sept heures à dix heures. (servir, présent)", a: ["est servi"], r: ["gs:pv1.r1"], vf: [["servir", "pvpr", "il"]] },
+          { q: "Les chambres ___ tous les matins. (nettoyer, présent)", a: ["sont nettoyées"], r: ["gs:pv1.r2"], vf: [["nettoyer", "pvpr", "elles"]] },
+          { q: "Cette lettre ___ il y a cent ans. (écrire, passé composé)", a: ["a été écrite"], r: ["gs:pv2.r1"], vf: [["écrire", "pvpc", "elle"]] },
+          { q: "Le vol pour Mexico ___ hier. (annuler, passé composé)", a: ["a été annulé"], r: ["gs:pv2.r1"], vf: [["annuler", "pvpc", "il"]] },
+          { q: "La nouvelle école ___ en septembre. (ouvrir, futur)", a: ["sera ouverte"], r: ["gs:pv2.r2"], vf: [["ouvrir", "pvfu", "elle"]] },
+          { q: "Les colis ___ demain matin. (livrer, futur)", a: ["seront livrés"], r: ["gs:pv2.r2"], vf: [["livrer", "pvfu", "ils"]] },
+          { q: "Avant, les journaux ___ la nuit. (imprimer, imparfait)", a: ["étaient imprimés"], r: ["gs:pv2.r3"] },
+          { q: "Tous les plats ___ par ma grand-mère. (préparer, passé composé)", a: ["ont été préparés"], r: ["gs:pv2.r1"], vf: [["préparer", "pvpc", "ils"]] },
+          { q: "En Belgique, plusieurs langues ___. (parler, présent)", a: ["sont parlées"], r: ["gs:pv1.r2"] },
+          { q: "Autrefois, cette rue ___ par des lampes à gaz. (éclairer, imparfait)", a: ["était éclairée"], r: ["gs:pv2.r3"] },
+        ] },
+        // ── 18.2: active → passive ──
+        { id: "f18.2", ex: "18.2", t: "transform", title: "De la activa a la pasiva", how: "Empieza por lo marcado. El tiempo no cambia; quién lo hace va con **par** (o **de**).", place: false, d: ["avec", "avoir"], items: [
+          { q: "Un architecte mexicain a dessiné cette maison.", hl: "cette maison", a: ["Cette maison a été dessinée par un architecte mexicain."], r: ["gs:pv2.r1", "gs:pv3.r1"], vf: [["dessiner", "pvpc", "elle"]] },
+          { q: "Le maire ouvre le festival.", hl: "le festival", a: ["Le festival est ouvert par le maire."], r: ["gs:pv1.r3", "gs:pv3.r1"], vf: [["ouvrir", "pvpr", "il"]] },
+          { q: "Des étudiants organiseront la fête.", hl: "la fête", a: ["La fête sera organisée par des étudiants."], r: ["gs:pv2.r2", "gs:pv3.r1"], vf: [["organiser", "pvfu", "elle"]] },
+          { q: "Tout le monde aime cette chanteuse.", hl: "cette chanteuse", a: ["Cette chanteuse est aimée de tout le monde.", "Cette chanteuse est aimée par tout le monde."], r: ["gs:pv3.r2", "gs:pv1.r2"], vf: [["aimer", "pvpr", "elle"]] },
+          { q: "Un chien a mordu le facteur.", hl: "le facteur", a: ["Le facteur a été mordu par un chien."], r: ["gs:pv2.r1", "gs:pv3.r1"] },
+          { q: "On fabrique ces chaussures au Portugal.", hl: "ces chaussures", a: ["Ces chaussures sont fabriquées au Portugal."], r: ["gs:pv1.r3", "gs:pv1.r2"], vf: [["fabriquer", "pvpr", "elles"]] },
+          { q: "On a invité mes parents au mariage.", hl: "mes parents", a: ["Mes parents ont été invités au mariage."], r: ["gs:pv1.r3", "gs:pv2.r1"], vf: [["inviter", "pvpc", "ils"]] },
+          { q: "On protégeait la ville la nuit.", hl: "la ville", a: ["La ville était protégée la nuit."], r: ["gs:pv2.r3", "gs:pv1.r3"] },
+          { q: "La police a retrouvé les tableaux.", hl: "les tableaux", a: ["Les tableaux ont été retrouvés par la police."], r: ["gs:pv2.r1", "gs:pv3.r1"] },
+        ] },
+        { id: "fx.pv.2", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: *être*, el participio o la palabra que sigue no está bien.", place: false, fix: true, items: [
+          { q: "La maison a été construit en 1920.", a: ["La maison a été construite en 1920."], r: ["gs:pv1.r2", "gs:pv2.r1"], vf: [["construire", "pvpc", "elle"]] },
+          { q: "Ce tableau a peint par Picasso.", a: ["Ce tableau a été peint par Picasso."], r: ["gs:pv2.r1"], vf: [["peindre", "pvpc", "il"]] },
+          { q: "Les billets sont vendu en ligne.", a: ["Les billets sont vendus en ligne."], r: ["gs:pv1.r2"], vf: [["vendre", "pvpr", "ils"]] },
+          { q: "La table est couverte avec des livres.", a: ["La table est couverte de livres."], r: ["gs:pv3.r2"] },
+          { q: "M'a volé mon vélo.", a: ["On m'a volé mon vélo.", "Mon vélo a été volé."], r: ["gs:pv3.r3"] },
+          { q: "Le musée a été fermé demain pour travaux.", a: ["Le musée sera fermé demain pour travaux."], r: ["gs:pv2.r2"], vf: [["fermer", "pvfu", "il"]] },
+          { q: "Le repas est été préparé par mon père.", a: ["Le repas a été préparé par mon père."], r: ["gs:pv2.r1"], vf: [["préparer", "pvpc", "il"]] },
+          { q: "Les enfants ont été soigné par une infirmière.", a: ["Les enfants ont été soignés par une infirmière."], r: ["gs:pv1.r2"], vf: [["soigner", "pvpc", "ils"]] },
+        ] },
+        // ── production ──
+        { id: "fx.pv.3", t: "compose", end: true, title: "Una noticia corta", how: "Arma el titular en pasiva: *hier* → passé composé, *demain* → futur, *tous les jours* → présent.", d: ["de", "avec"], items: [
+          { w: ["hier", ",", "la gare", "fermer", "pendant deux heures"], a: ["Hier, la gare a été fermée pendant deux heures."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["fermer", "pvpc", "elle"]] },
+          { w: ["demain", ",", "le nouveau pont", "ouvrir", "au public"], a: ["Demain, le nouveau pont sera ouvert au public."], r: ["gs:pv2.r2"], vf: [["ouvrir", "pvfu", "il"]] },
+          { w: ["tous les jours", ",", "mille pizzas", "livrer", "à Lyon"], a: ["Tous les jours, mille pizzas sont livrées à Lyon."], r: ["gs:pv1.r1", "gs:pv1.r2"], vf: [["livrer", "pvpr", "elles"]] },
+          { w: ["hier", ",", "deux voitures", "voler", "dans le quartier"], a: ["Hier, deux voitures ont été volées dans le quartier."], r: ["gs:pv2.r1", "gs:pv1.r2"] },
+          { w: ["demain", ",", "les gagnants", "inviter", "par", "le président"], a: ["Demain, les gagnants seront invités par le président."], r: ["gs:pv2.r2", "gs:pv3.r1"], vf: [["inviter", "pvfu", "ils"]] },
+          { w: ["hier", ",", "le match", "annuler", "à cause de la pluie"], a: ["Hier, le match a été annulé à cause de la pluie."], r: ["gs:pv2.r1"], vf: [["annuler", "pvpc", "il"]] },
+          { w: ["tous les jours", ",", "ces rues", "nettoyer", "par", "la ville"], a: ["Tous les jours, ces rues sont nettoyées par la ville."], r: ["gs:pv1.r1", "gs:pv3.r1"], vf: [["nettoyer", "pvpr", "elles"]] },
+          { w: ["hier", ",", "une nouvelle planète", "découvrir", "par", "une équipe française"], a: ["Hier, une nouvelle planète a été découverte par une équipe française."], r: ["gs:pv2.r1", "gs:pv3.r1"], vf: [["découvrir", "pvpc", "elle"]] },
+        ] },
+        // ── 18.3: production — from Spanish ──
+        { id: "f18.3", ex: "18.3", t: "translate", end: true, title: "Dilo en francés", how: "Traduce con la pasiva (o con **on**, si no se sabe quién).", items: [
+          { q: "Esta iglesia fue construida en 1850.", a: ["Cette église a été construite en 1850.", "Cette église a été construite en mille huit cent cinquante.", "Cette église a été construite en dix-huit cent cinquante."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["construire", "pvpc", "elle"]] },
+          { q: "La novela fue escrita por un mexicano.", a: ["Le roman a été écrit par un Mexicain.", "Ce roman a été écrit par un Mexicain."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["écrire", "pvpc", "il"]] },
+          { q: "Me robaron el celular.", a: ["On m'a volé mon téléphone.", "On m'a volé mon portable.", "On m'a volé mon téléphone portable.", "Mon téléphone a été volé.", "Mon portable a été volé.", "Mon téléphone portable a été volé.", "Je me suis fait voler mon téléphone.", "Je me suis fait voler mon portable."], r: ["gs:pv3.r3"] },
+          { q: "El museo será abierto en mayo.", a: ["Le musée sera ouvert en mai."], r: ["gs:pv2.r2"], vf: [["ouvrir", "pvfu", "il"]] },
+          { q: "El jardín está rodeado de árboles.", a: ["Le jardin est entouré d'arbres."], r: ["gs:pv3.r2"] },
+          { q: "Las cartas son escritas a mano.", a: ["Les lettres sont écrites à la main."], r: ["gs:pv1.r2", "gs:pv1.r1"], vf: [["écrire", "pvpr", "elles"]] },
+          { q: "Fuimos invitados por los vecinos.", a: ["Nous avons été invités par les voisins.", "Nous avons été invitées par les voisins.", "On a été invités par les voisins.", "On a été invitées par les voisins.", "On a été invité par les voisins."], r: ["gs:pv3.r1", "gs:pv2.r1"] },
+          { q: "El accidente fue visto por dos personas.", a: ["L'accident a été vu par deux personnes."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["voir", "pvpc", "il"]] },
+        ] },
+        // ── 18.4: production — write your own ──
+        { id: "f18.4", ex: "18.4", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "Un edificio famoso de tu ciudad: cuándo fue construido, por quién.", model: ["La cathédrale de Mexico a été construite par les Espagnols. Elle a été terminée au dix-neuvième siècle."], check: ["a été + participio que concuerda", "par"], r: ["gs:pv2.r1"] },
+          { q: "Una noticia que leíste hoy, en dos frases.", model: ["Trois personnes ont été blessées dans un accident. La route sera fermée jusqu'à demain."], check: ["ont été / sera + participio"], r: ["gs:pv2.r2"] },
+          { q: "¿Alguna vez te robaron algo? Cuéntalo con **on m'a…**", model: ["Oui, on m'a volé mon sac dans le métro. Heureusement, il a été retrouvé."], check: ["on m'a + participio"], r: ["gs:pv3.r3"] },
+          { q: "Tu platillo favorito: ¿cómo se prepara, dónde es servido?", model: ["La viande est coupée en petits morceaux. Le plat est servi avec du riz."], check: ["est + participio"], r: ["gs:pv1.r1"] },
+          { q: "¿Qué obra de arte te gusta? ¿Por quién fue hecha?", model: ["J'adore ce tableau : il a été peint par Frida Kahlo en 1939."], check: ["par + la persona"], r: ["gs:pv3.r1"] },
+          { q: "Describe un lugar: ¿de qué está rodeado, cubierto, lleno?", model: ["Le village est entouré de montagnes et les toits sont couverts de neige."], check: ["entouré de, couvert de"], r: ["gs:pv3.r2"] },
+          { q: "¿Cómo era tu escuela? ¿A qué hora se cerraba, quién la limpiaba?", model: ["L'école était fermée à cinq heures et les salles étaient nettoyées par deux dames."], check: ["était + participio"], r: ["gs:pv2.r3"] },
+          { q: "Cosas que hay en tu casa: ¿dónde fueron fabricadas?", model: ["Mon téléphone a été fabriqué en Chine et mes chaussures sont fabriquées au Mexique."], check: ["concuerda: fabriquées"], r: ["gs:pv1.r2"] },
+        ] },
+      ],
+    },
+    "s2.on": {
+      rules: {
+        "onn.on": "se habla, dicen → on + verbo en singular",
+        "onn.qqn": "me robaron, llamaron → on m'a volé, on a appelé",
+        "onn.se": "se vende → ça se vend",
+        "onn.faire": "le robaron la bici → il s'est fait voler son vélo",
+      },
+      sheets: [
+        { id: "cxf.onn1", title: "On parle français · ça se vend", qn: 3,
+          struct: [["On", "who"], ["parle", "verb"], ["français", "obj"], ["ici", "place"], ["·", "mid"], ["Ça", "who"], ["se", "aux"], ["mange", "verb"], ["froid", "obj"]],
+          why: "*Se habla francés, me robaron, dicen que…*: en español el verbo va sin sujeto. En francés siempre hay uno: casi siempre **on**, y a veces la cosa misma, con **se**.",
+          rid: ["onn.on", "onn.qqn", "onn.se", "onn.faire"],
+          rules: [
+            "*Se* + verbo, *la gente, uno* → **on** + verbo **en singular** (como *il*): **On parle** français ici · En France, **on dîne** tard.",
+            "Alguien que no se dice → también **on**: **On m'a volé** mon sac (*me robaron la bolsa*) · **On a appelé** pour toi (*te llamaron*).",
+            "Lo que se hace con una cosa, en general → la cosa (o **ça**) + **se** + verbo: **Ça se mange** froid · **Ces livres se vendent** bien.",
+            "Algo que le hacen a uno → **se faire** + **infinitivo**: Il **s'est fait voler** son vélo (*le robaron la bici*) · Je **me suis fait** couper les cheveux.",
+          ],
+          table: { head: ["Español", "Francés"], rows: [
+            ["**se habla** español", "**on parle** espagnol"],
+            ["**dicen** que es caro", "**on dit** que c'est cher"],
+            ["¿cómo **se dice**?", "comment **on dit** ? / comment **ça se dit** ?"],
+            ["eso no **se hace**", "**ça ne se fait** pas"],
+            ["**me multaron**", "**je me suis fait** mettre une amende"],
+          ] },
+          ex: [
+            ["Ici, on ne fume pas.", "Aquí no se fuma."],
+            ["Ce mot s'écrit avec deux **l**.", "Esta palabra se escribe con dos eles."],
+            ["Elle s'est fait opérer du genou.", "La operaron de la rodilla."],
+          ],
+          trap: "*Se vende* no es ~~se vend~~ solo: falta el sujeto → **ça se vend** o **on vend**. Y con *on*, el verbo va en singular aunque sea *nosotros*: ~~on sommes~~ → **on est**.",
+          quiz: [
+            { at: "r1", k: "pick", q: "Aquí se habla español.", o: ["Ici, on parle espagnol.", "Ici, se parle espagnol.", "Ici, on parlons espagnol."], a: 0, why: "**on** + verbo en singular." },
+            { at: "r1", k: "type", cx: true, q: "Au Mexique, on ___ beaucoup de maïs. (manger)", a: ["mange"], r: ["onn.on"], why: "*on* va como *il*: **mange**." },
+            { at: "r2", k: "pick", q: "Te llamaron. (una llamada)", o: ["On t'a appelé.", "T'a appelé.", "On t'ont appelé."], a: 0, why: "Alguien, no se sabe quién: **on**." },
+            { at: "r2", k: "order", q: "Arma: Me robaron la bolsa.", a: ["On", "m'a", "volé", "mon sac"], why: "**On** m'a volé…" },
+            { at: "r3", k: "pick", q: "Este vino se toma frío.", o: ["Ce vin se boit frais.", "Se boit frais ce vin.", "Ce vin boit frais."], a: 0, why: "La cosa + **se** + verbo." },
+            { at: "r3", k: "type", cx: true, q: "Ça ne se ___ pas ! (dire)", a: ["dit"], r: ["onn.se"], why: "ça se **dit**." },
+            { at: "r4", k: "pick", q: "Le robaron el coche. (a ella)", o: ["Elle s'est fait voler sa voiture.", "Elle s'est faite volée sa voiture.", "Elle s'est fait volé sa voiture."], a: 0, why: "**s'est fait** + infinitivo; *fait* no cambia." },
+            { at: "table", k: "pick", q: "eso no se hace", o: ["ça ne se fait pas", "ne se fait pas", "on ne se fait pas"], a: 0, why: "Hace falta un sujeto: **ça**." },
+            { at: "trap", k: "pick", q: "Estamos cansados. (con on)", o: ["On est fatigués.", "On sommes fatigués.", "On sont fatigués."], a: 0, why: "*on* + verbo en singular, siempre." },
+          ] },
+      ],
+      diag: [
+        { t: "swap", from: "^(sommes|sont|avons|ont|parlons|parlent|mangeons|mangent|dansons|dansent|disons|disent|font|faisons|allons|vont|frappent|regardent|restent|restons|peuvent|pouvons)$", to: "^(est|a|parle|mange|danse|dit|fait|va|frappe|regarde|reste|peut)$", rule: "onn.on", msg: "Con **on**, el verbo va en singular, como con *il*: **{right}**.", hard: true },
+        { t: "seq", seq: ["(suis|es|est|sommes|etes|sont)", "(faite|faits|faites|fais)"], rule: "onn.faire", msg: "**fait** no cambia delante de un infinitivo: *elle s'est **fait** voler*." },
+        { t: "swap", from: "^\\w+(e|ee|es|ees|ez|u|i)$", to: "^(?!(mere|pere|frere|faire|etre)$)\\w+(er|ir|re|oir)$", rule: "onn.faire", msg: "Después de **se faire** va un **infinitivo**: **{right}**.", hard: true },
+        { t: "swap", from: "^(a|ai|as|avons|ont|avez)$", to: "^(est|suis|es|sommes|sont|etes)$", rule: "onn.faire", msg: "*Se faire* va con **être**: je me **suis** fait…, il s'**est** fait…", hard: true },
+        { t: "missing", tok: "^(on|l'on)$", rule: "", msg: "Falta el sujeto: *se habla, me robaron, dicen* → **on** + verbo." },
+        { t: "missing", tok: "^(ca|cela)$", rule: "onn.se", msg: "Falta el sujeto: *se dice, se vende* → **ça** se dit, **ça** se vend." },
+        { t: "missing", tok: "^(se|s')$", rule: "", msg: "Falta **se** (**s'** ante vocal): *se come* → ça **se** mange." },
+        { t: "missing", tok: "^fait$", rule: "onn.faire", msg: "Falta **fait**: *le robaron…* → il s'est **fait** voler…" },
+        { t: "extra", tok: "^(se|s')$", rule: "onn.on", msg: "Con **on** ya no va *se*: *se habla* → **on** parle." },
+        { t: "pos", tok: "^(se|s'|me|m')$", rule: "", msg: "**se** (o *me, te*) va justo antes del verbo: *ça ne **se** fait pas*." },
+      ],
+      drills: [
+        { id: "fx.onn.1", t: "pick", title: "¿on, ça se, se faire?", how: "Elige lo que dice un francés.", items: [
+          { q: "En France, ___ la bise pour dire bonjour. (se da)", o: ["on fait", "se fait", "on font"], a: ["on fait"], r: ["onn.on"] },
+          { q: "Ce plat ___ avec les doigts. (se come)", o: ["se mange", "on mange", "mange"], a: ["se mange"], r: ["onn.se"] },
+          { q: "___ m'a dit que tu déménageais. (me dijeron)", o: ["On", "Se", "Ça"], a: ["On"], r: ["onn.qqn"] },
+          { q: "Il s'est ___ voler son ordinateur.", o: ["fait", "faite", "été"], a: ["fait"], r: ["onn.faire"] },
+          { q: "« Oiseau », ça ___ comment ?", o: ["se prononce", "prononce", "on prononce"], a: ["se prononce"], r: ["onn.se"] },
+          { q: "Ce soir, on ___ au restaurant.", o: ["va", "allons", "vont"], a: ["va"], r: ["onn.on"] },
+          { q: "Attends, on ___ à la porte ! (tocan)", o: ["frappe", "frappent", "frappons"], a: ["frappe"], r: ["onn.qqn"] },
+          { q: "Elle s'est fait ___ en pleine rue.", o: ["insulter", "insultée", "insulté"], a: ["insulter"], r: ["onn.faire"] },
+        ] },
+        // ── 18.5: the verb ──
+        { id: "f18.5", ex: "18.5", t: "type", title: "Escribe el verbo", how: "Escribe el verbo del paréntesis, en presente si no dice otra cosa.", items: [
+          { q: "Au Québec, on ___ français. (parler)", a: ["parle"], r: ["onn.on"], vf: [["parler", "pr", "il"]] },
+          { q: "Les tomates ne ___ pas au frigo. (se garder)", a: ["se gardent"], r: ["onn.se"] },
+          { q: "On ___ sonné, tu peux ouvrir ? (avoir)", a: ["a"], r: ["onn.qqn"] },
+          { q: "Je me suis fait ___ les cheveux. (couper)", a: ["couper"], r: ["onn.faire"] },
+          { q: "En été, on ___ dehors jusqu'à minuit. (rester)", a: ["reste"], r: ["onn.on"], vf: [["rester", "pr", "il"]] },
+          { q: "Ce verbe ___ avec « être ». (se conjuguer)", a: ["se conjugue"], r: ["onn.se"] },
+          { q: "On m'___ mes lunettes ! (prendre, passé composé)", a: ["a pris"], r: ["onn.qqn"], vf: [["prendre", "pc", "il"]] },
+          { q: "Il s'est ___ mordre par un chien. (faire)", a: ["fait"], r: ["onn.faire"] },
+          { q: "Ça ne ___ pas ! (se faire)", a: ["se fait"], r: ["onn.se"] },
+          { q: "Quand on ___ jeune, on n'a peur de rien. (être)", a: ["est"], r: ["onn.on"], vf: [["être", "pr", "il"]] },
+        ] },
+        // ── 18.6: say it another way ──
+        { id: "f18.6", ex: "18.6", t: "transform", title: "Dilo de otra manera", how: "Dilo con lo del paréntesis. El tiempo no cambia.", place: false, d: ["être", "ont"], items: [
+          { q: "Les gens mangent tard en Espagne. (on)", a: ["On mange tard en Espagne."], r: ["onn.on"], vf: [["manger", "pr", "il"]] },
+          { q: "Quelqu'un a volé mon vélo. (on)", a: ["On a volé mon vélo.", "On m'a volé mon vélo."], r: ["onn.qqn"] },
+          { q: "On écrit ce mot sans accent. (ce mot + se)", a: ["Ce mot s'écrit sans accent."], r: ["onn.se"], vf: [["écrire", "pr", "il"]] },
+          { q: "Un chien a mordu Léo. (Léo + se faire)", a: ["Léo s'est fait mordre par un chien."], r: ["onn.faire"] },
+          { q: "On vend ces gâteaux à la boulangerie. (ces gâteaux + se)", a: ["Ces gâteaux se vendent à la boulangerie."], r: ["onn.se"], vf: [["vendre", "pr", "ils"]] },
+          { q: "Nous sommes contents d'être là. (on)", a: ["On est contents d'être là.", "On est content d'être là."], r: ["onn.on"], vf: [["être", "pr", "il"]] },
+          { q: "Quelqu'un t'a laissé un message. (on)", a: ["On t'a laissé un message."], r: ["onn.qqn"], vf: [["laisser", "pc", "il"]] },
+          { q: "On a volé le sac de ma mère. (ma mère + se faire)", a: ["Ma mère s'est fait voler son sac."], r: ["onn.faire"] },
+          { q: "On boit ce vin très frais. (ce vin + se)", a: ["Ce vin se boit très frais."], r: ["onn.se"], vf: [["boire", "pr", "il"]] },
+        ] },
+        { id: "fx.onn.2", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: falta el sujeto, o el verbo no está bien.", place: false, fix: true, items: [
+          { q: "On sommes en retard.", a: ["On est en retard."], r: ["onn.on"], vf: [["être", "pr", "il"]] },
+          { q: "Ici se parle espagnol.", a: ["Ici, on parle espagnol.", "On parle espagnol ici."], r: ["onn.on"], vf: [["parler", "pr", "il"]] },
+          { q: "M'ont volé mon téléphone.", a: ["On m'a volé mon téléphone.", "Je me suis fait voler mon téléphone.", "Ils m'ont volé mon téléphone.", "Mon téléphone a été volé."], r: ["onn.qqn"] },
+          { q: "En France, se mange beaucoup de fromage.", a: ["En France, on mange beaucoup de fromage.", "On mange beaucoup de fromage en France."], r: ["onn.on"], vf: [["manger", "pr", "il"]] },
+          { q: "Elle s'est faite couper les cheveux.", a: ["Elle s'est fait couper les cheveux."], r: ["onn.faire"] },
+          { q: "Ne se fait pas !", a: ["Ça ne se fait pas !", "On ne fait pas ça !"], r: ["onn.se"] },
+          { q: "Il s'est fait volé sa moto.", a: ["Il s'est fait voler sa moto."], r: ["onn.faire"] },
+          { q: "Disent qu'il va neiger.", a: ["On dit qu'il va neiger.", "Ils disent qu'il va neiger."], r: ["onn.on"] },
+        ] },
+        // ── 18.7: production — answer ──
+        { id: "f18.7", ex: "18.7", t: "answer", end: true, title: "¿Cómo se hace?", how: "Contesta con una oración completa y lo del paréntesis.", items: [
+          { q: "Quelle langue on parle au Brésil ? (portugais)", a: ["On parle portugais.", "On y parle portugais.", "Au Brésil, on parle portugais.", "Au Brésil, on y parle portugais.", "On parle portugais au Brésil.", "On parle le portugais.", "On parle le portugais au Brésil."], r: ["onn.on"], vf: [["parler", "pr", "il"]] },
+          { q: "Pourquoi tu appelles la police ? (on / voler ma voiture)", a: ["On m'a volé ma voiture.", "J'appelle la police parce qu'on m'a volé ma voiture.", "Parce qu'on m'a volé ma voiture.", "On a volé ma voiture.", "Parce qu'on a volé ma voiture."], r: ["onn.qqn"] },
+          { q: "Ce fromage, ça se mange comment ? (avec du pain)", a: ["Ça se mange avec du pain.", "Il se mange avec du pain.", "On le mange avec du pain.", "Ce fromage se mange avec du pain."], r: ["onn.se"], vf: [["manger", "pr", "il"]] },
+          { q: "Tu as changé de coiffure ? (oui / se faire couper les cheveux)", a: ["Oui, je me suis fait couper les cheveux.", "Oui, je me suis fait couper les cheveux hier."], r: ["onn.faire"] },
+          { q: "Ça s'écrit comment, « appeler » ? (avec deux p)", a: ["Ça s'écrit avec deux p.", "On l'écrit avec deux p.", "Avec deux p."], r: ["onn.se"] },
+          { q: "Qu'est-ce qu'on fait en France pour le 14 juillet ? (danser et regarder le feu d'artifice)", a: ["On danse et on regarde le feu d'artifice.", "En France, on danse et on regarde le feu d'artifice.", "Le 14 juillet, on danse et on regarde le feu d'artifice.", "Pour le 14 juillet, on danse et on regarde le feu d'artifice."], r: ["onn.on"], vf: [["danser", "pr", "il"], ["regarder", "pr", "il"]] },
+          { q: "Il a eu un problème dans le métro ? (oui / se faire voler son portefeuille)", a: ["Oui, il s'est fait voler son portefeuille.", "Oui, il s'est fait voler son portefeuille dans le métro."], r: ["onn.faire"] },
+          { q: "Comment tu sais que le magasin ferme ? (on / me le dire)", a: ["On me l'a dit.", "Je le sais parce qu'on me l'a dit.", "Parce qu'on me l'a dit."], r: ["onn.qqn"] },
+        ] },
+        // ── 18.8: production — from Spanish ──
+        { id: "f18.8", ex: "18.8", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. No hay pasiva con *se* sin sujeto: **on**, **ça se…** o **se faire**.", items: [
+          { q: "Aquí se come bien.", a: ["Ici, on mange bien.", "On mange bien ici."], r: ["onn.on"], vf: [["manger", "pr", "il"]] },
+          { q: "Eso no se dice.", a: ["Ça ne se dit pas.", "Cela ne se dit pas.", "On ne dit pas ça.", "On ne dit pas cela."], r: ["onn.se"], vf: [["dire", "pr", "il"]] },
+          { q: "Me robaron la cartera.", a: ["On m'a volé mon portefeuille.", "Je me suis fait voler mon portefeuille.", "Mon portefeuille a été volé."], r: ["onn.qqn"] },
+          { q: "Se cortó el pelo. (ella, en el salón)", a: ["Elle s'est fait couper les cheveux.", "Elle s'est fait couper les cheveux au salon.", "Elle s'est fait couper les cheveux chez le coiffeur."], r: ["onn.faire"] },
+          { q: "¿Cómo se dice «ventana» en francés?", a: ["Comment on dit « ventana » en français ?", "Comment dit-on « ventana » en français ?", "Comment est-ce qu'on dit « ventana » en français ?", "Comment se dit « ventana » en français ?", "Comment ça se dit « ventana » en français ?", "On dit comment « ventana » en français ?", "« Ventana », ça se dit comment en français ?", "« Ventana », on dit comment en français ?"], r: ["onn.on"] },
+          { q: "Dicen que es muy difícil.", a: ["On dit que c'est très difficile.", "On dit que c'est très dur.", "On dit que c'est vraiment difficile.", "On dit que c'est vraiment dur.", "Ils disent que c'est très difficile."], r: ["onn.qqn"] },
+          { q: "Los libros usados se venden bien.", a: ["Les livres d'occasion se vendent bien.", "Les livres usagés se vendent bien."], r: ["onn.se"], vf: [["vendre", "pr", "ils"]] },
+          { q: "Lo multaron. (a él)", a: ["Il s'est fait mettre une amende.", "Il a eu une amende.", "On lui a mis une amende.", "Il a reçu une amende.", "Il a pris une amende."], r: ["onn.faire"] },
+        ] },
+        // ── 18.9: production — write your own ──
+        { id: "f18.9", ex: "18.9", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "¿Qué se come en tu país el domingo?", model: ["Le dimanche, au Mexique, on mange souvent un bon ragoût en famille."], check: ["on + verbo en singular"], r: ["onn.on"] },
+          { q: "Tres cosas que no se hacen en la mesa.", model: ["Ça ne se fait pas de parler la bouche pleine. On ne met pas les coudes sur la table et on ne regarde pas son téléphone."], check: ["ça ne se fait pas", "on ne…"], r: ["onn.se"] },
+          { q: "Explica un platillo a un francés: ¿cómo se come, con qué se toma?", model: ["Le pozole, ça se mange très chaud, avec du citron et du piment. Ça se boit avec une bière."], check: ["ça se mange, ça se boit"], r: ["onn.se"] },
+          { q: "¿Te han robado algo, a ti o a alguien que conoces?", model: ["Mon frère s'est fait voler sa moto devant la maison. On n'a jamais retrouvé le voleur."], check: ["s'est fait voler"], r: ["onn.faire"] },
+          { q: "¿Qué dicen de tu ciudad? ¿Es cierto?", model: ["On dit que Mexico est dangereuse, mais dans mon quartier, on vit très bien."], check: ["on dit que…"], r: ["onn.qqn"] },
+          { q: "¿Qué hacen tú y tus amigos los sábados? Usa **on**.", model: ["Le samedi, on va au marché, on déjeune ensemble et on joue aux cartes."], check: ["on = nosotros, verbo en singular"], r: ["onn.on"] },
+          { q: "¿Cuándo fue la última vez que te cortaron el pelo? ¿Quién?", model: ["Je me suis fait couper les cheveux il y a deux semaines, chez un petit coiffeur du quartier."], check: ["je me suis fait couper"], r: ["onn.faire"] },
+          { q: "Enséñale tres palabras de español a un francés: cómo se escriben, cómo se pronuncian.", model: ["« Hola », ça s'écrit avec un h, mais le h ne se prononce pas."], check: ["ça s'écrit", "ça se prononce"], r: ["onn.se"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({ "18.1": "f18.1", "18.2": "f18.2", "18.3": "f18.3", "18.4": "f18.4", "18.5": "f18.5", "18.6": "f18.6", "18.7": "f18.7", "18.8": "f18.8", "18.9": "f18.9" });

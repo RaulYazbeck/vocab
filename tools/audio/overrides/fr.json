@@ -1,5 +1,5 @@
 {
- "_note": "Very short single words: Google returned near-silence for the bare word, so it is sent with a full stop. \"cuit\" takes a comma: with a full stop Google sounds the t. (French conjugation forms are spoken with their pronoun instead; see SAY_WITH_PRONOUN in lib.mjs.)",
+ "_note": "Very short single words: Google returned near-silence for the bare word, so it is sent with a full stop. \"cuit\" takes a comma: with a full stop Google sounds the t. (French conjugation forms are spoken with their pronoun instead; see SAY_WITH_PRONOUN in lib.mjs.) \"plus\" without its ne (il y a plus de lait = no queda leche) is said /ply/: with the s it would mean \"more\".",
  "merci": "merci.",
  "bon": "bon.",
  "tu": "Tu.",
@@ -9,5 +9,77 @@
  "pris": "pris.",
  "bu": "bu.",
  "paie": "Paie.",
- "cuit": "cuit,"
+ "cuit": "cuit,",
+ "Non, il en reste plus.": {
+  "say": "Non, il en reste plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, il reste plus de fromage.": {
+  "say": "Non, il reste plus de fromage.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, il y a plus de fromage.": {
+  "say": "Non, il y a plus de fromage.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, il y a plus.": {
+  "say": "Non, il y a plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, j'fume plus.": {
+  "say": "Non, j'fume plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, je fume plus.": {
+  "say": "Non, je fume plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, y a plus de fromage.": {
+  "say": "Non, y a plus de fromage.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, y a plus.": {
+  "say": "Non, y a plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Non, y en a plus.": {
+  "say": "Non, y en a plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "On vient plus.": {
+  "say": "On vient plus.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Y a plus de bus, du coup on rentre à pied.": {
+  "say": "Y a plus de bus, du coup on rentre à pied.",
+  "sounds": {
+   "plus": "ply"
+  }
+ },
+ "Y a plus de lait.": {
+  "say": "Y a plus de lait.",
+  "sounds": {
+   "plus": "ply"
+  }
+ }
 }
