@@ -12158,6 +12158,715 @@ s	_course:s3.way	À quelle station est-ce que je descends?
 s	_course:s3.way	À seize heures vingt.
 s	_course:s3.way	À sept heures du soir.
 s	_course:s3.way	À sept heures.
+s	_course:s4.fa	Appelle-moi quand tu auras fini.
+s	_course:s4.fa	C'est promis: elle sera rentrée avant minuit.
+s	_course:s4.fa	D'ici ce soir, j'aurai écrit la lettre.
+s	_course:s4.fa	D'ici ce soir, nous aurons tout rangé.
+s	_course:s4.fa	D'ici demain, j'aurai tout fini.
+s	_course:s4.fa	D'ici dimanche, j'aurai lu deux livres.
+s	_course:s4.fa	D'ici la fin de l'année, j'aurai passé le DELF et j'aurai déménagé.
+s	_course:s4.fa	D'ici la fin du mois, on aura tout rangé.
+s	_course:s4.fa	D'ici lundi, ils auront fini les travaux.
+s	_course:s4.fa	D'ici samedi, ils auront préparé leurs valises.
+s	_course:s4.fa	D'ici vendredi, j'aurai déjà fini.
+s	_course:s4.fa	D'ici vendredi, j'aurai fini.
+s	_course:s4.fa	D'ici vendredi, nous aurons choisi.
+s	_course:s4.fa	Dans deux ans, nous aurons payé la maison.
+s	_course:s4.fa	Dans deux ans, on aura payé la maison.
+s	_course:s4.fa	Dans dix ans, elle sera devenue célèbre.
+s	_course:s4.fa	Dans dix ans, mes enfants auront grandi et nous serons partis vivre à la mer.
+s	_course:s4.fa	Dans un an, vous aurez appris beaucoup de choses.
+s	_course:s4.fa	Dans un mois, ils auront déménagé.
+s	_course:s4.fa	Dès que j'aurai fini ce livre, je te le prêterai, c'est promis.
+s	_course:s4.fa	Dès que j'aurai mangé, je sortirai.
+s	_course:s4.fa	Dès que je serai arrivé, je t'appellerai.
+s	_course:s4.fa	Dès que je serai arrivé, je t'enverrai un message.
+s	_course:s4.fa	Dès que les autres seront sortis.
+s	_course:s4.fa	Dès que les enfants se seront endormis, on regardera un film.
+s	_course:s4.fa	Dès que les invités seront partis, on rangera.
+s	_course:s4.fa	Dès que nous aurons mangé, nous partirons.
+s	_course:s4.fa	Dès que tu auras mangé, sors le chien, s'il te plaît. Une fois que tu seras rentré, appelle-moi.
+s	_course:s4.fa	Elle a peut-être raté son train.
+s	_course:s4.fa	Elle arrive à Lyon, puis elle cherche un hôtel.
+s	_course:s4.fa	Elle aura oublié.
+s	_course:s4.fa	Elle aura raté son train.
+s	_course:s4.fa	Elle est sûrement restée au bureau.
+s	_course:s4.fa	Elle ne répond pas : elle se sera couchée tôt.
+s	_course:s4.fa	Elle rentre à onze heures. Je l'appelle à midi.
+s	_course:s4.fa	Elle se sera trompée d'adresse.
+s	_course:s4.fa	Elle se sera trompée de porte.
+s	_course:s4.fa	Elle sera restée au bureau.
+s	_course:s4.fa	Il a sûrement oublié notre rendez-vous.
+s	_course:s4.fa	Il aura oublié notre rendez-vous.
+s	_course:s4.fa	Il aura raté son train, ou il sera tombé malade.
+s	_course:s4.fa	Il n'est pas là? Il aura raté son bus.
+s	_course:s4.fa	Il ne répond pas. Il aura perdu son portable.
+s	_course:s4.fa	Il ne répond pas. Il aura perdu son téléphone.
+s	_course:s4.fa	Ils finissent les travaux avant lundi.
+s	_course:s4.fa	Ils seront partis sans nous.
+s	_course:s4.fa	Ils sont sûrement partis sans nous.
+s	_course:s4.fa	J'ai sûrement laissé mon parapluie dans le bus.
+s	_course:s4.fa	J'aurai laissé mes lunettes au restaurant, comme d'habitude.
+s	_course:s4.fa	J'aurai laissé mon parapluie dans le bus.
+s	_course:s4.fa	J'aurai lu deux livres.
+s	_course:s4.fa	J'irai mieux quand je me serai reposé.
+s	_course:s4.fa	J'écris la lettre avant ce soir.
+s	_course:s4.fa	Je chercherai du travail une fois que j'aurai fini mes études.
+s	_course:s4.fa	Je mange, puis je sors.
+s	_course:s4.fa	Je te le rendrai quand je l'aurai réparé.
+s	_course:s4.fa	Je te prêterai ce livre quand je l'aurai lu.
+s	_course:s4.fa	Le chien a sûrement mangé le gâteau.
+s	_course:s4.fa	Le chien aura mangé le gâteau.
+s	_course:s4.fa	Les enfants s'endorment, puis on regarde un film.
+s	_course:s4.fa	Lundi prochain, j'aurai fini mon stage.
+s	_course:s4.fa	Léo est tout rouge: il sera resté trop longtemps au soleil.
+s	_course:s4.fa	Mon téléphone? Je l'aurai laissé au bureau.
+s	_course:s4.fa	Nous aurons fini d'ici lundi.
+s	_course:s4.fa	Nous partons à huit heures. Tu arrives à neuf heures.
+s	_course:s4.fa	Nous vendons la maison, puis nous achetons un bateau.
+s	_course:s4.fa	On aura fini d'ici lundi.
+s	_course:s4.fa	On pourra entrer dès que les autres seront sortis.
+s	_course:s4.fa	Où est mon parapluie?
+s	_course:s4.fa	Pourquoi est-ce que Julie n'est pas là?
+s	_course:s4.fa	Qu'est-ce que tu auras fait d'ici dimanche?
+s	_course:s4.fa	Quand elle se sera reposée, elle ira mieux.
+s	_course:s4.fa	Quand elle sera arrivée à Lyon, elle cherchera un hôtel.
+s	_course:s4.fa	Quand est-ce qu'on pourra entrer?
+s	_course:s4.fa	Quand est-ce que tu chercheras du travail?
+s	_course:s4.fa	Quand est-ce que tu iras mieux?
+s	_course:s4.fa	Quand est-ce que tu me rendras mon vélo?
+s	_course:s4.fa	Quand j'aurai réussi l'examen, j'inviterai mes amis au restaurant.
+s	_course:s4.fa	Quand je l'aurai réparé.
+s	_course:s4.fa	Quand je me serai reposé.
+s	_course:s4.fa	Quand je rentrerai, ma fille se sera déjà couchée et mon mari aura fait la vaisselle.
+s	_course:s4.fa	Quand nous aurons mangé, nous sortirons.
+s	_course:s4.fa	Quand tu arriveras, nous serons déjà partis.
+s	_course:s4.fa	Quand tu arriveras, nous serons partis.
+s	_course:s4.fa	Quand tu arriveras, on sera déjà partis.
+s	_course:s4.fa	Quand tu auras fait tes devoirs, tu pourras sortir.
+s	_course:s4.fa	Quand tu auras fini ton travail, tu m'appelleras.
+s	_course:s4.fa	Quand tu auras fini, appelle-moi.
+s	_course:s4.fa	Quand vous aurez lu la lettre, vous comprendrez tout.
+s	_course:s4.fa	Quelqu'un l'aura pris.
+s	_course:s4.fa	Tu as sûrement mal compris.
+s	_course:s4.fa	Tu auras mal compris.
+s	_course:s4.fa	Tu finis ton travail, puis tu m'appelles.
+s	_course:s4.fa	Une fois que j'aurai fini mes études.
+s	_course:s4.fa	Une fois que le train sera parti, il sera trop tard.
+s	_course:s4.fa	Une fois que nous aurons vendu la maison, nous achèterons un bateau.
+s	_course:s4.fa	Une fois que tu auras vu le film, tu comprendras.
+s	_course:s4.fa	Une fois que vous aurez payé, vous recevrez un mail.
+s	_course:s4.fa	Une fois que vous aurez signé, vous recevrez les clés.
+s	_course:s4.fa	Vous aurez fini quand, toi et Tom?
+s	_course:s4.fa	Vous aurez pris la mauvaise sortie.
+s	_course:s4.fa	Vous avez sûrement pris la mauvaise sortie.
+s	_course:s4.fa	Vous lisez la lettre, puis vous comprenez tout.
+s	_course:s4.fa	Zoé ne répond pas. Elle se sera couchée tôt.
+s	_course:s4.fa	À midi, elle sera rentrée.
+s	_course:s4.ne	Appelle-moi avant que je ne parte.
+s	_course:s4.ne	Appelle-moi avant que je parte.
+s	_course:s4.ne	C'est plus cher que je ne pensais.
+s	_course:s4.ne	C'est plus cher que je pensais.
+s	_course:s4.ne	C'est plus facile que je croyais.
+s	_course:s4.ne	C'est plus facile que je ne croyais.
+s	_course:s4.ne	Ce film est plus long que je ne pensais.
+s	_course:s4.ne	Elle est moins sévère que vous ne croyez.
+s	_course:s4.ne	Elle est plus fatiguée qu'elle le dit.
+s	_course:s4.ne	Elle est plus fatiguée qu'elle ne le dit.
+s	_course:s4.ne	Elle n'arrête pas de m'appeler.
+s	_course:s4.ne	Elle ne cesse de m'appeler.
+s	_course:s4.ne	Elle ne cesse de travailler.
+s	_course:s4.ne	Elle ne cesse pas de m'appeler.
+s	_course:s4.ne	Ferme la fenêtre avant qu'il ne fasse froid.
+s	_course:s4.ne	Il a peur que son fils ne réussisse pas.
+s	_course:s4.ne	Il est moins riche qu'on ne le dit.
+s	_course:s4.ne	Il est plus malin que tu ne crois.
+s	_course:s4.ne	Il faut partir avant qu'il ne pleuve.
+s	_course:s4.ne	Il faut partir avant qu'il pleuve.
+s	_course:s4.ne	Il gagne moins qu'il le dit.
+s	_course:s4.ne	Il gagne moins qu'il ne le dit.
+s	_course:s4.ne	Il gagne moins que ce qu'il dit.
+s	_course:s4.ne	Il ne cesse de pleuvoir.
+s	_course:s4.ne	Il pleut encore chez vous?
+s	_course:s4.ne	Ils craignent que la situation devienne grave.
+s	_course:s4.ne	Ils craignent que la situation ne devienne grave.
+s	_course:s4.ne	J'ai peur qu'elle ne soit fâchée.
+s	_course:s4.ne	J'ai peur qu'elle ne soit malade.
+s	_course:s4.ne	J'ai peur qu'elle soit fâchée.
+s	_course:s4.ne	J'ai peur qu'elle soit malade.
+s	_course:s4.ne	J'ai peur qu'il n'y ait pas de place.
+s	_course:s4.ne	J'ai peur qu'il ne me réponde pas.
+s	_course:s4.ne	J'ai peur qu'on ait oublié quelqu'un.
+s	_course:s4.ne	J'ai peur qu'on n'ait oublié quelqu'un.
+s	_course:s4.ne	J'ai peur que Paul ne vienne pas.
+s	_course:s4.ne	J'ai peur que le bus ne soit en retard.
+s	_course:s4.ne	J'ai peur que le bébé ne se réveille.
+s	_course:s4.ne	J'ai peur que le bébé se réveille.
+s	_course:s4.ne	J'ai peur que les enfants ne dorment pas.
+s	_course:s4.ne	J'ai peur que ma lettre n'arrive pas.
+s	_course:s4.ne	J'ai peur que mes papiers n'arrivent pas à temps.
+s	_course:s4.ne	J'ai peur que mes parents n'apprennent mon secret.
+s	_course:s4.ne	J'ai peur que mon fils ne soit malade.
+s	_course:s4.ne	J'ai peur que mon fils soit malade.
+s	_course:s4.ne	J'ai peur que mon loyer n'augmente et que mon meilleur ami ne parte.
+s	_course:s4.ne	J'ai peur que tu ne me croies pas.
+s	_course:s4.ne	J'ai peur que tu ne sois déçu.
+s	_course:s4.ne	J'ai peur que tu sois déçu.
+s	_course:s4.ne	Je crains qu'il ne soit trop tard.
+s	_course:s4.ne	Je crains que ma demande ne vous dérange, mais pourriez-vous m'envoyer le contrat?
+s	_course:s4.ne	Je n'ose le dire.
+s	_course:s4.ne	Je n'ose lui dire la vérité.
+s	_course:s4.ne	Je n'ose lui parler.
+s	_course:s4.ne	Je n'ose pas lui parler.
+s	_course:s4.ne	Je n'ose vous le demander.
+s	_course:s4.ne	Je ne peux pas vous répondre.
+s	_course:s4.ne	Je ne puis vous répondre.
+s	_course:s4.ne	Je ne sais pas quoi faire.
+s	_course:s4.ne	Je ne sais que faire.
+s	_course:s4.ne	Je t'attends ici, à moins que tu aies froid.
+s	_course:s4.ne	Je t'attends ici, à moins que tu n'aies froid.
+s	_course:s4.ne	Je veux apprendre à nager avant qu'il ne soit trop tard.
+s	_course:s4.ne	Je viendrai, à moins que tu ne préfères rester seul.
+s	_course:s4.ne	L'examen était difficile?
+s	_course:s4.ne	La ville est plus belle que j'imaginais.
+s	_course:s4.ne	La ville est plus belle que je n'imaginais.
+s	_course:s4.ne	Le bébé ne cesse de pleurer depuis hier.
+s	_course:s4.ne	Le travail est plus fatigant que je ne pensais, mais mes collègues sont plus gentils que je n'imaginais.
+s	_course:s4.ne	Mon voisin ne cesse de chanter, même la nuit.
+s	_course:s4.ne	Nous avons peur que le vol soit annulé.
+s	_course:s4.ne	Nous craignons que le vol ne soit annulé.
+s	_course:s4.ne	Nous craignons que le vol soit annulé.
+s	_course:s4.ne	Nous irons à pied, à moins que tu ne sois fatigué.
+s	_course:s4.ne	Nous mangerons dehors, à moins qu'il ne pleuve.
+s	_course:s4.ne	On craint que l'usine ne ferme.
+s	_course:s4.ne	On ira à pied, à moins que tu sois fatigué.
+s	_course:s4.ne	On rentre avant qu'il fasse nuit.
+s	_course:s4.ne	On rentre avant qu'il ne fasse nuit.
+s	_course:s4.ne	On sortira, à moins que tu ne sois malade.
+s	_course:s4.ne	On sortira, à moins que tu sois malade.
+s	_course:s4.ne	Oui, il ne cesse de pleuvoir.
+s	_course:s4.ne	Oui, il était plus difficile que je ne pensais.
+s	_course:s4.ne	Oui, il était plus difficile que je pensais.
+s	_course:s4.ne	Oui, à moins que je ne travaille.
+s	_course:s4.ne	Oui, à moins que je travaille.
+s	_course:s4.ne	Parlons-lui avant qu'elle ne parte.
+s	_course:s4.ne	Partons avant qu'il ne fasse nuit.
+s	_course:s4.ne	Partons avant que le chef arrive.
+s	_course:s4.ne	Partons avant que le chef n'arrive.
+s	_course:s4.ne	Pour éviter que le chien ne sorte, fermez la porte.
+s	_course:s4.ne	Pourquoi est-ce que tu m'appelles si tôt?
+s	_course:s4.ne	Pourquoi est-ce que tu parles si bas?
+s	_course:s4.ne	Qu'est-ce qui t'inquiète pour demain?
+s	_course:s4.ne	Quand est-ce qu'on rentre?
+s	_course:s4.ne	Rangeons tout avant que les clients arrivent.
+s	_course:s4.ne	Rangeons tout avant que les clients n'arrivent.
+s	_course:s4.ne	Rentrons avant que les magasins ne ferment.
+s	_course:s4.ne	Réserve vite, avant que l'hôtel ne soit plein. J'ai peur que tu ne trouves pas de chambre.
+s	_course:s4.ne	Samedi, nous irons à la montagne, à moins qu'il ne neige.
+s	_course:s4.ne	Tu viendras dimanche?
+s	_course:s4.nom	Appelez-nous avant le départ du train.
+s	_course:s4.nom	Appelez-nous avant que le train parte.
+s	_course:s4.nom	Après la perte de ses clés, elle a changé la porte.
+s	_course:s4.nom	C'est l'augmentation des prix.
+s	_course:s4.nom	C'est la réparation du toit.
+s	_course:s4.nom	Comment est-ce que vous avez trouvé cet appartement?
+s	_course:s4.nom	Des bénévoles ont nettoyé les plages.
+s	_course:s4.nom	Elle est fermée en raison d'un accident.
+s	_course:s4.nom	En raison d'un départ en voyage, je dois annuler notre rendez-vous de jeudi. Je vous prie de m'excuser.
+s	_course:s4.nom	En raison de travaux, l'ascenseur sera arrêté lundi. Merci de votre patience.
+s	_course:s4.nom	Grâce à votre aide, j'ai trouvé du travail.
+s	_course:s4.nom	Grâce à votre aide, j'ai trouvé un travail.
+s	_course:s4.nom	Grâce à votre travail, la préparation du projet a été rapide. Merci à tous.
+s	_course:s4.nom	J'ai trouvé ce travail grâce à toi.
+s	_course:s4.nom	J'attends l'arrivée du colis.
+s	_course:s4.nom	J'attends l'arrivée du paquet.
+s	_course:s4.nom	Je l'ai rencontrée lors d'une réunion.
+s	_course:s4.nom	Je suis restée chez moi en raison de la maladie de mon fils.
+s	_course:s4.nom	Je suis restée chez moi parce que mon fils était malade.
+s	_course:s4.nom	Je vous écris parce que vous m'avez appelé.
+s	_course:s4.nom	Je vous écris suite à votre annonce.
+s	_course:s4.nom	Je vous écris suite à votre appel.
+s	_course:s4.nom	L'arrivée de l'avion est affichée sur l'écran.
+s	_course:s4.nom	L'arrivée du président à Genève
+s	_course:s4.nom	L'arrivée du train est prévue à huit heures.
+s	_course:s4.nom	L'augmentation des loyers inquiète les familles.
+s	_course:s4.nom	L'augmentation des prix inquiète les familles.
+s	_course:s4.nom	L'augmentation des prix m'inquiète.
+s	_course:s4.nom	L'ouverture d'un métro a tout changé.
+s	_course:s4.nom	L'ouverture d'un nouveau musée
+s	_course:s4.nom	L'ouverture du métro a tout changé.
+s	_course:s4.nom	La construction d'un pont
+s	_course:s4.nom	La fermeture de l'usine a surpris tout le monde.
+s	_course:s4.nom	La fermeture de l'école est une mauvaise nouvelle.
+s	_course:s4.nom	La fermeture de la piscine a surpris les habitants.
+s	_course:s4.nom	La fermeture de trois écoles
+s	_course:s4.nom	La fermeture des petits magasins m'inquiète, parce que les personnes âgées ne peuvent pas aller loin.
+s	_course:s4.nom	La loi va changer.
+s	_course:s4.nom	La perte de mon passeport m'a compliqué la vie.
+s	_course:s4.nom	La préparation des plats prend deux heures.
+s	_course:s4.nom	La recherche de l'appartement, la signature du contrat, le nettoyage de l'ancien logement et l'arrivée des meubles.
+s	_course:s4.nom	La route est fermée en raison d'un accident.
+s	_course:s4.nom	La réparation de l'ascenseur a coûté cher.
+s	_course:s4.nom	La réparation du toit est prévue lundi.
+s	_course:s4.nom	La signature du contrat aura lieu demain.
+s	_course:s4.nom	La vente d'un tableau de Picasso
+s	_course:s4.nom	La vente des billets commence lundi.
+s	_course:s4.nom	Le bus ne passe pas en raison de la grève des chauffeurs.
+s	_course:s4.nom	Le bus ne passe pas parce que les chauffeurs font grève.
+s	_course:s4.nom	Le changement d'adresse se fait en ligne.
+s	_course:s4.nom	Le changement de la loi
+s	_course:s4.nom	Le changement des horaires pose un problème.
+s	_course:s4.nom	Le départ des élèves en vacances
+s	_course:s4.nom	Le départ du train est prévu à neuf heures.
+s	_course:s4.nom	Le magasin est fermé en raison de la grève.
+s	_course:s4.nom	Le mariage de ma sœur a eu lieu à la mairie.
+s	_course:s4.nom	Le musée est fermé en raison de travaux.
+s	_course:s4.nom	Le musée est fermé parce qu'il y a des travaux.
+s	_course:s4.nom	Le métro est arrêté en raison d'un accident.
+s	_course:s4.nom	Le nettoyage de la cuisine m'a pris deux heures.
+s	_course:s4.nom	Le nettoyage des bureaux commence à sept heures.
+s	_course:s4.nom	Le nettoyage des plages
+s	_course:s4.nom	Le nettoyage des plages par des bénévoles
+s	_course:s4.nom	Le président est arrivé à Genève.
+s	_course:s4.nom	Le stationnement est interdit devant l'école.
+s	_course:s4.nom	Le vol est annulé en raison du mauvais temps.
+s	_course:s4.nom	Les prix ont augmenté.
+s	_course:s4.nom	Les élèves sont partis en vacances.
+s	_course:s4.nom	Lors de la visite de l'usine, j'ai rencontré le directeur. Il nous a présenté les changements prévus.
+s	_course:s4.nom	Madame, suite à notre conversation, je vous envoie les documents pour la location de l'appartement. Cordialement.
+s	_course:s4.nom	Nous attendons l'arrivée du médecin.
+s	_course:s4.nom	Nous avons réussi grâce à votre aide.
+s	_course:s4.nom	Nous avons réussi parce que vous nous avez aidés.
+s	_course:s4.nom	Nous nous sommes rencontrés lors d'un voyage d'affaires.
+s	_course:s4.nom	Nous nous sommes rencontrés lors de la visite de l'usine.
+s	_course:s4.nom	On a annulé le concert.
+s	_course:s4.nom	On a fermé trois écoles.
+s	_course:s4.nom	On a fêté l'ouverture d'une nouvelle librairie.
+s	_course:s4.nom	On construit un pont.
+s	_course:s4.nom	On s'est rencontrés lors d'un voyage d'affaires.
+s	_course:s4.nom	On s'est rencontrés lors de la visite de l'usine.
+s	_course:s4.nom	On s'est rencontrés pendant qu'on visitait l'usine.
+s	_course:s4.nom	Ouverture d'une nouvelle ligne de métro. Augmentation du prix des loyers. Fermeture de la piscine pour travaux.
+s	_course:s4.nom	Pourquoi est-ce que la route est fermée?
+s	_course:s4.nom	Pourquoi est-ce que vous nous écrivez?
+s	_course:s4.nom	Qu'est-ce que vous attendez?
+s	_course:s4.nom	Qu'est-ce qui a changé?
+s	_course:s4.nom	Qu'est-ce qui est prévu lundi?
+s	_course:s4.nom	Qu'est-ce qui vous inquiète?
+s	_course:s4.nom	Quand est-ce que vous avez rencontré Mme Rey?
+s	_course:s4.nom	Suite à notre conversation, je vous envoie les documents.
+s	_course:s4.nom	Suite à votre appel, je vous envoie le contrat.
+s	_course:s4.nom	Un nouveau musée a ouvert.
+s	_course:s4.nom	Un tableau de Picasso a été vendu.
+s	_course:s4.nom	Vous recevrez les clés quand vous arriverez.
+s	_course:s4.nom	Vous recevrez les clés à votre arrivée.
+w	_course:s4.nom	L'annulation du concert
+w	_course:s4.nom	L'augmentation des prix
+s	_course:s4.ppacc	C'est ma mère qui l'a faite.
+s	_course:s4.ppacc	C'est une photo que mon père a prise en 1990. Je l'ai mise dans ma chambre.
+s	_course:s4.ppacc	Combien de films as-tu vus ce mois-ci?
+s	_course:s4.ppacc	Combien de films est-ce que tu as vus ce mois-ci?
+s	_course:s4.ppacc	Combien de photos est-ce que tu as prises?
+s	_course:s4.ppacc	Des cerises? J'en ai mangé beaucoup.
+s	_course:s4.ppacc	Des croissants? Oui, j'en ai mangé deux.
+s	_course:s4.ppacc	Des pommes? J'en ai acheté hier.
+s	_course:s4.ppacc	Des pommes? J'en ai acheté un kilo.
+s	_course:s4.ppacc	Elle a acheté des fleurs.
+s	_course:s4.ppacc	Elle a ouvert la fenêtre du salon.
+s	_course:s4.ppacc	Elle a vendu sa voiture.
+s	_course:s4.ppacc	Elle a écrit des livres. Ils sont drôles.
+s	_course:s4.ppacc	Elle l'a vendue.
+s	_course:s4.ppacc	Il a fait la vaisselle.
+s	_course:s4.ppacc	Il l'a faite.
+s	_course:s4.ppacc	J'ai acheté des chaussures et je les ai déjà portées. J'ai pris un livre, mais je ne l'ai pas ouvert.
+s	_course:s4.ppacc	J'ai acheté des pommes.
+s	_course:s4.ppacc	J'ai acheté les fleurs au marché.
+s	_course:s4.ppacc	J'ai ouvert la fenêtre et j'ai mis la table.
+s	_course:s4.ppacc	J'ai perdu mes lunettes dans le train.
+s	_course:s4.ppacc	J'ai reçu des fleurs. Elles sentent bon.
+s	_course:s4.ppacc	J'ai téléphoné à mes sœurs.
+s	_course:s4.ppacc	J'ai vu tes amies au marché.
+s	_course:s4.ppacc	J'ai écrit à mes cousins. Je leur ai raconté mon voyage.
+s	_course:s4.ppacc	J'avais perdu ma bague. Je l'ai cherchée partout et je l'ai retrouvée dans la cuisine.
+s	_course:s4.ppacc	J'en ai acheté.
+s	_course:s4.ppacc	Je les ai mises dans l'entrée.
+s	_course:s4.ppacc	Je les ai mises sur la table.
+s	_course:s4.ppacc	Je leur ai dit bonjour.
+s	_course:s4.ppacc	Je leur ai téléphoné.
+s	_course:s4.ppacc	Je leur ai écrit hier.
+s	_course:s4.ppacc	La chanson que tu as chantée est triste.
+s	_course:s4.ppacc	La fenêtre? Je l'ai déjà ouverte.
+s	_course:s4.ppacc	La lettre qu'Ana a écrite est très longue.
+s	_course:s4.ppacc	La lettre que j'ai écrite est sur la table.
+s	_course:s4.ppacc	La meilleure décision que j'ai prise, c'est de venir ici. J'ai appris une langue.
+s	_course:s4.ppacc	La meilleure soupe que j'ai mangée, c'était chez ma tante, à Puebla.
+s	_course:s4.ppacc	La photo que tu as prise est belle.
+s	_course:s4.ppacc	La porte ? C'est Paul qui l'a ouverte.
+s	_course:s4.ppacc	La porte, qui l'a ouverte?
+s	_course:s4.ppacc	La soupe qu'on a mangée était froide.
+s	_course:s4.ppacc	La soupe que l'on a mangée était froide.
+s	_course:s4.ppacc	La tarte que Léa a faite est délicieuse.
+s	_course:s4.ppacc	Les fleurs que j'ai reçues sentent bon.
+s	_course:s4.ppacc	Les livres qu'elle a écrits sont drôles.
+s	_course:s4.ppacc	Les livres que j'ai lus cet été étaient longs.
+s	_course:s4.ppacc	Les livres que j'ai lus cette année étaient tristes, mais je vous conseille le dernier.
+s	_course:s4.ppacc	Les photos que j'ai prises sont dans ce dossier.
+s	_course:s4.ppacc	Les photos que tu as prises sont jolies.
+s	_course:s4.ppacc	Les voisines? Je ne leur ai pas répondu.
+s	_course:s4.ppacc	Ma montre? Je l'ai perdue.
+s	_course:s4.ppacc	Ma mère l'a faite.
+s	_course:s4.ppacc	Ma voiture, je l'ai vendue en mai.
+s	_course:s4.ppacc	Marie a acheté des fleurs.
+s	_course:s4.ppacc	Marie a oublié son sac.
+s	_course:s4.ppacc	Marie a écrit trois mails ce matin.
+s	_course:s4.ppacc	Mes clés? Je les ai laissées à la maison.
+s	_course:s4.ppacc	Mes lunettes? Je les ai perdues dans le train.
+s	_course:s4.ppacc	Mes parents? Je leur ai parlé ce matin.
+s	_course:s4.ppacc	Non, je ne l'ai pas invitée.
+s	_course:s4.ppacc	Nous avons mis les valises dans la voiture.
+s	_course:s4.ppacc	Nous avons vu tes amis.
+s	_course:s4.ppacc	Nous les avons vus.
+s	_course:s4.ppacc	On a mangé une soupe. Elle était froide.
+s	_course:s4.ppacc	Oui, j'en ai pris beaucoup.
+s	_course:s4.ppacc	Oui, je l'ai vendue en mars.
+s	_course:s4.ppacc	Oui, je les ai fermées.
+s	_course:s4.ppacc	Oui, je leur ai parlé hier.
+s	_course:s4.ppacc	Oui, nous l'avons vendue en mars.
+s	_course:s4.ppacc	Où est-ce que tu as mis mes chaussures?
+s	_course:s4.ppacc	Où sont les clés que je t'ai données ?
+s	_course:s4.ppacc	Parmi les villes que j'ai visitées, c'est Lyon que j'ai préférée.
+s	_course:s4.ppacc	Qu'est-ce que Marie a acheté?
+s	_course:s4.ppacc	Quelle robe as-tu choisie?
+s	_course:s4.ppacc	Quels films avez-vous vus ce mois-ci?
+s	_course:s4.ppacc	Quels pays est-ce que vous avez visités?
+s	_course:s4.ppacc	Qui a fait cette tarte?
+s	_course:s4.ppacc	Tes clés? Je les ai vues sur la porte.
+s	_course:s4.ppacc	Tu as fermé les fenêtres?
+s	_course:s4.ppacc	Tu as invité ta cousine?
+s	_course:s4.ppacc	Tu as parlé à tes voisines?
+s	_course:s4.ppacc	Tu as pris des photos?
+s	_course:s4.ppacc	Tu as pris une photo. Elle est belle.
+s	_course:s4.ppacc	Vous avez vendu votre voiture?
+s	_course:s4.ps	Alors, il devint un beau prince.
+s	_course:s4.ps	Au printemps, ils ouvrirent un hôtel.
+s	_course:s4.ps	Ce n'était que le chat du voisin.
+s	_course:s4.ps	Dans le noir, elle vit deux yeux jaunes.
+s	_course:s4.ps	Elle a cru à son histoire.
+s	_course:s4.ps	Elle a eu peur du loup.
+s	_course:s4.ps	Elle a fait ses valises et a pris le train.
+s	_course:s4.ps	Elle a fait ses valises et elle a pris le train.
+s	_course:s4.ps	Elle a mis son manteau rouge.
+s	_course:s4.ps	Elle a pris le train de huit heures.
+s	_course:s4.ps	Elle a pris le train.
+s	_course:s4.ps	Elle a voulu ouvrir la porte, mais elle n'a pas pu.
+s	_course:s4.ps	Elle a voulu ouvrir la porte.
+s	_course:s4.ps	Elle entra et ferma la porte. Qu'est-ce qu'elle a fait?
+s	_course:s4.ps	Elle est entrée et a fermé la porte.
+s	_course:s4.ps	Elle est entrée et elle a fermé la porte.
+s	_course:s4.ps	Elle est née à Lyon et a vécu à Paris.
+s	_course:s4.ps	Elle est née à Lyon et elle a vécu à Paris.
+s	_course:s4.ps	Elle est partie en train.
+s	_course:s4.ps	Elle est venue seule.
+s	_course:s4.ps	Elle fit ses valises et prit le train.
+s	_course:s4.ps	Elle fit un grand feu.
+s	_course:s4.ps	Elle n'a pas répondu.
+s	_course:s4.ps	Elle ne put dormir. Elle a bien dormi?
+s	_course:s4.ps	Elle ne répondit pas.
+s	_course:s4.ps	Elle prit le train de huit heures. Comment est-ce qu'elle est partie?
+s	_course:s4.ps	Elle prit une lampe et ouvrit la porte.
+s	_course:s4.ps	Elle s'est habillée et elle est partie.
+s	_course:s4.ps	Elle s'est habillée et est partie.
+s	_course:s4.ps	Elle s'habilla et partit.
+s	_course:s4.ps	Elle voulut partir, mais il était trop tard.
+s	_course:s4.ps	Enfin, un médecin vint et le roi guérit.
+s	_course:s4.ps	Il a cru voir un loup.
+s	_course:s4.ps	Il a dû vendre son cheval.
+s	_course:s4.ps	Il a fait froid toute la semaine.
+s	_course:s4.ps	Il a fait froid.
+s	_course:s4.ps	Il a lu la lettre et a souri.
+s	_course:s4.ps	Il a lu la lettre et il a souri.
+s	_course:s4.ps	Il a ouvert la porte et est entré.
+s	_course:s4.ps	Il a ouvert la porte et il est entré.
+s	_course:s4.ps	Il a pris son chapeau et est sorti.
+s	_course:s4.ps	Il a pris son chapeau et il est sorti.
+s	_course:s4.ps	Il a pris son chapeau.
+s	_course:s4.ps	Il a vu une maison dans la forêt.
+s	_course:s4.ps	Il a vécu cent ans.
+s	_course:s4.ps	Il a été médecin pendant trente ans.
+s	_course:s4.ps	Il a été médecin toute sa vie.
+s	_course:s4.ps	Il a été médecin.
+s	_course:s4.ps	Il alla à Rome à pied.
+s	_course:s4.ps	Il but lentement, puis il paya.
+s	_course:s4.ps	Il but un verre d'eau et dit merci.
+s	_course:s4.ps	Il crut voir un loup.
+s	_course:s4.ps	Il demanda un verre d'eau au serveur.
+s	_course:s4.ps	Il est allé à Rome à pied.
+s	_course:s4.ps	Il est parti parce qu'il a vu le feu.
+s	_course:s4.ps	Il fit froid toute la semaine. Quel temps est-ce qu'il a fait?
+s	_course:s4.ps	Il fut médecin pendant trente ans. Qu'est-ce qu'il a fait dans la vie?
+s	_course:s4.ps	Il le chercha toute la journée.
+s	_course:s4.ps	Il lut la lettre et sourit.
+s	_course:s4.ps	Il ouvrit la porte et entra.
+s	_course:s4.ps	Il publia son premier livre à vingt ans.
+s	_course:s4.ps	Il raccrocha, mais il ne dormit plus.
+s	_course:s4.ps	Il revint à Paris et y mourut en 1885.
+s	_course:s4.ps	Il sortit sans dire un mot.
+s	_course:s4.ps	Il vit une lumière au loin.
+s	_course:s4.ps	Il était une fois un roi qui avait trois filles.
+s	_course:s4.ps	Ils achetèrent une ferme en Bretagne. Qu'est-ce qu'ils ont acheté?
+s	_course:s4.ps	Ils achetèrent une vieille maison en automne.
+s	_course:s4.ps	Ils burent du vin et chantèrent.
+s	_course:s4.ps	Ils durent vendre leur maison.
+s	_course:s4.ps	Ils ont acheté une ferme en Bretagne.
+s	_course:s4.ps	Ils ont acheté une ferme.
+s	_course:s4.ps	Ils ont bu du vin et ils ont chanté.
+s	_course:s4.ps	Ils ont bu du vin et ont chanté.
+s	_course:s4.ps	Ils ont dû vendre leur maison.
+s	_course:s4.ps	Ils ont eu froid.
+s	_course:s4.ps	Ils ont marché toute la nuit.
+s	_course:s4.ps	Ils ont vu un loup dans la forêt.
+s	_course:s4.ps	Ils prirent du vin et du pain.
+s	_course:s4.ps	Ils se marièrent le mois suivant.
+s	_course:s4.ps	Ils se sont mariés et ils ont eu deux enfants.
+s	_course:s4.ps	Ils se sont mariés et ont eu deux enfants.
+s	_course:s4.ps	Ils travaillèrent tout l'hiver.
+s	_course:s4.ps	Ils vécurent heureux et eurent beaucoup d'enfants.
+s	_course:s4.ps	J'ai entendu un bruit dans la cuisine. J'ai pris une chaise, j'ai ouvert la porte et j'ai vu mon chat.
+s	_course:s4.ps	Je lis des petites histoires. Au début, je ne comprenais pas le passé simple, mais maintenant ça va.
+s	_course:s4.ps	La femme eut peur, mais elle ouvrit.
+s	_course:s4.ps	La princesse embrassa l'animal.
+s	_course:s4.ps	La reine fut jalouse.
+s	_course:s4.ps	Le lendemain, ils trouvèrent une vieille clé sur la table.
+s	_course:s4.ps	Le lendemain, le chien attendait devant la porte.
+s	_course:s4.ps	Le loup a eu honte. Il a fait un gâteau pour la grand-mère et ils sont devenus amis.
+s	_course:s4.ps	Le loup vit le feu et partit. Pourquoi est-ce que le loup est parti?
+s	_course:s4.ps	Le médecin est venu tout de suite.
+s	_course:s4.ps	Le petit garçon perdit son chien au marché.
+s	_course:s4.ps	Le roi a été très malade.
+s	_course:s4.ps	Le roi est mort sans enfants.
+s	_course:s4.ps	Le soir, il rentra seul et pleura.
+s	_course:s4.ps	Le soldat ne répondit pas.
+s	_course:s4.ps	Le téléphone sonna à minuit.
+s	_course:s4.ps	Le vieil homme est mort en hiver.
+s	_course:s4.ps	Le vieil homme mourut en hiver.
+s	_course:s4.ps	Les deux frères se sont levés.
+s	_course:s4.ps	Les enfants chantèrent toute la soirée.
+s	_course:s4.ps	Les premiers clients arrivèrent au mois de mai.
+s	_course:s4.ps	Les soldats arrivèrent le matin.
+s	_course:s4.ps	Les soldats sont arrivés le matin.
+s	_course:s4.ps	Les trois sœurs sont parties à minuit.
+s	_course:s4.ps	Les voisins ont fait une grande fête.
+s	_course:s4.ps	Les voisins sont venus nous aider.
+s	_course:s4.ps	Les voisins sont venus.
+s	_course:s4.ps	Les voisins vinrent nous aider. Qui est venu vous aider?
+s	_course:s4.ps	Marie entendit un bruit dans le jardin.
+s	_course:s4.ps	Mon grand-père a vu ma grand-mère à une fête. Il a voulu danser avec elle, mais elle a dit non.
+s	_course:s4.ps	Non, elle n'a pas pu dormir.
+s	_course:s4.ps	On raconte qu'une femme a perdu ses enfants près de la rivière. Depuis ce jour, elle les cherche et elle pleure la nuit.
+s	_course:s4.ps	Parce qu'il a vu le feu.
+s	_course:s4.ps	Paul se leva et répondit.
+s	_course:s4.ps	Personne n'a parlé.
+s	_course:s4.ps	Personne ne parla.
+s	_course:s4.ps	Plus tard, il dut quitter la France.
+s	_course:s4.ps	Ses filles cherchèrent un médecin partout.
+s	_course:s4.ps	Son frère vint la chercher.
+s	_course:s4.ps	Un homme entra dans un café.
+s	_course:s4.ps	Un jour, ce roi tomba malade.
+s	_course:s4.ps	Un soir, un vieil homme frappa à la porte.
+s	_course:s4.ps	Une petite fille est allée chez sa grand-mère. Dans la forêt, elle a rencontré un loup. À la fin, un chasseur l'a sauvée.
+s	_course:s4.ps	Victor Hugo est né à Besançon.
+s	_course:s4.ps	Victor Hugo naquit à Besançon en 1802.
+s	_course:s4.ps	À la fin, le frère est revenu et il a tout raconté. Personne n'a voulu le croire.
+s	_course:s4.pvx	C'est difficile, mais c'est faisable.
+s	_course:s4.pvx	C'est difficile, mais faisable.
+s	_course:s4.pvx	Ce café est froid et trop fort: il est imbuvable.
+s	_course:s4.pvx	Ce chauffeur s'est vu retirer le permis.
+s	_course:s4.pvx	Ce chauffeur s'est vu retirer son permis.
+s	_course:s4.pvx	Ce formulaire est à remplir au stylo noir.
+s	_course:s4.pvx	Ce formulaire est à remplir.
+s	_course:s4.pvx	Ce livre est facile à lire.
+s	_course:s4.pvx	Ce message est illisible.
+s	_course:s4.pvx	Ce message n'est pas lisible.
+s	_course:s4.pvx	Ce pantalon est à laver à la main.
+s	_course:s4.pvx	Ce pull, on peut le laver en machine?
+s	_course:s4.pvx	Ce sac est lavable, réutilisable et facile à porter. Il est à vendre à dix euros.
+s	_course:s4.pvx	Ce sac est réutilisable.
+s	_course:s4.pvx	Ce texte est facile à comprendre.
+s	_course:s4.pvx	Ce travail est à refaire.
+s	_course:s4.pvx	Ce verre se lave en machine: il est lavable.
+s	_course:s4.pvx	Certains voyageurs se sont vu interdire l'accès au quai.
+s	_course:s4.pvx	Ces médicaments sont à prendre le matin.
+s	_course:s4.pvx	Ces papiers sont à jeter.
+s	_course:s4.pvx	Cet appartement est à louer.
+s	_course:s4.pvx	Cette eau n'est pas buvable.
+s	_course:s4.pvx	Cette eau n'est pas potable.
+s	_course:s4.pvx	Cette lettre est à signer avant midi.
+s	_course:s4.pvx	Cette recette est compliquée?
+s	_course:s4.pvx	Cette viande est immangeable.
+s	_course:s4.pvx	Cette viande n'est pas mangeable.
+s	_course:s4.pvx	Deux cents personnes se sont vu refuser l'entrée du stade.
+s	_course:s4.pvx	Elle s'est vu offrir un voyage au Canada.
+s	_course:s4.pvx	Elle s'est vu refuser l'entrée.
+s	_course:s4.pvx	Elle s'est vu refuser le visa.
+s	_course:s4.pvx	Elle s'est vu refuser son visa.
+s	_course:s4.pvx	Fermez les yeux et laissez-vous guider.
+s	_course:s4.pvx	Il faut prendre ces médicaments le matin.
+s	_course:s4.pvx	Il faut remplir ce formulaire.
+s	_course:s4.pvx	Il s'est laissé convaincre.
+s	_course:s4.pvx	Il s'est laissé influencer par ses amis.
+s	_course:s4.pvx	Il s'est laissé voler par un inconnu.
+s	_course:s4.pvx	Il s'est vu offrir un poste à Paris.
+s	_course:s4.pvx	Il s'est vu refuser l'entrée.
+s	_course:s4.pvx	Il s'est vu refuser son prêt.
+s	_course:s4.pvx	Il y a trois chambres à louer dans cette rue.
+s	_course:s4.pvx	Il y a une maison à vendre dans mon village.
+s	_course:s4.pvx	Ils ont donné un prix à ta tante?
+s	_course:s4.pvx	Ils se sont vu offrir un cadeau.
+s	_course:s4.pvx	Ils sont à jeter.
+s	_course:s4.pvx	Je me suis laissé convaincre d'acheter une moto. Je ne le regrette pas!
+s	_course:s4.pvx	Je me suis laissé convaincre.
+s	_course:s4.pvx	Je me suis laissé surprendre par la pluie.
+s	_course:s4.pvx	Je me suis laissé tenter par le dessert.
+s	_course:s4.pvx	Karim s'est vu refuser un visa.
+s	_course:s4.pvx	La soupe était froide et immangeable, et le café, imbuvable.
+s	_course:s4.pvx	Le client s'est vu refuser l'entrée du casino.
+s	_course:s4.pvx	Le rapport est à finir pour vendredi, deux mails sont à envoyer et la réunion est à préparer.
+s	_course:s4.pvx	Le voleur n'a pas résisté à la police.
+s	_course:s4.pvx	Le voleur s'est laissé arrêter par la police.
+s	_course:s4.pvx	Le voleur s'est laissé arrêter.
+s	_course:s4.pvx	Les devoirs sont à rendre pour lundi.
+s	_course:s4.pvx	Ma sœur s'est vu offrir un poste à Berlin.
+s	_course:s4.pvx	Mon collègue me crie dessus. Qu'est-ce que je dois faire?
+s	_course:s4.pvx	Mon oncle s'est vu offrir un poste de professeur à Montréal. Il a tout de suite accepté.
+s	_course:s4.pvx	Ne te laisse pas faire!
+s	_course:s4.pvx	Ne te laisse pas faire! Dis-lui calmement que ses demandes ne sont pas faisables.
+s	_course:s4.pvx	Ne te laisse pas tromper par ses promesses.
+s	_course:s4.pvx	Non, c'est illisible.
+s	_course:s4.pvx	Non, elle est facile à faire.
+s	_course:s4.pvx	Non, il est illisible.
+s	_course:s4.pvx	Nous nous sommes laissé convaincre par le vendeur.
+s	_course:s4.pvx	On a offert un poste à Berlin à ma sœur.
+s	_course:s4.pvx	On a refusé un visa à Karim.
+s	_course:s4.pvx	On a retiré le permis à ce chauffeur.
+s	_course:s4.pvx	On ne peut pas lire ce message.
+s	_course:s4.pvx	On ne peut pas manger cette viande.
+s	_course:s4.pvx	On peut utiliser ce sac plusieurs fois.
+s	_course:s4.pvx	Oui, elle s'est vu remettre un prix.
+s	_course:s4.pvx	Oui, il est lavable en machine.
+s	_course:s4.pvx	Oui, je me suis laissé tenter.
+s	_course:s4.pvx	Parce qu'il s'est vu refuser l'entrée.
+s	_course:s4.pvx	Pourquoi est-ce que Marc est furieux?
+s	_course:s4.pvx	Qu'est-ce qu'on fait de ces papiers?
+s	_course:s4.pvx	Ses amis l'ont influencé.
+s	_course:s4.pvx	Son écriture est illisible: je ne comprends rien.
+s	_course:s4.pvx	Ton écriture est illisible.
+s	_course:s4.pvx	Ton écriture est petite, mais lisible.
+s	_course:s4.pvx	Tout était faux: l'exercice est à refaire.
+s	_course:s4.pvx	Tu arrives à lire son message?
+s	_course:s4.pvx	Tu ne dois pas te laisser faire.
+s	_course:s4.pvx	Tu voulais un petit téléphone, et tu as pris le plus cher?
+s	_course:s4.pvx	Une famille s'est vu refuser l'accès à l'avion parce que son chien était trop gros.
+s	_course:s4.pvx	Votre projet est difficile, mais faisable.
+s	_course:s4.pvx	À louer: chambre calme près de la gare. Le loyer est à payer au début du mois.
+s	_course:s4.sjp	Bien qu'elle ait beaucoup travaillé, elle a raté l'examen.
+s	_course:s4.sjp	Bien qu'elle ait beaucoup travaillé, elle a raté son examen.
+s	_course:s4.sjp	Bien qu'elle ait beaucoup étudié, elle a raté l'examen.
+s	_course:s4.sjp	Bien qu'il ait neigé, nous sommes sortis.
+s	_course:s4.sjp	Bien qu'il ait plu, la fête était belle.
+s	_course:s4.sjp	Bien qu'il se soit levé tôt, il est arrivé en retard.
+s	_course:s4.sjp	Bien que nous ayons raté notre avion, c'était un beau voyage.
+s	_course:s4.sjp	Bien que nous soyons arrivés tôt, il n'y avait plus de places.
+s	_course:s4.sjp	C'est bien que tu aies téléphoné à ta mère.
+s	_course:s4.sjp	C'est bizarre qu'elle n'ait pas répondu.
+s	_course:s4.sjp	C'est dommage qu'ils aient perdu le match.
+s	_course:s4.sjp	C'est dommage qu'ils aient vendu la maison.
+s	_course:s4.sjp	C'est dommage qu'ils aient vendu leur maison.
+s	_course:s4.sjp	C'est dommage que Léa ait raté son vol.
+s	_course:s4.sjp	C'est dommage que mes grands-parents aient vendu leur maison à la mer.
+s	_course:s4.sjp	C'est dommage que vous ayez raté le concert.
+s	_course:s4.sjp	C'est dommage que vous ayez raté le début.
+s	_course:s4.sjp	C'est étrange qu'elle n'ait pas répondu.
+s	_course:s4.sjp	Elle est déçue que nous ayons perdu.
+s	_course:s4.sjp	Elle est déçue que son fils soit parti sans elle.
+s	_course:s4.sjp	Elle est heureuse que ses parents soient venus.
+s	_course:s4.sjp	Il a plu pendant votre mariage?
+s	_course:s4.sjp	Il est arrivé en retard bien qu'il se soit levé tôt.
+s	_course:s4.sjp	Il est possible qu'elle soit déjà partie.
+s	_course:s4.sjp	Il est possible que les filles soient rentrées en taxi.
+s	_course:s4.sjp	Il est possible que quelqu'un ait pris mon parapluie.
+s	_course:s4.sjp	Il faut que vous soyez à l'heure demain.
+s	_course:s4.sjp	Il s'est levé tôt. Il est arrivé en retard.
+s	_course:s4.sjp	J'ai oublié ton anniversaire.
+s	_course:s4.sjp	J'ai perdu mes clés.
+s	_course:s4.sjp	J'ai peur d'avoir perdu mes clés.
+s	_course:s4.sjp	J'ai peur qu'il ait eu un problème ou qu'il se soit perdu.
+s	_course:s4.sjp	J'ai peur qu'il soit parti.
+s	_course:s4.sjp	J'ai peur qu'ils aient oublié l'adresse.
+s	_course:s4.sjp	J'ai peur qu'ils se soient perdus.
+s	_course:s4.sjp	J'ai peur que le train soit déjà parti.
+s	_course:s4.sjp	J'ai réussi.
+s	_course:s4.sjp	J'espère que tu as bien dormi.
+s	_course:s4.sjp	J'espère que vous avez bien mangé.
+s	_course:s4.sjp	Je ne crois pas qu'elle soit déjà partie.
+s	_course:s4.sjp	Je ne crois pas qu'il ait dit la vérité hier.
+s	_course:s4.sjp	Je ne crois pas qu'il ait dit la vérité.
+s	_course:s4.sjp	Je ne crois pas qu'il ait dit ça.
+s	_course:s4.sjp	Je ne crois pas qu'il ait menti.
+s	_course:s4.sjp	Je ne crois pas que cet acteur ait dit ça. C'est une fausse nouvelle.
+s	_course:s4.sjp	Je ne pense pas qu'il ait dit ça.
+s	_course:s4.sjp	Je ne pense pas que Paul ait lu mon message.
+s	_course:s4.sjp	Je regrette que ma sœur se soit mariée si vite.
+s	_course:s4.sjp	Je suis allée voir ce film.
+s	_course:s4.sjp	Je suis content d'avoir réussi.
+s	_course:s4.sjp	Je suis content qu'il ait trouvé du travail.
+s	_course:s4.sjp	Je suis content que tu aies réussi ton examen.
+s	_course:s4.sjp	Je suis content que tu aies réussi.
+s	_course:s4.sjp	Je suis content que tu sois venu.
+s	_course:s4.sjp	Je suis contente d'être allée voir ce film.
+s	_course:s4.sjp	Je suis désolé d'avoir crié.
+s	_course:s4.sjp	Je suis désolé d'avoir oublié ton anniversaire.
+s	_course:s4.sjp	Je suis désolé d'avoir oublié ton anniversaire. Je t'invite à dîner samedi.
+s	_course:s4.sjp	Je suis désolé d'être arrivé en retard hier.
+s	_course:s4.sjp	Je suis désolé d'être arrivé en retard.
+s	_course:s4.sjp	Je suis désolé que vous ayez attendu une heure.
+s	_course:s4.sjp	Je suis fier d'avoir appris le français et d'être parti seul en voyage.
+s	_course:s4.sjp	Je suis fière que tu aies fini ce travail.
+s	_course:s4.sjp	Je suis heureuse que vous ayez trouvé une maison.
+s	_course:s4.sjp	Je suis heureux que tu sois venu.
+s	_course:s4.sjp	Je suis ravi qu'ils aient aimé le film.
+s	_course:s4.sjp	Je suis ravi que tu sois revenu.
+s	_course:s4.sjp	Je suis surpris que tu ne m'aies pas appelé.
+s	_course:s4.sjp	Je suis surpris que tu sois sorti hier soir.
+s	_course:s4.sjp	Je suis triste qu'elle soit partie sans dire au revoir.
+s	_course:s4.sjp	Je suis triste que mon chat soit mort.
+s	_course:s4.sjp	Je suis triste que tu sois parti hier.
+s	_course:s4.sjp	Je suis très content que ma nièce soit née et que mon frère ait trouvé un appartement.
+s	_course:s4.sjp	Marie n'est pas là. Elle est déjà partie?
+s	_course:s4.sjp	Merci d'être venue! Je suis heureuse que tu aies aimé le gâteau. J'espère que tu es bien rentrée.
+s	_course:s4.sjp	Non, je suis heureux d'être venu en France.
+s	_course:s4.sjp	Nos enfants ont gagné.
+s	_course:s4.sjp	Nous avons gagné.
+s	_course:s4.sjp	Nous avons perdu.
+s	_course:s4.sjp	Nous sommes fiers d'avoir gagné.
+s	_course:s4.sjp	Nous sommes fiers que nos enfants aient gagné.
+s	_course:s4.sjp	Oui, c'est dommage qu'il ait plu pendant notre mariage.
+s	_course:s4.sjp	Oui, c'est dommage qu'il ait plu.
+s	_course:s4.sjp	Oui, je suis content qu'il ait trouvé du travail.
+s	_course:s4.sjp	Oui, je suis fâché qu'elle ne m'ait pas invité.
+s	_course:s4.sjp	Oui, je veux que tu viennes à neuf heures.
+s	_course:s4.sjp	Parce que je suis désolé d'avoir crié.
+s	_course:s4.sjp	Pourquoi est-ce que tu t'excuses?
+s	_course:s4.sjp	Quelqu'un a pris mon parapluie.
+s	_course:s4.sjp	Ses parents sont venus.
+s	_course:s4.sjp	Ton frère a dit la vérité?
+s	_course:s4.sjp	Tu as réussi ton examen.
+s	_course:s4.sjp	Tu as réussi.
+s	_course:s4.sjp	Tu es fâché contre ta sœur?
+s	_course:s4.sjp	Tu ne m'as pas appelé.
+s	_course:s4.sjp	Tu ne regrettes pas ton voyage?
+s	_course:s4.sjp	Tu sais que Paul a trouvé du travail?
+s	_course:s4.sjp	Tu veux que je t'aide demain?
+s	_course:s4.sjp	Vous avez attendu une heure.
 s	_idioms	Acheter la robe avant la bague ? C'est mettre la charrue avant les bœufs.
 s	_idioms	Allez, deux pages à lire, ce n'est pas la mer à boire.
 s	_idioms	Appelons un chat un chat : c'est un échec.
@@ -12516,6 +13225,9 @@ s	_sheet:cxf.fai1	Je me suis fait faire une robe.
 s	_sheet:cxf.fai1	La voiture? Je la fais réparer demain.
 s	_sheet:cxf.fai1	Laisse-moi voir.
 s	_sheet:cxf.fai1	Mon frère est drôle: il me fait rire.
+s	_sheet:cxf.fan1	Dans une heure, nous aurons mangé.
+s	_sheet:cxf.fan1	Demain à midi, elle sera arrivée.
+s	_sheet:cxf.fan1	quand tu auras mangé
 s	_sheet:cxf.food1	J'ai réservé au nom de Ruiz.
 s	_sheet:cxf.food1	Je vais prendre une omelette.
 s	_sheet:cxf.food1	pour moi, le poisson.
@@ -12598,6 +13310,9 @@ s	_sheet:cxf.neg1	Il ne boit pas d'eau.
 s	_sheet:cxf.neg1	Il y a de l'eau? Non, il n'y a pas d'eau.
 s	_sheet:cxf.neg1	Je n'ai pas de vélo.
 s	_sheet:cxf.neg1	Je n'aime pas le thé.
+s	_sheet:cxf.nex1	C'est plus loin que je ne pensais.
+s	_sheet:cxf.nex1	J'ai peur qu'il ne vienne pas.
+s	_sheet:cxf.nex1	Partons avant qu'il ne soit trop tard.
 s	_sheet:cxf.ngn1	Il n'a ni voiture ni vélo.
 s	_sheet:cxf.ngn1	Je n'ai aucune envie de sortir.
 s	_sheet:cxf.ngn1	Je ne l'ai trouvé nulle part.
@@ -12608,6 +13323,9 @@ s	_sheet:cxf.ngt1	Il ne dort pas encore.
 s	_sheet:cxf.ngt1	Il ne sort jamais.
 s	_sheet:cxf.ngt1	Je n'ai qu'un frère.
 s	_sheet:cxf.ngt1	On ne voit personne.
+s	_sheet:cxf.nom1	Le concert est annulé en raison de la pluie.
+s	_sheet:cxf.nom1	la fermeture des écoles
+s	_sheet:cxf.nom1	le changement du quartier
 s	_sheet:cxf.onn1	Au Mexique, on mange beaucoup de maïs.
 s	_sheet:cxf.onn1	Ce vin se boit frais.
 s	_sheet:cxf.onn1	Elle s'est fait voler sa voiture.
@@ -12653,6 +13371,13 @@ s	_sheet:cxf.plc1	Il habite au Canada.
 s	_sheet:cxf.plc2	Où sont les toilettes? Je vais aux toilettes.
 s	_sheet:cxf.plr2	Il est heureux. Elle est heureuse.
 s	_sheet:cxf.plr2	une robe blanche
+s	_sheet:cxf.ppa1	Elle a écrit trois lettres.
+s	_sheet:cxf.ppa1	La robe que tu as choisie est belle.
+s	_sheet:cxf.ppa1	Les photos que j'ai prises sont là.
+s	_sheet:cxf.ppa1	Ma voiture, je l'ai vendue.
+s	_sheet:cxf.ppa1	Marie a acheté du pain.
+s	_sheet:cxf.ppa1	Mes clés? Je les ai perdues.
+s	_sheet:cxf.ppa1	Mes sœurs? Je leur ai téléphoné hier.
 s	_sheet:cxf.prn1	Elles dansent.
 s	_sheet:cxf.prn1	Il est là.
 s	_sheet:cxf.prn1	Je parle. J'ai faim.
@@ -12669,6 +13394,10 @@ s	_sheet:cxf.prn2	Vous venez avec nous?
 s	_sheet:cxf.prn2	Vous êtes libre lundi ?
 s	_sheet:cxf.prp1	devant l'école
 s	_sheet:cxf.prp1	à côté du cinéma
+s	_sheet:cxf.psi1	Elle a fait un gâteau.
+s	_sheet:cxf.psi1	Elle a répondu.
+s	_sheet:cxf.psi1	Il a bu un café.
+s	_sheet:cxf.psi1	ils arrivèrent
 s	_sheet:cxf.pss1	Les voisins vendent leur maison.
 s	_sheet:cxf.pss1	Ma sœur s'appelle Ana.
 s	_sheet:cxf.pss1	Madame, voici votre passeport.
@@ -12685,6 +13414,9 @@ s	_sheet:cxf.ptf1	Le matin, je bois du café.
 s	_sheet:cxf.ptf2	Elle a beaucoup de livres.
 s	_sheet:cxf.ptf2	un kilo de pommes
 s	_sheet:cxf.ptf2	un verre de lait
+s	_sheet:cxf.pvx1	Elle s'est vu offrir un poste.
+s	_sheet:cxf.pvx1	Il s'est vu refuser son visa.
+s	_sheet:cxf.pvx1	On peut laver ce pull. Il est lavable.
 s	_sheet:cxf.qel1	Avec quoi?
 s	_sheet:cxf.qel1	De quoi tu parles? De mon travail.
 s	_sheet:cxf.qel1	Qu'est-ce que tu vois ?
@@ -12762,6 +13494,11 @@ s	_sheet:cxf.shop1	elles me vont bien.
 s	_sheet:cxf.shop2	Ce sac est trop cher. Il coûte deux cents euros!
 s	_sheet:cxf.shop2	Deux tranches de jambon, s'il vous plaît.
 s	_sheet:cxf.shop2	Je voudrais une livre de fraises.
+s	_sheet:cxf.sjp1	Bien qu'il ait beaucoup travaillé, il a perdu.
+s	_sheet:cxf.sjp1	C'est bien que tu aies fini.
+s	_sheet:cxf.sjp1	Je suis content que tu sois venu hier.
+s	_sheet:cxf.sjp1	Je suis triste qu'elle soit partie.
+s	_sheet:cxf.sjp1	que nous ayons gagné
 s	_sheet:cxf.sju1	Il est possible qu'il pleuve.
 s	_sheet:cxf.sju1	Il faut que tu sois à l'heure.
 s	_sheet:cxf.sju1	Il vaut mieux qu'on parte maintenant.

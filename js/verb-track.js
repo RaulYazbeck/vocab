@@ -1585,10 +1585,12 @@ function vxOtherTense(val, ex, exact = false) {
       let f = null;
       try { f = vxForm(ex.x, k, p); } catch (e) { f = null; }
       if (!f || !f.acc || !f.acc.length) continue;
-      // The asked form itself is never "another tense" (Präsens wir = Imperativ wir…).
-      if (f.acc.some(a => ex.form.acc.some(b => vxEq(a, b)))) continue;
-      const oex = { kind: k, x: ex.x, p, form: f };
-      if (strict ? vxGradeTries(val, vxIsCommand(oex)).some(tr => f.acc.some(a => vxEq(a, tr))) : vxGrade(val, oex) === true) return t;
+      // The asked form itself is never "another tense" (Präsens wir = Imperativ wir…):
+      // only the forms the two don't share count (du hießest is both; du hießt, only the Präteritum).
+      const own = f.acc.filter(a => !ex.form.acc.some(b => vxEq(a, b)));
+      if (!own.length) continue;
+      const oex = { kind: k, x: ex.x, p, form: { ...f, acc: own } };
+      if (strict ? vxGradeTries(val, vxIsCommand(oex)).some(tr => own.some(a => vxEq(a, tr))) : vxGrade(val, oex) === true) return t;
     }
   }
   return null;

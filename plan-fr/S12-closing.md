@@ -108,3 +108,19 @@ pushed and a last test checklist for the phone.
   the earlier ones to 7 (2 rules: `prn.pl`, `dmo.de`).
 - The repository's history was 1.6 GB on 22 Dec 2026, nearly all voice files.
   Look at it again here (`du -sh .git`), with the learner, before it is a problem.
+
+## From Session 11 (23 Dec 2026)
+
+- The bonus lessons' voice: 737 clips (29,062 characters), to record in January before the voice audit;
+  `audio.tests` stays red until then.
+- (Mended in the Session 11 audit: `vt.t-slots-tense`, a real German bug, and the German `cxLevel()`.)
+
+## From the Session 11 audit (23 Dec 2026)
+
+- **Do this session in January or later**: the voice audit (§4) and a fully green `check-all` need the 737 clips.
+  On 1 January the month's count starts again: `runtime.mjs --lang fr --levels a1,a2,b1` first (it must say +0), then record.
+- Hand-tried answers paid off again: 206 of 474 right ones were refused in the bonus. Sessions 4–9 have had
+  fewer tried by hand than the 💬 units and the bonus: start §2 there, the oldest lessons first.
+- Try every section message on made-up mistakes, not only on the slip it was written for: six of the new ones spoke out of place.
+- The low-attendance scenario (*half the days skipped*) is on the edge of its goal: look at it again with 24 seeds if the clock changes.
+- Listen on the phone to a mock's text and a bonus drill once recorded.

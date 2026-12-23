@@ -22,11 +22,11 @@
 //            que tu viens ? · Viens-tu ?). A set marked fixed asks for its form.
 //   VERBS    vf: [[inf, tense, person]] and gen: { kind: "conj" } go to the
 //            French engine (grammar-fr.js via VXF): pr pc im fu co fp pq cp
-//            sj ip ge pv; persons je tu il elle nous vous ils elles.
+//            sj ip ge pv fa sp; persons je tu il elle nous vous ils elles.
 //   GLOSSES  CX_ES (js/course/fr/es.js): the Spanish of every answered sentence.
 //   STRINGS  CXF_ES: what course-de.js and course-ui.js show, in Spanish
 //            (cxT; the verb track's VXF_ES for the words both share).
-//   EXAM     DELF B1 (all four skills); the mocks open with Session 11.
+//   EXAM     DELF B1 (all four skills): the 🎓 screen, its mocks and their text (Session 11).
 // ─────────────────────────────────────────────
 
 // Letters of a French word (for regex classes), upper case.
@@ -147,12 +147,36 @@ const CXF_FEM = (() => {
   put("actif sportif naif attentif", w => w.replace(/f$/, "ve"));
   return Object.assign(m, { beau: "belle", nouveau: "nouvelle", vieux: "vieille", fou: "folle", gros: "grosse", doux: "douce", inquiet: "inquiete" });
 })();
+// Verbs whose «me» is the direct object (il m'a invitée; never il m'a dite).
+const CXF_ME_OBJ = /^(invite|appele|aide|accompagne|attendu|oublie|rencontre|reveille|reconnu|embrasse|ecoute|choque|quitte|remercie|felicite)$/;
+// d'être + participle: the subject is the one of the sentence before it («Je suis
+// désolé d'être arrivé»), and «Désolé d'être arrivé», with none written, is je.
+function cxfInfSelf(A, W, i, k) {
+  if (!/^(d'|de|apres)$/.test(A[k - 1] || "") && !/^(d'|de|apres)$/.test(A[k - 2] || "")) return null;
+  let j = k - 1, who = "";
+  while (--j >= 0) {
+    if (/^(il|elle|on|ils|elles|que|qu'|qui)$/.test(A[j])) return null;
+    if (/^(je|j'|tu|nous|vous)$/.test(A[j])) { who = /^j/.test(A[j]) ? "je" : A[j]; break; }
+  }
+  if (!who) { if (!/^(desolee?|contente?|heureu(x|se)|merci|ravie?|fiere?)$/.test(A[0] || "")) return null; who = A[0] === "merci" ? "tu" : "je"; }
+  const w = String(W[i] || "").toLowerCase(), pl = /^(nous|vous)$/.test(who), stem = pl && /s$/.test(A[i]) && !CXF_FEM[A[i]] ? A[i].slice(0, -1) : A[i];
+  const one = /és?$/.test(w) ? stem + "e" : CXF_FEM[stem] || "";
+  return one ? { who, fems: who === "nous" ? [one + "s"] : who === "vous" ? [one, one + "s"] : [one] } : null;
+}
 // The word at i, when it agrees with je / tu / nous / vous: { who, fems }.
 function cxfSelfWord(A, W, i) {
+  // («Désolée d'être…», with no je suis: still the one who speaks)
+  if (i === 0) return /^(desole|content|heureux|ravi|fier)$/.test(A[0]) && /^(d'|de|que|qu'|pour)$/.test(A[1] || "") ? { who: "je", fems: [A[0] === "desole" ? "desolee" : CXF_FEM[A[0]]] } : null;
   let k = i - 1;
   while (k > 0 && /^(pas|deja|jamais|bien|mal|tres|trop|toujours|vraiment|encore|plus|moins|souvent|si|aussi|un|peu|assez)$/.test(A[k])) k--;
-  if (A[k] === "ete") { k--; while (k > 0 && /^(pas|deja|jamais)$/.test(A[k])) k--; if (!/^(ai|as|avons|avez|avais|avions|aviez|aurais|aurions|auriez)$/.test(A[k])) return null; }
-  else if (!CXF_ETRE.test(A[k] || "")) return null;
+  if (A[k] === "ete") { k--; while (k > 0 && /^(pas|deja|jamais)$/.test(A[k])) k--; if (!/^(ai|as|avons|avez|avais|avions|aviez|aurais|aurions|auriez|aurai|auras|aurons|aurez|aie|aies|ayons|ayez)$/.test(A[k])) return null; }
+  // (désolée d'être arrivée, contente d'être venue: the one who speaks is before the infinitive)
+  else if (A[k] === "etre" || /^(m'|t'|nous|vous)$/.test(A[k] || "") && A[k + 1] === "etre") return cxfInfSelf(A, W, i, k);
+  else if (!CXF_ETRE.test(A[k] || "")) {
+    // (qu'elle ne m'ait pas invitée: I am who is invited)
+    if (/^(ai?t|a|ont|aies?|as|aient|avait|avais|avaient|avez|ayez)$/.test(A[k] || "") && /^m'$/.test(A[k - 1] || "") && CXF_ME_OBJ.test(A[i]) && !/^(le|la|les|un|une|des|du|mon|ma|mes)$/.test(A[i + 1] || "")) return { who: "je", fems: [A[i] + "e"], obj: true };
+    return null;
+  }
   // back over ne and the pronouns to the subject (or tu, vous after the verb)
   let self = false, s = k - 1;
   while (s >= 0 && /^(ne|n'|me|m'|te|t'|nous|vous|y|en)$/.test(A[s])) {
@@ -163,6 +187,8 @@ function cxfSelfWord(A, W, i) {
   const who = /^(je|j')$/.test(A[s] || "") ? "je" : /^(tu|nous|vous)$/.test(A[s] || "") ? A[s] : "";
   if (!who) return null;
   if (self && (/^(le|la|les|l'|un|une|des|du|mon|ma|mes|ton|ta|tes|compte|mal)$/.test(A[i + 1] || "") || /^(dit|demande|permis|parle|telephone|ecrit|promis|plu|menti)$/.test(A[i]))) return null;
+  // (se voir, se laisser + infinitive: someone else does it — je me suis vu refuser, never vue)
+  if (self && /^(vu|laisse|senti|entendu)$/.test(A[i]) && /(er|ir|re)$/.test(A[i + 1] || "")) return null;
   // (-é by its own accent: fatigué, not malade)
   const w = String(W[i] || "").toLowerCase(), pl = /^(nous|vous)$/.test(who), stem = pl && /és$/.test(w) ? A[i].slice(0, -1) : A[i];
   const one = /és?$/.test(w) ? stem + "e" : CXF_FEM[A[i]] || (pl && CXF_FEM[A[i].replace(/s$/, "")]) || "";
@@ -175,7 +201,7 @@ function cxfFemSelf(item, a, t) {
   const fem = {}, mas = {};
   for (let i = 0; i < A.length; i++) {
     const x = cxfSelfWord(A, W, i);
-    if (A[i] === T[i]) { if (x) mas[x.who] = true; continue; }
+    if (A[i] === T[i]) { if (x && !x.obj) mas[x.who] = true; continue; }
     if (!x || !x.fems.includes(T[i])) return false;
     fem[x.who] = true;
   }
@@ -530,7 +556,9 @@ function cxfGenQ(x, t, p) {
 // is, or when the form is in it whatever else went wrong; a miss logs what I
 // wrote in its place. French needs its own: j'ai, n'est and s'est are two words
 // each, and ne … pas or an adverb may stand inside the form (n'est pas venue).
-const CXF_AUX = new Set(["ai", "as", "a", "avons", "avez", "ont", "suis", "es", "est", "sommes", "etes", "sont"]);
+const CXF_AUX = new Set(("ai as a avons avez ont suis es est sommes etes sont avais avait avions aviez avaient etais etait etions etiez etaient " +
+  "aurai auras aura aurons aurez auront serai seras sera serons serez seront aurais aurait aurions auriez auraient serais serait serions seriez seraient " +
+  "aie aies ait ayons ayez aient sois soit soyons soyez soient").split(" "));
 const CXF_INSIDE = new Set(["ne", "n'", "pas", "jamais", "plus", "rien", "encore", "deja", "bien", "mal", "beaucoup", "trop", "toujours", "souvent"]);
 function cxfNoteVerbs(item, ok, given = "") {
   if (typeof learnNoteVerb !== "function" || typeof vxVerb !== "function" || typeof vxForm !== "function") return;
@@ -866,6 +894,103 @@ const CXF_ES = {
   "{0} rules due": "{0} reglas para hoy",
   "{0} rule due": "{0} regla para hoy",
   "{0} / {1} lessons": "{0} / {1} lecciones",
+  // the 🎓 Exam and its mocks (Session 11)
+  "No exam date yet": "Todavía sin fecha de examen",
+  "Set your finish date in ⚙️ Study plan: the countdown, the pace and the mocks all follow it.": "Pon tu fecha final en ⚙️ Plan de estudio: la cuenta regresiva, el ritmo y los simulacros salen de ahí.",
+  "Just starting": "Apenas empiezas",
+  "Your first mock opens once three lessons are done. Until then, the daily hour does the work — for {0}.": "Tu primer simulacro se abre con tres lecciones listas. Mientras, la hora diaria hace el trabajo, rumbo al {0}.",
+  "On course for {0}": "Vas bien para el {0}",
+  "Your last mock: {0}%. Keep the daily hour and your weekly conversations — that is what the oral test rewards.": "Tu último simulacro: {0}%. Sigue con la hora diaria y con tus pláticas de cada semana: eso es lo que más cuenta en el oral.",
+  "Lessons and words are on pace. Keep the daily hour and your weekly conversations — that is what the oral test rewards.": "Lecciones y palabras van a buen ritmo. Sigue con la hora diaria y con tus pláticas de cada semana: eso es lo que más cuenta en el oral.",
+  "The words are behind": "Las palabras van atrasadas",
+  "At the fastest pace, your words would be Known by {0} — after {1}. Short sessions every day help more than long ones now.": "Al ritmo más rápido, te sabrías todas las palabras el {0}, después del {1}. Ahora ayudan más las sesiones cortas de cada día que las largas.",
+  "The lessons are behind": "Las lecciones van atrasadas",
+  "Some days bring a second sheet now, so the course still ends before {0}. Coming every day keeps it there.": "Algunos días traen una segunda ficha para que el curso termine antes del {0}. Con venir todos los días, se logra.",
+  "Your last mock was hard": "Tu último simulacro estuvo difícil",
+  "{0}%{1}. The rules you missed come first in your reviews; the next mock will show the difference.": "{0}%{1}. Las reglas que fallaste salen primero en tus repasos; en el próximo se notará la diferencia.",
+  " — the weakest part: {0}": " (lo más flojo: {0})",
+  "Nearly there": "Ya casi",
+  "Your last mock: {0}%{1}. Its missed rules come first in your reviews. 80% is the mark to aim for.": "Tu último simulacro: {0}%{1}. Las reglas que fallaste salen primero en tus repasos. La meta es 80%.",
+  "Tight but on course": "Justo, pero a tiempo",
+  "The lessons come back to back to finish before {0}. Studying every day keeps the date.": "Las lecciones vienen una tras otra para terminar antes del {0}. Si estudias todos los días, llegas.",
+  "A mock was missed": "Se te pasó un simulacro",
+  "A mock went by without being done. The next one shows where you stand — do it before its deadline.": "Se cerró un simulacro sin que lo hicieras. El próximo te dirá cómo vas: hazlo antes de su fecha.",
+  "Now read it again, as an examiner would. Tick what is true.": "Ahora vuelve a leerlo como lo haría un examinador. Marca lo que sí cumple.",
+  "{0} · {1} days": "{0} · {1} días",
+  "{0} · set a date": "{0} · pon una fecha",
+  "Mock late": "Simulacro atrasado",
+  "Mock {0}": "Simulacro: {0}",
+  "Mock due {0}": "Simulacro: hasta el {0}",
+  "{0} day late · open until {1}": "{0} día de atraso · abierto hasta el {1}",
+  "{0} days late · open until {1}": "{0} días de atraso · abierto hasta el {1}",
+  "due today": "vence hoy",
+  "due tomorrow": "vence mañana",
+  "due {0} · {1} days left": "hasta el {0} · quedan {1} días",
+  "<b>Your mock's text</b> is still to write": "Te falta escribir <b>el texto del simulacro</b>",
+  "{0} mock": "Simulacro de {0}",
+  "{0} days to go": "faltan {0} días",
+  "Set your exam date": "Pon tu fecha de examen",
+  "Last mock {0}% · next {1}": "Último: {0}% · sigue {1}",
+  "First mock {0}": "Primer simulacro: {0}",
+  "Mocks after 3 lessons": "Simulacros: desde 3 lecciones",
+  "Exam": "Examen",
+  "Exam-ready on what you've learned": "Listo para el examen en lo que ya viste",
+  "Work to do — and now you know where": "Hay trabajo, y ya sabes en qué",
+  "A practice mock — not kept. Every answer still counts for its rule.": "Simulacro de práctica: no se guarda. Cada respuesta sí cuenta para su regla.",
+  "Your {0} mock, done late — kept on your 🎓 Exam page.{1} The rules you missed come first in your reviews.": "Tu simulacro de {0}, hecho con atraso, queda guardado en 🎓 Examen.{1} Las reglas que fallaste salen primero en tus repasos.",
+  "Your {0} mock — kept on your 🎓 Exam page.{1} The rules you missed come first in your reviews.": "Tu simulacro de {0} queda guardado en 🎓 Examen.{1} Las reglas que fallaste salen primero en tus repasos.",
+  " The weakest part: <b>{0}</b>.": " Lo más flojo: <b>{0}</b>.",
+  "Building and translating:": "Armar y traducir:",
+  "{0} of {1} right first time": "{0} de {1} bien a la primera",
+  "Now the text ✍️": "Ahora, el texto ✍️",
+  "Later": "Después",
+  "Practice mock": "Simulacro de práctica",
+  "Mock": "Simulacro",
+  "Leave the mock?": "¿Salir del simulacro?",
+  "This practice mock won't be finished.": "Este simulacro de práctica quedará sin terminar.",
+  "The answers so far count for your reviews, but the mock isn't kept — it stays open until you do it in one go.": "Lo que ya contestaste cuenta para tus repasos, pero el simulacro no se guarda: sigue abierto hasta que lo hagas de una sola vez.",
+  "Leave": "Salir",
+  "Keep going": "Seguir",
+  "Your scores will show here, one column a mock, from your first one.": "Aquí verás tus resultados, una columna por simulacro, desde el primero.",
+  "missed": "no hecho",
+  "done after its deadline": "hecho después de su fecha",
+  "80% — the mark to aim for": "80%: la meta",
+  "The mock's text": "El texto del simulacro",
+  "one task, as in the DELF's written part. You check it yourself with a list; it's never graded.": "una tarea, como en la parte escrita del DELF. La revisas tú con una lista; no lleva calificación.",
+  "Write it ✍️": "Escribirlo ✍️",
+  "day to your {0}": "día para tu {0}",
+  "days to your {0}": "días para tu {0}",
+  "Understanding": "Comprender",
+  "Speaking and writing": "Hablar y escribir",
+  "{0}% of the way from your first lesson": "{0}% del camino desde tu primera lección",
+  "⚙️ Study plan › finish date — the countdown and the pace follow it": "⚙️ Plan de estudio › fecha final: de ahí salen la cuenta regresiva y el ritmo",
+  "Open": "Abierto",
+  "Due tomorrow": "Vence mañana",
+  "Late": "Atrasado",
+  "Coming": "Próximo",
+  "Not yet": "Todavía no",
+  "{0} questions from everything you've learned, A1 to B1 — about 15 minutes, in one go. No sheet to peek at: what you miss goes back into your reviews.": "{0} preguntas de todo lo que ya viste, de A1 a B1: unos 15 minutos, de una sola vez. Sin fichas a la mano: lo que falles vuelve a tus repasos.",
+  "Then a text to write, as in the DELF: today or another day.": "Después, un texto como en el DELF: hoy mismo u otro día.",
+  "Due {0} — {1} days left": "Hasta el {0}: quedan {1} días",
+  "Start the {0} mock ▶": "Empezar el simulacro ▶",
+  " · a few days late": " · con unos días de atraso",
+  "Next: the {0} mock — opens <b>{1}</b>, due <b>{2}</b>.": "Sigue el de {0}: se abre el <b>{1}</b> y vence el <b>{2}</b>.",
+  "A practice mock — not kept": "Simulacro de práctica (no se guarda)",
+  "Your first mock, the {0} one, opens <b>{1}</b> — due <b>{2}</b>. It will show up on your Today card.": "Tu primer simulacro, el de {0}, se abre el <b>{1}</b> y vence el <b>{2}</b>. Saldrá en tu tarjeta de Hoy.",
+  "Your first mock opens once three lessons are done — <b>{0}/{1}</b> so far. Then two a month — one due the 15th, one due the month's last day — each with a week to do it.": "Tu primer simulacro se abre con tres lecciones listas: llevas <b>{0}/{1}</b>. Después, dos al mes: uno vence el día 15 y otro el último día del mes, cada uno con una semana para hacerlo.",
+  "Lessons": "Lecciones",
+  "on pace": "a buen ritmo",
+  "Rules learned": "Reglas aprendidas",
+  "{0} in your reviews": "{0} en tus repasos",
+  "Words known": "Palabras que ya sabes",
+  "at this pace {0}": "a este ritmo, {0}",
+  "Conversation units": "Unidades de conversación",
+  "the oral test's scenes": "las escenas del oral",
+  "Last mock:": "Último simulacro:",
+  "none yet": "todavía ninguno",
+  "{0} missed": "{0} sin hacer",
+  "Where you stand": "Cómo vas",
+  "Your mocks": "Tus simulacros",
 };
 // A rule name, a lesson title… in Spanish already: as is.
 function cxfT(s) {
@@ -875,9 +1000,25 @@ function cxfT(s) {
 }
 
 // ── THE EXAM (DELF B1, PLAN-FR.md §2 D2) ──────
-// The mock machinery is the German one; Session 11 opens it for French
-// (the screen, its texts, mocks: true). Until then the Exam stays out of sight.
-const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Comprensión oral", "Comprensión escrita", "Producción escrita", "Producción oral"] };
+// The mock machinery is the German one (course-de.js CX_MOCK); its words are in
+// CXF_ES. What is the DELF's own is here: its four parts (about) and the
+// checklist of the mock's text (text, by the text's level) — what the examiners'
+// grid looks at, in words I can check myself. Session 11 opened it.
+const CXF_EXAM = { name: "DELF B1", mocks: true, screen: true, skills: ["Comprensión oral", "Comprensión escrita", "Producción escrita", "Producción oral"],
+  text: {
+    A1: ["Contesté todo lo que pide la tarea.", "Cada verbo tiene su sujeto (*je, il, on…*) y su terminación.", "Uní las ideas con **et**, **mais** o **parce que**.", "Hablo todo el tiempo de **tu** o todo el tiempo de **vous**.", "Revisé los artículos: *le* o *la*, *un* o *une*."],
+    A2: ["Contesté todo lo que pide la tarea.", "Usé conectores: **d'abord, ensuite, mais, parce que, alors**…", "Lo que pasó va en **passé composé**; cómo era, en **imparfait**.", "Hablo todo el tiempo de **tu** o todo el tiempo de **vous**, con saludo y despedida si es un mensaje.", "Revisé las concordancias: verbo, adjetivo y participio con *être*."],
+    B1: ["Contesté **todo** lo que pide la tarea, en 160 palabras o más.", "Usé al menos **tres conectores** distintos: *d'abord, de plus, cependant, c'est pourquoi*…", "Los **tiempos** son los correctos: *passé composé* para lo que pasó, *imparfait* para la situación, *conditionnel* para proponer.", "El **registro** no cambia: *tu* o *vous* de principio a fin, con el saludo y la despedida que tocan.", "Digo qué pienso o qué sentí, con una **razón** o un **ejemplo**.", "Revisé las **concordancias**: verbo, adjetivo, participio."],
+  },
+  about: `<details class="gr-how ex-about"><summary>ℹ️ Qué pide el DELF B1</summary>
+      <p>Cuatro partes de 25 puntos. Se aprueba con <b>50 de 100</b> y al menos <b>5 en cada parte</b>.</p>
+      <p><b>🎧 Comprensión oral</b> (unos 25 min): grabaciones cortas que se oyen dos veces. <b>En la app:</b> las preguntas 🎧 y la voz de cada oración. <b>Fuera:</b> radio y pódcast en francés, un poco cada día.</p>
+      <p><b>📖 Comprensión escrita</b> (unos 45 min): encontrar datos en varios textos y entender un artículo. <b>En la app:</b> las fichas, los diálogos y las palabras. <b>Fuera:</b> una noticia corta al día.</p>
+      <p><b>✍️ Producción escrita</b> (45 min): un texto de al menos <b>160 palabras</b> con tu opinión o tu experiencia. <b>En la app:</b> ✍️ Escritura y el texto de cada simulacro. <b>Fuera:</b> que Claude o alguien te lo corrija.</p>
+      <p><b>🗣️ Producción oral</b> (unos 15 min, más 10 para preparar la última parte): hablar de ti, resolver una situación con el examinador y defender una opinión a partir de un texto. <b>En la app:</b> las unidades 💬. <b>Fuera:</b> hablar con personas, unas tres horas por semana. Es lo que más ayuda.</p>
+      <p><b>Los simulacros:</b> dos al mes, cada uno con una semana para hacerlo. El de mediados de mes se abre el día 8 y vence el 15; el de fin de mes se abre una semana antes del último día y vence ese día. Sale en tu tarjeta de Hoy hasta que lo haces. ¿Se te pasó la fecha? Hazlo de todos modos (queda como atrasado) hasta que se abra el siguiente. Solo se guarda tu primer intento. El simulacro revisa gramática y escritura: no califica tu oído ni cómo hablas.</p>
+    </details>`,
+};
 
 // à + le, de + le and their kin, whatever the lesson: said only when the lesson
 // has nothing better to say, and only when the answer has the joined word there.

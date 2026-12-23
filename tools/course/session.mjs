@@ -15,7 +15,7 @@ import { loadCourse, ROOT, LANG } from "./load.mjs";
 export const DONE = 9;
 // The French course (PLAN-FR.md §8): the last session finished. Every lesson
 // of a session up to here has all its inventory exercises with a status.
-export const DONE_FR = 10;
+export const DONE_FR = 11;
 
 // The book's map (German) or the French inventory, in the same shape.
 export function blueprintOf(lang = LANG) {

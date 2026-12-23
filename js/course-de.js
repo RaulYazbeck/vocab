@@ -2347,6 +2347,41 @@ function cxMockHistory(today = studyToday()) {
   return rows.sort((a, b) => (a.m < b.m ? -1 : a.m > b.m ? 1 : 0));
 }
 
+// ── THE MOCK'S TEXT (French: DELF B1's written production) ──
+// After the 20 questions, one text to write: a prompt of the journal at my
+// level — B1's asks 160 words, as the DELF does. It's an ordinary journal
+// entry (saved, synced and corrected like the others) that says which mock it
+// belongs to (m) and what I ticked on its checklist (k: [1, 0, …]) — never
+// scored, never part of the mock's result. German: none (the fide's writing is A1–A2).
+function cxMockHasText() { return !!(CX_FR && CXF.exam.text); }
+// A mock's text, once written (the first one, should two devices write one each).
+function cxMockText(m) { return cxMockHasText() && m ? cxJournalList().find(e => e.m === m) || null : null; }
+// The prompt a mock gives: at my level, never written first; the same one until it's written.
+function cxMockTextPrompt() {
+  const lv = cxLevel(), used = new Set(cxJournalList().map(e => e.p)), ids = cxJournalPool("", lv);
+  return cxJournalPrompt(ids.find(id => !used.has(id)) || ids[0]) || cxJournalPick(0);
+}
+// Is a text still to write for the mock done? { m, p } — until the next mock opens.
+function cxMockTextDue(today = studyToday()) {
+  if (!cxMockHasText()) return null;
+  const s = cxMockState(today);
+  if (s.st !== "done" || cxMockText(s.m)) return null;
+  const p = cxMockTextPrompt();
+  return p ? { m: s.m, p } : null;
+}
+function cxMockChecks(p) { return CXF.exam.text[p && p.lv] || CXF.exam.text.B1; }
+// For the logs: which mock a text belongs to, and what I ticked on its checklist.
+function cxMockTextNote(e) { return e && e.m ? `, the text of the ${cxMockName(e.m) || e.m} mock${Array.isArray(e.k) ? `, my own checklist ${e.k.filter(Boolean).length}/${e.k.length}` : ""}` : ""; }
+// The text saved is this mock's; a line of its checklist ticked or not.
+function cxMockTextKeep(e, m) { if (e && m && !cxMockText(m)) { e.m = m; e.k = cxMockChecks(cxJournalPrompt(e.p)).map(() => 0); saveState(); } return e; }
+function cxMockTextTick(id, i) {
+  const e = cxJournalList().find(x => x.id === id);
+  if (!e || !Array.isArray(e.k) || !(i in e.k)) return null;
+  e.k[i] = e.k[i] ? 0 : 1;
+  saveState();
+  return e;
+}
+
 // ── 🎓 READINESS (the Exam screen's hint) ────
 // Where I stand for the fide test on the finish date: the course's pace
 // (the lesson clock), the rules learned, the words (the word planner's own
@@ -2385,15 +2420,15 @@ function cxReadiness(today = studyToday()) {
   const fd = d => cxShortDate(d);
   const date = deadline ? fd(deadline) : "";
   let title = "", hint = "";
-  if (level === "none") { title = "No exam date yet"; hint = "Set your finish date in ⚙️ Study plan: the countdown, the pace and the mocks all follow it."; }
-  else if (level === "start") { title = "Just starting"; hint = `Your first mock opens once three lessons are done. Until then, the daily hour does the work — for ${date}.`; }
-  else if (level === "green") { title = `On course for ${date}`; hint = mock.pct !== null ? `Your last mock: ${mock.pct}%. Keep the daily hour and your weekly conversations — that is what the oral test rewards.` : "Lessons and words are on pace. Keep the daily hour and your weekly conversations — that is what the oral test rewards."; }
-  else if (red.includes("words")) { title = "The words are behind"; hint = `At the fastest pace, your words would be Known by ${fd(words.eta)} — after ${date}. Short sessions every day help more than long ones now.`; }
-  else if (red.includes("lessons")) { title = "The lessons are behind"; hint = `Some days bring a second sheet now, so the course still ends before ${date}. Coming every day keeps it there.`; }
-  else if (red.includes("mock")) { title = "Your last mock was hard"; hint = `${mock.pct}%${weakName ? ` — the weakest part: ${weakName}` : ""}. The rules you missed come first in your reviews; the next mock will show the difference.`; }
-  else if (amber.includes("mock")) { title = "Nearly there"; hint = `Your last mock: ${mock.pct}%${weakName ? ` — the weakest part: ${weakName}` : ""}. Its missed rules come first in your reviews. 80% is the mark to aim for.`; }
-  else if (amber.includes("lessons")) { title = "Tight but on course"; hint = `The lessons come back to back to finish before ${date}. Studying every day keeps the date.`; }
-  else { title = "A mock was missed"; hint = "A mock went by without being done. The next one shows where you stand — do it before its deadline."; }
+  if (level === "none") { title = cxT("No exam date yet"); hint = cxT("Set your finish date in ⚙️ Study plan: the countdown, the pace and the mocks all follow it."); }
+  else if (level === "start") { title = cxT("Just starting"); hint = cxT("Your first mock opens once three lessons are done. Until then, the daily hour does the work — for {0}.", date); }
+  else if (level === "green") { title = cxT("On course for {0}", date); hint = mock.pct !== null ? cxT("Your last mock: {0}%. Keep the daily hour and your weekly conversations — that is what the oral test rewards.", mock.pct) : cxT("Lessons and words are on pace. Keep the daily hour and your weekly conversations — that is what the oral test rewards."); }
+  else if (red.includes("words")) { title = cxT("The words are behind"); hint = cxT("At the fastest pace, your words would be Known by {0} — after {1}. Short sessions every day help more than long ones now.", fd(words.eta), date); }
+  else if (red.includes("lessons")) { title = cxT("The lessons are behind"); hint = cxT("Some days bring a second sheet now, so the course still ends before {0}. Coming every day keeps it there.", date); }
+  else if (red.includes("mock")) { title = cxT("Your last mock was hard"); hint = cxT("{0}%{1}. The rules you missed come first in your reviews; the next mock will show the difference.", mock.pct, weakName ? cxT(" — the weakest part: {0}", weakName) : ""); }
+  else if (amber.includes("mock")) { title = cxT("Nearly there"); hint = cxT("Your last mock: {0}%{1}. Its missed rules come first in your reviews. 80% is the mark to aim for.", mock.pct, weakName ? cxT(" — the weakest part: {0}", weakName) : ""); }
+  else if (amber.includes("lessons")) { title = cxT("Tight but on course"); hint = cxT("The lessons come back to back to finish before {0}. Studying every day keeps the date.", date); }
+  else { title = cxT("A mock was missed"); hint = cxT("A mock went by without being done. The next one shows where you stand — do it before its deadline."); }
   return { level, title, hint, deadline, days, lessons, rules, words, talk, mock, planner: P.status };
 }
 
@@ -2411,7 +2446,7 @@ const CX_JOURNAL_MIN = { A1: 30, A2: 60, B1: 90 }; // (a prompt's level when the
 const CX_WRITE_WEEK = 3;
 const CX_WRITE_GAP = 2;       // days at least from one text to the next
 const CX_WRITE_RAMP = { A1: [30, 35, 6], A2: [40, 65, 10], B1: [70, 90, 10] };
-const CX_JOURNAL_LEN = 2000;  // characters kept of one text
+const CX_JOURNAL_LEN = 4000;  // characters kept of one text (the box takes no more: nothing is cut unseen)
 // Every text is kept, never dropped: S.writing = { year: [entry] }, one
 // cloud doc a year (sync.js). (The first build kept them in S.learn.wr:
 // moved here, also when an older copy of the app syncs some back.)
@@ -2445,7 +2480,8 @@ function cxJournalAll() {
 function cxLevel() {
   const next = cxNextSections(1)[0] || [...CX.sections].reverse().find(s => s.built && cxSecDone(s.id));
   const lv = next && next.level;
-  return lv === "B1" || lv === "B2" ? "B1" : lv === "A2" ? "A2" : "A1";
+  // (a C1 bonus lesson next is no reason to go back to A1's texts)
+  return lv === "B1" || lv === "B2" || lv === "C1" ? "B1" : lv === "A2" ? "A2" : "A1";
 }
 // The words a text asks: the level's ramp by the plan's texts of that
 // level written so far (cxWriteDone) — a prompt's own min first.
@@ -2594,7 +2630,7 @@ function cxReportLines() {
   Object.keys(CX.rules).forEach(r => { const ws = cxRuleWS(r); if (ws && ws.st) { const t = tierOfStage(ws.st).icon; tiers[t] = (tiers[t] || 0) + 1; } });
   const sets = Object.values(S.course.ds || {}).reduce((a, d) => [a[0] + (d[0] || 0), a[1] + (d[1] || 0)], [0, 0]);
   return [`Course: ${done.length} section(s) done${done.length ? " (" + done.join(", ") + ")" : ""} · rules ${learned} learned / ${started} started / ${Object.keys(CX.rules).length}${started ? " (" + Object.entries(tiers).map(([t, n]) => t + n).join(" ") + ")" : ""}`,
-    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
+    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""}${cxMockHasText() && m.st === "done" ? (cxMockText(m.m) ? " · its text written" : " · its text to write") : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
     `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.dueAll} rule(s) due${T.fixAll ? ` (${T.fixAll} to fix)` : ""}${T.dueAll > T.due ? ` — ${T.due} of them in today's parts` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`];
 }
 // My writing not corrected yet, oldest first, for the tutor to correct.
@@ -2602,7 +2638,7 @@ function cxJournalLines() {
   const all = cxJournalList();
   if (!all.length) return [];
   const open = all.filter(e => !e.c), done = all.filter(e => e.c);
-  const head = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""})`; };
+  const head = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${cxMockTextNote(e)})`; };
   const out = [``, `## MY WRITING (${all.length} text${all.length === 1 ? "" : "s"} since ${all[0].d}; ${open.length} to correct)`];
   if (open.length) {
     out.push(`Please correct each text below: my mistakes explained, a corrected version, one tip.`);
@@ -2615,7 +2651,7 @@ function cxJournalLines() {
 // ✍️ Writing › Copy: every text in full, with its date — for a tutor.
 function cxJournalCopyText() {
   const all = cxJournalList();
-  const line = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${e.c ? `, corrected ${e.c}` : ""})\n${e.t}`; };
+  const line = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${cxMockTextNote(e)}${e.c ? `, corrected ${e.c}` : ""})\n${e.t}`; };
   const open = all.filter(e => !e.c), done = all.filter(e => e.c);
   return [`# My ${CX_FR ? CXF.langName : "German"} writing — ${all.length} text${all.length === 1 ? "" : "s"}, ${open.length} to correct`,
     open.length ? `\n## To correct (oldest first) — for each: my mistakes explained, a corrected version, one tip\n\n` + open.map(line).join("\n\n") : "",

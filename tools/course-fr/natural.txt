@@ -476,3 +476,384 @@
 - | f19.39 | Usted tiene razón, pero no es tan sencillo. | Vous êtes raison, mais ce n'est pas si simple. | Vous avez la raison, mais ce n'est pas si simple.
 - | f19.39 | No estoy de acuerdo con el autor, porque olvida a los niños. | Je ne suis pas d'accord avec l'auteur, parce que oublie les enfants. | Je ne suis pas d'accord avec l'auteur, parce qu'il oublie aux enfants.
 - | f19.39 | Para concluir, diría que estoy a favor. | Pour conclure, je dirais que je suis pour ça. | Pour conclure, je dirai que je suis pour. | Pour conclure, je dirais que je suis en faveur.
+
+# Session 11 · the bonus lessons (24 Dec 2026)
++ | f9.57 | Elle ___ seule. (vint) | est venue
+- | f9.57 | Elle ___ seule. (vint) | a venu | a vu | est venu | vient
+- | f9.57 | Il ___ une maison dans la forêt. (vit) | a vécu | est venu
+- | f9.57 | Victor Hugo ___ à Besançon. (naquit) | a né | a naqui
++ | f9.58 | Il ouvrit la porte et entra. | Il a ouvert la porte, puis il est entré.
+- | f9.58 | Il ouvrit la porte et entra. | Il a ouvert la porte et il a entré. | Il a ouvri la porte et il est entré.
+- | f9.58 | Ils durent vendre leur maison. | Ils ont durer vendre leur maison. | Ils ont vendu leur maison.
+- | f9.58 | Le vieil homme mourut en hiver. | Le vieil homme a mort en hiver. | Le vieil homme mourut en hiver.
++ | fx.psi.4 | «Elle ne put dormir.» Elle a bien dormi ? | Non, elle a pas pu dormir. | Non, elle n'arrivait pas à dormir.
+- | fx.psi.4 | «Elle ne put dormir.» Elle a bien dormi ? | Non, elle ne put pas dormir. | Oui, elle a bien dormi.
++ | fx.psi.4 | «Il fut médecin pendant trente ans.» Qu'est-ce qu'il a fait dans la vie ? | Il a travaillé comme médecin.
+- | fx.psi.4 | «Il fut médecin pendant trente ans.» Qu'est-ce qu'il a fait dans la vie ? | Il est allé médecin. | Il a été un médecin.
++ | f9.59 | Fue médico toda su vida. (él) | Toute sa vie, il a été médecin.
+- | f9.59 | Fue médico toda su vida. (él) | Il est allé médecin toute sa vie. | Il fut médecin toute sa vie. | Il est été médecin toute sa vie.
+- | f9.59 | Fue a Roma a pie. (él) | Il a été à Rome à pied. | Il alla à Rome à pied. | Il a allé à Rome à pied.
++ | f9.59 | Se casaron y tuvieron dos hijos. (ellos) | Ils se sont mariés, puis ils ont eu deux enfants.
+- | f9.59 | Se casaron y tuvieron dos hijos. (ellos) | Ils ont marié et ils ont eu deux enfants. | Ils se sont mariés et ils ont tenu deux enfants.
++ | f9.59 | Vieron un lobo en el bosque. (ellos) | Dans la forêt, ils ont vu un loup.
++ | f15.12 | Je suis heureuse que vous ___ une maison. (trouver) | ayez trouvé
+- | f15.12 | Elle est déçue que son fils ___ sans elle. (partir) | ait parti | est parti | parte
+- | f15.12 | Je regrette que ma sœur ___ si vite. (se marier) | s'ait mariée | se soit marié | se marie
++ | f15.13 | Tu as réussi ton examen. (je suis content que) | Je suis contente que tu aies réussi ton examen.
+- | f15.13 | Tu as réussi ton examen. (je suis content que) | Je suis content que tu as réussi ton examen. | Je suis content que tu réussisses ton examen.
+- | fx.sjp.2 | J'ai réussi. (je suis content) | Je suis content que j'aie réussi. | Je suis content de réussir. | Je suis content d'être réussi.
+- | fx.sjp.2 | Tu as réussi. (je suis content) | Je suis content d'avoir réussi. | Je suis content de toi avoir réussi.
++ | fx.sjp.4 | Pourquoi est-ce que tu t'excuses ? (je suis désolé de / crier) | Je suis désolée d'avoir crié.
++ | f15.14 | Me da gusto que hayas venido. | Je suis heureuse que tu sois venu. | Je suis très content que tu sois venu. | Ça me fait plaisir que tu sois venue.
+- | f15.14 | Me da gusto que hayas venido. | Je suis content que tu es venu. | Je suis content que tu aies venu. | Je suis content que tu viennes.
++ | f15.14 | No creo que haya dicho eso. (él) | Je crois pas qu'il ait dit ça.
+- | f15.14 | No creo que haya dicho eso. (él) | Je ne crois pas qu'il a dit ça. | Je ne crois pas qu'il dise ça.
+- | f15.14 | Espero que hayas dormido bien. | J'espère que tu aies bien dormi. | J'attends que tu as bien dormi.
+- | f15.14 | Espero que hayas dormido bien. | J'espère que tu as dormi bien.
+- | f15.14 | Siento haber llegado tarde. | Je suis désolé d'arriver en retard. | Désolé pour le retard.
+- | f15.14 | Siento haber llegado tarde. | Je suis désolé d'avoir arrivé en retard. | Je suis désolé d'être arrivé tard. | Je sens être arrivé en retard.
++ | f15.14 | Es raro que no haya contestado. (ella) | C'est bizarre qu'elle ait pas répondu.
++ | f9.61 | Mon téléphone ? Je l'___ au bureau. (laisser) | aurai laissé
+- | f9.61 | Quand tu ___ tes devoirs, tu pourras sortir. (faire) | aies fait | aurais fait | as fait | feras
+- | f9.61 | Quand elle ___, elle ira mieux. (se reposer) | s'aura reposée | se sera reposé
++ | f9.62 | Je mange, puis je sors. (dès que) | Je sortirai dès que j'aurai mangé.
+- | f9.62 | Je mange, puis je sors. (dès que) | Dès que j'aie mangé, je sortirai. | Dès que je serai mangé, je sortirai.
++ | f9.62 | Elle arrive à Lyon, puis elle cherche un hôtel. (quand) | Quand elle sera arrivée à Lyon, elle va chercher un hôtel. | Elle cherchera un hôtel quand elle sera arrivée à Lyon.
+- | fx.fan.2 | Ils sont sûrement partis sans nous. | Ils auront parti sans nous. | Ils partiront sans nous.
++ | fx.fan.4 | Pourquoi est-ce que Julie n'est pas là ? (oublier, seguro) | Elle aura encore oublié. | Elle aura oublié !
+- | fx.fan.4 | Pourquoi est-ce que Julie n'est pas là ? (oublier, seguro) | Elle oubliera. | Elle ait oublié.
++ | f9.63 | Cuando hayas terminado, llámame. | Appelle-moi quand tu auras fini. | Appelle-moi quand tu auras terminé. | Quand vous aurez fini, appelez-moi.
+- | f9.63 | Cuando hayas terminado, llámame. | Quand tu aies fini, appelle-moi. | Quand tu aurais fini, appelle-moi. | Quand tu auras fini, appelle-me.
++ | f9.63 | Para el viernes ya habré terminado. | J'aurai fini d'ici vendredi. | J'aurai déjà fini d'ici vendredi. | D'ici vendredi j'aurai déjà fini.
+- | f9.63 | Para el viernes ya habré terminado. | Pour vendredi, j'aurais fini. | D'ici vendredi, je serai fini.
++ | f9.63 | Cuando llegues, ya nos habremos ido. | Nous serons déjà partis quand tu arriveras.
+- | f9.63 | Cuando llegues, ya nos habremos ido. | Quand tu arrives, nous aurons déjà parti. | Quand tu arrives, nous serons déjà partis.
++ | f9.63 | Dentro de dos años habremos pagado la casa. | Nous aurons payé la maison dans deux ans. | Dans deux ans, nous aurons fini de payer notre maison.
+- | f9.65 | J'ai ___ mes lunettes dans le train. (perdre) | perdues | perdus
+- | f9.65 | La tarte que Léa a ___ est délicieuse. (faire) | fait | faits
+- | f9.65 | Des croissants ? Oui, j'en ai ___ deux. (manger) | mangés
++ | f9.66 | On a mangé une soupe. Elle était froide. (la soupe que) | La soupe qu'on a mangée était froide.
+- | f9.66 | J'ai mis les clés sur la table. (les) | Je les ai mis sur la table. | J'ai les mises sur la table. | Je les suis mises sur la table.
+- | f9.66 | J'ai téléphoné à mes sœurs. (leur) | Je leur ai téléphonées. | Je les ai téléphonées.
++ | fx.ppa.3 | Où est-ce que tu as mis mes chaussures ? (dans l'entrée) | Elles sont dans l'entrée.
+- | fx.ppa.3 | Où est-ce que tu as mis mes chaussures ? (dans l'entrée) | Je les ai mis dans l'entrée. | Je leur ai mises dans l'entrée.
++ | fx.ppa.3 | Tu as invité ta cousine ? (non) | Non, je l'ai pas invitée.
++ | f9.67 | ¿Mis llaves? Las dejé en la casa. | Mes clés ? Je les ai laissées dans la maison.
+- | f9.67 | ¿Mis llaves? Las dejé en la casa. | Mes clés ? Je les ai laissé à la maison. | Mes clés ? Je les ai quittées à la maison.
++ | f9.67 | ¿La ventana? Ya la abrí. | La fenêtre, je l'ai déjà ouverte.
+- | f9.67 | ¿La ventana? Ya la abrí. | La fenêtre ? Je l'ai déjà ouvert. | La fenêtre ? J'ai déjà l'ouverte.
++ | f9.67 | Les escribí ayer. (a mis papás) | Hier, je leur ai écrit.
+- | f9.67 | Les escribí ayer. (a mis papás) | Je les ai écrit hier. | Je leur ai écrits hier.
+- | f9.67 | Las fotos que tomaste son bonitas. | Les photos que tu as pris sont belles. | Les photos qui tu as prises sont belles.
+- | f20.1 | ___ du train est prévu à neuf heures. (partir) | La partie | La départ | Le partement
+- | f20.1 | ___ de l'usine a surpris tout le monde. (fermer) | La fermation | Le fermement | Le fermeture
++ | f20.2 | Les prix ont augmenté. | L'augmentation des prix | Augmentation des prix
+- | f20.2 | Les prix ont augmenté. | Le augmentation des prix | L'augmentation de prix | L'augmentation les prix
++ | f20.2 | La loi va changer. | Le changement de la loi
++ | fx.nom.2 | Le musée est fermé parce qu'il y a des travaux. (en raison de) | Le musée est fermé en raison de travaux.
+- | fx.nom.2 | Nous avons réussi parce que vous nous avez aidés. (grâce à / votre aide) | Nous avons réussi grâce de votre aide. | Nous avons réussi merci à votre aide.
+- | fx.nom.3 | Pourquoi est-ce que la route est fermée ? (en raison de / un accident) | À cause d'un accident. | La route est fermée à cause d'un accident.
++ | f20.3 | La llegada del tren está prevista a las ocho. | L'arrivée du train est prévue pour huit heures.
+- | f20.3 | La llegada del tren está prevista a las ocho. | La arrivée du train est prévue à huit heures. | L'arrivée du train est prévu à huit heures.
++ | f20.3 | Gracias a su ayuda, encontré trabajo. (vous) | Grâce à vous, j'ai trouvé du travail.
+- | f20.3 | Gracias a su ayuda, encontré trabajo. (vous) | Merci à votre aide, j'ai trouvé du travail. | Grâce à ta aide, j'ai trouvé du travail.
+- | f20.3 | La limpieza de la cocina me tomó dos horas. | La nettoyage de la cuisine m'a pris deux heures. | La limpieza de la cuisine m'a pris deux heures.
+- | f18.11 | On a refusé un visa à Karim. (Karim / se voir) | Karim s'est vu refusé un visa. | Karim s'a vu refuser un visa. | Karim s'est fait refuser d'un visa.
+- | f18.11 | Il faut remplir ce formulaire. (être à) | Ce formulaire est pour remplir. | Ce formulaire est à rempli.
+- | f18.11 | On ne peut pas manger cette viande. (-able) | Cette viande est inmangeable. | Cette viande est mangeable.
++ | fx.pvx.3 | Ce pull, on peut le laver en machine ? (oui, lavable) | Oui, il est lavable à la machine.
++ | fx.pvx.3 | Qu'est-ce qu'on fait de ces papiers ? (être à / jeter) | Ils sont tous à jeter.
+- | f18.12 | Le negaron la visa. (ella, se voir) | On lui a refusé son visa. | On lui a refusé le visa.
+- | f18.12 | Le negaron la visa. (ella, se voir) | Elle s'est vue refusé son visa. | Elle a vu refuser son visa.
+- | f18.12 | Se renta este departamento. (être à) | Cet appartement est pour louer. | Cet appartement se loue à.
+- | f18.12 | ¡No te dejes! | Ne te laisse pas ! | Ne laisse-toi pas faire !
++ | f18.12 | Es difícil, pero se puede hacer. (-able) | C'est dur, mais c'est faisable. | C'est difficile mais faisable.
+- | f5.19 | Je crains qu'il ___ trop tard. (être) | n'est | ne soit pas | soit
+- | f5.19 | Elle est moins sévère que vous ___. (croire) | ne croyez pas | croyez
+- | f5.20 | Je n'ose lui parler. | J'ose lui parler. | Je n'ose lui parler.
++ | f5.20 | Je n'ose lui parler. | J'ose pas lui parler.
+- | f5.20 | J'ai peur qu'elle ne soit fâchée. | J'ai peur qu'elle ne soit pas fâchée. | J'ai peur qu'elle est fâchée.
++ | f5.20 | Je ne sais que faire. | Je sais pas quoi faire.
+- | fx.nex.2 | J'ai peur que tu sois déçu. | J'ai peur que tu ne sois pas déçu. | J'ai peur que tu sois déçu.
++ | fx.nex.3 | Tu viendras dimanche ? (oui, à moins que / je travaille) | Oui, à moins que je doive travailler.
+- | fx.nex.3 | Pourquoi est-ce que tu m'appelles si tôt ? (temo que Paul **no** venga) | J'ai peur que Paul ne vienne. | J'ai peur que Paul ne vient pas.
+- | f5.21 | Tengo miedo de que esté enferma. | J'ai peur qu'elle ne soit pas malade.
++ | f5.21 | Es más caro de lo que pensaba. | C'est plus cher que ce que je pensais. | C'est plus cher que prévu.
+- | f5.21 | Es más caro de lo que pensaba. | C'est plus cher de ce que je pensais. | C'est plus cher que je ne pensais pas.
++ | f5.21 | Vámonos antes de que llegue el jefe. | On y va avant que le chef arrive. | Allons-y avant que le patron arrive.
+- | f5.21 | Vámonos antes de que llegue el jefe. | Partons avant que le chef arrivera. | Partons avant de que le chef arrive.
++ | f5.21 | Temo que no haya lugar. | J'ai peur qu'il y ait pas de place.
+- | f5.21 | Temo que no haya lugar. | J'ai peur qu'il n'y ait de place. | J'ai peur qu'il n'y a pas de place.
+# Session 11 audit · the bonus lessons again (23 Dec 2026)
++ | f9.58 | Elle s'habilla et partit. | Elle s'est habillée, puis elle est partie. | Elle s'est habillée et est partie. | Elle s'est habillée et puis elle est partie.
++ | f9.58 | Ils burent du vin et chantèrent. | Ils ont bu du vin, puis ils ont chanté.
++ | f9.58 | Elle ne répondit pas. | Elle a pas répondu.
++ | f9.58 | Ils durent vendre leur maison. | Ils ont du vendre leur maison.
++ | f9.58 | Les soldats arrivèrent le matin. | Le matin, les soldats sont arrivés.
++ | f9.58 | Elle fit ses valises et prit le train. | Elle a fait ses valises, puis elle a pris le train.
++ | f9.58 | Il lut la lettre et sourit. | Il a lu la lettre, puis il a souri.
+- | f9.58 | Elle s'habilla et partit. | Elle a habillé et elle est partie. | Elle s'est habillé et elle est parti.
+- | f9.58 | Ils burent du vin et chantèrent. | Ils ont buvé du vin et ils ont chanté.
+- | f9.58 | Il crut voir un loup. | Il a croire voir un loup. | Il a cru vu un loup.
+- | f9.58 | Les soldats arrivèrent le matin. | Les soldats ont arrivé le matin. | Les soldats sont arrivé le matin.
+- | f9.58 | Elle fit ses valises et prit le train. | Elle a fait ses valises et elle a prendu le train.
+- | f9.58 | Il lut la lettre et sourit. | Il a lit la lettre et il a sourit.
++ | fx.psi.4 | «Le loup vit le feu et partit.» Pourquoi est-ce que le loup est parti ? | Parce qu'il a vu du feu. | Le loup est parti parce qu'il a vu le feu. | Il a vu le feu. | Il est parti parce qu'il avait vu le feu.
++ | fx.psi.4 | «Elle prit le train de huit heures.» Comment est-ce qu'elle est partie ? | En train. | Elle est partie avec le train de huit heures. | Elle est partie par le train de huit heures.
++ | fx.psi.4 | «Il fut médecin pendant trente ans.» Qu'est-ce qu'il a fait dans la vie ? | Il était médecin.
++ | fx.psi.4 | «Ils achetèrent une ferme en Bretagne.» Qu'est-ce qu'ils ont acheté ? | Une ferme en Bretagne. | Une ferme. | Ils ont acheté une ferme.
++ | fx.psi.4 | «Elle ne put dormir.» Elle a bien dormi ? | Non, elle n'a pas réussi à dormir. | Non, elle n'a pas dormi. | Non, elle n'a pas bien dormi.
++ | fx.psi.4 | «Il fit froid toute la semaine.» Quel temps est-ce qu'il a fait ? | Il a fait froid pendant toute la semaine. | Il a fait très froid.
++ | fx.psi.4 | «Les voisins vinrent nous aider.» Qui est venu vous aider ? | Les voisins. | Nos voisins sont venus nous aider. | Ce sont les voisins qui sont venus nous aider.
++ | fx.psi.4 | «Elle entra et ferma la porte.» Qu'est-ce qu'elle a fait ? | Elle est entrée, puis elle a fermé la porte. | Elle est entrée et puis elle a fermé la porte.
+- | fx.psi.4 | «Le loup vit le feu et partit.» Pourquoi est-ce que le loup est parti ? | Il est parti parce que il a vu le feu. | Parce qu'il vit le feu. | Parce qu'il a vécu le feu.
+- | fx.psi.4 | «Ils achetèrent une ferme en Bretagne.» Qu'est-ce qu'ils ont acheté ? | Ils ont acheter une ferme.
+- | fx.psi.4 | «Il fit froid toute la semaine.» Quel temps est-ce qu'il a fait ? | Il était froid. | Il a eu froid toute la semaine.
+- | fx.psi.4 | «Les voisins vinrent nous aider.» Qui est venu vous aider ? | Les voisins ont venu nous aider.
+- | fx.psi.4 | «Elle entra et ferma la porte.» Qu'est-ce qu'elle a fait ? | Elle a entré et elle a fermé la porte.
++ | f9.59 | El rey murió sin hijos. | Le roi est mort sans avoir d'enfants. | Le roi est mort sans enfant. | Le roi est décédé sans enfants.
++ | f9.59 | Fue a Roma a pie. (él) | Il est allé à pied à Rome. | Il est allé à pied jusqu'à Rome. | Il est parti à Rome à pied.
++ | f9.59 | Vieron un lobo en el bosque. (ellos) | Ils ont aperçu un loup dans la forêt. | Ils ont vu un loup dans le bois. | Ils ont vu un loup dans les bois.
++ | f9.59 | Quiso abrir la puerta, pero no pudo. (ella) | Elle voulait ouvrir la porte, mais elle n'a pas pu. | Elle a voulu ouvrir la porte mais elle n'a pas pu. | Elle a voulu ouvrir la porte, mais elle n'a pas réussi. | Elle a essayé d'ouvrir la porte, mais elle n'a pas pu.
++ | f9.59 | Nació en Lyon y vivió en París. (ella) | Elle est née à Lyon, puis elle a vécu à Paris. | Elle est née à Lyon et elle a habité à Paris. | Elle est née à Lyon mais elle a vécu à Paris.
++ | f9.59 | Tomó su sombrero y salió. (él) | Il a pris son chapeau, puis il est sorti. | Il a pris son chapeau et il est parti. | Il a mis son chapeau et il est sorti.
+- | f9.59 | El rey murió sin hijos. | Le roi mourut sans enfants. | Le roi a mort sans enfants. | Le roi est mort sans fils.
+- | f9.59 | Vieron un lobo en el bosque. (ellos) | Ils ont vu un loup dans le forêt. | Ils virent un loup dans la forêt.
+- | f9.59 | Quiso abrir la puerta, pero no pudo. (ella) | Elle a voulu ouvrir la porte, mais elle n'a pas puis. | Elle a voulu d'ouvrir la porte, mais elle n'a pas pu.
+- | f9.59 | Nació en Lyon y vivió en París. (ella) | Elle est naît à Lyon et elle a vécu à Paris. | Elle a né à Lyon et elle a vécu à Paris. | Elle est née à Lyon et elle a vivu à Paris.
+- | f9.59 | Tomó su sombrero y salió. (él) | Il a pris son chapeau et il a sorti. | Il a pris sa chapeau et il est sorti.
++ | f15.13 | Ils ont vendu leur maison. (c'est dommage que) | C'est dommage qu'ils aient vendu la maison. | C'est dommage qu'ils aient vendu leur maison !
++ | f15.13 | Elle est partie sans dire au revoir. (je suis triste que) | Je suis triste qu'elle soit partie sans dire au revoir !
++ | f15.13 | Il a menti. (je ne crois pas que) | Je crois pas qu'il ait menti.
++ | f15.13 | Vous avez attendu une heure. (je suis désolé que) | Je suis désolée que vous ayez attendu une heure.
++ | f15.13 | Le train est déjà parti. (j'ai peur que) | J'ai peur que le train ne soit déjà parti.
++ | f15.13 | Tu ne m'as pas appelé. (je suis surpris que) | Je suis surprise que tu ne m'aies pas appelé.
+- | f15.13 | Tu as réussi ton examen. (je suis content que) | Je suis content que tu ais réussi ton examen. | Je suis content que tu aies réussir ton examen. | Je suis content de que tu aies réussi ton examen.
+- | f15.13 | Elle est partie sans dire au revoir. (je suis triste que) | Je suis triste qu'elle ait partie sans dire au revoir. | Je suis triste que elle soit partie sans dire au revoir.
+- | f15.13 | Nous avons perdu. (elle est déçue que) | Elle est déçue que nous avons perdu. | Elle est déçue que nous ayons perdus.
+- | f15.13 | Il s'est levé tôt. Il est arrivé en retard. (bien que) | Bien qu'il s'est levé tôt, il est arrivé en retard. | Bien qu'il se soit levé tôt, il soit arrivé en retard.
++ | fx.sjp.2 | J'ai réussi. (je suis content) | Je suis contente d'avoir réussi. | Je suis très content d'avoir réussi.
++ | fx.sjp.2 | J'ai oublié ton anniversaire. (je suis désolé) | Je suis désolée d'avoir oublié ton anniversaire.
++ | fx.sjp.2 | Ses parents sont venus. (elle est heureuse) | Elle est heureuse que ses parents soient venus la voir.
++ | fx.sjp.2 | J'ai perdu mes clés. (j'ai peur) | J'ai peur d'avoir perdu les clés.
+- | fx.sjp.2 | J'ai oublié ton anniversaire. (je suis désolé) | Je suis désolé pour avoir oublié ton anniversaire. | Je suis désolé que j'ai oublié ton anniversaire. | Je suis désolé de oublier ton anniversaire.
+- | fx.sjp.2 | Je suis allée voir ce film. (je suis contente) | Je suis contente d'avoir allée voir ce film. | Je suis contente que je sois allée voir ce film.
+- | fx.sjp.2 | Nos enfants ont gagné. (nous sommes fiers) | Nous sommes fiers que nos enfants ont gagné. | Nous sommes fiers de nos enfants avoir gagné.
++ | fx.sjp.3 | Je suis content que tu es venu. | Je suis contente que tu sois venu. | Je suis content que tu sois venue.
++ | fx.sjp.3 | J'ai peur qu'il ait parti. | J'ai peur qu'il ne soit parti.
++ | fx.sjp.3 | Je suis désolé que je sois arrivé en retard. | Je suis désolée d'être arrivée en retard.
++ | fx.sjp.3 | Je suis triste que tu partes hier. | Je suis triste que tu sois partie hier.
++ | fx.sjp.3 | Je suis ravi qu'ils soient aimé le film. | Je suis ravie qu'ils aient aimé le film.
++ | fx.sjp.4 | Il a plu pendant votre mariage ? (oui, c'est dommage que) | Oui, c'est dommage qu'il ait plu pendant votre mariage. | Oui. C'est dommage qu'il ait plu. | C'est dommage qu'il ait plu. | Oui, c'est dommage qu'il ait plu ce jour-là. | Oui, c'est dommage qu'il ait plu toute la journée.
++ | fx.sjp.4 | Tu sais que Paul a trouvé du travail ? (je suis content que) | Je suis contente qu'il ait trouvé du travail. | Je suis content que Paul ait trouvé du travail. | Oui, je suis très content qu'il ait trouvé du travail. | Je suis content qu'il en ait trouvé.
++ | fx.sjp.4 | Pourquoi est-ce que tu t'excuses ? (je suis désolé de / crier) | Je suis désolé d'avoir crié hier. | Je m'excuse parce que je suis désolé d'avoir crié. | Parce que je suis désolée d'avoir crié.
++ | fx.sjp.4 | Marie n'est pas là. Elle est déjà partie ? (il est possible que) | Il est possible que Marie soit déjà partie. | Oui, il est possible qu'elle soit déjà partie. | Il est possible qu'elle soit partie. | Il est possible qu'elle soit déjà rentrée.
++ | fx.sjp.4 | Tu ne regrettes pas ton voyage ? (non, je suis heureux de / venir en France) | Non, je suis heureuse d'être venue en France. | Non, je suis très heureux d'être venu en France. | Non, je ne regrette pas, je suis heureux d'être venu en France.
++ | fx.sjp.4 | Ton frère a dit la vérité ? (je ne crois pas que) | Je crois pas qu'il ait dit la vérité. | Je ne crois pas que mon frère ait dit la vérité. | Non, je ne crois pas qu'il ait dit la vérité.
++ | fx.sjp.4 | Tu veux que je t'aide demain ? (oui, je veux que / venir à neuf heures) | Oui, je veux que tu viennes à neuf heures, s'il te plaît. | Oui, je veux que vous veniez à neuf heures. | Oui, je veux que tu viennes demain à neuf heures.
++ | fx.sjp.4 | Tu es fâché contre ta sœur ? (oui, je suis fâché que / ne pas m'inviter) | Oui, je suis fâchée qu'elle ne m'ait pas invitée. | Oui, je suis fâché qu'elle m'ait pas invité. | Oui, je suis fâché que ma sœur ne m'ait pas invité. | Oui, je suis fâché qu'elle ne m'ait pas invité à sa fête.
+- | fx.sjp.4 | Il a plu pendant votre mariage ? (oui, c'est dommage que) | Oui, c'est dommage qu'il a plu. | Oui, c'est dommage qu'il ait pleuvu. | Oui, c'est dommage qu'il ait pleut.
+- | fx.sjp.4 | Tu ne regrettes pas ton voyage ? (non, je suis heureux de / venir en France) | Non, je suis heureux d'avoir venu en France. | Non, je suis heureux de venir en France.
+- | fx.sjp.4 | Tu veux que je t'aide demain ? (oui, je veux que / venir à neuf heures) | Oui, je veux que tu sois venu à neuf heures. | Oui, je veux que tu viens à neuf heures.
+- | fx.sjp.4 | Tu es fâché contre ta sœur ? (oui, je suis fâché que / ne pas m'inviter) | Oui, je suis fâché qu'elle ne m'a pas invité. | Oui, je suis fâché qu'elle n'ait pas m'invité.
++ | f15.14 | Me da gusto que hayas venido. | Je suis content que vous soyez venu. | Je suis ravi que tu sois venu. | Je suis content que vous soyez venus. | Ça me fait plaisir que tu sois venu. | Je suis bien content que tu sois venu.
++ | f15.14 | Es una lástima que hayan vendido la casa. (ellos) | Quel dommage qu'ils aient vendu la maison ! | C'est dommage qu'ils aient vendu leur maison. | Dommage qu'ils aient vendu la maison. | C'est bien dommage qu'ils aient vendu la maison.
++ | f15.14 | No creo que haya dicho eso. (él) | Je ne crois pas qu'il ait dit cela. | Je pense pas qu'il ait dit ça. | Je ne pense pas qu'il ait dit cela. | Je ne crois pas qu'il l'ait dit.
++ | f15.14 | Espero que hayas dormido bien. | J'espère que vous avez bien dormi. | J'espère que t'as bien dormi.
++ | f15.14 | Aunque estudió mucho, reprobó el examen. (ella) | Bien qu'elle ait beaucoup étudié, elle a raté son examen. | Elle a raté l'examen bien qu'elle ait beaucoup étudié. | Bien qu'elle ait beaucoup étudié, elle a échoué à l'examen. | Bien qu'elle ait beaucoup travaillé, elle a raté son examen.
++ | f15.14 | Siento haber llegado tarde. | Je suis désolée d'être arrivée en retard. | Désolé d'être arrivé en retard. | Je regrette d'être arrivé en retard. | Je m'excuse d'être arrivé en retard. | Excusez-moi d'être arrivé en retard.
++ | f15.14 | Tengo miedo de que se hayan perdido. (ellos) | J'ai peur qu'ils ne se soient perdus. | Je crains qu'ils se soient perdus.
++ | f15.14 | Es raro que no haya contestado. (ella) | C'est bizarre qu'elle n'ait pas encore répondu. | C'est étonnant qu'elle n'ait pas répondu. | C'est curieux qu'elle n'ait pas répondu. | Il est bizarre qu'elle n'ait pas répondu.
+- | f15.14 | Es una lástima que hayan vendido la casa. (ellos) | C'est dommage qu'ils ont vendu la maison. | C'est dommage qu'ils aient vendue la maison. | C'est une lastime qu'ils aient vendu la maison.
+- | f15.14 | Aunque estudió mucho, reprobó el examen. (ella) | Bien qu'elle a beaucoup étudié, elle a raté l'examen. | Bien qu'elle ait étudié beaucoup, elle ait raté l'examen. | Bien que elle ait beaucoup étudié, elle a raté l'examen.
+- | f15.14 | Tengo miedo de que se hayan perdido. (ellos) | J'ai peur qu'ils s'aient perdus. | J'ai peur de qu'ils se soient perdus. | J'ai peur qu'ils se sont perdus.
+- | f15.14 | Es raro que no haya contestado. (ella) | C'est bizarre qu'elle n'a pas répondu. | C'est rare qu'elle n'ait pas répondu.
++ | f9.62 | Tu finis ton travail, puis tu m'appelles. (quand) | Quand tu auras fini ton travail, appelle-moi. | Tu m'appelleras quand tu auras fini ton travail. | Quand tu auras terminé ton travail, tu m'appelleras. | Quand tu auras fini ton travail, tu vas m'appeler.
++ | f9.62 | Je mange, puis je sors. (dès que) | Dès que j'aurai mangé, je vais sortir.
++ | f9.62 | Nous vendons la maison, puis nous achetons un bateau. (une fois que) | Une fois que nous aurons vendu la maison, on achètera un bateau. | Nous achèterons un bateau une fois que nous aurons vendu la maison.
++ | f9.62 | Vous lisez la lettre, puis vous comprenez tout. (quand) | Vous comprendrez tout quand vous aurez lu la lettre.
++ | f9.62 | Les enfants s'endorment, puis on regarde un film. (dès que) | On regardera un film dès que les enfants se seront endormis. | Dès que les enfants se seront endormis, nous regarderons un film.
++ | f9.62 | J'écris la lettre avant ce soir. (d'ici ce soir) | J'aurai écrit la lettre d'ici ce soir. | D'ici ce soir, j'aurai écrit la lettre !
++ | f9.62 | Ils finissent les travaux avant lundi. (d'ici lundi) | Ils auront fini les travaux d'ici lundi. | D'ici lundi, ils auront terminé les travaux.
++ | f9.62 | Elle rentre à onze heures. Je l'appelle à midi. (à midi, elle) | À midi, elle sera déjà rentrée. | Elle sera rentrée à midi. | A midi, elle sera rentrée.
++ | f9.62 | Nous partons à huit heures. Tu arrives à neuf heures. (quand tu arriveras) | Nous serons partis quand tu arriveras. | Quand tu arriveras, on sera partis. | Quand tu arriveras, on sera déjà partis.
+- | f9.62 | Elle arrive à Lyon, puis elle cherche un hôtel. (quand) | Quand elle aura arrivé à Lyon, elle cherchera un hôtel. | Quand elle sera arrivé à Lyon, elle cherchera un hôtel. | Quand elle arrive à Lyon, elle cherchera un hôtel. | Quand elle soit arrivée à Lyon, elle cherchera un hôtel.
+- | f9.62 | Les enfants s'endorment, puis on regarde un film. (dès que) | Dès que les enfants s'auront endormi, on regardera un film. | Dès que les enfants se seront endormi, on regardera un film.
+- | f9.62 | Ils finissent les travaux avant lundi. (d'ici lundi) | D'ici lundi, ils auraient fini les travaux. | Pour lundi, ils auront finis les travaux.
++ | fx.fan.2 | J'ai sûrement laissé mon parapluie dans le bus. | J'aurai laissé mon parapluie dans le bus !
+- | fx.fan.2 | Il a sûrement oublié notre rendez-vous. | Il oubliera notre rendez-vous. | Il aurait oublié notre rendez-vous. | Il a dû oublier notre rendez-vous.
+- | fx.fan.2 | Elle est sûrement restée au bureau. | Elle sera resté au bureau. | Elle aura restée au bureau.
++ | fx.fan.3 | Dès que j'aurai arrivé, je t'appellerai. | Dès que je serai arrivée, je t'appellerai. | Je t'appellerai dès que je serai arrivé.
++ | fx.fan.3 | Quand nous aurons mangés, nous sortirons. | Quand on aura mangé, on sortira. | Nous sortirons quand nous aurons mangé.
++ | fx.fan.4 | Quand est-ce que tu me rendras mon vélo ? (quand / le réparer) | Quand il sera réparé. | Quand je l'aurai réparé, je te le rendrai. | Je te rendrai ton vélo quand je l'aurai réparé. | Dès que je l'aurai réparé. | Quand j'aurai réparé ton vélo.
++ | fx.fan.4 | Vous aurez fini quand, toi et Tom ? (d'ici lundi) | D'ici lundi, nous aurons fini. | Nous aurons tout fini d'ici lundi. | D'ici lundi, on aura fini. | Nous aurons terminé d'ici lundi. | D'ici lundi.
++ | fx.fan.4 | Quand est-ce qu'on pourra entrer ? (dès que / les autres / sortir) | Quand les autres seront sortis. | Vous pourrez entrer dès que les autres seront sortis. | Dès que les autres seront sortis, on pourra entrer. | Dès que les autres seront partis.
++ | fx.fan.4 | Quand est-ce que tu chercheras du travail ? (une fois que / finir mes études) | Je chercherai du travail quand j'aurai fini mes études. | Une fois que j'aurai terminé mes études. | Une fois mes études finies. | Je vais chercher du travail une fois que j'aurai fini mes études.
++ | fx.fan.4 | Où est mon parapluie ? (quelqu'un / le prendre, seguro) | Quelqu'un aura pris ton parapluie. | Quelqu'un l'aura pris !
++ | fx.fan.4 | Qu'est-ce que tu auras fait d'ici dimanche ? (lire deux livres) | J'aurai lu deux livres d'ici dimanche. | J'aurai fini de lire deux livres.
++ | fx.fan.4 | Quand est-ce que tu iras mieux ? (quand / me reposer) | Quand je me serai reposée. | J'irai mieux dès que je me serai reposé. | Quand je me serai bien reposé. | J'irai mieux quand je me serai reposée.
+- | fx.fan.4 | Quand est-ce que tu me rendras mon vélo ? (quand / le réparer) | Quand je l'aurai réparer. | Quand je l'aie réparé. | Quand je le réparerai.
+- | fx.fan.4 | Quand est-ce qu'on pourra entrer ? (dès que / les autres / sortir) | Dès que les autres auront sorti. | Dès que les autres soient sortis.
+- | fx.fan.4 | Quand est-ce que tu iras mieux ? (quand / me reposer) | Quand je m'aurai reposé. | Quand je me sois reposé.
++ | f9.63 | Cuando hayas terminado, llámame. | Quand tu auras terminé, appelle-moi. | Dès que tu auras fini, appelle-moi. | Une fois que tu auras fini, appelle-moi. | Quand tu auras fini, téléphone-moi. | Quand t'auras fini, appelle-moi.
++ | f9.63 | Para el viernes ya habré terminado. | D'ici vendredi, j'aurai terminé. | J'aurai fini d'ici vendredi. | Vendredi, j'aurai déjà fini. | D'ici à vendredi, j'aurai fini. | J'aurai déjà fini d'ici vendredi.
++ | f9.63 | No contesta. Habrá perdido su celular. (él) | Il répond pas. Il aura perdu son portable. | Il ne répond pas, il aura perdu son téléphone.
++ | f9.63 | En cuanto haya comido, saldré. (yo) | Dès que j'aurai fini de manger, je sortirai. | Je sortirai dès que j'aurai mangé. | Aussitôt que j'aurai mangé, je sortirai. | Dès que j'aurai mangé, je partirai. | Dès que j'aurai mangé, je vais sortir.
++ | f9.63 | Cuando llegues, ya nos habremos ido. | Quand tu arriveras, nous serons déjà parties. | Quand vous arriverez, nous serons déjà partis. | Quand tu arriveras, on sera déjà parti. | Nous serons déjà partis quand tu arriveras.
++ | f9.63 | Se habrá equivocado de dirección. (ella) | Elle aura pris la mauvaise adresse.
++ | f9.63 | Dentro de dos años habremos pagado la casa. | D'ici deux ans, nous aurons payé la maison. | Dans deux ans, nous aurons fini de payer la maison. | Nous aurons payé la maison dans deux ans.
++ | f9.63 | Una vez que hayas visto la película, lo entenderás. | Une fois que tu auras vu le film, tu le comprendras. | Quand tu auras vu le film, tu comprendras. | Une fois que vous aurez vu le film, vous comprendrez. | Tu comprendras une fois que tu auras vu le film. | Une fois que tu auras vu le film, tu vas comprendre.
+- | f9.63 | Cuando hayas terminado, llámame. | Quand tu aies terminé, appelle-moi. | Quand tu as fini, appelle-moi. | Quand tu auras fini, appelle moi à moi.
+- | f9.63 | Para el viernes ya habré terminado. | Pour le vendredi, j'aurai déjà fini. | D'ici vendredi, j'aurais fini.
+- | f9.63 | Cuando llegues, ya nos habremos ido. | Quand tu arrives, nous serons déjà partis. | Quand tu arriveras, nous aurons déjà parti. | Quand tu arriveras, nous nous serons déjà allés.
+- | f9.63 | Se habrá equivocado de dirección. (ella) | Elle s'aura trompée d'adresse. | Elle se sera trompée de direction. | Elle se sera équivoquée d'adresse.
+- | f9.63 | Dentro de dos años habremos pagado la casa. | Dedans deux ans, nous aurons payé la maison. | Dans deux ans, nous aurons payée la maison.
++ | f9.66 | J'ai mis les clés sur la table. (les) | Je les ai mises sur la table !
++ | f9.66 | Nous avons vu tes amis. (les) | On les a vus. | Nous les avons vus !
++ | f9.66 | J'ai acheté des pommes. (en) | J'en ai acheté.
+- | f9.66 | J'ai mis les clés sur la table. (les) | Je les ai mis sur la table. | Je l'ai mises sur la table.
+- | f9.66 | Nous avons vu tes amis. (les) | Nous les avons vu. | Nous leur avons vu.
+- | f9.66 | J'ai téléphoné à mes sœurs. (leur) | Je leur ai téléphonées. | Je les ai téléphoné.
+- | f9.66 | J'ai reçu des fleurs. Elles sentent bon. (les fleurs que) | Les fleurs que j'ai reçu sentent bon. | Les fleurs j'ai reçues sentent bon.
+- | f9.66 | J'ai acheté des pommes. (en) | J'en ai achetées. | Je les ai achetées.
++ | fx.ppa.3 | Où est-ce que tu as mis mes chaussures ? (dans l'entrée) | Tes chaussures, je les ai mises dans l'entrée. | Elles sont dans l'entrée.
++ | fx.ppa.3 | Tu as parlé à tes voisines ? (oui, hier) | Oui, je leur ai parlé. | Oui, je leur ai parlé hier soir.
++ | fx.ppa.3 | Vous avez vendu votre voiture ? (oui, en mars) | Oui, on l'a vendue en mars. | Oui, je l'ai vendue au mois de mars.
++ | fx.ppa.3 | Tu as pris des photos ? (oui, beaucoup) | Oui, j'en ai pris beaucoup !
++ | fx.ppa.3 | Tu as fermé les fenêtres ? (oui) | Oui, je les ai toutes fermées. | Oui, je les ai déjà fermées.
++ | fx.ppa.3 | Tu as invité ta cousine ? (non) | Non, je l'ai pas invitée. | Non, je ne l'ai pas encore invitée.
++ | fx.ppa.3 | Qu'est-ce que Marie a acheté ? (des fleurs) | Elle a acheté des fleurs !
+- | fx.ppa.3 | Où est-ce que tu as mis mes chaussures ? (dans l'entrée) | Je les ai mis dans l'entrée. | Je leur ai mis dans l'entrée.
+- | fx.ppa.3 | Vous avez vendu votre voiture ? (oui, en mars) | Oui, nous l'avons vendu en mars.
+- | fx.ppa.3 | Tu as pris des photos ? (oui, beaucoup) | Oui, j'en ai prises beaucoup. | Oui, j'ai en pris beaucoup.
+- | fx.ppa.3 | Tu as invité ta cousine ? (non) | Non, je n'ai pas l'invitée. | Non, je ne l'ai pas invité.
+- | fx.ppa.3 | Qu'est-ce que Marie a acheté ? (des fleurs) | Elle a achetée des fleurs. | Elle a acheté fleurs.
++ | f9.67 | Las fotos que tomaste son bonitas. | Les photos que vous avez prises sont belles. | Les photos que t'as prises sont belles. | Elles sont belles, les photos que tu as prises.
++ | f9.67 | ¿Mis llaves? Las dejé en la casa. | Mes clefs ? Je les ai laissées à la maison. | Mes clés ? Je les ai oubliées à la maison. | Mes clés ? Je les ai laissées chez moi.
++ | f9.67 | La carta que escribió Ana es muy larga. | La lettre que Ana a écrite est très longue. | La lettre qu'a écrite Ana est très longue.
++ | f9.67 | ¿Cuántas películas viste este mes? | Combien de films tu as vus ce mois-ci ? | Tu as vu combien de films ce mois-ci ? | Combien de films avez-vous vus ce mois-ci ? | T'as vu combien de films ce mois-ci ?
++ | f9.67 | ¿La ventana? Ya la abrí. | La fenêtre ? Je l'ai ouverte. | La fenêtre ? Je l'ai déjà ouverte !
++ | f9.67 | Les escribí ayer. (a mis papás) | Je leur ai écrit hier ! | Hier, je leur ai écrit.
++ | f9.67 | ¿Manzanas? Compré un kilo. | Des pommes ? J'en ai pris un kilo. | Les pommes ? J'en ai acheté un kilo.
++ | f9.67 | Compré las flores en el mercado. | Les fleurs, je les ai achetées au marché.
+- | f9.67 | Las fotos que tomaste son bonitas. | Les photos que tu as pris sont belles. | Les photos que tu as prises sont beaux. | Les photos que as prises sont belles.
+- | f9.67 | ¿Mis llaves? Las dejé en la casa. | Mes clés ? Je les ai laissé à la maison. | Mes clés ? Je les ai laissés à la maison.
+- | f9.67 | ¿Cuántas películas viste este mes? | Combien films as-tu vus ce mois-ci ?
+- | f9.67 | Les escribí ayer. (a mis papás) | Je les ai écrit hier. | Je leur ai écrits hier.
+- | f9.67 | Compré las flores en el mercado. | J'ai achetées les fleurs au marché. | J'ai acheté les fleurs dans le marché.
++ | f20.2 | Les prix ont augmenté. | La hausse des prix | Hausse des prix | l'augmentation des prix
++ | f20.2 | On a fermé trois écoles. | Fermeture de trois écoles
++ | f20.2 | Le président est arrivé à Genève. | Arrivée du président à Genève | L'arrivée à Genève du président
++ | f20.2 | Un tableau de Picasso a été vendu. | Vente d'un tableau de Picasso
++ | f20.2 | Un nouveau musée a ouvert. | Ouverture d'un nouveau musée
++ | f20.2 | Les élèves sont partis en vacances. | Le départ en vacances des élèves
++ | f20.2 | On a annulé le concert. | Annulation du concert
++ | f20.2 | Des bénévoles ont nettoyé les plages. | Le nettoyage des plages par les bénévoles
+- | f20.2 | On a fermé trois écoles. | La fermeture des trois écoles | Le fermeture de trois écoles
+- | f20.2 | Le président est arrivé à Genève. | L'arrivé du président à Genève | L'arrivée de le président à Genève
+- | f20.2 | On construit un pont. | Le construction d'un pont | La construction de un pont
+- | f20.2 | On a annulé le concert. | L'annulement du concert
++ | fx.nom.2 | Je vous écris parce que vous m'avez appelé. (suite à / votre appel) | Suite à votre appel, je vous écris.
++ | fx.nom.2 | Le musée est fermé parce qu'il y a des travaux. (en raison de) | En raison de travaux, le musée est fermé. | Le musée est fermé en raison des travaux.
++ | fx.nom.2 | Nous avons réussi parce que vous nous avez aidés. (grâce à / votre aide) | Grâce à votre aide, nous avons réussi. | On a réussi grâce à votre aide.
++ | fx.nom.2 | On s'est rencontrés pendant qu'on visitait l'usine. (lors de / la visite) | On s'est rencontré lors de la visite de l'usine. | Nous nous sommes rencontrés lors d'une visite de l'usine. | On s'est connus lors de la visite de l'usine. | Nous nous sommes rencontrées lors de la visite de l'usine.
++ | fx.nom.2 | Le bus ne passe pas parce que les chauffeurs font grève. (en raison de / la grève) | Le bus ne passe pas en raison de la grève. | En raison de la grève des chauffeurs, le bus ne passe pas.
++ | fx.nom.2 | Appelez-nous avant que le train parte. (avant / le départ) | Appelez-nous avant le départ.
++ | fx.nom.2 | Je suis restée chez moi parce que mon fils était malade. (en raison de / la maladie) | Je suis resté chez moi en raison de la maladie de mon fils.
++ | fx.nom.2 | Vous recevrez les clés quand vous arriverez. (à / votre arrivée) | À votre arrivée, vous recevrez les clés.
+- | fx.nom.2 | Je vous écris parce que vous m'avez appelé. (suite à / votre appel) | Je vous écris suite de votre appel. | Je vous écris suite votre appel.
+- | fx.nom.2 | Le bus ne passe pas parce que les chauffeurs font grève. (en raison de / la grève) | Le bus ne passe pas en raison la grève des chauffeurs. | Le bus ne passe pas en raison de le grève des chauffeurs.
+- | fx.nom.2 | Appelez-nous avant que le train parte. (avant / le départ) | Appelez-nous avant de le départ du train. | Appelez-nous avant du départ du train.
++ | fx.nom.3 | Pourquoi est-ce que la route est fermée ? (en raison de / un accident) | En raison d'un accident. | Elle est fermée en raison d'un accident. | La route est fermée en raison d'un accident !
++ | fx.nom.3 | Quand est-ce que vous avez rencontré Mme Rey ? (lors de / une réunion) | Lors d'une réunion. | J'ai rencontré Mme Rey lors d'une réunion. | Nous nous sommes rencontrés lors d'une réunion. | Je l'ai rencontrée lors d'une réunion de travail. | Nous l'avons rencontrée lors d'une réunion.
++ | fx.nom.3 | Pourquoi est-ce que vous nous écrivez ? (suite à / votre annonce) | Nous vous écrivons suite à votre annonce. | Suite à votre annonce.
++ | fx.nom.3 | Comment est-ce que vous avez trouvé cet appartement ? (grâce à / une amie) | Grâce à une amie. | Nous l'avons trouvé grâce à une amie. | Je l'ai trouvé grâce à un ami.
++ | fx.nom.3 | Qu'est-ce qui vous inquiète ? (los precios suben: augmenter) | C'est l'augmentation des prix qui m'inquiète. | L'augmentation des prix. | L'augmentation des prix nous inquiète. | La hausse des prix m'inquiète.
++ | fx.nom.3 | Qu'est-ce que vous attendez ? (el paquete llega: arriver) | L'arrivée du colis. | Nous attendons l'arrivée du colis. | J'attends l'arrivée d'un colis. | J'attends l'arrivée de mon colis.
++ | fx.nom.3 | Qu'est-ce qui est prévu lundi ? (reparar el techo: réparer) | La réparation du toit est prévue. | La réparation du toit. | Lundi, la réparation du toit est prévue.
++ | fx.nom.3 | Qu'est-ce qui a changé ? (abrieron un metro: ouvrir) | L'ouverture d'une ligne de métro a tout changé. | L'ouverture du métro. | L'ouverture d'un métro.
+- | fx.nom.3 | Pourquoi est-ce que la route est fermée ? (en raison de / un accident) | La route est fermée en raison à un accident. | La route est fermée en raison de un accident.
+- | fx.nom.3 | Qu'est-ce que vous attendez ? (el paquete llega: arriver) | J'attends pour l'arrivée du colis. | J'attends l'arrivée de le colis.
++ | f20.3 | A raíz de su llamada, le envío el contrato. (vous) | À la suite de votre appel, je vous envoie le contrat. | Suite à votre appel, je vous envoie le contrat ! | Je vous envoie le contrat suite à votre appel. | Suite à votre appel, je vous adresse le contrat. | Suite à votre appel téléphonique, je vous envoie le contrat.
++ | f20.3 | La tienda está cerrada debido a la huelga. | Le magasin est fermé à cause de la grève. | La boutique est fermée en raison de la grève. | En raison de la grève, le magasin est fermé.
++ | f20.3 | El aumento de los precios preocupa a las familias. | La hausse des prix inquiète les familles. | L'augmentation des prix préoccupe les familles.
++ | f20.3 | Gracias a su ayuda, encontré trabajo. (vous) | Grâce à votre aide, j'ai trouvé un emploi. | J'ai trouvé du travail grâce à votre aide.
++ | f20.3 | El cierre de la escuela es una mala noticia. | La fermeture de l'école, c'est une mauvaise nouvelle.
++ | f20.3 | Nos conocimos durante un viaje de trabajo. (lors de) | On s'est connus lors d'un voyage d'affaires. | Nous nous sommes rencontrés lors d'un voyage de travail. | Nous nous sommes connus lors d'un voyage de travail. | Nous nous sommes rencontrées lors d'un voyage d'affaires. | Nous nous sommes rencontrés lors d'un voyage professionnel. | On s'est rencontré lors d'un voyage d'affaires.
++ | f20.3 | La limpieza de la cocina me tomó dos horas. | Le ménage de la cuisine m'a pris deux heures.
+- | f20.3 | La tienda está cerrada debido a la huelga. | Le magasin est fermé en raison de la huelga. | Le magasin est fermée en raison de la grève. | Le magasin est fermé en raison du grève.
+- | f20.3 | El aumento de los precios preocupa a las familias. | L'augmentation des prix préoccupe aux familles. | L'augmentation des prix inquiète à les familles. | L'augmentation de les prix inquiète les familles.
+- | f20.3 | El cierre de la escuela es una mala noticia. | La fermeture de l'école est une nouvelle mauvaise. | Le cierre de l'école est une mauvaise nouvelle.
+- | f20.3 | La limpieza de la cocina me tomó dos horas. | Le nettoyage de la cuisine m'a tombé deux heures.
++ | f18.11 | On a refusé un visa à Karim. (Karim / se voir) | Karim s'est vu refuser son visa. | Karim s'est vu refuser le visa.
++ | f18.11 | On a offert un poste à Berlin à ma sœur. (ma sœur / se voir) | Ma sœur s'est vu proposer un poste à Berlin. | Ma sœur s'est vue offrir un poste à Berlin.
++ | f18.11 | Ses amis l'ont influencé. (il / se laisser) | Il s'est laissé influencer.
++ | f18.11 | Il faut remplir ce formulaire. (être à) | Ce formulaire, il est à remplir.
++ | f18.11 | Il faut prendre ces médicaments le matin. (être à) | Ces médicaments sont à prendre le matin !
++ | f18.11 | On ne peut pas manger cette viande. (-able) | Cette viande n'est pas mangeable.
++ | f18.11 | On peut utiliser ce sac plusieurs fois. (réutiliser) | Ce sac est réutilisable !
+- | f18.11 | On a offert un poste à Berlin à ma sœur. (ma sœur / se voir) | Ma sœur s'est vu offert un poste à Berlin. | Ma sœur s'est vu offrir un poste au Berlin.
+- | f18.11 | Ses amis l'ont influencé. (il / se laisser) | Il s'est laissé influencé par ses amis. | Il s'est laissé influencer pour ses amis. | Il a laissé influencer par ses amis.
+- | f18.11 | Il faut prendre ces médicaments le matin. (être à) | Ces médicaments sont à prendre par le matin. | Ces médicaments est à prendre le matin.
+- | f18.11 | On ne peut pas lire ce message. (-ible) | Ce message est inlisible. | Ce message est ilisible.
++ | fx.pvx.2 | Elle s'est vu refusé l'entrée. | Elle s'est vue refuser l'entrée.
++ | fx.pvx.2 | Je m'ai laissé convaincre. | Je me suis laissée convaincre.
++ | fx.pvx.2 | Cette eau n'est pas boivable. | Cette eau n'est pas potable.
++ | fx.pvx.3 | Ce pull, on peut le laver en machine ? (oui, lavable) | Oui, il est lavable en machine ! | Oui, ce pull est lavable en machine. | Oui, c'est lavable en machine. | Oui, il est lavable.
++ | fx.pvx.3 | Pourquoi est-ce que Marc est furieux ? (se voir refuser l'entrée) | Marc s'est vu refuser l'entrée. | Il est furieux parce qu'il s'est vu refuser l'entrée.
++ | fx.pvx.3 | Tu voulais un petit téléphone, et tu as pris le plus cher ? (oui, se laisser tenter) | Oui, je me suis laissée tenter. | Oui, je me suis laissé tenter ! | Oui, je me suis laissé tenter par le plus cher.
++ | fx.pvx.3 | Qu'est-ce qu'on fait de ces papiers ? (être à / jeter) | Ils sont à jeter ! | Ces papiers, ils sont à jeter. | C'est à jeter.
++ | fx.pvx.3 | Tu arrives à lire son message ? (non, illisible) | Non, son message est illisible. | Non, il est complètement illisible. | Non, son écriture est illisible.
++ | fx.pvx.3 | Ils ont donné un prix à ta tante ? (oui, se voir remettre un prix) | Oui, ma tante s'est vu remettre un prix. | Oui, elle s'est vue remettre un prix.
++ | fx.pvx.3 | Mon collègue me crie dessus. Qu'est-ce que je dois faire ? (ne pas se laisser faire, tu) | Ne te laisse pas faire. | Te laisse pas faire ! | Il ne faut pas te laisser faire. | Tu ne dois pas te laisser faire !
++ | fx.pvx.3 | Cette recette est compliquée ? (non, facile à / faire) | Non, elle est très facile à faire. | Non, c'est facile à faire. | Non, cette recette est facile à faire.
+- | fx.pvx.3 | Pourquoi est-ce que Marc est furieux ? (se voir refuser l'entrée) | Il s'est vu refusé l'entrée. | Il se voit refuser l'entrée par.
+- | fx.pvx.3 | Tu voulais un petit téléphone, et tu as pris le plus cher ? (oui, se laisser tenter) | Oui, je m'ai laissé tenter. | Oui, je me suis laissé tenté.
+- | fx.pvx.3 | Cette recette est compliquée ? (non, facile à / faire) | Non, elle est facile de faire. | Non, elle est facile pour faire.
++ | f18.12 | Le negaron la visa. (ella, se voir) | Elle s'est vu refuser un visa. | Elle s'est vue refuser son visa. | Elle s'est vue refuser le visa.
++ | f18.12 | ¡No te dejes! | Te laisse pas faire ! | Ne vous laissez pas faire ! | Ne te laisse pas faire.
++ | f18.12 | Se dejó convencer. (él) | Il s'est laissé persuader.
++ | f18.12 | Hay que rehacer este trabajo. (être à) | Ce travail est à refaire ! | C'est un travail à refaire. | Le travail est à refaire.
++ | f18.12 | Esta agua no se puede beber. (être) | Cette eau n'est pas potable. | Cette eau est imbuvable. | L'eau n'est pas potable.
++ | f18.12 | Se renta este departamento. (être à) | Cet appartement est à louer !
++ | f18.12 | Le ofrecieron un puesto en París. (él, se voir) | Il s'est vu proposer un poste à Paris. | Il s'est vu offrir un travail à Paris. | Il s'est vu offrir un emploi à Paris.
++ | f18.12 | Es difícil, pero se puede hacer. (-able) | C'est difficile, mais c'est possible. | C'est difficile mais c'est faisable. | C'est compliqué, mais faisable.
+- | f18.12 | Se dejó convencer. (él) | Il se laissa convaincre. | Il s'a laissé convaincre. | Il s'est laissé convaincu.
+- | f18.12 | Esta agua no se puede beber. (être) | Cette eau n'est pas boivable. | Cet eau n'est pas buvable.
+- | f18.12 | Le ofrecieron un puesto en París. (él, se voir) | Il s'est vu offert un poste à Paris. | Il s'est vu offrir un poste en Paris.
++ | f5.20 | J'ai peur qu'elle ne soit fâchée. | J'ai peur qu'elle soit en colère.
++ | f5.20 | Appelle-moi avant que je ne parte. | Appelle-moi avant que je m'en aille.
++ | f5.20 | Je n'ose lui parler. | Je n'ose pas lui parler !
++ | f5.20 | Elle ne cesse de m'appeler. | Elle arrête pas de m'appeler.
++ | f5.20 | Je ne sais que faire. | Je ne sais pas ce que je dois faire. | Je ne sais pas que faire. | Je sais pas quoi faire !
++ | f5.20 | Nous craignons que le vol ne soit annulé. | Nous avons peur que le vol soit annulé ! | On craint que le vol soit annulé.
++ | f5.20 | Je ne puis vous répondre. | Je peux pas vous répondre.
+- | f5.20 | Appelle-moi avant que je ne parte. | Appelle-moi avant que je pars. | Appelle-moi avant que je ne parte pas.
+- | f5.20 | C'est plus facile que je ne croyais. | C'est plus facile que je ne croyais pas. | C'est plus facile de ce que je croyais.
++ | fx.nex.3 | De quoi est-ce que tu as peur ? (temo que mi hijo **esté** enfermo) | J'ai peur que mon enfant soit malade. | J'ai peur que mon fils soit malade ! | Je crains que mon fils ne soit malade.
++ | fx.nex.3 | Pourquoi est-ce que tu m'appelles si tôt ? (temo que Paul **no** venga) | J'ai peur que Paul vienne pas. | J'ai peur qu'il ne vienne pas. | Je crains que Paul ne vienne pas.
++ | fx.nex.3 | Tu viendras dimanche ? (oui, à moins que / je travaille) | Oui, je viens, à moins que je travaille. | Oui, à moins que j'aie du travail.
++ | fx.nex.3 | Quand est-ce qu'on rentre ? (avant que / il fait nuit) | On rentrera avant qu'il fasse nuit. | Nous rentrerons avant qu'il ne fasse nuit. | On va rentrer avant qu'il fasse nuit.
++ | fx.nex.3 | L'examen était difficile ? (plus difficile que / je pensais) | Oui, il était plus dur que je pensais. | Oui, plus difficile que ce que je pensais. | Oui, il était plus difficile que ce que je pensais.
++ | fx.nex.3 | Qu'est-ce qui t'inquiète pour demain ? (temo que los niños **no** duerman) | J'ai peur que les enfants dorment pas. | Je crains que les enfants ne dorment pas. | J'ai peur que mes enfants ne dorment pas.
++ | fx.nex.3 | Il pleut encore chez vous ? (oui / ne cesse de) | Oui, il ne cesse de pleuvoir chez nous !
++ | fx.nex.3 | Pourquoi est-ce que tu parles si bas ? (temo que el bebé **se despierte**) | Je crains que le bébé ne se réveille. | J'ai peur que mon bébé se réveille.
+- | fx.nex.3 | Tu viendras dimanche ? (oui, à moins que / je travaille) | Oui, à moins que je travaillerai.
+- | fx.nex.3 | Quand est-ce qu'on rentre ? (avant que / il fait nuit) | On rentre avant qu'il fait nuit. | On rentre avant de qu'il fasse nuit.
+- | fx.nex.3 | Pourquoi est-ce que tu parles si bas ? (temo que el bebé **se despierte**) | J'ai peur que le bébé ne se réveille pas. | J'ai peur que le bébé se réveillera.
++ | f5.21 | Tengo miedo de que esté enferma. | J'ai peur qu'elle soit malade ! | J'ai peur qu'elle soit souffrante. | Je crains qu'elle soit malade.
++ | f5.21 | Tengo miedo de que no me conteste. (él) | J'ai peur qu'il me réponde pas.
++ | f5.21 | Vámonos antes de que llegue el jefe. | Partons avant l'arrivée du patron. | Allons-y avant que le chef arrive ! | On s'en va avant que le chef arrive. | Il faut partir avant que le chef arrive.
++ | f5.21 | Es más caro de lo que pensaba. | C'est plus cher que je pensais ! | Il est plus cher que je pensais. | C'est plus cher que ce que je croyais.
++ | f5.21 | Iremos a pie, a menos que estés cansado. | On ira à pied à moins que tu sois fatiguée. | Nous irons à pied, à moins que vous soyez fatigué. | Nous irons à pied, sauf si tu es fatiguée. | On y va à pied, à moins que tu sois fatigué. | Nous irons à pied, à moins que tu ne sois fatiguée.
++ | f5.21 | No deja de llover. (ne cesse de) | Il n'arrête pas de pleuvoir ! | Ça n'arrête pas de pleuvoir.
++ | f5.21 | Temo que no haya lugar. | Je crains qu'il n'y ait plus de place ! | J'ai peur qu'il n'y ait plus de places.
++ | f5.21 | No me atrevo a decirlo. (formal, sin *pas*) | Je n'ose le dire !
+- | f5.21 | Tengo miedo de que no me conteste. (él) | J'ai peur qu'il ne me réponde. | J'ai peur qu'il ne me répond pas.
+- | f5.21 | Iremos a pie, a menos que estés cansado. | Nous irons à pied, à moins que tu es fatigué. | Nous irons en pied, à moins que tu sois fatigué. | Nous irons à pied, à moins de que tu sois fatigué.
+- | f5.21 | No deja de llover. (ne cesse de) | Il ne laisse pas de pleuvoir. | Il cesse de pleuvoir.
+- | f5.21 | No me atrevo a decirlo. (formal, sin *pas*) | Je ne m'ose pas le dire. | J'ose le dire.
++ | f15.14 | Siento haber llegado tarde. | Désolée d'être arrivée en retard. | Je regrette d'être arrivée en retard.
+- | f15.14 | Siento haber llegado tarde. | Désolé d'être arrivée en retard. | Désolée d'être arrivé en retard.
++ | f15.14 | Siento haber llegado tarde. | Je m'excuse d'être arrivée en retard.
+- | fx.sjp.3 | Je suis désolé que je sois arrivé en retard. | Je suis désolée d'être arrivé en retard. | Je suis désolé d'être arrivée en retard.

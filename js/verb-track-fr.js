@@ -77,6 +77,11 @@ function vxfKind(F) {
 // ── FORMS ─────────────────────────────────────
 const VXF_CO_AUX = { avoir: ["aurais", "aurais", "aurait", "aurions", "auriez", "auraient"], "être": ["serais", "serais", "serait", "serions", "seriez", "seraient"] };
 const VXF_FU_ETRE = ["serai", "seras", "sera", "serons", "serez", "seront"];
+// (the course's bonus lessons: the auxiliary of the futur antérieur and of the subjonctif passé)
+const VXF_FA_AUX = { avoir: ["aurai", "auras", "aura", "aurons", "aurez", "auront"], "être": VXF_FU_ETRE };
+const VXF_SP_AUX = { avoir: ["aie", "aies", "ait", "ayons", "ayez", "aient"], "être": ["sois", "sois", "soit", "soyons", "soyez", "soient"] };
+// The auxiliary's row of a compound tense.
+function vxfAuxRow(aux, kind) { return kind === "pc" ? FR_AUX[aux].pr : kind === "pq" ? FR_AUX[aux].im : kind === "fa" ? VXF_FA_AUX[aux] : kind === "sp" ? VXF_SP_AUX[aux] : VXF_CO_AUX[aux]; }
 const VXF_VENIR = ["viens", "viens", "vient", "venons", "venez", "viennent"];
 function vxfPre(F, i, next) { return F.refl ? frReflBefore(i, next) : ""; }
 // The Subjonctif row (no "que", reflexive pronoun included).
@@ -131,7 +136,8 @@ function vxfOut(ans, acc = [], tail = "") {
 }
 // One form for an exercise. kind: an engine tense (pr im fu co fp pc pq)
 // or one of the track's own: sj · ip · ge · vd (venir de) · cp
-// (conditionnel passé) · pvpr / pvpc / pvfu (passive) · pp (the
+// (conditionnel passé) · fa (futur antérieur) · sp (subjonctif passé): the
+// course's, never asked by the track · pvpr / pvpc / pvfu (passive) · pp (the
 // participle alone). → { ans, acc, tail, n } or null.
 // "Each other" verbs. se rencontrer, se connaître: "je me rencontre"
 // isn't something one says — only nous / vous / ils. se disputer,
@@ -169,9 +175,9 @@ function vxfForm0(x, kind, p) {
       const c = frCell(F, kind, vxfBase(p));
       return c ? vxfOut(c.form) : null;
     }
-    case "pc": case "pq": case "cp": {
-      if (i < 0 || !F.pp || (kind !== "cp" && !x.v.tenses.includes(kind))) return null;
-      const row = kind === "pc" ? FR_AUX[F.aux].pr : kind === "pq" ? FR_AUX[F.aux].im : VXF_CO_AUX[F.aux];
+    case "pc": case "pq": case "cp": case "fa": case "sp": {
+      if (i < 0 || !F.pp || (["pc", "pq"].includes(kind) && !x.v.tenses.includes(kind))) return null;
+      const row = vxfAuxRow(F.aux, kind);
       const aux = row[i], pre = vxfPre(F, i, aux);
       return vxfOut(...((pps => [`${pre}${aux} ${pps[0]}`, pps.slice(1).map(pp => `${pre}${aux} ${pp}`)])(vxfPPs(F, p))));
     }
@@ -451,9 +457,9 @@ function vxfClassify(given, F, tense, person) {
   if (ps.some(p => p !== vxfBase(person) && forms(tense, p).includes(g))) return "person";
   if (["pr", "im", "fu", "co", "pc", "pq", "sj", "fp"].some(t => t !== tense && VXF_PERSONS.some(p => forms(t, p).includes(g)))) return "tense";
   const gt = g.split(" ");
-  if (["pc", "pq", "cp"].includes(tense) && F.pp) {
+  if (["pc", "pq", "cp", "fa", "sp"].includes(tense) && F.pp) {
     const other = F.aux === "être" ? "avoir" : "être", i = vxfIdx(person);
-    const oRow = tense === "pc" ? FR_AUX[other].pr : tense === "pq" ? FR_AUX[other].im : VXF_CO_AUX[other];
+    const oRow = vxfAuxRow(other, tense);
     if (gt.length >= 2 && normalize(oRow[i]) === gt[gt.length - 2]) return "aux";
     const strip = s => s.replace(/e?s?$/, "");
     if (want.some(a => a.split(" ").length === gt.length && strip(a) === strip(g))) return "agree";
@@ -466,11 +472,11 @@ function vxfMistakeType(given, ex) { return vxfClassify(given, ex.x.F, ex.kind, 
 
 // ── KINDS, LABELS ─────────────────────────────
 // venir de (vd) and the participle alone (pp) fill no ledger cell.
-const VXF_KIND_TENSE = { pr: "pr", im: "im", fu: "fu", co: "co", fp: "fp", vd: "vd", pc: "pc", pq: "pq", cp: "cp", sj: "sj", ip: "ip", ge: "ge",
+const VXF_KIND_TENSE = { pr: "pr", im: "im", fu: "fu", co: "co", fp: "fp", vd: "vd", pc: "pc", pq: "pq", cp: "cp", sj: "sj", ip: "ip", ge: "ge", fa: "fa", sp: "sp",
   pvpr: "pv", pvpc: "pv", pvfu: "pv", pp: "pp" };
 const VXF_TENSE_LABEL = { pr: "Présent", im: "Imparfait", fu: "Futur simple", co: "Conditionnel", fp: "Futur proche", pc: "Passé composé",
-  pq: "Plus-que-parfait", cp: "Conditionnel passé", sj: "Subjonctif", ip: "Impératif", ge: "Gérondif", pv: "Voix passive", vd: "Passé récent", pp: "Participe passé" };
-const VXF_TENSE_UNIT = { pr: "pr", im: "im", fu: "fu", co: "co", fp: "fp", vd: "fp", pp: "pc", pc: "pc", pq: "pq", cp: "cp", sj: "sj", ip: "ip", ge: "ge", pv: "pv" };
+  pq: "Plus-que-parfait", cp: "Conditionnel passé", sj: "Subjonctif", ip: "Impératif", ge: "Gérondif", pv: "Voix passive", vd: "Passé récent", pp: "Participe passé", fa: "Futur antérieur", sp: "Subjonctif passé" };
+const VXF_TENSE_UNIT = { pr: "pr", im: "im", fu: "fu", co: "co", fp: "fp", vd: "fp", pp: "pc", pc: "pc", pq: "pq", cp: "cp", sj: "sj", ip: "ip", ge: "ge", pv: "pv", fa: "fu", sp: "sj" };
 // The pronoun in front of a gap or an answer: "j'" before a vowel, "que"
 // in the subjonctif, nothing in the impératif, "en" with the gérondif.
 function vxfPron(kind, p, ans) {

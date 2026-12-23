@@ -1197,6 +1197,9 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   C.CX.sections.filter(s => s.prio !== "C").forEach(s => { if (s.verb) s.verb.forEach(v => { C.S.verb.sh[v] = 100; }); else C.S.course.sec[s.id] = { st: 3, at: "2026-10-01" }; });
   ok(C.cxBonusOpen() && S9.every(id => C.cxLessonReady(C.cxSection(id))), "everything else done: the bonus opens");
   ok(C.cxClock().bonus === true, "…and the clock spreads it to the finish date itself");
+  S9.filter(id => id !== "s4.ext").forEach(id => { C.S.course.sec[id] = { st: 3, at: "2026-10-01" }; });
+  ok(C.cxLevel() === "B1", "only the C1 bonus lesson left: my level stays B1, not A1", C.cxLevel());
+  S9.forEach(id => { delete C.S.course.sec[id]; });
   // the Konjunktiv I lesson: each day's drill keeps to the sheets read, production last
   C.cxSection("s4.k1").sheets.forEach((sh, k) => {
     fresh();

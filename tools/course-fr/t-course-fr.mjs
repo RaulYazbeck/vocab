@@ -12,7 +12,10 @@
 //     misses; S.course and S.writing saved under gv5_fr and in a backup
 //   • the screens in Spanish, on a phone and a desktop with nothing cut off:
 //     📖 Curso, a lesson, the sheet, every built drill set right and wrong,
-//     📚 Por tema and its theme, no exam row
+//     📚 Por tema and its theme
+//   • 🎓 Examen (Session 11): its row in ☰ and in 📖 Curso, the screen before any
+//     mock, with one due, a whole mock answered, its result, its text written and
+//     ticked on the checklist, all in Spanish; a practice mock offered after it
 //   • ✍️ Escritura: the levels, themes and prompts, a text written and saved,
 //     a writing day in Today; the 🎧 items; every sheet at 360 px; the
 //     checkpoint
@@ -251,22 +254,24 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   };
   await page.evaluate(() => {
     const menu = settingsMenuHtml().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    ok(/📖 Curso/.test(menu) && !/🎓/.test(menu), `☰: 📖 Curso, no exam row (${(menu.match(/📖[^›]*/) || [""])[0]})`);
+    ok(/📖 Curso/.test(menu) && /🎓 Examen/.test(menu) && !/fide/i.test(menu), `☰: 📖 Curso and 🎓 Examen (${(menu.match(/📖[^›]*/) || [""])[0]})`);
     renderCourse();
   });
   await noOverflow("Curso"); await spanish("Curso");
   await page.evaluate(() => {
     const t = document.getElementById("main-screen").innerText;
     ok(/Lo básico/.test(t) && /Construir oraciones/.test(t) && /Después del B1/.test(t), "📖 Curso: the five parts, in Spanish");
-    ok(!/🎓|DELF|simulacro/i.test(t), "no exam on the Course screen (until Session 11)");
+    ok(/Examen · /.test(t) && /[Ss]imulacro/.test(t) && !/fide|mock/i.test(t), "the Exam's row on the Course screen, in Spanish");
     document.querySelector("#cx-part-0 .gr-unit").click();
     ok(/Negación|ne … pas/.test(document.getElementById("cx-part-0").innerText), "Lo básico opens in place: the pilot is in it");
-    ok(document.querySelectorAll(".cx-sec.coming").length > 0 && !document.querySelector("button.cx-sec.coming"), "lessons not built yet: quiet rows");
+    ok(CX.sections.every(s => s.built || s.verb) && !document.querySelector(".cx-sec.coming"), "every lesson is built (Session 11): none «coming»");
     renderCourseSection("s0.neg");
   });
   await noOverflow("lesson"); await spanish("lesson");
-  await page.evaluate(() => { renderCourseSection("s1.order"); });
+  // (a lesson not built yet: every one is now, so one is unbuilt for the look)
+  await page.evaluate(() => { cxSection("s4.nom").built = false; renderCourseSection("s4.nom"); });
   await noOverflow("a coming lesson"); await spanish("a coming lesson");
+  await page.evaluate(() => { cxSection("s4.nom").built = true; });
   await page.evaluate(() => { renderCourseSheet("cxf.neg1"); });
   await noOverflow("the sheet");
   await page.evaluate(() => { let k = 0; while (_gs.step < _gs.steps.length && k++ < 12) gsGo(1); });
@@ -315,6 +320,57 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     const fb = document.getElementById("cx-fb").innerText;
     ok(spoken === a || (_cx.answered && cur.ok !== false && /por escrito lleva «ne»/.test(fb)), `spoken French without ne («${spoken}»): right, with the note (${fb.replace(/\s+/g, " ").slice(0, 100)})`);
     cxClose();
+  });
+  // ── 🎓 Examen ──
+  const EXAM_EN = /\b(mock|fide|due|days|exam|speaking|writing|words|rules|late|open|next|last|your|the)\b/i;
+  const examEs = async name => { await noOverflow(name); await page.evaluate(([n, EN]) => { const t = document.getElementById("main-screen").innerText, m = t.match(new RegExp(EN, "i")); ok(!m, `${n}: in Spanish${m ? ` — «${m[0]}» in «${t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " ")}»` : ""}`); }, [`${tag} ${name}`, EXAM_EN.source]); };
+  await page.evaluate(() => { migrateCourse(); window._secBefore = JSON.stringify(S.course.sec); S.course.sec = {}; S.course.mock = {}; showScreen("exam"); });
+  await examEs("Examen, nothing learned yet");
+  await page.evaluate(() => { const t = document.getElementById("main-screen").innerText; ok(/DELF B1/.test(t) && !!document.querySelector(".ex-hero .ex-days"), "Examen: the countdown to the DELF B1"); document.querySelector(".ex-about").open = true; });
+  await noOverflow("Examen, what the DELF asks");
+  await page.evaluate(() => { const t = document.querySelector(".ex-about").innerText; ok(["Comprensión oral", "Comprensión escrita", "Producción escrita", "Producción oral"].every(x => t.includes(x)) && (t.match(/Fuera:/g) || []).length === 4, "the DELF's four parts: in the app and outside it"); });
+  await page.evaluate(() => { CX.sections.filter(s => s.built && s.sheets.length && s.stage <= 2).slice(0, 8).forEach(s => { cxSecSet(s.id, { st: 3 }); cxIntroduceRules(s.id, 2); }); S.course.mock = { open: { [cxMockKeyAt(studyToday())]: studyToday() }, hist: {} }; renderExam(); });
+  await examEs("Examen, the mock due");
+  await page.evaluate(() => { ok(/Empezar el simulacro/.test(document.getElementById("main-screen").innerText), "the mock to start"); const m = settingsMenuHtml().replace(/<[^>]+>/g, " "); ok(/🎓\s*Examen/.test(m) && /[Ss]imulacro/.test(m), "☰ › 🎓 Examen says when it is due"); ok(/Simulacro de (mediados|fin) de/.test(cxMockTodayHtml()), "the mock on Today while it is due"); });
+  await page.evaluate(() => { questEnsureToday(); window._okBefore = [S.quests.m.ok || 0, S.quests.m.typed || 0]; renderMock(false); });
+  await noOverflow("a mock's question");
+  await page.evaluate(EN => {
+    ok(_cx.list.length === 20 && _cx.list.filter(e => CX_PRODUCTION.has(e.k)).length === 6 && _cx.list.every(e => cxSection(e.sec).prio !== "C"), "a mock: 20 questions, 6 of production, none from the bonus");
+    let n = 0; const bad = [];
+    while (_cx && !_cx.done && n++ < 60) { const t = document.getElementById("cx-run").innerText, m = t.match(new RegExp(EN)); if (m) bad.push(m[0]); cxAnswerCur(n !== 3); cxNext(); }
+    ok(_cx.done && !bad.length, `the whole mock runs, in Spanish (${bad})`);
+  }, ENGLISH.source);
+  await examEs("a mock's result");
+  await page.evaluate(() => {
+    const p = +(document.querySelector(".ex-res-pct") || { textContent: "0" }).textContent.replace(/\D/g, "");
+    ok(p === 95 && cxMockState().st === "done", `the mock kept (${p} %)`);
+    ok(JSON.stringify([S.quests.m.ok || 0, S.quests.m.typed || 0]) === JSON.stringify(window._okBefore), "its answers count for no quest");
+    ok(!!document.getElementById("cx-mtext"), "the result offers the text");
+    document.getElementById("cx-done").click();
+  });
+  await examEs("Examen, the mock done, its text to write");
+  await page.evaluate(() => { ok(/texto del simulacro/.test(cxMockTodayHtml()), "Today says the text is still to write"); document.querySelector(".ex-text .g-big-btn").click(); });
+  await noOverflow("the mock's text");
+  await page.evaluate(() => {
+    const min = cxJournalMin(_cj.p), ta = document.getElementById("cx-jtext");
+    ok(min === { A1: 40, A2: 80, B1: 160 }[cxLevel()], `the text asks ${min} words at ${cxLevel()}`);
+    ta.value = Array(min).fill("mot").join(" "); ta.dispatchEvent(new Event("input")); cxJournalSubmit();
+  });
+  await examEs("the mock's text, its checklist");
+  await page.evaluate(() => {
+    const boxes = document.querySelectorAll(".ex-check"), m = cxMockState().m;
+    ok(boxes.length >= 5, `a checklist of ${boxes.length} lines`);
+    boxes[1].click();
+    ok(cxMockText(m).k[1] === 1 && document.querySelectorAll(".ex-check")[1].getAttribute("aria-checked") === "true", "a line ticked is kept");
+    ok(cxMockPct(cxMockState().res) === 95, "the text never changes the mock's result");
+    cxJournalDone();
+  });
+  await examEs("Examen, all done");
+  await page.evaluate(() => {
+    ok(!!document.querySelector(".ex-col") && !!document.querySelector(".ex-text.done") && /Simulacro de práctica/.test(document.getElementById("main-screen").innerText), "the mock's column, its text ticked, a practice mock offered");
+    ok(cxMockTodayHtml() === "", "nothing left on Today");
+    S.course.mock = {}; S.course.sec = JSON.parse(window._secBefore); Object.keys(S.words).filter(k => /^cx_/.test(k)).forEach(k => delete S.words[k]);
+    Object.values(S.writing).forEach(l => { for (let i = l.length; i--;) if (l[i].m) l.splice(i, 1); });
   });
   await page.evaluate(() => { renderCourseBook(); });
   await noOverflow("Por tema"); await spanish("Por tema");
