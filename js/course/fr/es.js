@@ -5034,4 +5034,6 @@ const CX_ES = {
 "Tu peux m'appeler n'importe quand, même la nuit.": "Puedes llamarme a la hora que sea, hasta en la noche.",
 "Il y a d'autres questions?": "¿Hay otras preguntas?",
 "autre chose": "otra cosa",
+"Je ne l'ai trouvé nulle part.": "No lo encontré en ningún lado.",
+"En effet, ça coûte cent euros.": "En efecto, cuesta cien euros.",
 };

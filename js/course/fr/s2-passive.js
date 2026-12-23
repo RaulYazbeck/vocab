@@ -15,6 +15,7 @@ cxPack({
         { t: "swap", from: "^(par|avec|pour)$", to: "^(de|d'|des)$", rule: "gs:pv3.r2", msg: "Con un sentimiento o un estado (*aimé, connu, couvert, entouré*) lo normal es **de**.", hard: true },
         { t: "swap", from: "^(as|a|ont|ai|avons|avez)$", to: "^(est|sont|suis|es|sommes|etes)$", rule: "gs:pv1.r1", msg: "La pasiva se hace con **être**: **{right}** + participio.", hard: true },
         { t: "swap", from: "^(est|sont|etait|etaient)$", to: "^(a|ont)$", rule: "gs:pv2.r1", msg: "En passé composé la pasiva es **{right} été** + participio.", hard: true },
+        { t: "swap", from: "^(fut|furent)$", to: "^(a|ont)$", rule: "gs:pv2.r1", msg: "**Fut** es de los libros (passé simple). Al hablar y en un mensaje: **{right} été** + participio.", hard: true },
         { t: "missing", tok: "^ete$", rule: "gs:pv2.r1", msg: "Falta **été**: *fue construido* → a **été** construit. Sin *été*, *a construit* es *construyó*." },
         { t: "swap", from: "^(est|sont|etait|etaient|sera|seront)$", to: "^(est|sont|etait|etaient|sera|seront)$", rule: "", msg: "El tiempo y la persona los lleva **être**: aquí, **{right}**.", hard: true },
         { t: "grow", add: "^(e|s|es)$", tok: "^(visit|fabriqu|constru|arret|publi|ecri|couver|ferm|servi|nettoy|annul|ouver|livr|imprim|prepar|parl|eclair|dessin|organis|aim|mordu|invit|proteg|retrouv|pein|vendu|vol|soign|decouver|entour|vu|connu|traduit|pris|fai)\\w*$", rule: "gs:pv1.r2", msg: "El participio concuerda con el sujeto: **{right}**." },
@@ -80,12 +81,12 @@ cxPack({
         ] },
         // ── 18.3: production — from Spanish ──
         { id: "f18.3", ex: "18.3", t: "translate", end: true, title: "Dilo en francés", how: "Traduce con la pasiva (o con **on**, si no se sabe quién).", items: [
-          { q: "Esta iglesia fue construida en 1850.", a: ["Cette église a été construite en 1850.", "Cette église a été construite en mille huit cent cinquante.", "Cette église a été construite en dix-huit cent cinquante."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["construire", "pvpc", "elle"]] },
+          { q: "Esta iglesia fue construida en 1850.", a: ["Cette église a été construite en 1850.", "Cette église a été construite en mille huit cent cinquante.", "Cette église a été construite en dix-huit cent cinquante.", "Cette église a été bâtie en 1850."], r: ["gs:pv2.r1", "gs:pv1.r2"] },
           { q: "La novela fue escrita por un mexicano.", a: ["Le roman a été écrit par un Mexicain.", "Ce roman a été écrit par un Mexicain."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["écrire", "pvpc", "il"]] },
-          { q: "Me robaron el celular.", a: ["On m'a volé mon téléphone.", "On m'a volé mon portable.", "On m'a volé mon téléphone portable.", "Mon téléphone a été volé.", "Mon portable a été volé.", "Mon téléphone portable a été volé.", "Je me suis fait voler mon téléphone.", "Je me suis fait voler mon portable."], r: ["gs:pv3.r3"] },
-          { q: "El museo será abierto en mayo.", a: ["Le musée sera ouvert en mai."], r: ["gs:pv2.r2"], vf: [["ouvrir", "pvfu", "il"]] },
+          { q: "Me robaron el celular.", a: ["On m'a volé mon téléphone.", "On m'a volé mon portable.", "On m'a volé mon téléphone portable.", "Mon téléphone a été volé.", "Mon portable a été volé.", "Mon téléphone portable a été volé.", "Je me suis fait voler mon téléphone.", "Je me suis fait voler mon portable.", "Je me suis fait voler mon téléphone portable."], r: ["gs:pv3.r3"] },
+          { q: "El museo será abierto en mayo.", a: ["Le musée sera ouvert en mai.", "Le musée sera ouvert au mois de mai."], r: ["gs:pv2.r2"], vf: [["ouvrir", "pvfu", "il"]] },
           { q: "El jardín está rodeado de árboles.", a: ["Le jardin est entouré d'arbres."], r: ["gs:pv3.r2"] },
-          { q: "Las cartas son escritas a mano.", a: ["Les lettres sont écrites à la main."], r: ["gs:pv1.r2", "gs:pv1.r1"], vf: [["écrire", "pvpr", "elles"]] },
+          { q: "Las cartas están escritas a mano.", a: ["Les lettres sont écrites à la main."], r: ["gs:pv1.r2", "gs:pv1.r1"], vf: [["écrire", "pvpr", "elles"]] },
           { q: "Fuimos invitados por los vecinos.", a: ["Nous avons été invités par les voisins.", "Nous avons été invitées par les voisins.", "On a été invités par les voisins.", "On a été invitées par les voisins.", "On a été invité par les voisins."], r: ["gs:pv3.r1", "gs:pv2.r1"] },
           { q: "El accidente fue visto por dos personas.", a: ["L'accident a été vu par deux personnes."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["voir", "pvpc", "il"]] },
         ] },
@@ -221,9 +222,9 @@ cxPack({
           { q: "Me robaron la cartera.", a: ["On m'a volé mon portefeuille.", "Je me suis fait voler mon portefeuille.", "Mon portefeuille a été volé."], r: ["onn.qqn"] },
           { q: "Se cortó el pelo. (ella, en el salón)", a: ["Elle s'est fait couper les cheveux.", "Elle s'est fait couper les cheveux au salon.", "Elle s'est fait couper les cheveux chez le coiffeur."], r: ["onn.faire"] },
           { q: "¿Cómo se dice «ventana» en francés?", a: ["Comment on dit « ventana » en français ?", "Comment dit-on « ventana » en français ?", "Comment est-ce qu'on dit « ventana » en français ?", "Comment se dit « ventana » en français ?", "Comment ça se dit « ventana » en français ?", "On dit comment « ventana » en français ?", "« Ventana », ça se dit comment en français ?", "« Ventana », on dit comment en français ?"], r: ["onn.on"] },
-          { q: "Dicen que es muy difícil.", a: ["On dit que c'est très difficile.", "On dit que c'est très dur.", "On dit que c'est vraiment difficile.", "On dit que c'est vraiment dur.", "Ils disent que c'est très difficile."], r: ["onn.qqn"] },
+          { q: "Dicen que es muy difícil.", a: ["On dit que c'est très difficile.", "On dit que c'est très dur.", "On dit que c'est vraiment difficile.", "On dit que c'est vraiment dur.", "Ils disent que c'est très difficile.", "Il paraît que c'est très difficile."], r: ["onn.qqn"] },
           { q: "Los libros usados se venden bien.", a: ["Les livres d'occasion se vendent bien.", "Les livres usagés se vendent bien."], r: ["onn.se"], vf: [["vendre", "pr", "ils"]] },
-          { q: "Lo multaron. (a él)", a: ["Il s'est fait mettre une amende.", "Il a eu une amende.", "On lui a mis une amende.", "Il a reçu une amende.", "Il a pris une amende."], r: ["onn.faire"] },
+          { q: "Lo multaron. (a él)", a: ["Il s'est fait mettre une amende.", "Il a eu une amende.", "On lui a mis une amende.", "Il a reçu une amende.", "Il a pris une amende.", "Il s'est pris une amende."], r: ["onn.faire"] },
         ] },
         // ── 18.9: production — write your own ──
         { id: "f18.9", ex: "18.9", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

@@ -733,8 +733,7 @@ globalThis.__today = "2026-12-14";
     ["f16.6", "¿Y si pedimos una pizza?", "Et si on commande une pizza ?"],
     ["f16.10", "Me habría gustado verte.", "J'aurais aimé te voir."],
     ["f16.10", "Me habría gustado verte.", "Ça m'aurait plu de te voir."],
-    ["f16.10", "Debiste haberme dicho. (tú)", "Tu aurais dû me dire."],
-    ["f16.10", "Debiste haberme dicho. (tú)", "Tu aurais dû me le dire !"],
+    ["f16.10", "Debiste habérmelo dicho. (tú)", "Tu aurais dû me le dire !"],
     ["f16.10", "Si hubiéramos tomado el tren, habríamos llegado antes.", "Si on avait pris le train, on serait arrivés plus tôt."],
     ["f16.10", "Yo no habría dicho eso.", "J'aurais pas dit ça."],
     ["f16.10", "Si no hubiera llovido, habríamos ido a la playa.", "Nous serions allés à la plage s'il n'avait pas plu."],
@@ -746,7 +745,7 @@ globalThis.__today = "2026-12-14";
     ["f9.50", "¿Qué estás haciendo?", "Que fais-tu ?"],
     ["f9.50", "¿Qué estás haciendo?", "Qu'est-ce que vous faites ?"],
     ["f9.50", "Al salir, cierra la puerta. (tú)", "Ferme la porte en partant."],
-    ["f9.50", "Al salir, cierra la puerta. (tú)", "Fermez la porte en sortant."],
+    ["f9.50", "Al salir, cierra la puerta. (tú)", "En sortant, ferme la porte."],
     ["f18.3", "Esta iglesia fue construida en 1850.", "Cette église a été construite en 1850"],
     ["f18.3", "Me robaron el celular.", "Je me suis fait voler mon téléphone."],
     ["f18.3", "El museo será abierto en mayo.", "Le musée sera ouvert en mai"],
@@ -957,6 +956,49 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   ok(/que/.test(chk("f11.13", /^J'y vais à condition que/, "J'y vais si tu m'accompagnes.").msg) && !/bien que\*\* no lleva/.test(chk("f11.13", /^J'y vais à condition que/, "J'y vais si tu m'accompagnes.").msg), "si for à condition que: not told about bien que");
   ok(/No repitas/.test(chk("f8.38", /je n'y crois pas/, "Non, je ne crois pas à la chance.").msg), "the thing repeated: «no repitas la cosa»");
   ok(/orden/.test(chk("fx.dpr.4", /^Oui, envoie-les-moi/, "Oui, tu peux me les envoyer.").msg), "«tu peux me les envoyer»: right French, but an order is asked");
+}
+
+// ── the Session 9 audit: right answers the checker used to refuse, and what must stay wrong ──
+{
+  const at = (id, n) => { const st = C.CX.sets[id]; return [st.items[n], C.cxSection(st.sec)]; };
+  const run = (id, n, t) => { const [it, sc] = at(id, n); return C.cxCheck(it, t, sc); };
+  // the woman who speaks (je, tu, nous, vous + être), with its note — never an agreement that isn't one
+  for (const [a, t] of [["Je suis fatigué.", "Je suis fatiguée."], ["Nous sommes sortis.", "Nous sommes sorties."], ["Je serais très heureux.", "Je serais très heureuse."], ["Quand je suis arrivé, il pleuvait.", "Quand je suis arrivée, il pleuvait."], ["Tu étais content ?", "Tu étais contente ?"], ["Je n'ai jamais été marié.", "Je n'ai jamais été mariée."]]) { const x = chk(a, t); ok(x.ok && (x.soft || []).includes("fem"), `fem: «${t}» for «${a}»`, J(x)); }
+  for (const [a, t] of [["Il est fatigué.", "Il est fatiguée."], ["Je suis fatigué.", "Je suis fatigués."], ["Je me suis lavé les mains.", "Je me suis lavée les mains."], ["Je me suis fait couper les cheveux.", "Je me suis faite couper les cheveux."], ["Nous nous sommes parlé.", "Nous nous sommes parlée."], ["J'ai mangé.", "J'ai mangée."], ["Nous sommes sortis.", "Nous sommes sortie."], ["Les enfants sont arrivés.", "Les enfants sont arrivées."]]) ok(!chk(a, t).ok, `fem: «${t}» stays wrong`, J(chk(a, t)));
+  // …and only a word that has a feminine: no ending added to anything after être
+  for (const [a, t] of [["Je suis arrivée tard.", "Je suis arrivéee tard."], ["Je suis malade.", "Je suis maladee."], ["Nous ne sommes pas sortis.", "Nous ne sommes pase sortis."], ["Nous sommes sortis.", "Nous sommes sortise."], ["Je suis ici.", "Je suis icie."], ["Nous sommes lundi.", "Nous sommes lundie."], ["Je suis dans le bus.", "Je suis danse le bus."], ["Je n'y suis jamais allé.", "Je n'y suis jamaise allé."], ["J'étais fatigué, donc je suis resté à la maison.", "J'étais fatiguée, donc je suis resté à la maison."]]) ok(!chk(a, t).ok, `fem: «${t}» stays wrong`, J(chk(a, t)));
+  ok(chk("J'étais fatigué, donc je suis resté à la maison.", "J'étais fatiguée, donc je suis restée à la maison.").ok, "fem: the same all through the sentence");
+  // every right answer with -e, -s, -es added to one word: nothing but real feminines gets the note
+  {
+    const odd = /ée{2}|(?:^|[ '])(?:pase|jamaise|pluse|icie|danse|lundie|maladee|sortise|\p{L}+e{2})s?(?=[ .,!?]|$)/iu, bad = [];
+    for (const st of Object.values(C.CX.sets)) for (const it of st.items || []) if (Array.isArray(it.a) && !it.o && it.k !== "order" && /(suis|es|êtes|sommes|étais|sera|soi|soy)/.test(it.a[0]) && /\b(je|tu|nous|vous)\b|j'/i.test(it.a[0])) {
+      const W = it.a[0].split(" ");
+      W.forEach((w, i) => { for (const e of ["e", "es"]) { const m = /^(\p{L}{3,}?)([.!?,]*)$/u.exec(w); if (!m) return; const t = [...W.slice(0, i), m[1] + e + m[2], ...W.slice(i + 1)].join(" "), x = C.cxCheck(it, t, C.cxSection(st.sec)); if (x.ok && (x.soft || []).includes("fem") && odd.test(m[1] + e)) bad.push(t); } });
+    }
+    ok(!bad.length, "fem: no made-up feminine is accepted", bad.slice(0, 5).join(" · "));
+  }
+  ok(!chk("Nous sommes entrés.", "Nous sommes entrées.", { q: "Comment vous êtes entrés, toi et Tom ?" }).ok, "fem: the question names a man — masculine");
+  // t'as, t'es — with its note; not where the written form is asked, nor before a consonant
+  for (const [a, t] of [["Tu as faim ?", "T'as faim ?"], ["Tu n'es pas fatigué ?", "T'es pas fatigué ?"]]) ok(chk(a, t).ok && chk(a, t).soft.includes("spokenTu"), `t' : «${t}»`, J(chk(a, t)));
+  ok(!chk("Tu as faim ?", "T'as faim ?", { ne: true }).ok && !chk("Tu manges ?", "T'manges ?").ok, "t': not in written French, not before a consonant");
+  // je paye = je paie
+  ok(chk("Je paie.", "Je paye.").ok && chk("Tu essaieras.", "Tu essayeras.").ok && !chk("Je paie.", "Je payes.").ok && !chk("J'ai payé.", "J'ai paie.").ok, "paye = paie, both spellings right");
+  // the clause with si / quand may come last — only this way round
+  ok(chk("Si tu veux, je t'aide.", "Je t'aide si tu veux.").ok && chk("Dès qu'il arrive, on mange.", "On mange dès qu'il arrive.").ok, "Si A, B = B si A");
+  ok(!chk("Si tu veux, je t'aide.", "Je t'aide si tu veux.", { fixed: true }).ok && !C.CXF.orders("Je ne sais pas si tu viens.").length, "…not when the order is fixed, nor for a reported question");
+  // messages that weren't true of the sentence
+  ok(!/que\*\* \(/.test(run("f9.45", 0, "J'étais fatigué car j'avais mal dormi.").msg || ""), "car: not «falta que»");
+  ok(!/Falta \*\*été/.test(run("f18.3", 0, "Cette église fut construite en 1850.").msg || ""), "fut: it says it's literary");
+  ok(!/raíz/.test(run("f9.50", 1, "Quand je suis arrivé à la maison, j'ai allumé la lumière.").msg || ""), "quand je suis arrivé: not «raíz + -ant»");
+  ok(run("f16.6", 6, "Nous irons à la plage à moins qu'il ne pleuve.").ok, "à moins que + futur is right");
+}
+
+// ── answers tried by hand (natural.txt): + right, - wrong ──
+for (const L of fs.readFileSync(new URL("./natural.txt", import.meta.url), "utf8").split("\n")) {
+  if (!/^[+-] \|/.test(L)) continue;
+  const [sign, sid, q, ...typed] = L.split(" | "), st = C.CX.sets[sid], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q);
+  if (!it) { ok(false, `natural.txt: ${sid} «${q}» is gone`); continue; }
+  for (const t of typed) { const x = C.cxCheck(it, t, C.cxSection(st.sec)); ok(!!x.ok === (sign === "+"), `${sid}: «${t}» is ${sign === "+" ? "right" : "wrong"}`, J(x)); }
 }
 
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);

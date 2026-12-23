@@ -778,6 +778,7 @@ function cxCheck(item, typed, sec) {
   }
   // (French: «je parle pas» — the ne dropped as French speakers do: right at A1, with a note that writing keeps it)
   // (`ne: true` — the ne is what the item asks for: s2.oral's written French — it is a miss there)
+  if (CX_FR) for (const a of answers) if (CXF.payPaie(a, t)) return { ok: true, soft: [], right: a };
   if (CX_FR && !item.ne) for (const a of answers) if (CXF.spokenNe(a, t)) return { ok: true, soft: ["spoken"], right: a };
   let extraUml = null;
   for (const a of answers) {
@@ -794,6 +795,10 @@ function cxCheck(item, typed, sec) {
       return { ok: true, soft: plain(a) !== plain(t) ? [] : [/ß/.test(a) && !/ß/.test(t) ? "ss" : "umlaut"], right: a };
     }
   }
+  // (French: «t'as faim» for tu as — right too, with its note)
+  if (CX_FR && !item.ne) for (const a of answers) if (CXF.spokenTu(a, t)) return { ok: true, soft: ["spokenTu"], right: a };
+  // («je suis fatiguée» where the answers only say fatigué: right too, with its note)
+  if (CX_FR) for (const a of answers) if (CXF.femSelf(item, a, t)) return { ok: true, soft: ["fem"], right: a };
   if (extraUml) return { ok: false, soft: [], right: extraUml.a, rule: (item.r || [])[0] || null, msg: cxT("No umlaut here: **{0}** (not {1}).", extraUml.right, extraUml.typed) };
   // The closest accepted answer, for the feedback and the diagnosis.
   const T = cxToks(t);
@@ -961,7 +966,10 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
     if (d.t === "swap") {
       const f = cxRx(d.from), to = cxRx(d.to);
       const tf = cxMinus(T, A).find(x => f.test(x)), at = cxMinus(A, T).find(x => to.test(x));
-      if (tf && at) o = { typed: tf, right: spell(at) };
+      // (French: one word taken for another, in the sentence asked — when seven or more
+      // words differ it is another sentence, and the swap's message wouldn't be true of it)
+      const other = CX_FR && !(item.diag || []).includes(d) && cxMinus(T, A).length + cxMinus(A, T).length > 6;
+      if (tf && at && !other) o = { typed: tf, right: spell(at) };
     } else if (d.t === "ending") {
       const re = new RegExp("^" + d.stem + "\\w*$");
       const tf = cxMinus(T, A).find(x => re.test(x)), at = cxMinus(A, T).find(x => re.test(x));

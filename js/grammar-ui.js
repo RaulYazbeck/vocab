@@ -432,7 +432,8 @@ function gsQuizCheck() {
     if (Q.cx && typeof cxCheck === "function") {
       const res = cxCheck(Q, val, cxSection(_gs.sh.sec));
       if (!res.ok && res.near && !cur.near) { nearMark(cur, val); inp.classList.add("near"); document.getElementById("gs-qfb").innerHTML = `<div class="p-near">≈ Almost — check the spelling — try again</div>`; setTimeout(() => { inp.classList.remove("near"); inp.select(); }, 600); return; }
-      cur.uml = res.ok && res.soft.length > 0; cur.extra = false;
+      cur.uml = res.ok && res.soft.some(x => x !== "fem"); // (fatiguée for fatigué is no spelling)
+      cur.extra = false;
       inp.disabled = true; inp.classList.add(res.ok ? "correct" : "wrong");
       gsQuizAnswered(res.ok, val);
       return;

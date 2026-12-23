@@ -37,4 +37,18 @@ the dialogues' lines (the German units took ≈ 40k characters).
   /ply/ in `tools/audio/overrides/fr.json` (as *Y a plus de lait*), or Google may
   say *more*. December has about 77,000 characters left; January starts again at 0.
 - s2.connect teaches *à mon avis, selon moi, je trouve que*: s3.opinion builds on
-  them. *En effet* isn't taught anywhere yet: s3.opinion or s2.connect can take it.
+  them. *En effet* (not *en fait*) is there too, since the audit.
+
+From its audit (23 Dec 2026):
+
+- **What the checker now takes by itself** (don't list it in `a`): the feminine
+  of who speaks (*je suis fatiguée*, *nous sommes sorties*) with a note; *t'as,
+  t'es* for *tu as, tu es* with a note; *je paye* = *je paie*; the clause with
+  *si, quand, lorsque, dès que* put last. An item where the order is the point
+  needs `fixed: true`; one where the question names a man (*toi et Tom*,
+  «(él)», *un hombre*) stays masculine.
+- A set's `swap` messages are not said when seven or more words differ. If a whole
+  other sentence is right French but not what is practised (*la bouche pleine*
+  for *en mangeant*), give the **item** its own `diag` that says so.
+- Dialogues have more than one good answer: try 10–15 natural answers a lesson
+  before recording. In Session 9, 108 of 215 were refused at first.

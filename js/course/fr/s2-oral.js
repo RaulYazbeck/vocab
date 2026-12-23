@@ -134,8 +134,8 @@ cxPack({
         ] },
         // ── 17.11: production — who are you talking to? ──
         { id: "f17.11", ex: "17.11", t: "translate", end: true, title: "¿A quién le hablas?", how: "**A un amigo**: como se habla, sin *ne*. **A tu jefe**: con *ne* y con *vous*.", items: [
-          { q: "(a un amigo) No entiendo.", a: ["Je comprends pas.", "J'comprends pas."], r: ["orl.ne"] },
-          { q: "(a tu jefe) No entiendo.", a: ["Je ne comprends pas."], r: ["orl.reg"], ne: true },
+          { q: "(a un amigo) No entiendo.", a: ["Je comprends pas.", "J'comprends pas.", "J'ai pas compris.", "Je comprends rien."], r: ["orl.ne"] },
+          { q: "(a tu jefe) No entiendo.", a: ["Je ne comprends pas.", "Je n'ai pas compris.", "Excusez-moi, je ne comprends pas."], r: ["orl.reg"], ne: true },
           { q: "(a un amigo) ¿Tienes hambre?", a: ["T'as faim ?"], r: ["orl.on"] },
           { q: "(a tu jefe) ¿Tiene usted cinco minutos?", a: ["Vous avez cinq minutes ?", "Avez-vous cinq minutes ?", "Est-ce que vous avez cinq minutes ?", "Auriez-vous cinq minutes ?", "Vous auriez cinq minutes ?"], r: ["orl.reg"] },
           { q: "(a un amigo) Nos vamos, ¿eh?", a: ["On y va, hein ?", "On y va, hein", "On s'en va, hein ?", "On s'en va, hein", "On part, hein ?", "On part, hein"], r: ["orl.mots"] },

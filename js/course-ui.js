@@ -451,7 +451,7 @@ function cxAnswered(ok, given, res, typed, self = false) {
   if (!ok && typeof holdAfterMistake === "function") holdAfterMistake("cx-next");
   if (o.mode === "path" && typeof pathProgress === "function" && typeof pathSession !== "undefined" && pathSession) pathProgress();
 }
-const CX_SOFT = { umlaut: "mind the umlaut", ss: "mind the ß", caps: "nouns and Sie take a capital", accent: "mind the accent", hyphen: "mind the hyphen", apostrophe: "mind the apostrophe", spoken: "that's how it's said; written French keeps the ne" };
+const CX_SOFT = { umlaut: "mind the umlaut", ss: "mind the ß", caps: "nouns and Sie take a capital", accent: "mind the accent", hyphen: "mind the hyphen", apostrophe: "mind the apostrophe", spoken: "that's how it's said; written French keeps the ne", spokenTu: "that's how it's said; written French", fem: "right in the feminine too; in the masculine" };
 function cxShowAnswered() {
   const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, res = cur.res || {}, ok = cur.ok;
   const k = cxItemKind(set, item);

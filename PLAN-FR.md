@@ -1809,6 +1809,65 @@ December: 823,426 of the 900,000 guard. The French voice: 202 MB (188 before).
 nobody has listened to the new clips. *Non, il y en a plus* is one recording for
 two meanings (*hay más* and, spoken, *ya no hay*): it keeps the Session 7 clip.
 
+### Session 9 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`bb5b5c2`). The fourteen
+lessons read again (sheets, quizzes, sets, models). Then tried by machine: 215
+natural answers and 114 wrong ones written on purpose, 39,667 answers with one slip, every
+right answer typed the way phones type it, 2,493 screens at 360 px. **One reader
+(Claude), not a native speaker; nothing listened to.**
+
+**1 · The gap: right French refused.** 108 of the 215 natural answers. Now 169 are
+right; the 46 left are refused on purpose (another word, digits, *parce que
+il*, a plural for a singular, *tu* where *t'* is drilled…) or are rare. Mended in the checker
+(French only), so in **all** the lessons:
+- **A woman speaking:** *je suis fatiguée, nous sommes sorties* where the answer
+  only said *fatigué*: right, with a note. Never a false agreement (*je me suis
+  lavée les mains, faite couper*), nor when the question names a man. (Its first version let *arrivéee, je suis pase* through: 50,454 answers with a wrong ending found it, and it was rewritten from a list of real words.)
+- ***Je paye* = *je paie*** (and *essayer*…): it was told «el verbo es paie, no paye».
+- ***T'as, t'es*** for *tu as, tu es*: right, with a note, except where the written
+  form is asked. It was told «falta el sujeto».
+- ***Je t'aide si tu veux*** for *Si tu veux, je t'aide* (also *quand, lorsque, dès que*).
+- And about 70 answers added item by item (*à moins qu'il pleuve* with the futur, *il
+  fallait que j'aille, c'est pourquoi, il paraît que*…).
+
+**2 · Messages that weren't true of what was written:** *car* («falta que»); *il
+avait neigé* («va con être»); the futur with *à moins que* («después de si no va
+futur»); *fut construite* («falta été»: it is the passé simple, and now it says
+so); *quand je suis arrivé, la bouche pleine* («raíz + -ant»). A set's swap message
+is no longer said of a whole other sentence (seven or more words apart).
+
+**3 · Content mended.** *Debiste haberme dicho* took the odd *Tu aurais dû me dire*:
+now *habérmelo dicho* → *me **le** dire*. A quiz to put in order had two right orders
+(*nulle part*). «(tú)» took *Fermez*. *Aucune de mes amies* was accepted for *amigos*. *Las
+cartas **son** escritas* → *están*. **En effet** (not *en fait*) was in the plan (§5) and
+nowhere in the course: it is in s2.connect, with a quiz.
+
+**4 · Tracking and logs — nothing wrong.** `fr.t-upgrade` (46): the lessons arrive over
+real progress and nothing earlier changes; every new rule climbs, a miss opens its
+🩹 repair, a second one drops it; the learning log, the usage log and the verb log agree; an
+older app keeps what it doesn't know. The new notes are never logged as mistakes.
+
+**5 · Scale.** French course files: 1.91 MB, 481 KB compressed (1.55 / 385 at Session
+8). Saved state in the upgrade test: 422 KB of the 1 MB a cloud document holds (401). A
+wrong answer is checked in 0.6 ms on average. The site: 469 MB, half of the 1 GB GitHub Pages allows; the repository's
+history: 1.8 GB (each recording adds up to 70 MB: record once a session).
+
+**6 · Style.** Nothing wider than 360 px; nothing added to any screen. A Session 9
+lesson: 1 sheet or none (two have 2), at most 8 rules, 7–11 sets.
+
+**7 · German.** No lesson, deck or voice changed; the shared files only gained
+lines behind `CX_FR`. `de.validate` 107,116, `de.t-unit` 957, `de.keys` 98,842: as in the
+baseline.
+
+**Tests.** `tools/course-fr/natural.txt`: the answers tried by hand, right and
+wrong, run by `fr.t-unit` from now on. `fr.validate` 115,530, `fr.t-unit` 831 → 1,144,
+`fr.keys` 88,712, none refused. The full `check-all`: *still running when this was
+written*.
+
+**Voice.** 67 texts (2,419 characters), none refused; 56,648 / 56,648. December:
+825,845 of the 900,000 guard.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -1875,6 +1934,8 @@ What doesn't fit waits for the next month.
   characters); 56,590 / 56,590. **December 823,426 — about 76,000 left** for an
   audit; Session 10's dialogues (about 40,000) fit too, or go in January. Still to
   record: `thread-ear` (about 216,000), after the content sessions.
+- 23 Dec 2026 (Session 9 audit): the new right answers (2,419 characters);
+  56,648 / 56,648. **December 825,845 — about 74,000 left.**
 
 ---
 
@@ -2061,3 +2122,9 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 9) — *Si seulement* is taught for what isn't so; *¡ojalá
   venga!* is *j'espère qu'il viendra*. *Sauf si* + présent stands for *a menos
   que*; *à moins que* + subjonctif is accepted, not taught.
+- 23 Dec 2026 (Session 9 audit) — **Who speaks can be a woman:** *je, tu, nous, vous* +
+  *être* take the feminine in every French lesson, with a note, unless the question
+  names a man. *T'as* and *je paye* are right too; the *si / quand* clause may come last.
+- 23 Dec 2026 (Session 9 audit) — Right French that isn't what the item practises is
+  refused **with a message that says it is right French** (item `diag`), never with a
+  false rule.

@@ -43,7 +43,7 @@ cxPack({
             { at: "r1", k: "type", cx: true, q: "Il n'a ni voiture ___ vélo.", a: ["ni"], r: ["ngn.ni"], why: "**ni** … **ni**." },
             { at: "r2", k: "pick", q: "No hay ningún problema.", o: ["Il n'y a aucun problème.", "Il n'y a pas aucun problème.", "Il n'y a aucuns problèmes."], a: 0, why: "**aucun** + singular, sin *pas*." },
             { at: "r2", k: "type", cx: true, q: "Je n'ai ___ envie de sortir. (ninguna)", a: ["aucune"], r: ["ngn.aucun"], why: "*envie* es femenino: **aucune**." },
-            { at: "r3", k: "order", q: "Arma: No encuentro mis lentes en ningún lado.", a: ["Je ne trouve", "mes lunettes", "nulle", "part"], why: "**nulle part**." },
+            { at: "r3", k: "order", q: "Arma: No lo encontré en ningún lado.", a: ["Je ne l'ai", "trouvé", "nulle", "part"], why: "**nulle part**." },
             { at: "r4", k: "pick", q: "Se fue sin decir nada.", o: ["Il est parti sans rien dire.", "Il est parti sans ne rien dire.", "Il est parti sans pas rien dire."], a: 0, why: "**sans rien** + infinitivo, sin *ne*." },
             { at: "r4", k: "type", cx: true, q: "Le frigo est vide : il n'y a ___ rien. (ya)", a: ["plus"], r: ["ngn.plus"], why: "*Ya nada*: **plus rien**." },
             { at: "table", k: "pick", q: "ya no hay nadie", o: ["il n'y a plus personne", "il n'y a plus pas personne", "il n'y a pas plus personne"], a: 0, why: "**plus personne**, sin *pas*." },
@@ -128,14 +128,14 @@ cxPack({
         // ── 5.17: production — from Spanish ──
         { id: "f5.17", ex: "5.17", t: "translate", end: true, title: "Dilo en francés", how: "Traduce como se escribe, con **ne**, y sin *pas*.", items: [
           { q: "No como ni carne ni pescado.", a: ["Je ne mange ni viande ni poisson."], r: ["ngn.ni"] },
-          { q: "No tengo ningún problema.", a: ["Je n'ai aucun problème."], r: ["ngn.aucun"] },
+          { q: "No tengo ningún problema.", a: ["Je n'ai aucun problème.", "Je n'ai aucun souci."], r: ["ngn.aucun"] },
           { q: "No vamos a ningún lado.", a: ["Nous n'allons nulle part.", "On ne va nulle part.", "Nous ne partons nulle part.", "On ne part nulle part."], r: ["ngn.part"] },
           { q: "Nunca más lo volveré a ver. (a él)", a: ["Je ne le reverrai plus jamais.", "Je ne le reverrai jamais plus.", "Je ne le verrai plus jamais.", "Je ne le verrai jamais plus.", "Je ne vais plus jamais le revoir.", "Plus jamais je ne le reverrai.", "Je ne le reverrai jamais."], r: ["ngn.plus"] },
           { q: "Se fue sin despedirse de nadie. (ella)", a: ["Elle est partie sans dire au revoir à personne.", "Elle est partie sans saluer personne."], r: ["ngn.plus"] },
-          { q: "Ninguno de mis amigos habla francés.", a: ["Aucun de mes amis ne parle français.", "Aucune de mes amies ne parle français."], r: ["ngn.aucun"] },
+          { q: "Ninguno de mis amigos habla francés.", a: ["Aucun de mes amis ne parle français."], r: ["ngn.aucun"] },
           { q: "Ni Ana ni Luis quieren venir.", a: ["Ni Ana ni Luis ne veulent venir.", "Ni Ana ni Luis ne veut venir."], r: ["ngn.ni"] },
           { q: "No encuentro mi celular en ningún lado.", a: ["Je ne trouve mon téléphone nulle part.", "Je ne trouve mon portable nulle part.", "Je ne trouve nulle part mon téléphone.", "Je ne trouve nulle part mon portable."], r: ["ngn.part"] },
-          { q: "Ya no hay nada que hacer.", a: ["Il n'y a plus rien à faire."], r: ["ngn.plus"] },
+          { q: "Ya no hay nada que hacer.", a: ["Il n'y a plus rien à faire.", "On ne peut plus rien faire."], r: ["ngn.plus"] },
         ] },
         // ── 5.18: production — write your own ──
         { id: "f5.18", ex: "5.18", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

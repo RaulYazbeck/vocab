@@ -134,14 +134,14 @@ cxPack({
         ] },
         // ── 3.23: production — from Spanish ──
         { id: "f3.23", ex: "3.23", t: "translate", end: true, title: "Dilo en francés", how: "Traduce, con el énfasis: **moi, je…** o **c'est … qui / que**.", items: [
-          { q: "¡Yo pago!", a: ["C'est moi qui paie !", "Moi, je paie !", "C'est moi qui paye !"], r: ["rlf.qui"], vf: [["payer", "pr", "je"]] },
+          { q: "¡Yo pago!", a: ["C'est moi qui paie !", "Moi, je paie !", "C'est moi qui invite !", "Je paie, moi !"], r: ["rlf.qui"] },
           { q: "Yo no tomo café, pero él sí.", a: ["Moi, je ne bois pas de café, mais lui, oui.", "Moi, je ne bois pas de café, mais lui, si.", "Moi, je ne bois pas de café, mais lui, il en boit.", "Moi, je ne prends pas de café, mais lui, oui.", "Moi, je ne prends pas de café, mais lui, si.", "Moi, je ne prends pas de café, mais lui, il en prend.", "Je ne bois pas de café, mais lui, oui.", "Je ne bois pas de café, mais lui, si."], r: ["rlf.moije"] },
           { q: "Ven con nosotros. (tú)", a: ["Viens avec nous."], r: ["rlf.ton"] },
           { q: "Eres tú quien tiene los boletos.", a: ["C'est toi qui as les billets.", "C'est toi qui as les tickets."], r: ["rlf.qui"] },
           { q: "Es contigo con quien quiero hablar.", a: ["C'est avec toi que je veux parler.", "C'est à toi que je veux parler.", "C'est avec vous que je veux parler.", "C'est à vous que je veux parler."], r: ["rlf.que"] },
           { q: "No puedo vivir sin ellos.", a: ["Je ne peux pas vivre sans eux."], r: ["rlf.ton"] },
           { q: "Aquí es donde trabajo.", a: ["C'est ici que je travaille.", "C'est là que je travaille."], r: ["rlf.que"] },
-          { q: "¿Y tú qué piensas? (con énfasis en *tú*)", a: ["Et toi, qu'est-ce que tu en penses ?", "Et toi, tu en penses quoi ?", "Et toi, qu'en penses-tu ?", "Et toi, qu'est-ce que tu penses ?", "Et toi, tu penses quoi ?", "Et toi, que penses-tu ?"], r: ["rlf.moije"] },
+          { q: "¿Y tú qué piensas? (con énfasis en *tú*)", a: ["Et toi, qu'est-ce que tu en penses ?", "Et toi, tu en penses quoi ?", "Et toi, qu'en penses-tu ?", "Et toi, qu'est-ce que tu penses ?", "Et toi, tu penses quoi ?", "Et toi, que penses-tu ?", "Toi, qu'est-ce que tu en penses ?", "Qu'est-ce que tu en penses, toi ?"], r: ["rlf.moije"] },
         ] },
         // ── 3.24: production — write your own ──
         { id: "f3.24", ex: "3.24", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

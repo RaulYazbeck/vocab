@@ -132,7 +132,7 @@ cxPack({
         // ── 13.11: production — from Spanish ──
         { id: "f13.11", ex: "13.11", t: "translate", end: true, title: "Dilo en francés", how: "Traduce con **faire** o **laisser** + infinitivo.", items: [
           { q: "Me haces reír.", a: ["Tu me fais rire.", "Vous me faites rire."], r: ["fai.pron", "fai.inf"] },
-          { q: "Tengo que mandar arreglar mi bicicleta.", a: ["Je dois faire réparer mon vélo.", "Il faut que je fasse réparer mon vélo.", "Je dois faire réparer ma bicyclette."], r: ["fai.inf"] },
+          { q: "Tengo que mandar arreglar mi bicicleta.", a: ["Je dois faire réparer mon vélo.", "Il faut que je fasse réparer mon vélo.", "Je dois faire réparer ma bicyclette.", "Il faut que je fasse réparer ma bicyclette.", "J'ai besoin de faire réparer mon vélo."], r: ["fai.inf"] },
           { q: "Déjame hablar.", a: ["Laisse-moi parler.", "Laissez-moi parler."], r: ["fai.laisser"] },
           { q: "Me corté el pelo ayer. (en el salón)", a: ["Je me suis fait couper les cheveux hier.", "Je me suis fait couper les cheveux hier au salon.", "Je me suis fait couper les cheveux hier chez le coiffeur."], r: ["fai.se"] },
           { q: "¿El coche? Lo mandé lavar.", a: ["La voiture ? Je l'ai fait laver.", "Je l'ai fait laver."], r: ["fai.pron"] },

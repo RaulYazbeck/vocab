@@ -133,15 +133,15 @@ cxPack({
         ] },
         // ── 2.37: production — from Spanish ──
         { id: "f2.37", ex: "2.37", t: "translate", end: true, title: "Dilo en francés", how: "Traduce.", items: [
-          { q: "Quiero comer algo bueno.", a: ["Je veux manger quelque chose de bon.", "Je voudrais manger quelque chose de bon.", "J'ai envie de manger quelque chose de bon.", "J'aimerais manger quelque chose de bon."], r: ["idf.de"] },
-          { q: "Alguien tocó a la puerta.", a: ["Quelqu'un a frappé à la porte.", "Quelqu'un a sonné à la porte.", "Quelqu'un a toqué à la porte."], r: ["idf.qq"] },
+          { q: "Quiero comer algo bueno.", a: ["Je veux manger quelque chose de bon.", "Je voudrais manger quelque chose de bon.", "J'ai envie de quelque chose de bon.", "J'ai envie de manger quelque chose de bon.", "J'aimerais manger quelque chose de bon."], r: ["idf.de"] },
+          { q: "Alguien tocó a la puerta.", a: ["Quelqu'un a frappé à la porte.", "Quelqu'un a sonné à la porte.", "Quelqu'un a toqué à la porte.", "Quelqu'un a frappé."], r: ["idf.qq"] },
           { q: "Cualquiera puede hacerlo.", a: ["N'importe qui peut le faire.", "N'importe qui peut faire ça."], r: ["idf.nimp"] },
           { q: "¿Quieres otro café? (tú)", a: ["Tu veux un autre café ?", "Tu veux encore un café ?", "Tu voudrais un autre café ?"], r: ["idf.autre"] },
           { q: "No hay nada nuevo.", a: ["Il n'y a rien de nouveau.", "Il n'y a rien de neuf.", "Rien de nouveau.", "Rien de neuf."], r: ["idf.de"] },
           { q: "Podemos comer donde sea.", a: ["On peut manger n'importe où.", "Nous pouvons manger n'importe où."], r: ["idf.nimp"] },
-          { q: "Hablemos de otra cosa.", a: ["Parlons d'autre chose.", "On parle d'autre chose", "On parle d'autre chose ?", "Si on parlait d'autre chose", "Si on parlait d'autre chose ?", "Changeons de sujet."], r: ["idf.autre"] },
+          { q: "Hablemos de otra cosa.", a: ["Parlons d'autre chose.", "On parle d'autre chose", "On parle d'autre chose ?", "Si on parlait d'autre chose", "Si on parlait d'autre chose ?", "On va parler d'autre chose.", "Changeons de sujet."], r: ["idf.autre"] },
           { q: "La conozco de algún lado. (a ella)", a: ["Je la connais de quelque part.", "Je l'ai déjà vue quelque part."], r: ["idf.qq"] },
-          { q: "¡Dices puras tonterías! (tú)", a: ["Tu dis n'importe quoi !", "Tu racontes n'importe quoi !"], r: ["idf.nimp"] },
+          { q: "¡Dices puras tonterías! (tú)", a: ["Tu dis n'importe quoi !", "Tu dis vraiment n'importe quoi !", "Tu racontes n'importe quoi !"], r: ["idf.nimp"] },
         ] },
         // ── 2.38: production — write your own ──
         { id: "f2.38", ex: "2.38", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
