@@ -1728,8 +1728,8 @@ only accept more or quote better, and point 5 shortens a list. `de.t-unit` 948 â
 
 **Checks.** `fr.validate` 95,988, `fr.t-unit` 682, `fr.keys` 71,440, `de.validate`
 107,110 (it varies by a few), `de.t-unit` 957, `de.keys` 98,842; both courses' `t-course`, `t-edge`
-and `sim` pass. The full `check-all` on the final tree is running at this commit;
-its result goes here.
+and `sim` pass. The full `check-all` on the final tree: **100 / 100**
+(the 98 of before, all as in the baseline, and `de.keys`, `fr.keys`).
 
 **Voice.** 2,315 characters, none refused; 54,646 / 54,646. December:
 747,682 of the 900,000 guard.
