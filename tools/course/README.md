@@ -106,6 +106,8 @@ a later session that uploads its chapter.
      tap or drag — no rewriting. A form the learner must work out is never placed. `place: false`
      on a set or item opts out. Typed gap items accept the gap's words alone, with some of the
      sentence around them, or the whole sentence (`cxGapInner`) — no need to list those.
+   - `ne: true` on an item (French): the *ne* is what it asks, so *je sais pas* is a miss there; without
+     the flag a dropped *ne* is right, with a note (`CXF.spokenNe`).
    - Verb forms: `vf: [[inf, tense, person]]` on an item makes the validator check that
      every accepted answer holds the engine's form (`pr` · `pt` · `im`), its words in
      order — `ruf … an` passes in *Ruf mich morgen an!*. The Perfekt (`pf`: *ist gegangen*) is
@@ -316,7 +318,7 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node coverage.mjs --lang fr [--write]   # the inventory, theme by theme (→ tools/course-fr/COVERAGE.md)
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
     node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
-                                      # (--matrix: 42/54 at Session 8, 23 Dec 2026 — PLAN-FR.md §7, §10)
+                                      # (--matrix: 42/54 at Session 9, 23 Dec 2026 — PLAN-FR.md §7, §10)
     node sim-app.mjs --lang fr --days 45
     node sim-app.mjs --lang fr --days 105 --must s1.order,s1.pc   # these lessons met, done and in review by the
                                       # end (check-all: fr.sim-app-long, 170 days, Stage 1 and 2A)

@@ -27,3 +27,28 @@ line recorded and tappable, its Spanish in `es.js`.
 
 7 units, ≈ 14 sheets, ≈ 30 rules, ≈ 60 drill sets. The voice part is about
 the dialogues' lines (the German units took ≈ 40k characters).
+
+## From Session 9 (23 Dec 2026)
+
+- **Spoken lines** (*T'as faim ?*, *Y a plus de pain*): s2.oral teaches them. An
+  item whose point is the written *ne* takes `ne: true`; elsewhere a dropped *ne*
+  is already right, with a note.
+- **Voice:** a *plus* that means *ya no* without its *ne* needs the sound hint
+  /ply/ in `tools/audio/overrides/fr.json` (as *Y a plus de lait*), or Google may
+  say *more*. December has about 77,000 characters left; January starts again at 0.
+- s2.connect teaches *à mon avis, selon moi, je trouve que*: s3.opinion builds on
+  them. *En effet* (not *en fait*) is there too, since the audit.
+
+From its audit (23 Dec 2026):
+
+- **What the checker now takes by itself** (don't list it in `a`): the feminine
+  of who speaks (*je suis fatiguée*, *nous sommes sorties*) with a note; *t'as,
+  t'es* for *tu as, tu es* with a note; *je paye* = *je paie*; the clause with
+  *si, quand, lorsque, dès que* put last. An item where the order is the point
+  needs `fixed: true`; one where the question names a man (*toi et Tom*,
+  «(él)», *un hombre*) stays masculine.
+- A set's `swap` messages are not said when seven or more words differ. If a whole
+  other sentence is right French but not what is practised (*la bouche pleine*
+  for *en mangeant*), give the **item** its own `diag` that says so.
+- Dialogues have more than one good answer: try 10–15 natural answers a lesson
+  before recording. In Session 9, 108 of 215 were refused at first.

@@ -20,8 +20,8 @@ French app gets and why.
 |---|---|---|---|
 | Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | ~350 A1/A2 words, same topics (decks are parallel, prompts in Spanish) |
 | Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets (`verb-track-fr.js`, Spanish sheets) | **at par** — only polish |
-| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) and **Stage 1 whole** (Session 5: 14 sheets, 48 rules; Session 6: 14 sheets, 53 rules; Session 7: 9 sheets, 36 rules and its checkpoint) | **the big gap**: Stages 2–3 and the bonus, Sessions 7–11 |
-| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 45 prompts, 12 themes (Sessions 4–7) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
+| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) and **Stage 1 whole** (Session 5: 14 sheets, 48 rules; Session 6: 14 sheets, 53 rules; Session 7: 9 sheets, 36 rules and its checkpoint) and **Stage 2 whole** (Session 8: 14 sheets, 53 rules; Session 9: 11 sheets, 44 rules and its checkpoint) | **the big gap**: Stage 3 and the bonus, Sessions 10–11 |
+| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 57 prompts (Sessions 4–9) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
 | 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
 | Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
 | Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7 and 8 (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9 (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -1734,6 +1734,141 @@ and `sim` pass. The full `check-all` on the final tree: **100 / 100**
 **Voice.** 2,315 characters, none refused; 54,646 / 54,646. December:
 747,682 of the 900,000 guard.
 
+### Session 9 — 23 Dec 2026 · Stage 2B: plus-que-parfait, si, conditionnel passé, gérondif, passive, on, faire, compound modals, connectors, spoken French, emphasis, negation III, indefinites, the checkpoint (`plan-fr/S09-stage2b.md`)
+
+**Branch.** `claude/pensive-fermat-8h9izc`, on `main` with Session 8 and its
+audit. No §2 decision open: no question asked. Baseline first, on an untouched
+copy.
+
+**1 · The lessons: all fourteen, so Stage 2 (B1) is whole.** 12 packs in
+`js/course/fr/` (`s2-pq, s2-cond, s2-ge, s2-passive, s2-faire, s2-modpf,
+s2-connect, s2-oral, s2-relief, s2-neg3, s2-indef, s2-recap`): **11 sheets, 44
+rules, 108 drill sets, 892 items** (some sets are tables made by the verb engine).
+
+| Lesson | Sheets | Rules | Sets | Items |
+|---|---:|---:|---:|---:|
+| s2.pq · Plus-que-parfait | (verb track) | (`gs:`) | 9 | 69 + tables |
+| s2.cond · Si: si + présent · si + imparfait | 2 | 8 | 11 | 92 |
+| s2.cp · Conditionnel passé | (verb track) | (`gs:`) | 8 | 58 + tables |
+| s2.ge · Gérondif y participe présent | (verb track) | (`gs:`) | 9 | 68 + tables |
+| s2.pv · Voz pasiva | (verb track) | (`gs:`) | 7 | 60 |
+| s2.on · on, se + verbo, se faire + infinitivo | 1 | 4 | 7 | 59 |
+| s2.faire · faire / laisser + infinitivo | 1 | 4 | 8 | 65 |
+| s2.modpf · j'ai dû, j'aurais dû / pu / voulu | 1 | 4 | 8 | 67 |
+| s2.connect · Conectores para escribir | 2 | 8 | 10 | 87 |
+| s2.oral · Francés hablado | 1 | 4 | 8 | 70 |
+| s2.relief · Énfasis: c'est … qui / que, moi, je … | 1 | 4 | 8 | 67 |
+| s2.neg3 · ni … ni, aucun, nulle part | 1 | 4 | 7 | 62 |
+| s2.indef · quelqu'un, quelque chose, n'importe qui | 1 | 4 | 8 | 68 |
+| s2.recap · Prueba: oraciones largas | — | — | (drawn from Stage 2) | — |
+
+- From Spanish outwards: *si **tuviera*** → si j'**avais**, never *si j'aurais*;
+  *¡ojalá…!* → **si seulement** or *j'espère que*; *estoy comiendo* → je mange /
+  **en train de**, never *je suis mangeant*; *se habla, me robaron* → **on**;
+  *mando arreglar* → je **fais réparer**; *tuve que / tenía que / debí haber* →
+  **ai dû / devais / aurais dû**; *por lo tanto* is **donc**, not *pourtant*;
+  *algo bueno* → quelque chose **de** bon; *cualquiera* → **n'importe qui**.
+- The third *si* (*si j'avais su, je serais venu*) is trained in s2.cp.
+- **70 typical mistakes** in the validator; about 100 right variants and 14
+  close wrong ones in `fr.t-unit`.
+- 845 new Spanish glosses, none missing. ✍️ 6 new B1 prompts (57 in all).
+- No deck addition. The inventory: 367 of 430 exercises covered (85.3 %).
+- Sheet budget: under the 140 (validator).
+
+**2 · Reading.** One reader (Claude), **not a native speaker**: every sheet and
+item read twice, natural answers written on purpose, 38,344 answers with one slip
+tried (one passes: *elle elle*, harmless) and their messages read. Changed on the
+way: messages that spoke of another mistake (*aurai* for *aurais*, *doit* for *a
+dû*, *ici où*…), odd sentences, *ni allemand ni **le** russe* accepted, about 60
+more right answers.
+
+**3 · Engine (French only).** An item can say `ne: true`: there the *ne* is what
+is asked (s2.oral, «escríbelo como se escribe»), and leaving it out is a miss;
+everywhere else it stays right with its note. One line of the shared
+`js/course-de.js`, behind `CX_FR`. *On va nulle part* gets the spoken note too.
+
+**4 · Voice of the dropped *ne*.** *Y a plus de lait* (*ya no hay*) carries a sound
+hint so that *plus* is said /ply/: with its *s* it would mean the opposite.
+
+**5 · Pacing.** `sim --on` and `--arrive --grow 1.3` pass, the course done by 5
+July, all rules Known. `--matrix` **42 / 54**, as at Session 8.
+
+**6 · Tests.** `fr.validate` 95,988 → 115,201 (it varies a little: random draws),
+`fr.t-unit` 682 → 831, `fr.keys` 71,440 → 88,053, none refused; `t-course`, `t-edge`,
+`t-upgrade` (the new lessons over real progress) pass. German as in the baseline:
+`de.validate` 107,116, `de.t-unit` 957, `de.keys` 98,842. The full `check-all`: 98 of
+100 in the first run, the other two mended and passing since — `fr.sim-app-long`
+stopped at day 170, before the last lessons (now **215 days**, about 14 minutes),
+and `t-sounds`' random taps in 🔤 Scramble sometimes undid its own letters
+(it now taps free ones).
+
+**Voice.** 1,944 clips (75,473 characters), none refused; 56,590 / 56,590.
+December: 823,426 of the 900,000 guard. The French voice: 202 MB (188 before).
+
+**Left for later.** A native speaker has not read or heard these lessons, and
+nobody has listened to the new clips. *Non, il y en a plus* is one recording for
+two meanings (*hay más* and, spoken, *ya no hay*): it keeps the Session 7 clip.
+
+### Session 9 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`bb5b5c2`). The fourteen
+lessons read again (sheets, quizzes, sets, models). Then tried by machine: 215
+natural answers and 114 wrong ones written on purpose, 39,667 answers with one slip, every
+right answer typed the way phones type it, 2,493 screens at 360 px. **One reader
+(Claude), not a native speaker; nothing listened to.**
+
+**1 · The gap: right French refused.** 108 of the 215 natural answers. Now 169 are
+right; the 46 left are refused on purpose (another word, digits, *parce que
+il*, a plural for a singular, *tu* where *t'* is drilled…) or are rare. Mended in the checker
+(French only), so in **all** the lessons:
+- **A woman speaking:** *je suis fatiguée, nous sommes sorties* where the answer
+  only said *fatigué*: right, with a note. Never a false agreement (*je me suis
+  lavée les mains, faite couper*), nor when the question names a man. (Its first version let *arrivéee, je suis pase* through: 50,454 answers with a wrong ending found it, and it was rewritten from a list of real words.)
+- ***Je paye* = *je paie*** (and *essayer*…): it was told «el verbo es paie, no paye».
+- ***T'as, t'es*** for *tu as, tu es*: right, with a note, except where the written
+  form is asked. It was told «falta el sujeto».
+- ***Je t'aide si tu veux*** for *Si tu veux, je t'aide* (also *quand, lorsque, dès que*).
+- And about 70 answers added item by item (*à moins qu'il pleuve* with the futur, *il
+  fallait que j'aille, c'est pourquoi, il paraît que*…).
+
+**2 · Messages that weren't true of what was written:** *car* («falta que»); *il
+avait neigé* («va con être»); the futur with *à moins que* («después de si no va
+futur»); *fut construite* («falta été»: it is the passé simple, and now it says
+so); *quand je suis arrivé, la bouche pleine* («raíz + -ant»). A set's swap message
+is no longer said of a whole other sentence (seven or more words apart).
+
+**3 · Content mended.** *Debiste haberme dicho* took the odd *Tu aurais dû me dire*:
+now *habérmelo dicho* → *me **le** dire*. A quiz to put in order had two right orders
+(*nulle part*). «(tú)» took *Fermez*. *Aucune de mes amies* was accepted for *amigos*. *Las
+cartas **son** escritas* → *están*. **En effet** (not *en fait*) was in the plan (§5) and
+nowhere in the course: it is in s2.connect, with a quiz.
+
+**4 · Tracking and logs — nothing wrong.** `fr.t-upgrade` (46): the lessons arrive over
+real progress and nothing earlier changes; every new rule climbs, a miss opens its
+🩹 repair, a second one drops it; the learning log, the usage log and the verb log agree; an
+older app keeps what it doesn't know. The new notes are never logged as mistakes.
+
+**5 · Scale.** French course files: 1.91 MB, 481 KB compressed (1.55 / 385 at Session
+8). Saved state in the upgrade test: 422 KB of the 1 MB a cloud document holds (401). A
+wrong answer is checked in 0.6 ms on average. The site: 469 MB, half of the 1 GB GitHub Pages allows; the repository's
+history: 1.8 GB (each recording adds up to 70 MB: record once a session).
+
+**6 · Style.** Nothing wider than 360 px; nothing added to any screen. A Session 9
+lesson: 1 sheet or none (two have 2), at most 8 rules, 7–11 sets.
+
+**7 · German.** No lesson, deck or voice changed; the shared files only gained
+lines behind `CX_FR`. `de.validate` 107,116, `de.t-unit` 957, `de.keys` 98,842: as in the
+baseline.
+
+**Tests.** `tools/course-fr/natural.txt`: the answers tried by hand, right and
+wrong, run by `fr.t-unit` from now on. `fr.validate` 115,530, `fr.t-unit` 831 → 1,144,
+`fr.keys` 88,712, none refused. The full `check-all`:
+**100 / 100**; the French checks run again after the last change pass too.
+`--matrix` 42 / 54, as at Sessions 8 and 9; `--on` and `--arrive --grow 1.3` pass.
+
+**Voice.** 67 texts (2,419 characters), none refused; 56,648 / 56,648. December:
+825,845 of the 900,000 guard.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -1796,6 +1931,12 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 8 audit): the new right answers (2,315 characters);
   54,646 / 54,646. **December 747,953 — about 152,000 left** for Session 9 (with the 271
   characters of the German re-recordings merged from main the same day).
+- 23 Dec 2026 (Session 9): 1,944 clips — the fourteen lessons of Stage 2B (75,473
+  characters); 56,590 / 56,590. **December 823,426 — about 76,000 left** for an
+  audit; Session 10's dialogues (about 40,000) fit too, or go in January. Still to
+  record: `thread-ear` (about 216,000), after the content sessions.
+- 23 Dec 2026 (Session 9 audit): the new right answers (2,419 characters);
+  56,648 / 56,648. **December 825,845 — about 74,000 left.**
 
 ---
 
@@ -1976,3 +2117,15 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 8 audit) — «Also right / También correcto» shows **three
   answers at most**, the ones that differ most, in both courses (`cxAlso`): accept as
   many as are right, the screen stays short.
+- 23 Dec 2026 (Session 9) — In s2.oral the drills say **which French they ask
+  for**: spoken (*Je sais pas*) or written, and in the written ones a missing *ne*
+  is a miss (`ne: true`). Everywhere else it stays right, with its note.
+- 23 Dec 2026 (Session 9) — *Si seulement* is taught for what isn't so; *¡ojalá
+  venga!* is *j'espère qu'il viendra*. *Sauf si* + présent stands for *a menos
+  que*; *à moins que* + subjonctif is accepted, not taught.
+- 23 Dec 2026 (Session 9 audit) — **Who speaks can be a woman:** *je, tu, nous, vous* +
+  *être* take the feminine in every French lesson, with a note, unless the question
+  names a man. *T'as* and *je paye* are right too; the *si / quand* clause may come last.
+- 23 Dec 2026 (Session 9 audit) — Right French that isn't what the item practises is
+  refused **with a message that says it is right French** (item `diag`), never with a
+  false rule.

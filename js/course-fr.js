@@ -103,17 +103,83 @@ function cxfChoice(item, typed, answers) {
 // pas / jamais / plus / rien / personne / que.
 function cxfSpokenNe(a, t) {
   const A = cxfLoose(a);
-  if (!/\bne\b|\bn'/.test(A) || !/\b(pas|jamais|plus|rien|personne|que|aucun|aucune|ni)\b/.test(A)) return false;
+  if (!/\bne\b|\bn'/.test(A) || !/\b(pas|jamais|plus|rien|personne|que|aucun|aucune|ni|nulle)\b/.test(A)) return false;
   // (only around a conjugated verb: "ne pas sortir" — ne right before its
   // negative word, an infinitive's block — keeps its ne even when spoken)
   if (/\bne (pas|jamais|plus|rien|point)\b/.test(A)) return false;
   // (and one with a negative word of its own: «avant qu'il ne parte» has none
   // — that ne is optional, its answer without it is listed)
-  if (!/\b(ne\b|n').*\b(pas|jamais|plus|rien|personne|que|aucune?|ni)\b/.test(A) && !/\b(jamais|rien|personne|aucune?|ni)\b.*\b(ne\b|n')/.test(A)) return false;
+  if (!/\b(ne\b|n').*\b(pas|jamais|plus|rien|personne|que|aucune?|ni|nulle)\b/.test(A) && !/\b(jamais|rien|personne|aucune?|ni|nulle)\b.*\b(ne\b|n')/.test(A)) return false;
   // (je n'ai pas → j'ai pas: the elision moves to the word before — compared unelided)
   const unel = s => s.replace(/\b([jmtslcd])' ?/g, "$1e ").replace(/\s+/g, " ").trim();
   const drop = A.replace(/\bne /g, "").replace(/\bn' ?/g, "").replace(/\s+/g, " ").trim();
   return drop !== A.replace(/\s+/g, " ").trim() && unel(drop) === unel(cxfLoose(t));
+}
+
+// je paye = je paie, tu essayes = tu essaies: both spellings are right.
+function cxfPayPaie(a, t) {
+  const n = x => cxfStrict(x).replace(/(^|[ '-])((?:re)?(?:pa|essa|bala|effra|ra))y(es?|ent|er(?:ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient))(?=$|[ '-])/g, "$1$2i$3");
+  return n(a) === n(t);
+}
+// «T'as faim ?», «t'es où ?»: tu cut before a vowel, as everyone says it (and
+// with its ne dropped too: «t'as pas faim») — right with a note, like the ne.
+function cxfSpokenTu(a, t) {
+  const T = cxfToks(t);
+  if (!T.includes("t'")) return false;
+  const A = cxfToks(a), noNe = A.filter(w => w !== "ne" && w !== "n'"), neg = /(^| )(pas|jamais|plus|rien|personne|que|aucune?|ni|nulle)( |$)/.test(A.join(" "));
+  const fits = X => X.length === T.length && X.some((w, i) => w === "tu" && T[i] === "t'") && X.every((w, i) => w === T[i] || (w === "tu" && T[i] === "t'" && /^[aeiouyh]/.test(T[i + 1] || "")));
+  return fits(A) || (neg && fits(noNe));
+}
+// «Je suis fatiguée» where the answer says fatigué: je, tu, nous, vous can be
+// a woman (or women) — right in every lesson, unless the question names who
+// they are (toi et Paul, un hombre). Only a participle in -é or a word of the
+// list, right after être; the same all through the sentence (never «j'étais
+// fatiguée, je suis resté»); never the participle that doesn't agree (je me
+// suis lavé les mains, je me suis fait couper…, nous nous sommes parlé).
+const CXF_ETRE = /^(suis|es|sommes|etes|etais|etions|etiez|serai|seras|serons|serez|serais|serions|seriez|sois|soyons|soyez)$/;
+const CXF_FEM = (() => {
+  const m = {}, put = (list, f) => list.split(" ").forEach(w => { m[w] = f(w); });
+  put("parti sorti venu revenu devenu descendu perdu endormi mort surpris assis inscrit connu vu recu decu battu puni gueri ravi poli "
+    + "content grand petit sur pret seul present absent patient impatient intelligent important fort lent court president etudiant avocat independant mechant vivant prudent souriant excellent competent satisfait distrait certain bavard "
+    + "mexicain francais americain espagnol allemand anglais japonais chinois portugais premier dernier fier etranger", w => w + "e");
+  put("heureux malheureux serieux jaloux curieux nerveux amoureux paresseux courageux", w => w.replace(/x$/, "se"));
+  put("italien canadien colombien parisien vegetarien musicien gentil bon", w => w + w.slice(-1) + "e");
+  put("actif sportif naif attentif", w => w.replace(/f$/, "ve"));
+  return Object.assign(m, { beau: "belle", nouveau: "nouvelle", vieux: "vieille", fou: "folle", gros: "grosse", doux: "douce", inquiet: "inquiete" });
+})();
+// The word at i, when it agrees with je / tu / nous / vous: { who, fems }.
+function cxfSelfWord(A, W, i) {
+  let k = i - 1;
+  while (k > 0 && /^(pas|deja|jamais|bien|mal|tres|trop|toujours|vraiment|encore|plus|moins|souvent|si|aussi|un|peu|assez)$/.test(A[k])) k--;
+  if (A[k] === "ete") { k--; while (k > 0 && /^(pas|deja|jamais)$/.test(A[k])) k--; if (!/^(ai|as|avons|avez|avais|avions|aviez|aurais|aurions|auriez)$/.test(A[k])) return null; }
+  else if (!CXF_ETRE.test(A[k] || "")) return null;
+  // back over ne and the pronouns to the subject (or tu, vous after the verb)
+  let self = false, s = k - 1;
+  while (s >= 0 && /^(ne|n'|me|m'|te|t'|nous|vous|y|en)$/.test(A[s])) {
+    if (/^(me|m'|te|t')$/.test(A[s]) || (/^(nous|vous)$/.test(A[s]) && A[s - 1] === A[s])) self = true;
+    else if (/^(nous|vous)$/.test(A[s])) break;
+    s--;
+  }
+  const who = /^(je|j')$/.test(A[s] || "") ? "je" : /^(tu|nous|vous)$/.test(A[s] || "") ? A[s] : "";
+  if (!who) return null;
+  if (self && (/^(le|la|les|l'|un|une|des|du|mon|ma|mes|ton|ta|tes|compte|mal)$/.test(A[i + 1] || "") || /^(dit|demande|permis|parle|telephone|ecrit|promis|plu|menti)$/.test(A[i]))) return null;
+  // (-é by its own accent: fatigué, not malade)
+  const w = String(W[i] || "").toLowerCase(), pl = /^(nous|vous)$/.test(who), stem = pl && /és$/.test(w) ? A[i].slice(0, -1) : A[i];
+  const one = /és?$/.test(w) ? stem + "e" : CXF_FEM[A[i]] || (pl && CXF_FEM[A[i].replace(/s$/, "")]) || "";
+  if (!one) return null;
+  return { who, fems: who === "nous" ? [one + "s"] : who === "vous" ? [one, one + "s"] : [one] };
+}
+function cxfFemSelf(item, a, t) {
+  const A = cxfToks(a), T = cxfToks(t), W = cxfWords(a), q = String(item.q || "");
+  if (A.length !== T.length || W.length !== A.length || /\b(toi|vous|moi) et [A-ZÉ]|\bhombres?\b|\bchicos?\b|\(él\b|\bmonsieur\b/.test(q)) return false;
+  const fem = {}, mas = {};
+  for (let i = 0; i < A.length; i++) {
+    const x = cxfSelfWord(A, W, i);
+    if (A[i] === T[i]) { if (x) mas[x.who] = true; continue; }
+    if (!x || !x.fems.includes(T[i])) return false;
+    fem[x.who] = true;
+  }
+  return Object.keys(fem).length > 0 && !Object.keys(fem).some(w => mas[w]);
 }
 
 // ── WORDS THAT CARRY THE GRAMMAR ──────────────
@@ -348,10 +414,17 @@ function cxfTimeForms(ans) {
   return out;
 }
 // Every other order of one answer.
+// «Si tu veux, je t'aide» → «Je t'aide si tu veux»; quand, lorsque, dès que
+// the same. (Only this way round: «Je ne sais pas si tu viens» has no other.)
+function cxfClauseLast(a) {
+  const m = /^(Si |S'|Quand |Lorsqu(?:e |')|Dès qu(?:e |'))([^,.;:!?—]+), ([^,.;:!?—]+)( ?[.!?]+)$/.exec(a.replace(CXF_APOS, "'"));
+  if (!m || m[2].trim().split(/\s+/).length < 2 || !/\s/.test(m[3].trim())) return [];
+  return [cxfCap(m[3].trim()) + " " + m[1].toLowerCase() + m[2].trim() + m[4]];
+}
 function cxfOrders(ans) {
   const a = String(ans || "").trim();
   if (!a) return [];
-  return [...cxfQuestionForms(a), ...cxfTimeForms(a)];
+  return [...cxfQuestionForms(a), ...cxfTimeForms(a), ...cxfClauseLast(a)];
 }
 
 // ── VERBS (the French engine through VXF) ─────
@@ -672,6 +745,8 @@ const CXF_ES = {
   "behind": "atrasado",
   "Grammar course": "Curso de gramática",
   "that's how it's said; written French keeps the ne": "así se dice al hablar; por escrito lleva «ne»",
+  "that's how it's said; written French": "así se dice al hablar; por escrito",
+  "right in the feminine too; in the masculine": "en femenino también está bien; en masculino",
   "mind the apostrophe": "ojo con el apóstrofo",
   "mind the accent": "ojo con el acento",
   "mind the hyphen": "ojo con el guion",
@@ -706,7 +781,7 @@ const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Compr
 
 const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
-  strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, extraAccent: cxfExtraAccent, choice: cxfChoice,
+  strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, spokenTu: cxfSpokenTu, payPaie: cxfPayPaie, femSelf: cxfFemSelf, extraAccent: cxfExtraAccent, choice: cxfChoice,
   grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, nearness: cxfNearness, digits: cxfDigits,
   orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,

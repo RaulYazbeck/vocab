@@ -196,6 +196,11 @@ free and **charges by itself** past that (US$30 a million). The scripts stop at
 900,000 a month, and no option can take them past 950,000.
 What doesn't fit waits for the next month.
 
+**Before recording:** write 10–15 natural answers a lesson, as a learner would
+type them (another word, another order, a woman speaking, *vous*, *car*), and run
+them through `cxCheck`; then the same with wrong ones, reading each message. The
+Session 9 audit found half of them refused.
+
 Record what the new lessons say once answered (every item's right sentence for
 each accepted answer, the sentences transformed, models, sheet examples,
 tables, quiz sentences): `runtime.mjs --lang fr --levels a1,a2,b1` (with the app
