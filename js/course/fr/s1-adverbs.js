@@ -1,0 +1,196 @@
+// ── COURSE PACK (FRANÇAIS) · Stage 1 · Adverbios ──
+// One sheet: -ment from the feminine (lente → lentement, like Spanish -mente),
+// -amment / -emment, bon or bien (and mauvais / mal, rapide / vite), and where
+// each goes. The order of the short ones was s1.order's: here it's practised
+// with the long ones beside them. The inventory's 12.15–12.19.
+cxPack({
+  id: "fr-s1-adverbs",
+  sections: {
+    "s1.adv": {
+      rules: {
+        "avb.ment": "femenino + -ment: lente → lentement · vrai → vraiment",
+        "avb.amment": "-ant → -amment, -ent → -emment: récemment",
+        "avb.bien": "un bon film, il joue bien · mauvais, mal · rapide, vite",
+        "avb.pos": "después del verbo; bien, mal, vraiment en medio del passé composé",
+      },
+      sheets: [
+        { id: "cxf.avb1", title: "lentement, récemment, bien, mal", qn: 3,
+          struct: [["lent", "who"], ["lente", "thing"], ["lente**ment**", "end"]],
+          why: "*Lenta → lenta**mente***: el francés hace lo mismo. Toma el **femenino** del adjetivo y agrega **-ment**.",
+          rid: ["avb.ment", "avb.amment", "avb.bien", "avb.pos"],
+          rules: [
+            "**Femenino + -ment**: lent → lente → **lentement** · sérieux → sérieuse → **sérieusement**. Si el masculino ya termina en vocal, sale del masculino: vrai → **vraiment**, poli → **poliment**.",
+            "**-ant → -amment** y **-ent → -emment**, y las dos terminaciones suenan igual: constant → **constamment**, récent → **récemment**. (Aparte: *lent* → lentement.)",
+            "**bon, mauvais** describen una cosa: un **bon** film. **bien, mal** dicen cómo se hace: Il joue **bien**. *Rápido* también son dos: un train **rapide**, il court **vite**.",
+            "Van después del verbo: Il marche **lentement**. En passé composé, **bien, mal, vraiment, complètement** van en medio: J'ai **mal** dormi. **Heureusement** y **malheureusement**, al principio y con coma.",
+          ],
+          table: { head: ["Adjetivo", "Adverbio"], rows: [
+            ["lent, lent**e**", "lent**ement**"],
+            ["vrai", "vrai**ment**"],
+            ["récent", "réc**emment**"],
+            ["bon, bonne", "**bien**"],
+            ["mauvais", "**mal**"],
+            ["rapide", "**vite**, rapidement"],
+          ] },
+          ex: [
+            ["Parle plus **lentement**, s'il te plaît.", "Habla más despacio, por favor."],
+            ["Elle a déménagé **récemment**.", "Se mudó recientemente."],
+            ["C'est un **bon** acteur : il joue très **bien**.", "Es un buen actor: actúa muy bien."],
+            ["**Heureusement**, il ne pleut pas.", "Por suerte, no llueve."],
+          ],
+          trap: "~~vraiement~~ → **vraiment**, sin *e*. ~~Il parle bon~~ → Il parle **bien**. ~~récentement~~ → **récemment**. ~~J'ai dormi mal~~ → J'ai **mal** dormi.",
+          quiz: [
+            { at: "r1", k: "type", cx: true, q: "Elle travaille ___. (sérieux)", a: ["sérieusement"], r: ["avb.ment"], why: "sérieux → sérieus**e** → sérieuse**ment**." },
+            { at: "r1", k: "pick", q: "de verdad", o: ["vraiment", "vraiement", "vraisment"], a: 0, why: "*vrai* termina en vocal: sin *e*." },
+            { at: "r2", k: "pick", q: "constante → constantemente", o: ["constamment", "constantement", "constantment"], a: 0, why: "-ant → **-amment**." },
+            { at: "r2", k: "type", cx: true, q: "J'ai vu Paul ___. (récent)", a: ["récemment"], r: ["avb.amment"], why: "-ent → **-emment**." },
+            { at: "r3", k: "pick", q: "Él juega bien.", o: ["Il joue bien.", "Il joue bon."], a: 0, why: "Cómo juega: **bien**." },
+            { at: "r3", k: "pick", q: "Manejas muy rápido.", o: ["Tu conduis très vite.", "Tu conduis très rapide."], a: 0, why: "Cómo manejas: **vite**." },
+            { at: "r4", k: "pick", q: "Dormí mal.", o: ["J'ai mal dormi.", "J'ai dormi mal."], a: 0, why: "**mal** va en medio." },
+            { at: "r4", k: "order", q: "Arma la oración: Ella habla lentamente.", a: ["Elle", "parle", "lentement"], why: "Después del verbo." },
+            { at: "table", k: "pick", q: "Il chante ___. (mauvais)", o: ["mal", "mauvais"], a: 0, why: "**mauvais** describe; **mal** dice cómo." },
+            { at: "trap", k: "pick", q: "Es realmente difícil.", o: ["C'est vraiment difficile.", "C'est vraiement difficile."], a: 0, why: "**vraiment**, sin *e*." },
+          ] },
+      ],
+      // What a wrong answer gives away — the first that fits names the rule.
+      diag: [
+        { t: "swap", from: "^(bon|bonne)s?$", to: "^bien$", rule: "avb.bien", msg: "**bon** describe una cosa o a una persona. Para decir **cómo** se hace algo: **bien**.", hard: true },
+        { t: "swap", from: "^bien$", to: "^(bon|bonne)s?$", rule: "avb.bien", msg: "**bien** dice cómo se hace algo. Aquí describe un sustantivo: **{right}**.", hard: true },
+        { t: "swap", from: "^mauvaise?s?$", to: "^mal$", rule: "avb.bien", msg: "**mauvais** describe una cosa o a una persona. Para decir **cómo**: **mal**.", hard: true },
+        { t: "swap", from: "^mal$", to: "^mauvaise?s?$", rule: "avb.bien", msg: "**mal** dice cómo se hace algo. Aquí describe un sustantivo: **{right}**.", hard: true },
+        { t: "swap", from: "^rapides?$", to: "^(vite|rapidement)$", rule: "avb.bien", msg: "**rapide** describe una cosa (un train rapide). Para decir **cómo**: **vite**.", hard: true },
+        { t: "swap", from: "^\\w+(ante?|ente?)ment$", to: "^\\w+(amment|emment)$", rule: "avb.amment", msg: "**-ant → -amment, -ent → -emment**: aquí, **{right}**.", hard: true },
+        { t: "swap", from: "^\\w+amment$", to: "^\\w+emment$", rule: "avb.amment", msg: "Suena igual, pero viene de **-ent**: se escribe **{right}**.", hard: true },
+        { t: "swap", from: "^\\w+(ie|ue)ment$", to: "^\\w+(i|u)ment$", rule: "avb.ment", msg: "El masculino ya termina en vocal: no lleva *e* antes de **-ment**. Es **{right}**.", hard: true },
+        { t: "swap", from: "^\\w+m[aei]?nte?$", to: "^\\w+ment$", rule: "", msg: "Se forma con el femenino del adjetivo + **-ment**: **{right}**.", hard: true },
+        { t: "swap", from: "^\\w+$", to: "^\\w+ment$", rule: "", msg: "Dice **cómo** se hace algo: aquí va el adverbio en **-ment**, **{right}**.", hard: true },
+        { t: "pos", tok: "^(bien|mal|vraiment|completement)$", rule: "avb.pos", msg: "Está fuera de lugar: estos adverbios van después del verbo conjugado (en passé composé, antes del participio). Aquí, {where}." },
+        { t: "pos", tok: "^\\w+ment$", rule: "avb.pos", msg: "El adverbio no va entre el sujeto y el verbo: aquí, {where}." },
+        { t: "order", rule: "avb.pos", msg: "Las palabras están bien; el orden no." },
+      ],
+      drills: [
+        { id: "fx.avb.1", t: "pick", title: "¿bon o bien?", how: "¿Describe una cosa, o dice cómo se hace algo?", items: [
+          { q: "Elle chante ___.", o: ["bien", "bonne", "bon"], a: ["bien"], r: ["avb.bien"] },
+          { q: "C'est un ___ film.", o: ["bon", "bien"], a: ["bon"], r: ["avb.bien"] },
+          { q: "Tu parles français très ___ !", o: ["bien", "bon"], a: ["bien"], r: ["avb.bien"] },
+          { q: "J'ai ___ dormi cette nuit.", o: ["mal", "mauvais"], a: ["mal"], r: ["avb.bien", "avb.pos"] },
+          { q: "J'ai passé une ___ journée.", o: ["bonne", "bien"], a: ["bonne"], r: ["avb.bien"] },
+          { q: "Il conduit trop ___.", o: ["vite", "rapide"], a: ["vite"], r: ["avb.bien"] },
+          { q: "C'est un train très ___.", o: ["rapide", "vite"], a: ["rapide"], r: ["avb.bien"] },
+          { q: "Mon grand-père entend ___.", o: ["mal", "mauvais"], a: ["mal"], r: ["avb.bien"] },
+          { q: "J'ai reçu une ___ nouvelle.", o: ["mauvaise", "mal"], a: ["mauvaise"], r: ["avb.bien"] },
+          { q: "Vous dansez très ___ !", o: ["bien", "bons"], a: ["bien"], r: ["avb.bien"] },
+        ] },
+        // ── the spelling ──
+        { id: "fx.avb.2", t: "pick", title: "¿Cuál existe?", how: "Un adjetivo, un solo adverbio bien escrito.", items: [
+          { q: "Il fait ___ froid. (vrai)", o: ["vraiment", "vraiement"], a: ["vraiment"], r: ["avb.ment"] },
+          { q: "Il sort ___ le soir. (fréquent)", o: ["fréquemment", "fréquentement"], a: ["fréquemment"], r: ["avb.amment"] },
+          { q: "J'ai ___ changé de travail. (récent)", o: ["récemment", "récentement", "récamment"], a: ["récemment"], r: ["avb.amment"] },
+          { q: "On entre ___ au musée. (gratuit)", o: ["gratuitement", "gratuitment"], a: ["gratuitement"], r: ["avb.ment"] },
+          { q: "On a ___ trouvé un appartement. (final)", o: ["finalement", "finalment"], a: ["finalement"], r: ["avb.ment"] },
+          { q: "Mon grand-père marche ___. (lent)", o: ["lentement", "lemment"], a: ["lentement"], r: ["avb.ment"] },
+          { q: "Elle a ___ raison. (évident)", o: ["évidemment", "évidentement", "évidamment"], a: ["évidemment"], r: ["avb.amment"] },
+          { q: "Elle parle ___ trois langues. (courant)", o: ["couramment", "courantement"], a: ["couramment"], r: ["avb.amment"] },
+          { q: "Vous avez ___ raison. (absolu)", o: ["absolument", "absoluement"], a: ["absolument"], r: ["avb.ment"] },
+        ] },
+        // ── 12.15: the adverb from its adjective ──
+        { id: "f12.15", ex: "12.15", t: "type", title: "Del adjetivo al adverbio", how: "Escribe el adverbio que sale del adjetivo del paréntesis.", items: [
+          { q: "Marche plus ___, s'il te plaît. (lent)", a: ["lentement"], r: ["avb.ment"] },
+          { q: "J'ai trouvé la rue ___. (facile)", a: ["facilement"], r: ["avb.ment"] },
+          { q: "___, le bus arrive ! (heureux)", a: ["Heureusement"], r: ["avb.ment", "avb.pos"] },
+          { q: "J'aime ___ cette ville. (vrai)", a: ["vraiment"], r: ["avb.ment", "avb.pos"] },
+          { q: "Il m'a répondu ___. (poli)", a: ["poliment"], r: ["avb.ment"] },
+          { q: "Je l'ai vu ___ au marché. (récent)", a: ["récemment"], r: ["avb.amment"] },
+          { q: "Il regarde ___ son téléphone. (constant)", a: ["constamment"], r: ["avb.amment", "avb.pos"] },
+          { q: "Ma mère conduit ___. (prudent)", a: ["prudemment"], r: ["avb.amment"] },
+          { q: "___, je finis à six heures. (normal)", a: ["Normalement"], r: ["avb.ment"] },
+          { q: "J'ai ___ oublié ! (complet)", a: ["complètement"], r: ["avb.ment", "avb.pos"] },
+        ] },
+        // ── 12.16: de façon + adjective → adverb ──
+        { id: "f12.16", ex: "12.16", t: "transform", title: "En una palabra", how: "*De manera prudente* → *prudentemente*: cambia **de façon** + adjetivo por un adverbio.", place: false, items: [
+          { q: "Il conduit de façon prudente.", a: ["Il conduit prudemment."], r: ["avb.amment"] },
+          { q: "Elle travaille de façon sérieuse.", a: ["Elle travaille sérieusement."], r: ["avb.ment"] },
+          { q: "Il m'a parlé de façon froide.", a: ["Il m'a parlé froidement."], r: ["avb.ment", "avb.pos"] },
+          { q: "Nous vivons de façon simple.", a: ["Nous vivons simplement."], r: ["avb.ment"] },
+          { q: "Elle s'habille de façon différente.", a: ["Elle s'habille différemment."], r: ["avb.amment"] },
+          { q: "Ils ont répondu de façon intelligente.", a: ["Ils ont répondu intelligemment.", "Ils ont intelligemment répondu."], r: ["avb.amment", "avb.pos"] },
+          { q: "Tu manges de façon trop rapide.", a: ["Tu manges trop rapidement.", "Tu manges trop vite."], r: ["avb.ment", "avb.bien"] },
+          { q: "Le professeur explique de façon claire.", a: ["Le professeur explique clairement."], r: ["avb.ment"] },
+          { q: "Il me regarde de façon bizarre.", a: ["Il me regarde bizarrement."], r: ["avb.ment"] },
+          { q: "On se voit de façon régulière.", a: ["On se voit régulièrement."], r: ["avb.ment"] },
+        ] },
+        // ── the noun becomes a verb, its adjective an adverb ──
+        { id: "fx.avb.3", t: "transform", title: "Un bon danseur → il danse bien", how: "Di lo mismo con el verbo y un adverbio.", place: false, d: ["bon", "mauvais"], items: [
+          { q: "C'est un bon danseur.", a: ["Il danse bien."], r: ["avb.bien"] },
+          { q: "C'est une mauvaise chanteuse.", a: ["Elle chante mal."], r: ["avb.bien"] },
+          { q: "Ce sont de bons cuisiniers.", a: ["Ils cuisinent bien."], r: ["avb.bien"] },
+          { q: "C'est une conductrice prudente.", a: ["Elle conduit prudemment."], r: ["avb.amment"] },
+          { q: "C'est un travailleur sérieux.", a: ["Il travaille sérieusement."], r: ["avb.ment"] },
+          { q: "C'est un nageur rapide.", a: ["Il nage vite.", "Il nage rapidement."], r: ["avb.bien"] },
+          { q: "Vous êtes de bons joueurs.", a: ["Vous jouez bien."], r: ["avb.bien"] },
+          { q: "Tu es un mauvais conducteur.", a: ["Tu conduis mal."], r: ["avb.bien"] },
+        ] },
+        // ── 12.17: the words in order ──
+        { id: "f12.17", ex: "12.17", t: "compose", title: "Pon las palabras en orden", how: "Usa todas las palabras. ¿Después del verbo, en medio o al principio?", items: [
+          { w: ["bien", "j'ai", "cette nuit", "dormi"], a: ["J'ai bien dormi cette nuit.", "Cette nuit, j'ai bien dormi."], r: ["avb.pos", "avb.bien"] },
+          { w: ["lentement", "le bus", "avance"], a: ["Le bus avance lentement.", "Lentement, le bus avance."], r: ["avb.pos"] },
+          { w: ["vraiment", "ce film", "aimé", "nous avons"], a: ["Nous avons vraiment aimé ce film."], r: ["avb.pos"] },
+          { w: ["malheureusement", "venir", "je", "ne peux pas"], a: ["Malheureusement, je ne peux pas venir.", "Je ne peux pas venir, malheureusement.", "Je ne peux malheureusement pas venir."], r: ["avb.pos"] },
+          { w: ["poliment", "elle", "a", "répondu"], a: ["Elle a répondu poliment.", "Elle a poliment répondu."], r: ["avb.pos"] },
+          { w: ["mal", "tu", "compris", "as", "mon message"], a: ["Tu as mal compris mon message."], r: ["avb.pos", "avb.bien"] },
+          { w: ["complètement", "ton anniversaire", "j'ai", "oublié"], a: ["J'ai complètement oublié ton anniversaire."], r: ["avb.pos"] },
+          { w: ["calmement", "les enfants", "dans le jardin", "jouent"], a: ["Les enfants jouent calmement dans le jardin.", "Les enfants jouent dans le jardin calmement.", "Dans le jardin, les enfants jouent calmement.", "Calmement, les enfants jouent dans le jardin."], r: ["avb.pos"] },
+        ] },
+        { id: "fx.avb.4", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: la forma del adverbio, o su lugar.", place: false, fix: true, items: [
+          { q: "Il chante très bon.", a: ["Il chante très bien."], r: ["avb.bien"] },
+          { q: "Elle est vraiement gentille.", a: ["Elle est vraiment gentille."], r: ["avb.ment"] },
+          { q: "C'est un bien restaurant.", a: ["C'est un bon restaurant."], r: ["avb.bien"] },
+          { q: "J'ai mauvais dormi.", a: ["J'ai mal dormi."], r: ["avb.bien", "avb.pos"] },
+          { q: "Tu marches trop rapide.", a: ["Tu marches trop vite.", "Tu marches trop rapidement."], r: ["avb.bien"] },
+          { q: "J'ai déménagé récentement.", a: ["J'ai déménagé récemment.", "J'ai récemment déménagé."], r: ["avb.amment"] },
+          { q: "Je lentement mange.", a: ["Je mange lentement."], r: ["avb.pos"] },
+          { q: "Elle a compris bien la leçon.", a: ["Elle a bien compris la leçon."], r: ["avb.pos"] },
+          { q: "Il parle sérieuxment.", a: ["Il parle sérieusement."], r: ["avb.ment"] },
+        ] },
+        // ── production — answer ──
+        { id: "fx.avb.5", t: "answer", end: true, title: "¿Cómo?", how: "Contesta con una oración completa y el adverbio que sale del paréntesis.", items: [
+          { q: "Tu as passé une bonne nuit ? (non / dormir / mauvais)", a: ["Non, j'ai mal dormi.", "Non, j'ai mal dormi cette nuit.", "Non, j'ai très mal dormi.", "Non, j'ai très mal dormi cette nuit.", "Non, j'ai dormi très mal."], r: ["avb.bien", "avb.pos"] },
+          { q: "Comment est-ce qu'il joue ? (bon)", a: ["Il joue bien.", "Il joue très bien."], r: ["avb.bien"] },
+          { q: "Comment vont tes parents ? (bon)", a: ["Ils vont bien.", "Ils vont très bien.", "Mes parents vont bien.", "Mes parents vont très bien.", "Ils vont bien, merci."], r: ["avb.bien"] },
+          { q: "Elle parle espagnol ? (oui / courant)", a: ["Oui, elle parle couramment espagnol.", "Oui, elle parle couramment l'espagnol.", "Oui, elle parle espagnol couramment.", "Oui, elle parle l'espagnol couramment.", "Oui, elle le parle couramment."], r: ["avb.amment"] },
+          { q: "Quand est-ce que tu as vu Marie ? (récent)", a: ["Je l'ai vue récemment.", "Je l'ai récemment vue.", "J'ai vu Marie récemment.", "J'ai récemment vu Marie."], r: ["avb.amment", "avb.pos"] },
+          { q: "Le voyage s'est bien passé ? (non, mauvais)", a: ["Non, il s'est mal passé.", "Non, il s'est très mal passé.", "Non, ça s'est mal passé.", "Non, ça s'est très mal passé.", "Non, le voyage s'est mal passé.", "Non, le voyage s'est très mal passé."], r: ["avb.bien", "avb.pos"] },
+          { q: "Tu as trouvé la maison ? (oui / facile)", a: ["Oui, je l'ai trouvée facilement.", "Oui, je l'ai facilement trouvée.", "Oui, j'ai trouvé la maison facilement.", "Oui, j'ai facilement trouvé la maison.", "Oui, j'ai trouvé facilement."], r: ["avb.ment", "avb.pos"] },
+          { q: "Comment est-ce que ta fille travaille à l'école ? (sérieux)", a: ["Elle travaille sérieusement.", "Elle travaille très sérieusement.", "Ma fille travaille sérieusement.", "Ma fille travaille très sérieusement."], r: ["avb.ment"] },
+        ] },
+        // ── 12.18: production — from Spanish ──
+        { id: "f12.18", ex: "12.18", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. ¿*Bueno* o *bien*? ¿Dónde va el adverbio?", items: [
+          { q: "Ella habla muy bien francés.", a: ["Elle parle très bien français.", "Elle parle très bien le français.", "Elle parle français très bien."], r: ["avb.bien", "avb.pos"] },
+          { q: "Habla más despacio, por favor. (a un amigo)", a: ["Parle plus lentement, s'il te plaît.", "Parle plus doucement, s'il te plaît.", "Parle moins vite, s'il te plaît.", "S'il te plaît, parle plus lentement.", "S'il te plaît, parle plus doucement.", "S'il te plaît, parle moins vite."], r: ["avb.ment"] },
+          { q: "Dormí muy mal.", a: ["J'ai très mal dormi.", "J'ai dormi très mal."], r: ["avb.bien", "avb.pos"] },
+          { q: "De verdad me gusta esta canción.", a: ["J'aime vraiment cette chanson.", "Cette chanson me plaît vraiment."], r: ["avb.ment", "avb.pos"] },
+          { q: "Afortunadamente, no llueve.", a: ["Heureusement, il ne pleut pas.", "Il ne pleut pas, heureusement.", "Heureusement qu'il ne pleut pas."], r: ["avb.ment", "avb.pos"] },
+          { q: "Manejas demasiado rápido.", a: ["Tu conduis trop vite.", "Tu conduis trop rapidement.", "Tu roules trop vite.", "Tu roules trop rapidement."], r: ["avb.bien"] },
+          { q: "Es una buena idea.", a: ["C'est une bonne idée."], r: ["avb.bien"] },
+          { q: "Ellos se mudaron recientemente.", a: ["Ils ont déménagé récemment.", "Ils ont récemment déménagé.", "Récemment, ils ont déménagé."], r: ["avb.amment", "avb.pos"] },
+          { q: "Entendiste mal mi pregunta.", a: ["Tu as mal compris ma question."], r: ["avb.bien", "avb.pos"] },
+          { q: "Por desgracia, estoy enfermo.", a: ["Malheureusement, je suis malade.", "Je suis malade, malheureusement.", "Je suis malheureusement malade."], r: ["avb.ment", "avb.pos"] },
+        ] },
+        // ── 12.19: production — write your own ──
+        { id: "f12.19", ex: "12.19", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "¿Qué haces bien y qué haces mal?", model: ["Je cuisine bien, mais je chante très mal et je conduis trop vite !"], check: ["bien / mal después del verbo"], r: ["avb.bien", "avb.pos"] },
+          { q: "Alguien que conoces: ¿cómo habla, cómo camina, cómo trabaja?", model: ["Mon chef parle lentement, marche rapidement et travaille sérieusement."], check: ["femenino + -ment"], r: ["avb.ment"] },
+          { q: "Algo que hiciste recientemente, y cómo te fue.", model: ["J'ai récemment passé un examen. Heureusement, tout s'est bien passé."], check: ["récemment", "bien en medio"], r: ["avb.amment", "avb.pos"] },
+          { q: "¿Cómo dormiste anoche? ¿Y cómo duermes normalmente?", model: ["Cette nuit, j'ai mal dormi. Normalement, je dors très bien."], check: ["mal en medio", "normalement con coma"], r: ["avb.bien", "avb.pos"] },
+          { q: "Una buena noticia y una mala de esta semana.", model: ["La bonne nouvelle : mon frère vient samedi. Malheureusement, il reste seulement deux jours."], check: ["bonne / mauvaise nouvelle", "malheureusement con coma"], r: ["avb.bien", "avb.ment"] },
+          { q: "¿Cómo aprendes francés? ¿Rápido, lento, regularmente?", model: ["J'étudie régulièrement, tous les matins. J'apprends lentement, mais je comprends de mieux en mieux."], check: ["régulièrement", "después del verbo"], r: ["avb.ment", "avb.pos"] },
+          { q: "¿Qué olvidaste por completo una vez?", model: ["Un jour, j'ai complètement oublié l'anniversaire de ma sœur."], check: ["complètement entre ai y oublié"], r: ["avb.pos"] },
+          { q: "¿Cómo es un buen maestro? ¿Qué hace?", model: ["Un bon professeur explique clairement et répond patiemment aux questions."], check: ["un bon professeur", "patiemment: -ient → -iemment"], r: ["avb.amment", "avb.bien"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({ "12.15": "f12.15", "12.16": "f12.16", "12.17": "f12.17", "12.18": "f12.18", "12.19": "f12.19" });

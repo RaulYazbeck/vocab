@@ -72,17 +72,17 @@ cxDefine({
     { id: "s1.pcim", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s1.im"], kind: "contrast", title: "Contraste: passé composé o imparfait", book: [["t9", "Passé composé o imparfait"]] },
     { id: "s1.verbprep", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s1.yen"], title: "Verbo + à / de: penser à, parler de", book: [["t10", "Verbos con à o de"]] },
     { id: "s1.fu", ses: 7, stage: 1, level: "A2", prio: "S", after: ["s0.verbs"], kind: "verb", title: "Futur simple", verb: ["fu1", "fu2", "fu3"], book: [["t9", "Futur simple"]] },
-    { id: "s1.comp", ses: 7, stage: 1, level: "A2", prio: "M", n: 2, after: ["s0.plural"], title: "Comparativo y superlativo", book: [["t12", "Plus, moins, aussi … que · meilleur, mieux"]] },
-    { id: "s1.adv", ses: 7, stage: 1, level: "A2", prio: "M", n: 1, after: ["s1.order"], title: "Adverbios: -ment, bien / bon, mal / mauvais", book: [["t12", "Adverbios en -ment y su lugar"]] },
-    { id: "s1.adj", ses: 7, stage: 1, level: "A2", prio: "M", n: 2, after: ["s0.plural"], title: "Adjetivos: beau / bel / belle, posición", book: [["t2", "Beau, nouveau, vieux · el lugar del adjetivo"]] },
+    { id: "s1.comp", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s0.plural"], title: "Comparativo y superlativo", book: [["t12", "Plus, moins, aussi … que · meilleur, mieux"]] },
+    { id: "s1.adv", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.order"], title: "Adverbios: -ment, bien / bon, mal / mauvais", book: [["t12", "Adverbios en -ment y su lugar"]] },
+    { id: "s1.adj", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s0.plural"], title: "Adjetivos: beau / bel / belle, posición", book: [["t2", "Beau, nouveau, vieux · el lugar del adjetivo"]] },
     // 💬 placed right after the grammar it needs
     { id: "s3.shop", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.adj", "s1.comp"], kind: "scenario", title: "Compras y precios", book: [["t19", "Comprar: la taille, c'est combien"]] },
-    { id: "s1.inf", ses: 7, stage: 1, level: "A2", prio: "M", n: 2, after: ["s1.modal"], title: "Infinitivo: verbo + à / de + infinitivo · pour, sans, avant de", book: [["t13", "Verbo + à / de + infinitivo"], ["t13", "Pour, sans, avant de + infinitivo"]] },
+    { id: "s1.inf", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.modal"], title: "Infinitivo: verbo + à / de + infinitivo · pour, sans, avant de", book: [["t13", "Verbo + à / de + infinitivo"], ["t13", "Pour, sans, avant de + infinitivo"]] },
     { id: "s1.co", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.fu"], kind: "verb", title: "Conditionnel", verb: ["co1", "co2", "co3"], book: [["t9", "Conditionnel: je voudrais, tu pourrais"]] },
     // 💬 placed right after the grammar it needs
     { id: "s3.food", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.co", "s0.partitif"], kind: "scenario", title: "Café y restaurante", book: [["t19", "Pedir en el café y el restaurante"]] },
-    { id: "s1.tout", ses: 7, stage: 1, level: "A2", prio: "S", n: 1, after: ["s0.plural"], title: "tout, chaque, chacun, quelques, plusieurs", book: [["t2", "Tout, chaque, quelques, plusieurs"]] },
-    { id: "s1.impron", ses: 7, stage: 1, level: "A2", prio: "S", n: 1, after: ["s1.cod", "s1.coi"], title: "Imperativo con pronombres: donne-le-moi", book: [["t8", "Imperativo con pronombres"]] },
+    { id: "s1.tout", ses: 7, stage: 1, level: "A2", prio: "S", after: ["s0.plural"], title: "tout, chaque, chacun, quelques, plusieurs", book: [["t2", "Tout, chaque, quelques, plusieurs"]] },
+    { id: "s1.impron", ses: 7, stage: 1, level: "A2", prio: "S", after: ["s1.cod", "s1.coi"], title: "Imperativo con pronombres: donne-le-moi", book: [["t8", "Imperativo con pronombres"]] },
     { id: "s1.recap", ses: 7, stage: 1, level: "A2", prio: "M", kind: "recap", title: "Prueba: construir oraciones" },
     // 💬 placed right after the grammar it needs
     { id: "s3.health", ses: 10, stage: 3, level: "A2", prio: "S", n: 2, after: ["s1.recap"], kind: "scenario", title: "Médico y farmacia", book: [["t19", "En el médico y la farmacia"]] },

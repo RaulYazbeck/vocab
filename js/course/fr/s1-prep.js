@@ -102,7 +102,7 @@ cxPack({
           { q: "Le musée est loin. (les hôtels)", a: ["Le musée est loin des hôtels."], r: ["prp.de"] },
           { q: "On s'est retrouvés en face. (la mairie)", a: ["On s'est retrouvés en face de la mairie."], r: ["prp.de"] },
         ] },
-        { id: "fx.prp.2", t: "pick", title: "El *en* español: ¿cuál es?", how: "Un espacio que te rodea → **dans**. Una ciudad → **à**. Un país → **en / au**.", items: [
+        { id: "fx.prp.2", t: "pick", title: "El «en» español: ¿cuál es?", how: "Un espacio que te rodea → **dans**. Una ciudad → **à**. Un país → **en / au**.", items: [
           { q: "J'habite ___ Marseille.", o: ["à", "dans", "sur"], a: ["à"], r: ["prp.dans"] },
           { q: "Je suis ___ le métro, je t'appelle après.", o: ["dans", "en", "à"], a: ["dans"], r: ["prp.dans"] },
           { q: "Ma famille vit ___ Mexique.", o: ["au", "dans", "en"], a: ["au"], r: ["prp.dans"] },

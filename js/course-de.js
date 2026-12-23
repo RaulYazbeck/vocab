@@ -760,7 +760,7 @@ function cxCheck(item, typed, sec) {
   // (the gap's own words count too: a gap answered alone, with a slip, is
   // compared with what fills the gap — not with the whole sentence, whose
   // other words were never asked for)
-  answers.forEach(a => { const A = cxToks(a); const d = cxMinus(A, T).length + cxMinus(T, A).length; const l = d === bestD || d < bestD ? lcs(A, T) : 0; if (d < bestD || (d === bestD && l > bestL)) { bestD = d; best = a; bestL = l; } });
+  answers.forEach(a => { const A = cxToks(a); const d = cxMinus(A, T).length + cxMinus(T, A).length; const l = d === bestD || d < bestD ? lcs(A, T) + (CX_FR ? CXF.nearness(cxMinus(A, T), cxMinus(T, A)) : 0) : 0; if (d < bestD || (d === bestD && l > bestL)) { bestD = d; best = a; bestL = l; } });
   const A = cxToks(best);
   const res = { ok: false, soft: [], right: best };
   // One letter off in an ordinary word (not one that carries the grammar):
@@ -769,7 +769,7 @@ function cxCheck(item, typed, sec) {
   if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !(CX_FR ? CXF.grammarTok : CX_GRAMMAR_TOK).test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
   // (French: 10 euros, 18h — a number is written in words here, whatever the lesson)
   const dig = CX_FR ? CXF.digits(t, best) : "";
-  let d = dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best);
+  let d = dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best, CX_FR ? CXF.words(t) : null);
   // (French: je ai, de le, ne il… — the elision is the mistake, whatever the lesson)
   if (!d && CX_FR) { const el = CXF.elision(T, A); if (el) d = { rule: (item.r || [])[0] || null, msg: cxT("{0} is elided before a vowel: **{1}**.", el.w, el.el + "…"), hard: true }; }
   // Only the verb form is off (du wohnt for du wohnst): say so — the item's
@@ -856,7 +856,7 @@ function cxUmlautChoice(item, typed) {
 // check the spelling" (teuerer for teurer is one letter off, but it's the rule)
 // Messages fill {right} (the word that goes there), {typed} and {where}
 // (where tok goes: "before «in die Stadt»" / "at the end").
-const cxRx = x => x instanceof RegExp ? x : new RegExp("^" + String(x) + "$");
+const cxRx = x => x instanceof RegExp ? x : new RegExp("^(?:" + String(x) + ")$"); // (the group: «e|s|es» means those three endings, nothing else)
 // orig: the answer's own words, as written (A is lowercased for matching).
 function cxWhere(A, tok, orig = null) {
   const i = A.findIndex(t => cxRx(tok).test(t));
@@ -901,7 +901,7 @@ function cxMovedWord(T, A, orig = null) {
   }
   return "";
 }
-function cxDiagnose(item, T, A, sec, orig = null, best = "") {
+function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
   const list = [...(item.diag || []), ...((sec && sec.diag) || [])];
   // the right word as the answer spells it (möchte, not mochte), small
   const W0 = orig && orig.length === A.length ? orig : null;
@@ -969,6 +969,8 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "") {
     // "another order". Put it last: a pos detector that fits says more.
     else if (d.t === "order") { if (cxBagEq(T, A)) { o = {}; const mv = cxMovedWord(T, A, orig); if (mv) o.tail = cxT(" Here: {0}.", mv); } }
     if (o) {
+      // (French: what you wrote, said with its accents — *achèterai*, not *acheterai*)
+      if (wrote && wrote.length === T.length && T.includes(o.typed)) o.typed = wrote[T.indexOf(o.typed)].toLowerCase();
       // (a rule that exists: the course's own, or a verb sheet's point — gs:fu1.r1)
       const rule = d.rule && (!item.r || item.r.includes(d.rule) || cxRule(d.rule) || cxRuleView(d.rule)) ? d.rule : (item.r || [])[0];
       return { rule, msg: fill(d.msg, o) + (o.gender ? " " + o.gender : "") + (o.tail || ""), hard: !!d.hard };
@@ -1020,7 +1022,8 @@ function cxSetItems(set) { return set.gen ? cxGenItems(set, set.n || 10) : set.i
 // start with a noun or a name say cap.
 const CX_SMALL_START = /^(ich|du|er|sie|es|wir|ihr|man|das|der|die|den|dem|ein|eine|einen|kein\w*|mein\w*|dein\w*|sein\w*|unser\w*|heute|morgen|gestern|jetzt|hier|dort|da|im|am|in|um|nein|ja|nicht|warum|wann|wo|wie|was|wer|hast|hat|habt|haben|bist|ist|sind|seid|bin|kommst|kommt|wohnst|wohnt|gehst|geht|kannst|kann|willst|will|musst|muss|arbeitest|arbeitet|trinkst|trinkt|isst|fährst|fährt|spielst|spielt|siehst|sieht|brauchst|braucht|kaufst|kauft|wird|werden|wirst)$/i;
 function cxTiles(set, item) {
-  const src = item.tiles || String(item.a[0]).replace(/[.!?]+$/, "").split(/\s+/).map(w => w.replace(/[,;:]$/, ""));
+  // (French writes a space before ? ! : ; — what is left of them is no word, so no tile)
+  const src = (item.tiles || String(item.a[0]).replace(/[.!?]+$/, "").split(/\s+/).map(w => w.replace(/[,;:]$/, ""))).filter(Boolean);
   const tiles = src.map((w, i) => i === 0 && !item.cap && (set.low || cxSmallStart(w)) ? w.toLowerCase() : w);
   const have = new Set(tiles.map(w => w.toLowerCase()));
   const given = (item.d || set.d || []).filter(w => !have.has(String(w).toLowerCase()));

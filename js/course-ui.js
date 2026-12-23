@@ -112,7 +112,7 @@ function cxRender() {
     if (!cur.bank) {
       const { tiles, extra } = cxTiles(set, item); cur.bank = shuffle([...tiles, ...extra].map((w, i) => ({ w, i })));
       // the start the task gives (cxLead) is already placed — the rest is yours
-      const n = cxLead(item, set) ? cxLead(item, set).split(/\s+/).length : 0;
+      const n = cxLead(item, set) ? cxLead(item, set).split(/\s+/).filter(w => !/^[,;:]$/.test(w)).length : 0;
       if (n && !cur.picked.length) cur.picked = cur.bank.map((b, bi) => [b.i, bi]).filter(x => x[0] < n).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     }
     // (with the tiles, the cue in another order: in sentence order it was the answer)
