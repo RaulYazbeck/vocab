@@ -1379,7 +1379,8 @@ sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
   (and *gehts*) is right; *Email, E Mail* = *E-Mail*; an answer without its *Ja, / Nein,*
   is right in the drills that ask a question («Hast du ein Auto? (nein)» — *Ich habe kein
   Auto.*), with the full answer shown — not *Doch*, not the opposite word; the verb message
-  quotes my umlauts (*not fährt*, it said *not fahrt*). New check: `tools/course/keys.mjs`.
+  quotes my umlauts (*not fährt*, it said *not fahrt*). «Also right» shows three answers at
+  most (the most different; +N for the rest). New check: `tools/course/keys.mjs`.
 
 ## 15. Parked — for later
 

@@ -28,6 +28,8 @@ let tried = 0, bare = 0; const bad = [];
 for (const set of Object.values(C.CX.sets)) for (const item of set.items || []) {
   if (item.o || set.t === "write") continue; // (picked, or free writing)
   const sec = C.cxSection(set.sec);
+  // («Also right»: three at most, real answers, never the one just shown)
+  for (const a of (item.a || []).slice(0, 5)) { const x = C.cxAlso(item, a), n = item.a.filter(b => b !== a).length; if (x.list.length !== Math.min(3, n) || x.list.length + x.more !== n || x.list.some(b => b === a || !item.a.includes(b)) || new Set(x.list).size !== x.list.length) bad.push(`${set.id}: «Also right» for «${a}»: ${JSON.stringify(x)}`); }
   for (const a of item.a || []) {
     for (const [how, type] of Object.entries(WAYS)) {
       tried++;

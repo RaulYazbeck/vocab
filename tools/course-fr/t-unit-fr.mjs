@@ -802,6 +802,7 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   ok(!chk("f8.38", /^Oui, je me souviens d'elle/, "Je m'en souviens.").ok && /persona/.test(chk("f8.38", /^Oui, je me souviens d'elle/, "Je m'en souviens.").msg), "…a mistake in it still gets its message: a person is not *en*");
   const si = C.cxSet("f19.3").items.find(x => (x.a || []).some(a => /^(Oui|Non|Si), /.test(a)));
   ok(si && !C.cxCheck(si, si.a[0].replace(/^(Oui|Non|Si), /, ""), C.cxSection("s1.resp")).ok, "…in the lesson on oui / non / si it is asked");
+  ok(chk("f8.38", /je n'y crois pas/, "Je ne crois pas à la chance.").lead === "Non, " && !chk("f8.38", /je n'y crois pas/, "Non, je ne crois pas à la chance.").lead, "…and its missing Non, is not marked as a mistake");
   // hyphens left out
   const at = C.cxSet("f4.2").items.find(x => (x.a || []).some(a => /^A-t-il/.test(a)));
   ok(C.cxCheck(at, "A t il faim ?", null).ok && !C.cxCheck(at, "A il faim ?", null).ok, "«A t il faim ?» lacks only its hyphens; «A il faim ?» its -t-");

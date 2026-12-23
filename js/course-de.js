@@ -741,9 +741,25 @@ function cxLeadless(item, typed) {
   const full = new Map(), a = (item.a || []).map(x => { let y = x.replace(CX_LEAD, "").replace(/^./, c => c.toUpperCase()); if (cxToks(y).length < 2) y = x; if (!full.has(y)) full.set(y, x); return y; });
   return { item: Object.assign({}, item, { a: [...new Set(a)] }), full: x => full.get(x) || x };
 }
+// «Also right»: at most three, the ones that say it most differently — an item
+// may accept eighty (every word order), and a wall of them teaches nothing.
+// → { list, more: how many are not shown }.
+const CX_ALSO_MAX = 3;
+function cxAlso(item, right) {
+  const all = (item.a || []).filter(a => a !== right);
+  if (all.length <= CX_ALSO_MAX) return { list: all, more: 0 };
+  const T = new Map([right, ...all].map(a => [a, cxToks(a)])), list = [];
+  const far = a => Math.min(...[right, ...list].map(b => cxMinus(T.get(a), T.get(b)).length + cxMinus(T.get(b), T.get(a)).length));
+  while (list.length < CX_ALSO_MAX) {
+    let best = null, d = -1;
+    all.forEach(a => { if (list.includes(a)) return; const x = Math.min(far(a), 4); if (x > d) { d = x; best = a; } }); // (a tie: the first listed)
+    list.push(best);
+  }
+  return { list: all.filter(a => list.includes(a)), more: all.length - list.length };
+}
 function cxCheck(item, typed, sec) {
   const ll = cxLeadless(item, typed);
-  if (ll) { const r = cxCheck(ll.item, typed, sec); return Object.assign(r, { right: ll.full(r.right) }); }
+  if (ll) { const r = cxCheck(ll.item, typed, sec), right = ll.full(r.right); return Object.assign(r, { right, lead: (right.match(CX_LEAD) || [""])[0] }); }
   const fills = cxGapFills(item), answers = [...cxAnswers(item), ...fills, ...(item.k === "order" || item.fixed ? [] : cxOrders(item))];
   let t = String(typed || "").trim(), inner = null;
   if (t && !answers.some(a => cxLoose(a) === cxLoose(t))) { inner = cxGapInner(item, t); if (inner) t = inner.text; }

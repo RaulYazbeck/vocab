@@ -459,7 +459,7 @@ function cxShowAnswered() {
   const fb = document.getElementById("cx-fb");
   const self = k === "write" || k === "open";
   // (a conversation put in order has one answer: its lines, shown under ✓ Right)
-  const also = k === "order" ? [] : (item.a || []).filter(a => a !== res.right);
+  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, res.right);
   // A miss: your answer with the fix marked (it holds the right answer),
   // why in one line, and the rule's name — a tap opens its sheet.
   // (no message for this mistake: the rule's first sentence — it says the rule on its own; the link opens the whole sheet)
@@ -471,14 +471,15 @@ function cxShowAnswered() {
   const heard = cxHeardHtml(cur);
   const tap = a => typeof sayTapAttrs === "function" ? sayTapAttrs(cxSayText(item, set, a)) : "";
   if (self) html = `<div class="p-ok">${cxT("✓ Saved for Claude to correct")}</div>${(item.model || []).length ? `<div class="cx-also">${cxT("A model:")} <i${sayTapAttrs(cxSayText(item, set))}>${escapeHtml(item.model[0])}</i></div>${cxEnHtml(cxEnOf(cxSayText(item, set)))}` : ""}`;
-  else if (ok) html = `<div class="p-ok">${cxT("✓ Right")}${res.soft && res.soft.length ? ` <span class="vx-uml">— ${res.soft.map(s => cxT(CX_SOFT[s])).join(", ")}: <b>${escapeHtml(res.right)}</b></span>` : ""}</div>${heard}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}${also.length ? `<div class="cx-also">${cxT("Also right:")} ${also.map(a => `<i${tap(a)}>${escapeHtml(a)}</i>`).join(" · ")}</div>` : ""}${cxMoveHtml(cur)}`;
+  else if (ok) html = `<div class="p-ok">${cxT("✓ Right")}${res.soft && res.soft.length ? ` <span class="vx-uml">— ${res.soft.map(s => cxT(CX_SOFT[s])).join(", ")}: <b>${escapeHtml(res.right)}</b></span>` : ""}</div>${heard}${k === "order" ? "" : cxEnHtml(cxItemEn(item, set, res.right))}${also.list.length ? `<div class="cx-also">${cxT("Also right:")} ${also.list.map(a => `<i${tap(a)}>${escapeHtml(a)}</i>`).join(" · ")}${also.more ? ` · +${also.more}` : ""}</div>` : ""}${cxMoveHtml(cur)}`;
   else {
     // A miss: one card — the right answer, big, with what to fix marked;
     // under it what you wrote, its wrong words marked; then why.
     const right = res.right || (item.a || [])[0] || "";
     const shown = k !== "pick" && k !== "respond" && k !== "order" && cur.given;
-    const d = shown ? wordDiffHtml(cur.given, right) : null;
-    const ansHtml = k === "order" ? (item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>${cxEnHtml(cxEnOf(cxSayClean(l)))}`).join("") : d ? d.ans : escapeHtml(right);
+    // (the Oui, / Ja, left out is no mistake: not marked)
+    const lead = res.lead || "", d = shown ? wordDiffHtml(cur.given, right.slice(lead.length)) : null;
+    const ansHtml = k === "order" ? (item.a || []).map(l => `<div${sayTapAttrs(cxSayClean(l))}>${escapeHtml(l)}</div>${cxEnHtml(cxEnOf(cxSayClean(l)))}`).join("") : d ? escapeHtml(lead) + d.ans : escapeHtml(right);
     // (the answer plays on a tap; a gap's answer plays its whole sentence, shown under the card)
     const say = k === "order" ? "" : cxSayFor(cur);
     const x = cur.undo ? `<span class="p-typo" onpointerdown="event.preventDefault();cxTypoPress(1200)">✗</span>` : "✗";

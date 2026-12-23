@@ -1717,14 +1717,17 @@ Session 7); the German ones are 2.7 MB / 716 KB. Saved state in the upgrade
 test: 401 KB of the 1 MB a cloud document holds. The voice: 188 MB.
 `--matrix` 42 / 54, as before.
 
-**5 · Style.** Nothing added to any screen. A Session 8 lesson has 1.5 sheets, 6
+**5 · Style.** **«También correcto» was a wall:** it listed every accepted answer,
+up to 81 sentences (200 French and 100 German items had more than three). Now the
+three that differ most, and «+22» for the rest. A *Non,* left out is no longer
+marked as a mistake in the correction. Nothing added to any screen. A Session 8 lesson has 1.5 sheets, 6
 rules and 81 questions (Session 7: 1.5, 6, 98). Nothing wider than 360 px.
 
-**6 · German.** No lesson, deck or voice is changed; the four mends of point 1
-only accept more or quote better. `de.t-unit` 948 → 956.
+**6 · German.** No lesson, deck or voice is changed; the mends of point 1
+only accept more or quote better, and point 5 shortens a list. `de.t-unit` 948 → 957.
 
-**Checks.** `fr.validate` 95,988, `fr.t-unit` 681, `fr.keys` 71,440, `de.validate`
-107,108, `de.t-unit` 956, `de.keys` 98,842; both courses' `t-course`, `t-edge`
+**Checks.** `fr.validate` 95,988, `fr.t-unit` 682, `fr.keys` 71,440, `de.validate`
+107,110 (it varies by a few), `de.t-unit` 957, `de.keys` 98,842; both courses' `t-course`, `t-edge`
 and `sim` pass. The full `check-all` on the final tree is running at this commit;
 its result goes here.
 
@@ -1969,3 +1972,6 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 8 audit) — *Quand* and *dès que* + présent are heard, above
   all in orders: the sheet says so, the drills train the futur. *Il est probable
   que* is taught with the indicatif.
+- 23 Dec 2026 (Session 8 audit) — «Also right / También correcto» shows **three
+  answers at most**, the ones that differ most, in both courses (`cxAlso`): accept as
+  many as are right, the screen stays short.

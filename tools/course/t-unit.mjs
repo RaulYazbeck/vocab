@@ -1423,6 +1423,7 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   ok(short.ok && /^Nein, /.test(short.right), "«Ich habe kein Auto.» answers «Hast du ein Auto? (nein)»; the full answer is shown", short);
   ok(!wrong.ok && wrong.msg === C.cxCheck(it, "Nein, ich habe nicht ein Auto.", sec).msg, "…a mistake in it still gets its own message", wrong);
   ok(!C.cxCheck(it, "Ja, ich habe kein Auto.", sec).ok && !C.cxCheck(it, "Doch, ich habe kein Auto.", sec).ok && !C.cxCheck(it, "Nein.", sec).ok, "…the wrong little word, or only «Nein.», is not an answer");
+  ok(chk("d5.7", /^Nein, ich habe kein Auto/, "Ich habe nicht ein Auto.").lead === "Nein, " && !C.cxCheck(it, "Nein, ich habe nicht ein Auto.", sec).lead, "…and its missing Nein, is not marked as a mistake");
   ok(C.cxCheck(C.cxSet("d15.10").items.find(x => x.a && x.a.some(a => /E-Mail/.test(a))), "Ich schreibe ihr eine Email.", null).ok, "Email = E-Mail");
 }
 console.log(`course unit: ${pass} passed, ${fail} failed`);
