@@ -196,10 +196,15 @@ free and **charges by itself** past that (US$30 a million). The scripts stop at
 900,000 a month, and no option can take them past 950,000.
 What doesn't fit waits for the next month.
 
-**Before recording:** write 10–15 natural answers a lesson, as a learner would
+**Before recording** (Session 10: more than half refused again; its answer and translate items ended with 5 right answers each on average): write 10–15 natural answers a lesson, as a learner would
 type them (another word, another order, a woman speaking, *vous*, *car*), and run
 them through `cxCheck`; then the same with wrong ones, reading each message. The
 Session 9 audit found half of them refused.
+Put the best 2–5 in `a` (shown and recorded) and the rest in **`also: [...]`**: accepted,
+never recorded nor shown, so they cost no voice (Session 10 audit). `fr.t-unit` refuses an `also` line
+the checker already takes. Then add the tried ones to `tools/course-fr/natural.txt`.
+Mistakes to try every time: *à le / de le*, the wrong gender, a missing article, the question word last with
+*est-ce que*, a false friend, *être* for *avoir*. Each needs a true reason.
 
 Record what the new lessons say once answered (every item's right sentence for
 each accepted answer, the sentences transformed, models, sheet examples,

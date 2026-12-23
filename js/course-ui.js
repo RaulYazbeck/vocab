@@ -459,7 +459,8 @@ function cxShowAnswered() {
   const fb = document.getElementById("cx-fb");
   const self = k === "write" || k === "open";
   // (a conversation put in order has one answer: its lines, shown under ✓ Right)
-  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, res.right);
+  // (French: an accepted line that isn't a taught one — the taught one is already shown, to hear)
+  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, CX_FR && ok && (item.also || []).includes(res.right) ? item.a[0] : res.right);
   // A miss: your answer with the fix marked (it holds the right answer),
   // why in one line, and the rule's name — a tap opens its sheet.
   // (no message for this mistake: the rule's first sentence — it says the rule on its own; the link opens the whole sheet)

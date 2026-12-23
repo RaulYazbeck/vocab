@@ -234,5 +234,31 @@ const SETUP = () => {
   if (errors.length) { console.log("ERRORS", errors.slice(0, 5)); fails++; }
   await browser.close();
 }
+// ── the wrong gender of a noun, named from the decks (needs the app: node has no decks' genders) ──
+{
+  const { browser, page, errors } = await openApp({ app: "fr", course: true });
+  const r = await page.evaluate(() => {
+    const say = (t, a) => CXF.genderMiss(cxToks(t), cxToks(a), a), bad = [];
+    for (const [t, a, want] of [["Où est la musée ?", "Où est le musée ?", "**musée** es masculino: **le musée**."], ["la gare", "la gare", ""], ["un infirmière", "une infirmière", "**infirmière** es femenino: **une infirmière**."],
+      ["Quelle est ta adresse ?", "Quelle est ton adresse ?", "Ante vocal: **ton adresse**."], ["ce hôtel", "cet hôtel", "Ante vocal: **cet hôtel**."],
+      ["ma chef", "mon chef", ""], ["un nouvelle robe", "une nouvelle robe", ""], ["un livre de sucre", "une livre de sucre", ""], ["Je le prends", "Je la prends", ""]]) if (say(t, a) !== want) bad.push(`${t} → ${say(t, a)}`);
+    // every noun of the course with the other article: refused, and what is said is the deck's gender
+    let n = 0, named = 0; const M = [["le", "la"], ["un", "une"], ["mon", "ma"]];
+    for (const st of Object.values(CX.sets)) for (const it of st.items || []) {
+      if (["pick", "order", "write", "open", "gap"].includes(cxItemKind(st, it))) continue;
+      for (const a of (it.a || []).slice(0, 1)) for (const [m, f] of M) for (const [x, y] of [[m, f], [f, m]]) {
+        const rx = new RegExp("(^| )" + x + " (?=[a-zé])", "i"); if (!rx.test(a)) continue;
+        const t = a.replace(rx, "$1" + y + " "), R = cxCheck(it, t, cxSection(st.sec)); n++;
+        if (R.ok) bad.push("accepted: " + t);
+        const g = /^\*\*(.+)\*\* es (femenino|masculino): \*\*(la|le|une?) /.exec(R.msg || "");
+        if (g) { named++; if ((cxNounGender(g[1]) === "la") !== (g[2] === "femenino") || /^la?$|^le$/.test(g[3]) && /^[aeiouéèêh]/i.test(g[1])) bad.push(R.msg); }
+      }
+    }
+    return { bad, n, named };
+  });
+  const good = !r.bad.length && r.named > r.n / 2 && !errors.length; if (!good) fails++;
+  console.log(`${good ? "✓" : "✗"} the other article: ${r.n} tried, all refused, ${r.named} with the noun's gender`, r.bad.slice(0, 6).join(" · "));
+  await browser.close();
+}
 console.log(fails ? `t-edge-fr: ${fails} FAILED` : "t-edge-fr: all passed");
 process.exit(fails ? 1 : 0);

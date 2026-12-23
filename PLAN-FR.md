@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9 (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9, **43/54** at Session 10 (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -1869,6 +1869,116 @@ wrong, run by `fr.t-unit` from now on. `fr.validate` 115,530, `fr.t-unit` 831 �
 **Voice.** 67 texts (2,419 characters), none refused; 56,648 / 56,648. December:
 825,845 of the 900,000 guard.
 
+### Session 10 — 23 Dec 2026 · 💬 the seven conversation units (`plan-fr/S10-conversation.md`)
+
+**Built.** s3.greet, s3.way, s3.shop, s3.food, s3.health, s3.travel, s3.opinion:
+14 sheets, 42 rules, 63 drill sets (567 items), 109 quiz questions, 7 writing prompts,
+723 Spanish lines in `es.js`. Each sheet is a **conversation** (10 or so lines in chat
+bubbles, 140 lines in all; every line plays on a tap, its Spanish under it) between the
+same people: Ana and Diego, Mexicans in France. Inventory 19.6–19.40. Each unit: what
+do you answer · the missing word · put the conversation in order · the missing line
+(«…» — ___ — «…») · mend it or say it more politely (or from *tu* to *vous*) · your own answers · build ·
+translate · eight things to write.
+
+- **For a Mexican in France:** *la carte* isn't *le menu*, *un café* is an espresso, *à
+  point* is redder than at home, *je n'ai plus faim* (never *je suis plein*); *gripa* is
+  *un rhume* (*la grippe* frightens people), *une ordonnance* isn't *une recette*; *je le
+  prends* without *me*; *tout droit* / *à droite*; *la bise*, *tu / vous*; *il
+  manque une serviette*, *serait-il possible de…*
+- **s3.opinion** is the DELF oral, part 3: topic, opinion, two reasons with an example, the
+  other side, conclusion — then the examiner disagrees.
+- The German *school* slot is *Médico y farmacia*; the bus unit lives inside *Pedir el camino*.
+
+**The checker (French only, 💬 units only).** *Bonjour, … s'il vous plaît / merci / madame*
+around a right line is right; around a wrong one, the line keeps its own message.
+*S'il te plaît* with *vous* is told not to mix. `CXF.polite`, `js/course-fr.js`.
+
+**Read and tried.** 226 natural answers and 49 wrong ones tried before recording: 132 of the natural ones were
+refused at first. 114 were added, a few left out on purpose (digits, *la grippe*, another
+word), and wrong answers that got no message now get one. The list is in `natural.txt`. 33,040 answers
+with one slip: 8 let pass, all a doubled polite word (*merci, merci*); the messages read by sample. Then the seven units read whole as a strict teacher would.
+**One reader (Claude), not a native speaker; nothing listened to.**
+
+**Mended on the way.** `cxJournal` drops a second prompt with the same id without a word: two
+of the new prompts were lost that way. Now the validator compares what is written with what
+the app holds. In French the shared screens said "Conversation" in English: now Spanish.
+
+**Tests.** `fr.validate` 130,626, `fr.t-unit` 1,144 → 1,425, `fr.keys` 106,117, none refused.
+German as in the baseline: `de.validate` 107,116, `de.t-unit` 957, `de.keys` 98,842.
+`--matrix` **43 / 54** (42 before, the same scenarios plus one); `--on` and `--arrive --grow 1.3`
+pass. `fr.sim-app-long` must now also reach the seven units. The full `check-all`: **100 / 100**.
+
+**Voice.** 1,830 clips (67,840 characters); 58,478 / 58,478. December: 893,685 of the
+900,000 guard.
+
+**Left for later.** A native speaker's reading, and listening to the clips. What is said by
+several speakers is all in one voice (Aoede), as in German.
+
+### Session 10 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`c88aa64`). The seven units read
+again whole. Then tried by machine: 629 natural answers and about 200 wrong ones
+written by hand, 33,040 answers with one slip, every right answer typed the way phones
+type it, every question of the course in its wrong orders. **One reader (Claude), not a native
+speaker; nothing listened to.**
+
+**1 · Wrong French that counted as right.** *Est-ce que tu as quel âge ?*, *As-tu quel
+âge ?*: a question word may come last only in the plain question (*Tu as quel âge ?*). In
+29 sets, since the first sessions, the checker built those forms itself: 174 of 174 were
+let pass. Now none, with a message that says why (`CXF.wrongOrder`), and it never speaks on any
+of the course's 20,000 right lines.
+
+**2 · Nonsense taken as right.** In answers of two sentences the checker moved words from one
+into the other (*Est-ce que je ne peux pas. C'est possible mercredi ?*): seven sets in French, and
+one in **German** (d31.7, *Wir schon? jetzt müssen noch viel einkaufen.*). Mended in both.
+
+**3 · Right French refused.** 264 of 354 new natural answers. Now 28, on purpose (another
+word, no *por favor* where it is asked). About 420 lines went into a new field, **`also`**: accepted, but not
+taught: never recorded, never shown, never taken as the closest answer. So accepting more costs no
+voice and doesn't crowd the screen.
+
+**4 · Messages.** 162 wrong answers: none let pass. Some 35 frequent mistakes of a Spanish
+speaker had no reason given and now do (*en pied, j'ai fièvre, constipé, sort* for *part, il
+faut* for *il manque, tu as la raison*…). For every lesson: *à le dos* → **au**, *de le sport* → **du**,
+*du âge* → **de l'**; and the **wrong gender of a noun** says so from the decks (*la musée* → «**musée** es
+masculino: **le musée**»; *ta adresse* → **ton adresse**): of 1,257 sentences typed with the other article, 848 name it, and
+it keeps quiet about jobs a woman has too (*ma chef*). *Je pense que ce n'est pas possible* is told it is right French, not a mistake. Rarer mistakes
+still get only the lesson's rule.
+
+**5 · Content mended.** One quiz said *il* of *la veste*. Nothing else.
+
+**6 · Tracking and logs.** One bug, older than this session: *pourriez-vous, feras-tu, as-tu
+fait* were read as one word, so the **verb log** noted a miss for a right verb when another word of the
+sentence was wrong (some 20 questions). Mended; and a line right with another verb no longer credits the one
+it didn't use. What was logged before is left as it is. The rest agrees: every rule climbs, a miss opens its 🩹 repair,
+a second one drops it; learning, usage and verb logs say the same; an older app keeps
+what it doesn't know. The upgrade test now types a real mistake in **every** new lesson (it did in four of seven).
+
+**6b · A verb lesson that never came back.** The long simulation (215 days) found it: on mixed days two
+questions come from the verb lessons, picked by exercise set, so with ten lessons the **passive** (s2.pv) was
+never asked once done. Now one question each from the two lessons asked least (`cxPartList`, French only):
+three seeds, 3 to 8 answers a lesson, none left out.
+
+**7 · Scale.** French course files: 2.23 MB, 566 KB compressed (German 2.4 MB). Saved state in the
+upgrade test: 419 KB of the 1 MB a cloud document holds. A wrong answer is checked in about 1 ms
+(44 ms the first time). The site: 529 MB of the 1 GB GitHub Pages allows (213 MB is the French voice);
+the history: 1.9 GB.
+
+**8 · Style.** Nothing wider than 360 px. Each unit: 2 sheets, 6 rules, 9 sets, 81 items (German
+units: 2, 7, 7–13, 71–132). An accepted line with a slip showed the same sentence twice: once now.
+
+**9 · German.** One bug found and mended (point 2). No lesson, deck or voice changed; the rest of what
+the shared files gained is behind `CX_FR`. `de.validate` 107,117 and `de.t-unit` 958: the baseline plus one check each, both new.
+`de.keys` 98,842, as before.
+
+**Tests.** `natural.txt` holds the new answers; `fr.t-unit` 1,425 → 1,936, `fr.validate` 130,635,
+`fr.keys` 106,117, none refused. `--matrix` 43 / 54 (the misses are the long breaks and the late starts, as always);
+`--on` and `--arrive --grow 1.3` pass. The full `check-all`: 99 / 100, the miss being 6b;
+mended, then every French check and the quick German ones run again: 
+**33 / 33** and **19 / 19**.
+
+**Voice.** Nothing recorded, nothing needed: 58,478 / 58,478. December stays at 893,685.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -1937,6 +2047,10 @@ What doesn't fit waits for the next month.
   record: `thread-ear` (about 216,000), after the content sessions.
 - 23 Dec 2026 (Session 9 audit): the new right answers (2,419 characters);
   56,648 / 56,648. **December 825,845 — about 74,000 left.**
+- 23 Dec 2026 (Session 10): 1,830 clips — the seven conversation units (67,840
+  characters); 58,478 / 58,478. **December 893,685 — about 6,300 left: nothing more in
+  December but a mended clip or two.** Session 11 records in January (or later), when the count starts
+  again. Still to record: `thread-ear` (about 216,000).
 
 ---
 
@@ -2129,3 +2243,12 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 9 audit) — Right French that isn't what the item practises is
   refused **with a message that says it is right French** (item `diag`), never with a
   false rule.
+- 23 Dec 2026 (Session 10) — In a 💬 unit **politeness is never a mistake**: *Bonjour,
+  pardon, merci, s'il vous plaît, madame* may stand around any right line. In a grammar
+  lesson the sentence asked for is still the one asked for.
+- 23 Dec 2026 (Session 10) — *Gripa* → **un rhume**; *la grippe* is refused with its reason
+  (influenza).
+- 23 Dec 2026 (Session 10 audit) — **The question word last** (*Tu as quel âge ?*) is right in the
+  plain question only, never with *est-ce que* or the verb first.
+- 23 Dec 2026 (Session 10 audit) — `a` holds what is **taught** (shown, recorded); `also` what is
+  only **accepted**. Accept as many as are right.

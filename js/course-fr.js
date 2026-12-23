@@ -225,6 +225,13 @@ function cxfDigits(typed, right) {
   return it ? `El número va con letras: **${it.toLowerCase()}**.` : "";
 }
 
+// The accepted answer that says the number you typed («19 h» → dix-neuf heures,
+// not sept heures, when both are right); none: "".
+function cxfDigitsBest(typed, answers) {
+  const d = (String(typed || "").match(/\d+/g) || []).map(Number);
+  return !d.length ? "" : answers.find(a => !/\d/.test(a) && (String(a).normalize("NFC").replace(CXF_APOS, "'").match(CXF_NUM_RUN) || []).some(w => !/^une?$/i.test(w) && d.includes(cxfNumValue(w)))) || "";
+}
+
 // ── WHAT IS SAID: SPANISH NEVER IS ────────────
 // Spanish words that never stand in a French sentence (the prompts and
 // labels are Spanish): a part made of them isn't said. (Words both
@@ -337,7 +344,9 @@ function cxfClause(w, from) {
 // tu le vois → le vois-tu. Not with je, not with ne.
 function cxfInvert(w, from) {
   const c = cxfClause(w, from);
-  if (!c || c.neg || /^(je|j')$/i.test(w[c.s])) return null;
+  if (!c || c.neg) return null;
+  // (with je only the three people say: puis-je, pourrais-je, dois-je)
+  if (/^(je|j')$/i.test(w[c.s])) { const j = { peux: "puis-je", pourrais: "pourrais-je", dois: "dois-je" }[w[c.v].toLowerCase()]; return j ? [...w.slice(0, from), ...c.pre, j, ...w.slice(c.v + 1)] : null; }
   const subj = w[c.s].toLowerCase(), verb = w[c.v];
   if (/'$/.test(verb) || /-/.test(verb)) return null;
   const t = /^(il|elle|on)$/.test(subj) && /[ae]$/i.test(verb) ? "-t-" : "-";
@@ -353,13 +362,50 @@ function cxfUninvert(tok) {
   const m = /^(.+?)(-t)?-(je|tu|il|elle|on|nous|vous|ils|elles)$/i.exec(tok || "");
   return m && !/-/.test(m[1]) ? [m[3].toLowerCase(), m[1]] : null;
 }
-function cxfQuestionForms(ans) {
+// A question word that isn't first — tu as quel âge ? · tu pars quand ? —
+// is the plain spoken question, and has no other form in that order: «est-ce
+// que tu as quel âge ?» and «as-tu quel âge ?» are no French. (Tu sais quelle
+// heure il est ? asks something else: the word opens its own clause there.)
+const CXF_KNOW = /^(sai[ts]|save[zr]|savoir|sauriez|saurais|dire|dites|dis|expliquer|demander?|demandes|connais|connaissez|comprends|comprenez|montrer|rappeler)$/i;
+function cxfInSitu(L) {
+  for (let i = 1; i < L.length; i++) {
+    if (!/^(où|quand|comment|combien|quoi|qui|quel|quelle|quels|quelles|lequel|laquelle|lesquels|lesquelles)$/.test(L[i])) continue;
+    if (L.slice(0, i).some(x => CXF_KNOW.test(x)) || L[i - 1] === "ce") return false;
+    // (tu te rappelles comment il s'appelle · tu as vu quelle heure il est: the word opens its own clause)
+    if (L.slice(i + 1, i + (/^(quel|combien)/.test(L[i]) ? 4 : 2)).some(x => CXF_SUBJ.test(x))) return false;
+    if (/^(où|quand)$/.test(L[i]) && i + 1 < L.length) continue; // (la ville où… · quand tu veux)
+    if (L[i] === "qui" && i + 1 < L.length) continue; // (le monsieur qui attend)
+    return true;
+  }
+  return false;
+}
+// «Est-ce que tu as quel âge ?», «As-tu quel âge ?»: typed as an answer → true.
+function cxfWrongOrder(typed) {
+  const last = String(typed || "").trim().split(/[.!?…]\s+(?=\p{L})/u).pop(), L = cxfSplit(last).w.map(x => x.toLowerCase().replace(/,$/, ""));
+  if (L.length < 2 || CXF_WH.test(L[0]) || /^(quel|quelle|quels|quelles|qu')$/.test(L[0])) return false;
+  const c = L[0] === "est-ce" && /^(que|qu')$/.test(L[1]) ? L.slice(2) : cxfUninvert(L[0]) && L[0] !== "est-ce" ? L.slice(1) : null;
+  return !!c && cxfInSitu(["", ...c]) && !(cxfUninvert(L[0]) && CXF_KNOW.test(cxfUninvert(L[0])[1])) && !(/^(pouvez|pourriez|peux|pourrais)-/.test(L[0]) && L.some(x => CXF_KNOW.test(x)));
+}
+function cxfQuestionForms(ans0) {
+  // Several sentences: only the last one is the question that turns
+  // («Il y a deux lits. Lequel tu veux ?»); what closes it stays where it is
+  // («…, s'il vous plaît ?», «…, monsieur ?»).
+  const cut = /^(.*[.!?…]\s+)(?=\p{L})/u.exec(ans0), pre = cut && !/\bM\.\s+$/.test(cut[1]) ? cut[1] : "";
+  const tail = /, (s'il (?:vous|te) plaît|monsieur|madame|docteur)(?=\s*\?\s*$)/.exec(ans0), body = ans0.slice(pre.length).replace(tail ? tail[0] : "\u0000", "");
+  const out = cxfQuestionForms1(body);
+  return tail || pre ? out.map(x => pre + (tail ? x.replace(/\s*\?\s*$/, m => tail[0] + m) : x)) : out;
+}
+function cxfQuestionForms1(ans) {
   const { end, w } = cxfSplit(ans);
   if (!/\?/.test(end) || w.length < 2 || /,/.test(ans)) return [];
+  if (cxfInSitu(w.map(x => x.toLowerCase()))) return [];
   const out = [], L = w.map(x => x.toLowerCase());
   // (a question word first: où, quand, comment… — the rest is a clause)
   const q = CXF_WH.test(L[0]) && !/^(qui|que|quoi)$/.test(L[0]) ? 1 : 0;
-  const lead = w.slice(0, q), rest = w.slice(q), R = rest.map(x => x.toLowerCase());
+  const lead = w.slice(0, q), rest = w.slice(q);
+  // (the capital was the sentence's: Est-ce que ça va ? — every start handled below is a small word)
+  if (!q) rest[0] = rest[0].charAt(0).toLowerCase() + rest[0].slice(1);
+  const R = rest.map(x => x.toLowerCase());
   const mk = list => cxfCap(cxfJoinW([...lead.map(x => x.toLowerCase()), ...list].map((x, i) => i ? cxfSmall(x) : x))) + end;
   // From intonation: tu viens ? / où tu vas ?
   if (CXF_SUBJ.test(R[0] || "")) {
@@ -376,6 +422,8 @@ function cxfQuestionForms(ans) {
       if (inv) out.push(mk(inv));
     }
   }
+  // C'est loin ? / Ça va ? / Le parking est compris ? → est-ce que …
+  else if (!q && (/^(c'|ça)$/.test(R[0]) || /^(le|la|l'|les|mon|ma|mes|votre|vos|ce|cet|cette|ces)$/.test(R[0]) && /^(est|sont)$/.test(R[2] || "") && rest.length > 3)) out.push(mk(cxfEstceque(rest, 0)));
   // From inversion: viens-tu ? / le vois-tu ? / où vas-tu ?
   else {
     let k = 0; while (k < R.length && CXF_OBJ.test(R[k])) k++;
@@ -391,7 +439,7 @@ function cxfQuestionForms(ans) {
 }
 function cxfTimeForms(ans) {
   const { end, w } = cxfSplit(ans), out = [];
-  if (w.length < 3 || /\?/.test(end)) return out;
+  if (w.length < 3 || /\?/.test(end) || /[.!?…:;]\s/.test(cxfJoinW(w))) return out;
   // (a) Time, rest → Rest time
   const n = cxfTimeLen(w.map(x => x.replace(/,$/, "")), 0);
   if (n && /,$/.test(w[n - 1]) || n && CXF_SUBJ.test(w[n] || "")) {
@@ -427,6 +475,47 @@ function cxfOrders(ans) {
   return [...cxfQuestionForms(a), ...cxfTimeForms(a), ...cxfClauseLast(a)];
 }
 
+// ── POLITE WORDS (the 💬 units) ────────────────
+// Someone who asks the way or orders says *Bonjour,* first and *s'il vous plaît*
+// or *merci* last, whether the exercise wrote them or not: a right line with
+// them is right. → { t: the line without them } · { t, moved } (s'il vous plaît
+// not at the end) · { msg } (te with *s'il vous plaît*, vous with *s'il te
+// plaît*) · null: nothing to take away. Words an answer has itself stay, unless
+// `all` («Ce sera tout, merci.» where only «Rien, merci.» says merci).
+const CXF_POLITE_1 = /^\s*(bonjour|bonsoir|salut|pardon|excusez[- ]moi|excuse[- ]moi|désolée?|merci beaucoup|merci|d'accord|très bien|bien sûr|parfait|ah|euh|alors|docteur|madame|monsieur)(\s*,?\s*(madame|monsieur|docteur))?\s*[,.!:]*\s+(?=\S)/iu;
+const CXF_POLITE_9 = /[\s,.!]+(s'il (?:vous|te) pla[iî]t|svp|stp|merci d'avance|merci beaucoup|merci|madame|monsieur|docteur)\s*([.!?…]*)\s*$/iu;
+const CXF_SVP = /[\s,]*\bs'il (vous|te) pla[iî]t\b[\s,]*/iu;
+const CXF_TU_TOK = /^(tu|te|t'|toi|ton|ta|tes)$/, CXF_VOUS_TOK = /^(vous|votre|vos)$|^(?!chez$|assez$|nez$).+ez$/;
+function cxfPolite(item, typed, answers, sec, all = false) {
+  if (!sec || sec.kind !== "scenario" || !answers.length || (item.o && item.o.length)) return null;
+  const T0 = String(typed || "").replace(CXF_APOS, "'").trim(), said = w => answers.some(a => cxfLoose(a).includes(cxfLoose(w)));
+  const has = w => !all && said(w);
+  const first = cxfToks(answers[0]), svp = CXF_SVP.exec(T0);
+  if (svp && !has("s'il " + svp[1] + " plaît")) {
+    const other = svp[1].toLowerCase() === "te" ? first.some(w => CXF_VOUS_TOK.test(w)) : !first.some(w => CXF_VOUS_TOK.test(w)) && first.some(w => CXF_TU_TOK.test(w));
+    if (other || has("s'il " + (svp[1].toLowerCase() === "te" ? "vous" : "te") + " plaît")) return { t: "", msg: cxfT("One person, one way: **s'il te plaît** goes with *tu*, **s'il vous plaît** with *vous*.") };
+  }
+  // (Non merci, sans oignons = Non, sans oignons)
+  let t = has("merci") ? T0 : T0.replace(/^(oui|non),? merci\b\s*[,.!]*\s+(?=\S)/iu, "$1, ");
+  for (let i = 0; i < 3; i++) {
+    // (Moi, je suis serveur · Oui, ma valise est perdue — to a question no answer says yes or no to)
+    if (!answers.some(x => /^((oui|non), )?moi, j/i.test(x)) && /^((oui|non), )?moi, (?=j[e'])/i.test(t)) { t = t.replace(/moi, /i, "").replace(/^./u, c => c.toUpperCase()); continue; }
+    if (/^oui, (?!oui)(?=\p{L})/iu.test(t) && !answers.some(x => /^(non|si)\b/i.test(x)) && !/\(no\b/i.test(item.q || "")) { t = t.slice(5).replace(/^./u, c => c.toUpperCase()); continue; }
+    const a = CXF_POLITE_1.exec(t);
+    if (a && !has(a[1])) { t = t.slice(a[0].length).replace(/^./u, c => c.toUpperCase()); continue; }
+    const b = CXF_POLITE_9.exec(t);
+    if (b && b.index > 0 && !has(b[1])) { t = t.slice(0, b.index) + (b[2] || ""); continue; }
+    break;
+  }
+  // (S'il vous plaît, une carafe d'eau = Une carafe d'eau, s'il vous plaît)
+  const m = CXF_SVP.exec(t);
+  if (m && said(m[0].trim()) && m.index + m[0].length < t.replace(/[\s.!?]+$/, "").length) {
+    const end = (/\s*[.!?]+$/.exec(t) || [""])[0], rest = (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).trim().replace(/[\s.!?]+$/, "");
+    t = rest.replace(/^./u, c => c.toUpperCase()) + ", " + m[0].replace(/^[\s,]+|[\s,]+$/g, "").toLowerCase() + end;
+  }
+  return t && t !== T0 ? { t } : null;
+}
+
 // ── VERBS (the French engine through VXF) ─────
 const CXF_GEN_LABEL = { je: "je · j'", il: "il / elle", ils: "ils / elles", on: "on" };
 function cxfGenPersons(t) { return t === "ip" ? ["tu", "nous", "vous"] : ["je", "tu", "il", "nous", "vous", "ils"]; }
@@ -446,14 +535,17 @@ const CXF_INSIDE = new Set(["ne", "n'", "pas", "jamais", "plus", "rien", "encore
 function cxfNoteVerbs(item, ok, given = "") {
   if (typeof learnNoteVerb !== "function" || typeof vxVerb !== "function" || typeof vxForm !== "function") return;
   const key = w => cxfToks(w).join(" ");
-  const W = String(given || "").replace(CXF_APOS, "'").replace(/[.,!?;:«»()…–—"]/g, " ").replace(/'/g, "' ").split(/\s+/).filter(w => key(w) && !CXF_INSIDE.has(key(w)));
-  const T = W.map(key), split = a => String(a).replace(CXF_APOS, "'").replace(/'/g, "' ").split(/\s+/).map(key).filter(Boolean);
+  // (the hyphen of an inversion splits too: pourriez-vous, as-tu fait)
+  const W = String(given || "").replace(CXF_APOS, "'").replace(/[.,!?;:«»()…–—"]/g, " ").replace(/'/g, "' ").replace(/(\p{L})-(?=\p{L})/gu, "$1- ").split(/\s+/).filter(w => key(w) && !CXF_INSIDE.has(key(w)));
+  const T = W.map(key), split = a => String(a).replace(CXF_APOS, "'").replace(/'/g, "' ").replace(/-/g, " ").split(/\s+/).map(key).filter(Boolean);
   (item.vf || []).forEach(([inf, t, p]) => {
     const x = vxVerb(inf), f = x && vxForm(x, t, p);
     if (!f) return;
     const tense = (typeof VX_KIND_TENSE !== "undefined" && VX_KIND_TENSE[t]) || t;
     if (typeof VX_TENSE_LABEL !== "undefined" && !VX_TENSE_LABEL[tense]) return;
     const has = a => { let i = 0; return split(a).every(w => { while (i < T.length && T[i] !== w) i++; return i++ < T.length; }); };
+    // (right with another verb — «Vous êtes d'où ?» for venez: neither a hit nor a miss of this one)
+    if (ok && item.also && T.length && !(f.acc || [f.ans]).some(has)) return;
     const right = !!ok || (T.length > 0 && (f.acc || [f.ans]).some(has));
     let wrote = String(given || "");
     if (!right && T.length) {
@@ -462,7 +554,7 @@ function cxfNoteVerbs(item, ok, given = "") {
       T.forEach((w, i) => { if (cxLev(w, want[0]) < cxLev(T[k], want[0])) k = i; });
       // a compound form: from its auxiliary (and the pronoun before it: me suis levé)
       if (want.length > 1 && aux >= 0) k = Math.max(0, aux - Math.max(0, want.length - 2));
-      if (want.length > 1 ? aux >= 0 : cxLev(T[k], want[0]) <= 2) wrote = W.slice(k, k + want.length).join(" ").replace(/' /g, "'");
+      if (want.length > 1 ? aux >= 0 : cxLev(T[k], want[0]) <= 2) wrote = W.slice(k, k + want.length).join(" ").replace(/([-']) /g, "$1").replace(/-$/, "");
     }
     learnNoteVerb(x.F, tense, p, right, wrote, f.ans);
   });
@@ -505,6 +597,14 @@ function cxfElision(T, A) {
 // values. The verb track's VXF_ES is asked too (the words both share).
 const CXF_ES = {
   // the checker
+  "With **est-ce que** or the verb first, the question word opens the question: **Quel âge** as-tu ? It goes last only in the plain one: Tu as **quel âge** ?": "Con **est-ce que** o con el verbo primero, la palabra de pregunta abre la oración: **Quel âge** as-tu ? Al final solo va en la pregunta sencilla: Tu as **quel âge** ?",
+  "**{0}** join into one word: **{1}**.": "**{0}** se juntan: **{1}**.",
+  "**{0}** is feminine: **{1} {0}**.": "**{0}** es femenino: **{1} {0}**.",
+  "**{0}** is masculine: **{1} {0}**.": "**{0}** es masculino: **{1} {0}**.",
+  "Before a vowel: **{0}**.": "Ante vocal: **{0}**.",
+  "It's masculine: à + le → **au**.": "Es masculino: à + le → **au**.",
+  "Before a vowel, not *du*: **de l'**…": "Ante vocal, *du* no va: **de l'**…",
+  "One person, one way: **s'il te plaît** goes with *tu*, **s'il vous plaît** with *vous*.": "No mezcles: **s'il te plaît** va con *tu*; **s'il vous plaît**, con *vous*.",
   "With **{0}**, the verb is **{1}**, not {2}.": "Con **{0}**, el verbo es **{1}**, no {2}.",
   "The verb form here is **{0}**, not {1}.": "Aquí la forma del verbo es **{0}**, no {1}.",
   "No umlaut here: **{0}** (not {1}).": "Aquí no lleva acento: **{0}** (no {1}).",
@@ -779,11 +879,46 @@ function cxfT(s) {
 // (the screen, its texts, mocks: true). Until then the Exam stays out of sight.
 const CXF_EXAM = { name: "DELF B1", mocks: false, screen: false, skills: ["Comprensión oral", "Comprensión escrita", "Producción escrita", "Producción oral"] };
 
+// à + le, de + le and their kin, whatever the lesson: said only when the lesson
+// has nothing better to say, and only when the answer has the joined word there.
+function cxfContract(T, A) {
+  // (the noun after it is the same one: «à le dos» for au dos — never the pronoun of «à le faire»)
+  const joined = (x, y, j) => T.some((t, i) => t === x && T[i + 1] === y && T[i + 2] && A.some((w, k) => w === j && A[k + 1] === T[i + 2]));
+  for (const [x, y, j, show] of [["a", "le", "au", "à + le"], ["a", "les", "aux", "à + les"], ["de", "le", "du", "de + le"], ["de", "les", "des", "de + les"]])
+    if (joined(x, y, j)) return cxfT("**{0}** join into one word: **{1}**.").replace("{0}", show).replace("{1}", j);
+  if (joined("a", "la", "au")) return cxfT("It's masculine: à + le → **au**.");
+  if (T.some((t, i) => t === "du" && T[i + 1] && A.some((w, k) => w === "de" && A[k + 1] === "l'" && A[k + 2] === T[i + 1]))) return cxfT("Before a vowel, not *du*: **de l'**…");
+  return "";
+}
+// The wrong gender of a noun (la musée, mon valise), whatever the lesson: the same
+// noun after the other article. Said only when the decks know the noun, and agree.
+const CXF_FEM_DET = { le: "la", un: "une", ce: "cette", mon: "ma", ton: "ta", son: "sa", quel: "quelle", du: "la", au: "la" };
+const CXF_BOTH = new Set(["medecin", "chef", "professeur", "prof", "auteur", "juge", "maire", "ministre", "guide", "enfant", "eleve", "collegue"]);
+function cxfGenderMiss(T, A, best) {
+  if (typeof cxNounGender !== "function") return "";
+  for (let i = 0; i + 1 < T.length; i++) for (let k = 0; k + 1 < A.length; k++) {
+    if (T[i + 1] !== A[k + 1] || T[i] === A[k]) continue;
+    // (ta adresse, ma amie, ce hôtel: the form a vowel takes)
+    if (/^(mon|ton|son|cet)$/.test(A[k]) && (CXF_FEM_DET[A[k]] === T[i] || A[k] === "cet" && T[i] === "ce")) {
+      const w = cxfWords(best).find(w => cxfToks(w)[0] === A[k + 1]);
+      if (w && /^[aeiouyhàâéèêîôûœ]/i.test(w) && (A[k] === "cet" || cxNounGender(w) !== "le")) return cxfT("Before a vowel: **{0}**.").replace("{0}", `${A[k]} ${w}`);
+    }
+    const g = CXF_FEM_DET[T[i]] === A[k] ? "la" : CXF_FEM_DET[A[k]] === T[i] ? "le" : "";
+    if (!g) continue;
+    const noun = cxfWords(best).find(w => cxfToks(w)[0] === A[k + 1]);
+    // (an adjective before its noun — nouvelle robe — or a job a woman has too: say nothing)
+    const next = cxfWords(best).find(w => A[k + 2] && cxfToks(w)[0] === A[k + 2]);
+    if (!noun || cxNounGender(noun) !== g || CXF_BOTH.has(A[k + 1]) || (next && next.length > 3 && cxNounGender(next))) continue;
+    const art = /^[aeiouyhàâéèêîôûœ]/i.test(noun) ? (g === "la" ? "une" : "un") : g; // (never «la infirmière»)
+    return cxfT(g === "la" ? "**{0}** is feminine: **{1} {0}**." : "**{0}** is masculine: **{1} {0}**.").replace(/\{0\}/g, noun).replace("{1}", art);
+  }
+  return "";
+}
 const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, spokenTu: cxfSpokenTu, payPaie: cxfPayPaie, femSelf: cxfFemSelf, extraAccent: cxfExtraAccent, choice: cxfChoice,
-  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, nearness: cxfNearness, digits: cxfDigits,
-  orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
+  grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, contract: cxfContract, genderMiss: cxfGenderMiss, nearness: cxfNearness, digits: cxfDigits, digitsBest: cxfDigitsBest,
+  polite: cxfPolite, orders: cxfOrders, wrongOrder: cxfWrongOrder, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
   genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem, noteVerbs: cxfNoteVerbs,

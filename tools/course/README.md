@@ -137,6 +137,8 @@ a later session that uploads its chapter.
      a drill has room for gives the least-asked ones in turn, its production last.
    - Tables: keep a sheet's table narrow enough for a phone (360px: two or three short
      columns, phrases not sentences) — t-course checks every table from Session 4 on.
+   - `also` (French): more right answers, only accepted: never shown, recorded or compared with
+     (`a` holds the taught ones).
    - `diag`: detectors that name the rule a wrong answer broke (swap · ending · seq ·
      pos · missing · extra · grow — the right word is the typed one plus an ending,
      `add: "e?s"` for des Auto → des Autos · order — the right words in another order: the
@@ -298,6 +300,10 @@ answer is said when the card opens and on 🔊 Escuchar, its Spanish one tap awa
 can't listen (`cxEarHtml`, course-ui.js); its `q` names the two spellings, its first option
 is the one said. The words a text of ✍️ Escritura asks: `CXF.journalMin` (A1 40 · A2 80 ·
 B1 160), or the prompt's own `min`. Sheet tables wrap on a narrow phone (`gs-table fit`).
+
+In a French 💬 unit (`kind: "scenario"`), polite words around a right line are right:
+`CXF.polite` takes *Bonjour, / Pardon, / … s'il vous plaît / merci / madame* away, and `cxCheck`
+judges the line (Session 10). An answer that must have them writes them itself.
 
 Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes:
 

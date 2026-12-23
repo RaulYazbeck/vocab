@@ -3,6 +3,16 @@
 Follow `plan-fr/CONTENT-RECIPE.md` for the lessons. Read `PLAN.md` §12
 "Session 9" and `tools/course/README.md` "🎓 The Exam and the mocks" first.
 
+**From Session 10:** the voice has no room left in December 2026 (guard 900,000):
+record in a new month, after checking `tools/audio/state/usage.json`. Prompt ids
+in `writing.js` must be new (the validator says so if not); `w.museums`
+is already a DELF monologue. s3.opinion teaches the plan the oral needs.
+
+**From the Session 10 audit:** use `also` for the extra right answers (recipe): it
+keeps the recording small. New verb kinds (subjonctif passé, futur antérieur) must reach the verb log
+with an inversion too (*seras-tu parti ?*): `fr.t-unit` has the cases to copy. The mock takes its answers through the
+same `cxCheck`, so `also` works there; check that its result screen shows the taught line.
+
 ## 1. The bonus lessons (C) — open once everything else is done, spread to the finish date
 
 | id | Must teach | Notes |

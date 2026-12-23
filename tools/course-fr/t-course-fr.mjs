@@ -391,7 +391,9 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
       look(); while (_gs.step < _gs.steps.length && k++ < 12) { gsGo(1); look(); }
       cxClose();
     });
-    ok(!bad.length && n >= Object.keys(CX.sheets).length, `${Object.keys(CX.sheets).length} sheets at 360 px, ${n} tables fit (${[...new Set(bad)].slice(0, 6).join(" · ")})`);
+    // (a 💬 sheet has its conversation where the others have a table)
+    const S = Object.values(CX.sheets), T = S.filter(s => s.table).length, L = S.filter(s => s.lines).length;
+    ok(!bad.length && n >= T && T + L === S.length, `${S.length} sheets at 360 px, ${n} tables fit, ${L} with a conversation (${[...new Set(bad)].slice(0, 6).join(" · ")})`);
   });
   // a writing day in Today, and the checkpoint once Stage 0 is done
   await page.evaluate(() => {

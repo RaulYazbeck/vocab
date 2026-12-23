@@ -913,6 +913,10 @@ globalThis.__today = "2026-12-14";
     [["se lever", "pc", "je"], "Je m'ai levé.", "m'ai levé"], [["avoir", "pr", "je"], "Je suis trente ans.", null],
   ]) { const x = note(vf, given, false); ok(x[3] === false && (wrote === null || x[4] === wrote), `verb log: «${given}» a miss («${x[4]}»)`, J(x)); }
   ok(note(["prendre", "pc", "je"], "", false)[3] === false, "verb log: a blank is a miss");
+  // an inversion (Session 10 audit): another word wrong, the verb right
+  for (const [vf, given] of [[["pouvoir", "co", "vous"], "Pourriez-vous m'aide ?"], [["faire", "pc", "tu"], "Qu'as-tu fait hiver ?"], [["faire", "fu", "tu"], "Que feras-tu en la vacances ?"], [["être", "co", "il"], "Serait-il possible changer de chambre ?"]]) ok(note(vf, given, false)[3] === true, `verb log: «${given}» — the verb is right`, J(note(vf, given, false)));
+  const wrong = note(["pouvoir", "co", "vous"], "Pouvez-vous m'aider ?", false); ok(wrong[3] === false && !/-$|\s/.test(wrong[4].replace("Pouvez-vous m'aider ?", "")), "verb log: an inversion in the wrong tense is a miss", J(wrong));
+  V.__vl.length = 0; V.CXF.noteVerbs({ vf: [["venir", "pr", "vous"]], also: ["Vous êtes d'où ?"] }, true, "Vous êtes d'où ?"); ok(!V.__vl.length, "verb log: right with another verb says nothing about this one");
   // both verb lessons feed it: most of their written sentences name their verb
   for (const id of ["s0.verbs", "s1.pc", "s1.im", "s1.fu", "s1.co", "s2.sj"]) {
     const it = Object.values(V.CX.sets).filter(s => s.sec === id && !s.gen && !["pick", "write", "open"].includes(s.t)).flatMap(s => s.items);
@@ -931,6 +935,16 @@ globalThis.__today = "2026-12-14";
   ok(a.length === 6 && !a.some(isV), "mixed day, no verb lesson done: 6, none of theirs", J(a.map(e => e.set)));
   ok(b.length === 6 && b.filter(isV).length === 2, "mixed day, verb lessons done: still 6, two of theirs", J(b.map(e => e.set)));
   ok(new Set(b.map(e => e.set + "#" + e.i)).size === 6, "mixed day: no question twice");
+  // thirty mixed days with every verb lesson done: each gets its turn, evenly (the passive once waited 215 days)
+  M.CX.sections.filter(s => s.verb && s.built).forEach(s => { M.S.course.sec[s.id] = { st: 3 }; });
+  M.S.course.ds = {};
+  const per = {}, all = M.CX.sections.filter(s => s.verb && M.cxMixSections().includes(s)).map(s => s.id); let two = true;
+  for (let d = 0; d < 30; d++) {
+    const v = run(true).filter(isV), ids = v.map(e => M.CX.sets[e.set].sec); if (new Set(ids).size !== 2) two = false;
+    v.forEach(e => { per[M.CX.sets[e.set].sec] = (per[M.CX.sets[e.set].sec] || 0) + 1; const x = M.S.course.ds[e.set] || (M.S.course.ds[e.set] = [0, 0, 0]); x[1]++; });
+  }
+  const n = all.map(id => per[id] || 0);
+  ok(all.length >= 9 && two && Math.max(...n) - Math.min(...n) <= 1, `mixed days: ${all.length} verb lessons take turns`, J(per));
 }
 // every rule of Stage 1 can be reviewed once it's strong: two build-or-produce sentences at least
 for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (const r of sec.rules) {
@@ -992,6 +1006,81 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   ok(!/raíz/.test(run("f9.50", 1, "Quand je suis arrivé à la maison, j'ai allumé la lumière.").msg || ""), "quand je suis arrivé: not «raíz + -ant»");
   ok(run("f16.6", 6, "Nous irons à la plage à moins qu'il ne pleuve.").ok, "à moins que + futur is right");
 }
+
+// ── Session 10: the 💬 units — polite words around a right line are right, there and only there ──
+{
+  const run = (id, re, t) => { const st = C.CX.sets[id], it = st.items.find(x => re.test(x.q || "")); return C.cxCheck(it, t, C.cxSection(st.sec)); };
+  for (const [id, re, t] of [["f19.9", /cajero/, "Bonjour, il y a un distributeur près d'ici ?"], ["f19.9", /cajero/, "Pardon, madame, il y a un distributeur près d'ici, s'il vous plaît ?"], ["f19.24", /jarra/, "S'il vous plaît, une carafe d'eau."],
+    ["f19.27", /garganta/, "Docteur, j'ai mal à la gorge."], ["f19.22", /sin cebolla/, "Non merci, sans oignons."], ["f19.19", /probar/, "Je peux l'essayer, s'il vous plaît ?"], ["f19.34", /taxi/, "Bonsoir, pourriez-vous m'appeler un taxi, s'il vous plaît ?"], ["f19.9", /Niza/, "Bonjour madame, un aller-retour pour Nice s'il vous plaît, merci."]])
+    ok(run(id, re, t).ok, `polite words: «${t}» is right`, J(run(id, re, t)));
+  // a mistake in the line stays a mistake, with its own message
+  const w = run("f19.24", /jarra/, "Bonjour, une carafe de l'eau, s'il vous plaît.");
+  ok(!w.ok && /artículo/.test(w.msg), "…around a wrong line, the line keeps its message", J(w));
+  // te with vous: one person, one way
+  const mix = run("f19.24", /jarra/, "Une carafe d'eau, s'il te plaît."), mix2 = run("f19.34", /taxi/, "Pourriez-vous m'appeler un taxi, s'il te plaît ?");
+  ok(!mix.ok && /mezcles/.test(mix.msg) && !mix2.ok && /mezcles/.test(mix2.msg), "s'il te plaît with vous: told not to mix", J(mix) + J(mix2));
+  // politeness alone answers nothing
+  for (const t of ["Bonjour.", "Merci.", "S'il vous plaît.", "Bonjour, madame."]) ok(!run("f19.24", /jarra/, t).ok, `«${t}» alone is no answer`);
+  // only in the 💬 units: a grammar lesson asks for its own sentence
+  const it = { q: "x", a: ["Je cherche la gare."], r: [] }, sc = C.CX.sections.find(s => s.kind === "scenario"), gr = C.CX.sections.find(s => s.kind !== "scenario" && s.built);
+  ok(C.cxCheck(it, "Bonjour, je cherche la gare.", sc).ok && !C.cxCheck(it, "Bonjour, je cherche la gare.", gr).ok, "polite words are free in the conversation units, not in a grammar lesson");
+  // every right answer of the seven units stays right with Bonjour before and merci after
+  {
+    let n = 0; const bad = [];
+    for (const s of C.CX.sections.filter(s => s.kind === "scenario")) for (const id of s.sets) for (const x of C.CX.sets[id].items) {
+      if (!/^(answer|translate)$/.test(C.cxItemKind(C.CX.sets[id], x)) || x.o) continue;
+      const a = x.a[0], low = a.replace(/^./, c => c.toLowerCase()); n++;
+      if (!/^(Bonjour|Pardon|Merci|Excusez|Oui|Non|Si|Madame)/.test(a) && !C.cxCheck(x, "Bonjour, " + low, s).ok) bad.push(id + ": Bonjour, " + low);
+      if (!/merci|\?$|^Très bien/i.test(a) && !C.cxCheck(x, a.replace(/ ?([.!?]+)$/, ", merci$1"), s).ok) bad.push(id + ": " + a + " + merci");
+    }
+    ok(n > 180 && !bad.length, `Bonjour / merci around ${n} right answers`, bad.slice(0, 6).join(" | "));
+  }
+  // where they stand: after their lessons, outside the checkpoints
+  const us = C.CX.sections.filter(s => s.kind === "scenario");
+  ok(us.length === 7 && us.every(s => (s.after || []).every(id => C.CX.byId[id] && C.CX.byId[id].built)), "each unit waits only for lessons that exist");
+  // the app's own words are in Spanish
+  ok(/conversación/i.test(C.cxT ? C.cxT("the conversation") : "conversación"), "«la conversación» in Spanish");
+}
+
+// ── a question's other forms (Session 10 audit) ──
+// The question word last is the plain question only: «est-ce que tu as quel âge ?»,
+// «as-tu quel âge ?» were right for ten sessions. And several sentences: only the
+// question turns («Est-ce que je ne peux pas. C'est possible ?» was offered as right).
+{
+  let n = 0; const bad = [], joined = [];
+  for (const [id, st] of Object.entries(C.CX.sets)) for (const it of st.items || []) {
+    if (it.k === "order" || st.k === "order") continue;
+    for (const a of [...(it.a || []), ...(it.also || []), ...(it.model || []), ...(it.fixed ? [] : (it.a || []).flatMap(x => C.CXF.orders(x)))]) { n++; if (C.CXF.wrongOrder(a)) bad.push(id + ": " + a); }
+    if (st.t !== "order") for (const a of it.a || []) { const pre = /^(.*[.!?…]\s+)(?=\p{L})/u.exec(a); if (pre) for (const o of C.CXF.orders(a)) if (!o.startsWith(pre[1])) joined.push(id + ": " + a + " ⇒ " + o); }
+  }
+  ok(n > 10000 && !bad.length, `${n} right answers: none is told its question word is out of place`, bad.slice(0, 3).join(" · "));
+  ok(!joined.length, "a question after another sentence turns alone", joined.slice(0, 3).join(" · "));
+  for (const w of ["Est-ce que tu as quel âge ?", "As-tu quel âge ?", "Est-ce que vous faites quoi ?", "Est-ce que le train part de quel quai ?", "Pars-tu quand ?"]) ok(C.CXF.wrongOrder(w), `«${w}» is no question`);
+  for (const w of ["Est-ce que tu sais quelle heure il est ?", "Pouvez-vous me dire où est la gare ?", "Où est-ce que tu vas ?", "Est-ce que tu viens quand tu veux ?", "As-tu vu comment il conduit ?", "Est-ce que tu connais quelqu'un qui parle espagnol ?", "Tu as quel âge ?"]) ok(!C.CXF.wrongOrder(w), `«${w}» is one`);
+  let tried = 0, passed = [];
+  for (const [id, st] of Object.entries(C.CX.sets)) for (const it of st.items || []) for (const a of it.a || []) {
+    const m = /^(Tu|Vous) (?!vous |te |en |y )([a-zéèê]+) (?!.*\b(dire|savez|sais)\b)(.*\b(quoi|combien|comment|quand|où|quel \S+|quelle \S+|quels \S+|quelles \S+)) \?$/.exec(a);
+    if (!m) continue;
+    for (const w of [`Est-ce que ${m[1].toLowerCase()} ${m[2]} ${m[4]} ?`, `${m[2][0].toUpperCase() + m[2].slice(1)}-${m[1].toLowerCase()} ${m[4]} ?`]) { tried++; const r = C.cxCheck(it, w, C.cxSection(st.sec)); if (r.ok) passed.push(id + ": " + w); }
+  }
+  ok(tried > 60 && !passed.length, `${tried} questions with est-ce que or inversion and the word last: all refused`, passed.slice(0, 3).join(" · "));
+}
+
+// ── `also`: lines only accepted ──
+{
+  let n = 0;
+  for (const [id, st] of Object.entries(C.CX.sets)) for (const it of st.items || []) for (const a of it.also || []) {
+    n++;
+    const sec = C.cxSection(st.sec), r = C.cxCheck(it, a, sec);
+    if (!r.ok || !(it.a || []).includes(r.right) && !r.soft.length) ok(false, `${id}: «${a}» is right and answers with a taught line`, J(r));
+    if (C.cxCheck({ ...it, also: null }, a, sec).ok) ok(false, `${id}: «${a}» needs no \`also\`: the checker takes it by itself`);
+    if (/\d/.test(a) && !/\d/.test(it.a.join("") + it.q) || /[^\s] ?[?!]$/.test(a) && !/ [?!]$/.test(a) || /\s{2}/.test(a)) ok(false, `${id}: «${a}» is written as French is`);
+    if (C.cxSayAll(it, st).includes(a)) ok(false, `${id}: «${a}» is never asked to be recorded`);
+  }
+  ok(n > 300, `${n} lines only accepted, each needed`);
+}
+// ── à + le, de + le: said whatever the lesson ──
+ok(/au/.test(C.CXF.contract(["mal", "a", "le", "dos"], ["mal", "au", "dos"])) && C.CXF.contract(["pense", "a", "le", "faire"], ["pense", "au", "travail"]) === "", "à + le is named before the same noun, never for the pronoun");
 
 // ── answers tried by hand (natural.txt): + right, - wrong ──
 for (const L of fs.readFileSync(new URL("./natural.txt", import.meta.url), "utf8").split("\n")) {

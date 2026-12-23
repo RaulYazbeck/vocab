@@ -168,13 +168,21 @@ for (const id of NEW) {
 
 // ── a mistake typed in each lesson reaches every log ──
 // (the right sentence: the accepted answer nearest to what I wrote)
-const logs = await page.evaluate(NEW => {
+const BY_HAND = {}; // a wrong answer of natural.txt for the lessons without a «Corrige el error» set
+for (const L of fs.readFileSync(new URL("./natural.txt", import.meta.url), "utf8").split("\n")) if (/^- \|/.test(L)) { const [, sid, q, g] = L.split(" | "); (BY_HAND[sid] = BY_HAND[sid] || []).push([q, g]); }
+const logs = await page.evaluate(([NEW, BY_HAND]) => {
   const typed = [];
   NEW.forEach(id => {
     const sec = cxSection(id);
     // (a sentence the validator knows: the «Corrige el error» prompt itself is wrong)
     const set = sec.sets.map(cxSet).find(s => s.fix);
-    if (!set) return;
+    if (!set) {
+      const st = sec.sets.map(cxSet).find(s => BY_HAND[s.id]); if (!st) return;
+      const [q, given] = BY_HAND[st.id][0], i = st.items.findIndex(x => (x.q || (x.w || []).join(" ")) === q), item = st.items[i], res = cxCheck(item, given, sec);
+      const o = cxRecordAnswer({ set: st.id, i, item }, false, res, { typed: true, given, where: "drill" });
+      typed.push({ id, given, right: res.right || item.a[0], rule: o.rule, ok: res.ok });
+      return;
+    }
     const i = 0, item = set.items[i], given = item.q.replace(/ \([^)]*\)$/, "");
     const res = cxCheck(item, given, sec);
     const o = cxRecordAnswer({ set: set.id, i, item }, false, res, { typed: true, given, where: "drill" });
@@ -183,8 +191,8 @@ const logs = await page.evaluate(NEW => {
   const learn = buildLearningReport(), usage = buildUsageReport(), json = cxLearnJson();
   return { typed, learn, usage, json: JSON.stringify(json).length, course: cxReportLines(), verb: JSON.stringify(S.learn || S.verb || {}).length,
     titles: NEW.map(id => cxSection(id)).filter(s => s.sheets.length).map(s => s.title), size: JSON.stringify(S).length };
-}, NEW);
-ok(logs.typed.length > 0 && logs.typed.every(t => !t.ok), `${logs.typed.length} typical mistakes typed, all refused`);
+}, [NEW, BY_HAND]);
+ok(logs.typed.length === NEW.filter(id => !/recap/.test(id)).length && logs.typed.every(t => !t.ok), `${logs.typed.length} typical mistakes typed, all refused`);
 ok(logs.typed.filter(t => t.rule).every(t => logs.learn.includes(t.given)), "the learning log quotes what I wrote in each lesson", logs.typed.filter(t => t.rule && !logs.learn.includes(t.given)).map(t => t.given).join(" | "));
 ok(logs.typed.filter(t => t.rule).every(t => logs.learn.includes(t.right)), "… and the right sentence next to it");
 ok(logs.titles.every(t => logs.learn.includes(t)), "the learning log lists the new lessons as done", logs.titles.filter(t => !logs.learn.includes(t)).join(" | "));
