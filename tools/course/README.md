@@ -69,6 +69,11 @@ days or more to go. The first attempt is kept in `S.course.mock` (synced: the ea
 later ones are practice. The monthly mocks of before (`YYYY-MM`) are filed under the half they were
 taken in (`cxMockData`, at every read — a sync from a device not updated yet too).
 
+In French (Session 11) the same screen is 🎓 Examen: the DELF B1 (`CXF_EXAM`), every string through
+`cxT`. Its mock also has a **text** (`cxMockText…`, course-de.js; `renderMockText`, course-ui.js): one
+writing prompt at my level, kept as a journal entry with `m` (the mock) and `k` (the checklist's ticks),
+never part of the result.
+
 German app only (`de/index.html` loads them; the French app never does).
 
 ## What a build session builds and uploads
@@ -301,6 +306,8 @@ can't listen (`cxEarHtml`, course-ui.js); its `q` names the two spellings, its f
 is the one said. The words a text of ✍️ Escritura asks: `CXF.journalMin` (A1 40 · A2 80 ·
 B1 160), or the prompt's own `min`. Sheet tables wrap on a narrow phone (`gs-table fit`).
 
+French verb codes besides the usual ones (Session 11): `fa` futur antérieur, `sp` subjonctif passé.
+
 In a French 💬 unit (`kind: "scenario"`), polite words around a right line are right:
 `CXF.polite` takes *Bonjour, / Pardon, / … s'il vous plaît / merci / madame* away, and `cxCheck`
 judges the line (Session 10). An answer that must have them writes them itself.
@@ -314,7 +321,7 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
                                       # negation and pronoun placement, spoken ne, the planner's first day
     node t-course.mjs --lang fr       # tools/course-fr/t-course-fr.mjs: the French profile intact, the pilot in
                                       # Today (a miss names its rule in Spanish), 📖 Curso, 📚 Por tema,
-                                      # no exam row, phone + desktop, saved under gv5_fr and in a backup
+                                      # 🎓 Examen and a whole mock with its text, phone + desktop, saved under gv5_fr and in a backup
     node ../course-fr/t-edge-fr.mjs   # the keyboard, «Casi», ✕ and resume, HTML typed in, a damaged state,
                                       # Grandma / Speak, another device, the day rolling over, a peek,
                                       # a day of Regular sessions only (the lesson comes whole, the same day)

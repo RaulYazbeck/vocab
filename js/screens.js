@@ -711,7 +711,7 @@ function settingsMenuHtml() {
       ${menuRowHtml("🗺️", "Journey", `${scan.known.toLocaleString()} / ${scan.total.toLocaleString()} known`, "menuGo('journey')")}
       ${typeof cxOn === "function" && cxOn() ? menuRowHtml("📖", cxT("Course"), (() => { const d = cxDueRules(), n = d.fix.length + d.due.length; return n ? `${cxT("Grammar")} · <span class="accent">${cxT(n > 1 ? "{0} rules due" : "{0} rule due", n)}</span>` : `${cxT("Grammar")} · ${cxT("{0} / {1} lessons", CX.sections.filter(s => cxSecStatus(s).k === "done").length, CX.sections.length)}`; })(), "menuGo('course')")
         : typeof vxAvailable === "function" && vxAvailable() ? menuRowHtml("📐", "Grammar", vxOn() ? `${VX_UNITS.filter(u => vxUnitOpen(u.id)).length} / ${VX_UNITS.length} tenses` : "", "menuGo('grammar')") : ""}
-      ${typeof cxOn === "function" && cxOn() && typeof cxExamMenuSub === "function" && cxExamShown() ? menuRowHtml("🎓", "Exam", cxExamMenuSub(), "menuGo('exam')") : ""}
+      ${typeof cxOn === "function" && cxOn() && typeof cxExamMenuSub === "function" && cxExamShown() ? menuRowHtml("🎓", cxT("Exam"), cxExamMenuSub(), "menuGo('exam')") : ""}
       ${menuRowHtml("⚔️", "Bosses", `${beaten} / ${decks} beaten`, "menuGo('bosses')")}
       ${menuRowHtml("🎨", "Collection", chests ? `<span class="accent">🎁 ${chests} to open</span>` : "", "menuGo('collection')")}
       ${menuRowHtml("📊", "Stats", "", "menuGo('stats')")}

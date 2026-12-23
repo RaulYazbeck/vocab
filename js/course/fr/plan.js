@@ -118,12 +118,12 @@ cxDefine({
     { id: "s2.recap", ses: 9, stage: 2, level: "B1", prio: "M", kind: "recap", title: "Prueba: oraciones largas" },
 
     // ── Stage 4 — ✦ Después del B1 · bonus ──
-    { id: "s4.ps", ses: 11, stage: 4, level: "B2", prio: "C", n: 1, after: ["s2.recap"], title: "Passé simple: reconocerlo al leer", book: [["t9", "Passé simple"]] },
-    { id: "s4.sjp", ses: 11, stage: 4, level: "B2", prio: "C", n: 1, after: ["s2.recap", "s2.sjuse"], title: "Subjonctif passé", book: [["t15", "Subjonctif passé"]] },
-    { id: "s4.fa", ses: 11, stage: 4, level: "B2", prio: "C", n: 1, after: ["s2.recap", "s2.quand"], title: "Futur antérieur", book: [["t9", "Futur antérieur"]] },
-    { id: "s4.ppacc", ses: 11, stage: 4, level: "B2", prio: "C", n: 1, after: ["s2.recap", "s2.rel"], title: "Concordancia del participio con avoir", book: [["t9", "El participio con avoir"]] },
-    { id: "s4.nom", ses: 11, stage: 4, level: "C1", prio: "C", n: 1, after: ["s2.recap"], title: "Nominalización y registro escrito", book: [["t20", "Nominalización y registro escrito"]] },
-    { id: "s4.pvx", ses: 11, stage: 4, level: "B2", prio: "C", n: 1, after: ["s2.recap", "s2.pv"], title: "Pasiva avanzada: se voir, se laisser, être à", book: [["t18", "Pasiva avanzada"]] },
-    { id: "s4.ne", ses: 11, stage: 4, level: "C1", prio: "C", n: 1, after: ["s2.recap", "s2.sjuse"], title: "ne expletivo y ne sin pas", book: [["t5", "Ne expletivo y ne sin pas"]] },
+    { id: "s4.ps", ses: 11, stage: 4, level: "B2", prio: "C", after: ["s2.recap"], title: "Passé simple: reconocerlo al leer", book: [["t9", "Passé simple"]] },
+    { id: "s4.sjp", ses: 11, stage: 4, level: "B2", prio: "C", after: ["s2.recap", "s2.sjuse"], title: "Subjonctif passé", book: [["t15", "Subjonctif passé"]] },
+    { id: "s4.fa", ses: 11, stage: 4, level: "B2", prio: "C", after: ["s2.recap", "s2.quand"], title: "Futur antérieur", book: [["t9", "Futur antérieur"]] },
+    { id: "s4.ppacc", ses: 11, stage: 4, level: "B2", prio: "C", after: ["s2.recap", "s2.rel"], title: "Concordancia del participio con avoir", book: [["t9", "El participio con avoir"]] },
+    { id: "s4.nom", ses: 11, stage: 4, level: "C1", prio: "C", after: ["s2.recap"], title: "Nominalización y registro escrito", book: [["t20", "Nominalización y registro escrito"]] },
+    { id: "s4.pvx", ses: 11, stage: 4, level: "B2", prio: "C", after: ["s2.recap", "s2.pv"], title: "Pasiva avanzada: se voir, se laisser, être à", book: [["t18", "Pasiva avanzada"]] },
+    { id: "s4.ne", ses: 11, stage: 4, level: "C1", prio: "C", after: ["s2.recap", "s2.sjuse"], title: "ne expletivo y ne sin pas", book: [["t5", "Ne expletivo y ne sin pas"]] },
   ],
 });

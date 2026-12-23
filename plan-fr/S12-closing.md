@@ -108,3 +108,11 @@ pushed and a last test checklist for the phone.
   the earlier ones to 7 (2 rules: `prn.pl`, `dmo.de`).
 - The repository's history was 1.6 GB on 22 Dec 2026, nearly all voice files.
   Look at it again here (`du -sh .git`), with the learner, before it is a problem.
+
+## From Session 11 (23 Dec 2026)
+
+- The bonus lessons' voice: 737 clips (29,062 characters), to record in January before the voice audit;
+  `audio.tests` stays red until then.
+- `vt.t-slots-tense` (German) fails now and then: *heißen*, Konjunktiv II, *du* with *hießt*. Look at it.
+- German: with only the bonus lesson s4.ext left, `cxLevel()` says A1, so the writing prompts
+  would be A1 ones. Mended in French only; ask the learner before touching German.

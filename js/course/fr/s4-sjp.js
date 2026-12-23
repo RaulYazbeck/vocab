@@ -1,0 +1,165 @@
+// ── COURSE PACK (FRANÇAIS) · After B1 (bonus) · Subjonctif passé ──
+// *Que hayas venido* → que tu sois venu: the same idea and the same place as in
+// Spanish. What's new: haber is avoir or être (sois venu), the same person
+// takes the infinitif passé (content d'avoir réussi, as *me alegra haber…*),
+// and two places where Spanish misleads: *espero que hayas dormido* is the
+// indicative (j'espère que tu as dormi). The inventory's 15.12–15.15.
+cxPack({
+  id: "fr-s4-sjp",
+  sections: {
+    "s4.sjp": {
+      rules: {
+        "sjp.form": "aie, aies, ait… o sois, sois, soit… + participio",
+        "sjp.when": "Ya pasó: que tu sois venu · Ahora o después: que tu viennes",
+        "sjp.trig": "Después de content que, dommage que, bien que… (no j'espère que)",
+        "sjp.inf": "La misma persona: content d'avoir réussi",
+      },
+      sheets: [
+        { id: "cxf.sjp1", title: "Je suis content que tu sois venu", qn: 3,
+          struct: [["Je suis content", "who"], ["que", "mid"], ["tu", "who"], ["sois", "aux"], ["venu", "verb"]],
+          why: "*Me alegra que **hayas venido*** → que tu **sois venu**. Es el passé composé con el auxiliar en subjonctif: *haya* será **aie** o **sois**, según el verbo.",
+          rid: ["sjp.form", "sjp.when", "sjp.trig", "sjp.inf"],
+          rules: [
+            "**avoir** o **être** en subjonctif + participio: que j'**aie fini**, que tu **aies vu**, qu'il **ait dit** · que tu **sois venu**, qu'elle **soit partie**, qu'ils **se soient perdus**. Con *être*, concordancia.",
+            "Si **ya pasó**, subjonctif passé: Je suis content que tu **sois venu** (ayer). Si es ahora o después, el normal: Je suis content que tu **viennes** (mañana).",
+            "Lo piden los mismos de siempre: **je suis content que, c'est dommage que, j'ai peur que, je ne crois pas que, bien que**. Pero **j'espère que** lleva indicativo: J'espère que tu **as** bien dormi.",
+            "¿La misma persona hace las dos cosas? Sin *que*: **de** + **avoir / être** + participio. Je suis content d'**avoir réussi** · Je suis désolé d'**être arrivé** en retard.",
+          ],
+          table: { head: ["Español", "Francés"], rows: [
+            ["que yo **haya** visto", "que j'**aie** vu"],
+            ["que **hayas** venido", "que tu **sois** venu"],
+            ["que **haya** dicho", "qu'il **ait** dit"],
+            ["que **hayamos** ganado", "que nous **ayons** gagné"],
+            ["que se **hayan** ido", "qu'ils **soient** partis"],
+            ["me alegra **haber** venido", "je suis content d'**être** venu"],
+          ] },
+          ex: [
+            ["C'est dommage que vous **ayez raté** le début.", "Lástima que se hayan perdido el principio."],
+            ["Bien qu'il **ait plu**, la fête était belle.", "Aunque llovió, la fiesta estuvo bonita."],
+            ["Je ne crois pas qu'elle **soit** déjà **partie**.", "No creo que ya se haya ido."],
+          ],
+          trap: "*Espero que **hayas** dormido bien* → ~~j'espère que tu aies bien dormi~~ → j'espère que tu **as** bien dormi. Y *haya* no siempre es *ait*: *que se haya ido* → ~~qu'il ait parti~~ → qu'il **soit** parti.",
+          quiz: [
+            { at: "r1", k: "pick", q: "Je suis triste qu'elle ___ partie.", o: ["soit", "ait", "est"], a: 0, why: "*partir* va con être: **soit partie**." },
+            { at: "r1", k: "type", cx: true, q: "C'est bien que tu ___ fini. (avoir)", a: ["aies"], r: ["sjp.form"], why: "que tu **aies** fini." },
+            { at: "r2", k: "pick", q: "Me alegra que vinieras ayer.", o: ["Je suis content que tu sois venu hier.", "Je suis content que tu viennes hier.", "Je suis content que tu es venu hier."], a: 0, why: "Ya pasó: subjonctif **passé**." },
+            { at: "r2", k: "pick", q: "Je veux que tu ___ demain.", o: ["viennes", "sois venu", "es venu"], a: 0, why: "Mañana todavía no pasa: subjonctif normal." },
+            { at: "r3", k: "pick", q: "Bien qu'il ___ beaucoup travaillé, il a perdu.", o: ["ait", "a", "soit"], a: 0, why: "**bien que** + subjonctif: qu'il **ait** travaillé." },
+            { at: "r4", k: "pick", q: "Me alegra haber aprobado.", o: ["Je suis content d'avoir réussi.", "Je suis content que j'aie réussi.", "Je suis content de réussi."], a: 0, why: "La misma persona: **d'avoir réussi**." },
+            { at: "table", k: "type", cx: true, q: "que hayamos ganado → que nous ___ gagné", a: ["ayons"], r: ["sjp.form"], why: "nous **ayons**." },
+            { at: "trap", k: "pick", q: "Espero que hayas dormido bien.", o: ["J'espère que tu as bien dormi.", "J'espère que tu aies bien dormi.", "J'espère que tu sois bien dormi."], a: 0, why: "**espérer que** + indicativo." },
+          ] },
+      ],
+      diag: [
+        { t: "swap", from: "^(venu|parti|arrive|marie|assis|mort|alle|sorti|ne|entre|rentre|leve|perdu|reste|couche|trompe|repose|endormi)(e|s|es)$", to: "^(venu|parti|arrive|marie|assis|mort|alle|sorti|ne|entre|rentre|leve|perdu|reste|couche|trompe|repose|endormi)(e|s|es)$", rule: "sjp.form", msg: "Con **être**, el participio concuerda con quien lo hace: **{right}**.", hard: true },
+        { t: "swap", from: "^(viennes?|parte|partes|dises?|trouve|trouves|reussisses|perdent|perdiez|ratent|ratiez|mente|vendent|pleuve|reponde)$", to: "^(aie|aies|ait|ayons|ayez|aient|sois|soit|soyons|soyez|soient)$", rule: "sjp.when", msg: "Eso ya pasó (*que hayas…*): **{right}** + participio. El subjonctif simple es para ahora o después.", hard: true },
+        { t: "seq", seq: ["desole", "pour"], rule: "sjp.inf", msg: "También se dice así. Aquí practicas **désolé d'être** + participio.", hard: true },
+        { t: "swap", from: "^arriver$", to: "^etre$", rule: "sjp.inf", msg: "Se oye mucho y se entiende. Pero ya pasó (*haber llegado*): **d'être arrivé**.", hard: true },
+        { t: "swap", from: "^(aie|aies|ait|ayons|ayez|aient)$", to: "^(sois|soit|soyons|soyez|soient)$", rule: "sjp.form", msg: "Este verbo va con **être**: **{right}** + participio, y el participio concuerda.", hard: true },
+        { t: "swap", from: "^(sois|soit|soyons|soyez|soient)$", to: "^(aie|aies|ait|ayons|ayez|aient)$", rule: "sjp.form", msg: "Este verbo va con **avoir**: **{right}** + participio.", hard: true },
+        { t: "swap", from: "^(aie|aies|ait|ayons|ayez|aient|sois|soit|soyons|soyez|soient)$", to: "^(ai|as|a|avons|avez|ont|suis|es|est|sommes|etes|sont)$", rule: "sjp.trig", msg: "Aquí va el indicativo, no el subjonctif: **{right}** + participio.", hard: true },
+        { t: "swap", from: "^(ai|as|a|avons|avez|ont|suis|es|est|sommes|etes|sont|avais|avait|avaient|etais|etait|etaient)$", to: "^(aie|aies|ait|ayons|ayez|aient|sois|soit|soyons|soyez|soient)$", rule: "sjp.trig", msg: "Aquí el auxiliar va en subjonctif: **{right}** + participio.", hard: true },
+        { t: "swap", from: "^(aie|aies|ait|ayons|ayez|aient|sois|soit|soyons|soyez|soient)$", to: "^(aie|aies|ait|ayons|ayez|aient|sois|soit|soyons|soyez|soient)$", rule: "sjp.form", msg: "El auxiliar concuerda con la persona: **{right}**.", hard: true },
+        { t: "swap", from: "^(avoir|etre)$", to: "^(avoir|etre)$", rule: "sjp.inf", msg: "El mismo auxiliar que en passé composé: aquí, **{right}** + participio.", hard: true },
+        { t: "swap", from: "^(que|qu')$", to: "^(de|d')$", rule: "sjp.inf", msg: "La misma persona hace las dos cosas: sin *que*, con **d'avoir** o **d'être** + participio.", hard: true },
+        { t: "swap", from: "^(de|d')$", to: "^(que|qu')$", rule: "sjp.inf", msg: "Son dos personas distintas: **que** + subjonctif, no *de* + infinitivo.", hard: true },
+        { t: "missing", tok: "^(que|qu')$", rule: "", msg: "Falta **que** (**qu'** ante vocal) entre las dos ideas." },
+        { t: "grow", add: "^(e|s|es)$", tok: "^(venu|parti|rentre|arrive|marie|mort|perdu|sorti|reste)(e|s|es)$", rule: "sjp.form", msg: "Con **être**, el participio concuerda: **{right}**.", hard: true },
+      ],
+      drills: [
+        { id: "fx.sjp.1", t: "pick", title: "¿Qué va en el hueco?", how: "Elige la única forma posible.", items: [
+          { q: "Je suis ravi que tu ___ revenu.", o: ["sois", "es", "aies"], a: ["sois"], r: ["sjp.form", "sjp.trig"] },
+          { q: "C'est dommage qu'ils ___ perdu le match.", o: ["aient", "soient", "ont"], a: ["aient"], r: ["sjp.form", "sjp.trig"] },
+          { q: "Bien qu'elle ___ beaucoup travaillé, elle a raté son examen.", o: ["ait", "soit", "a"], a: ["ait"], r: ["sjp.trig"] },
+          { q: "J'espère que tu ___ bien dormi.", o: ["as", "aies", "sois"], a: ["as"], r: ["sjp.trig"] },
+          { q: "Je suis triste que mon chat ___ mort.", o: ["soit", "ait", "est"], a: ["soit"], r: ["sjp.form"] },
+          { q: "Je suis surpris que tu ___ hier soir.", o: ["sois sorti", "sortes", "sortiras"], a: ["sois sorti"], r: ["sjp.when"] },
+          { q: "Je suis désolé ___ en retard hier.", o: ["d'être arrivé", "que je sois arrivé", "d'avoir arrivé"], a: ["d'être arrivé"], r: ["sjp.inf"] },
+          { q: "Il faut que vous ___ à l'heure demain.", o: ["soyez", "ayez été", "êtes"], a: ["soyez"], r: ["sjp.when"] },
+          { q: "Je ne crois pas qu'il ___ la vérité hier.", o: ["ait dit", "dise", "soit dit"], a: ["ait dit"], r: ["sjp.when", "sjp.form"] },
+        ] },
+        // ── 15.12 ──
+        { id: "f15.12", ex: "15.12", t: "type", title: "aie o sois + participio", how: "Pon el verbo del paréntesis en **subjonctif passé**.", items: [
+          { q: "Je suis heureuse que vous ___ une maison. (trouver)", a: ["ayez trouvé"], r: ["sjp.form", "sjp.trig"], vf: [["trouver", "sp", "vous"]] },
+          { q: "C'est bien que tu ___ à ta mère. (téléphoner)", a: ["aies téléphoné"], r: ["sjp.form"], vf: [["téléphoner", "sp", "tu"]] },
+          { q: "Elle est déçue que son fils ___ sans elle. (partir)", a: ["soit parti"], r: ["sjp.form", "sjp.trig"], vf: [["partir", "sp", "il"]] },
+          { q: "Bien que nous ___ tôt, il n'y avait plus de places. (arriver)", a: ["soyons arrivés"], r: ["sjp.trig", "sjp.form"], vf: [["arriver", "sp", "nous"]] },
+          { q: "J'ai peur qu'ils ___ l'adresse. (oublier)", a: ["aient oublié"], r: ["sjp.form", "sjp.trig"], vf: [["oublier", "sp", "ils"]] },
+          { q: "C'est dommage que Léa ___ son vol. (rater)", a: ["ait raté"], r: ["sjp.form"], vf: [["rater", "sp", "il"]] },
+          { q: "Je ne pense pas que Paul ___ mon message. (lire)", a: ["ait lu"], r: ["sjp.trig"], vf: [["lire", "sp", "il"]] },
+          { q: "Il est possible que les filles ___ en taxi. (rentrer)", a: ["soient rentrées"], r: ["sjp.form", "sjp.trig"] },
+          { q: "Je suis fière que tu ___ ce travail. (finir)", a: ["aies fini"], r: ["sjp.form"], vf: [["finir", "sp", "tu"]] },
+          { q: "Je regrette que ma sœur ___ si vite. (se marier)", a: ["se soit mariée"], r: ["sjp.form", "sjp.trig"], vf: [["se marier", "sp", "elle"]] },
+        ] },
+        // ── 15.13 ──
+        { id: "f15.13", ex: "15.13", t: "transform", title: "Une las dos ideas", how: "Empieza con lo del paréntesis. Lo otro ya pasó: subjonctif passé.", place: false, d: ["est", "a", "ont"], items: [
+          { q: "Tu as réussi ton examen. (je suis content que)", a: ["Je suis content que tu aies réussi ton examen."], r: ["sjp.form", "sjp.trig"], vf: [["réussir", "sp", "tu"]] },
+          { q: "Ils ont vendu leur maison. (c'est dommage que)", a: ["C'est dommage qu'ils aient vendu leur maison."], r: ["sjp.form", "sjp.trig"], vf: [["vendre", "sp", "ils"]] },
+          { q: "Elle est partie sans dire au revoir. (je suis triste que)", a: ["Je suis triste qu'elle soit partie sans dire au revoir."], r: ["sjp.form"], vf: [["partir", "sp", "elle"]] },
+          { q: "Il a menti. (je ne crois pas que)", a: ["Je ne crois pas qu'il ait menti."], r: ["sjp.trig", "sjp.when"], vf: [["mentir", "sp", "il"]] },
+          { q: "Vous avez attendu une heure. (je suis désolé que)", a: ["Je suis désolé que vous ayez attendu une heure."], r: ["sjp.form", "sjp.when"], vf: [["attendre", "sp", "vous"]] },
+          { q: "Le train est déjà parti. (j'ai peur que)", a: ["J'ai peur que le train soit déjà parti."], also: ["J'ai peur que le train ne soit déjà parti."], r: ["sjp.form", "sjp.when"], vf: [["partir", "sp", "il"]] },
+          { q: "Nous avons perdu. (elle est déçue que)", a: ["Elle est déçue que nous ayons perdu."], also: ["Elle est déçue qu'on ait perdu."], r: ["sjp.form"], vf: [["perdre", "sp", "nous"]] },
+          { q: "Tu ne m'as pas appelé. (je suis surpris que)", a: ["Je suis surpris que tu ne m'aies pas appelé."], also: ["Je suis surprise que tu ne m'aies pas appelée."], r: ["sjp.trig"], vf: [["appeler", "sp", "tu"]] },
+          { q: "Quelqu'un a pris mon parapluie. (il est possible que)", a: ["Il est possible que quelqu'un ait pris mon parapluie."], r: ["sjp.trig", "sjp.when"], vf: [["prendre", "sp", "il"]] },
+          { q: "Il s'est levé tôt. Il est arrivé en retard. (bien que)", a: ["Bien qu'il se soit levé tôt, il est arrivé en retard.", "Il est arrivé en retard bien qu'il se soit levé tôt."], r: ["sjp.trig", "sjp.form"], vf: [["se lever", "sp", "il"]] },
+        ] },
+        { id: "fx.sjp.2", t: "transform", title: "¿Otra persona o la misma?", how: "Une con lo del paréntesis. Otra persona: **que** + subjonctif passé. La misma: **d'avoir** o **d'être** + participio.", place: false, d: ["de", "que", "a"], items: [
+          { q: "J'ai réussi. (je suis content)", a: ["Je suis content d'avoir réussi."], r: ["sjp.inf"] },
+          { q: "Tu as réussi. (je suis content)", a: ["Je suis content que tu aies réussi."], r: ["sjp.inf", "sjp.form"], vf: [["réussir", "sp", "tu"]] },
+          { q: "J'ai oublié ton anniversaire. (je suis désolé)", a: ["Je suis désolé d'avoir oublié ton anniversaire."], r: ["sjp.inf"] },
+          { q: "Ses parents sont venus. (elle est heureuse)", a: ["Elle est heureuse que ses parents soient venus."], r: ["sjp.form", "sjp.inf"], vf: [["venir", "sp", "ils"]] },
+          { q: "Je suis allée voir ce film. (je suis contente)", a: ["Je suis contente d'être allée voir ce film."], r: ["sjp.inf"] },
+          { q: "J'ai perdu mes clés. (j'ai peur)", a: ["J'ai peur d'avoir perdu mes clés."], r: ["sjp.inf"] },
+          { q: "Nous avons gagné. (nous sommes fiers)", a: ["Nous sommes fiers d'avoir gagné."], r: ["sjp.inf"] },
+          { q: "Nos enfants ont gagné. (nous sommes fiers)", a: ["Nous sommes fiers que nos enfants aient gagné."], r: ["sjp.inf", "sjp.form"], vf: [["gagner", "sp", "ils"]] },
+        ] },
+        { id: "fx.sjp.3", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: el modo, el auxiliar o la persona no van así.", place: false, fix: true, items: [
+          { q: "Je suis content que tu es venu.", a: ["Je suis content que tu sois venu."], r: ["sjp.trig"], vf: [["venir", "sp", "tu"]] },
+          { q: "J'ai peur qu'il ait parti.", a: ["J'ai peur qu'il soit parti."], also: ["J'ai peur qu'il ne soit parti."], r: ["sjp.form"], vf: [["partir", "sp", "il"]] },
+          { q: "J'espère que vous ayez bien mangé.", a: ["J'espère que vous avez bien mangé."], r: ["sjp.trig"], vf: [["manger", "pc", "vous"]] },
+          { q: "Bien qu'il a neigé, nous sommes sortis.", a: ["Bien qu'il ait neigé, nous sommes sortis."], r: ["sjp.trig"] },
+          { q: "Je suis désolé que je sois arrivé en retard.", a: ["Je suis désolé d'être arrivé en retard."], r: ["sjp.inf"] },
+          { q: "C'est dommage que vous avez raté le concert.", a: ["C'est dommage que vous ayez raté le concert."], r: ["sjp.trig"], vf: [["rater", "sp", "vous"]] },
+          { q: "Je suis triste que tu partes hier.", a: ["Je suis triste que tu sois parti hier."], r: ["sjp.when"], vf: [["partir", "sp", "tu"]] },
+          { q: "Je suis ravi qu'ils soient aimé le film.", a: ["Je suis ravi qu'ils aient aimé le film."], r: ["sjp.form"], vf: [["aimer", "sp", "ils"]] },
+        ] },
+        { id: "fx.sjp.4", t: "answer", end: true, title: "¿Y tú qué sientes?", how: "Contesta con una oración completa y lo del paréntesis.", items: [
+          { q: "Il a plu pendant votre mariage ? (oui, c'est dommage que)", a: ["Oui, c'est dommage qu'il ait plu.", "Oui, c'est dommage qu'il ait plu pendant notre mariage."], also: ["Oui, c'est dommage qu'il ait plu ce jour-là."], r: ["sjp.trig", "sjp.when"], vf: [["pleuvoir", "sp", "il"]] },
+          { q: "Tu sais que Paul a trouvé du travail ? (je suis content que)", a: ["Je suis content qu'il ait trouvé du travail.", "Oui, je suis content qu'il ait trouvé du travail."], also: ["Je suis content que Paul ait trouvé du travail.", "Oui, je suis content que Paul ait trouvé du travail.", "Je suis content qu'il ait trouvé un travail.", "Je suis content qu'il en ait trouvé."], r: ["sjp.trig", "sjp.form"], vf: [["trouver", "sp", "il"]] },
+          { q: "Pourquoi est-ce que tu t'excuses ? (je suis désolé de / crier)", a: ["Je suis désolé d'avoir crié.", "Parce que je suis désolé d'avoir crié."], also: ["Je m'excuse d'avoir crié.", "Je m'excuse parce que je suis désolé d'avoir crié."], r: ["sjp.inf"] },
+          { q: "Marie n'est pas là. Elle est déjà partie ? (il est possible que)", a: ["Il est possible qu'elle soit déjà partie."], also: ["Il est possible qu'elle soit partie.", "Oui, il est possible qu'elle soit déjà partie.", "Il est possible que Marie soit déjà partie."], r: ["sjp.trig", "sjp.when"], vf: [["partir", "sp", "elle"]] },
+          { q: "Tu ne regrettes pas ton voyage ? (non, je suis heureux de / venir en France)", a: ["Non, je suis heureux d'être venu en France."], also: ["Non, je suis très heureux d'être venu en France.", "Non, je suis heureux d'être venu."], r: ["sjp.inf"] },
+          { q: "Ton frère a dit la vérité ? (je ne crois pas que)", a: ["Je ne crois pas qu'il ait dit la vérité."], also: ["Non, je ne crois pas qu'il ait dit la vérité.", "Je ne crois pas que mon frère ait dit la vérité.", "Je ne crois pas qu'il l'ait dite."], r: ["sjp.trig", "sjp.when"], vf: [["dire", "sp", "il"]] },
+          { q: "Tu veux que je t'aide demain ? (oui, je veux que / venir à neuf heures)", a: ["Oui, je veux que tu viennes à neuf heures."], also: ["Oui, je veux que tu viennes demain à neuf heures.", "Oui, je veux bien que tu viennes à neuf heures.", "Oui, je veux que vous veniez à neuf heures."], r: ["sjp.when"], vf: [["venir", "sj", "tu"]] },
+          { q: "Tu es fâché contre ta sœur ? (oui, je suis fâché que / ne pas m'inviter)", a: ["Oui, je suis fâché qu'elle ne m'ait pas invité."], also: ["Oui, je suis fâchée qu'elle ne m'ait pas invitée.", "Oui, je suis fâché que ma sœur ne m'ait pas invité."], r: ["sjp.trig", "sjp.form"], vf: [["inviter", "sp", "elle"]] },
+        ] },
+        // ── 15.14: production — from Spanish ──
+        { id: "f15.14", ex: "15.14", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. ¿Ya pasó? ¿Es la misma persona? ¿Pide subjonctif?", items: [
+          { q: "Me da gusto que hayas venido.", a: ["Je suis content que tu sois venu.", "Je suis heureux que tu sois venu."], also: ["Je suis très content que tu sois venu.", "Je suis très contente que tu sois venu.", "Ça me fait plaisir que tu sois venu.", "Je suis ravi que tu sois venu.", "Je suis content que vous soyez venu.", "Je suis content que vous soyez venus."], r: ["sjp.trig", "sjp.form"], vf: [["venir", "sp", "tu"]] },
+          { q: "Es una lástima que hayan vendido la casa. (ellos)", a: ["C'est dommage qu'ils aient vendu la maison."], also: ["C'est dommage qu'ils aient vendu leur maison.", "Quel dommage qu'ils aient vendu la maison !", "Il est dommage qu'ils aient vendu la maison."], r: ["sjp.trig", "sjp.form"], vf: [["vendre", "sp", "ils"]] },
+          { q: "No creo que haya dicho eso. (él)", a: ["Je ne crois pas qu'il ait dit ça.", "Je ne pense pas qu'il ait dit ça."], also: ["Je ne crois pas qu'il ait dit cela.", "Je ne pense pas qu'il ait dit cela."], r: ["sjp.trig", "sjp.when"], vf: [["dire", "sp", "il"]] },
+          { q: "Espero que hayas dormido bien.", a: ["J'espère que tu as bien dormi."], also: ["J'espère que vous avez bien dormi."], r: ["sjp.trig"], vf: [["dormir", "pc", "tu"]] },
+          { q: "Aunque estudió mucho, reprobó el examen. (ella)", a: ["Bien qu'elle ait beaucoup étudié, elle a raté l'examen.", "Bien qu'elle ait beaucoup travaillé, elle a raté l'examen."], also: ["Bien qu'elle ait beaucoup étudié, elle a raté son examen.", "Bien qu'elle ait beaucoup étudié, elle a échoué à l'examen.", "Bien qu'elle ait beaucoup travaillé, elle a raté son examen.", "Elle a raté l'examen bien qu'elle ait beaucoup étudié.", "Bien qu'elle ait étudié beaucoup, elle a raté l'examen."], diag: [{ t: "seq", seq: ["meme", "si"], rule: "sjp.trig", msg: "**Même si** + indicativo también está bien dicho. Aquí practicas **bien que** + subjonctif passé." }], r: ["sjp.trig", "sjp.form"] },
+          { q: "Siento haber llegado tarde.", a: ["Je suis désolé d'être arrivé en retard."], also: ["Désolé d'être arrivé en retard.", "Désolée d'être arrivée en retard.", "Je m'excuse d'être arrivé en retard.", "Excusez-moi d'être arrivé en retard.", "Excuse-moi d'être arrivé en retard.", "Je regrette d'être arrivé en retard.", "Je suis désolée d'être arrivée en retard.", "Pardon d'être arrivé en retard."], r: ["sjp.inf"] },
+          { q: "Tengo miedo de que se hayan perdido. (ellos)", a: ["J'ai peur qu'ils se soient perdus."], also: ["J'ai peur qu'ils ne se soient perdus."], r: ["sjp.form", "sjp.when"], vf: [["se perdre", "sp", "ils"]] },
+          { q: "Es raro que no haya contestado. (ella)", a: ["C'est bizarre qu'elle n'ait pas répondu.", "C'est étrange qu'elle n'ait pas répondu."], also: ["Il est étrange qu'elle n'ait pas répondu.", "Il est bizarre qu'elle n'ait pas répondu.", "C'est curieux qu'elle n'ait pas répondu."], r: ["sjp.trig", "sjp.form"], vf: [["répondre", "sp", "elle"]] },
+        ] },
+        // ── 15.15: production — my own ──
+        { id: "f15.15", ex: "15.15", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "¿De qué te alegras en tu familia este año? Algo que ya pasó.", model: ["Je suis très content que ma nièce soit née et que mon frère ait trouvé un appartement."], check: ["content que + aie / sois + participio"], r: ["sjp.trig"] },
+          { q: "Algo de lo que estás orgulloso, hecho por ti.", model: ["Je suis fier d'avoir appris le français et d'être parti seul en voyage."], check: ["fier de + avoir / être + participio"], r: ["sjp.inf"] },
+          { q: "Una lástima: algo que no debió pasar.", model: ["C'est dommage que mes grands-parents aient vendu leur maison à la mer."], check: ["c'est dommage que + subjonctif passé"], r: ["sjp.form"] },
+          { q: "Una noticia que no crees: ¿de verdad pasó?", model: ["Je ne crois pas que cet acteur ait dit ça. C'est une fausse nouvelle."], check: ["je ne crois pas que + ait"], r: ["sjp.when"] },
+          { q: "Aunque algo salió mal, el viaje valió la pena. Cuéntalo.", model: ["Bien que nous ayons raté notre avion, c'était un beau voyage."], check: ["bien que + subjonctif passé"], r: ["sjp.trig"] },
+          { q: "Pídele perdón a un amigo por algo que hiciste.", model: ["Je suis désolé d'avoir oublié ton anniversaire. Je t'invite à dîner samedi."], check: ["désolé de + infinitivo pasado"], r: ["sjp.inf"] },
+          { q: "Tu amigo no llega y no contesta. ¿Qué temes?", model: ["J'ai peur qu'il ait eu un problème ou qu'il se soit perdu."], check: ["j'ai peur que + subjonctif passé"], r: ["sjp.form"] },
+          { q: "Escríbele a alguien que vino a tu fiesta.", model: ["Merci d'être venue ! Je suis heureuse que tu aies aimé le gâteau. J'espère que tu es bien rentrée."], check: ["merci de + être venu", "j'espère que + indicativo"], r: ["sjp.trig"] },
+        ] },
+      ],
+    },
+  },
+});
+
+// What each exercise of the inventory became (tools/course-fr/inventory.json).
+cxCover({ "15.12": "f15.12", "15.13": "f15.13", "15.14": "f15.14", "15.15": "f15.15" });

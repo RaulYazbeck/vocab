@@ -476,3 +476,111 @@
 - | f19.39 | Usted tiene razón, pero no es tan sencillo. | Vous êtes raison, mais ce n'est pas si simple. | Vous avez la raison, mais ce n'est pas si simple.
 - | f19.39 | No estoy de acuerdo con el autor, porque olvida a los niños. | Je ne suis pas d'accord avec l'auteur, parce que oublie les enfants. | Je ne suis pas d'accord avec l'auteur, parce qu'il oublie aux enfants.
 - | f19.39 | Para concluir, diría que estoy a favor. | Pour conclure, je dirais que je suis pour ça. | Pour conclure, je dirai que je suis pour. | Pour conclure, je dirais que je suis en faveur.
+
+# Session 11 · the bonus lessons (24 Dec 2026)
++ | f9.57 | Elle ___ seule. (vint) | est venue
+- | f9.57 | Elle ___ seule. (vint) | a venu | a vu | est venu | vient
+- | f9.57 | Il ___ une maison dans la forêt. (vit) | a vécu | est venu
+- | f9.57 | Victor Hugo ___ à Besançon. (naquit) | a né | a naqui
++ | f9.58 | Il ouvrit la porte et entra. | Il a ouvert la porte, puis il est entré.
+- | f9.58 | Il ouvrit la porte et entra. | Il a ouvert la porte et il a entré. | Il a ouvri la porte et il est entré.
+- | f9.58 | Ils durent vendre leur maison. | Ils ont durer vendre leur maison. | Ils ont vendu leur maison.
+- | f9.58 | Le vieil homme mourut en hiver. | Le vieil homme a mort en hiver. | Le vieil homme mourut en hiver.
++ | fx.psi.4 | «Elle ne put dormir.» Elle a bien dormi ? | Non, elle a pas pu dormir. | Non, elle n'arrivait pas à dormir.
+- | fx.psi.4 | «Elle ne put dormir.» Elle a bien dormi ? | Non, elle ne put pas dormir. | Oui, elle a bien dormi.
++ | fx.psi.4 | «Il fut médecin pendant trente ans.» Qu'est-ce qu'il a fait dans la vie ? | Il a travaillé comme médecin.
+- | fx.psi.4 | «Il fut médecin pendant trente ans.» Qu'est-ce qu'il a fait dans la vie ? | Il est allé médecin. | Il a été un médecin.
++ | f9.59 | Fue médico toda su vida. (él) | Toute sa vie, il a été médecin.
+- | f9.59 | Fue médico toda su vida. (él) | Il est allé médecin toute sa vie. | Il fut médecin toute sa vie. | Il est été médecin toute sa vie.
+- | f9.59 | Fue a Roma a pie. (él) | Il a été à Rome à pied. | Il alla à Rome à pied. | Il a allé à Rome à pied.
++ | f9.59 | Se casaron y tuvieron dos hijos. (ellos) | Ils se sont mariés, puis ils ont eu deux enfants.
+- | f9.59 | Se casaron y tuvieron dos hijos. (ellos) | Ils ont marié et ils ont eu deux enfants. | Ils se sont mariés et ils ont tenu deux enfants.
++ | f9.59 | Vieron un lobo en el bosque. (ellos) | Dans la forêt, ils ont vu un loup.
++ | f15.12 | Je suis heureuse que vous ___ une maison. (trouver) | ayez trouvé
+- | f15.12 | Elle est déçue que son fils ___ sans elle. (partir) | ait parti | est parti | parte
+- | f15.12 | Je regrette que ma sœur ___ si vite. (se marier) | s'ait mariée | se soit marié | se marie
++ | f15.13 | Tu as réussi ton examen. (je suis content que) | Je suis contente que tu aies réussi ton examen.
+- | f15.13 | Tu as réussi ton examen. (je suis content que) | Je suis content que tu as réussi ton examen. | Je suis content que tu réussisses ton examen.
+- | fx.sjp.2 | J'ai réussi. (je suis content) | Je suis content que j'aie réussi. | Je suis content de réussir. | Je suis content d'être réussi.
+- | fx.sjp.2 | Tu as réussi. (je suis content) | Je suis content d'avoir réussi. | Je suis content de toi avoir réussi.
++ | fx.sjp.4 | Pourquoi est-ce que tu t'excuses ? (je suis désolé de / crier) | Je suis désolée d'avoir crié.
++ | f15.14 | Me da gusto que hayas venido. | Je suis heureuse que tu sois venu. | Je suis très content que tu sois venu. | Ça me fait plaisir que tu sois venue.
+- | f15.14 | Me da gusto que hayas venido. | Je suis content que tu es venu. | Je suis content que tu aies venu. | Je suis content que tu viennes.
++ | f15.14 | No creo que haya dicho eso. (él) | Je crois pas qu'il ait dit ça.
+- | f15.14 | No creo que haya dicho eso. (él) | Je ne crois pas qu'il a dit ça. | Je ne crois pas qu'il dise ça.
+- | f15.14 | Espero que hayas dormido bien. | J'espère que tu aies bien dormi. | J'attends que tu as bien dormi.
+- | f15.14 | Espero que hayas dormido bien. | J'espère que tu as dormi bien.
+- | f15.14 | Siento haber llegado tarde. | Je suis désolé d'arriver en retard. | Désolé pour le retard.
+- | f15.14 | Siento haber llegado tarde. | Je suis désolé d'avoir arrivé en retard. | Je suis désolé d'être arrivé tard. | Je sens être arrivé en retard.
++ | f15.14 | Es raro que no haya contestado. (ella) | C'est bizarre qu'elle ait pas répondu.
++ | f9.61 | Mon téléphone ? Je l'___ au bureau. (laisser) | aurai laissé
+- | f9.61 | Quand tu ___ tes devoirs, tu pourras sortir. (faire) | aies fait | aurais fait | as fait | feras
+- | f9.61 | Quand elle ___, elle ira mieux. (se reposer) | s'aura reposée | se sera reposé
++ | f9.62 | Je mange, puis je sors. (dès que) | Je sortirai dès que j'aurai mangé.
+- | f9.62 | Je mange, puis je sors. (dès que) | Dès que j'aie mangé, je sortirai. | Dès que je serai mangé, je sortirai.
++ | f9.62 | Elle arrive à Lyon, puis elle cherche un hôtel. (quand) | Quand elle sera arrivée à Lyon, elle va chercher un hôtel. | Elle cherchera un hôtel quand elle sera arrivée à Lyon.
+- | fx.fan.2 | Ils sont sûrement partis sans nous. | Ils auront parti sans nous. | Ils partiront sans nous.
++ | fx.fan.4 | Pourquoi est-ce que Julie n'est pas là ? (oublier, seguro) | Elle aura encore oublié. | Elle aura oublié !
+- | fx.fan.4 | Pourquoi est-ce que Julie n'est pas là ? (oublier, seguro) | Elle oubliera. | Elle ait oublié.
++ | f9.63 | Cuando hayas terminado, llámame. | Appelle-moi quand tu auras fini. | Appelle-moi quand tu auras terminé. | Quand vous aurez fini, appelez-moi.
+- | f9.63 | Cuando hayas terminado, llámame. | Quand tu aies fini, appelle-moi. | Quand tu aurais fini, appelle-moi. | Quand tu auras fini, appelle-me.
++ | f9.63 | Para el viernes ya habré terminado. | J'aurai fini d'ici vendredi. | J'aurai déjà fini d'ici vendredi. | D'ici vendredi j'aurai déjà fini.
+- | f9.63 | Para el viernes ya habré terminado. | Pour vendredi, j'aurais fini. | D'ici vendredi, je serai fini.
++ | f9.63 | Cuando llegues, ya nos habremos ido. | Nous serons déjà partis quand tu arriveras.
+- | f9.63 | Cuando llegues, ya nos habremos ido. | Quand tu arrives, nous aurons déjà parti. | Quand tu arrives, nous serons déjà partis.
++ | f9.63 | Dentro de dos años habremos pagado la casa. | Nous aurons payé la maison dans deux ans. | Dans deux ans, nous aurons fini de payer notre maison.
+- | f9.65 | J'ai ___ mes lunettes dans le train. (perdre) | perdues | perdus
+- | f9.65 | La tarte que Léa a ___ est délicieuse. (faire) | fait | faits
+- | f9.65 | Des croissants ? Oui, j'en ai ___ deux. (manger) | mangés
++ | f9.66 | On a mangé une soupe. Elle était froide. (la soupe que) | La soupe qu'on a mangée était froide.
+- | f9.66 | J'ai mis les clés sur la table. (les) | Je les ai mis sur la table. | J'ai les mises sur la table. | Je les suis mises sur la table.
+- | f9.66 | J'ai téléphoné à mes sœurs. (leur) | Je leur ai téléphonées. | Je les ai téléphonées.
++ | fx.ppa.3 | Où est-ce que tu as mis mes chaussures ? (dans l'entrée) | Elles sont dans l'entrée.
+- | fx.ppa.3 | Où est-ce que tu as mis mes chaussures ? (dans l'entrée) | Je les ai mis dans l'entrée. | Je leur ai mises dans l'entrée.
++ | fx.ppa.3 | Tu as invité ta cousine ? (non) | Non, je l'ai pas invitée.
++ | f9.67 | ¿Mis llaves? Las dejé en la casa. | Mes clés ? Je les ai laissées dans la maison.
+- | f9.67 | ¿Mis llaves? Las dejé en la casa. | Mes clés ? Je les ai laissé à la maison. | Mes clés ? Je les ai quittées à la maison.
++ | f9.67 | ¿La ventana? Ya la abrí. | La fenêtre, je l'ai déjà ouverte.
+- | f9.67 | ¿La ventana? Ya la abrí. | La fenêtre ? Je l'ai déjà ouvert. | La fenêtre ? J'ai déjà l'ouverte.
++ | f9.67 | Les escribí ayer. (a mis papás) | Hier, je leur ai écrit.
+- | f9.67 | Les escribí ayer. (a mis papás) | Je les ai écrit hier. | Je leur ai écrits hier.
+- | f9.67 | Las fotos que tomaste son bonitas. | Les photos que tu as pris sont belles. | Les photos qui tu as prises sont belles.
+- | f20.1 | ___ du train est prévu à neuf heures. (partir) | La partie | La départ | Le partement
+- | f20.1 | ___ de l'usine a surpris tout le monde. (fermer) | La fermation | Le fermement | Le fermeture
++ | f20.2 | Les prix ont augmenté. | L'augmentation des prix | Augmentation des prix
+- | f20.2 | Les prix ont augmenté. | Le augmentation des prix | L'augmentation de prix | L'augmentation les prix
++ | f20.2 | La loi va changer. | Le changement de la loi
++ | fx.nom.2 | Le musée est fermé parce qu'il y a des travaux. (en raison de) | Le musée est fermé en raison de travaux.
+- | fx.nom.2 | Nous avons réussi parce que vous nous avez aidés. (grâce à / votre aide) | Nous avons réussi grâce de votre aide. | Nous avons réussi merci à votre aide.
+- | fx.nom.3 | Pourquoi est-ce que la route est fermée ? (en raison de / un accident) | À cause d'un accident. | La route est fermée à cause d'un accident.
++ | f20.3 | La llegada del tren está prevista a las ocho. | L'arrivée du train est prévue pour huit heures.
+- | f20.3 | La llegada del tren está prevista a las ocho. | La arrivée du train est prévue à huit heures. | L'arrivée du train est prévu à huit heures.
++ | f20.3 | Gracias a su ayuda, encontré trabajo. (vous) | Grâce à vous, j'ai trouvé du travail.
+- | f20.3 | Gracias a su ayuda, encontré trabajo. (vous) | Merci à votre aide, j'ai trouvé du travail. | Grâce à ta aide, j'ai trouvé du travail.
+- | f20.3 | La limpieza de la cocina me tomó dos horas. | La nettoyage de la cuisine m'a pris deux heures. | La limpieza de la cuisine m'a pris deux heures.
+- | f18.11 | On a refusé un visa à Karim. (Karim / se voir) | Karim s'est vu refusé un visa. | Karim s'a vu refuser un visa. | Karim s'est fait refuser d'un visa.
+- | f18.11 | Il faut remplir ce formulaire. (être à) | Ce formulaire est pour remplir. | Ce formulaire est à rempli.
+- | f18.11 | On ne peut pas manger cette viande. (-able) | Cette viande est inmangeable. | Cette viande est mangeable.
++ | fx.pvx.3 | Ce pull, on peut le laver en machine ? (oui, lavable) | Oui, il est lavable à la machine.
++ | fx.pvx.3 | Qu'est-ce qu'on fait de ces papiers ? (être à / jeter) | Ils sont tous à jeter.
+- | f18.12 | Le negaron la visa. (ella, se voir) | On lui a refusé son visa. | On lui a refusé le visa.
+- | f18.12 | Le negaron la visa. (ella, se voir) | Elle s'est vue refusé son visa. | Elle a vu refuser son visa.
+- | f18.12 | Se renta este departamento. (être à) | Cet appartement est pour louer. | Cet appartement se loue à.
+- | f18.12 | ¡No te dejes! | Ne te laisse pas ! | Ne laisse-toi pas faire !
++ | f18.12 | Es difícil, pero se puede hacer. (-able) | C'est dur, mais c'est faisable. | C'est difficile mais faisable.
+- | f5.19 | Je crains qu'il ___ trop tard. (être) | n'est | ne soit pas | soit
+- | f5.19 | Elle est moins sévère que vous ___. (croire) | ne croyez pas | croyez
+- | f5.20 | Je n'ose lui parler. | J'ose lui parler. | Je n'ose lui parler.
++ | f5.20 | Je n'ose lui parler. | J'ose pas lui parler.
+- | f5.20 | J'ai peur qu'elle ne soit fâchée. | J'ai peur qu'elle ne soit pas fâchée. | J'ai peur qu'elle est fâchée.
++ | f5.20 | Je ne sais que faire. | Je sais pas quoi faire.
+- | fx.nex.2 | J'ai peur que tu sois déçu. | J'ai peur que tu ne sois pas déçu. | J'ai peur que tu sois déçu.
++ | fx.nex.3 | Tu viendras dimanche ? (oui, à moins que / je travaille) | Oui, à moins que je doive travailler.
+- | fx.nex.3 | Pourquoi est-ce que tu m'appelles si tôt ? (temo que Paul **no** venga) | J'ai peur que Paul ne vienne. | J'ai peur que Paul ne vient pas.
+- | f5.21 | Tengo miedo de que esté enferma. | J'ai peur qu'elle ne soit pas malade.
++ | f5.21 | Es más caro de lo que pensaba. | C'est plus cher que ce que je pensais. | C'est plus cher que prévu.
+- | f5.21 | Es más caro de lo que pensaba. | C'est plus cher de ce que je pensais. | C'est plus cher que je ne pensais pas.
++ | f5.21 | Vámonos antes de que llegue el jefe. | On y va avant que le chef arrive. | Allons-y avant que le patron arrive.
+- | f5.21 | Vámonos antes de que llegue el jefe. | Partons avant que le chef arrivera. | Partons avant de que le chef arrive.
++ | f5.21 | Temo que no haya lugar. | J'ai peur qu'il y ait pas de place.
+- | f5.21 | Temo que no haya lugar. | J'ai peur qu'il n'y ait de place. | J'ai peur qu'il n'y a pas de place.

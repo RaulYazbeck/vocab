@@ -282,7 +282,7 @@ translate · write / open · respond · order`, PLAN.md §7). French specifics:
 - **8–10 items** per drill set; every lesson ends with production; generators
   (`gen: { kind: "conj" … }`) for pure conjugation, using the French engine.
 - **Verb forms in sentences** (`vf`) are checked against `grammar-fr.js` /
-  `VXF` forms: pr · pc · im · fu · co · fp · pq · cp · sj · ip · ge · pv.
+  `VXF` forms: pr · pc · im · fu · co · fp · pq · cp · sj · ip · ge · pv · fa · sp.
 - **Diagnosis** (`diag`): every lesson names its typical Spanish-speaker
   mistakes as detectors and as validator cases (*je suis 20 ans*, *si
   j'aurais*, *je le donne* for *je lui donne*, *j'aide à Marie*, *je veux de
@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9, **43/54** at Session 10 (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9, **43/54** at Session 10, **42/54** at Session 11 (chance, measured: §10) (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -331,7 +331,8 @@ lessons as Should (they give way when behind) or Could (after B1).
 Screens: **📖 Curso**, **🧩 Practicar** (Para hoy · Puntos débiles · Mezcla),
 **📚 Por tema** (the inventory's themes in place of the book's chapters),
 **✍️ Escritura** (A1 · A2 · B1, themes, 🎲), **🎓 Examen** (DELF B1
-countdown, two mocks a month, readiness), the Journey's "📖 Gramática · x/N".
+countdown, two mocks a month — 20 questions and then a text with its checklist —,
+readiness), the Journey's "📖 Gramática · x/N".
 
 ---
 
@@ -1979,6 +1980,67 @@ mended, then every French check and the quick German ones run again:
 
 **Voice.** Nothing recorded, nothing needed: 58,478 / 58,478. December stays at 893,685.
 
+### Session 11 — 23 Dec 2026 · the bonus after B1, 🎓 Examen and its mocks (`plan-fr/S11-bonus-exam.md`)
+
+**Branch.** `claude/determined-johnson-rmo5xc`, on `main` with Session 10 and its audit
+(`6af4e96`). No §2 decision open. Baseline first (`check-all --fast`, on a clean copy): 32 / 32.
+
+**1 · The bonus.** s4.ps, s4.sjp, s4.fa, s4.ppacc, s4.nom, s4.pvx, s4.ne: 7 sheets, 28 rules,
+52 drill sets (453 items), 52 quiz questions, 7 writing prompts, 455 Spanish lines in `es.js`.
+They open when everything else is done (in the simulation, 10 July 2027, all seven by 10 August).
+
+- **Passé simple** is only read: a pick, the passé composé of a story's verb, the order of a
+  story. Never asked for as an answer. *Fue* → *il fut* or *il alla*.
+- **Futur antérieur**: *cuando hayas terminado* → *quand tu **auras** fini*, no subjunctive.
+- **Subjonctif passé**: *que se haya ido* → *qu'il **soit** parti*; *j'espère que* + indicative.
+- ***ne* expletivo**: the comparison is *hasta que **no** llegue*; without it is right too.
+
+**2 · 🎓 Examen.** ☰ row, 📖 Curso row, Today line, and the screen, all in Spanish (*simulacro*):
+the DELF B1 countdown, where I stand, two mocks a month (the same calendar as in German), and
+what each of the four parts asks, in the app and outside it. **New in French: the mock's text.** After the
+20 questions, one writing task and then a checklist to read it as an examiner would. It
+doesn't change the result. Level: A1 40 words, A2 80, B1 160 — because the first mock comes after three
+lessons, when 160 words would be out of reach. It is an ordinary journal entry with two more fields (`m`, `k`),
+so sync, logs and backups carry it with no change.
+
+**3 · The engine.** Two new tenses in the French verb engine, `fa` (futur antérieur) and `sp`
+(subjonctif passé), read by the checker, the verb bridge and the verb log.
+
+**4 · Coverage and parity.** 430 of 430 exercises (100 %), every German lesson carried or dropped with its reason.
+
+**5 · Mended on the way.** With a bonus lesson next, `cxLevel()` fell back to A1, so the texts asked would
+have been A1 ones after finishing B1. Mended in French. German has the same thing (once only
+s4.ext is left, checked on the model) and is **left as it is**: this session doesn't touch German. For Session 12.
+
+**6 · German.** Exam screen, ☰ menu, Course row, Today line and mock result compared before and after in 116
+states: identical to the letter. German tests: not one line changed.
+
+**Read and tried.** The seven lessons read whole again as a strict teacher; natural answers tried by hand
+(`natural.txt`); 12,152 answers with one slip, 29 let pass (right variants or commas). One thing mended in the reading (a drill
+said «la única forma que existe» with *perdition* among the options, which does exist).
+**One reader (Claude), not a native speaker; nothing listened to.**
+
+**Tests.** `fr.validate` 138,941, `fr.t-unit` 1,936 → 2,265, `fr.keys` 111,217, none refused. German:
+`de.validate` 107,129, `de.t-unit` 958, none failed. `--on` and `--arrive --grow 1.3` pass.
+The full `check-all`: **98 / 100**. The two misses:
+
+- `audio.tests`: the French list of phrases was out of date (mended), and it asks for a recording of every
+  line: **red until the 737 clips are recorded in January.** The test isn't loosened.
+- `vt.t-slots-tense` (German game): one random draw (*heißen*, Konjunktiv II, *du*: *hießt* graded instead of pointed out).
+  Run five more times, three on the code of before this session: 5 / 5 pass. Nothing it uses changed here. For Session 12.
+
+Afterwards one drill instruction, comments and the long run's list were touched; the checks they concern ran
+again, all green. `fr.sim-app-long` now lasts **245 days** (215) and must reach the seven bonus lessons: it does.
+
+`--matrix` **42 / 54** (43 before): *half the days skipped*, seed 3, ends with 335 rules of 346 consolidated instead of 342
+(339 needed). Over 24 seeds of that scenario: 2 pass with the old code, 1 with the new; on average some 3.5 rules
+fewer, with single seeds from −34 to +22, and the last lesson on the same day in every one. It looks like chance; a small cost of the bonus
+when half the days are skipped isn't ruled out.
+
+**Voice.** Nothing recorded: December has 6,315 characters left and this session needs about 29,000. See below.
+
+**Left for later.** The voice (January); a native speaker's reading; the German `cxLevel()`.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -2051,6 +2113,10 @@ What doesn't fit waits for the next month.
   characters); 58,478 / 58,478. **December 893,685 — about 6,300 left: nothing more in
   December but a mended clip or two.** Session 11 records in January (or later), when the count starts
   again. Still to record: `thread-ear` (about 216,000).
+- 23 Dec 2026 (Session 11): **nothing recorded. Waiting for January: 737 clips (29,062
+  characters)**, the seven bonus lessons. `runtime.tsv` already lists them:
+  58,478 / 59,215. Until then the phone's own voice reads those lines. To record, from 1 January: the usual
+  `run_all.py` for French (`tools/audio/README.md`). December stays at 893,685.
 
 ---
 
@@ -2067,7 +2133,7 @@ What doesn't fit waits for the next month.
   Spanish (México); DELF B1 with the app's finish date (the French profile's
   2027-08-15); France plus the learner's Mexican life, standard French.
 - 14 Dec 2026 — The exam row, its route and the mocks are hidden in French
-  (`CXF_EXAM.screen/mocks = false`) until Session 11 builds them.
+  (`CXF_EXAM.screen/mocks = false`) until Session 11 builds them. *(Built and shown since 23 Dec 2026.)*
 - 14 Dec 2026 — Spoken *ne*: *je parle pas*, *j'ai pas de …* are right at A1
   with a note that writing keeps the *ne* (taught as such in s2.oral). Not with
   *ne pas* + infinitive: its block is what neg.inf teaches.
@@ -2252,3 +2318,9 @@ What doesn't fit waits for the next month.
   plain question only, never with *est-ce que* or the verb first.
 - 23 Dec 2026 (Session 10 audit) — `a` holds what is **taught** (shown, recorded); `also` what is
   only **accepted**. Accept as many as are right.
+- 23 Dec 2026 (Session 11) — **The mock has a text** in French (German's doesn't): after the 20
+  questions, at my level (40 · 80 · 160 words), with a checklist I tick; it never changes the result.
+- 23 Dec 2026 (Session 11) — **Passé simple is only recognised**, never asked for; the *ne* that doesn't
+  negate is always optional, except in the drills that practise it.
+- 23 Dec 2026 (Session 11) — The bonus's voice waits for **January**: no money is spent, and the bonus opens last.
+- 23 Dec 2026 (Session 11) — `fr.sim-app-long` plays 245 days, up to the finish date: the bonus opens around day 208.

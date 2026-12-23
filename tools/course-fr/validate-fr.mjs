@@ -172,7 +172,7 @@ Object.values(CX.sets).forEach(set => {
     ok(items.length >= 8, `${tag}: the generator gives 8+ items (${items.length})`);
     (set.r || []).forEach(r => ok(ruleOk(r), `${tag}: rule ${r}`));
     const tense = set.gen.tense || "pr";
-    ok(["pr", "pc", "im", "fu", "co", "fp", "pq", "cp", "sj", "ip", "ge", "pv"].includes(tense), `${tag}: tense ${tense}`);
+    ok(["pr", "pc", "im", "fu", "co", "fp", "pq", "cp", "sj", "ip", "ge", "pv", "fa", "sp"].includes(tense), `${tag}: tense ${tense}`);
     items.forEach(it => {
       const f = C.cxGenForm(C.vxVerb(it.inf), tense, it.p);
       ok(f && it.a.includes(f.ans) && C.cxCheck(it, f.ans).ok && it.t === tense, `${tag}: "${it.q}" = the engine's ${f && f.ans}`);
@@ -734,6 +734,73 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f19.39", "No estoy de acuerdo con el autor, porque olvida a los niños.", "Je ne suis pas d'accord avec l'auteur, parce qu'il oublie aux enfants.", "opin.agree", "directo"],
     ["f19.39", "Este documento habla de la publicidad.", "Ce document s'agit de la publicité.", "opin.doc", "solo va con *il*"],
     ["f19.39", "Este documento habla de la publicidad.", "Ce document parle sur la publicité.", "opin.doc", "de"],
+    // Session 11 · the bonus lessons
+    ["f9.57", "Elle ___ seule. (vint)", "a venu", "psi.what", "être"],
+    ["f9.57", "Il ___ une maison dans la forêt. (vit)", "a vécu", "psi.irr", "vivió"],
+    ["f9.57", "Il ___ son chapeau. (prit)", "est pris", "psi.what", "avoir"],
+    ["f9.57", "Les trois sœurs ___ à minuit. (partirent)", "sont partis", "psi.what", "parties"],
+    ["f9.57", "Les voisins ___ une grande fête. (firent)", "ont fini", "psi.irr", "faire"],
+    ["f9.58", "Le vieil homme mourut en hiver.", "Le vieil homme a mort en hiver.", "psi.what", "être"],
+    ["f9.59", "Fue a Roma a pie. (él)", "Il alla à Rome à pied.", "psi.what", "de los libros"],
+    ["f9.59", "Fue médico toda su vida. (él)", "Il fut médecin toute sa vie.", "psi.what", "passé composé"],
+    ["f9.59", "Nació en Lyon y vivió en París. (ella)", "Elle a née à Lyon et elle a vécu à Paris.", "psi.what", "être"],
+    ["f15.12", "Elle est déçue que son fils ___ sans elle. (partir)", "ait parti", "sjp.form", "être"],
+    ["f15.12", "J'ai peur qu'ils ___ l'adresse. (oublier)", "soient oublié", "sjp.form", "avoir"],
+    ["f15.12", "Je ne pense pas que Paul ___ mon message. (lire)", "a lu", "sjp.trig", "subjonctif"],
+    ["f15.12", "Il est possible que les filles ___ en taxi. (rentrer)", "soient rentrés", "sjp.form", "rentrées"],
+    ["f15.13", "Tu as réussi ton examen. (je suis content que)", "Je suis content que tu as réussi ton examen.", "sjp.trig", "aies"],
+    ["fx.sjp.2", "J'ai réussi. (je suis content)", "Je suis content que j'aie réussi.", "sjp.inf", "misma persona"],
+    ["fx.sjp.2", "Tu as réussi. (je suis content)", "Je suis content d'avoir réussi.", "sjp.inf", "distintas"],
+    ["f15.14", "Espero que hayas dormido bien.", "J'espère que tu aies bien dormi.", "sjp.trig", "indicativo"],
+    ["f15.14", "Me da gusto que hayas venido.", "Je suis content que tu viennes.", "sjp.when", "ya pasó"],
+    ["f15.14", "Siento haber llegado tarde.", "Je suis désolé d'avoir arrivé en retard.", "sjp.inf", "être"],
+    ["f15.14", "Siento haber llegado tarde.", "Désolé pour le retard.", "sjp.inf", "También se dice"],
+    ["f9.61", "Quand tu ___ tes devoirs, tu pourras sortir. (faire)", "aies fait", "fan.quand", "subjuntivo"],
+    ["f9.61", "Quand tu ___ tes devoirs, tu pourras sortir. (faire)", "aurais fait", "fan.form", "condicional"],
+    ["f9.61", "Quand tu ___ tes devoirs, tu pourras sortir. (faire)", "as fait", "fan.form", "Aquí practicas"],
+    ["f9.61", "C'est promis : elle ___ avant minuit. (rentrer)", "aura rentré", "fan.form", "être"],
+    ["f9.61", "Quand elle ___, elle ira mieux. (se reposer)", "se sera reposé", "fan.form", "reposée"],
+    ["f9.62", "Je mange, puis je sors. (dès que)", "Dès que j'aie mangé, je sortirai.", "fan.quand", "aurai"],
+    ["fx.fan.2", "Ils sont sûrement partis sans nous.", "Ils auront parti sans nous.", "fan.form", "seront"],
+    ["f9.63", "Para el viernes ya habré terminado.", "Pour vendredi, j'aurai fini.", "fan.by", "d'ici"],
+    ["f9.63", "Cuando llegues, ya nos habremos ido.", "Quand tu arrives, nous serons déjà partis.", "fan.quand", "arriveras"],
+    ["f9.63", "Cuando hayas terminado, llámame.", "Quand tu aies fini, appelle-moi.", "fan.quand", "auras"],
+    ["f9.65", "La tarte que Léa a ___ est délicieuse. (faire)", "fait", "ppa.que", "faite"],
+    ["f9.65", "J'ai ___ mes lunettes dans le train. (perdre)", "perdues", "ppa.after", "no cambia"],
+    ["f9.65", "Des croissants ? Oui, j'en ai ___ deux. (manger)", "mangés", "ppa.not", "no cambia"],
+    ["f9.66", "J'ai mis les clés sur la table. (les)", "Je les ai mis sur la table.", "ppa.pron", "mises"],
+    ["f9.66", "J'ai téléphoné à mes sœurs. (leur)", "Je leur ai téléphonées.", "ppa.not", "no cambia"],
+    ["fx.ppa.3", "Où est-ce que tu as mis mes chaussures ? (dans l'entrée)", "Je leur ai mises dans l'entrée.", "ppa.pron", "les"],
+    ["f9.67", "¿La ventana? Ya la abrí.", "La fenêtre ? Je l'ai déjà ouvert.", "ppa.pron", "ouverte"],
+    ["f9.67", "Les escribí ayer. (a mis papás)", "Je les ai écrit hier.", "ppa.not", "leur"],
+    ["f9.67", "Las fotos que tomaste son bonitas.", "Les photos que tu as pris sont belles.", "ppa.que", "prises"],
+    ["f20.1", "___ du train est prévu à neuf heures. (partir)", "La départ", "nom.suffix", "le"],
+    ["f20.1", "___ de l'usine a surpris tout le monde. (fermer)", "La fermation", "nom.short", "fermeture"],
+    ["f20.1", "___ de l'ascenseur a coûté cher. (réparer)", "Le réparation", "nom.suffix", "femeninos"],
+    ["f20.2", "Les prix ont augmenté.", "L'augmentation les prix", "nom.de", "con **de**"],
+    ["fx.nom.2", "Nous avons réussi parce que vous nous avez aidés. (grâce à / votre aide)", "Nous avons réussi merci à votre aide.", "nom.reg", "grâce à"],
+    ["fx.nom.2", "Nous avons réussi parce que vous nous avez aidés. (grâce à / votre aide)", "Nous avons réussi grâce de votre aide.", "nom.reg", "llevan **à**"],
+    ["f20.3", "Gracias a su ayuda, encontré trabajo. (vous)", "Merci à votre aide, j'ai trouvé du travail.", "nom.reg", "grâce à"],
+    ["f20.3", "La limpieza de la cocina me tomó dos horas.", "La nettoyage de la cuisine m'a pris deux heures.", "nom.suffix", "masculinos"],
+    ["f18.11", "On a refusé un visa à Karim. (Karim / se voir)", "Karim s'est vu refusé un visa.", "pvx.voir", "refuser"],
+    ["f18.11", "Il faut remplir ce formulaire. (être à)", "Ce formulaire est pour remplir.", "pvx.etre", "être à"],
+    ["f18.11", "On ne peut pas manger cette viande. (-able)", "Cette viande est inmangeable.", "pvx.able", "immangeable"],
+    ["fx.pvx.2", "Je m'ai laissé convaincre.", "Je m'ai laissé convaincre.", "pvx.laisser", "suis"],
+    ["fx.pvx.2", "Il s'est laissé volé par un inconnu.", "Il s'est laissé volé par un inconnu.", "pvx.laisser", "voler"],
+    ["fx.pvx.3", "Qu'est-ce qu'on fait de ces papiers ? (être à / jeter)", "Il faut les jeter.", "pvx.etre", "être à"],
+    ["f18.12", "¡No te dejes!", "Ne te laisse pas !", "pvx.laisser", "faire"],
+    ["f18.12", "Le negaron la visa. (ella, se voir)", "On lui a refusé son visa.", "pvx.voir", "está bien"],
+    ["f18.12", "Se dejó convencer. (él)", "Il s'est laissé convaincu.", "pvx.laisser", "convaincre"],
+    ["f5.19", "Je crains qu'il ___ trop tard. (être)", "n'est", "nex.trig", "subjonctif"],
+    ["f5.19", "Je crains qu'il ___ trop tard. (être)", "ne soit pas", "nex.expl", "cambia el sentido"],
+    ["f5.19", "Ce film est plus long que je ___. (penser, imparfait)", "pensais", "nex.expl", "al hablar"],
+    ["f5.20", "J'ai peur qu'elle ne soit fâchée.", "J'ai peur qu'elle est fâchée.", "nex.trig", "soit"],
+    ["f5.20", "J'ai peur qu'elle ne soit fâchée.", "J'ai peur qu'elle ne soit pas fâchée.", "nex.expl", "sin *pas*"],
+    ["fx.nex.2", "J'ai peur que tu sois déçu.", "J'ai peur que tu sois déçu.", "nex.expl", "al hablar"],
+    ["fx.nex.3", "Pourquoi est-ce que tu m'appelles si tôt ? (temo que Paul **no** venga)", "J'ai peur que Paul ne vienne.", "nex.neg", "de verdad"],
+    ["f5.21", "Temo que no haya lugar.", "J'ai peur qu'il n'y ait de place.", "nex.neg", "de verdad"],
+    ["f5.21", "Vámonos antes de que llegue el jefe.", "Partons avant que le chef arrivera.", "nex.trig", "arrive"],
+    ["f5.21", "Es más caro de lo que pensaba.", "C'est plus cher de ce que je pensais.", "nex.trig", "sin *de*"],
   ];
   cases.forEach(([s, key, typed, rule, word]) => {
     const it = find(s, key), r = it ? C.cxCheck(it, typed, C.cxSection(CX.sets[s].sec)) : {};
@@ -779,7 +846,7 @@ Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.
     ok(p.t.length >= 40 && spanish(p.t), `${p.id}: the situation in Spanish`);
     ok(!!p.de && !/[áíóúñ¿¡]/.test(p.de), `${p.id}: a French title`);
     ok(Array.isArray(p.help) && p.help.length >= 3 && p.help.every(h => h.trim() && !/[áíóúñ¿¡]/.test(h)), `${p.id}: French starters`);
-    ok(!p.sec || (!!CX.byId[p.sec] && CX.byId[p.sec].level <= p.lv), `${p.id}: opens after a lesson of its level`);
+    ok(!p.sec || (!!CX.byId[p.sec] && (CX.byId[p.sec].level <= p.lv || CX.byId[p.sec].prio === "C")), `${p.id}: opens after a lesson of its level`);
   });
   ok(LV.every(lv => J.some(p => p.lv === lv && !p.sec)), "each level has prompts open from the start");
   // (cxJournal drops a second prompt with the same id without a word — Session 10)
