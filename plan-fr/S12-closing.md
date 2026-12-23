@@ -12,6 +12,9 @@ tested, recorded, documented.
 session file's "Done when", `PLAN.md` §12 "Session 9 — Review" (how the German
 closing review was done).
 
+**Left by the Session 10 audit:** hand-tried answers (`natural.txt`) for the lessons of Sessions 4–8, which have fewer than the 💬 units; the size of the
+site (529 MB of 1 GB) and of the history (1.9 GB).
+
 ## 1. The parity checklist — `tools/fr-parity/CHECKLIST.md`
 
 Go through the German app screen by screen and feature by feature in the

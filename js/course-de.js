@@ -384,6 +384,8 @@ function cxOrders(item) {
   if (CX_FR) cxAnswers(item).forEach(ans => out.push(...CXF.orders(ans)));
   else cxAnswers(item).forEach(ans => {
     if (/\bsondern\b/i.test(ans)) return;
+    // (two sentences — «Jetzt schon? Wir müssen noch viel einkaufen.» — nothing moves from one into the other)
+    if (/[.!?…]\s+\S/.test(ans)) return;
     // A main clause, then ", weil … / , dass … / , denn …": only the main
     // clause in front moves (Heute gehe ich nicht joggen, weil es regnet);
     // the rest goes after it unchanged. (A side clause in front — Wenn …,
@@ -757,6 +759,7 @@ function cxAlso(item, right) {
   }
   return { list: all.filter(a => list.includes(a)), more: all.length - list.length };
 }
+const _cxAlsoItem = new WeakMap();
 function cxCheck(item, typed, sec) {
   const ll = cxLeadless(item, typed);
   if (ll) { const r = cxCheck(ll.item, typed, sec), right = ll.full(r.right); return Object.assign(r, { right, lead: (right.match(CX_LEAD) || [""])[0] }); }
@@ -799,6 +802,13 @@ function cxCheck(item, typed, sec) {
   if (CX_FR && !item.ne) for (const a of answers) if (CXF.spokenTu(a, t)) return { ok: true, soft: ["spokenTu"], right: a };
   // («je suis fatiguée» where the answers only say fatigué: right too, with its note)
   if (CX_FR) for (const a of answers) if (CXF.femSelf(item, a, t)) return { ok: true, soft: ["fem"], right: a };
+  // (`also`: other lines as right as the answers, only accepted — never shown, recorded or taken as the closest one)
+  if (CX_FR && item.also) {
+    let it = _cxAlsoItem.get(item);
+    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: item.also, also: null }));
+    const r = cxCheck(it, t, sec);
+    if (r.ok) return Object.assign(r, r.soft.length ? {} : { right: answers[0] });
+  }
   // (the 💬 units: Bonjour, … s'il vous plaît around a right line — right too; around a wrong one, the line itself is judged)
   if (CX_FR) {
     const p = CXF.polite(item, t, answers, sec);
@@ -818,6 +828,7 @@ function cxCheck(item, typed, sec) {
   // compared with what fills the gap — not with the whole sentence, whose
   // other words were never asked for)
   answers.forEach(a => { const A = cxToks(a); const d = cxMinus(A, T).length + cxMinus(T, A).length; const l = d === bestD || d < bestD ? lcs(A, T) + (CX_FR ? CXF.nearness(cxMinus(A, T), cxMinus(T, A)) : 0) : 0; if (d < bestD || (d === bestD && l > bestL)) { bestD = d; best = a; bestL = l; } });
+  if (CX_FR && /\d/.test(t) && !/\d/.test(best)) best = CXF.digitsBest(t, answers) || best;
   const A = cxToks(best);
   const res = { ok: false, soft: [], right: best };
   // One letter off in an ordinary word (not one that carries the grammar):
@@ -826,9 +837,13 @@ function cxCheck(item, typed, sec) {
   if (miss.length === 1 && extra.length === 1 && miss[0].length >= 4 && !(CX_FR ? CXF.grammarTok : CX_GRAMMAR_TOK).test(miss[0]) && cxLev(miss[0], extra[0]) === 1 && !cxEndingSlip(miss[0], extra[0])) res.near = true;
   // (French: 10 euros, 18h — a number is written in words here, whatever the lesson)
   const dig = CX_FR ? CXF.digits(t, best) : "";
-  let d = dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best, CX_FR ? CXF.words(t) : null);
+  // (French: «est-ce que tu as quel âge ?» — the question word last goes only in the plain question)
+  const wo = CX_FR && !dig && CXF.wrongOrder(t);
+  let d = wo ? { rule: (item.r || [])[0] || null, msg: cxT("With **est-ce que** or the verb first, the question word opens the question: **Quel âge** as-tu ? It goes last only in the plain one: Tu as **quel âge** ?"), hard: true } : dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best, CX_FR ? CXF.words(t) : null);
   // (French: je ai, de le, ne il… — the elision is the mistake, whatever the lesson)
   if (!d && CX_FR) { const el = CXF.elision(T, A); if (el) d = { rule: (item.r || [])[0] || null, msg: cxT("{0} is elided before a vowel: **{1}**.", el.w, el.el + "…"), hard: true }; }
+  // (French: à le dos, de le sport, du âge, la musée — the article, whatever the lesson)
+  if (!d && CX_FR) { const m = [best, ...answers].reduce((m, a, i) => { if (m) return m; const B = cxToks(a), x = !i || cxMinus(B, T).length + cxMinus(T, B).length <= 3 ? CXF.contract(T, B) || CXF.genderMiss(T, B, a) : ""; if (x) res.right = a; return x; }, ""); if (m) d = { rule: (item.r || [])[0] || null, msg: m, hard: true }; }
   // Only the verb form is off (du wohnt for du wohnst): say so — the item's
   // rule is about something else (a pronoun, the word order) and was right.
   // (a lesson's own diagnosis comes first: it names the rule behind the slip)

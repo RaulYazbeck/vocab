@@ -317,7 +317,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9 (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9, **43/54** at Session 10 (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -1906,14 +1906,72 @@ the app holds. In French the shared screens said "Conversation" in English: now 
 **Tests.** `fr.validate` 130,626, `fr.t-unit` 1,144 → 1,425, `fr.keys` 106,117, none refused.
 German as in the baseline: `de.validate` 107,116, `de.t-unit` 957, `de.keys` 98,842.
 `--matrix` **43 / 54** (42 before, the same scenarios plus one); `--on` and `--arrive --grow 1.3`
-pass. `fr.sim-app-long` must now also reach the seven units. The full `check-all`: still running
-when this was first pushed.
+pass. `fr.sim-app-long` must now also reach the seven units. The full `check-all`: **100 / 100**.
 
 **Voice.** 1,830 clips (67,840 characters); 58,478 / 58,478. December: 893,685 of the
 900,000 guard.
 
 **Left for later.** A native speaker's reading, and listening to the clips. What is said by
 several speakers is all in one voice (Aoede), as in German.
+
+### Session 10 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`c88aa64`). The seven units read
+again whole. Then tried by machine: 629 natural answers and about 200 wrong ones
+written by hand, 33,040 answers with one slip, every right answer typed the way phones
+type it, every question of the course in its wrong orders. **One reader (Claude), not a native
+speaker; nothing listened to.**
+
+**1 · Wrong French that counted as right.** *Est-ce que tu as quel âge ?*, *As-tu quel
+âge ?*: a question word may come last only in the plain question (*Tu as quel âge ?*). In
+29 sets, since the first sessions, the checker built those forms itself: 174 of 174 were
+let pass. Now none, with a message that says why (`CXF.wrongOrder`), and it never speaks on any
+of the course's 20,000 right lines.
+
+**2 · Nonsense taken as right.** In answers of two sentences the checker moved words from one
+into the other (*Est-ce que je ne peux pas. C'est possible mercredi ?*): seven sets in French, and
+one in **German** (d31.7, *Wir schon? jetzt müssen noch viel einkaufen.*). Mended in both.
+
+**3 · Right French refused.** 264 of 354 new natural answers. Now 28, on purpose (another
+word, no *por favor* where it is asked). About 420 lines went into a new field, **`also`**: accepted, but not
+taught: never recorded, never shown, never taken as the closest answer. So accepting more costs no
+voice and doesn't crowd the screen.
+
+**4 · Messages.** 162 wrong answers: none let pass. Some 35 frequent mistakes of a Spanish
+speaker had no reason given and now do (*en pied, j'ai fièvre, constipé, sort* for *part, il
+faut* for *il manque, tu as la raison*…). For every lesson: *à le dos* → **au**, *de le sport* → **du**,
+*du âge* → **de l'**; and the **wrong gender of a noun** says so from the decks (*la musée* → «**musée** es
+masculino: **le musée**»; *ta adresse* → **ton adresse**): of 1,257 sentences typed with the other article, 848 name it, and
+it keeps quiet about jobs a woman has too (*ma chef*). *Je pense que ce n'est pas possible* is told it is right French, not a mistake. Rarer mistakes
+still get only the lesson's rule.
+
+**5 · Content mended.** One quiz said *il* of *la veste*. Nothing else.
+
+**6 · Tracking and logs.** One bug, older than this session: *pourriez-vous, feras-tu, as-tu
+fait* were read as one word, so the **verb log** noted a miss for a right verb when another word of the
+sentence was wrong (some 20 questions). Mended; and a line right with another verb no longer credits the one
+it didn't use. What was logged before is left as it is. The rest agrees: every rule climbs, a miss opens its 🩹 repair,
+a second one drops it; learning, usage and verb logs say the same; an older app keeps
+what it doesn't know. The upgrade test now types a real mistake in **every** new lesson (it did in four of seven).
+
+**7 · Scale.** French course files: 2.23 MB, 566 KB compressed (German 2.4 MB). Saved state in the
+upgrade test: 419 KB of the 1 MB a cloud document holds. A wrong answer is checked in about 1 ms
+(44 ms the first time). The site: 529 MB of the 1 GB GitHub Pages allows (213 MB is the French voice);
+the history: 1.9 GB.
+
+**8 · Style.** Nothing wider than 360 px. Each unit: 2 sheets, 6 rules, 9 sets, 81 items (German
+units: 2, 7, 7–13, 71–132). An accepted line with a slip showed the same sentence twice: once now.
+
+**9 · German.** One bug found and mended (point 2). No lesson, deck or voice changed; the rest of what
+the shared files gained is behind `CX_FR`. `de.validate` 107,117 and `de.t-unit` 958: the baseline plus one check each, both new.
+`de.keys` 98,842, as before.
+
+**Tests.** `natural.txt` holds the new answers; `fr.t-unit` 1,425 → 1,935, `fr.validate` 130,636,
+`fr.keys` 106,117, none refused. `--matrix` 43 / 54 (the misses are the long breaks and the late starts, as always);
+`--on` and `--arrive --grow 1.3` pass. The full `check-all`: still running on the final
+code when this was first pushed.
+
+**Voice.** Nothing recorded, nothing needed: 58,478 / 58,478. December stays at 893,685.
 
 ### Voice: what's left (French)
 
@@ -2184,3 +2242,7 @@ What doesn't fit waits for the next month.
   lesson the sentence asked for is still the one asked for.
 - 23 Dec 2026 (Session 10) — *Gripa* → **un rhume**; *la grippe* is refused with its reason
   (influenza).
+- 23 Dec 2026 (Session 10 audit) — **The question word last** (*Tu as quel âge ?*) is right in the
+  plain question only, never with *est-ce que* or the verb first.
+- 23 Dec 2026 (Session 10 audit) — `a` holds what is **taught** (shown, recorded); `also` what is
+  only **accepted**. Accept as many as are right.

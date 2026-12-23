@@ -137,6 +137,8 @@ a later session that uploads its chapter.
      a drill has room for gives the least-asked ones in turn, its production last.
    - Tables: keep a sheet's table narrow enough for a phone (360px: two or three short
      columns, phrases not sentences) — t-course checks every table from Session 4 on.
+   - `also` (French): more right answers, only accepted: never shown, recorded or compared with
+     (`a` holds the taught ones).
    - `diag`: detectors that name the rule a wrong answer broke (swap · ending · seq ·
      pos · missing · extra · grow — the right word is the typed one plus an ending,
      `add: "e?s"` for des Auto → des Autos · order — the right words in another order: the

@@ -1426,5 +1426,10 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   ok(chk("d5.7", /^Nein, ich habe kein Auto/, "Ich habe nicht ein Auto.").lead === "Nein, " && !C.cxCheck(it, "Nein, ich habe nicht ein Auto.", sec).lead, "…and its missing Nein, is not marked as a mistake");
   ok(C.cxCheck(C.cxSet("d15.10").items.find(x => x.a && x.a.some(a => /E-Mail/.test(a))), "Ich schreibe ihr eine Email.", null).ok, "Email = E-Mail");
 }
+// two sentences: no word moves from one into the other («Wir schon? jetzt müssen noch viel einkaufen.» was accepted)
+{
+  const bad = Object.values(C.CX.sets).flatMap(st => (st.items || []).filter(it => it.k !== "order" && st.t !== "order" && !it.fixed).flatMap(it => C.cxOrders(it).filter(o => /[.!?…]\s+\S/.test(o)).map(o => st.id + ": " + o)));
+  ok(!bad.length, "an answer of two sentences keeps its words where they are", bad.slice(0, 3).join(" · "));
+}
 console.log(`course unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
