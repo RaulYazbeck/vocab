@@ -182,13 +182,13 @@ cxPack({
         ] },
         // ── 14.11: production — answer ──
         { id: "f14.11", ex: "14.11", t: "answer", end: true, title: "¿Cuál es?", how: "Contesta con **C'est** o **Ce sont**, lo del paréntesis y el relativo que toca.", items: [
-          { q: "C'est quel film ? (le film / je t'ai parlé de ce film hier)", a: ["C'est le film dont je t'ai parlé hier."], r: ["rlp.dont"] },
+          { q: "C'est quel film ? (le film / je t'ai parlé de ce film hier)", a: ["C'est le film dont je t'ai parlé hier.", "C'est celui dont je t'ai parlé hier."], r: ["rlp.dont"] },
           { q: "C'est qui, Julien ? (l'ami / je joue au foot avec lui)", a: ["C'est l'ami avec qui je joue au foot.", "C'est l'ami avec lequel je joue au foot.", "Julien, c'est l'ami avec qui je joue au foot.", "Julien, c'est l'ami avec lequel je joue au foot."], r: ["rlp.qui"] },
           { q: "Qu'est-ce qui t'intéresse dans ce travail ? (m'intéresser / les voyages)", a: ["Ce qui m'intéresse, c'est les voyages.", "Ce qui m'intéresse, ce sont les voyages.", "Ce qui m'intéresse dans ce travail, c'est les voyages.", "Ce qui m'intéresse dans ce travail, ce sont les voyages.", "Ce sont les voyages qui m'intéressent."], r: ["rlp.cequi"] },
           { q: "Qu'est-ce que tu veux pour ton anniversaire ? (vouloir / un vélo)", a: ["Ce que je veux, c'est un vélo.", "Ce que je veux pour mon anniversaire, c'est un vélo.", "Ce que je voudrais, c'est un vélo."], r: ["rlp.ceque"] },
           { q: "C'est quoi, cette boîte ? (la boîte / je range mes photos dans cette boîte)", a: ["C'est la boîte dans laquelle je range mes photos.", "C'est la boîte où je range mes photos."], r: ["rlp.lequel"] },
           { q: "C'est qui, cette dame ? (la dame / son fils est dans ma classe)", a: ["C'est la dame dont le fils est dans ma classe."], r: ["rlp.poss"] },
-          { q: "C'est quelle fête ? (la fête / je suis invité à cette fête)", a: ["C'est la fête à laquelle je suis invité.", "C'est la fête à laquelle je suis invitée."], r: ["rlp.auquel"] },
+          { q: "C'est quelle fête ? (la fête / je suis invité à cette fête)", a: ["C'est la fête à laquelle je suis invité.", "C'est la fête à laquelle je suis invitée.", "C'est la fête où je suis invité.", "C'est la fête où je suis invitée."], r: ["rlp.auquel"] },
           { q: "C'est quoi, ces outils ? (les outils / j'ai besoin de ces outils)", a: ["Ce sont les outils dont j'ai besoin.", "C'est les outils dont j'ai besoin."], r: ["rlp.dont"] },
           { q: "C'est quel musée ? (le musée / tu habites en face de ce musée)", a: ["C'est le musée en face duquel tu habites.", "C'est le musée en face duquel vous habitez."], r: ["rlp.duquel"] },
         ] },

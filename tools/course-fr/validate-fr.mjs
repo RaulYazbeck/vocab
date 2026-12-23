@@ -591,7 +591,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f11.13", "Se fue después de que llegaste. (ella)", "Elle est partie après que tu sois arrivé.", "cjs.apres", "indicativo"],
     ["f11.12", "Elle éteint la télé avant de sortir.", "Elle éteint la télé avant sortir.", "cjs.same", "avant de"],
     ["f11.12", "Elle éteint la télé avant de sortir.", "Elle éteint la télé avant que sortir.", "cjs.same", "infinitivo"],
-    ["f11.17", "Cuando llegues, llámame.", "Quand tu arrives, appelle-moi.", "qnd.fut", "arriveras"],
+    ["f11.17", "Cuando llegues, te enseñaré la casa.", "Quand tu arrives, je te montrerai la maison.", "qnd.fut", "arriveras"],
     ["f11.17", "Cuando tenga dinero, compraré un carro.", "Quand j'aie de l'argent, j'achèterai une voiture.", "qnd.fut", "aurai"],
     ["f11.17", "Si llegas tarde, llámame.", "Si tu arriveras en retard, appelle-moi.", "qnd.si", "arrives"],
     ["f11.17", "Si llegas tarde, llámame.", "Quand tu arrives en retard, appelle-moi.", "qnd.si", "si"],

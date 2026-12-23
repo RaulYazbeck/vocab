@@ -124,6 +124,19 @@ lessons and *what* each must teach; this file says *how*.
 - From Session 8: a `seq` detector reads only its **first two** words; a run that
   starts with `***` shows its asterisks (write `*text **bold***`, not `***bold**
   text*`); a lesson with 7 rules needs `testout: { n: 7, miss: 1 }`.
+- From the Session 8 audit (23 Dec 2026):
+  - **Never strike a sentence French people say correctly** in a trap, a quiz or
+    an explanation (*appelle-moi quand tu arrives*, *dès que tu arrives*). If the
+    drill wants another form, say «aquí practicas…», not «está mal».
+  - **A message must be true of a natural other answer**, not only of the
+    typical mistake: type the sentence a different way (another verb, the thing
+    repeated, *tu peux…* for an order) and read what it says.
+  - Accents don't count in a detector's `tok`: `de` is also *dè*, `ou` is also
+    *où*, `a` is also *à*. Two uses of one word in a sentence (*où est la clé
+    **que***…) need the item's own `diag`.
+  - An answer without its *Oui, / Non,* is right (the engine does it, only in
+    `t: "answer"` sets): don't list it. `node tools/course/keys.mjs --lang fr`
+    types every answer as phones do (curly apostrophe, no hyphens, no accents).
 
 ## 3. Place in the course
 

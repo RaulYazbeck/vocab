@@ -6856,6 +6856,7 @@ s	_course:s2.disc	Ils disent: Nous vendons notre maison.
 s	_course:s2.disc	Ils m'ont demandé si j'étais marié.
 s	_course:s2.disc	Ils m'ont dit qu'ils avaient adoré mon gâteau.
 s	_course:s2.disc	Ils ont demandé s'il y avait un hôtel dans le coin.
+s	_course:s2.disc	Ils ont demandé s'il y avait un hôtel dans les environs.
 s	_course:s2.disc	Ils ont demandé s'il y avait un hôtel pas loin.
 s	_course:s2.disc	Ils ont demandé s'il y avait un hôtel près d'ici.
 s	_course:s2.disc	Ils ont demandé s'il y avait un hôtel près de là.
@@ -7003,6 +7004,7 @@ s	_course:s2.dpron	Je te la prête.
 s	_course:s2.dpron	Je vais la leur annoncer dimanche, après le repas.
 s	_course:s2.dpron	Je vais le leur présenter.
 s	_course:s2.dpron	Je vais les leur montrer.
+s	_course:s2.dpron	Je vais lui en donner un morceau.
 s	_course:s2.dpron	Je vais lui en donner un peu.
 s	_course:s2.dpron	Je vais présenter mon frère à mes collègues.
 s	_course:s2.dpron	Je veux le lui dire.
@@ -7015,6 +7017,7 @@ s	_course:s2.dpron	La vérité? Je la leur dirai demain.
 s	_course:s2.dpron	Le dossier? Hier, je le leur ai envoyé.
 s	_course:s2.dpron	Le dossier? Je le leur ai envoyé hier.
 s	_course:s2.dpron	Le gâteau? Je lui en donnerai un peu.
+s	_course:s2.dpron	Le gâteau? Je vais lui en donner un morceau.
 s	_course:s2.dpron	Le gâteau? Je vais lui en donner un peu.
 s	_course:s2.dpron	Le livre? Demain, je le lui donne.
 s	_course:s2.dpron	Le livre? Je le lui donne demain.
@@ -7239,14 +7242,6 @@ s	_course:s2.indq	Vous savez où la gare est?
 s	_course:s2.indq	Vous savez à quelle heure le musée ouvre?
 s	_course:s2.indq	Vous savez à quelle heure ouvre le musée?
 s	_course:s2.quand	Appelle-moi dès que tu seras chez toi.
-s	_course:s2.quand	Appelle-moi lorsque tu arriveras.
-s	_course:s2.quand	Appelle-moi lorsque tu seras arrivé.
-s	_course:s2.quand	Appelle-moi lorsque tu seras arrivée.
-s	_course:s2.quand	Appelle-moi lorsque tu seras là.
-s	_course:s2.quand	Appelle-moi quand tu arriveras.
-s	_course:s2.quand	Appelle-moi quand tu seras arrivé.
-s	_course:s2.quand	Appelle-moi quand tu seras arrivée.
-s	_course:s2.quand	Appelle-moi quand tu seras là.
 s	_course:s2.quand	Appelle-moi si tu arrives en retard.
 s	_course:s2.quand	Appelle-moi si tu arrives tard.
 s	_course:s2.quand	Appelle-moi si tu es en retard.
@@ -7282,6 +7277,8 @@ s	_course:s2.quand	Dès qu'elle aura la réponse, elle nous le dira.
 s	_course:s2.quand	Dès qu'il aura fini son travail, il passera nous voir.
 s	_course:s2.quand	Dès qu'il finira son travail, il passera nous voir.
 s	_course:s2.quand	Dès qu'ils partiront, je rangerai la maison.
+s	_course:s2.quand	Dès que j'ai fini, je pars.
+s	_course:s2.quand	Dès que j'ai fini, je sors.
 s	_course:s2.quand	Dès que j'aurai fini, je pars.
 s	_course:s2.quand	Dès que j'aurai fini, je partirai.
 s	_course:s2.quand	Dès que j'aurai fini, je sors.
@@ -7388,6 +7385,14 @@ s	_course:s2.quand	Je sortirai dès que j'aurai terminé.
 s	_course:s2.quand	Je sortirai dès que je finirai.
 s	_course:s2.quand	Je sortirai dès que je finis.
 s	_course:s2.quand	Je sortirai dès que je terminerai.
+s	_course:s2.quand	Je te ferai visiter la maison quand tu arriveras.
+s	_course:s2.quand	Je te ferai visiter la maison quand tu seras arrivé.
+s	_course:s2.quand	Je te ferai visiter la maison quand tu seras arrivée.
+s	_course:s2.quand	Je te ferai visiter la maison quand tu seras là.
+s	_course:s2.quand	Je te montrerai la maison quand tu arriveras.
+s	_course:s2.quand	Je te montrerai la maison quand tu seras arrivé.
+s	_course:s2.quand	Je te montrerai la maison quand tu seras arrivée.
+s	_course:s2.quand	Je te montrerai la maison quand tu seras là.
 s	_course:s2.quand	Je te rappelle dès que je rentre chez moi.
 s	_course:s2.quand	Je te rappelle dès que je rentrerai chez moi.
 s	_course:s2.quand	Je te rappelle dès que je serai rentré chez moi.
@@ -7414,11 +7419,15 @@ s	_course:s2.quand	Je vivais à Guadalajara quand j'étais petite.
 s	_course:s2.quand	Lorsque j'aurai de l'argent, j'achèterai une voiture.
 s	_course:s2.quand	Lorsque j'aurai de l'argent, je m'achèterai une voiture.
 s	_course:s2.quand	Lorsque j'aurai de l'argent, je vais acheter une voiture.
-s	_course:s2.quand	Lorsque tu arriveras, appelle-moi.
+s	_course:s2.quand	Lorsque tu arriveras, je te ferai visiter la maison.
+s	_course:s2.quand	Lorsque tu arriveras, je te montrerai la maison.
 s	_course:s2.quand	Lorsque tu liras cette lettre, je serai déjà loin.
-s	_course:s2.quand	Lorsque tu seras arrivé, appelle-moi.
-s	_course:s2.quand	Lorsque tu seras arrivée, appelle-moi.
-s	_course:s2.quand	Lorsque tu seras là, appelle-moi.
+s	_course:s2.quand	Lorsque tu seras arrivé, je te ferai visiter la maison.
+s	_course:s2.quand	Lorsque tu seras arrivé, je te montrerai la maison.
+s	_course:s2.quand	Lorsque tu seras arrivée, je te ferai visiter la maison.
+s	_course:s2.quand	Lorsque tu seras arrivée, je te montrerai la maison.
+s	_course:s2.quand	Lorsque tu seras là, je te ferai visiter la maison.
+s	_course:s2.quand	Lorsque tu seras là, je te montrerai la maison.
 s	_course:s2.quand	Nous irons à la plage s'il fait beau demain.
 s	_course:s2.quand	On fera une fête quand tu auras ton diplôme.
 s	_course:s2.quand	On ira à la plage s'il fait beau demain.
@@ -7480,11 +7489,17 @@ s	_course:s2.quand	Quand nous aurons des enfants, nous déménagerons.
 s	_course:s2.quand	Quand nous vendrons la voiture, nous achèterons des vélos.
 s	_course:s2.quand	Quand nous étions petits, nous jouions dans la rue.
 s	_course:s2.quand	Quand tu arriveras à la gare, envoie-moi un message.
-s	_course:s2.quand	Quand tu arriveras, appelle-moi.
-s	_course:s2.quand	Quand tu seras arrivé, appelle-moi.
-s	_course:s2.quand	Quand tu seras arrivée, appelle-moi.
+s	_course:s2.quand	Quand tu arriveras, je te ferai visiter la maison.
+s	_course:s2.quand	Quand tu arriveras, je te montrerai la maison.
+s	_course:s2.quand	Quand tu arriveras, je vais te montrer la maison.
+s	_course:s2.quand	Quand tu seras arrivé, je te ferai visiter la maison.
+s	_course:s2.quand	Quand tu seras arrivé, je te montrerai la maison.
+s	_course:s2.quand	Quand tu seras arrivée, je te ferai visiter la maison.
+s	_course:s2.quand	Quand tu seras arrivée, je te montrerai la maison.
 s	_course:s2.quand	Quand tu seras grand, tu conduiras.
-s	_course:s2.quand	Quand tu seras là, appelle-moi.
+s	_course:s2.quand	Quand tu seras là, je te ferai visiter la maison.
+s	_course:s2.quand	Quand tu seras là, je te montrerai la maison.
+s	_course:s2.quand	Quand tu seras là, je vais te montrer la maison.
 s	_course:s2.quand	Quand tu seras à Paris, tu m'appelleras.
 s	_course:s2.quand	Quand tu verras Léa, tu lui diras bonjour.
 s	_course:s2.quand	Quand tu viendras à Mexico, je te ferai visiter la ville.
@@ -7752,6 +7767,7 @@ s	_course:s2.rel	Voilà l'hôtel. Ils ont dormi dans cet hôtel.
 s	_course:s2.rel	Voilà le parc où je cours le matin.
 s	_course:s2.rel	Voilà le vélo que mon père m'a offert.
 s	_course:s2.rel	Voilà le vélo. Mon père me l'a offert.
+s	_course:s2.relprep	C'est celui dont je t'ai parlé hier.
 s	_course:s2.relprep	C'est exactement la voiture dont je rêve.
 s	_course:s2.relprep	C'est l'acteur dont tout le monde parle.
 s	_course:s2.relprep	C'est l'ami avec lequel je joue au foot.
@@ -7762,6 +7778,8 @@ s	_course:s2.relprep	C'est la chaise où je me suis assis.
 s	_course:s2.relprep	C'est la chaise sur laquelle je me suis assis.
 s	_course:s2.relprep	C'est la collègue avec qui je déjeune.
 s	_course:s2.relprep	C'est la dame dont le fils est dans ma classe.
+s	_course:s2.relprep	C'est la fête où je suis invité.
+s	_course:s2.relprep	C'est la fête où je suis invitée.
 s	_course:s2.relprep	C'est la fête à laquelle je suis invité.
 s	_course:s2.relprep	C'est la fête à laquelle je suis invitée.
 s	_course:s2.relprep	C'est le film dont je t'ai parlé hier.
@@ -7978,8 +7996,6 @@ s	_course:s2.sj	Il faut que vous ayez de la patience.
 s	_course:s2.sj	Il faut que vous ayez votre passeport.
 s	_course:s2.sj	Il faut que vous enleviez vos chaussures et que vous fassiez votre lit.
 s	_course:s2.sj	Il faut que vous finissiez avant midi.
-s	_course:s2.sj	Il faut que vous soyez patient.
-s	_course:s2.sj	Il faut que vous soyez patiente.
 s	_course:s2.sj	Il faut que vous soyez patientes.
 s	_course:s2.sj	Il faut que vous soyez patients.
 s	_course:s2.sj	Il faut que vous veniez avec une photo.
@@ -8009,12 +8025,10 @@ s	_course:s2.sj	Le professeur veut que les élèves lisent ce roman.
 s	_course:s2.sj	Les élèves doivent savoir ce texte.
 s	_course:s2.sj	Ma femme veut que je sois à la maison à sept heures et que je prépare le dîner.
 s	_course:s2.sj	Mes parents veulent que j'aille les voir.
-s	_course:s2.sj	Mes parents veulent que je connaisse français.
-s	_course:s2.sj	Mes parents veulent que je connaisse le français.
 s	_course:s2.sj	Mes parents veulent que je parle français.
 s	_course:s2.sj	Mes parents veulent que je parle le français.
-s	_course:s2.sj	Mes parents veulent que je sache français.
 s	_course:s2.sj	Mes parents veulent que je sache le français.
+s	_course:s2.sj	Mes parents veulent que je sache parler français.
 s	_course:s2.sj	Nous devons attendre ici.
 s	_course:s2.sj	Tu dois mettre un manteau.
 s	_course:s2.sj	Tu dois partir.
@@ -8025,6 +8039,7 @@ s	_course:s2.sjuse	C'est dommage qu'on ne puisse pas entrer.
 s	_course:s2.sjuse	C'est dommage que l'on ne puisse pas entrer.
 s	_course:s2.sjuse	C'est dommage que tu ne puisses pas venir!
 s	_course:s2.sjuse	C'est dommage que tu ne puisses pas venir.
+s	_course:s2.sjuse	C'est possible qu'elle vienne.
 s	_course:s2.sjuse	C'est possible qu'il fasse froid.
 s	_course:s2.sjuse	C'est vraiment dommage que tu ne puisses pas venir. J'espère qu'on se verra bientôt.
 s	_course:s2.sjuse	Ce soir, je veux rester chez moi.
@@ -8060,10 +8075,10 @@ s	_course:s2.sjuse	Il est probable qu'ils arrivent en retard.
 s	_course:s2.sjuse	Il est probable qu'ils arriveront demain.
 s	_course:s2.sjuse	Il est probable qu'ils arriveront en retard.
 s	_course:s2.sjuse	Il est probable qu'ils seront en retard.
-s	_course:s2.sjuse	Il est probable que nous arriverons vers midi.
-s	_course:s2.sjuse	Il est probable que nous arrivons vers midi.
+s	_course:s2.sjuse	Il faut que tu ailles voir un médecin.
 s	_course:s2.sjuse	Il faut que tu lises cette lettre.
 s	_course:s2.sjuse	Il faut que tu voies un médecin.
+s	_course:s2.sjuse	Il faut que vous alliez voir un médecin.
 s	_course:s2.sjuse	Il faut que vous voyiez un médecin.
 s	_course:s2.sjuse	Il se peut qu'il fasse froid.
 s	_course:s2.sjuse	Il va pleuvoir demain?
@@ -8096,8 +8111,10 @@ s	_course:s2.sjuse	J'ai peur que mon fils tombe malade, et j'ai peur de parler e
 s	_course:s2.sjuse	J'aimerais que tu m'aides un peu.
 s	_course:s2.sjuse	J'aimerais que tu m'aides.
 s	_course:s2.sjuse	J'espère qu'il fera beau demain.
+s	_course:s2.sjuse	J'espère qu'il fera beau temps.
 s	_course:s2.sjuse	J'espère qu'il fera beau.
 s	_course:s2.sjuse	J'espère qu'il va faire beau demain.
+s	_course:s2.sjuse	J'espère qu'il va faire beau temps.
 s	_course:s2.sjuse	J'espère qu'il va faire beau.
 s	_course:s2.sjuse	J'espère que ma famille sera en bonne santé et que je réussirai mon examen.
 s	_course:s2.sjuse	J'espère que non, j'espère qu'il fera beau.
@@ -8188,6 +8205,9 @@ s	_course:s2.sjuse	Non, je préfère que vous restiez ici.
 s	_course:s2.sjuse	Non, je préfère que vous restiez un peu.
 s	_course:s2.sjuse	Non, je préfère que vous restiez.
 s	_course:s2.sjuse	Nous attendons un peu.
+s	_course:s2.sjuse	Nous espérons que vous allez passer de bonnes vacances.
+s	_course:s2.sjuse	Nous espérons que vous passerez de bonnes vacances.
+s	_course:s2.sjuse	Nous espérons que vous passez de bonnes vacances.
 s	_course:s2.sjuse	Nous mangeons dehors.
 s	_course:s2.sjuse	Nous ne pensons pas que le train parte à l'heure.
 s	_course:s2.sjuse	Nous pensons que le train part à l'heure.
@@ -8197,6 +8217,7 @@ s	_course:s2.sjuse	Nous sommes contents que vous soyez là.
 s	_course:s2.sjuse	Nous voulons que vous soyez heureux.
 s	_course:s2.sjuse	On dit que les robots vont nous remplacer. Je doute que ce soit possible avant longtemps.
 s	_course:s2.sjuse	On ne peut pas entrer.
+s	_course:s2.sjuse	Oui, c'est possible qu'elle vienne.
 s	_course:s2.sjuse	Oui, il est possible qu'elle vienne.
 s	_course:s2.sjuse	Oui, je pense qu'elle le parle.
 s	_course:s2.sjuse	Oui, je pense qu'elle parle bien japonais.
@@ -8272,7 +8293,7 @@ s	_course:s2.yen	J'y pense tous les jours.
 s	_course:s2.yen	J'y pense.
 s	_course:s2.yen	J'écris à la directrice.
 s	_course:s2.yen	Je m'en charge.
-s	_course:s2.yen	Je m'en occupe moi.
+s	_course:s2.yen	Je m'en occupe, moi.
 s	_course:s2.yen	Je m'en occupe.
 s	_course:s2.yen	Je m'intéresse à la photo.
 s	_course:s2.yen	Je m'occupe des enfants de ma sœur.
@@ -8313,7 +8334,7 @@ s	_course:s2.yen	Le voyage? Nous en parlons souvent.
 s	_course:s2.yen	Les araignées? Elle en a peur.
 s	_course:s2.yen	Les billets? C'est moi qui m'en occupe.
 s	_course:s2.yen	Les billets? Je m'en charge.
-s	_course:s2.yen	Les billets? Je m'en occupe moi.
+s	_course:s2.yen	Les billets? Je m'en occupe, moi.
 s	_course:s2.yen	Les billets? Je m'en occupe.
 s	_course:s2.yen	Les billets? Moi, je m'en occupe.
 s	_course:s2.yen	Les fantômes? Je n'y crois pas. La chance? J'y crois un peu.
@@ -8344,7 +8365,6 @@ s	_course:s2.yen	Nous en parlons souvent.
 s	_course:s2.yen	Nous y avons participé.
 s	_course:s2.yen	On a parlé de lui hier.
 s	_course:s2.yen	On me propose un travail à Paris. Je dois y réfléchir et en parler avec ma famille.
-s	_course:s2.yen	Oui, beaucoup, je m'y intéresse.
 s	_course:s2.yen	Oui, elle pense encore à lui.
 s	_course:s2.yen	Oui, elle pense souvent à lui.
 s	_course:s2.yen	Oui, elle pense toujours à lui.
@@ -8356,6 +8376,7 @@ s	_course:s2.yen	Oui, j'en ai très envie.
 s	_course:s2.yen	Oui, j'en ai vraiment envie.
 s	_course:s2.yen	Oui, j'y pense beaucoup.
 s	_course:s2.yen	Oui, j'y pense souvent.
+s	_course:s2.yen	Oui, j'y pense toujours.
 s	_course:s2.yen	Oui, j'y pense tous les jours.
 s	_course:s2.yen	Oui, j'y pense tout le temps.
 s	_course:s2.yen	Oui, j'y pense très souvent.
@@ -8363,6 +8384,7 @@ s	_course:s2.yen	Oui, j'y pense.
 s	_course:s2.yen	Oui, j'y réfléchirai.
 s	_course:s2.yen	Oui, je m'en souviens.
 s	_course:s2.yen	Oui, je m'y intéresse beaucoup.
+s	_course:s2.yen	Oui, je m'y intéresse vraiment beaucoup.
 s	_course:s2.yen	Oui, je me la rappelle.
 s	_course:s2.yen	Oui, je me souviens bien d'elle.
 s	_course:s2.yen	Oui, je me souviens d'elle.
@@ -8390,6 +8412,7 @@ s	_course:s2.yen	Tu as envie de ce voyage?
 s	_course:s2.yen	Tu as peur de quoi?
 s	_course:s2.yen	Tu as rangé ta chambre? Non, je vais m'en occuper ce soir.
 s	_course:s2.yen	Tu crois à la chance?
+s	_course:s2.yen	Tu es en train de penser à quoi?
 s	_course:s2.yen	Tu es triste. De quoi as-tu peur?
 s	_course:s2.yen	Tu es triste. De quoi est-ce que tu as peur?
 s	_course:s2.yen	Tu es triste. De quoi tu as peur?
@@ -8419,11 +8442,13 @@ s	_course:s2.yen	À qui tu écris?
 s	_course:s2.yen	À qui tu écris? À ma sœur.
 s	_course:s2.yen	À qui écris-tu?
 s	_course:s2.yen	À quoi es-tu en train de penser?
+s	_course:s2.yen	À quoi est-ce que tu es en train de penser?
 s	_course:s2.yen	À quoi est-ce que tu penses avant de dormir? De quoi est-ce que tu as peur? Sur qui est-ce que tu peux compter?
 s	_course:s2.yen	À quoi est-ce que tu penses?
 s	_course:s2.yen	À quoi est-ce que tu t'intéresses?
 s	_course:s2.yen	À quoi penses-tu?
 s	_course:s2.yen	À quoi t'intéresses-tu?
+s	_course:s2.yen	À quoi tu es en train de penser?
 s	_course:s2.yen	À quoi tu penses?
 s	_course:s2.yen	À quoi tu penses? À mes vacances.
 s	_course:s2.yen	À quoi tu t'intéresses?
@@ -8929,8 +8954,8 @@ s	_sheet:cxf.sju1	Je doute qu'il sache.
 s	_sheet:cxf.sju1	Je préfère que tu le fasses.
 s	_sheet:cxf.sju1	Je préfère que tu viennes demain.
 s	_sheet:cxf.sju1	Je veux que tu m'écoutes.
-s	_sheet:cxf.sju2	Il est probable qu'il arrivera en retard.
 s	_sheet:cxf.sju2	Il est probable qu'il pleuvra.
+s	_sheet:cxf.sju2	Il est probable qu'il sera en retard.
 s	_sheet:cxf.sju2	Je crois qu'elle a raison.
 s	_sheet:cxf.sju2	Je crois qu'il est tard.
 s	_sheet:cxf.sju2	Je ne crois pas qu'il soit tard.

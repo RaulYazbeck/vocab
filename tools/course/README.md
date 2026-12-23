@@ -323,6 +323,14 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node ../course-fr/strings.mjs     # the screen strings still missing their Spanish
     APP=fr node ../sync/sim-two-devices.mjs   # S.course and S.writing across two devices (gv5_fr)
 
+## Typed as phones type — `tools/course/keys.mjs`
+
+    node tools/course/keys.mjs [--lang fr]
+
+Every right answer with a curly apostrophe, no punctuation, all capitals, no
+accents, no hyphens…, and without its *Ja, / Nein, / Oui, / Non,*: all must stay
+right (`de.keys`, `fr.keys` in check-all).
+
 ## Everything at once — `tools/check-all.mjs`
 
 One command runs every check of both apps and sums them up (pass / FAILED,

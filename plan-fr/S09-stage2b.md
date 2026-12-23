@@ -40,3 +40,21 @@ it) — never half-build a lesson.
   ready-made forms: s2.pq is the place that teaches them.
 - s2.quand trains *si* + présent and *quand* + futur: s2.cond starts from there.
 - s2.disc uses the conditionnel as the future of the past: s2.cp may lean on it.
+
+## From the Session 8 audit (23 Dec 2026)
+
+- **s2.oral**: *appelle-moi quand tu arrives* (present after *quand* in an order)
+  and *dès que je finis* are everyday French: s2.quand says so and trains the
+  futur. Don't contradict it.
+- **s2.cond**: s2.quand says «el **si** de condición nunca lleva futur», and
+  s2.indq says the other *si* does (*je ne sais pas s'il **viendra***). Keep the
+  two apart by name.
+- **s2.relief**: s1.resp trains the short *moi si, pas moi, moi non plus*. If a
+  drill of s2.relief trains the little word *oui / non / si* itself, its set must
+  not be `t: "answer"` or must join s1.resp in `cxLeadless` (`js/course-de.js`):
+  elsewhere the engine accepts an answer without it.
+- **s2.neg3, s2.oral**: *ne* dropped is right with a note everywhere: a drill
+  whose point is *ne* needs another kind of question (pick, order).
+- **Voice:** about 152,000 characters left in December; Session 8 took 74,000
+  for ten lessons, so count about 105,000 for these fourteen. If the rest of the
+  work falls in January, the month starts again at 900,000.

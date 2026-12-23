@@ -1374,6 +1374,12 @@ sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
   (asked twice already: it opens tomorrow's first session, after the repairs, and tomorrow's plan counts it). (8) *The
   pace and the date* don't change: the plan is made the same way. Checked: sim-app (12 days, mix-ups): every day ends
   at 🩹 0 · 📚 0 with the plan met, no session over its length, Regular = Long whenever the day fits.
+- 23 Dec 2026 — **Four answers the German course refused or misquoted** (found by the
+  French Session 8 audit, `PLAN-FR.md` §10): *Wie geht’s* with a phone's curly apostrophe
+  (and *gehts*) is right; *Email, E Mail* = *E-Mail*; an answer without its *Ja, / Nein,*
+  is right in the drills that ask a question («Hast du ein Auto? (nein)» — *Ich habe kein
+  Auto.*), with the full answer shown — not *Doch*, not the opposite word; the verb message
+  quotes my umlauts (*not fährt*, it said *not fahrt*). New check: `tools/course/keys.mjs`.
 
 ## 15. Parked — for later
 

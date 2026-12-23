@@ -55,6 +55,9 @@ cxPack({
         { t: "swap", from: "^(que|qu'|qu)$", to: "^quoi$", rule: "yev.quoi", msg: "Después de *à* o *de*, *qué* es **quoi**.", hard: true },
         { t: "swap", from: "^qui$", to: "^quoi$", rule: "yev.quoi", msg: "Preguntas por una **cosa**: **quoi**. *Qui* es para personas.", hard: true },
         { t: "swap", from: "^(quoi|que|qu')$", to: "^qui$", rule: "yev.quoi", msg: "Preguntas por una **persona**: **qui**.", hard: true },
+        { t: "seq", seq: ["(a|de|d'|au|du|aux|des)", "(la|l'|le|les|mon|ma|mes|ton|ta|tes|notre|votre|ce|cet|cette|ces)"], rule: "", msg: "No repitas la cosa ni a la persona: va el pronombre (**y**, **en**, o *à / de* + **lui, elle, eux**)." },
+        { t: "seq", seq: ["en", "(quoi|qui)"], rule: "yev.quoi", msg: "La pregunta empieza con la preposición que pide el verbo en francés: **à** o **de**, no *en*." },
+        { t: "swap", from: "^en$", to: "^(de|d')$", rule: "yev.pers", msg: "Es una **persona**, y *en* es para cosas: **de** + **lui, elle, eux**.", hard: true },
         { t: "swap", from: "^(en|dans|avec|sur)$", to: "^(a|au|aux|de|d'|du|des)$", rule: "", msg: "*Pensar **en**, soñar **con***: el francés usa *à* o *de* → aquí, **{right}**.", hard: true },
         { t: "swap", from: "^en$", to: "^y$", rule: "yev.y", msg: "Este verbo pide **à**: con una cosa, **y**. (*En* es para los que piden *de*.)", hard: true },
         { t: "swap", from: "^y$", to: "^en$", rule: "yev.en", msg: "Este verbo pide **de**: con una cosa, **en**. (*Y* es para los que piden *à*.)", hard: true },
@@ -141,13 +144,13 @@ cxPack({
         ] },
         // ── 8.38: production — answer ──
         { id: "f8.38", ex: "8.38", t: "answer", end: true, title: "Contesta con un pronombre", how: "Una oración completa, sin repetir la cosa ni a la persona.", items: [
-          { q: "Tu penses souvent à ton pays ? (oui)", a: ["Oui, j'y pense souvent.", "Oui, j'y pense très souvent.", "Oui, j'y pense beaucoup.", "Oui, j'y pense tout le temps.", "Oui, j'y pense tous les jours.", "Oui, j'y pense."], r: ["yev.y"] },
+          { q: "Tu penses souvent à ton pays ? (oui)", a: ["Oui, j'y pense souvent.", "Oui, j'y pense très souvent.", "Oui, j'y pense beaucoup.", "Oui, j'y pense tout le temps.", "Oui, j'y pense tous les jours.", "Oui, j'y pense.", "Oui, j'y pense toujours."], r: ["yev.y"] },
           { q: "Tu as besoin de ton ordinateur ce soir ? (non)", a: ["Non, je n'en ai pas besoin.", "Non, je n'en ai pas besoin ce soir.", "Non, ce soir, je n'en ai pas besoin.", "Non, je n'en ai plus besoin."], r: ["yev.en"] },
           { q: "Tu te souviens de ton premier professeur ? (oui)", a: ["Oui, je me souviens de lui.", "Oui, je me souviens bien de lui.", "Oui, je me souviens très bien de lui.", "Oui, je me souviens d'elle.", "Oui, je me souviens bien d'elle.", "Oui, je me souviens très bien d'elle."], r: ["yev.pers"] },
           { q: "Vous avez parlé du prix ? (oui / hier)", a: ["Oui, nous en avons parlé hier.", "Oui, on en a parlé hier.", "Oui, j'en ai parlé hier.", "Oui, hier, nous en avons parlé.", "Oui, hier, on en a parlé."], r: ["yev.en"] },
           { q: "Tu crois à la chance ? (non)", a: ["Non, je n'y crois pas.", "Non, je n'y crois plus.", "Non, je n'y crois pas du tout.", "Non, je n'y crois pas vraiment."], r: ["yev.y"] },
           { q: "Elle pense encore à Marc ? (oui)", a: ["Oui, elle pense encore à lui.", "Oui, elle pense toujours à lui.", "Oui, elle pense souvent à lui.", "Oui, elle pense à lui."], r: ["yev.pers"] },
-          { q: "Tu t'intéresses à l'histoire ? (oui, beaucoup)", a: ["Oui, je m'y intéresse beaucoup.", "Oui, beaucoup, je m'y intéresse."], r: ["yev.y"] },
+          { q: "Tu t'intéresses à l'histoire ? (oui, beaucoup)", a: ["Oui, je m'y intéresse beaucoup.", "Oui, je m'y intéresse vraiment beaucoup."], r: ["yev.y"] },
           { q: "Tu as envie de ce voyage ? (oui, très)", a: ["Oui, j'en ai très envie.", "Oui, j'en ai vraiment envie."], r: ["yev.en"] },
           { q: "Tu peux compter sur tes voisins ? (oui)", a: ["Oui, je peux toujours compter sur eux.", "Oui, je peux vraiment compter sur eux.", "Oui, je peux compter sur eux."], r: ["yev.pers"] },
           { q: "Tu vas réfléchir à mon idée ? (oui)", a: ["Oui, je vais bien y réfléchir.", "Oui, je vais y réfléchir.", "Oui, j'y réfléchirai.", "Oui, je vais y penser."], r: ["yev.y"] },
@@ -155,14 +158,14 @@ cxPack({
         // ── 8.39: production — from Spanish ──
         { id: "f8.39", ex: "8.39", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. En francés, *en eso* y *de eso* no se callan.", items: [
           { q: "¿El examen? Pienso en eso todos los días.", a: ["L'examen ? J'y pense tous les jours.", "J'y pense tous les jours.", "L'examen ? J'y pense chaque jour.", "J'y pense chaque jour.", "L'examen ? Tous les jours, j'y pense.", "Tous les jours, j'y pense."], r: ["yev.y"] },
-          { q: "¿En qué estás pensando?", a: ["À quoi tu penses ?", "À quoi est-ce que tu penses ?", "À quoi penses-tu ?", "Tu penses à quoi ?", "À quoi es-tu en train de penser ?"], r: ["yev.quoi"] },
+          { q: "¿En qué estás pensando?", a: ["À quoi tu penses ?", "À quoi est-ce que tu penses ?", "À quoi penses-tu ?", "Tu penses à quoi ?", "À quoi es-tu en train de penser ?", "À quoi tu es en train de penser ?", "À quoi est-ce que tu es en train de penser ?", "Tu es en train de penser à quoi ?"], r: ["yev.quoi"] },
           { q: "¿El dinero? No lo necesito.", a: ["L'argent ? Je n'en ai pas besoin.", "Je n'en ai pas besoin."], r: ["yev.en"] },
           { q: "¿Paul? Hablamos de él ayer.", a: ["Paul ? Nous avons parlé de lui hier.", "Paul ? On a parlé de lui hier.", "Nous avons parlé de lui hier.", "On a parlé de lui hier.", "Paul ? Hier, nous avons parlé de lui.", "Paul ? Hier, on a parlé de lui.", "Hier, nous avons parlé de lui.", "Hier, on a parlé de lui."], r: ["yev.pers"] },
           { q: "¿De qué tienes miedo?", a: ["De quoi tu as peur ?", "De quoi est-ce que tu as peur ?", "De quoi as-tu peur ?", "Tu as peur de quoi ?"], r: ["yev.quoi"] },
           { q: "¿Esa canción? Sí, me acuerdo.", a: ["Cette chanson ? Oui, je m'en souviens.", "Oui, je m'en souviens.", "Cette chanson ? Oui, je me la rappelle.", "Oui, je me la rappelle."], r: ["yev.en"], diag: [{ t: "swap", from: "^rappelle$", to: "^souviens$", rule: "yev.en", msg: "*Je m'en rappelle* se oye mucho, pero lo correcto es *je m'en souviens* o *je me la rappelle*.", hard: true }] },
           { q: "¿Mis hermanas? Pienso mucho en ellas.", a: ["Mes sœurs ? Je pense beaucoup à elles.", "Mes sœurs ? Je pense souvent à elles.", "Je pense beaucoup à elles.", "Je pense souvent à elles."], r: ["yev.pers"] },
           { q: "¿La política? Me interesa mucho.", a: ["La politique ? Je m'y intéresse beaucoup.", "Je m'y intéresse beaucoup.", "La politique ? Ça m'intéresse beaucoup.", "Ça m'intéresse beaucoup.", "La politique ? Elle m'intéresse beaucoup.", "Elle m'intéresse beaucoup."], r: ["yev.y"] },
-          { q: "¿Los boletos? Yo me encargo.", a: ["Les billets ? Je m'en occupe.", "Les billets ? Je m'en occupe moi.", "Je m'en occupe.", "Je m'en occupe moi.", "Les billets ? Moi, je m'en occupe.", "Moi, je m'en occupe.", "Les billets ? C'est moi qui m'en occupe.", "C'est moi qui m'en occupe.", "Les billets ? Je m'en charge.", "Je m'en charge."], r: ["yev.en"] },
+          { q: "¿Los boletos? Yo me encargo.", a: ["Les billets ? Je m'en occupe.", "Les billets ? Je m'en occupe, moi.", "Je m'en occupe.", "Je m'en occupe, moi.", "Les billets ? Moi, je m'en occupe.", "Moi, je m'en occupe.", "Les billets ? C'est moi qui m'en occupe.", "C'est moi qui m'en occupe.", "Les billets ? Je m'en charge.", "Je m'en charge."], r: ["yev.en"] },
         ] },
         // ── 8.40: production — write your own ──
         { id: "f8.40", ex: "8.40", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

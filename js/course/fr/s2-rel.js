@@ -222,7 +222,7 @@ cxPack({
           { q: "La carta que escribiste es muy bonita.", a: ["La lettre que tu as écrite est très belle.", "La lettre que tu as écrite est très jolie.", "La lettre que vous avez écrite est très belle.", "La lettre que vous avez écrite est très jolie."], r: ["rel.pp", "rel.que"] },
           { q: "¿Cómo se llama la chica que él ama?", a: ["Comment s'appelle la fille qu'il aime ?", "La fille qu'il aime s'appelle comment ?", "Comment est-ce que la fille qu'il aime s'appelle ?", "Comment s'appelle la femme qu'il aime ?", "Quel est le nom de la fille qu'il aime ?"], r: ["rel.elis", "rel.que"] },
           { q: "Busco la calle donde está el museo.", a: ["Je cherche la rue où se trouve le musée.", "Je cherche la rue où est le musée.", "Je cherche la rue où se situe le musée.", "Je cherche la rue où le musée se trouve.", "Je cherche la rue où le musée est."], r: ["rel.ou"] },
-          { q: "¿Dónde está la llave que te di?", a: ["Où est la clé que je t'ai donnée ?", "Où est la clé que je vous ai donnée ?", "Elle est où, la clé que je t'ai donnée ?"], r: ["rel.pp", "rel.que"] },
+          { q: "¿Dónde está la llave que te di?", a: ["Où est la clé que je t'ai donnée ?", "Où est la clé que je vous ai donnée ?", "Elle est où, la clé que je t'ai donnée ?"], r: ["rel.pp", "rel.que"], diag: [{ t: "missing", tok: "^ou$", rule: "", msg: "Falta la pregunta: *dónde* es **où**." }] },
           { q: "Eres tú quien tiene razón.", a: ["C'est toi qui as raison."], r: ["rel.acc", "rel.elis"] },
         ] },
         // ── 14.7: production — write your own ──

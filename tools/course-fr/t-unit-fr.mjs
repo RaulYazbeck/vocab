@@ -649,7 +649,7 @@ globalThis.__today = "2026-12-14";
     ["f11.13", "Salió sin que nadie lo viera. (él)", "Il est sorti sans que personne l'ait vu"],
     ["f11.13", "Espera aquí hasta que regrese yo.", "Attends-moi ici jusqu'à ce que je revienne"],
     ["f11.12", "les enfants ranger avant que leur père revenir", "Les enfants rangent avant que leur pere revienne"],
-    ["f11.17", "Cuando llegues, llámame.", "Appelle-moi quand tu seras là"],
+    ["f11.17", "Cuando llegues, te enseñaré la casa.", "Je te montrerai la maison quand tu seras là"],
     ["f11.17", "En cuanto termine, salgo.", "Dès que j'aurai terminé, je pars"],
     ["f11.17", "En cuanto puedas, mándame la dirección.", "Envoie-moi l'adresse dès que tu peux"],
     ["f11.17", "Si hace buen tiempo mañana, iremos a la playa.", "Demain, s'il fait beau, on ira à la plage"],
@@ -684,7 +684,7 @@ globalThis.__today = "2026-12-14";
     ["f11.13", "Salió sin decir nada. (él)", "Il est parti sans dire rien."],
     ["f11.13", "Desde que trabajo aquí, estoy contento.", "Depuis que je travaille ici, je sois content."],
     ["f11.13", "Salió sin que nadie lo viera. (él)", "Il est parti sans que personne le voit."],
-    ["f11.17", "Cuando llegues, llámame.", "Quand tu arrives, appelle-moi."],
+    ["f11.17", "Cuando llegues, te enseñaré la casa.", "Quand tu arrives, je te montrerai la maison."],
     ["f11.17", "Si llegas tarde, llámame.", "Si tu arriveras en retard, appelle-moi."],
     ["f11.17", "Cuando estoy cansado, tomo café. (siempre)", "Quand je serai fatigué, je bois du café."],
     ["f4.23", "¿Sabes dónde vive Marie?", "Tu sais où est-ce que Marie habite ?"],
@@ -790,6 +790,25 @@ globalThis.__today = "2026-12-14";
 for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (const r of sec.rules) {
   const n = Object.values(C.CX.sets).filter(s => !s.gen).flatMap(s => s.items.filter(i => (i.r || []).includes(r) && ["transform", "order", "answer", "compose", "translate"].includes(i.k || s.t))).length;
   ok(n >= 2, `${r}: ${n} sentences to build or say`);
+}
+
+// an answer without its Oui, / Non, (23 Dec 2026) — but not where oui / non / si is what's trained
+{
+  const find = (set, re) => C.cxSet(set).items.find(x => x.a && x.a.some(a => re.test(a)));
+  const chk = (set, re, t) => C.cxCheck(find(set, re), t, C.cxSection(C.cxSet(set).sec));
+  const y = chk("f8.38", /^Oui, j'y pense/, "J'y pense souvent.");
+  ok(y.ok && /^Oui, /.test(y.right), "«J'y pense souvent.» answers it; the full answer is shown", J(y));
+  ok(!chk("f8.38", /^Oui, j'y pense/, "Non, j'y pense souvent.").ok && !chk("f8.38", /^Oui, j'y pense/, "Oui.").ok, "…not with the opposite word, nor «Oui.» alone");
+  ok(!chk("f8.38", /^Oui, je me souviens d'elle/, "Je m'en souviens.").ok && /persona/.test(chk("f8.38", /^Oui, je me souviens d'elle/, "Je m'en souviens.").msg), "…a mistake in it still gets its message: a person is not *en*");
+  const si = C.cxSet("f19.3").items.find(x => (x.a || []).some(a => /^(Oui|Non|Si), /.test(a)));
+  ok(si && !C.cxCheck(si, si.a[0].replace(/^(Oui|Non|Si), /, ""), C.cxSection("s1.resp")).ok, "…in the lesson on oui / non / si it is asked");
+  // hyphens left out
+  const at = C.cxSet("f4.2").items.find(x => (x.a || []).some(a => /^A-t-il/.test(a)));
+  ok(C.cxCheck(at, "A t il faim ?", null).ok && !C.cxCheck(at, "A il faim ?", null).ok, "«A t il faim ?» lacks only its hyphens; «A il faim ?» its -t-");
+  // Stage 2A: explanations that must be true of what was written
+  ok(/que/.test(chk("f11.13", /^J'y vais à condition que/, "J'y vais si tu m'accompagnes.").msg) && !/bien que\*\* no lleva/.test(chk("f11.13", /^J'y vais à condition que/, "J'y vais si tu m'accompagnes.").msg), "si for à condition que: not told about bien que");
+  ok(/No repitas/.test(chk("f8.38", /je n'y crois pas/, "Non, je ne crois pas à la chance.").msg), "the thing repeated: «no repitas la cosa»");
+  ok(/orden/.test(chk("fx.dpr.4", /^Oui, envoie-les-moi/, "Oui, tu peux me les envoyer.").msg), "«tu peux me les envoyer»: right French, but an order is asked");
 }
 
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);

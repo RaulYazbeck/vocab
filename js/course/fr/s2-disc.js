@@ -21,7 +21,7 @@ cxPack({
           why: "*No sé **qué** quieres, dime **si** vienes*: la pregunta va dentro de otra oración. Funciona como en español, con una sorpresa: *qué* → **ce que**, nunca *qu'est-ce que*.",
           rid: ["inq.si", "inq.ce", "inq.mot", "inq.order"],
           rules: [
-            "Pregunta de sí o no → **si**: Je ne sais pas **si** elle vient. Con *il, ils* → **s'il**: Je me demande **s'il** pleut (*me pregunto si llueve*).",
+            "Pregunta de sí o no → **si**: Je ne sais pas **si** elle vient. Con *il, ils* → **s'il**: Je me demande **s'il** pleut. Este *si* sí puede llevar futur: Je ne sais pas s'il **viendra** (*si vendrá*).",
             "**Qué** → **ce que** (+ sujeto) o **ce qui** (+ verbo): Dis-moi **ce que** tu veux · Je ne sais pas **ce qui** se passe (*qué pasa*).",
             "**où, quand, comment, pourquoi, combien, qui, quel** no cambian: Tu sais **où** il habite ? · Dis-moi **pourquoi** tu pleures.",
             "Adentro, orden de oración normal: sin **est-ce que** y sin inversión. *Où est-ce qu'il est ?* → Je ne sais pas où **il est**. (Con un nombre también vale *où est la gare*.)",
@@ -53,13 +53,13 @@ cxPack({
       ],
       diag: [
         { t: "seq", seq: ["est", "ce", "(que|qu'|qui)"], rule: "inq.order", msg: "Adentro de otra oración desaparece **est-ce que**: *qu'est-ce que* → **ce que**; *où est-ce que* → **où**." },
+        { t: "swap", from: "^(que|qu')$", to: "^qui$", rule: "inq.ce", msg: "Sigue el verbo, sin sujeto: **ce qui**.", hard: true },
         { t: "seq", seq: ["(que|qu')", "est", "ce"], rule: "inq.ce", msg: "*Qu'est-ce que* adentro es **ce que**." },
         { t: "seq", seq: ["si", "(il|ils)"], rule: "inq.si", msg: "**Si** + *il, ils* → **s'il, s'ils**." },
         { t: "seq", seq: ["s'", "(elle|elles|on|un|une)"], rule: "inq.si", msg: "**Si** solo se corta ante *il, ils*: **si elle, si on**." },
         { t: "missing", tok: "^ce$", rule: "inq.ce", msg: "*Qué* o *lo que* adentro es **ce que / ce qui**: falta **ce**." },
         { t: "swap", from: "^(que|qu')$", to: "^(si|s')$", rule: "inq.si", msg: "Es una pregunta de sí o no: **si**.", hard: true },
         { t: "swap", from: "^(quoi)$", to: "^ce$", rule: "inq.ce", msg: "Con sujeto y verbo, *qué* es **ce que**; *quoi* solo va con infinitivo.", hard: true },
-        { t: "swap", from: "^(que|qu')$", to: "^qui$", rule: "inq.ce", msg: "Sigue el verbo, sin sujeto: **ce qui**.", hard: true },
         { t: "swap", from: "^qui$", to: "^(que|qu')$", rule: "inq.ce", msg: "Sigue el sujeto: **ce que**.", hard: true },
         { t: "swap", from: "^(si|s'|ce|que|qu')$", to: "^(ou|quand|comment|pourquoi|combien|qui|quel|quelle|quels|quelles)$", rule: "inq.mot", msg: "La palabra de la pregunta se queda: aquí, **{right}**.", hard: true },
         { t: "extra", tok: "^(si|s')$", rule: "inq.mot", msg: "Sobra **si**: ya hay otra palabra de pregunta." },
@@ -362,7 +362,7 @@ cxPack({
           { q: "Al día siguiente, me llamó. (ella)", a: ["Le lendemain, elle m'a appelé.", "Le lendemain, elle m'a appelée.", "Le lendemain, elle m'a téléphoné.", "Le jour suivant, elle m'a appelé.", "Le jour suivant, elle m'a appelée.", "Le jour suivant, elle m'a téléphoné.", "Le jour d'après, elle m'a appelé.", "Le jour d'après, elle m'a appelée.", "Le jour d'après, elle m'a téléphoné.", "Elle m'a appelé le lendemain.", "Elle m'a appelée le lendemain.", "Elle m'a téléphoné le lendemain."], r: ["dsc.time"] },
           { q: "Le dije que no viniera. (a él)", a: ["Je lui ai dit de ne pas venir."], r: ["dsc.de"] },
           { q: "Ella dice que su hermano vive en Canadá.", a: ["Elle dit que son frère habite au Canada.", "Elle dit que son frère vit au Canada."], r: ["dsc.que", "dsc.pers"] },
-          { q: "Preguntaron si había un hotel cerca. (ellos)", a: ["Ils ont demandé s'il y avait un hôtel près d'ici.", "Ils ont demandé s'il y avait un hôtel près de là.", "Ils ont demandé s'il y avait un hôtel à côté.", "Ils ont demandé s'il y avait un hôtel dans le coin.", "Ils ont demandé s'il y avait un hôtel tout près.", "Ils ont demandé s'il y avait un hôtel à proximité.", "Ils ont demandé s'il y avait un hôtel pas loin."], r: ["dsc.ask", "dsc.im"] },
+          { q: "Preguntaron si había un hotel cerca. (ellos)", a: ["Ils ont demandé s'il y avait un hôtel près d'ici.", "Ils ont demandé s'il y avait un hôtel près de là.", "Ils ont demandé s'il y avait un hôtel à côté.", "Ils ont demandé s'il y avait un hôtel dans le coin.", "Ils ont demandé s'il y avait un hôtel tout près.", "Ils ont demandé s'il y avait un hôtel à proximité.", "Ils ont demandé s'il y avait un hôtel pas loin.", "Ils ont demandé s'il y avait un hôtel dans les environs."], r: ["dsc.ask", "dsc.im"] },
         ] },
         // ── 17.7: production — write your own ──
         { id: "f17.7", ex: "17.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

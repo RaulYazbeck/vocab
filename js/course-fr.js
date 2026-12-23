@@ -50,7 +50,8 @@ function cxfWords(s) {
 // Loose key: no accents, no hyphens — a soft slip, said in the feedback.
 // (an apostrophe left out — «je n ai», easy on a phone — is a soft slip: n ai = n'ai)
 function cxfLoose(s) {
-  return cxfWords(cxfStrict(s).replace(/(^| )(j|l|m|t|s|n|c|d|qu) (?=[aeiouyhéèêàâîôûœ])/g, "$1$2'")).join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFC");
+  // (a t il, parle t elle: the hyphens left out — not an elided te)
+  return cxfWords(cxfStrict(s).replace(/ t (?=(il|elle|on)( |$))/g, "-t-").replace(/(^| )(j|l|m|t|s|n|c|d|qu) (?=[aeiouyhéèêàâîôûœ])/g, "$1$2'")).join(" ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFC");
 }
 function cxfToks(s) { return cxfLoose(s).split(" ").filter(Boolean); }
 const cxfPlain = w => String(w).normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");

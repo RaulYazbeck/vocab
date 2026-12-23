@@ -1413,5 +1413,17 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   const g = C.cxDiagnose({ diag: [{ t: "grow", add: "e|s|es", msg: "+{right}" }] }, ["auto"], ["autos"], null);
   ok(g && g.msg === "+autos", "…and still finds the ending", g);
 }
+// ── Typed on a phone, answered in short (23 Dec 2026): Wie geht’s · without the Ja, / Nein, ──
+{
+  const find = (set, re) => C.cxSet(set).items.find(x => x.a && x.a.some(a => re.test(a)));
+  const chk = (set, re, t) => C.cxCheck(find(set, re), t, C.cxSection(C.cxSet(set).sec));
+  for (const t of ["Wie geht's dir?", "Wie geht’s dir?", "Wie geht ‘s dir", "Wie gehts dir?"]) ok(chk("d30.4", /^Wie geht's dir/, t).ok, `«${t}» is right`);
+  const it = find("d5.7", /^Nein, ich habe kein Auto/), sec = C.cxSection("s0.neg");
+  const short = C.cxCheck(it, "Ich habe kein Auto.", sec), wrong = C.cxCheck(it, "Ich habe nicht ein Auto.", sec);
+  ok(short.ok && /^Nein, /.test(short.right), "«Ich habe kein Auto.» answers «Hast du ein Auto? (nein)»; the full answer is shown", short);
+  ok(!wrong.ok && wrong.msg === C.cxCheck(it, "Nein, ich habe nicht ein Auto.", sec).msg, "…a mistake in it still gets its own message", wrong);
+  ok(!C.cxCheck(it, "Ja, ich habe kein Auto.", sec).ok && !C.cxCheck(it, "Doch, ich habe kein Auto.", sec).ok && !C.cxCheck(it, "Nein.", sec).ok, "…the wrong little word, or only «Nein.», is not an answer");
+  ok(C.cxCheck(C.cxSet("d15.10").items.find(x => x.a && x.a.some(a => /E-Mail/.test(a))), "Ich schreibe ihr eine Email.", null).ok, "Email = E-Mail");
+}
 console.log(`course unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

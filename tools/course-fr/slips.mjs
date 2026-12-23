@@ -1,7 +1,7 @@
 // Reads a session's drills as a careless learner: every right answer with one
 // slip in it (a word missing, doubled, swapped with the next, a lost ending,
 // à / de, le / la…). Prints, to be READ, not counted:
-//   · the slips the checker lets pass (soft notes left out: spoken ne, hyphen);
+//   · the slips the checker lets pass (soft notes left out: spoken ne, hyphen, the Oui, / Non, not said);
 //   · each message with a few of the slips it was given for — does it speak
 //     about that slip? (Session 7 audit: «moin» was told «falta la concordancia»)
 //
@@ -38,6 +38,8 @@ for (const sec of secs) for (const id of sec.sets) {
       seen.add(m); n++;
       const r = C.cxCheck(it, m, sec);
       if (r.ok && (r.soft || []).length) r.soft.forEach(s => { soft[s] = (soft[s] || 0) + 1; });
+      // (Oui, / Non, left out: a right answer — tools/course/keys.mjs)
+      else if (r.ok && C.cxLoose(r.right.replace(/^(Oui|Non), +/, "")) === C.cxLoose(m)) soft.short = (soft.short || 0) + 1;
       else if (r.ok) passed.push(`${id} ${i + 1} · ${m}`);
       else if (r.msg) { const k = sec.id + " | " + r.msg.replace(/\*\*[^*]+\*\*/g, "…").replace(/«[^»]+»/g, "«…»").slice(0, 90); (by[k] = by[k] || []).push(`${id} ${i + 1} · ${m}\n        ⇒ ${r.msg}`); }
     }

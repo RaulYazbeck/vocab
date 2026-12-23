@@ -47,6 +47,7 @@ const course = lang => {
   return [
     C(p + "validate", lang, "tools/course/validate.mjs", L, { needs }),
     C(p + "t-unit", lang, "tools/course/t-unit.mjs", L, { needs }),
+    C(p + "keys", lang, "tools/course/keys.mjs", L, { needs }),
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
