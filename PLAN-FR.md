@@ -1580,7 +1580,8 @@ Nothing wider than 360 px.
 **6 · German.** No German lesson, deck or voice is changed. Three shared places
 are: no blank tile (German had none), an endings pattern means only those
 endings, and italics after «¿». Its checks: `de.validate` 107,103 as before,
-`de.t-unit` 945 → 948 (three new ones). None of its tests needed mending.
+`de.t-unit` 945 → 948 (three new ones). One shared test
+mended (below).
 
 **7 · Guards for Sessions 8–11** (in `fr.t-unit`): no blank tile; no answer that
 says the same thing twice; no markup in a name, none left over in a text; the
@@ -1589,7 +1590,10 @@ answer of a session with one slip in it. Session 7: 26,474 slips, 2 let pass,
 both correct French (*J'ai d'autres projets demain*). The recipe's §2 asks for it.
 
 **Checks.** `fr.validate` 76,950, `fr.t-unit` 564 → 576, `de.validate` 107,103,
-`de.t-unit` 948. Full `check-all`: running when this was written.
+`de.t-unit` 948. Full `check-all` on the final tree: **97 / 98**.
+The red one, `day.t-sounds-fr`, was the test: Verb Thread counts a word missed on
+its last column's own tone, and the test took that for silence. Seen again with
+the old test (1 game in 28), 0 in 28 with the mended one; both languages pass.
 
 **Voice.** 99 clips (3,587 characters), none refused; 52,664 / 52,664.
 December: 671,198 of the 900,000 guard.

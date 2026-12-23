@@ -21,7 +21,10 @@ const r = await page.evaluate(async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   // Every note a cue plays, by cue — the notes themselves, not the speaker.
   let calls = [], within = "";
-  window.playNotes = (notes, volume) => { if (within) (out.notes[within] = out.notes[within] || []).push({ f: notes.map(n => n.freq), v: volume }); };
+  // (Verb Thread sounds each column as you check it: a word whose last column is right, after a wrong
+  // one, is counted missed on the column's own right tone — its miss sounded where it happened.
+  // That tone, played directly, is a cue too — 23 Dec 2026: one red run in several, nothing silent.)
+  window.playNotes = (notes, volume) => { if (!within && volume >= 0.18) calls.push({ name: "columnTone", t: performance.now() }); if (within) (out.notes[within] = out.notes[within] || []).push({ f: notes.map(n => n.freq), v: volume }); };
   const CUES = ["playRight", "playCombo", "playSuccess", "playMiss", "playNear", "playBossHit"];
   [...CUES, "playPop", "playTick"].forEach(name => {
     const f = window[name];
@@ -72,7 +75,7 @@ const r = await page.evaluate(async () => {
       await wait(240);
     }
     // each answer: an answer cue within 60 ms of it
-    const cueAt = calls.filter(c => CUES.includes(c.name)).map(c => c.t);
+    const cueAt = calls.filter(c => CUES.includes(c.name) || (id === "thread" && c.name === "columnTone")).map(c => c.t);
     const silent = answers.filter(a => !cueAt.some(t => Math.abs(t - a.t) < 60));
     out.games.push({ id, right: answers.filter(a => a.k === "right").length, miss: answers.filter(a => a.k === "miss").length, silent: silent.map(a => a.k), cues: [...new Set(calls.map(c => c.name))] });
     if (typeof quitAllGames === "function") quitAllGames(); else stopActiveGame();
