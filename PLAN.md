@@ -1424,7 +1424,9 @@ What's left of it:
 rate, beantrage, manchmal, angenehm* (the best of several takes for zwar, allerdings, angenehm; a speech model, Whisper
 small, heard the old *rate* and *zwar* as English and the new ones as German — it can't judge *allerdings*, which it calls
 English even cut out of a good sentence: that one is for the ear). 🌧️ Word Rain says a caught word (it only said a missed
-one). Settings → Account → For developers: one tap copies the voice log and the word edits together. Pack `ed71d875c637`,
+one). Settings → Account → For developers: one tap copies the voice log and the word edits together; copying
+changes nothing — an entry leaves by itself once the pack on the device has a newer recording (manifest `hist` / `redo`),
+or a silent place speaks again after an app update. Pack `ed71d875c637`,
 70,661 / 70,661 texts. **Characters this month (December 2026): 671,469** of the 900,000 guard.
 
 **20 Dec 2026 — the verb forms `c6683ba` added (14 Dec), recorded.** `runtime.mjs --lang de` (its remembered levels

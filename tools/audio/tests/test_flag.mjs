@@ -1,5 +1,6 @@
 // The ⚑ flag: appears after a recording, hides for the phone voice, note dialog, Settings copy/clear —
-// and the word edits copied along with the voice log.
+// and the word edits copied along with the voice log. Copying changes nothing: what leaves the log is what
+// was fixed (a new recording: tools/sync/test-voice-log.mjs, and the real update in section 6).
 // (Syncing the log between devices: tools/sync/sim-two-devices.mjs voice.)
 import fs from "node:fs";
 import { launch, BASE, OUT } from "./common.mjs";
@@ -77,17 +78,17 @@ const clip = await page.evaluate(() => navigator.clipboard.readText());
 console.log("   copied:\n" + clip.split("\n").map(l => "     " + l).join("\n"));
 // (flags in the order last flagged: je … desto was flagged again after der Vater)
 ok(/^Voice log \(German, pack [0-9a-f]+\):\nFlagged recordings:\nder Vater\nje … desto \| French je \/ and cut\nPhrases without a recording:\nEin Satz, den es im Paket nicht gibt, zum Testen\.$/.test(clip), "both lists in one copy");
-ok(await page.evaluate(() => audioFlagCount() + audioMissCount()) === 0, "copying empties the log");
+ok(await page.evaluate(() => audioFlagCount() === 2 && audioMissCount() === 1), "copying changes nothing: all three stay in the log");
 const rowsAfter = (await page.$$eval(".settings-item .set-label", els => els.map(e => e.textContent))).filter(t => /voice log/i.test(t));
-ok(rowsAfter.length === 1 && rowsAfter[0] === "Copy the last voice log again", "the log empty: the row offers the last copy again", JSON.stringify(rowsAfter));
-await page.evaluate(() => navigator.clipboard.writeText("something else"));
-await page.evaluate(() => { const d = document.querySelector(".set-dev"); if (d) d.open = true; });
-await page.click("text=Copy the last voice log again"); await page.waitForTimeout(300);
-ok(await page.evaluate(() => navigator.clipboard.readText()) === clip, "…which copies exactly the same list again");
+ok(rowsAfter.length === 1 && rowsAfter[0] === "Copy voice log · 3", "the row still says 3", JSON.stringify(rowsAfter));
+// (the rest starts from an empty log)
+await page.evaluate(() => { audioClearFlags(); audioClearMisses(); });
 // a phrase noted without a recording that this device's pack has (another
-// device on an older pack noted it): kept in the log, but not listed
+// device on an older pack noted it): not listed, and gone at the next load
 await page.evaluate(() => audioNoteMiss("der Vater"));
 ok(await page.evaluate(() => audioMissCount() === 0 && S.voiceLog.misses.length === 1), "a phrase this pack has recorded isn't listed as missing");
+await page.evaluate(() => migrate());
+ok(await page.evaluate(() => S.voiceLog.misses.length) === 0, "…and leaves the log at the next load");
 ok(await page.evaluate(() => localStorage.getItem(AUDIO_FLAGS) === null && localStorage.getItem(AUDIO_MISS) === null), "the log lives in the synced state, not the old per-device keys");
 
 console.log("4. places where an answer said nothing");
@@ -171,35 +172,42 @@ await page.waitForTimeout(300);
 const qRow = (await page.$$eval(".settings-item .set-label, .settings-item .set-sub, .settings-item", els => els.map(e => e.textContent))).find(t => /places? that said nothing/.test(t));
 ok(!!qRow, "Settings counts them in the Copy voice log row", JSON.stringify(qRow));
 await page.click("text=/Copy voice log · \\d+/"); await page.waitForTimeout(300);
-ok(await page.evaluate(() => audioQuietCount()) === 0, "copying empties them too");
+ok(await page.evaluate(() => audioQuietCount()) === 3, "copying leaves them too", String(await page.evaluate(() => audioQuietCount())));
+// it speaks again: gone only if the app was updated since it was last silent
+const again = async () => { await page.evaluate(() => { audioExpectSay("Test place · miss", "der Hund"); speak("der Hund"); }); await page.waitForTimeout(1700); return (await quiet()).some(q => q.t === "Test place · miss"); };
+ok(await again(), "a noted place that speaks, the app not updated since: stays");
+await page.evaluate(() => { _aAppAt = Date.now() - 1; });
+ok(!(await again()), "…and once the app was updated since: gone");
+await page.evaluate(() => { audioExpectSay("A game · right answer", "y"); }); await page.waitForTimeout(1700);
+ok((await quiet()).some(q => q.t === "A game · right answer" && q.n === 2), "a place still silent after an update stays, counted again", JSON.stringify(await quiet()));
+ok(await page.evaluate(() => { audioNoteQuiet("No example"); _aAppAt = Date.now() + 5; return new Promise(r => setTimeout(() => { audioNoteQuiet("No example"); audioQuietSpoke("No example"); r(_audioLogList("quiet").some(q => q.t === "No example")); }, 30)); }), "a place without an example goes by its last silence, not its first");
+await page.evaluate(() => { _aAppAt = 0; _audioLogDone([], [], _audioLogList("quiet").slice()); });
 
 console.log("5. one tap: the voice log and the word edits");
 const devRows = () => page.evaluate(() => { openSettings("account"); const d = document.querySelector(".set-dev"); if (d) d.open = true; return [...document.querySelectorAll(".set-dev .settings-item")].map(e => ({ t: e.querySelector(".set-label").textContent, sub: (e.querySelector(".settings-sub") || {}).textContent || "" })).filter(r => /voice log|word edits/i.test(r.t)); });
 const menuEdits = () => page.$$eval(".settings-item .set-label", els => els.map(e => e.textContent).filter(t => /^My word edits/.test(t)));
 const tapRow = async t => { await page.click(`.set-dev .settings-item:has-text("${t}")`); await page.waitForTimeout(300); return page.evaluate(() => navigator.clipboard.readText()); };
-const lastBefore = await page.evaluate(() => JSON.parse(localStorage.getItem(AUDIO_LAST)).text);
 // two real edits, and one of a word that is no longer in the decks (never counted, never copied)
 await page.evaluate(() => { const d = ALL_GROUPS[0].decks[0]; S.wordEdits = { [d.id + "_0"]: { hint: "my hint" }, [d.id + "_1"]: { en: "my English" }, "gone_deck_3": { hint: "x" } }; applyWordEdits(); });
 let dr = await devRows();
-ok(dr.length === 2 && dr[0].t === "Copy word edits · 2" && /^2 word edits\. Paste it to Claude\.$/.test(dr[0].sub) && dr[1].t === "Copy the last voice log again", "the log empty: the row copies the word edits, the last log can still be copied again", JSON.stringify(dr));
+ok(dr.length === 1 && dr[0].t === "Copy word edits · 2" && /^2 word edits\. Paste it to Claude\.$/.test(dr[0].sub), "the log empty: the row copies the word edits", JSON.stringify(dr));
 ok((await menuEdits())[0] === "My word edits (2)", "My word edits (2) stays up in the menu", JSON.stringify(await menuEdits()));
 let both = await tapRow("Copy word edits · 2");
 ok(/^WORD EDITS — /.test(both) && /hint: .*→ {2}"my hint"/.test(both) && /en: .*→ {2}"my English"/.test(both) && !/Voice log/.test(both), "word edits alone: only them", both);
-ok(await page.evaluate(() => JSON.parse(localStorage.getItem(AUDIO_LAST)).text) === lastBefore, "…and the last voice log is still the one kept");
 await page.evaluate(() => { audioFlag("der Vater", "accent"); audioNoteMiss("Noch ein Satz ohne Aufnahme."); });
 dr = await devRows();
 ok(dr.length === 1 && dr[0].t === "Copy voice log & word edits · 4" && dr[0].sub === "1 flagged, 1 without a recording, 2 word edits. Paste it to Claude.", "both: one row, counted together", JSON.stringify(dr));
 await page.screenshot({ path: `${S}/flag-both.png` });
 both = await tapRow("Copy voice log & word edits · 4");
 ok(/^Voice log \(German, pack [0-9a-f]+\):\nFlagged recordings:\nder Vater \| accent\nPhrases without a recording:\nNoch ein Satz ohne Aufnahme\.\n\nWORD EDITS — [\s\S]*my hint[\s\S]*my English/.test(both), "one tap copies the voice log, then the word edits", both);
-ok(await page.evaluate(() => audioFlagCount() + audioMissCount() === 0 && Object.keys(S.wordEdits).length === 3), "the voice log is emptied, the word edits are kept");
+ok(await page.evaluate(() => audioFlagCount() === 1 && audioMissCount() === 1 && Object.keys(S.wordEdits).length === 3), "both stay after the copy");
 dr = await devRows();
-ok(dr.length === 2 && dr[0].t === "Copy word edits · 2" && await tapRow("Copy the last voice log again") === both, "copying the last one again gives both", JSON.stringify(dr));
+ok(dr.length === 1 && dr[0].t === "Copy voice log & word edits · 4" && await tapRow("Copy voice log & word edits · 4") === both, "copied again: the same text", JSON.stringify(dr));
 // the clipboard refused: the text is shown, nothing is emptied
 await page.evaluate(() => { audioFlag("der Vater", "again"); window.__prompt = window.prompt; window.prompt = (m, t) => { window.__shown = t; return null; }; window.__wt = navigator.clipboard.writeText; navigator.clipboard.writeText = () => Promise.reject(new Error("no")); });
-await devRows(); await tapRow("Copy voice log & word edits · 3");
-ok(await page.evaluate(() => /der Vater \| again/.test(window.__shown) && /WORD EDITS/.test(window.__shown) && audioFlagCount() === 1), "clipboard refused: shown to copy by hand, nothing emptied");
-await page.evaluate(() => { window.prompt = window.__prompt; navigator.clipboard.writeText = window.__wt; audioClearFlags(); });
+await devRows(); await tapRow("Copy voice log & word edits · 4");
+ok(await page.evaluate(() => /der Vater \| again/.test(window.__shown) && /WORD EDITS/.test(window.__shown) && audioFlagCount() === 1), "clipboard refused: shown to copy by hand");
+await page.evaluate(() => { window.prompt = window.__prompt; navigator.clipboard.writeText = window.__wt; audioClearFlags(); audioClearMisses(); });
 await page.evaluate(() => { closeSettings(); menuGo("edits"); });
 await page.waitForTimeout(300);
 ok(await page.$$eval(".we-item", e => e.length) === 2 && !!(await page.$(".we-copy-btn")), "the My word edits screen lists both, with its own Copy");
@@ -220,6 +228,33 @@ ok(!(await devRows()).some(r => /word edits/.test(r.t)), "no edits left: the row
   const r2 = spawnSync("node", [path.join(tools, "extract.mjs"), "--lang", "de", "--extra", f], { env, encoding: "utf8" });
   ok(r2.status === 0 && !has().some(t => /WORD EDITS|my hint|Apply these/.test(t)), "a copy of word edits alone records nothing", r2.stderr);
   fs.rmSync(work, { recursive: true, force: true });
+}
+console.log("6. a pack with replaced recordings: their flags leave, the others stay");
+{
+  // the published manifest, seen from a phone whose pack is one version older
+  const r = await page.evaluate(async () => {
+    const M = AUDIO.manifest, h = M.hist || [], last = h.length - 1;
+    if (h[last] !== M.v || !M.redo) return null;
+    const keys = Object.keys(M.redo), byKey = new Map();
+    ALL_GROUPS.forEach(g => g.decks.forEach(d => d.words.forEach(w => byKey.set(audioKey(gameForm(w)), gameForm(w)))));
+    const at = keys.find(k => byKey.has(k)), t = byKey.get(at), n = M.redo[at];
+    S.voiceLog = undefined;
+    AUDIO.manifest = { ...M, v: h[n - 1], hist: h.slice(0, n), redo: {} };
+    audioFlag(t, "accent"); audioFlag("die Straße", "other"); audioLogTidy();
+    const before = audioFlagText();
+    const cache = await _audioCache();
+    await cache.put(_audioUrl("manifest.json"), new Response(JSON.stringify(AUDIO.manifest)));
+    const out = await audioDownload(["w", "s"]);           // the app's own update
+    const after = audioFlagText();
+    audioFlag(t, "the new one too"); audioLogTidy();
+    return { t, out, before, after, again: audioFlagText() };
+  });
+  if (!r) console.log("   (this pack replaced nothing since its history began)");
+  else {
+    ok(r.before === `${r.t} | accent\ndie Straße | other`, `before the update both are listed (${r.t})`, JSON.stringify(r));
+    ok(r.out === "done" && r.after === "die Straße | other", "after it, only the one not recorded again", JSON.stringify(r));
+    ok(r.again === `die Straße | other\n${r.t} | the new one too`, "flagging the new recording lists it again", JSON.stringify(r));
+  }
 }
 ok(errs.length === 0, "no page errors", errs.join(" | "));
 fs.writeFileSync(`${S}/flag-clip.txt`, clip);

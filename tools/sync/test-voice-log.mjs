@@ -5,8 +5,8 @@
 // Four devices, each running the app's own code (js/sync-merge.js +
 // js/audio.js) with its own state and a clock that is off by up to ±30 s,
 // flag recordings (keeping the note, leaving it empty, or writing a new one
-// over the old), note phrases without a recording, copy the log out ("Copy
-// voice log"), note places where an answer said nothing (the third list,
+// over the old), note phrases without a recording, have all they hold copied
+// and fixed ("done"), note places where an answer said nothing (the third list,
 // one entry per place, its newest 20 times counted) and sync with the
 // cloud, at random, in any order. Checked:
 //   • nothing is lost: every flagging and every noting is either in a copy
@@ -16,8 +16,10 @@
 //   • a copy never marks anything done that it didn't show;
 //   • every device and the cloud agree once all have synced;
 //   • after a last copy and a sync, the log is empty on every device —
-//     nothing copied comes back, from any device;
-//   • "Copy the last voice log again" gives exactly the last copy.
+//     nothing fixed comes back, from any device;
+//   • what a newer pack fixed leaves the log on every device, nothing else
+//     (audioLogTidy: devices on different versions, flags of old and new
+//     recordings of the same word).
 import fs from "node:fs"; import vm from "node:vm";
 const read = f => fs.readFileSync(new URL("../../js/" + f, import.meta.url), "utf8");
 const SRC = [read("sync-merge.js"), read("audio.js")];
@@ -73,7 +75,6 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
   const editedAway = new Set();   // note ids replaced on purpose (on a device that had them)
   const copied = new Set();       // ids a copy marked done
   const shown = [];               // what each copy showed
-  let lastCopy = null;
   const sync = d => {
     // the app: merge with the cloud (mergeStates → syncMergeVoiceLog), then migrate(); the merged copy goes up
     d.ctx.__cloud = cloud;
@@ -114,11 +115,11 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
       ok(!!q && q.ex === d.ctx.__x && q.ids.length <= 20, "a place that said nothing is noted, with its last example", JSON.stringify(q));
       events.push({ kind: "q", t, step });
     } else if (r < 0.66) {
-      // "Copy voice log", the clipboard accepting it
+      // copied, and all of it fixed (every entry done)
       const snap = d.log();
       if (!size(snap)) continue;
       const text = d.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), q = _audioLogList("quiet").slice(), text = audioLogText();
-        localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); _audioLogDone(f, m, q); return text; })()`);
+        _audioLogDone(f, m, q); return text; })()`);
       const got = parseCopy(text);
       // a copy marks done only what it showed: every entry's text (and notes) is in it
       snap.flags.forEach(f => {
@@ -130,7 +131,7 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
       got.step = step;
       ids(snap).forEach(x => copied.add(x));
       if (TRACE) tr(step, d.name, "COPY", JSON.stringify(snap.flags.find(x => x.t === TRACE)));
-      shown.push(got); lastCopy = text;
+      shown.push(got);
       ok(!size(d.log()), `seed ${seed}: copying empties the log here`);
     } else {
       const b = d.log(); sync(d);
@@ -161,15 +162,51 @@ for (let seed = +(process.env.SEED || 1); seed <= (process.env.SEED ? +process.e
   ok(final === null || JSON.stringify(final).length < 300000, `seed ${seed}: the log stays far below its bound`);
   // a last copy, then everyone syncs: empty everywhere, nothing comes back
   const d0 = devs[seed % devs.length];
-  const text = d0.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), q = _audioLogList("quiet").slice(), text = audioLogText();
-    if (f.length + m.length + q.length) { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); _audioLogDone(f, m, q); } return text; })()`);
-  if (size(final)) lastCopy = text;
+  d0.ev(`(() => { const f = _audioLogList("flags").slice(), m = _audioLogList("misses").slice(), q = _audioLogList("quiet").slice(), text = audioLogText();
+    if (f.length + m.length + q.length) _audioLogDone(f, m, q); return text; })()`);
   for (let i = 0; i < 2; i++) devs.forEach(sync);
   devs.forEach(d => { const l = d.log(); ok(!size(l), `seed ${seed}: after the last copy, ${d.name}'s log is empty`, JSON.stringify(l)); });
-  if (lastCopy) {
-    const again = d0.ev(`JSON.parse(localStorage.getItem(AUDIO_LAST)).text`);
-    if (size(final)) ok(again === lastCopy, `seed ${seed}: the last copy can be copied again`);
-  }
+}
+// WHAT A NEWER PACK FIXED leaves the log, on every device — nothing else.
+// Versions p1 → p2 → p3: "A" was recorded again in p2, "B" in p3, "Gone" is
+// no longer in the pack from p2 on, "M" got its first recording in p3.
+{
+  const clock = { t: 1.8e12 }, rnd = rng(7);
+  const K = t => device("k", clock, 0, rnd).ev(`audioKey(${JSON.stringify(t)})`);
+  const [kA, kB, kC, kG, kM] = ["A", "B", "C", "Gone", "M"].map(K), at = [0, 0, 1];
+  const packs = {
+    p1: { v: "p1", idx: { [kA]: at, [kB]: at, [kC]: at, [kG]: at } },                      // (built before hist existed)
+    p2: { v: "p2", hist: ["p1", "p2"], redo: { [kA]: 1 }, idx: { [kA]: at, [kB]: at, [kC]: at } },
+    p3: { v: "p3", hist: ["p1", "p2", "p3"], redo: { [kA]: 1, [kB]: 2 }, idx: { [kA]: at, [kB]: at, [kC]: at, [kM]: at } },
+  };
+  let cloud = null;
+  const dev = (n, p) => { const d = device(n, clock, n === "phone" ? 3e6 : 0, rnd); d.use = p => { d.ctx.__m = JSON.stringify(packs[p]); d.ev(`AUDIO.manifest = JSON.parse(__m); audioLogTidy();`); }; d.use(p);
+    d.sync = () => { d.ctx.__cloud = cloud; d.ev(`S.voiceLog = syncMergeVoiceLog(S.voiceLog, __cloud === null ? null : JSON.parse(__cloud)); migrateVoiceLog();`); cloud = JSON.stringify(d.log()); };
+    d.flag = (t, n = "") => { clock.t += 1000; d.ev(`audioFlag(${JSON.stringify(t)}, ${JSON.stringify(n)})`); }; d.f = () => d.log().flags.map(f => f.t).sort().join(","); d.m = () => d.log().misses.map(f => f.t).sort().join(","); return d; };
+  const phone = dev("phone", "p1"), web = dev("web", "p1");
+  ["A", "B", "C", "Gone"].forEach(t => phone.flag(t, "accent")); phone.ev(`audioNoteMiss("M"); audioNoteMiss("Still none")`);
+  phone.ev("audioClaudeText()");
+  ok(phone.f() === "A,B,C,Gone" && phone.m() === "M,Still none", "pack: before any update everything stays", phone.f());
+  phone.sync(); web.sync();
+  web.use("p2");
+  ok(web.f() === "B,C", "pack p2: A (recorded again) and Gone (dropped) leave, B and C stay", web.f());
+  web.flag("A", "still off");                       // the NEW recording of A
+  ok(web.f() === "A,B,C", "pack p2: the new recording flagged too: it is back in the list");
+  web.sync(); phone.sync();
+  ok(phone.f() === "A,B,C", "pack: a phone still on p1 keeps the flag of the newer recording (its clock an hour ahead)", phone.f());
+  phone.flag("A", "old one again");                 // on p1: the old recording, already replaced
+  phone.sync(); web.sync(); phone.sync();
+  ok(web.f() === "A,B,C" && phone.f() === "A,B,C", "pack: both flaggings of A: it stays, for the new recording");
+  phone.flag("C"); phone.use("p3"); phone.sync(); web.sync();
+  ok(phone.f() === "A,C" && phone.m() === "Still none", "pack p3 (skipping p2): B leaves, M has its recording; A (flagged in p2) and C stay", phone.f() + " | " + phone.m());
+  ok(web.f() === "A,C" && web.m() === "Still none", "pack: …and they leave the web too, still on p2", web.f() + " | " + web.m());
+  phone.flag("C"); const v = phone.log().flags.find(f => f.t === "C");
+  const old = dev("web2", "p1"); old.sync();
+  ok(old.f() === "A,C", "pack: a device on a pack without the history drops nothing", old.f());
+  // a flag from before flaggings carried their version: the entry's own
+  const legacy = dev("tablet", "p1"); legacy.ev(`S.voiceLog = { flags: [{ t: "A", at: 5, v: "p1", ids: ["x-1"], ns: [{ n: "accent", id: "x-1" }] }, { t: "B", at: 5, ids: ["x-2"], ns: [] }], misses: [], done: [] }`);
+  legacy.use("p3");
+  ok(legacy.f() === "B", "pack: an older flag goes by its entry's version; one with no version stays", legacy.f());
 }
 console.log(`voice log: ${pass} passed, ${fail} failed (${SEEDS} runs × ${STEPS} steps, 4 devices, clocks ±30 s)`);
 process.exit(fail ? 1 : 0);

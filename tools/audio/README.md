@@ -256,21 +256,26 @@ French app is unchanged. Tested by `tests/run.mjs say`.
   right edge for a few seconds. Tap it, add a note if you like ("French
   accent", "cut off"). Settings → Account → For developers → "Copy voice log"
   copies the flagged recordings together with the phrases that had no
-  recording, and empties the log. **Word edits come along:** with any in "My
+  recording. **Copying changes nothing: an entry leaves by itself once it is
+  fixed** — a flag when this device's pack has a newer recording than the one
+  flagged (or none of that text any more), a phrase when the pack has its
+  recording, a silent place when it speaks again after an app update. The
+  pack's manifest says which recordings were replaced, and in which version
+  (`redo`, `hist`: written by `pack.mjs`); each flag carries the version it was
+  heard in, so flagging the new recording too puts it back in the list.
+  **Word edits come along:** with any in "My
   word edits" the row reads "Copy voice log & word edits" (or "Copy word
-  edits", the log empty), and the same tap adds them below, from the line
+  edits", with an empty log), and the same tap adds them below, from the line
   "WORD EDITS — …" on. They are for the deck files: `extract` and `synth` stop
   reading at that line. A copy never removes them from "My word edits"; each
   goes by itself once the deck files carry it. The log syncs with your progress (signed
   in): flag on the phone, copy on the laptop — one list with every device's
   entries and every device's notes (the same phrase flagged on two devices
-  keeps both notes). Copying empties it on all of them: what was copied never
-  comes back from a device that hadn't synced yet, and anything flagged,
-  noted or written after the copy stays, whatever that device's clock says
+  keeps both notes). What is fixed goes on all of them and never comes
+  back from a device that hadn't synced yet, and anything flagged,
+  noted or written since stays, whatever that device's clock says
   (each entry has its own id; `tools/sync/test-voice-log.mjs` checks nothing
-  is ever lost). Phrases a newer pack has recorded since are left out. Lost
-  the clipboard before pasting? The row then offers "Copy the last voice log
-  again". A note box left as it is keeps the notes; new text replaces them.
+  is ever lost). A note box left as it is keeps the notes; new text replaces them.
   Paste it to Claude, or save it as `log.txt`: `--redo-file
   log.txt` re-makes the flagged ones, `extract.mjs --extra log.txt` adds the
   missing ones. The notes say what to fix (an override, a sound hint, or just a
