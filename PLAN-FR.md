@@ -2026,8 +2026,8 @@ The full `check-all`: **98 / 100**. The two misses:
 
 - `audio.tests`: the French list of phrases was out of date (mended), and it asks for a recording of every
   line: **red until the 737 clips are recorded in January.** The test isn't loosened.
-- `vt.t-slots-tense` (German game): one random draw (*heißen*, Konjunktiv II, *du*: *hießt* graded instead of pointed out).
-  Run five more times, three on the code of before this session: 5 / 5 pass. Nothing it uses changed here. For Session 12.
+- `vt.t-slots-tense` (German game): *heißen*, Konjunktiv II, *du*: *hießt* graded instead of pointed out. Taken here for a chance of
+  the test; **it was a real bug of the app**, rare and older than this session: mended in the audit below.
 
 Afterwards one drill instruction, comments and the long run's list were touched; the checks they concern ran
 again, all green. `fr.sim-app-long` now lasts **245 days** (215) and must reach the seven bonus lessons: it does.
@@ -2039,7 +2039,54 @@ when half the days are skipped isn't ruled out.
 
 **Voice.** Nothing recorded: December has 6,315 characters left and this session needs about 29,000. See below.
 
-**Left for later.** The voice (January); a native speaker's reading; the German `cxLevel()`.
+**Left for later.** The voice (January); a native speaker's reading. (The German `cxLevel()`: mended in the audit below.)
+
+### Session 11 audit — 23 Dec 2026
+
+Run on the learner's request, on the pushed session (`24af698`). 474 natural answers and 193 wrong ones written
+by hand over the seven bonus lessons; 12,152 answers with one slip; every form of every German verb typed for
+every other tense; the Exam and its text driven in the real app through their edge cases; every page of the seven
+sheets measured on a 360 px phone. **One reader (Claude), not a native speaker; nothing listened to.**
+
+**1 · German: two bugs, both older than the French session.**
+
+- **The Verb game counted another tense as a plain mistake.** When two tenses share one form (*du hießest*), the
+  game gave up looking at the whole other tense, so *du hießt* typed for Konjunktiv II was simply wrong, with no
+  “that's the past”. 90 forms of some 26 verbs (*gehen, bleiben, halten, lassen*…); now 0 of 144,343. `t-slots-tense`
+  tries them all, no longer by chance. French: 0 of 397,040, before and after.
+- **The writing level.** With only the C1 bonus lesson left, the texts asked would have gone back to A1. Now B1.
+
+**2 · Right French refused.** 206 of the 474. Now 53, on purpose: another idea, a fragment where the
+task wants the sentence, digits where it asks for words, or right French that dodges the point (it says
+so). None of the 193 wrong ones passes. The accepted lines went into `also`: no voice, nothing on screen.
+One gap was general: **a woman speaking after *d'être***. *Je suis désolée d'être arrivée* was refused in several places, and
+the mixed *désolée d'être arrivé* passed in two. Now both words must agree, whoever speaks (`cxfInfSelf`).
+
+**3 · Messages.** Some said a false rule about right French (*quand il sera réparé*, *plus de places*): taken out, and the answer accepted.
+About 40 new ones for a Spanish speaker's slips (*content de que, dedans deux ans, vivu, boivable, annulement*…).
+They were then tried on 13,798 made-up mistakes, and the six that spoke out of place were narrowed.
+
+**4 · Logs.** The learning log and the copied texts didn't say which text belongs to a mock: they do now, with the
+checklist (“the text of the … mock, my own checklist 4/6”); the report says if the text is still to write. The rest agrees:
+the mock's score, its missed rules, the bonus rules, the tenses.
+
+**5 · Two devices.** Ticks made on one device could be lost to the other's older copy. A line ticked on either stays ticked.
+
+**6 · Long texts.** A text was cut at 2,000 characters without a word (some 340 words). Now 4,000, and the box takes no more than it keeps. Both apps.
+
+**7 · Tracking.** Every rule a mock misses waits at the head of the reviews; the 28 bonus rules enter them; a miss marks its rule.
+Tried and right: a practice mock (nothing kept, no text), a mock late, one missed, the text left half-written and taken up again,
+written after the next mock opened, corrected, deleted; no finish date, one past, today, tomorrow, 2030.
+
+**8 · Style.** The bonus sheets are as dense as B1's: 4 pages each, 99 words a page on average (93), 154 at most (146);
+nothing wider than 360 px. On a computer, Enter on the mock's result now goes to the text, not to *Después*.
+
+**9 · Scale.** French course files 2.46 MB, 625 KB compressed (German 2.71 MB, 720 KB). A wrong answer is checked in 0.7 ms on average
+(42 ms the first time). The site 529 MB of 1 GB, the history 1.9 GB: as before.
+
+**Tests.** `fr.validate` 138,945, `fr.t-unit` 2,889, `de.t-unit` 959, `de.validate` 107,130, none failed. The full `check-all` and the simulations: **still running when this was written**; results to follow here.
+
+**Voice.** Nothing recorded. No line to be said changed: still 737 clips (29,062 characters) for January; December stays at 893,685.
 
 ### Voice: what's left (French)
 
@@ -2324,3 +2371,8 @@ What doesn't fit waits for the next month.
   negate is always optional, except in the drills that practise it.
 - 23 Dec 2026 (Session 11) — The bonus's voice waits for **January**: no money is spent, and the bonus opens last.
 - 23 Dec 2026 (Session 11) — `fr.sim-app-long` plays 245 days, up to the finish date: the bonus opens around day 208.
+- 23 Dec 2026 (Session 11 audit) — ***Se voir / se laisser* + infinitive**: the course teaches *vu / laissé* unchanged
+  (*elle s'est vu refuser*) and also accepts the agreement (*vue, laissée*), which France's 1976 tolerances
+  allow and many people write. Same in every item.
+- 23 Dec 2026 (Session 11 audit) — German mended on the learner's word («Fix its tests or whatever is wrong»):
+  `vxOtherTense`, `cxLevel()`, and the 4,000 characters of a text.

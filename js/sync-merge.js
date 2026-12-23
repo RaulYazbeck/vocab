@@ -303,6 +303,8 @@ function syncWritingUnion(a, b) {
     if (!syncIsObj(e) || !e.id) return;
     const x = by[e.id];
     const m = by[e.id] = x ? { ...x, ...e, c: [x.c, e.c].filter(Boolean).sort().pop(), x: [x.x, e.x].filter(Boolean).sort().pop() } : syncClone(e);
+    // (a mock's checklist, French: a line ticked on either device stays ticked)
+    if (x && Array.isArray(x.k) && Array.isArray(e.k)) m.k = Array.from({ length: Math.max(x.k.length, e.k.length) }, (_, i) => (x.k[i] || e.k[i] ? 1 : 0));
     if (!m.c) delete m.c;
     if (!m.x) delete m.x;
     else { m.t = ""; m.w = 0; delete m.q; }

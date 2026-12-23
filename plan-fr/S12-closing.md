@@ -113,6 +113,14 @@ pushed and a last test checklist for the phone.
 
 - The bonus lessons' voice: 737 clips (29,062 characters), to record in January before the voice audit;
   `audio.tests` stays red until then.
-- `vt.t-slots-tense` (German) fails now and then: *heißen*, Konjunktiv II, *du* with *hießt*. Look at it.
-- German: with only the bonus lesson s4.ext left, `cxLevel()` says A1, so the writing prompts
-  would be A1 ones. Mended in French only; ask the learner before touching German.
+- (Mended in the Session 11 audit: `vt.t-slots-tense`, a real German bug, and the German `cxLevel()`.)
+
+## From the Session 11 audit (23 Dec 2026)
+
+- **Do this session in January or later**: the voice audit (§4) and a fully green `check-all` need the 737 clips.
+  On 1 January the month's count starts again: `runtime.mjs --lang fr --levels a1,a2,b1` first (it must say +0), then record.
+- Hand-tried answers paid off again: 206 of 474 right ones were refused in the bonus. Sessions 4–9 have had
+  fewer tried by hand than the 💬 units and the bonus: start §2 there, the oldest lessons first.
+- Try every section message on made-up mistakes, not only on the slip it was written for: six of the new ones spoke out of place.
+- The low-attendance scenario (*half the days skipped*) is on the edge of its goal: look at it again with 24 seeds if the clock changes.
+- Listen on the phone to a mock's text and a bonus drill once recorded.

@@ -2370,6 +2370,8 @@ function cxMockTextDue(today = studyToday()) {
   return p ? { m: s.m, p } : null;
 }
 function cxMockChecks(p) { return CXF.exam.text[p && p.lv] || CXF.exam.text.B1; }
+// For the logs: which mock a text belongs to, and what I ticked on its checklist.
+function cxMockTextNote(e) { return e && e.m ? `, the text of the ${cxMockName(e.m) || e.m} mock${Array.isArray(e.k) ? `, my own checklist ${e.k.filter(Boolean).length}/${e.k.length}` : ""}` : ""; }
 // The text saved is this mock's; a line of its checklist ticked or not.
 function cxMockTextKeep(e, m) { if (e && m && !cxMockText(m)) { e.m = m; e.k = cxMockChecks(cxJournalPrompt(e.p)).map(() => 0); saveState(); } return e; }
 function cxMockTextTick(id, i) {
@@ -2444,7 +2446,7 @@ const CX_JOURNAL_MIN = { A1: 30, A2: 60, B1: 90 }; // (a prompt's level when the
 const CX_WRITE_WEEK = 3;
 const CX_WRITE_GAP = 2;       // days at least from one text to the next
 const CX_WRITE_RAMP = { A1: [30, 35, 6], A2: [40, 65, 10], B1: [70, 90, 10] };
-const CX_JOURNAL_LEN = 2000;  // characters kept of one text
+const CX_JOURNAL_LEN = 4000;  // characters kept of one text (the box takes no more: nothing is cut unseen)
 // Every text is kept, never dropped: S.writing = { year: [entry] }, one
 // cloud doc a year (sync.js). (The first build kept them in S.learn.wr:
 // moved here, also when an older copy of the app syncs some back.)
@@ -2478,8 +2480,8 @@ function cxJournalAll() {
 function cxLevel() {
   const next = cxNextSections(1)[0] || [...CX.sections].reverse().find(s => s.built && cxSecDone(s.id));
   const lv = next && next.level;
-  // (French: a C1 bonus lesson next is no reason to go back to A1's texts)
-  return lv === "B1" || lv === "B2" || CX_FR && lv === "C1" ? "B1" : lv === "A2" ? "A2" : "A1";
+  // (a C1 bonus lesson next is no reason to go back to A1's texts)
+  return lv === "B1" || lv === "B2" || lv === "C1" ? "B1" : lv === "A2" ? "A2" : "A1";
 }
 // The words a text asks: the level's ramp by the plan's texts of that
 // level written so far (cxWriteDone) — a prompt's own min first.
@@ -2628,7 +2630,7 @@ function cxReportLines() {
   Object.keys(CX.rules).forEach(r => { const ws = cxRuleWS(r); if (ws && ws.st) { const t = tierOfStage(ws.st).icon; tiers[t] = (tiers[t] || 0) + 1; } });
   const sets = Object.values(S.course.ds || {}).reduce((a, d) => [a[0] + (d[0] || 0), a[1] + (d[1] || 0)], [0, 0]);
   return [`Course: ${done.length} section(s) done${done.length ? " (" + done.join(", ") + ")" : ""} · rules ${learned} learned / ${started} started / ${Object.keys(CX.rules).length}${started ? " (" + Object.entries(tiers).map(([t, n]) => t + n).join(" ") + ")" : ""}`,
-    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
+    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""}${cxMockHasText() && m.st === "done" ? (cxMockText(m.m) ? " · its text written" : " · its text to write") : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
     `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.dueAll} rule(s) due${T.fixAll ? ` (${T.fixAll} to fix)` : ""}${T.dueAll > T.due ? ` — ${T.due} of them in today's parts` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`];
 }
 // My writing not corrected yet, oldest first, for the tutor to correct.
@@ -2636,7 +2638,7 @@ function cxJournalLines() {
   const all = cxJournalList();
   if (!all.length) return [];
   const open = all.filter(e => !e.c), done = all.filter(e => e.c);
-  const head = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""})`; };
+  const head = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${cxMockTextNote(e)})`; };
   const out = [``, `## MY WRITING (${all.length} text${all.length === 1 ? "" : "s"} since ${all[0].d}; ${open.length} to correct)`];
   if (open.length) {
     out.push(`Please correct each text below: my mistakes explained, a corrected version, one tip.`);
@@ -2649,7 +2651,7 @@ function cxJournalLines() {
 // ✍️ Writing › Copy: every text in full, with its date — for a tutor.
 function cxJournalCopyText() {
   const all = cxJournalList();
-  const line = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${e.c ? `, corrected ${e.c}` : ""})\n${e.t}`; };
+  const line = e => { const p = cxJournalPrompt(e.p); return `[${e.d}] ${p ? `${p.de} — ${p.t}` : e.q || e.p} (${e.w} words${p ? `, level ${p.lv}` : ""}${cxMockTextNote(e)}${e.c ? `, corrected ${e.c}` : ""})\n${e.t}`; };
   const open = all.filter(e => !e.c), done = all.filter(e => e.c);
   return [`# My ${CX_FR ? CXF.langName : "German"} writing — ${all.length} text${all.length === 1 ? "" : "s"}, ${open.length} to correct`,
     open.length ? `\n## To correct (oldest first) — for each: my mistakes explained, a corrected version, one tip\n\n` + open.map(line).join("\n\n") : "",

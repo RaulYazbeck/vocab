@@ -695,7 +695,7 @@ function cxResultHtml() {
   return `<div class="gs-result ${pct >= 80 || res.passed ? "ok" : "bad"}"><div class="gs-result-icon">${icon}</div><div class="gs-result-title">${title}</div>
     ${note ? `<div class="gs-result-note">${note}</div>` : ""}${missed}<div class="gs-result-act">${btn}</div></div>`;
 }
-function cxBindResult() { if (_cx && _cx.opts.mode !== "path") setTimeout(() => { const b = document.getElementById("cx-done"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 30); }
+function cxBindResult() { if (_cx && _cx.opts.mode !== "path") setTimeout(() => { const b = document.getElementById("cx-mtext") || document.getElementById("cx-done"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 30); }
 function cxFinish() {
   const r = _cx;
   if (!r || !r.done) return;
@@ -820,7 +820,7 @@ function cxJournalRender() {
       <div class="gs-qpos">${cxT("{0}+ words", min)} · ${cxWriteDays().includes(studyToday()) ? cxT("another text today") : cxT("text {0} of {1} this week", Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK)} · ${cxT("corrected in your Hub")}</div>
       <div class="gs-qtext cx-en">${escapeHtml(p.t)}</div>
       ${(p.help || []).length ? `<div class="cx-cue cx-starters">${p.help.map((h, i) => `<button type="button" class="gs-chip" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="cxJournalStarter(${i})" aria-label="${cxT("Type:")} ${escapeHtml(h)}">${escapeHtml(h)}</button>`).join("")}</div>` : ""}
-      <textarea class="german-input cx-text cx-jtext" id="cx-jtext" rows="6" placeholder="${cxT("Schreib hier…")}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" lang="${CX_LANG}">${escapeHtml(draft)}</textarea>
+      <textarea class="german-input cx-text cx-jtext" id="cx-jtext" rows="6" placeholder="${cxT("Schreib hier…")}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" maxlength="${CX_JOURNAL_LEN}" lang="${CX_LANG}">${escapeHtml(draft)}</textarea>
       <div class="cx-wc" id="cx-wc" aria-live="polite"></div>
       <div class="gs-qact"><button class="g-big-btn" id="cx-jsave" onclick="cxJournalSubmit()">${cxT("Save")}</button>${!j.opts.pool || j.opts.pool.length > 1 ? `<button class="tc-link cx-typeit" onclick="cxJournalOther()">${cxT("↻ another topic")}</button>` : ""}</div>
     </div></div>`;

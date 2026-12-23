@@ -1266,6 +1266,13 @@ ok(/au/.test(C.CXF.contract(["mal", "a", "le", "dos"], ["mal", "au", "dos"])) &&
     const src = fs.readFileSync(new URL("../../js/sync-merge.js", import.meta.url), "utf8"), ctx = {}; vm.createContext(ctx); vm.runInContext(src + "\n;this.mergeStates = mergeStates;", ctx);
     const A = { savedAt: 1, words: {}, writing: { 2026: [{ id: "x", d: "2026-12-10", p: "w.a", t: "a", w: 1, m: "2026-12-a", k: [1, 0] }] } }, B = { savedAt: 2, words: {}, writing: { 2026: [{ id: "x", d: "2026-12-10", p: "w.a", t: "a", w: 1 }] } };
     for (const [l, c] of [[A, B], [B, A]]) { const m = ctx.mergeStates(l, c, {}).writing[2026]; ok(m.length === 1 && m[0].m === "2026-12-a" && J(m[0].k) === "[1,0]", "sync: the mock's text once, its mock and its ticks kept", J(m)); }
+    { const two = (k1, k2) => ctx.mergeStates({ savedAt: 1, words: {}, writing: { 2026: [{ id: "x", d: "2026-12-10", p: "w.a", t: "a", w: 1, m: "2026-12-a", k: k1 }] } }, { savedAt: 2, words: {}, writing: { 2026: [{ id: "x", d: "2026-12-10", p: "w.a", t: "a", w: 1, m: "2026-12-a", k: k2 }] } }, {}).writing[2026][0].k;
+      ok(J(two([1, 0, 0], [0, 0, 1])) === "[1,0,1]" && J(two([1, 1], [0, 0])) === "[1,1]", "sync: a line ticked on either device stays ticked"); }
+    // the logs say whose text it is, and what I ticked
+    { C.cxMockTextTick(C.cxMockText("2026-12-a").id, 0);
+      const L = C.cxJournalLines().filter(l => /the text of the .+ mock, my own checklist 1\/\d/.test(l));
+      ok(L.length === 1 && /my own checklist 1\//.test(C.cxJournalCopyText()), "the learning log and the copied texts name the mock, once", J(L));
+      ok(C.cxJournalSave("w.a", "mot ".repeat(600)).w === 600, "a text of 600 words is kept whole"); }
     delete C.__today;
   }
 }

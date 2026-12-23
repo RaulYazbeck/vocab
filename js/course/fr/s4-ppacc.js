@@ -55,6 +55,10 @@ cxPack({
         { t: "swap", from: "^(aie|aies|ait|est|es|suis|sont|sommes|etes)$", to: "^(ai|as|a|ont|avons|avez)$", rule: "", msg: "Que el participio concuerde no cambia el auxiliar: aquí va **{right}**, de *avoir*.", hard: true },
         { t: "swap", from: "^(leur|lui)$", to: "^(les|la|l'|le)$", rule: "ppa.pron", msg: "Aquí es la cosa misma (*las puse*, *la vendí*): **{right}**, no *{typed}*.", hard: true },
         { t: "swap", from: "^(les|la|l'|le)$", to: "^leur$", rule: "ppa.not", msg: "*Escribirle, hablarle **a** alguien* → **leur** (a ellos, a ellas), no *les*.", hard: true },
+        { t: "swap", from: "^(l'|la|le)$", to: "^les$", rule: "ppa.pron", msg: "Son varias: **les**.", hard: true },
+        { t: "missing", tok: "^(que|qu')$", rule: "ppa.que", msg: "En español también va *que*: *las flores **que** recibí* → **que**, y no se quita.", hard: true },
+        { t: "missing", tok: "^(des|de|d')$", rule: "", msg: "Falta **de** o **des**: *combien **de** films*, *acheter **des** fleurs*.", hard: true },
+        { t: "seq", seq: ["dans", "le"], rule: "ppa.after", msg: "*En el mercado* → **au** marché.", hard: true },
       ],
       drills: [
         { id: "fx.ppa.1", t: "pick", title: "¿Concuerda o no?", how: "Busca la cosa: ¿ya se dijo antes del verbo?", items: [
@@ -85,7 +89,7 @@ cxPack({
         { id: "f9.66", ex: "9.66", t: "transform", title: "La cosa pasa adelante", how: "Con un pronombre, no repitas la cosa; con **que**, haz una sola oración. ¿Cambia el participio?", place: false, d: ["mis", "vendu", "fait"], items: [
           { q: "J'ai mis les clés sur la table. (les)", a: ["Je les ai mises sur la table."], r: ["ppa.pron"] },
           { q: "Elle a vendu sa voiture. (l')", a: ["Elle l'a vendue."], r: ["ppa.pron"] },
-          { q: "Nous avons vu tes amis. (les)", a: ["Nous les avons vus."], r: ["ppa.pron"] },
+          { q: "Nous avons vu tes amis. (les)", a: ["Nous les avons vus."], also: ["On les a vus."], r: ["ppa.pron"] },
           { q: "Il a fait la vaisselle. (l')", a: ["Il l'a faite."], r: ["ppa.pron"] },
           { q: "J'ai téléphoné à mes sœurs. (leur)", a: ["Je leur ai téléphoné."], r: ["ppa.not"] },
           { q: "Tu as pris une photo. Elle est belle. (la photo que)", a: ["La photo que tu as prise est belle."], r: ["ppa.que"] },
@@ -105,25 +109,25 @@ cxPack({
           { q: "Quels films avez-vous vu ce mois-ci ?", a: ["Quels films avez-vous vus ce mois-ci ?"], also: ["Quels films est-ce que vous avez vus ce mois-ci ?"], r: ["ppa.que"] },
         ] },
         { id: "fx.ppa.3", t: "answer", end: true, title: "Sin repetir la cosa", how: "Contesta por escrito, con una oración completa y un pronombre (la, l', les, leur, en).", items: [
-          { q: "Où est-ce que tu as mis mes chaussures ? (dans l'entrée)", a: ["Je les ai mises dans l'entrée."], also: ["Elles sont dans l'entrée.", "Je les ai laissées dans l'entrée."], r: ["ppa.pron"] },
-          { q: "Qui a fait cette tarte ? (ma mère)", a: ["C'est ma mère qui l'a faite.", "Ma mère l'a faite."], r: ["ppa.pron"] },
-          { q: "Tu as parlé à tes voisines ? (oui, hier)", a: ["Oui, je leur ai parlé hier."], r: ["ppa.not"] },
-          { q: "Vous avez vendu votre voiture ? (oui, en mars)", a: ["Oui, nous l'avons vendue en mars.", "Oui, je l'ai vendue en mars."], also: ["Oui, on l'a vendue en mars."], r: ["ppa.pron"] },
-          { q: "Tu as pris des photos ? (oui, beaucoup)", a: ["Oui, j'en ai pris beaucoup."], r: ["ppa.not"] },
-          { q: "Tu as fermé les fenêtres ? (oui)", a: ["Oui, je les ai fermées."], also: ["Oui, je les ai toutes fermées."], r: ["ppa.pron"] },
-          { q: "Tu as invité ta cousine ? (non)", a: ["Non, je ne l'ai pas invitée."], r: ["ppa.pron"] },
+          { q: "Où est-ce que tu as mis mes chaussures ? (dans l'entrée)", a: ["Je les ai mises dans l'entrée."], also: ["Elles sont dans l'entrée.", "Je les ai laissées dans l'entrée.", "Tes chaussures, je les ai mises dans l'entrée."], r: ["ppa.pron"] },
+          { q: "Qui a fait cette tarte ? (ma mère)", a: ["C'est ma mère qui l'a faite.", "Ma mère l'a faite."], r: ["ppa.pron"], diag: [{ t: "seq", seq: ["cette", "tarte"], rule: "ppa.pron", msg: "Está bien dicho. Pero aquí practicas el pronombre: *la tarta* → **l'**.", hard: true }] },
+          { q: "Tu as parlé à tes voisines ? (oui, hier)", a: ["Oui, je leur ai parlé hier."], also: ["Oui, je leur ai parlé.", "Oui, je leur ai parlé hier soir."], r: ["ppa.not"] },
+          { q: "Vous avez vendu votre voiture ? (oui, en mars)", a: ["Oui, nous l'avons vendue en mars.", "Oui, je l'ai vendue en mars."], also: ["Oui, on l'a vendue en mars.", "Oui, je l'ai vendue au mois de mars."], r: ["ppa.pron"] },
+          { q: "Tu as pris des photos ? (oui, beaucoup)", a: ["Oui, j'en ai pris beaucoup."], r: ["ppa.not"], diag: [{ t: "seq", seq: ["beaucoup", "de"], rule: "ppa.not", msg: "Aquí practicas **en**, que ya dice *de photos*: j'**en** ai pris beaucoup.", hard: true }] },
+          { q: "Tu as fermé les fenêtres ? (oui)", a: ["Oui, je les ai fermées."], also: ["Oui, je les ai toutes fermées.", "Oui, je les ai déjà fermées."], r: ["ppa.pron"] },
+          { q: "Tu as invité ta cousine ? (non)", a: ["Non, je ne l'ai pas invitée."], also: ["Non, je ne l'ai pas encore invitée."], r: ["ppa.pron"] },
           { q: "Qu'est-ce que Marie a acheté ? (des fleurs)", a: ["Elle a acheté des fleurs.", "Marie a acheté des fleurs."], r: ["ppa.after"] },
         ] },
         // ── 9.67: production — from Spanish ──
         { id: "f9.67", ex: "9.67", t: "translate", end: true, title: "Dilo en francés", how: "Traduce por escrito: cuida el final del participio.", items: [
-          { q: "Las fotos que tomaste son bonitas.", a: ["Les photos que tu as prises sont belles.", "Les photos que tu as prises sont jolies."], also: ["Les photos que vous avez prises sont belles."], r: ["ppa.que"] },
+          { q: "Las fotos que tomaste son bonitas.", a: ["Les photos que tu as prises sont belles.", "Les photos que tu as prises sont jolies."], also: ["Les photos que vous avez prises sont belles.", "Elles sont belles, les photos que tu as prises."], r: ["ppa.que"] },
           { q: "¿Mis llaves? Las dejé en la casa.", a: ["Mes clés ? Je les ai laissées à la maison."], also: ["Mes clés ? Je les ai laissées dans la maison.", "Mes clés ? Je les ai laissées chez moi.", "Mes clés ? Je les ai oubliées à la maison.", "Mes clés ? Je les ai oubliées chez moi."], r: ["ppa.pron"] },
           { q: "La carta que escribió Ana es muy larga.", a: ["La lettre qu'Ana a écrite est très longue."], also: ["La lettre qu'a écrite Ana est très longue.", "La lettre que Ana a écrite est très longue."], r: ["ppa.que"] },
           { q: "¿Cuántas películas viste este mes?", a: ["Combien de films est-ce que tu as vus ce mois-ci ?", "Combien de films as-tu vus ce mois-ci ?"], also: ["Combien de films tu as vus ce mois-ci ?", "Tu as vu combien de films ce mois-ci ?", "Combien de films avez-vous vus ce mois-ci ?"], r: ["ppa.que"] },
-          { q: "¿La ventana? Ya la abrí.", a: ["La fenêtre ? Je l'ai déjà ouverte."], r: ["ppa.pron"] },
+          { q: "¿La ventana? Ya la abrí.", a: ["La fenêtre ? Je l'ai déjà ouverte."], also: ["La fenêtre ? Je l'ai ouverte."], r: ["ppa.pron"] },
           { q: "Les escribí ayer. (a mis papás)", a: ["Je leur ai écrit hier."], r: ["ppa.not"] },
-          { q: "¿Manzanas? Compré un kilo.", a: ["Des pommes ? J'en ai acheté un kilo."], r: ["ppa.not"] },
-          { q: "Compré las flores en el mercado.", a: ["J'ai acheté les fleurs au marché."], r: ["ppa.after"] },
+          { q: "¿Manzanas? Compré un kilo.", a: ["Des pommes ? J'en ai acheté un kilo."], also: ["Des pommes ? J'en ai pris un kilo.", "Les pommes ? J'en ai acheté un kilo."], r: ["ppa.not"] },
+          { q: "Compré las flores en el mercado.", a: ["J'ai acheté les fleurs au marché."], also: ["Les fleurs, je les ai achetées au marché."], r: ["ppa.after"] },
         ] },
         // ── 9.68: production — my own ──
         { id: "f9.68", ex: "9.68", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

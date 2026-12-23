@@ -76,6 +76,23 @@ const r = await page.evaluate(async (GAMES) => {
   ok(!graded.length, "an other-tense form is never graded" + (graded.length ? ": " + graded.slice(0, 5).join(" · ") : ""));
   ok(!wrongMsg.length, "the message names both tenses" + (wrongMsg.length ? ": " + wrongMsg.slice(0, 5).join(" · ") : ""));
   ok(!notRight.length, "then the asked form: graded right, once" + (notRight.length ? ": " + notRight.slice(0, 5).join(" · ") : ""));
+  // Every verb, every person, every tense's form against every other tense: none is ever a
+  // plain miss (du hießt for the Konjunktiv II hießest: the two share a form, not this one).
+  {
+    window.vxGrade = og;
+    const P = ["ich", "du", "er", "wir", "ihr", "sie", "Sie"], F = (x, k, p) => { try { return vxForm(x, k, p); } catch (e) { return null; } };
+    let n = 0; const lost = [];
+    for (const x of vxVerbs()) for (const p of P) for (const k of KINDS) {
+      const form = F(x, k, p); if (!form || !form.acc) continue;
+      const ex = { kind: k, x, p, form, tense: VX_KIND_TENSE[k] };
+      for (const k2 of KINDS) {
+        if (VX_KIND_TENSE[k2] === ex.tense) continue;
+        const f = F(x, k2, p === "Sie" && k2 !== "im" ? "sie" : p); if (!f || !f.acc) continue;
+        for (const a of f.acc) { n++; if (vxGrade(a, ex) !== true && !vxOtherTense(a, ex)) lost.push(`${x.inf} ${k} ${p} "${a}" (${k2})`); }
+      }
+    }
+    ok(n > 100000 && !lost.length, `every form of every verb typed for every other tense: ${n}, none a plain miss` + (lost.length ? `: ${lost.length}, ` + lost.slice(0, 5).join(" · ") : ""));
+  }
   window.vxGrade = og; window.vfRecord = ovf;
   if (typeof quitAllGames === "function") quitAllGames();
   return out;

@@ -147,12 +147,36 @@ const CXF_FEM = (() => {
   put("actif sportif naif attentif", w => w.replace(/f$/, "ve"));
   return Object.assign(m, { beau: "belle", nouveau: "nouvelle", vieux: "vieille", fou: "folle", gros: "grosse", doux: "douce", inquiet: "inquiete" });
 })();
+// Verbs whose «me» is the direct object (il m'a invitée; never il m'a dite).
+const CXF_ME_OBJ = /^(invite|appele|aide|accompagne|attendu|oublie|rencontre|reveille|reconnu|embrasse|ecoute|choque|quitte|remercie|felicite)$/;
+// d'être + participle: the subject is the one of the sentence before it («Je suis
+// désolé d'être arrivé»), and «Désolé d'être arrivé», with none written, is je.
+function cxfInfSelf(A, W, i, k) {
+  if (!/^(d'|de|apres)$/.test(A[k - 1] || "") && !/^(d'|de|apres)$/.test(A[k - 2] || "")) return null;
+  let j = k - 1, who = "";
+  while (--j >= 0) {
+    if (/^(il|elle|on|ils|elles|que|qu'|qui)$/.test(A[j])) return null;
+    if (/^(je|j'|tu|nous|vous)$/.test(A[j])) { who = /^j/.test(A[j]) ? "je" : A[j]; break; }
+  }
+  if (!who) { if (!/^(desolee?|contente?|heureu(x|se)|merci|ravie?|fiere?)$/.test(A[0] || "")) return null; who = A[0] === "merci" ? "tu" : "je"; }
+  const w = String(W[i] || "").toLowerCase(), pl = /^(nous|vous)$/.test(who), stem = pl && /s$/.test(A[i]) && !CXF_FEM[A[i]] ? A[i].slice(0, -1) : A[i];
+  const one = /és?$/.test(w) ? stem + "e" : CXF_FEM[stem] || "";
+  return one ? { who, fems: who === "nous" ? [one + "s"] : who === "vous" ? [one, one + "s"] : [one] } : null;
+}
 // The word at i, when it agrees with je / tu / nous / vous: { who, fems }.
 function cxfSelfWord(A, W, i) {
+  // («Désolée d'être…», with no je suis: still the one who speaks)
+  if (i === 0) return /^(desole|content|heureux|ravi|fier)$/.test(A[0]) && /^(d'|de|que|qu'|pour)$/.test(A[1] || "") ? { who: "je", fems: [A[0] === "desole" ? "desolee" : CXF_FEM[A[0]]] } : null;
   let k = i - 1;
   while (k > 0 && /^(pas|deja|jamais|bien|mal|tres|trop|toujours|vraiment|encore|plus|moins|souvent|si|aussi|un|peu|assez)$/.test(A[k])) k--;
   if (A[k] === "ete") { k--; while (k > 0 && /^(pas|deja|jamais)$/.test(A[k])) k--; if (!/^(ai|as|avons|avez|avais|avions|aviez|aurais|aurions|auriez|aurai|auras|aurons|aurez|aie|aies|ayons|ayez)$/.test(A[k])) return null; }
-  else if (!CXF_ETRE.test(A[k] || "")) return null;
+  // (désolée d'être arrivée, contente d'être venue: the one who speaks is before the infinitive)
+  else if (A[k] === "etre" || /^(m'|t'|nous|vous)$/.test(A[k] || "") && A[k + 1] === "etre") return cxfInfSelf(A, W, i, k);
+  else if (!CXF_ETRE.test(A[k] || "")) {
+    // (qu'elle ne m'ait pas invitée: I am who is invited)
+    if (/^(ai?t|a|ont|aies?|as|aient|avait|avais|avaient|avez|ayez)$/.test(A[k] || "") && /^m'$/.test(A[k - 1] || "") && CXF_ME_OBJ.test(A[i]) && !/^(le|la|les|un|une|des|du|mon|ma|mes)$/.test(A[i + 1] || "")) return { who: "je", fems: [A[i] + "e"], obj: true };
+    return null;
+  }
   // back over ne and the pronouns to the subject (or tu, vous after the verb)
   let self = false, s = k - 1;
   while (s >= 0 && /^(ne|n'|me|m'|te|t'|nous|vous|y|en)$/.test(A[s])) {
@@ -177,7 +201,7 @@ function cxfFemSelf(item, a, t) {
   const fem = {}, mas = {};
   for (let i = 0; i < A.length; i++) {
     const x = cxfSelfWord(A, W, i);
-    if (A[i] === T[i]) { if (x) mas[x.who] = true; continue; }
+    if (A[i] === T[i]) { if (x && !x.obj) mas[x.who] = true; continue; }
     if (!x || !x.fems.includes(T[i])) return false;
     fem[x.who] = true;
   }
