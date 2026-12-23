@@ -1869,6 +1869,52 @@ wrong, run by `fr.t-unit` from now on. `fr.validate` 115,530, `fr.t-unit` 831 �
 **Voice.** 67 texts (2,419 characters), none refused; 56,648 / 56,648. December:
 825,845 of the 900,000 guard.
 
+### Session 10 — 23 Dec 2026 · 💬 the seven conversation units (`plan-fr/S10-conversation.md`)
+
+**Built.** s3.greet, s3.way, s3.shop, s3.food, s3.health, s3.travel, s3.opinion:
+14 sheets, 42 rules, 63 drill sets (567 items), 109 quiz questions, 7 writing prompts,
+723 Spanish lines in `es.js`. Each sheet is a **conversation** (10 or so lines in chat
+bubbles, 140 lines in all; every line plays on a tap, its Spanish under it) between the
+same people: Ana and Diego, Mexicans in France. Inventory 19.6–19.40. Each unit: what
+do you answer · the missing word · put the conversation in order · the missing line
+(«…» — ___ — «…») · mend it or say it more politely (or from *tu* to *vous*) · your own answers · build ·
+translate · eight things to write.
+
+- **For a Mexican in France:** *la carte* isn't *le menu*, *un café* is an espresso, *à
+  point* is redder than at home, *je n'ai plus faim* (never *je suis plein*); *gripa* is
+  *un rhume* (*la grippe* frightens people), *une ordonnance* isn't *une recette*; *je le
+  prends* without *me*; *tout droit* / *à droite*; *la bise*, *tu / vous*; *il
+  manque une serviette*, *serait-il possible de…*
+- **s3.opinion** is the DELF oral, part 3: topic, opinion, two reasons with an example, the
+  other side, conclusion — then the examiner disagrees.
+- The German *school* slot is *Médico y farmacia*; the bus unit lives inside *Pedir el camino*.
+
+**The checker (French only, 💬 units only).** *Bonjour, … s'il vous plaît / merci / madame*
+around a right line is right; around a wrong one, the line keeps its own message.
+*S'il te plaît* with *vous* is told not to mix. `CXF.polite`, `js/course-fr.js`.
+
+**Read and tried.** 226 natural answers and 49 wrong ones tried before recording: 132 of the natural ones were
+refused at first. 114 were added, a few left out on purpose (digits, *la grippe*, another
+word), and wrong answers that got no message now get one. The list is in `natural.txt`. 33,040 answers
+with one slip: 8 let pass, all a doubled polite word (*merci, merci*); the messages read by sample. Then the seven units read whole as a strict teacher would.
+**One reader (Claude), not a native speaker; nothing listened to.**
+
+**Mended on the way.** `cxJournal` drops a second prompt with the same id without a word: two
+of the new prompts were lost that way. Now the validator compares what is written with what
+the app holds. In French the shared screens said "Conversation" in English: now Spanish.
+
+**Tests.** `fr.validate` 130,626, `fr.t-unit` 1,144 → 1,425, `fr.keys` 106,117, none refused.
+German as in the baseline: `de.validate` 107,116, `de.t-unit` 957, `de.keys` 98,842.
+`--matrix` **43 / 54** (42 before, the same scenarios plus one); `--on` and `--arrive --grow 1.3`
+pass. `fr.sim-app-long` must now also reach the seven units. The full `check-all`: still running
+when this was first pushed.
+
+**Voice.** 1,830 clips (67,840 characters); 58,478 / 58,478. December: 893,685 of the
+900,000 guard.
+
+**Left for later.** A native speaker's reading, and listening to the clips. What is said by
+several speakers is all in one voice (Aoede), as in German.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -1937,6 +1983,10 @@ What doesn't fit waits for the next month.
   record: `thread-ear` (about 216,000), after the content sessions.
 - 23 Dec 2026 (Session 9 audit): the new right answers (2,419 characters);
   56,648 / 56,648. **December 825,845 — about 74,000 left.**
+- 23 Dec 2026 (Session 10): 1,830 clips — the seven conversation units (67,840
+  characters); 58,478 / 58,478. **December 893,685 — about 6,300 left: nothing more in
+  December but a mended clip or two.** Session 11 records in January (or later), when the count starts
+  again. Still to record: `thread-ear` (about 216,000).
 
 ---
 
@@ -2129,3 +2179,8 @@ What doesn't fit waits for the next month.
 - 23 Dec 2026 (Session 9 audit) — Right French that isn't what the item practises is
   refused **with a message that says it is right French** (item `diag`), never with a
   false rule.
+- 23 Dec 2026 (Session 10) — In a 💬 unit **politeness is never a mistake**: *Bonjour,
+  pardon, merci, s'il vous plaît, madame* may stand around any right line. In a grammar
+  lesson the sentence asked for is still the one asked for.
+- 23 Dec 2026 (Session 10) — *Gripa* → **un rhume**; *la grippe* is refused with its reason
+  (influenza).

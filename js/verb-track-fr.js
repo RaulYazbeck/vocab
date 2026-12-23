@@ -694,7 +694,7 @@ const VXF_ES = {
   "The sheet comes back in a later session, with new questions.": "La ficha vuelve en otra sesión, con preguntas nuevas.",
   "Read it again": "Leerla otra vez", "Retake": "Repetir", "Continue ▶": "Continuar ▶", "Later ▶": "Más tarde ▶", "Next sheet ›": "Siguiente ficha ›",
   "Close": "Cerrar", "Listen": "Escuchar",
-  "the structure": "la estructura", "rule {0}": "la regla {0}", "the table": "la tabla", "the list": "la lista", "the trap": "la trampa",
+  "the structure": "la estructura", "rule {0}": "la regla {0}", "the table": "la tabla", "the list": "la lista", "the conversation": "la conversación", "Conversation": "Conversación", "the trap": "la trampa",
   // the Grammar screens
   "📐 Grammar · Verbs": "📐 Gramática · Verbos", "/ {0} tenses open": "/ {0} tiempos abiertos", "/ {0} sheets": "/ {0} fichas", "/ {0} verbs complete": "/ {0} verbos completos",
   "📖 Your next lesson — also comes in Today": "📖 Tu próxima lección — también llega en Today", "📖 Your next lesson — in Today tomorrow, or read it now": "📖 Tu próxima lección — llega mañana en Today, o léela ahora", "The tenses, in the order you learn them": "Los tiempos, en el orden en que los aprendes",

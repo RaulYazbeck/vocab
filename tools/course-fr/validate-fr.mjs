@@ -689,6 +689,51 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f2.37", "¿Quieres otro café? (tú)", "Tu veux autre café ?", "idf.autre", "un autre"],
     ["f2.37", "Hablemos de otra cosa.", "Parlons de autre chose.", "idf.autre", "d'"],
     ["f2.37", "No hay nada nuevo.", "Il n'y a rien nouveau.", "idf.de", "de"],
+    // Session 10 · the 💬 units
+    ["f19.9", "Siga derecho hasta la iglesia.", "Allez tout droite jusqu'à l'église.", "way.dir", "tout droit"],
+    ["f19.9", "Disculpe, señora, busco el mercado.", "Pardon, madame, je cherche au marché.", "way.ask", "Chercher"],
+    ["f19.9", "Un boleto de ida y vuelta a Niza, por favor.", "Un aller-retour à Nice, s'il vous plaît.", "way.ticket", "pour"],
+    ["f19.7", "Je descends où, pour le stade ? (en la próxima estación; usted)", "Vous vous descendez à la prochaine.", "way.metro", "se"],
+    ["f19.7", "Comment est-ce que tu vas au travail ? (en metro)", "À métro.", "way.far", "en"],
+    ["fx.way.4", "Tournez à la gauche après le café.", "Tournez à la gauche après le café.", "way.dir", "artículo"],
+    ["f19.14", "Te presento a mis papás.", "Je te présente à mes parents.", "greet.pres", "sin *a*"],
+    ["f19.14", "Soy de México, de Monterrey.", "Je viens de Mexique, de Monterrey.", "greet.from", "du"],
+    ["f19.14", "Estoy bien, gracias. ¿Y usted?", "Je vais bien, merci. Et toi ?", "greet.tu", "vous"],
+    ["f19.14", "Soy estudiante. ¿Y tú? (habla una mujer)", "Je suis étudiante. Et tu ?", "greet.back", "toi"],
+    ["f19.14", "Soy estudiante. ¿Y tú? (habla una mujer)", "Je suis une étudiante. Et toi ?", "greet.job", "artículo"],
+    ["f19.14", "Vivo en Lyon desde hace seis meses.", "J'habite à Lyon il y a six mois.", "greet.from", "depuis"],
+    ["f19.19", "¿Me lo puedo probar? (el pantalón)", "Je peux m'essayer ?", "shop.try", "Sin *me*"],
+    ["f19.19", "¿Me lo puedo probar? (el pantalón)", "Je peux le prouver ?", "shop.try", "essayer"],
+    ["f19.19", "Me los llevo. (los guantes)", "Je les porte.", "shop.try", "prends"],
+    ["f19.19", "Me los llevo. (los guantes)", "Je me les prends.", "shop.try", "sin *me*"],
+    ["f19.19", "Un kilo de papas y medio kilo de zanahorias, por favor.", "Un kilo des pommes de terre et une livre des carottes, s'il vous plaît.", "shop.qty", "de"],
+    ["f19.17", "Il vous va, ce manteau ? (no: demasiado grande)", "Non, il est très grand.", "shop.price", "trop"],
+    ["f19.24", "¿Me trae el menú, por favor? (para leerlo)", "Le menu, s'il vous plaît.", "food.menu", "la carte"],
+    ["f19.24", "¡La cuenta, por favor!", "Le compte, s'il vous plaît !", "food.bill", "l'addition"],
+    ["f19.24", "Voy a pedir el pollo con papas a la francesa.", "Je veux le poulet avec des frites.", "food.order", "je voudrais"],
+    ["f19.24", "Una jarra de agua, por favor.", "Une carafe de l'eau, s'il vous plaît.", "food.how", "artículo"],
+    ["f19.24", "Una jarra de agua, por favor.", "Une carafe d'eau, s'il te plaît.", "food.how", "No mezcles"],
+    ["f19.24", "Mi bistec, bien cocido, por favor.", "Mon steak, à point, s'il vous plaît.", "food.how", "bien cuit"],
+    ["f19.29", "Me duele la cabeza.", "J'ai mal la tête.", "health.mal", "Avoir mal à"],
+    ["f19.29", "Me duele la cabeza.", "Je mal à la tête.", "health.mal", "avoir"],
+    ["f19.29", "Aquí está mi receta.", "Voilà ma recette.", "health.pharm", "ordonnance"],
+    ["f19.29", "Tome una pastilla tres veces al día.", "Prenez un comprimé trois fois au jour.", "health.dose", "par"],
+    ["f19.29", "Tome una pastilla tres veces al día.", "Buvez un comprimé trois fois par jour.", "health.dose", "prendre"],
+    ["f19.29", "Estoy enferma desde hace dos días.", "Je suis malade il y a deux jours.", "health.sym", "depuis"],
+    ["f19.27", "Pourquoi est-ce que tu ne viens pas à la piscine ? (tienes gripa)", "J'ai la grippe.", "health.sym", "influenza"],
+    ["f19.34", "Quisiera reservar una habitación doble para dos noches.", "Je voudrais réserver une habitation double pour deux nuits.", "travel.book", "chambre"],
+    ["f19.34", "La regadera no sirve.", "La douche ne sert pas.", "travel.prob", "ne marche pas"],
+    ["f19.34", "Mi maleta no llegó.", "Ma valise n'est pas arrivé.", "travel.bag", "arrivée"],
+    ["f19.34", "Mi maleta no llegó.", "Ma valise n'a pas arrivé.", "travel.bag", "être"],
+    ["f19.34", "¿Sería posible cambiar de habitación?", "Serait-il possible changer de chambre ?", "travel.polite", "de"],
+    ["f19.34", "¿Sería posible cambiar de habitación?", "Je veux changer de chambre.", "travel.polite", "condicional"],
+    ["f19.34", "Si tuviera más tiempo, me quedaría una noche más.", "Si j'aurais plus de temps, je resterais une nuit de plus.", "travel.book", "avais"],
+    ["f19.39", "No creo que sea posible.", "Je ne crois pas que c'est possible.", "opin.say", "soit"],
+    ["f19.39", "Usted tiene razón, pero no es tan sencillo.", "Vous êtes raison, mais ce n'est pas si simple.", "opin.agree", "avoir"],
+    ["f19.39", "No estoy de acuerdo con el autor, porque olvida a los niños.", "Je n'ai pas d'accord avec l'auteur, parce qu'il oublie les enfants.", "opin.agree", "être"],
+    ["f19.39", "No estoy de acuerdo con el autor, porque olvida a los niños.", "Je ne suis pas d'accord avec l'auteur, parce qu'il oublie aux enfants.", "opin.agree", "directo"],
+    ["f19.39", "Este documento habla de la publicidad.", "Ce document s'agit de la publicité.", "opin.doc", "solo va con *il*"],
+    ["f19.39", "Este documento habla de la publicidad.", "Ce document parle sur la publicité.", "opin.doc", "de"],
   ];
   cases.forEach(([s, key, typed, rule, word]) => {
     const it = find(s, key), r = it ? C.cxCheck(it, typed, C.cxSection(CX.sets[s].sec)) : {};
@@ -737,15 +782,43 @@ Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.
     ok(!p.sec || (!!CX.byId[p.sec] && CX.byId[p.sec].level <= p.lv), `${p.id}: opens after a lesson of its level`);
   });
   ok(LV.every(lv => J.some(p => p.lv === lv && !p.sec)), "each level has prompts open from the start");
+  // (cxJournal drops a second prompt with the same id without a word — Session 10)
+  const ids = [...fs.readFileSync(path.join(ROOT, "js/course/fr/writing.js"), "utf8").matchAll(/^\s*\{ id: "(w\.[^"]+)"/gm)].map(m => m[1]), twice = ids.filter((x, i) => ids.indexOf(x) !== i);
+  ok(ids.length === J.length && !twice.length, `every writing prompt has its own id (${ids.length} written, ${J.length} in the app; twice: ${twice.join(" ") || "none"})`);
   ok(T.length >= 10 && T.some(t => t.id === "free") && new Set(T.map(t => t.id)).size === T.length, `writing themes: ${T.length}, with "free"`);
   T.forEach(t => { ok(t.ico && t.name && t.de && !/[áíóúñ¿¡]/.test(t.de), `theme ${t.id}: icon, Spanish name, French title`); LV.forEach(lv => ok(t[lv] && t[lv].length >= 30 && spanish(t[lv]), `theme ${t.id}: a task in Spanish at ${lv}`)); });
+}
+
+// ── the 💬 units (Session 10): a conversation on every sheet, the same shape as the German ones ──
+{
+  const units = CX.sections.filter(s => s.kind === "scenario");
+  ok(units.length === 7 && units.every(s => s.built), `the seven conversation units are built (${units.filter(s => s.built).length})`);
+  const say = x => String(x || "").replace(/\*+|\{\{|\}\}|\(\(|\)\)|\[\[|\]\]|~~/g, "").replace(/\s+/g, " ").trim();
+  units.forEach(s => {
+    ok(s.stage === 3 && s.sheets.length >= 1, `${s.id}: its own part (💬), with sheets`);
+    s.sheets.forEach(id => {
+      const sh = CX.sheets[id], L = sh.lines || [];
+      ok(L.length >= 8 && !sh.table, `${id}: a conversation of 8+ lines (and no table in its place)`);
+      L.forEach((l, i) => ok(l.length === 3 && l.every(x => typeof x === "string" && x.trim()) && (l[1] !== l[2] || /(\p{Lu}, ){2}/u.test(l[1])) && !/___|→|[()[\]{}<>=\/*~]/.test(say(l[1])) && !/[¿¡ñ]/.test(l[1]) && !/\*|~~/.test(l[2]), `${id} line ${i + 1}: who, French, Spanish («${l[1]}»)`));
+      // the French spacing before ? ! : ; as everywhere else in the course
+      L.forEach((l, i) => ok(!/[^\s ][?!:;]/.test(l[1]), `${id} line ${i + 1}: a space before ? ! : ;`));
+      ok(new Set(L.map(l => l[0])).size >= 2, `${id}: two speakers or more`);
+      ok(sh.quiz.some(q => q.at === "lines"), `${id}: a quiz question on its conversation`);
+    });
+    const kinds = new Set(s.sets.map(id => CX.sets[id].t));
+    ok(["order", "respond", "type", "answer", "write"].every(k => kinds.has(k)), `${s.id}: in order, a reply, the missing word, your own answers and a writing set (${[...kinds]})`);
+    ok(!!(CX.journal || []).find(p => p.sec === s.id), `${s.id}: a writing prompt opens with it`);
+    // the missing line of a conversation: something before it, something after it, and its cue in Spanish
+    const gap = s.sets.map(id => CX.sets[id]).find(t => t.t === "answer" && /^fx\./.test(t.id));
+    ok(gap && gap.items.every(i => /^«[^»]+» — ___ — «[^»]+» \([^)]+\)$/.test(i.q)), `${s.id}: the missing line sits inside its conversation`);
+  });
 }
 
 // ── in Spanish (js/course/fr/es.js, CX_ES) ──
 {
   const texts = enTexts(C, "fr"), missing = texts.filter(t => !C.cxEnOf(t));
   ok(!missing.length, `every answered sentence has its Spanish (${missing.length} missing: ${missing.slice(0, 5).map(t => `«${t}»`).join(" ")} — node tools/course/en.mjs --lang fr)`);
-  const badEs = Object.entries(C.CX_ES).filter(([fr, es]) => !(typeof es === "string" && es.trim() && !/^\s|\s$/.test(es) && es !== fr && (spanish(es) || es.split(" ").length < 4)));
+  const badEs = Object.entries(C.CX_ES).filter(([fr, es]) => !(typeof es === "string" && es.trim() && !/^\s|\s$/.test(es) && (es !== fr || fr.split(" ").length < 3) && (spanish(es) || es.split(" ").length < 4)));
   ok(!badEs.length, `every Spanish line is plain Spanish text, trimmed (${badEs.slice(0, 5).map(e => `«${e[0]}» → «${e[1]}»`).join(" ")})`);
   const alt = Object.values(CX.sets).flatMap(s => (s.items || []).map(i => [s, i])).find(([s, i]) => C.cxItemKind(s, i) !== "pick" && (i.a || []).length > 1);
   ok(!alt || C.cxItemEn(alt[1], alt[0], alt[1].a[1]) === C.cxItemEn(alt[1], alt[0]), "an alternative answer shows the item's Spanish");

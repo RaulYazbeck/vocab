@@ -60,10 +60,10 @@ cxDefine({
     { id: "s1.quel", ses: 5, stage: 1, level: "A2", prio: "M", after: ["s0.wq"], title: "qui / que / quoi, quel, lequel, qu'est-ce que", book: [["t4", "Quel, lequel, qu'est-ce que"]] },
     { id: "s1.prep", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s0.place"], title: "Preposiciones de lugar", book: [["t10", "Dans, sur, sous, devant, à côté de"]] },
     // 💬 placed right after the grammar it needs
-    { id: "s3.way", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.prep"], kind: "scenario", title: "Pedir el camino y moverse", book: [["t19", "Pedir el camino: métro, gare, billet"]] },
+    { id: "s3.way", ses: 10, stage: 3, level: "A2", prio: "M", after: ["s1.prep"], kind: "scenario", title: "Pedir el camino y moverse", book: [["t19", "Pedir el camino: métro, gare, billet"]] },
     { id: "s1.time", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s1.pc"], kind: "contrast", title: "Contraste: depuis · il y a · pendant · pour · en · dans", book: [["t10", "Depuis, il y a, pendant, pour, en, dans"]] },
     // 💬 placed right after the grammar it needs
-    { id: "s3.greet", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.resp", "s1.time"], kind: "scenario", title: "Saludos y presentaciones", book: [["t19", "Saludar y presentarse: la bise, tu / vous"]] },
+    { id: "s3.greet", ses: 10, stage: 3, level: "A2", prio: "M", after: ["s1.resp", "s1.time"], kind: "scenario", title: "Saludos y presentaciones", book: [["t19", "Saludar y presentarse: la bise, tu / vous"]] },
     { id: "s1.conj", ses: 6, stage: 1, level: "A2", prio: "M", title: "et, mais, ou, donc, car, parce que, quand, si", book: [["t11", "Conjunciones: et, mais, donc, parce que, que"]] },
     { id: "s1.modal", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s0.verbs"], title: "pouvoir, vouloir, devoir + infinitivo · il faut", book: [["t9", "Modales e il faut"]] },
     { id: "s1.savoir", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s1.modal"], title: "savoir o connaître", book: [["t9", "Savoir o connaître"]] },
@@ -76,16 +76,16 @@ cxDefine({
     { id: "s1.adv", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.order"], title: "Adverbios: -ment, bien / bon, mal / mauvais", book: [["t12", "Adverbios en -ment y su lugar"]] },
     { id: "s1.adj", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s0.plural"], title: "Adjetivos: beau / bel / belle, posición", book: [["t2", "Beau, nouveau, vieux · el lugar del adjetivo"]] },
     // 💬 placed right after the grammar it needs
-    { id: "s3.shop", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.adj", "s1.comp"], kind: "scenario", title: "Compras y precios", book: [["t19", "Comprar: la taille, c'est combien"]] },
+    { id: "s3.shop", ses: 10, stage: 3, level: "A2", prio: "M", after: ["s1.adj", "s1.comp"], kind: "scenario", title: "Compras y precios", book: [["t19", "Comprar: la taille, c'est combien"]] },
     { id: "s1.inf", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.modal"], title: "Infinitivo: verbo + à / de + infinitivo · pour, sans, avant de", book: [["t13", "Verbo + à / de + infinitivo"], ["t13", "Pour, sans, avant de + infinitivo"]] },
     { id: "s1.co", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.fu"], kind: "verb", title: "Conditionnel", verb: ["co1", "co2", "co3"], book: [["t9", "Conditionnel: je voudrais, tu pourrais"]] },
     // 💬 placed right after the grammar it needs
-    { id: "s3.food", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.co", "s0.partitif"], kind: "scenario", title: "Café y restaurante", book: [["t19", "Pedir en el café y el restaurante"]] },
+    { id: "s3.food", ses: 10, stage: 3, level: "A2", prio: "M", after: ["s1.co", "s0.partitif"], kind: "scenario", title: "Café y restaurante", book: [["t19", "Pedir en el café y el restaurante"]] },
     { id: "s1.tout", ses: 7, stage: 1, level: "A2", prio: "S", after: ["s0.plural"], title: "tout, chaque, chacun, quelques, plusieurs", book: [["t2", "Tout, chaque, quelques, plusieurs"]] },
     { id: "s1.impron", ses: 7, stage: 1, level: "A2", prio: "S", after: ["s1.cod", "s1.coi"], title: "Imperativo con pronombres: donne-le-moi", book: [["t8", "Imperativo con pronombres"]] },
     { id: "s1.recap", ses: 7, stage: 1, level: "A2", prio: "M", kind: "recap", title: "Prueba: construir oraciones" },
     // 💬 placed right after the grammar it needs
-    { id: "s3.health", ses: 10, stage: 3, level: "A2", prio: "S", n: 2, after: ["s1.recap"], kind: "scenario", title: "Médico y farmacia", book: [["t19", "En el médico y la farmacia"]] },
+    { id: "s3.health", ses: 10, stage: 3, level: "A2", prio: "S", after: ["s1.recap"], kind: "scenario", title: "Médico y farmacia", book: [["t19", "En el médico y la farmacia"]] },
 
     // ── Stage 2 — B1 · Oraciones largas ──
     { id: "s2.rel", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.cod"], title: "Relativos: qui, que, où", book: [["t14", "Qui, que, où"]] },
@@ -101,7 +101,7 @@ cxDefine({
     { id: "s2.pq", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.im"], kind: "verb", title: "Plus-que-parfait", verb: ["pq1", "pq2"], book: [["t9", "Plus-que-parfait"]] },
     { id: "s2.cond", ses: 9, stage: 2, level: "B1", prio: "M", after: ["s1.co", "s2.pq"], title: "Si: si + présent · si + imparfait", book: [["t16", "Si + présent / imparfait"], ["t16", "Comme si"]] },
     // 💬 placed right after the grammar it needs
-    { id: "s3.travel", ses: 10, stage: 3, level: "B1", prio: "M", n: 2, after: ["s2.cond"], kind: "scenario", title: "Viaje y hotel: reservar, reclamar", book: [["t19", "Reservar y reclamar"]] },
+    { id: "s3.travel", ses: 10, stage: 3, level: "B1", prio: "M", after: ["s2.cond"], kind: "scenario", title: "Viaje y hotel: reservar, reclamar", book: [["t19", "Reservar y reclamar"]] },
     { id: "s2.cp", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s2.pq"], kind: "verb", title: "Conditionnel passé", verb: ["cp1", "cp2"], book: [["t16", "Conditionnel passé y si + plus-que-parfait"]] },
     { id: "s2.ge", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.im"], kind: "verb", title: "Gérondif y participe présent", verb: ["ge1", "ge2"], book: [["t9", "Gérondif"]] },
     { id: "s2.pv", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.pc"], kind: "verb", title: "Voz pasiva", verb: ["pv1", "pv2", "pv3"], book: [["t18", "Voz pasiva: être + participio"]] },
@@ -110,7 +110,7 @@ cxDefine({
     { id: "s2.modpf", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.modal", "s2.cp"], title: "j'ai dû, j'aurais dû / pu / voulu", book: [["t9", "Modales en pasado y condicional"]] },
     { id: "s2.connect", ses: 9, stage: 2, level: "B1", prio: "M", after: ["s2.conj"], title: "Conectores para escribir", book: [["t11", "Conectores: cependant, donc, en effet, à mon avis"]] },
     // 💬 placed right after the grammar it needs
-    { id: "s3.opinion", ses: 10, stage: 3, level: "B1", prio: "M", n: 2, after: ["s2.connect"], kind: "scenario", title: "Dar tu opinión", book: [["t19", "Dar y defender una opinión"]] },
+    { id: "s3.opinion", ses: 10, stage: 3, level: "B1", prio: "M", after: ["s2.connect"], kind: "scenario", title: "Dar tu opinión", book: [["t19", "Dar y defender una opinión"]] },
     { id: "s2.oral", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.neg2"], title: "Francés hablado: ne caído, du coup, en fait", book: [["t17", "Francés hablado"]] },
     { id: "s2.relief", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s0.pron"], title: "Énfasis: c'est … qui / que, moi, je …", book: [["t3", "Énfasis y respuestas cortas"]] },
     { id: "s2.neg3", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.neg2"], title: "ni … ni, aucun, nulle part", book: [["t5", "Ni … ni, aucun, nulle part"]] },

@@ -993,6 +993,41 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   ok(run("f16.6", 6, "Nous irons à la plage à moins qu'il ne pleuve.").ok, "à moins que + futur is right");
 }
 
+// ── Session 10: the 💬 units — polite words around a right line are right, there and only there ──
+{
+  const run = (id, re, t) => { const st = C.CX.sets[id], it = st.items.find(x => re.test(x.q || "")); return C.cxCheck(it, t, C.cxSection(st.sec)); };
+  for (const [id, re, t] of [["f19.9", /cajero/, "Bonjour, il y a un distributeur près d'ici ?"], ["f19.9", /cajero/, "Pardon, madame, il y a un distributeur près d'ici, s'il vous plaît ?"], ["f19.24", /jarra/, "S'il vous plaît, une carafe d'eau."],
+    ["f19.27", /garganta/, "Docteur, j'ai mal à la gorge."], ["f19.22", /sin cebolla/, "Non merci, sans oignons."], ["f19.19", /probar/, "Je peux l'essayer, s'il vous plaît ?"], ["f19.34", /taxi/, "Bonsoir, pourriez-vous m'appeler un taxi, s'il vous plaît ?"], ["f19.9", /Niza/, "Bonjour madame, un aller-retour pour Nice s'il vous plaît, merci."]])
+    ok(run(id, re, t).ok, `polite words: «${t}» is right`, J(run(id, re, t)));
+  // a mistake in the line stays a mistake, with its own message
+  const w = run("f19.24", /jarra/, "Bonjour, une carafe de l'eau, s'il vous plaît.");
+  ok(!w.ok && /artículo/.test(w.msg), "…around a wrong line, the line keeps its message", J(w));
+  // te with vous: one person, one way
+  const mix = run("f19.24", /jarra/, "Une carafe d'eau, s'il te plaît."), mix2 = run("f19.34", /taxi/, "Pourriez-vous m'appeler un taxi, s'il te plaît ?");
+  ok(!mix.ok && /mezcles/.test(mix.msg) && !mix2.ok && /mezcles/.test(mix2.msg), "s'il te plaît with vous: told not to mix", J(mix) + J(mix2));
+  // politeness alone answers nothing
+  for (const t of ["Bonjour.", "Merci.", "S'il vous plaît.", "Bonjour, madame."]) ok(!run("f19.24", /jarra/, t).ok, `«${t}» alone is no answer`);
+  // only in the 💬 units: a grammar lesson asks for its own sentence
+  const it = { q: "x", a: ["Je cherche la gare."], r: [] }, sc = C.CX.sections.find(s => s.kind === "scenario"), gr = C.CX.sections.find(s => s.kind !== "scenario" && s.built);
+  ok(C.cxCheck(it, "Bonjour, je cherche la gare.", sc).ok && !C.cxCheck(it, "Bonjour, je cherche la gare.", gr).ok, "polite words are free in the conversation units, not in a grammar lesson");
+  // every right answer of the seven units stays right with Bonjour before and merci after
+  {
+    let n = 0; const bad = [];
+    for (const s of C.CX.sections.filter(s => s.kind === "scenario")) for (const id of s.sets) for (const x of C.CX.sets[id].items) {
+      if (!/^(answer|translate)$/.test(C.cxItemKind(C.CX.sets[id], x)) || x.o) continue;
+      const a = x.a[0], low = a.replace(/^./, c => c.toLowerCase()); n++;
+      if (!/^(Bonjour|Pardon|Merci|Excusez|Oui|Non|Si|Madame)/.test(a) && !C.cxCheck(x, "Bonjour, " + low, s).ok) bad.push(id + ": Bonjour, " + low);
+      if (!/merci|\?$|^Très bien/i.test(a) && !C.cxCheck(x, a.replace(/ ?([.!?]+)$/, ", merci$1"), s).ok) bad.push(id + ": " + a + " + merci");
+    }
+    ok(n > 180 && !bad.length, `Bonjour / merci around ${n} right answers`, bad.slice(0, 6).join(" | "));
+  }
+  // where they stand: after their lessons, outside the checkpoints
+  const us = C.CX.sections.filter(s => s.kind === "scenario");
+  ok(us.length === 7 && us.every(s => (s.after || []).every(id => C.CX.byId[id] && C.CX.byId[id].built)), "each unit waits only for lessons that exist");
+  // the app's own words are in Spanish
+  ok(/conversación/i.test(C.cxT ? C.cxT("the conversation") : "conversación"), "«la conversación» in Spanish");
+}
+
 // ── answers tried by hand (natural.txt): + right, - wrong ──
 for (const L of fs.readFileSync(new URL("./natural.txt", import.meta.url), "utf8").split("\n")) {
   if (!/^[+-] \|/.test(L)) continue;

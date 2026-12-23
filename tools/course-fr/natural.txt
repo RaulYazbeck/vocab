@@ -138,3 +138,131 @@
 - | f2.37 | Quiero comer algo bueno. | Je veux manger quelque chose bon. | Je veux manger quelque chose de bonne. | Je veux manger algo de bon.
 - | f2.37 | Cualquiera puede hacerlo. | Quelconque peut le faire. | N'importe quoi peut le faire.
 - | f2.37 | Hablemos de otra cosa. | Parlons d'une autre chose. | Parlons de autre chose. | Parlons d'autres choses.
+# Session 10 (the 💬 units): what a learner types at a counter, in the street, in the exam.
++ | f19.7 | Où est la boulangerie ? (en la esquina de la calle) | Bonjour, c'est au coin de la rue. | La boulangerie est au coin de la rue, madame. | Elle est à l'angle de la rue.
++ | f19.7 | Pour aller à la piscine, s'il vous plaît ? (derecho, luego a la derecha) | Allez tout droit et puis à droite. | Vous allez tout droit et vous tournez à droite. | Vous continuez tout droit, puis vous tournez à droite. | C'est tout droit et après à droite.
++ | f19.7 | La plage est loin ? (no: a un cuarto de hora a pie) | Non, à quinze minutes à pied. | Elle est à un quart d'heure à pied.
++ | f19.7 | Comment est-ce que tu vas au travail ? (en metro) | Je prends le métro pour aller au travail. | Je vais en métro.
++ | f19.7 | Je descends où, pour le stade ? (en la próxima estación; usted) | Vous devez descendre à la prochaine. | À la station suivante.
++ | f19.7 | Vous voulez un billet pour quelle ville ? (Estrasburgo: Strasbourg) | Pour Strasbourg, s'il vous plaît. | Je veux aller à Strasbourg.
++ | f19.7 | À quelle heure arrive ton train ? (a las siete de la noche) | Il arrive à dix-neuf heures. | Mon train arrive à sept heures du soir.
++ | f19.9 | Disculpe, señora, busco el mercado. | Excusez-moi madame, je cherche le marché. | Pardon madame, je cherche le marché s'il vous plaît.
++ | f19.9 | ¿Hay un cajero cerca de aquí? | Est-ce qu'il y a un distributeur près d'ici ? | Y a-t-il un distributeur près d'ici ? | Bonjour, il y a un distributeur près d'ici, s'il vous plaît ? | Il y a un distributeur par ici ?
++ | f19.9 | Siga derecho hasta la iglesia. | Allez tout droit jusqu'à l'église. | Vous continuez tout droit jusqu'à l'église.
++ | f19.9 | Tome la primera calle a la izquierda. | Vous prenez la première à gauche.
++ | f19.9 | ¿De qué andén sale el tren a París? | Le train pour Paris part de quelle voie ? | De quel quai est-ce que le train pour Paris part ?
++ | f19.9 | ¿A qué hora sale el próximo tren? | À quelle heure est-ce que le prochain train part ? | Le prochain train est à quelle heure ?
++ | f19.9 | Un boleto de ida y vuelta a Niza, por favor. | Bonjour, un aller-retour pour Nice s'il vous plaît. | Je voudrais un aller retour pour Nice, s'il vous plaît.
++ | fx.way.3 | «Je tourne ici ?» — ___ — «Au feu, d'accord. Merci !» (no: en el semáforo) | Non, c'est au feu. | Non, il faut tourner au feu.
+- | f19.9 | Siga derecho hasta la iglesia. | Allez tout droite jusqu'à l'église. | Allez à droite jusqu'à l'église.
+- | f19.9 | Disculpe, señora, busco el mercado. | Pardon, madame, je cherche au marché.
+- | f19.9 | Un boleto de ida y vuelta a Niza, por favor. | Un aller-retour à Nice, s'il vous plaît.
+- | f19.7 | Je descends où, pour le stade ? (en la próxima estación; usted) | Vous vous descendez à la prochaine.
+- | f19.7 | Comment est-ce que tu vas au travail ? (en metro) | À métro. | Je vais au travail à métro.
++ | f19.12 | Vous vous appelez comment ? (Elena Cruz) | Bonjour, je m'appelle Elena Cruz. | Mon nom est Elena Cruz. | Moi, c'est Elena Cruz.
++ | f19.12 | Vous venez de quel pays ? (México) | Je suis mexicaine. | Je viens du Mexique, et vous ?
++ | f19.12 | Tu apprends le français depuis quand ? (desde hace dos años) | J'apprends le français depuis deux ans. | Ça fait deux ans. | J'apprends depuis deux ans.
++ | f19.12 | Vous travaillez où, madame ? (en un banco) | Je travaille dans une banque, monsieur.
++ | f19.12 | On se tutoie ? (sí, con gusto) | Avec plaisir ! | Oui, bien sûr. | Oui, on peut se tutoyer.
++ | f19.12 | C'est qui, sur la photo ? (tu primo Raúl) | C'est Raúl, mon cousin. | C'est mon cousin, il s'appelle Raúl.
++ | f19.12 | Nous sommes de Toulouse. Et vous ? (son de Puebla; di «nosotros») | Nous sommes de Puebla, au Mexique. | On vient de Puebla.
++ | f19.12 | Monsieur Durand, comment allez-vous ? (muy bien; devuelve la pregunta) | Je vais très bien, merci. Et vous ? | Très bien, merci, et vous-même ?
++ | f19.14 | Vivo en Lyon desde hace seis meses. | Je vis à Lyon depuis six mois. | J'habite Lyon depuis six mois. | Ça fait six mois que je vis à Lyon.
++ | f19.14 | Te presento a mis papás. | Je te présente mes parents !
++ | f19.14 | Señora Martin, le presento a mi esposo. | Madame Martin, voici mon mari. | Je vous présente mon mari, madame Martin.
++ | f19.14 | ¿A qué se dedica usted? | Qu'est-ce que vous faites ? | Vous faites quoi ? | Vous travaillez comme quoi ? | Que faites-vous dans la vie ?
++ | f19.14 | Mi hermana trabaja de enfermera en Toulouse. | Ma sœur est infirmière à Toulouse. | Ma soeur travaille comme infirmière à Toulouse.
++ | f19.14 | Estoy bien, gracias. ¿Y usted? | Je vais bien, merci, et vous ? | Ça va, merci. Et vous ?
++ | fx.greet.3 | «Tu fais quoi dans la vie ?» — ___ — «Dans quel restaurant ?» (trabajas de mesero) | Moi, je suis serveur.
+- | f19.14 | Te presento a mis papás. | Je te présente à mes parents.
+- | f19.14 | Soy de México, de Monterrey. | Je viens de Mexique, de Monterrey.
+- | f19.14 | Estoy bien, gracias. ¿Y usted? | Je vais bien, merci. Et toi ?
+- | f19.14 | Soy estudiante. ¿Y tú? (habla una mujer) | Je suis étudiante. Et tu ? | Je suis une étudiante. Et toi ?
+- | f19.14 | Vivo en Lyon desde hace seis meses. | J'habite à Lyon il y a six mois. | J'habite à Lyon pour six mois.
++ | f19.17 | Vous cherchez quelque chose, monsieur ? (sí: un pantalón negro) | Oui, je voudrais un pantalon noir. | Oui, un pantalon noir, s'il vous plaît.
++ | f19.17 | Vous faites quelle taille, madame ? (talla 40) | Je fais du 40. | Taille 40. | Je fais une taille 40.
++ | f19.17 | Alors, vous prenez la lampe ? (sí, te la llevas) | Oui, je la prends, merci.
++ | f19.17 | Vous voulez combien de jambon ? (cuatro rebanadas) | J'en voudrais quatre tranches, s'il vous plaît. | Je vais prendre quatre tranches.
++ | f19.17 | Ce sera tout ? (no: también medio kilo de champiñones) | Non, je vais prendre aussi une livre de champignons. | Non, je voudrais une livre de champignons aussi.
++ | f19.17 | Vous réglez comment ? (con tarjeta) | Je paie avec ma carte. | Je paye par carte. | Par carte, s'il vous plaît.
++ | f19.19 | Busco un suéter de lana. | Bonjour, je cherche un pull en laine.
++ | f19.19 | ¿Me lo puedo probar? (el pantalón) | Est-ce que je peux l'essayer ? | Puis-je l'essayer ? | Je peux l'essayer s'il vous plaît ?
++ | f19.19 | ¿No tiene algo más barato? | Avez-vous quelque chose de moins cher ? | Vous n'avez pas moins cher ?
++ | f19.19 | ¿Cuánto cuestan estas flores? | Combien coûtent ces fleurs ? | Elles coûtent combien, ces fleurs ? | Combien ça coûte, ces fleurs ?
++ | f19.19 | Es todo, gracias. ¿Cuánto es? | C'est tout, merci. Combien je vous dois ? | Ce sera tout, merci. Ça fait combien ?
++ | f19.19 | ¿Puedo pagar con tarjeta? | Est-ce que je peux payer par carte ? | Puis-je payer par carte ? | Je peux payer avec la carte ?
++ | f19.19 | Me los llevo. (los guantes) | Je les prends, merci.
+- | f19.19 | ¿Me lo puedo probar? (el pantalón) | Je peux m'essayer ? | Je peux le prouver ?
+- | f19.19 | Me los llevo. (los guantes) | Je les porte. | Je me les prends.
+- | f19.19 | Un kilo de papas y medio kilo de zanahorias, por favor. | Un kilo des pommes de terre et une livre des carottes, s'il vous plaît.
+- | f19.17 | Il vous va, ce manteau ? (no: demasiado grande) | Non, il est très grand.
++ | f19.22 | Vous êtes combien ? (cuatro personas) | Nous sommes quatre. | On est quatre. | Quatre, s'il vous plaît.
++ | f19.22 | Qu'est-ce que vous prenez en entrée ? (la sopa de verduras) | Pour moi, la soupe de légumes. | Je voudrais la soupe de légumes, s'il vous plaît. | Je prendrai la soupe de légumes.
++ | f19.22 | Vous voulez des oignons dans votre sandwich ? (no: sin cebolla) | Non merci, sans oignons. | Non, je le voudrais sans oignons.
++ | f19.22 | Qu'est-ce que je vous sers, madame ? (un café con leche y un pan de chocolate) | Un café au lait et un pain au chocolat, s'il vous plaît. | Je voudrais un café crème et un pain au chocolat. | Pour moi, un crème et un pain au chocolat.
++ | f19.22 | Vous voulez encore un peu de gâteau ? (no: ya no tienes hambre) | Non merci, je n'ai plus faim. | Non, merci, j'ai plus faim.
++ | f19.24 | Una mesa para cinco, por favor. | Bonsoir, une table pour cinq, s'il vous plaît. | Je voudrais une table pour cinq, s'il vous plaît.
++ | f19.24 | ¿Me trae el menú, por favor? (para leerlo) | Pourriez-vous m'apporter la carte, s'il vous plaît ? | Vous pouvez me donner la carte, s'il vous plaît ? | Est-ce que je peux avoir la carte, s'il vous plaît ?
++ | f19.24 | Voy a pedir el pollo con papas a la francesa. | Je vais prendre le poulet avec des frites. | Je prends le poulet avec des frites. | Je voudrais le poulet avec des frites.
++ | f19.24 | Una jarra de agua, por favor. | S'il vous plaît, une carafe d'eau. | Je peux avoir une carafe d'eau, s'il vous plaît ?
++ | f19.24 | ¡La cuenta, por favor! | L'addition s'il vous plaît | Je voudrais l'addition, s'il vous plaît.
++ | f19.24 | Estuvo delicioso, pero ya no tengo hambre. | C'était délicieux, mais j'ai plus faim. | C'était très bon mais je n'ai plus faim, merci.
++ | f19.24 | ¿Cuál es el platillo del día? | C'est quoi le plat du jour ? | Quel est le plat du jour, s'il vous plaît ?
+- | f19.24 | ¿Me trae el menú, por favor? (para leerlo) | Le menu, s'il vous plaît.
+- | f19.24 | ¡La cuenta, por favor! | Le compte, s'il vous plaît ! | La facture, s'il vous plaît !
+- | f19.24 | Voy a pedir el pollo con papas a la francesa. | Je veux le poulet avec des frites.
+- | f19.24 | Una jarra de agua, por favor. | Une carafe de l'eau, s'il vous plaît. | Une carafe d'eau, s'il te plaît.
+- | f19.24 | Mi bistec, bien cocido, por favor. | Mon steak, à point, s'il vous plaît.
++ | f19.27 | Qu'est-ce qui ne va pas, monsieur ? (te duele la garganta) | Bonjour docteur, j'ai mal à la gorge. | Docteur, j'ai mal à la gorge.
++ | f19.27 | Vous toussez depuis longtemps ? (desde hace una semana) | Oui, depuis une semaine. | Ça fait une semaine. | Oui, je tousse depuis une semaine.
++ | f19.27 | C'est pour quel jour, le rendez-vous ? (el lunes en la mañana, si es posible) | Si possible, lundi matin. | Lundi matin, si c'est possible, merci.
++ | f19.27 | Pourquoi est-ce que tu ne viens pas à la piscine ? (tienes gripa) | Parce que je suis enrhumée. | Je ne peux pas, j'ai un rhume.
++ | f19.27 | Je prends ce sirop combien de fois ? (tres veces al día, después de las comidas) | Trois fois par jour après les repas. | Il faut le prendre trois fois par jour, après les repas. | Tu le prends trois fois par jour, après les repas.
++ | f19.27 | Qu'est-ce que tu t'es fait à la main ? (te caíste) | Je suis tombée. | Je suis tombé de vélo.
++ | f19.29 | Quisiera sacar una cita con la doctora. | Bonjour, je voudrais prendre rendez-vous avec la docteure, s'il vous plaît. | Je voudrais prendre un rendez-vous avec la docteure. | Je voudrais prendre rendez-vous avec le médecin.
++ | f19.29 | ¿Es posible mañana en la mañana? | Est-ce que c'est possible demain matin ? | Est-ce possible demain matin ? | Demain matin, est-ce que c'est possible ?
++ | f19.29 | Estoy enferma desde hace dos días. | Je suis malade depuis deux jours, docteur.
++ | f19.29 | Tengo gripa, pero no tengo fiebre. | Je suis enrhumée mais j'ai pas de fièvre. | J'ai un rhume mais je n'ai pas de fièvre.
++ | f19.29 | ¿Tiene algo para la tos? | Est-ce que vous avez quelque chose contre la toux ? | Avez-vous quelque chose pour la toux ? | Bonjour, vous avez quelque chose contre la toux, s'il vous plaît ?
++ | f19.29 | Tome una pastilla tres veces al día. | Vous devez prendre un comprimé trois fois par jour.
++ | f19.29 | Aquí está mi receta. | Voici mon ordonnance. | Voilà l'ordonnance.
+- | f19.29 | Me duele la cabeza. | J'ai mal la tête. | J'ai mal de tête. | Je mal à la tête.
+- | f19.29 | Aquí está mi receta. | Voilà ma recette.
+- | f19.29 | Tome una pastilla tres veces al día. | Prenez un comprimé trois fois au jour. | Buvez un comprimé trois fois par jour.
+- | f19.29 | Estoy enferma desde hace dos días. | Je suis malade pendant deux jours. | Je suis malade il y a deux jours.
++ | f19.32 | Quel type de chambre désirez-vous ? (con dos camas) | Je voudrais une chambre avec deux lits, s'il vous plaît. | Une chambre double avec deux lits.
++ | f19.32 | Vous restez combien de temps ? (una semana) | Je reste pendant une semaine. | Nous restons une semaine. | Je vais rester une semaine.
++ | f19.32 | Votre chambre est à quel étage ? (en el tercero) | C'est au troisième étage. | Ma chambre est au troisième.
++ | f19.32 | Qu'est-ce qui ne va pas dans la chambre ? (la televisión no sirve) | La télé est en panne. | La télévision ne marche pas, monsieur. | La télé marche pas.
++ | f19.32 | Elle est comment, votre valise ? (grande y verde) | Elle est verte et grande. | C'est une valise verte et grande. | Ma valise est grande et verte.
++ | f19.32 | Pourquoi est-ce que vous arrivez si tard ? (tu vuelo tenía dos horas de retraso) | Parce que l'avion avait deux heures de retard. | Mon avion a eu deux heures de retard.
++ | f19.34 | Quisiera reservar una habitación doble para dos noches. | Bonjour, je voudrais réserver une chambre double pour deux nuits, s'il vous plaît.
++ | f19.34 | ¿El desayuno está incluido? | Est-ce que le petit-déjeuner est compris ? | Le petit déjeuner est-il compris ? | Est-ce que le petit déjeuner est inclus ?
++ | f19.34 | ¿A qué hora hay que dejar la habitación? | À quelle heure faut-il quitter la chambre ? | À quelle heure on doit quitter la chambre ? | À quelle heure est-ce que nous devons libérer la chambre ?
++ | f19.34 | La regadera no sirve. | La douche marche pas. | La douche ne fonctionne pas.
++ | f19.34 | Mi maleta no llegó. | Ma valise est pas arrivée.
++ | f19.34 | ¿Podría llamarme un taxi? | Pourriez-vous m'appeler un taxi, s'il vous plaît ? | Est-ce que vous pourriez m'appeler un taxi ? | Pourriez-vous appeler un taxi pour moi ?
++ | f19.34 | Si tuviera más tiempo, me quedaría una noche más. | Je resterais une nuit de plus si j'avais plus de temps. | Si j'avais plus de temps je resterais une nuit de plus.
+- | f19.34 | Quisiera reservar una habitación doble para dos noches. | Je voudrais réserver une habitation double pour deux nuits.
+- | f19.34 | La regadera no sirve. | La douche ne sert pas.
+- | f19.34 | Mi maleta no llegó. | Ma valise n'est pas arrivé. | Ma valise n'a pas arrivé.
+- | f19.34 | ¿Sería posible cambiar de habitación? | Serait-il possible changer de chambre ? | Je veux changer de chambre.
+- | f19.34 | Si tuviera más tiempo, me quedaría una noche más. | Si j'aurais plus de temps, je resterais une nuit de plus.
++ | f19.37 | De quoi parle l'article ? (de los viajes en avión) | Cet article parle des voyages en avion. | Il s'agit de voyages en avion.
++ | f19.37 | Que pensez-vous des écoles sans notes ? (en tu opinión, es una mala idea) | C'est une mauvaise idée, à mon avis. | À mon avis, ce n'est pas une bonne idée. | Je pense que ce n'est pas une bonne idée.
++ | f19.37 | Vous êtes d'accord avec cette idée ? (sí, completamente) | Oui, je suis complètement d'accord. | Oui, je suis tout à fait d'accord avec elle. | Oui, complètement.
++ | f19.37 | Quelle est votre conclusion ? (para concluir, hay que cambiar nuestros hábitos) | Pour conclure, on doit changer nos habitudes. | Pour finir, il faut changer nos habitudes.
++ | f19.37 | L'auteur dit que tout le monde est heureux au travail. (no estás de acuerdo con él) | Je suis pas d'accord avec lui. | Personnellement, je ne suis pas d'accord avec lui.
++ | f19.39 | Este documento habla de la publicidad. | Ce document parle de la publicité. | Le document parle de la publicité. | Dans ce document, il s'agit de la publicité.
++ | f19.39 | Me parece que es una buena solución. | Il me semble que c'est une bonne solution. | Ça me semble une bonne solution. | Ça me paraît une bonne solution.
++ | f19.39 | Usted tiene razón, pero no es tan sencillo. | Vous avez raison mais c'est pas si simple. | Vous avez raison, mais ce n'est pas aussi simple que ça.
++ | f19.39 | Por un lado es barato, por el otro es malo para el planeta. | D'un côté c'est pas cher, de l'autre c'est mauvais pour la planète. | D'un côté, c'est bon marché, mais de l'autre, c'est mauvais pour la planète. | D'un côté, ce n'est pas cher, de l'autre côté, c'est mauvais pour la planète.
++ | f19.39 | Primero, cuesta menos. Luego, es mejor para la salud. | D'abord, ça coûte moins. Puis, c'est mieux pour la santé. | D'abord, c'est moins cher. Ensuite, c'est meilleur pour la santé.
++ | f19.39 | En mi país, por ejemplo, la gente come más tarde. | Dans mon pays, par exemple, on dîne plus tard. | Par exemple, dans mon pays, les gens mangent plus tard. | Chez moi, par exemple, on mange plus tard.
++ | f19.39 | Para concluir, diría que estoy a favor. | En conclusion, je dirais que je suis pour.
+- | f19.39 | No creo que sea posible. | Je ne crois pas que c'est possible. | Je pense que ce soit possible.
+- | f19.39 | Usted tiene razón, pero no es tan sencillo. | Vous êtes raison, mais ce n'est pas si simple.
+- | f19.39 | No estoy de acuerdo con el autor, porque olvida a los niños. | Je n'ai pas d'accord avec l'auteur, parce qu'il oublie les enfants. | Je ne suis pas d'accord avec l'auteur, parce qu'il oublie aux enfants.
+- | f19.39 | Este documento habla de la publicidad. | Ce document s'agit de la publicité. | Ce document parle sur la publicité.
+- | f19.27 | Pourquoi est-ce que tu ne viens pas à la piscine ? (tienes gripa) | J'ai la grippe.
+- | f19.9 | ¿De qué andén sale el tren a París? | Le train de Paris part de quel quai ?

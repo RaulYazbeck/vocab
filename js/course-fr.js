@@ -427,6 +427,44 @@ function cxfOrders(ans) {
   return [...cxfQuestionForms(a), ...cxfTimeForms(a), ...cxfClauseLast(a)];
 }
 
+// ── POLITE WORDS (the 💬 units) ────────────────
+// Someone who asks the way or orders says *Bonjour,* first and *s'il vous plaît*
+// or *merci* last, whether the exercise wrote them or not: a right line with
+// them is right. → { t: the line without them } · { t, moved } (s'il vous plaît
+// not at the end) · { msg } (te with *s'il vous plaît*, vous with *s'il te
+// plaît*) · null: nothing to take away. Words an answer has itself stay, unless
+// `all` («Ce sera tout, merci.» where only «Rien, merci.» says merci).
+const CXF_POLITE_1 = /^\s*(bonjour|bonsoir|salut|pardon|excusez[- ]moi|excuse[- ]moi|désolée?|merci beaucoup|merci|d'accord|très bien|bien sûr|parfait|ah|euh|alors|docteur|madame|monsieur)(\s*,?\s*(madame|monsieur|docteur))?\s*[,.!:]*\s+(?=\S)/iu;
+const CXF_POLITE_9 = /[\s,.!]+(s'il (?:vous|te) pla[iî]t|svp|stp|merci d'avance|merci beaucoup|merci|madame|monsieur|docteur)\s*([.!?…]*)\s*$/iu;
+const CXF_SVP = /[\s,]*\bs'il (vous|te) pla[iî]t\b[\s,]*/iu;
+const CXF_TU_TOK = /^(tu|te|t'|toi|ton|ta|tes)$/, CXF_VOUS_TOK = /^(vous|votre|vos)$|^(?!chez$|assez$|nez$).+ez$/;
+function cxfPolite(item, typed, answers, sec, all = false) {
+  if (!sec || sec.kind !== "scenario" || !answers.length || (item.o && item.o.length)) return null;
+  const T0 = String(typed || "").replace(CXF_APOS, "'").trim(), said = w => answers.some(a => cxfLoose(a).includes(cxfLoose(w)));
+  const has = w => !all && said(w);
+  const first = cxfToks(answers[0]), svp = CXF_SVP.exec(T0);
+  if (svp && !has("s'il " + svp[1] + " plaît")) {
+    const other = svp[1].toLowerCase() === "te" ? first.some(w => CXF_VOUS_TOK.test(w)) : !first.some(w => CXF_VOUS_TOK.test(w)) && first.some(w => CXF_TU_TOK.test(w));
+    if (other || has("s'il " + (svp[1].toLowerCase() === "te" ? "vous" : "te") + " plaît")) return { t: "", msg: cxfT("One person, one way: **s'il te plaît** goes with *tu*, **s'il vous plaît** with *vous*.") };
+  }
+  // (Non merci, sans oignons = Non, sans oignons)
+  let t = has("merci") ? T0 : T0.replace(/^(oui|non),? merci\b\s*[,.!]*\s+(?=\S)/iu, "$1, ");
+  for (let i = 0; i < 3; i++) {
+    const a = CXF_POLITE_1.exec(t);
+    if (a && !has(a[1])) { t = t.slice(a[0].length).replace(/^./u, c => c.toUpperCase()); continue; }
+    const b = CXF_POLITE_9.exec(t);
+    if (b && b.index > 0 && !has(b[1])) { t = t.slice(0, b.index) + (b[2] || ""); continue; }
+    break;
+  }
+  // (S'il vous plaît, une carafe d'eau = Une carafe d'eau, s'il vous plaît)
+  const m = CXF_SVP.exec(t);
+  if (m && said(m[0].trim()) && m.index + m[0].length < t.replace(/[\s.!?]+$/, "").length) {
+    const end = (/\s*[.!?]+$/.exec(t) || [""])[0], rest = (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).trim().replace(/[\s.!?]+$/, "");
+    t = rest.replace(/^./u, c => c.toUpperCase()) + ", " + m[0].replace(/^[\s,]+|[\s,]+$/g, "").toLowerCase() + end;
+  }
+  return t && t !== T0 ? { t } : null;
+}
+
 // ── VERBS (the French engine through VXF) ─────
 const CXF_GEN_LABEL = { je: "je · j'", il: "il / elle", ils: "ils / elles", on: "on" };
 function cxfGenPersons(t) { return t === "ip" ? ["tu", "nous", "vous"] : ["je", "tu", "il", "nous", "vous", "ils"]; }
@@ -505,6 +543,7 @@ function cxfElision(T, A) {
 // values. The verb track's VXF_ES is asked too (the words both share).
 const CXF_ES = {
   // the checker
+  "One person, one way: **s'il te plaît** goes with *tu*, **s'il vous plaît** with *vous*.": "No mezcles: **s'il te plaît** va con *tu*; **s'il vous plaît**, con *vous*.",
   "With **{0}**, the verb is **{1}**, not {2}.": "Con **{0}**, el verbo es **{1}**, no {2}.",
   "The verb form here is **{0}**, not {1}.": "Aquí la forma del verbo es **{0}**, no {1}.",
   "No umlaut here: **{0}** (not {1}).": "Aquí no lleva acento: **{0}** (no {1}).",
@@ -783,7 +822,7 @@ const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, spokenTu: cxfSpokenTu, payPaie: cxfPayPaie, femSelf: cxfFemSelf, extraAccent: cxfExtraAccent, choice: cxfChoice,
   grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, nearness: cxfNearness, digits: cxfDigits,
-  orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
+  polite: cxfPolite, orders: cxfOrders, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
   genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem, noteVerbs: cxfNoteVerbs,

@@ -799,6 +799,14 @@ function cxCheck(item, typed, sec) {
   if (CX_FR && !item.ne) for (const a of answers) if (CXF.spokenTu(a, t)) return { ok: true, soft: ["spokenTu"], right: a };
   // («je suis fatiguée» where the answers only say fatigué: right too, with its note)
   if (CX_FR) for (const a of answers) if (CXF.femSelf(item, a, t)) return { ok: true, soft: ["fem"], right: a };
+  // (the 💬 units: Bonjour, … s'il vous plaît around a right line — right too; around a wrong one, the line itself is judged)
+  if (CX_FR) {
+    const p = CXF.polite(item, t, answers, sec);
+    if (p && p.msg) return { ok: false, soft: [], right: answers[0] || "", rule: (item.r || [])[0] || null, msg: p.msg };
+    const q = CXF.polite(item, t, answers, sec, true), r = q && q.t && (!p || q.t !== p.t) ? cxCheck(item, q.t, sec) : null;
+    if (r && r.ok) return r;
+    if (p) return cxCheck(item, p.t, sec);
+  }
   if (extraUml) return { ok: false, soft: [], right: extraUml.a, rule: (item.r || [])[0] || null, msg: cxT("No umlaut here: **{0}** (not {1}).", extraUml.right, extraUml.typed) };
   // The closest accepted answer, for the feedback and the diagnosis.
   const T = cxToks(t);

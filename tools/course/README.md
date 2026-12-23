@@ -299,6 +299,10 @@ can't listen (`cxEarHtml`, course-ui.js); its `q` names the two spellings, its f
 is the one said. The words a text of ✍️ Escritura asks: `CXF.journalMin` (A1 40 · A2 80 ·
 B1 160), or the prompt's own `min`. Sheet tables wrap on a narrow phone (`gs-table fit`).
 
+In a French 💬 unit (`kind: "scenario"`), polite words around a right line are right:
+`CXF.polite` takes *Bonjour, / Pardon, / … s'il vous plaît / merci / madame* away, and `cxCheck`
+judges the line (Session 10). An answer that must have them writes them itself.
+
 Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes:
 
     node validate.mjs --lang fr       # tools/course-fr/validate-fr.mjs: files and order, skeleton, inventory,

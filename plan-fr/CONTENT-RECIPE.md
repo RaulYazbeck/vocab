@@ -196,7 +196,7 @@ free and **charges by itself** past that (US$30 a million). The scripts stop at
 900,000 a month, and no option can take them past 950,000.
 What doesn't fit waits for the next month.
 
-**Before recording:** write 10–15 natural answers a lesson, as a learner would
+**Before recording** (Session 10: more than half refused again; its answer and translate items ended with 5 right answers each on average): write 10–15 natural answers a lesson, as a learner would
 type them (another word, another order, a woman speaking, *vous*, *car*), and run
 them through `cxCheck`; then the same with wrong ones, reading each message. The
 Session 9 audit found half of them refused.

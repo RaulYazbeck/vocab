@@ -130,7 +130,7 @@ function gsSteps(sh, hl = null) {
   steps.push({ id: "struct", label: vxT("Structure"), html: `${gsStructHtml(sh)}<p class="gs-why${on("struct")}">🧠 ${gsMd(sh.why)}</p>${gsBuildsHtml(sh)}` });
   if (sh.rules && sh.rules.length) steps.push({ id: "rules", label: vxT("Rules"), html: `<ol class="gs-rules">${sh.rules.map((r, i) => `<li class="${on("rules", hl && hl.li === i + 1)}">${gsMd(r)}</li>`).join("")}</ol>` });
   const tbl = gsTableHtml(sh), mine = gsMineHtml(sh);
-  if (tbl || mine) steps.push({ id: "table", label: sh.table ? vxT("Table") : (sh.lines || []).some(l => l.length > 2) ? "Conversation" : vxT("List"), html: `<div class="${on("table")}">${tbl}</div>${mine}` });
+  if (tbl || mine) steps.push({ id: "table", label: sh.table ? vxT("Table") : (sh.lines || []).some(l => l.length > 2) ? vxT("Conversation") : vxT("List"), html: `<div class="${on("table")}">${tbl}</div>${mine}` });
   steps.push({ id: "ex", label: vxT("Examples"), html: `${gsExamplesHtml(sh)}<div class="gs-trap${on("ex", hl && hl.trap)}"><b>${vxT("⚠️ The trap")}</b><span>${gsMd(sh.trap)}</span></div>` });
   return steps;
 }
