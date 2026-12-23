@@ -150,7 +150,7 @@ function revertWordEdit(key) {
 function renderWordEditsScreen() {
   showGameScreen();
   const edits = S.wordEdits || {};
-  const keys = Object.keys(edits);
+  const keys = Object.keys(edits).filter(k => _wordEditTarget(k));
   let items = "";
   keys.forEach(key => {
     const t = _wordEditTarget(key);
@@ -186,6 +186,12 @@ function renderWordEditsScreen() {
       ${items}` : `
       <div class="we-empty">No edits yet. Open <strong>Stats → a deck → ✏️</strong> next to any word to change its texts. Edits apply instantly, sync to your other devices, and never touch your progress.</div>`}
   </div>`;
+}
+
+// The edits whose word is still in the decks: what the screen lists and a
+// copy holds.
+function wordEditCount() {
+  return Object.keys((S && S.wordEdits) || {}).filter(k => _wordEditTarget(k)).length;
 }
 
 function buildWordEditsExport() {

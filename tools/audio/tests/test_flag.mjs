@@ -1,4 +1,5 @@
-// The ⚑ flag: appears after a recording, hides for the phone voice, note dialog, Settings copy/clear.
+// The ⚑ flag: appears after a recording, hides for the phone voice, note dialog, Settings copy/clear —
+// and the word edits copied along with the voice log.
 // (Syncing the log between devices: tools/sync/sim-two-devices.mjs voice.)
 import fs from "node:fs";
 import { launch, BASE, OUT } from "./common.mjs";
@@ -171,6 +172,55 @@ const qRow = (await page.$$eval(".settings-item .set-label, .settings-item .set-
 ok(!!qRow, "Settings counts them in the Copy voice log row", JSON.stringify(qRow));
 await page.click("text=/Copy voice log · \\d+/"); await page.waitForTimeout(300);
 ok(await page.evaluate(() => audioQuietCount()) === 0, "copying empties them too");
+
+console.log("5. one tap: the voice log and the word edits");
+const devRows = () => page.evaluate(() => { openSettings("account"); const d = document.querySelector(".set-dev"); if (d) d.open = true; return [...document.querySelectorAll(".set-dev .settings-item")].map(e => ({ t: e.querySelector(".set-label").textContent, sub: (e.querySelector(".settings-sub") || {}).textContent || "" })).filter(r => /voice log|word edits/i.test(r.t)); });
+const menuEdits = () => page.$$eval(".settings-item .set-label", els => els.map(e => e.textContent).filter(t => /^My word edits/.test(t)));
+const tapRow = async t => { await page.click(`.set-dev .settings-item:has-text("${t}")`); await page.waitForTimeout(300); return page.evaluate(() => navigator.clipboard.readText()); };
+const lastBefore = await page.evaluate(() => JSON.parse(localStorage.getItem(AUDIO_LAST)).text);
+// two real edits, and one of a word that is no longer in the decks (never counted, never copied)
+await page.evaluate(() => { const d = ALL_GROUPS[0].decks[0]; S.wordEdits = { [d.id + "_0"]: { hint: "my hint" }, [d.id + "_1"]: { en: "my English" }, "gone_deck_3": { hint: "x" } }; applyWordEdits(); });
+let dr = await devRows();
+ok(dr.length === 2 && dr[0].t === "Copy word edits · 2" && /^2 word edits\. Paste it to Claude\.$/.test(dr[0].sub) && dr[1].t === "Copy the last voice log again", "the log empty: the row copies the word edits, the last log can still be copied again", JSON.stringify(dr));
+ok((await menuEdits())[0] === "My word edits (2)", "My word edits (2) stays up in the menu", JSON.stringify(await menuEdits()));
+let both = await tapRow("Copy word edits · 2");
+ok(/^WORD EDITS — /.test(both) && /hint: .*→ {2}"my hint"/.test(both) && /en: .*→ {2}"my English"/.test(both) && !/Voice log/.test(both), "word edits alone: only them", both);
+ok(await page.evaluate(() => JSON.parse(localStorage.getItem(AUDIO_LAST)).text) === lastBefore, "…and the last voice log is still the one kept");
+await page.evaluate(() => { audioFlag("der Vater", "accent"); audioNoteMiss("Noch ein Satz ohne Aufnahme."); });
+dr = await devRows();
+ok(dr.length === 1 && dr[0].t === "Copy voice log & word edits · 4" && dr[0].sub === "1 flagged, 1 without a recording, 2 word edits. Paste it to Claude.", "both: one row, counted together", JSON.stringify(dr));
+await page.screenshot({ path: `${S}/flag-both.png` });
+both = await tapRow("Copy voice log & word edits · 4");
+ok(/^Voice log \(German, pack [0-9a-f]+\):\nFlagged recordings:\nder Vater \| accent\nPhrases without a recording:\nNoch ein Satz ohne Aufnahme\.\n\nWORD EDITS — [\s\S]*my hint[\s\S]*my English/.test(both), "one tap copies the voice log, then the word edits", both);
+ok(await page.evaluate(() => audioFlagCount() + audioMissCount() === 0 && Object.keys(S.wordEdits).length === 3), "the voice log is emptied, the word edits are kept");
+dr = await devRows();
+ok(dr.length === 2 && dr[0].t === "Copy word edits · 2" && await tapRow("Copy the last voice log again") === both, "copying the last one again gives both", JSON.stringify(dr));
+// the clipboard refused: the text is shown, nothing is emptied
+await page.evaluate(() => { audioFlag("der Vater", "again"); window.__prompt = window.prompt; window.prompt = (m, t) => { window.__shown = t; return null; }; window.__wt = navigator.clipboard.writeText; navigator.clipboard.writeText = () => Promise.reject(new Error("no")); });
+await devRows(); await tapRow("Copy voice log & word edits · 3");
+ok(await page.evaluate(() => /der Vater \| again/.test(window.__shown) && /WORD EDITS/.test(window.__shown) && audioFlagCount() === 1), "clipboard refused: shown to copy by hand, nothing emptied");
+await page.evaluate(() => { window.prompt = window.__prompt; navigator.clipboard.writeText = window.__wt; audioClearFlags(); });
+await page.evaluate(() => { closeSettings(); menuGo("edits"); });
+await page.waitForTimeout(300);
+ok(await page.$$eval(".we-item", e => e.length) === 2 && !!(await page.$(".we-copy-btn")), "the My word edits screen lists both, with its own Copy");
+await page.evaluate(() => { S.wordEdits = {}; applyWordEdits(); });
+ok(!(await devRows()).some(r => /word edits/.test(r.t)), "no edits left: the row is the voice log's again");
+// the recording tools read such a copy as it is, and never record a word edit
+{
+  const os = await import("node:os"), path = await import("node:path"), { spawnSync } = await import("node:child_process"), { fileURLToPath } = await import("node:url");
+  const tools = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), work = fs.mkdtempSync(path.join(os.tmpdir(), "vlog-")), f = path.join(work, "log.txt"), env = { ...process.env, AUDIO_WORK: work };
+  const has = () => JSON.parse(fs.readFileSync(path.join(work, "de", "texts.json"), "utf8")).map(x => x.text);
+  fs.writeFileSync(f, both);
+  const r = spawnSync("node", [path.join(tools, "extract.mjs"), "--lang", "de", "--extra", f], { env, encoding: "utf8" });
+  const t1 = r.status === 0 ? has() : [];
+  ok(t1.includes("Noch ein Satz ohne Aufnahme.") && !t1.some(t => /WORD EDITS|my hint|my English|Apply these/.test(t)), "extract --extra: the phrase, none of the word edits", r.stderr);
+  const p = spawnSync("python3", [path.join(tools, "synth.py"), "--lang", "de", "--engine", "tone", "--redo-file", f], { env, encoding: "utf8" });
+  ok(/--redo-file: \d+ of 1 listed/.test(p.stdout), "synth --redo-file: the one flagged recording, none of the word edits", p.stdout + p.stderr);
+  fs.writeFileSync(f, both.slice(both.indexOf("WORD EDITS")));
+  const r2 = spawnSync("node", [path.join(tools, "extract.mjs"), "--lang", "de", "--extra", f], { env, encoding: "utf8" });
+  ok(r2.status === 0 && !has().some(t => /WORD EDITS|my hint|Apply these/.test(t)), "a copy of word edits alone records nothing", r2.stderr);
+  fs.rmSync(work, { recursive: true, force: true });
+}
 ok(errs.length === 0, "no page errors", errs.join(" | "));
 fs.writeFileSync(`${S}/flag-clip.txt`, clip);
 await browser.close();

@@ -142,7 +142,7 @@ registerGame({
       drops.filter(d => d !== right && d !== drop).forEach(d => d.el.classList.add("fade"));
       shakeEl(field); playMiss(); haptic(cost < 1 ? "miss" : "heavy");
       ctx.say(`${why} — it was ${gameForm(target)}${cost < 1 ? " (new word: half a heart)" : ""}`);
-      speak(gameForm(target));
+      speak(gameSayText(target));
       if (drop && drop.w) recordConfusion(target, drop.w);
       ctx.teach(wordLessonHtml(target, drop && !drop.ok ? { word: drop.w } : null), "bad");
       // Read it first: the rain waits (and the clock stands still) until Continue.
@@ -164,6 +164,7 @@ registerGame({
       drops.filter(d => d !== drop).forEach(d => d.el.classList.add("fade"));
       if (combo >= 5) playCombo(combo); else playRight();
       haptic("select");
+      speak(gameSayText(target)); // caught: hear it (the next wave falls meanwhile)
       if (correct % 5 === 0) { ctx.say("Faster!"); thunder(); } else ctx.say("Correct!");
       gTimeout(wave, 260);
     };

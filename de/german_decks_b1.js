@@ -28,7 +28,7 @@ const DECKS_B1 = {
         // Discourse adverbs & particles
         { en:"however / mind you (adds a restriction)", de:"allerdings", hint:"adverb — softens what you just said", examples:[{de:"Wir können uns morgen treffen, allerdings habe ich erst ab Mittag Zeit.",en:"We can meet tomorrow, however I only have time from midday."}] },
         { en:"admittedly (paired with aber)", de:"zwar", hint:"adverb — always sets up a following aber", examples:[{de:"Diese Schuhe sind zwar teuer, aber gut.",en:"These shoes are admittedly expensive, but good."}] },
-        { en:"presumably (my guess, no proof)", de:"vermutlich", hint:"adverb — from vermuten, to suppose", examples:[{de:"Vermutlich sagt er die Wahrheit.",en:"Presumably he is telling the truth."}] },
+        { en:"presumably (my guess, no proof)", de:"vermutlich", hint:"adverb", examples:[{de:"Vermutlich sagt er die Wahrheit.",en:"Presumably he is telling the truth."}] },
         { en:"apparently (going by the evidence)", de:"offenbar", hint:"adverb — something visible points to it", examples:[{de:"Das Restaurant ist heute offenbar geschlossen.",en:"The restaurant is apparently closed today."}] },
         { en:"surely / I'm sure (speaker's confidence)", de:"bestimmt", hint:"adverb — stronger than vermutlich", examples:[{de:"Das hat Nancy bestimmt nicht so gemeint.",en:"Nancy surely did not mean it that way."}] },
         { en:"in fact / really (contrary to how it looks)", de:"tatsächlich", hint:"adverb — corrects an appearance", examples:[{de:"Die Hose ist tatsächlich zu klein, obwohl sie so groß aussieht.",en:"The trousers are in fact too small, although they look so big."}] },

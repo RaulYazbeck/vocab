@@ -1420,6 +1420,13 @@ What's left of it:
 
 *(kept up to date by the voice sessions; the pipeline is in `tools/audio/README.md`)*
 
+**23 Dec 2026 — voice log of pack `59841dc1b516`.** Re-recorded with German sound hints: *vierte, allerdings, zwar,
+rate, beantrage, manchmal, angenehm* (the best of several takes for zwar, allerdings, angenehm; a speech model, Whisper
+small, heard the old *rate* and *zwar* as English and the new ones as German — it can't judge *allerdings*, which it calls
+English even cut out of a good sentence: that one is for the ear). 🌧️ Word Rain says a caught word (it only said a missed
+one). Settings → Account → For developers: one tap copies the voice log and the word edits together. Pack `ed71d875c637`,
+70,661 / 70,661 texts. **Characters this month (December 2026): 671,469** of the 900,000 guard.
+
 **20 Dec 2026 — the verb forms `c6683ba` added (14 Dec), recorded.** `runtime.mjs --lang de` (its remembered levels
 a1–b1 and verb list) found 107 phrases the app says but had no recording — *sich verhalten* as *verhalten* with its
 reflexive forms (*ich verhalte mich, du verhältst dich…*) and the like — and 3 no longer said (*sich verhalten,
@@ -1513,7 +1520,7 @@ What will be missing next: Sessions 7 and 8 (≈150k + ≈40k characters) — re
   1. *(done 12 Nov: Session 6's lessons — 83k characters, less than the ≈180k guessed)*
   2. ~~Session 7~~ (done 13 Nov: 81k) · **Session 8** (the conversation units): ≈40k.
   3. New words or verbs added to the decks: a few hundred characters each.
-  4. Phrases in the voice log (Settings → Sound & voice → Copy voice log) — e.g. a gap item
+  4. Phrases in the voice log (Settings → Account → For developers → Copy voice log) — e.g. a gap item
      whose prompt has two gaps or English inside the word ("ei or ie? dr___ (three)") says
      nothing on purpose; anything a game makes up falls back to the phone voice and lands there.
 - **Resume / routine** (after building lessons or editing decks):

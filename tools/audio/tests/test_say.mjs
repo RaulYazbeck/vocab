@@ -193,6 +193,40 @@ for (const id of ["typerush", "timer", "truefalse"]) {
   ok(s.length === 1 && (await gp.evaluate(t => !!audioFind(t), s[0])), `${id}: a miss says the right word (recorded)`, JSON.stringify(s));
   await gp.close();
 }
+console.log("5d. Word Rain says the word when it's caught, and when it's missed");
+{
+  const gp = await ctx.newPage(); gp.on("pageerror", e => errs.push(e.message));
+  await gp.addInitScript(() => { speechSynthesis.speak = u => {}; });
+  await gp.goto(`${B}/de/index.html`);
+  await gp.waitForFunction(() => typeof AUDIO !== "undefined" && AUDIO.ready && typeof launchGame === "function", null, { timeout: 20000 });
+  await gp.evaluate(() => { const o = document.getElementById("audio-offer"); if (o) o.remove(); });
+  await gp.evaluate(() => audioDownload(["w", "s"]));
+  await gp.evaluate(() => {
+    window.__said = []; const o = window.speak; window.speak = (t, r, opts) => { window.__said.push(t); return o(t, r, opts); };
+    const pool = ALL_GROUPS[0].decks.flatMap(d => d.words.map((w, i) => ({ ...w, deckId: d.id, deckName: d.name, idx: i, anki: false })));
+    pool.forEach(w => { const ws = getWS(w.deckId, w.idx); ws.st = 3; ws.correct = 3; });
+    // the drop that is right: the one whose word has the prompt's meaning
+    window.__drop = right => { const p = document.getElementById("r-prompt").textContent; return [...document.querySelectorAll(".r-drop:not(.burst):not(.fade)")].find(e => pool.some(w => gameForm(w) === e.textContent && p.includes(gamePrompt(w))) === right); };
+    window.__tap = right => { const e = window.__drop(right); if (!e) return null; const t = e.textContent; e.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); return t; };
+    launchGame("rain", { pool, size: "full", rank: 0, twist: "" });
+  });
+  for (let i = 0; i < 20 && !(await gp.$(".r-drop")); i++) {
+    await gp.evaluate(() => { const go = [...document.querySelectorAll("#game-screen .g-big-btn")].find(x => /let.?s go|start|play/i.test(x.textContent)); if (go) go.click(); });
+    await gp.waitForTimeout(300);
+  }
+  await gp.waitForTimeout(4000);                       // the countdown, if any: a wave is falling
+  ok((await gp.evaluate(() => window.__said.length)) === 0, "rain: nothing said while the words fall", JSON.stringify(await gp.evaluate(() => window.__said)));
+  const caught = [];
+  for (let k = 0; k < 3; k++) { caught.push(await gp.evaluate(() => window.__tap(true))); await gp.waitForTimeout(1000); }
+  const s = await gp.evaluate(() => window.__said.slice());
+  ok(caught.every(Boolean) && JSON.stringify(s) === JSON.stringify(caught), "rain: each caught word is said, once", JSON.stringify({ caught, s }));
+  ok(await gp.evaluate(l => l.every(t => audioFind(t)), s), "rain: each has its recording");
+  await gp.evaluate(() => { window.__said = []; window.__tap(false); });
+  await gp.waitForTimeout(1800);
+  ok((await gp.evaluate(() => window.__said.length)) === 1, "rain: a miss says the right word, once", JSON.stringify(await gp.evaluate(() => window.__said)));
+  ok(!(await gp.evaluate(() => (S.voiceLog && S.voiceLog.quiet || []).some(q => /^Word Rain/.test(q.t)))), "rain: never in the voice log's places that said nothing");
+  await gp.close();
+}
 ok(errs.length === 0, "no page errors (German)", errs.join(" | "));
 
 console.log("6. the French app: tap / select to hear its French, never its Spanish (PLAN-FR Session 2)");

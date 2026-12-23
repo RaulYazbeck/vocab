@@ -232,7 +232,7 @@ order plays its lines one after another (`speakLines`, feedback.js; anything
 said meanwhile, or Next, ends it). Today's gap item says its whole sentence,
 a plural item its plural ("die Katzen"); a writing exercise, once saved, its
 model. ⌨️ Type Rush, ⏱️ Timer and ⚡ Speed Blitz say the word after every
-answer, 👾 Boss Battle (and Today's minions) after a hit or a miss (in 🗣️
+answer, 🌧️ Word Rain once a word is caught or missed, 👾 Boss Battle (and Today's minions) after a hit or a miss (in 🗣️
 say-it mode it was said at Show), 🎧 Listen & Pick says it again, ✅ True or
 False after a miss (a
 right swipe moves on at once, and the next pair is judged by eye). Silent on
@@ -256,7 +256,12 @@ French app is unchanged. Tested by `tests/run.mjs say`.
   right edge for a few seconds. Tap it, add a note if you like ("French
   accent", "cut off"). Settings → Account → For developers → "Copy voice log"
   copies the flagged recordings together with the phrases that had no
-  recording, and empties the log. The log syncs with your progress (signed
+  recording, and empties the log. **Word edits come along:** with any in "My
+  word edits" the row reads "Copy voice log & word edits" (or "Copy word
+  edits", the log empty), and the same tap adds them below, from the line
+  "WORD EDITS — …" on. They are for the deck files: `extract` and `synth` stop
+  reading at that line. A copy never removes them from "My word edits"; each
+  goes by itself once the deck files carry it. The log syncs with your progress (signed
   in): flag on the phone, copy on the laptop — one list with every device's
   entries and every device's notes (the same phrase flagged on two devices
   keeps both notes). Copying empties it on all of them: what was copied never
@@ -393,7 +398,7 @@ misbehaves on purpose (rate limits, errors, near-silence, cut-off clips).
 - **pack:** the published packs in the app: download, every deck text finds its
   recording, every clip decodes, sound starts fast, no page errors.
 - **games:** every game in both languages, no page errors.
-- **flag:** the ⚑ flag and the "Copy voice log" row.
+- **flag:** the ⚑ flag and the "Copy voice log" row, with the word edits it copies along.
 - **say:** hearing German in the exercises: nothing said or tappable while a
   question is asked; after it, the whole right sentence said once and tappable
   (course drill, sheet quiz, a sheet's tables, the games' lesson card); a

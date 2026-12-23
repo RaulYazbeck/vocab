@@ -951,18 +951,31 @@ function audioSettingsHtml() {
       ${err}
     </div>`;
 }
-// For developers (Account & data): flagged recordings and missing phrases.
-// When empty: the last copy, to copy again (the clipboard got overwritten
-// before it was pasted, say) — kept on the device that copied it.
-function audioVoiceLogRowHtml() {
-  if (!AUDIO.ready || !audioSupported()) return "";
+// For developers (Account & data): one tap copies everything waiting for
+// Claude — the voice log (flagged recordings, missing phrases, silent
+// places) and the learner's word edits. The voice log is emptied by the
+// copy; word edits stay (they are what the learner sees) until the deck
+// files carry them, then applyWordEdits drops them by itself.
+// The voice log empty: the last copy too, to copy again (the clipboard got
+// overwritten before it was pasted, say) — kept on the device that copied it.
+function _audioLogCounts() {
+  if (!AUDIO.ready || !audioSupported()) return { flags: 0, misses: 0, quiet: 0, n: 0 };
   const flags = audioFlagCount(), misses = audioInstalledKinds().length ? audioMissCount() : 0, quiet = audioQuietCount();
-  if (flags + misses + quiet) {
-    const full = audioLogNearlyFull() ? " The log is nearly full: copy it now." : "";
-    return setNavHtml("📝", `Copy voice log · ${flags + misses + quiet}`, [flags ? `${flags} flagged` : "", misses ? `${misses} without a recording` : "", quiet ? `${quiet} ${quiet === 1 ? "place" : "places"} that said nothing` : ""].filter(Boolean).join(", ") + ". Paste it to Claude." + full, "audioCopyLog()");
+  return { flags, misses, quiet, n: flags + misses + quiet };
+}
+function _audioEditCount() { return typeof wordEditCount === "function" ? wordEditCount() : 0; }
+function audioClaudeRowHtml() {
+  const { flags, misses, quiet, n } = _audioLogCounts(), edits = _audioEditCount();
+  let html = "";
+  if (n + edits) {
+    const what = [n ? "voice log" : "", edits ? "word edits" : ""].filter(Boolean).join(" & ");
+    const parts = [flags ? `${flags} flagged` : "", misses ? `${misses} without a recording` : "", quiet ? `${quiet} ${quiet === 1 ? "place" : "places"} that said nothing` : "", edits ? `${edits} word ${edits === 1 ? "edit" : "edits"}` : ""];
+    const full = n && audioLogNearlyFull() ? " The log is nearly full: copy it now." : "";
+    html += setNavHtml("📝", `Copy ${what} · ${n + edits}`, parts.filter(Boolean).join(", ") + ". Paste it to Claude." + full, "audioCopyForClaude()");
   }
-  const last = _audioLastCopy();
-  return last ? setNavHtml("📝", "Copy the last voice log again", `Copied ${new Date(last.at).toLocaleString()}.`, "audioCopyLastAgain()") : "";
+  const last = n || !AUDIO.ready || !audioSupported() ? null : _audioLastCopy();
+  if (last) html += setNavHtml("📝", "Copy the last voice log again", `Copied ${new Date(last.at).toLocaleString()}.`, "audioCopyLastAgain()");
+  return html;
 }
 function audioLogNearlyFull() { return syncVoiceLogFill(S.voiceLog) >= AUDIO_LOG_WARN; }
 function _audioLastCopy() {
@@ -990,16 +1003,26 @@ function audioLogText() {
   if (audioQuietCount()) out.push("Exercises that said nothing:", audioQuietText());
   return out.join("\n");
 }
+// The voice log (when it has anything), then the word edits (when there
+// are any), a blank line between. synth.py and extract.mjs read such a copy
+// as it is: they stop at the "WORD EDITS" line.
+function audioClaudeText() {
+  return [_audioLogCounts().n ? audioLogText() : "", _audioEditCount() ? buildWordEditsExport().trim() : ""].filter(Boolean).join("\n\n");
+}
 // Copying marks exactly what was copied as done (on every device, once
 // synced): an entry noted while the clipboard was busy stays. Phrases a
 // newer pack has recorded since they were noted are left out of the copy
-// and marked done with the rest.
-function audioCopyLog() {
+// and marked done with the rest. Word edits are never touched, and a copy
+// of word edits alone doesn't replace the last voice log kept to copy again.
+function audioCopyForClaude() {
+  const hasLog = _audioLogCounts().n > 0, text = audioClaudeText();
+  if (!text) return;
   const flags = _audioLogList("flags").slice(), misses = _audioLogList("misses").slice(), quiet = _audioLogList("quiet").slice();
-  const text = audioLogText();
   const done = () => {
-    try { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); } catch (e) {}
-    _audioLogDone(flags, misses, quiet);
+    if (hasLog) {
+      try { localStorage.setItem(AUDIO_LAST, JSON.stringify({ text, at: Date.now() })); } catch (e) {}
+      _audioLogDone(flags, misses, quiet);
+    }
     if (typeof showCelebrateToast === "function") showCelebrateToast("📝", "Copied", "Paste it to Claude");
     if (typeof renderSettingsPanel === "function") renderSettingsPanel();
   };

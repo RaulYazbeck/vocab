@@ -330,7 +330,7 @@ for (const sc of SCENARIOS) {
     ok(/die Straße/.test(s.cloud.gv5_de_voice) && /Ein alter Satz/.test(s.cloud.gv5_de_voice), "voice: the phone's old lists reach the cloud");
     // copy it out on the phone, then flag something new
     await s.phone.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
-    await s.phone.page.evaluate(() => audioCopyLog());
+    await s.phone.page.evaluate(() => audioCopyForClaude());
     await s.phone.page.waitForFunction(() => audioFlagCount() + audioMissCount() === 0, null, { timeout: 5000 });
     const clip = await s.phone.page.evaluate(() => navigator.clipboard.readText());
     ok(/die Straße \| cut off/.test(clip) && /der Vater \| accent/.test(clip) && /Ein alter Satz/.test(clip) && /Ein Satz vom Web/.test(clip), "voice: the copy has everything from both devices", clip);
