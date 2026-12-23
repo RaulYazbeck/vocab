@@ -2084,7 +2084,10 @@ nothing wider than 360 px. On a computer, Enter on the mock's result now goes to
 **9 · Scale.** French course files 2.46 MB, 625 KB compressed (German 2.71 MB, 720 KB). A wrong answer is checked in 0.7 ms on average
 (42 ms the first time). The site 529 MB of 1 GB, the history 1.9 GB: as before.
 
-**Tests.** `fr.validate` 138,945, `fr.t-unit` 2,889, `de.t-unit` 959, `de.validate` 107,130, none failed. The full `check-all` and the simulations: **still running when this was written**; results to follow here.
+**Tests.** `fr.validate` some 138,944 (it shuffles: one more or less each run), `fr.t-unit` 2,265 → 2,889, `fr.keys` 111,217;
+`de.validate` 107,130, `de.t-unit` 958 → 959, `de.keys` 98,842; none failed. The full `check-all`: **99 / 100** (98 before);
+the miss is `audio.tests`, only for the 737 recordings that wait for January. `--matrix` 42 / 54, the same as before the audit;
+`--arrive --grow 1.3` passes, 346 / 346 rules known.
 
 **Voice.** Nothing recorded. No line to be said changed: still 737 clips (29,062 characters) for January; December stays at 893,685.
 
