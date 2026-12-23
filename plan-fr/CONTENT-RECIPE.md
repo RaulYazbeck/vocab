@@ -121,6 +121,9 @@ lessons and *what* each must teach; this file says *how*.
 - When answers are built by combining alternatives, read the finished list:
   *très sérieuse et très sérieuse* came out of one.
 - Names (lessons, sheets, sets, rules) are shown as written: no `*…*` in them.
+- From Session 8: a `seq` detector reads only its **first two** words; a run that
+  starts with `***` shows its asterisks (write `*text **bold***`, not `***bold**
+  text*`); a lesson with 7 rules needs `testout: { n: 7, miss: 1 }`.
 
 ## 3. Place in the course
 

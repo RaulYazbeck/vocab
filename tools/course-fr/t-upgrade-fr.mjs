@@ -167,6 +167,7 @@ for (const id of NEW) {
 }
 
 // ── a mistake typed in each lesson reaches every log ──
+// (the right sentence: the accepted answer nearest to what I wrote)
 const logs = await page.evaluate(NEW => {
   const typed = [];
   NEW.forEach(id => {
@@ -177,7 +178,7 @@ const logs = await page.evaluate(NEW => {
     const i = 0, item = set.items[i], given = item.q.replace(/ \([^)]*\)$/, "");
     const res = cxCheck(item, given, sec);
     const o = cxRecordAnswer({ set: set.id, i, item }, false, res, { typed: true, given, where: "drill" });
-    typed.push({ id, given, right: item.a[0], rule: o.rule, ok: res.ok, sheetRule: /^gs:/.test(res.rule || "") });
+    typed.push({ id, given, right: res.right || item.a[0], rule: o.rule, ok: res.ok, sheetRule: /^gs:/.test(res.rule || "") });
   });
   const learn = buildLearningReport(), usage = buildUsageReport(), json = cxLearnJson();
   return { typed, learn, usage, json: JSON.stringify(json).length, course: cxReportLines(), verb: JSON.stringify(S.learn || S.verb || {}).length,

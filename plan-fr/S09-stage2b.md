@@ -33,3 +33,10 @@ it) — never half-build a lesson.
 - **A wrong option may be right in spoken French** (*je me suis mangé trois
   tacos*): s2.oral and s2.neg3 will meet this in nearly every drill. Say in the
   drill's instructions whether it asks for spoken or written French.
+
+## From Session 8 (23 Dec 2026)
+
+- s2.disc already shows *il a dit qu'il **avait mangé** / **était parti*** as
+  ready-made forms: s2.pq is the place that teaches them.
+- s2.quand trains *si* + présent and *quand* + futur: s2.cond starts from there.
+- s2.disc uses the conditionnel as the future of the past: s2.cp may lean on it.

@@ -316,10 +316,10 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node coverage.mjs --lang fr [--write]   # the inventory, theme by theme (→ tools/course-fr/COVERAGE.md)
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
     node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
-                                      # (--matrix: 42/54 at Session 7, 23 Dec 2026 — PLAN-FR.md §7, §10)
+                                      # (--matrix: 42/54 at Session 8, 23 Dec 2026 — PLAN-FR.md §7, §10)
     node sim-app.mjs --lang fr --days 45
     node sim-app.mjs --lang fr --days 105 --must s1.order,s1.pc   # these lessons met, done and in review by the
-                                      # end (check-all: fr.sim-app-long, 135 days, all of Stage 1)
+                                      # end (check-all: fr.sim-app-long, 170 days, Stage 1 and 2A)
     node ../course-fr/strings.mjs     # the screen strings still missing their Spanish
     APP=fr node ../sync/sim-two-devices.mjs   # S.course and S.writing across two devices (gv5_fr)
 
