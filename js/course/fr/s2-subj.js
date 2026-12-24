@@ -114,7 +114,7 @@ cxPack({
           { q: "Tengo miedo de que ella no venga.", a: ["J'ai peur qu'elle ne vienne pas."], r: ["gs:sj1.r4", "gs:sj3.r2"], vf: [["venir", "sj", "elle"]] },
           { q: "Es importante que ustedes duerman bien.", a: ["Il est important que vous dormiez bien.", "C'est important que vous dormiez bien."], r: ["gs:sj1.r3", "gs:sj3.r1"], vf: [["dormir", "sj", "vous"]] },
           { q: "Dudo que él tenga razón.", a: ["Je doute qu'il ait raison."], also: ["Je ne pense pas qu'il ait raison."], r: ["gs:sj2.r1", "gs:sj3.r2"], vf: [["avoir", "sj", "il"]] },
-          { q: "Mi jefa quiere que yo haga una lista.", a: ["Ma chef veut que je fasse une liste.", "Ma cheffe veut que je fasse une liste.", "Ma patronne veut que je fasse une liste."], also: ["Mon chef veut que je fasse une liste.", "Ma directrice veut que je fasse une liste."], r: ["gs:sj2.r2", "gs:sj3.r1"], vf: [["faire", "sj", "je"]] },
+          { q: "Mi jefa quiere que yo haga una lista.", a: ["Ma chef veut que je fasse une liste.", "Ma cheffe veut que je fasse une liste.", "Ma patronne veut que je fasse une liste."], also: ["Ma directrice veut que je fasse une liste."], r: ["gs:sj2.r2", "gs:sj3.r1"], vf: [["faire", "sj", "je"]] },
           { q: "Quiero salir. (yo mismo)", a: ["Je veux sortir."], also: ["Je veux partir.", "J'ai envie de sortir."], r: ["gs:sj3.r4"] },
         ] },
         // ── 15.4: production — write your own ──
