@@ -155,11 +155,12 @@ stage logic works unchanged. Order below = the order the learner meets them.
 | id | Lesson | P | DE | Why / Spanish angle |
 |---|---|---|---|---|
 | s0.sounds | Sonidos y ortografía: letras mudas, nasales, *e* muda, liaison, acentos | S | s0.sounds (Adapt) | spelling ≠ sound is the first shock for a Spanish speaker |
+| s0.etre | verb lesson: être, avoir y los verbos de todos los días (aller, faire, venir, vouloir, pouvoir, -er) *(second lesson since 24 Dec 2026: every lesson after it uses them)* | M | s0.verbs (Mirror, its first half) | *ser / estar* are one verb; *tener hambre* is *avoir faim* |
 | s0.gender | Género: le / la y las pistas; géneros distintos del español | M | s0.gender (Adapt) | *le lait, la mer, le nez, la dent, le sang, la couleur* |
 | s0.art | Artículos: le, la, l', les · un, une, des · elisión | M | s0.art (Adapt) | *des* has no Spanish twin |
 | s0.partitif | Partitivos: du, de la, de l', des | M | s0.acc (slot) | *quiero pan* → *je veux du pain* |
 | s0.plural | Plural y concordancia del adjetivo; adjetivos antes / después | M | s0.plural (Adapt) | the *-s* you don't hear |
-| s0.pron | Pronombres sujeto (¡siempre!), tu / vous, *on* = nosotros, il / elle para cosas | M | s0.pron (Mirror) | Spanish drops the subject; French never |
+| s0.pron | Pronombres sujeto (¡siempre!), tu / vous, *on* = nosotros, il / elle para cosas · *avec moi, pour lui* | M | s0.pron (Mirror) | Spanish drops the subject; French never |
 | s0.cest | C'est / il est · il y a | M | New | *es* and *hay* split three ways |
 | s0.q | Preguntas sí/no: entonación, *est-ce que*, inversión | M | s0.v2q (Adapt) | no verb-second; three registers |
 | s0.wq | Palabras interrogativas: qui, que / quoi, où, quand, comment, combien, pourquoi, quel | M | s0.wq (Mirror) | |
@@ -167,7 +168,7 @@ stage logic works unchanged. Order below = the order the learner meets them.
 | s0.num | Números, hora, fechas (soixante-dix, quatre-vingt-dix, le 1er mai) | M | s0.num (Mirror) | |
 | s0.poss | Posesivos y demostrativos: mon / ma / mes, *mon amie*, ce / cet / cette / ces, *le vélo de Paul* | M | s1.poss (moved down: A1 in French) | *su* splits into *son / sa / leur* |
 | s0.place | Lugares: à / en / au / aux + ciudades y países, chez, contracciones au / du | M | New | |
-| s0.verbs | verb lesson: Présent, Futur proche, Impératif, the passé composé's structure | M | s0.verbs (Mirror) | drills only; sheets stay in the verb track |
+| s0.verbs | verb lesson: the other présents, Futur proche, Impératif, the passé composé's structure | M | s0.verbs (Mirror) | drills only; sheets stay in the verb track |
 | s0.recap | Checkpoint: lo básico | M | s0.recap | |
 
 ### Stage 1 — A2 · Construir oraciones (Sessions 5, 6, 7)
@@ -194,8 +195,8 @@ stage logic works unchanged. Order below = the order the learner meets them.
 | s1.pcim | Contraste: passé composé vs imparfait | M | New (contrast) | pretérito / copretérito; *he comido* ≠ always *j'ai mangé* |
 | s1.verbprep | Verbo + à / de: penser à, parler de, avoir besoin de, jouer à / de, s'occuper de | M | s1.verbprep (Mirror) | |
 | s1.fu | verb lesson: Futur simple | S | s1.fu (Mirror) | |
-| s1.comp | Comparativo y superlativo: plus / moins / aussi … que, autant de, meilleur / mieux | M | s1.comp (Mirror) | |
 | s1.adv | Adverbios: -ment, bon / bien, mauvais / mal, posición | M | s2.adv (moved up: A2 in French) | |
+| s1.comp | Comparativo y superlativo: plus / moins / aussi … que, autant de, meilleur / mieux | M | s1.comp (Mirror) | |
 | s1.adj | Adjetivos: beau / bel / belle, nouveau, vieux; posición que cambia el sentido | M | s1.adj (Adapt: no endings ×3) | |
 | s1.inf | Infinitivo: verbo + inf, + à + inf, + de + inf · pour / sans / avant de + inf | M | s1.zu (Mirror) | *zu* ↔ *de/à*: a close twin |
 | s1.co | verb lesson: Conditionnel (je voudrais, tu pourrais) | M | s2.k2 (earlier: A2 in French) | |
@@ -207,17 +208,17 @@ stage logic works unchanged. Order below = the order the learner meets them.
 
 | id | Lesson | P | DE | Why / Spanish angle |
 |---|---|---|---|---|
-| s2.rel | Relativos: qui, que, où | M | s2.rel (Mirror) | Spanish *que* for both → *qui* or *que* |
+| s2.rel | Relativos: qui, que, où · celui, celle, le mien | M | s2.rel (Mirror) | Spanish *que* for both → *qui* or *que* |
 | s2.relprep | dont, ce qui / ce que, avec qui, lequel / auquel / duquel | M | s2.relprep (Mirror) | |
 | s2.yen | y / en con verbos: j'y pense, j'en parle · à quoi ? de quoi ? · à lui vs y | M | s2.woda (Mirror) | *woran/daran* ↔ *à quoi/y* |
 | s2.dpron | Dos pronombres: me le, le lui, y en; con imperativo | M | s1.datpron's "two objects" (moved: B1 in French) | *se lo* → *le lui* |
 | s2.sj | verb lesson: Subjonctif | M | — (verb track) | |
 | s2.sjuse | ¿Indicativo o subjuntivo? il faut que, vouloir que, emociones, duda · *espérer que* + indicativo · *je pense que* / *je ne pense pas que* | M | New | where Spanish helps and where it misleads |
-| s2.conj | bien que, pour que, avant que, jusqu'à ce que (+ subj) · pendant que, parce que, après que (+ ind) · sans que | M | s2.conj3 (Mirror) | *después de que* + subj → *après que* + ind |
+| s2.conj | bien que, pour que, avant que, jusqu'à ce que (+ subj) · au cas où (+ conditionnel) · pendant que, parce que, après que (+ ind) · sans que | M | s2.conj3 (Mirror) | *después de que* + subj → *après que* + ind |
 | s2.quand | Contraste: quand + futur · si vs quand · lorsque | M | s2.alswenn (Mirror, contrast) | *cuando llegues* → *quand tu arriveras* |
 | s2.indq | Preguntas indirectas: si, ce que, ce qui, où — sin inversión | M | s2.indq (Mirror) | |
-| s2.disc | Discurso indirecto y concordancia de tiempos: il a dit qu'il viendrait | M | s4.k1 (earlier: B1 in French) | |
 | s2.pq | verb lesson: Plus-que-parfait | S | s2.pt2 (Mirror) | |
+| s2.disc | Discurso indirecto y concordancia de tiempos: il a dit qu'il viendrait | M | s4.k1 (earlier: B1 in French) | |
 | s2.cond | Si: si + présent / futur · si + imparfait / conditionnel · comme si | M | s2.cond (Mirror) | **never** *si j'aurais* |
 | s2.cp | verb lesson: Conditionnel passé (+ si + plus-que-parfait) | S | s4.k2p (earlier: B1 in French) | |
 | s2.ge | verb lesson: Gérondif; participe présent | S | s2.ptadj (slot) | |
@@ -225,10 +226,10 @@ stage logic works unchanged. Order below = the order the learner meets them.
 | s2.on | *on*, se + verbo (ça se mange), se faire + inf | S | s2.man (Mirror) | *se vende* → *ça se vend / on vend* |
 | s2.faire | faire + infinitivo, laisser + infinitivo | S | s2.lassen (Mirror) | *je fais réparer ma voiture* |
 | s2.modpf | Modales compuestos: j'ai dû, j'aurais dû / pu / voulu, il a fallu | S | s2.modpf (Mirror) | |
-| s2.connect | Conectores para escribir: cependant, pourtant, donc, en effet, par contre, d'abord … enfin, à mon avis | M | s2.gen + s2.genprep (slot) | DELF B1 written and oral |
+| s2.connect | Conectores para escribir: cependant, pourtant, donc, en effet, par contre, d'abord … enfin, à mon avis · malgré, si … que, non seulement … mais aussi | M | s2.gen + s2.genprep (slot) | DELF B1 written and oral |
 | s2.oral | Francés hablado: *ne* caído, ben, du coup, en fait, quoi, hein | S | s2.part (Adapt) | |
 | s2.relief | Énfasis y respuestas cortas: c'est … qui / que, moi, je …; moi si, pas moi | S | s2.short (Mirror) | |
-| s2.neg3 | ni … ni, aucun(e), nulle part, ne … plus personne | S | New | |
+| s2.neg3 | ni … ni (y soit … soit), aucun(e), nulle part, ne … plus personne | S | New | |
 | s2.indef | quelqu'un, quelque chose (de bon), n'importe qui / quoi / où | S | s2.ndecl (slot) | |
 | s2.recap | Checkpoint: oraciones largas | M | s2.recap | |
 
@@ -299,7 +300,7 @@ days); test-outs in Stage 0; contrast days; stage checkpoints at 80 %.
 
 **Pacing — the runway (audit of 14 Dec 2026).** The French course starts on
 14 Dec 2026 with **204 days** to its target (6 Jul 2027 = 15 Aug − 40) for
-**139 paced sheets** (74 Must/Should lessons: their estimates, the pilot's
+**140 paced sheets** since 24 Dec 2026 (139 at that audit; 75 Must/Should lessons: their estimates, the pilot's
 real sheet, the verb lessons' verb sheets, 3 checkpoints): a break of
 **G = 0.9** study day after each lesson — status 🟠 *justo* from day one. The
 German course had 261 days for 132 (G = 2.1). Same engine, same clock: it
@@ -2174,6 +2175,25 @@ situations as before (half the days skipped, a long break in spring, a start mon
 (c) A version older than this one can't read a packed copy: don't publish an older `state.js` again. (d) `sim-app` for over 200 days needs some 6 GB of memory: one at a time.
 (e) Still wanted: a native speaker's reading, somebody listening to the voice, a decision on the repository's size.
 
+### After closing — 24 Dec 2026 · lesson order and what French was missing (asked for by the learner)
+
+**Order.** `s0.etre` is new, second after the sounds: être, avoir, *aller, faire, venir, prendre*, *vouloir, pouvoir,
+devoir* and the *-er* verbs, whose sheets (`pr1–pr4`, `pr7`) `s0.verbs` used to give after twelve lessons that already
+needed them; `s0.verbs` keeps the rest. The plus-que-parfait comes before reported speech, the adverbs before their
+comparison. German: only `s1.conj2` (weil, dass, wenn) moved, to just before `s1.pf`.
+
+**New points, in lessons that were there** (the 140-sheet budget is now full, so only one new sheet):
+celui, celle, ceux, celles · le mien, la tienne · c'est à moi (`cxf.clu1`, third sheet of `s2.rel`, exercises 3.25–3.30);
+*avec moi, pour lui, sans eux* (`prn.ton`, in `s0.pron`); *non seulement … mais aussi*, *si / tellement … que*, *malgré*
+(`s2.connect`); *soit … soit* (`s2.neg3`); *au cas où* + conditionnel (`cjs.cas`, in `s2.conj`).
+
+**More verb practice.** passé composé +55 sentences, passive +36, subjonctif +18, imparfait +18, and one more set each for the
+futur, conditionnel, plus-que-parfait, gérondif and conditionnel passé.
+
+**Progress.** No id changed. `cxfNewRules` (`js/course-fr.js`, once a day): a rule added to a sheet already passed goes into
+review like one just learned; nothing that has a record is touched. Checked in both apps, old version against new, on the same
+saved progress: every word, rule, verb sheet and finished lesson identical.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -2256,6 +2276,9 @@ What doesn't fit waits for the next month.
   longer used drop out with the next pack.
 - 24 Dec 2026 (Session 12 audit): **all recorded: 746 clips; 59,206 / 59,206. December 923,170** (the learner allowed going past
   900,000, strictly below 950,000; run with `--max-chars-month 930000`). **Nothing more in December.** Only `thread-ear` is left (about 216,000), if wanted.
+
+- 24 Dec 2026 (after closing): **nothing recorded. Waiting for January: the new sentences of the lessons above** (about 510
+  phrases, 17,700 characters; `status.mjs --lang fr` counts them). Until then the phone's voice says them.
 
 ---
 
@@ -2476,3 +2499,4 @@ What doesn't fit waits for the next month.
 - 24 Dec 2026 — **Plan closed.** What remains is dated or needs a person: January's voice, a native reader, a listener.
 - 24 Dec 2026 (Session 12 audit) — The learner allowed voice past the scripts' usual 900,000 this month, strictly below 950,000: January's voice is made.
 - 24 Dec 2026 — No copy on the phone (or an unreadable one) means a new device: its sync record goes too, and the cloud comes first.
+- 24 Dec 2026 — être, avoir and the everyday verbs are the second lesson. **The 140-sheet budget is full:** a new French point goes into a sheet that exists.

@@ -1363,5 +1363,27 @@ for (const [sid, q, t, says] of [
   ok(x && !x.ok && (says[0] === "!" ? !m.includes(says.slice(1)) : m.includes(says)), `why it's wrong: ${sid} «${t}» ${says[0] === "!" ? "does not say" : "says"} «${says.replace(/^!/, "")}»`, m);
 }
 
+// ── 24 Dec 2026: rules added to lessons already done (cxfNewRules), être as the second lesson ──
+{
+  fresh();
+  const CS = C.S.course, old = ["prn.always", "prn.things", "prn.ils"];
+  CS.sec["s0.pron"] = { st: 3, at: "2026-12-01" };
+  C.CX.byId["s0.pron"].rules.filter(r => r !== "prn.ton").forEach(r => { C.S.words["cx_" + r] = { st: 4, correct: 5, wrong: 1, dueAt: 1 }; });
+  const before = J(C.S.words);
+  ok(C.cxfNewRules() === 1 && C.S.words["cx_prn.ton"].st === 1, "a rule added to a lesson already done goes into review");
+  const { "cx_prn.ton": _new, ...rest } = C.S.words;
+  ok(J(rest) === before && old.every(r => C.S.words["cx_" + r].st === 4), "the lesson's other rules keep their records, untouched");
+  ok(C.cxfNewRules() === 0, "once only: nothing new the second time");
+  fresh();
+  ok(C.cxfNewRules() === 0 && !Object.keys(C.S.words).length, "nothing for a course not begun");
+  C.S.course.sec["s2.rel"] = { st: 1, ok: { "cxf.rel1": 1 } };
+  C.cxfNewRules();
+  ok(!C.S.words["cx_clu.forms"], "a sheet not passed yet gives no rules: its lesson will");
+  const at = id => C.CX.sections.findIndex(s => s.id === id);
+  ok(at("s0.sounds") < at("s0.etre") && at("s0.etre") < at("s0.gender") && at("s0.etre") < at("s0.verbs"), "être, avoir and the everyday verbs come second");
+  ok(at("s2.pq") < at("s2.disc") && C.CX.byId["s2.disc"].after.includes("s2.pq"), "the plus-que-parfait before the reported speech that needs it");
+  ok(at("s1.adv") < at("s1.comp"), "the adverbs before their comparison");
+}
+
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

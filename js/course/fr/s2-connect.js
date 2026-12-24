@@ -10,12 +10,12 @@ cxPack({
     "s2.connect": {
       rules: {
         "cnx.order": "d'abord, ensuite, puis, enfin",
-        "cnx.add": "de plus, en outre: una razón más",
+        "cnx.add": "de plus, en outre · non seulement… mais aussi",
         "cnx.cause": "comme (al principio), car, puisque",
-        "cnx.grace": "grâce à, à cause de + sustantivo",
+        "cnx.grace": "grâce à, à cause de, malgré + sustantivo",
         "cnx.pourtant": "pourtant, cependant: y sin embargo",
         "cnx.contre": "par contre, alors que: en cambio",
-        "cnx.conseq": "donc, alors, c'est pourquoi, du coup",
+        "cnx.conseq": "donc, c'est pourquoi · si, tellement… que",
         "cnx.avis": "à mon avis, selon moi, je trouve que",
       },
       sheets: [
@@ -25,9 +25,9 @@ cxPack({
           rid: ["cnx.order", "cnx.add", "cnx.cause", "cnx.grace"],
           rules: [
             "Ordenar → **d'abord** (*primero*), **ensuite, puis** (*luego*), **enfin** (*por último*): **D'abord**, je me présente. **Ensuite**, je vous explique mon projet.",
-            "Sumar una razón → **de plus** (*además*) o **en outre** (más formal), al principio: C'est loin. **De plus**, c'est cher.",
+            "Sumar → **de plus** (*además*), **en outre** (más formal), al principio; o *no solo… sino también*, **non seulement … mais aussi**: Il parle **non seulement** anglais, **mais aussi** russe.",
             "Causa → **comme** (*como*) solo al **principio**; **car** (*pues*) solo en **medio**; **puisque** (*ya que*), algo que ya se sabe: **Comme** il est tard, je rentre · Je rentre, **car** il est tard.",
-            "Con un sustantivo → **grâce à** (*gracias a*, algo bueno) y **à cause de** (*por culpa de*, algo malo): **grâce au** soleil · **à cause de la** pluie.",
+            "Con un sustantivo → **grâce à** (*gracias a*), **à cause de** (*por culpa de*) y **malgré** (*a pesar de*, sin *de*): **grâce au** soleil · **à cause de la** pluie · **malgré la** pluie.",
           ],
           table: { head: ["Español", "Francés"], rows: [
             ["**primero**… **luego**… **por último**", "**d'abord**… **ensuite**… **enfin**"],
@@ -37,6 +37,7 @@ cxPack({
             ["**ya que** estás aquí", "**puisque** tu es là"],
             ["**gracias a** ti", "**grâce à** toi"],
             ["**por culpa del** ruido", "**à cause du** bruit"],
+            ["**a pesar del** ruido", "**malgré le** bruit"],
           ] },
           ex: [
             ["Je voudrais vivre à Lyon. **D'abord**, la ville est belle ; **de plus**, il y a du travail.", "Quisiera vivir en Lyon. Primero, la ciudad es bonita; además, hay trabajo."],
@@ -48,6 +49,8 @@ cxPack({
             { at: "r1", k: "order", q: "Arma: Primero, hay que leer el texto.", a: ["D'abord", ",", "il faut", "lire", "le texte"], why: "**D'abord** abre la lista." },
             { at: "r1", k: "pick", q: "D'abord, on mange. ___, on fait la vaisselle.", o: ["Ensuite", "Grâce à", "Car"], a: 0, why: "Lo que sigue: **ensuite**." },
             { at: "r2", k: "pick", q: "L'hôtel est sale. ___, il est bruyant.", o: ["De plus", "Grâce à", "Comme"], a: 0, why: "Una razón más: **de plus**." },
+            { at: "r2", k: "pick", q: "No solo es bueno, sino también rápido.", o: ["C'est non seulement bon, mais aussi rapide.", "C'est pas seul bon, sinon aussi rapide."], a: 0, why: "**non seulement … mais aussi**." },
+            { at: "r4", k: "pick", q: "A pesar del frío, salimos.", o: ["Malgré le froid, on sort.", "Malgré du froid, on sort.", "Malgré que le froid, on sort."], a: 0, why: "**malgré** + sustantivo, sin *de*." },
             { at: "r3", k: "pick", q: "Como no tengo coche, tomo el tren.", o: ["Comme je n'ai pas de voiture, je prends le train.", "Car je n'ai pas de voiture, je prends le train."], a: 0, why: "**Comme** al principio; **car**, nunca." },
             { at: "r3", k: "type", cx: true, q: "___ tu connais la ville, sois notre guide ! (ya que)", a: ["Puisque", "Comme"], r: ["cnx.cause"], why: "*Ya que*, los dos lo sabemos: **puisque**." },
             { at: "r4", k: "pick", q: "J'ai trouvé ce travail ___ un ami.", o: ["grâce à", "à cause", "grâce de"], a: 0, why: "Algo bueno: **grâce à**." },
@@ -63,7 +66,7 @@ cxPack({
           rules: [
             "Algo que no se esperaba → **pourtant** o **cependant** (más formal), *y sin embargo*: Il a étudié. **Pourtant**, il a raté l'examen.",
             "Dos cosas distintas, una junto a la otra → **par contre** (**en revanche**, formal), *en cambio*; en una sola oración, **alors que** (*mientras que*): Il est calme, **alors que** son frère crie.",
-            "Consecuencia → **donc, alors** (*entonces*), **c'est pourquoi** (*por eso*, formal), **du coup** (al hablar): Il pleut, **donc** on reste ici.",
+            "Consecuencia → **donc, alors, c'est pourquoi** (formal), **du coup** (al hablar): Il pleut, **donc** on reste. *Tan… que* → **si** o **tellement … que**: Il est **si** tard **que** tout est fermé.",
             "Opinión → **à mon avis, selon moi, pour moi** + coma, o **je trouve que, je pense que** + indicativo: **À mon avis**, c'est une bonne idée.",
           ],
           table: { head: ["Español", "Francés"], rows: [
@@ -72,6 +75,7 @@ cxPack({
             ["**mientras que** yo…", "**alors que** moi, je…"],
             ["**por lo tanto, así que**", "**donc**"],
             ["**por eso**", "**c'est pourquoi**"],
+            ["**tan** cansado **que** duermo", "**si** fatigué **que** je dors"],
             ["**en mi opinión**", "**à mon avis, selon moi**"],
           ] },
           ex: [
@@ -88,6 +92,7 @@ cxPack({
             { at: "r3", k: "pick", q: "Perdí el camión, así que llegué tarde.", o: ["J'ai raté le bus, donc je suis arrivé en retard.", "J'ai raté le bus, pourtant je suis arrivé en retard."], a: 0, why: "Consecuencia: **donc**." },
             { at: "r4", k: "pick", q: "En mi opinión, es demasiado caro.", o: ["À mon avis, c'est trop cher.", "En mon avis, c'est trop cher.", "Selon mon avis, c'est trop cher."], a: 0, why: "**à** mon avis, o **selon moi**." },
             { at: "r4", k: "type", cx: true, q: "Je trouve ___ ce film est trop long.", a: ["que"], r: ["cnx.avis"], why: "je trouve **que**: no se calla." },
+            { at: "r3", k: "type", cx: true, q: "Il fait si froid ___ le lac est gelé.", a: ["que"], r: ["cnx.conseq"], why: "*Tan… que* → **si … que**." },
             { at: "table", k: "pick", q: "por eso (en una carta formal)", o: ["c'est pourquoi", "pourtant", "alors que"], a: 0, why: "**c'est pourquoi**." },
             { at: "trap", k: "pick", q: "Il est malade, ___ il reste au lit.", o: ["donc", "pourtant", "par contre"], a: 0, why: "*Por lo tanto* es **donc**." },
           ] },
@@ -98,6 +103,9 @@ cxPack({
         { t: "swap", from: "^(donc|alors)$", to: "^(pourtant|cependant)$", rule: "cnx.pourtant", msg: "**Donc** es *por lo tanto*. Aquí se opone (*sin embargo*): **pourtant**.", hard: true },
         { t: "swap", from: "^car$", to: "^(comme|puisque|puisqu')$", rule: "cnx.cause", msg: "Al principio va **comme** o **puisque**; **car** solo va en medio.", hard: true },
         { t: "swap", from: "^comme$", to: "^(car|parce)$", rule: "cnx.cause", msg: "**Comme** (causa) solo va al principio; en medio, **car** o **parce que**.", hard: true },
+        { t: "seq", seq: ["malgre", "(de|du|d'|des|que|qu')"], rule: "cnx.grace", msg: "*A pesar de* es **malgré** solo, sin *de* ni *que*: malgré **le** bruit." },
+        { t: "swap", from: "^(tant|autant|aussi|tres)$", to: "^(si|tellement)$", rule: "cnx.conseq", msg: "*Tan… que* (consecuencia) → **si** o **tellement** … **que**.", hard: true },
+        { t: "swap", from: "^(sinon|sino|et)$", to: "^mais$", rule: "cnx.add", msg: "*No solo… sino también* → non seulement … **mais aussi**.", hard: true },
         { t: "seq", seq: ["grace", "(de|du|d'|des)"], rule: "cnx.grace", msg: "*Gracias a* es **grâce à** (grâce **au**, grâce **aux**)." },
         { t: "seq", seq: ["cause", "(a|au|aux|le|la)"], rule: "cnx.grace", msg: "Es **à cause de** (à cause **du**, à cause **des**)." },
         { t: "swap", from: "^cause$", to: "^grace$", rule: "cnx.grace", msg: "Es algo bueno: **grâce à**. *À cause de* es para algo malo.", hard: true },
@@ -178,6 +186,29 @@ cxPack({
           { q: "Il a tout préparé. Donc, personne n'est venu.", a: ["Il a tout préparé. Pourtant, personne n'est venu.", "Il a tout préparé. Cependant, personne n'est venu.", "Il a tout préparé, mais personne n'est venu."], r: ["cnx.pourtant"] },
           { q: "Elle est blonde, alors sa sœur est brune.", a: ["Elle est blonde, alors que sa sœur est brune."], r: ["cnx.contre"] },
         ] },
+        // ── tellement … que, non seulement … mais aussi, malgré ──
+        { id: "fx.cnx.4", t: "type", title: "Tan… que, a pesar de, no solo", how: "Escribe la palabra que falta, en francés.", items: [
+          { q: "Il fait ___ froid que la rivière est gelée. (tan)", a: ["si", "tellement"], r: ["cnx.conseq"] },
+          { q: "On est sortis ___ la pluie. (a pesar de)", a: ["malgré"], r: ["cnx.grace"] },
+          { q: "Il parle non ___ français, mais aussi arabe.", a: ["seulement"], r: ["cnx.add"] },
+          { q: "La valise était si lourde ___ je n'ai pas pu la porter.", a: ["que"], r: ["cnx.conseq"] },
+          { q: "___ son âge, ma grand-mère court tous les matins. (a pesar de)", a: ["Malgré"], r: ["cnx.grace"] },
+          { q: "Cet hôtel est non seulement cher, mais ___ bruyant. (también)", a: ["aussi"], r: ["cnx.add"] },
+          { q: "J'ai ___ de travail que je ne dors plus. (tanto)", a: ["tellement", "tant"], r: ["cnx.conseq"] },
+          { q: "Le magasin est ouvert ___ les travaux. (a pesar de)", a: ["malgré"], r: ["cnx.grace"] },
+          { q: "Elle parle si vite ___ personne ne la comprend.", a: ["que"], r: ["cnx.conseq"] },
+          { q: "Le vélo est non seulement écologique, ___ aussi bon pour la santé. (sino)", a: ["mais"], r: ["cnx.add"] },
+        ] },
+        { id: "fx.cnx.5", t: "transform", title: "Una sola oración", how: "Une las dos ideas con lo del paréntesis.", place: false, items: [
+          { q: "Le film était très long. Je me suis endormi. (si … que)", a: ["Le film était si long que je me suis endormi."], also: ["Le film était tellement long que je me suis endormi."], r: ["cnx.conseq"] },
+          { q: "Il pleut. On fait une promenade. (malgré)", a: ["Malgré la pluie, on fait une promenade.", "On fait une promenade malgré la pluie."], r: ["cnx.grace"] },
+          { q: "Elle chante. Elle joue aussi du piano. (non seulement … mais aussi)", a: ["Non seulement elle chante, mais elle joue aussi du piano."], also: ["Non seulement elle chante, mais aussi elle joue du piano."], r: ["cnx.add"] },
+          { q: "J'étais très fatigué. Je suis resté au lit. (tellement … que)", a: ["J'étais tellement fatigué que je suis resté au lit."], also: ["J'étais si fatigué que je suis resté au lit."], r: ["cnx.conseq"] },
+          { q: "Il y a du bruit. Les enfants dorment. (malgré)", a: ["Malgré le bruit, les enfants dorment.", "Les enfants dorment malgré le bruit."], r: ["cnx.grace"] },
+          { q: "Ce restaurant est bon. Il est aussi très calme. (non seulement … mais aussi)", a: ["Ce restaurant est non seulement bon, mais aussi très calme."], also: ["Non seulement ce restaurant est bon, mais il est aussi très calme."], r: ["cnx.add"] },
+          { q: "Il y avait beaucoup de monde. On n'a pas pu entrer. (tellement de … que)", a: ["Il y avait tellement de monde qu'on n'a pas pu entrer."], also: ["Il y avait tant de monde qu'on n'a pas pu entrer.", "Il y avait tellement de monde que l'on n'a pas pu entrer."], r: ["cnx.conseq"] },
+          { q: "Il a mal au dos. Il continue à travailler. (malgré)", a: ["Malgré son mal de dos, il continue à travailler.", "Il continue à travailler malgré son mal de dos."], also: ["Malgré son mal de dos, il continue de travailler.", "Malgré le mal de dos, il continue à travailler."], r: ["cnx.grace"] },
+        ] },
         // ── 11.22: production — your opinion and a reason ──
         { id: "f11.22", ex: "11.22", t: "answer", end: true, title: "Da tu opinión, di por qué", how: "Contesta con el conector y lo del paréntesis, en una oración completa.", items: [
           { q: "Pourquoi le concert est annulé ? (à cause de / la pluie)", a: ["À cause de la pluie.", "Le concert est annulé à cause de la pluie.", "Il est annulé à cause de la pluie.", "C'est à cause de la pluie."], also: ["On l'a annulé à cause de la pluie.", "Ils l'ont annulé à cause de la pluie."], r: ["cnx.grace"] },
@@ -212,6 +243,17 @@ cxPack({
           { q: "A mí me gusta leer; en cambio, mi hermano prefiere el futbol.", a: ["J'aime lire. Par contre, mon frère préfère le foot.", "J'aime lire. Par contre, mon frère préfère le football.", "J'aime lire. En revanche, mon frère préfère le foot.", "J'aime lire. En revanche, mon frère préfère le football.", "Moi, j'aime lire. Par contre, mon frère préfère le foot.", "Moi, j'aime lire. Par contre, mon frère préfère le football.", "Moi, j'aime lire. En revanche, mon frère préfère le foot.", "Moi, j'aime lire. En revanche, mon frère préfère le football.", "J'aime bien lire. Par contre, mon frère préfère le foot.", "Moi, j'aime lire ; mon frère, par contre, préfère le foot.", "Moi, j'aime lire ; mon frère, en revanche, préfère le foot.", "J'aime lire, alors que mon frère préfère le foot.", "J'aime lire, alors que mon frère préfère le football.", "Moi, j'aime lire, alors que mon frère préfère le foot.", "Moi, j'aime lire, alors que mon frère préfère le football."], also: ["Moi, j'aime bien lire, alors que mon frère préfère le foot.", "J'aime lire, tandis que mon frère préfère le foot.", "Moi, j'aime lire, mais mon frère, lui, préfère le foot.", "J'aime la lecture. Par contre, mon frère préfère le foot."], r: ["cnx.contre"] },
           { q: "Primero comemos, luego vemos una película.", a: ["D'abord, on mange, ensuite, on regarde un film.", "D'abord, on mange, puis on regarde un film.", "D'abord, on mange, après on regarde un film.", "D'abord, nous mangeons, ensuite, nous regardons un film.", "D'abord, nous mangeons, puis nous regardons un film.", "D'abord, nous mangeons, après nous regardons un film.", "D'abord, on va manger, ensuite on va regarder un film.", "D'abord, on va manger, puis on va regarder un film.", "On mange d'abord, puis on regarde un film.", "On mange d'abord, ensuite on regarde un film.", "D'abord on mange, après on voit un film."], also: ["On mange d'abord et ensuite on regarde un film.", "D'abord on mange et après on regarde un film.", "On va d'abord manger, puis on va regarder un film."], r: ["cnx.order"] },
           { q: "No dormí por culpa de los vecinos.", a: ["Je n'ai pas dormi à cause des voisins.", "Je n'ai pas dormi à cause de mes voisins."], also: ["À cause des voisins, je n'ai pas dormi.", "Je n'ai pas pu dormir à cause des voisins."], r: ["cnx.grace"] },
+        ] },
+        // ── production: the same three ──
+        { id: "fx.cnx.6", t: "translate", end: true, title: "Dilo en francés: tan… que, a pesar de", how: "Traduce con **si / tellement … que**, **malgré** o **non seulement … mais aussi**.", items: [
+          { q: "Estoy tan cansado que no puedo pensar.", a: ["Je suis si fatigué que je ne peux pas penser.", "Je suis tellement fatigué que je ne peux pas penser."], also: ["Je suis tellement fatiguée que je ne peux pas penser.", "Je suis tellement fatigué que je n'arrive pas à penser.", "Je suis si fatigué que je n'arrive pas à penser.", "Je suis tellement fatigué que je ne peux pas réfléchir."], r: ["cnx.conseq"] },
+          { q: "A pesar del frío, salimos. (hoy)", a: ["Malgré le froid, on sort.", "Malgré le froid, nous sortons."], also: ["On sort malgré le froid.", "Nous sortons malgré le froid."], r: ["cnx.grace"] },
+          { q: "Ella habla no solo inglés, sino también chino.", a: ["Elle parle non seulement anglais, mais aussi chinois."], also: ["Non seulement elle parle anglais, mais elle parle aussi chinois.", "Elle parle non seulement l'anglais, mais aussi le chinois.", "Elle parle non seulement anglais mais également chinois."], r: ["cnx.add"] },
+          { q: "Es tan caro que nadie lo compra.", a: ["C'est si cher que personne ne l'achète.", "C'est tellement cher que personne ne l'achète."], also: ["Il est si cher que personne ne l'achète.", "Il est tellement cher que personne ne l'achète."], r: ["cnx.conseq"] },
+          { q: "Llegó a tiempo a pesar de los embotellamientos. (él)", a: ["Il est arrivé à l'heure malgré les embouteillages.", "Malgré les embouteillages, il est arrivé à l'heure."], also: ["Il est arrivé à temps malgré les embouteillages.", "Il est arrivé à l'heure malgré les bouchons."], r: ["cnx.grace"] },
+          { q: "La casa no solo es bonita, sino también grande.", a: ["La maison est non seulement belle, mais aussi grande.", "La maison est non seulement jolie, mais aussi grande."], also: ["Non seulement la maison est belle, mais elle est aussi grande.", "Non seulement la maison est jolie, mais elle est aussi grande."], r: ["cnx.add"] },
+          { q: "Hay tanto ruido que no te oigo.", a: ["Il y a tellement de bruit que je ne t'entends pas.", "Il y a tant de bruit que je ne t'entends pas."], also: ["Il y a tellement de bruit que je ne vous entends pas."], r: ["cnx.conseq"] },
+          { q: "A pesar de todo, estoy contenta.", a: ["Malgré tout, je suis contente."], also: ["Je suis contente malgré tout.", "Malgré tout, je suis heureuse."], r: ["cnx.grace"] },
         ] },
         // ── 11.25: production — a forum post, DELF size ──
         { id: "f11.25", ex: "11.25", t: "write", end: true, title: "Un mensaje de foro", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

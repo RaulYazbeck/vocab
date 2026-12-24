@@ -1160,6 +1160,25 @@ const CXF_DIAG = [
   { t: "seq", seq: ["(de|a|pour|avec|sans|chez)", "(me|te|je|tu)"], end: true, rule: "", msg: "Después de una preposición, la persona es **moi, toi, lui, elle, eux**.", hard: true },
 ];
 
+// A rule added to a sheet I passed before it was there (*moi, toi, lui* in the
+// pronouns, *celui* in the relatives): it goes into review like one just
+// learned, so a lesson that grew never leaves a hole in a course already
+// under way. Only rules with no record; nothing I have is touched.
+function cxfNewRules() {
+  if (!S.course || !S.course.sec || !S.words) return 0;
+  let n = 0;
+  Object.keys(S.course.sec).forEach(id => {
+    const sec = cxSection(id);
+    if (!sec || !sec.built || sec.verb) return;
+    (sec.sheets || []).forEach(sid => {
+      if (!cxSheetPassed(sid)) return;
+      const fresh = ((cxSheet(sid) || {}).rid || []).filter(r => cxRule(r) && !cxRuleWS(r));
+      if (fresh.length) n += cxIntroduceRules(id, 1, fresh);
+    });
+  });
+  return n;
+}
+
 const CXF = {
   diag: CXF_DIAG, diagFits: cxfDiagFits, keepLa: cxfKeepLa, swapPair: cxfSwapPair, inPlace: cxfInPlace, replaced: cxfReplaced,
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",

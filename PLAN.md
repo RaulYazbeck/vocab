@@ -187,6 +187,7 @@ review only; miss → the sheet is scheduled.
 | N | Fronting; time – manner – place | 14, 28 |
 | N | niemand, nichts, nie, gar nicht | 5, 28 |
 | N | Set responses and greetings (early: they feed the speaking sessions) | 29, 30 |
+| N | weil, dass, wenn — the verb goes last *(right before the Perfekt drills since 24 Dec 2026: from there on the drills use it; before the modals since Session 4)* | 14, 29 |
 | ◐ | pf2–pf6 — Perfekt complete | 10 |
 | ◐ | pr6 — separable vs inseparable | 12 |
 | N | Dative: articles and the indirect object | 15 |
@@ -199,7 +200,6 @@ review only; miss → the sheet is scheduled.
 | N | Two-way prepositions | 19 |
 | N | Contrast: wo? vs wohin? | 19 |
 | N | und, aber, oder, denn, sondern | 14, 29 |
-| N | weil, dass, wenn — the verb goes last *(before the modals since Session 4: the modal lesson puts the modal at the end of a weil clause)* | 14, 29 |
 | N | Modals: position, and in subordinate clauses (pr5, pt12 ✓) | 17 |
 | ◐ | pt21 — regular Präteritum | 14 |
 | N | wissen vs kennen | 18 |

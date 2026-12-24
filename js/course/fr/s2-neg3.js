@@ -8,7 +8,7 @@ cxPack({
   sections: {
     "s2.neg3": {
       rules: {
-        "ngn.ni": "ne … ni … ni (sin pas)",
+        "ngn.ni": "ne … ni … ni (sin pas) · soit … soit",
         "ngn.aucun": "aucun, aucune: siempre en singular",
         "ngn.part": "nulle part: en ningún lado",
         "ngn.plus": "plus jamais, plus rien, plus personne · sans rien",
@@ -19,13 +19,14 @@ cxPack({
           why: "*No tomo **ni** café **ni** té*: casi igual que en español. Al escribir, **ne** se queda antes del verbo, pero **pas** desaparece: **ni, aucun, nulle part** ya son negativos.",
           rid: ["ngn.ni", "ngn.aucun", "ngn.part", "ngn.plus"],
           rules: [
-            "**ne … ni … ni**, sin *pas* y sin *du, de la, des*: Je **ne** bois **ni** café **ni** thé. *Le, la, les* sí se quedan: Je n'aime **ni le** café **ni le** thé.",
+            "**ne … ni … ni**, sin *pas* y sin *du, de la, des*: Je **ne** bois **ni** café **ni** thé. *Le, la, les* sí se quedan: ni **le** café ni **le** thé. *O… o…* → **soit … soit**: On part **soit** lundi, **soit** mardi.",
             "**aucun, aucune** (*ningún, ninguna*), siempre en **singular**: Je n'ai **aucune idée** · **Aucun** magasin **n'**est ouvert.",
             "**nulle part** (*en ningún lado, a ningún lado*), después del verbo o del participio: Je **ne** vais **nulle part** · Je **ne** l'ai trouvé **nulle part**.",
             "Se juntan sin *pas*: ne … **plus jamais** (*nunca más*), **plus rien** (*ya nada*), **plus personne** (*ya nadie*). Con **sans** no va *ne*: **sans rien** dire, **sans personne**.",
           ],
           table: { head: ["Español", "Francés"], rows: [
             ["no tengo **ni** hermanos **ni** hermanas", "je n'ai **ni** frères **ni** sœurs"],
+            ["**o** el lunes **o** el martes", "**soit** lundi, **soit** mardi"],
             ["no tengo **ninguna** idea", "je n'ai **aucune** idée"],
             ["no está **en ningún lado**", "il n'est **nulle part**"],
             ["**nunca más** vuelvo", "je ne reviens **plus jamais**"],
@@ -41,6 +42,7 @@ cxPack({
           quiz: [
             { at: "r1", k: "pick", q: "No como ni carne ni pescado.", o: ["Je ne mange ni viande ni poisson.", "Je ne mange pas ni viande ni poisson.", "Je mange ni de la viande ni du poisson pas."], a: 0, why: "**ne … ni … ni**, sin *pas*." },
             { at: "r1", k: "type", cx: true, q: "Il n'a ni voiture ___ vélo.", a: ["ni"], r: ["ngn.ni"], why: "**ni** … **ni**." },
+            { at: "r1", k: "pick", q: "Vienes o hoy o mañana.", o: ["Tu viens soit aujourd'hui, soit demain.", "Tu viens ni aujourd'hui, ni demain.", "Tu viens sois aujourd'hui, sois demain."], a: 0, why: "Para elegir: **soit … soit**." },
             { at: "r2", k: "pick", q: "No hay ningún problema.", o: ["Il n'y a aucun problème.", "Il n'y a pas aucun problème.", "Il n'y a aucuns problèmes."], a: 0, why: "**aucun** + singular, sin *pas*." },
             { at: "r2", k: "type", cx: true, q: "Je n'ai ___ envie de sortir. (ninguna)", a: ["aucune"], r: ["ngn.aucun"], why: "*envie* es femenino: **aucune**." },
             { at: "r3", k: "order", q: "Arma: No lo encontré en ningún lado.", a: ["Je ne l'ai", "trouvé", "nulle", "part"], why: "**nulle part**." },
@@ -56,6 +58,8 @@ cxPack({
         { t: "swap", from: "^aucune?$", to: "^aucune?$", rule: "ngn.aucun", msg: "Mira el género: aquí, **{right}**.", hard: true },
         { t: "swap", from: "^(ninguna?|nul|nulle|un|une|quelque|quelques)$", to: "^aucune?$", rule: "ngn.aucun", msg: "*Ningún, ninguna* es **{right}**.", hard: true },
         { t: "swap", from: "^(et|ou|non|ne)$", to: "^ni$", rule: "ngn.ni", msg: "En negativo se repite **ni**: ni … **ni**.", hard: true },
+        { t: "swap", from: "^(ou|ni|sois|soient)$", to: "^soit$", rule: "ngn.ni", msg: "Para elegir entre dos, se repite **soit**: **soit** … **soit**.", hard: true },
+        { t: "missing", tok: "^soit$", rule: "ngn.ni", msg: "Falta **soit**, dos veces: **soit** lundi, **soit** mardi." },
         { t: "missing", tok: "^ni$", rule: "ngn.ni", msg: "Falta **ni**, dos veces: ne … **ni** … **ni**." },
         { t: "seq", seq: ["ni", "(du|de|des|d')"], rule: "ngn.ni", msg: "Después de **ni** caen *du, de la, des*: *ni café ni thé*." },
         { t: "swap", from: "^(aucune?|quelque|toute|autre|nul)$", to: "^nulle$", rule: "ngn.part", msg: "*En ningún lado* es **nulle part**.", hard: true },
@@ -136,6 +140,17 @@ cxPack({
           { q: "Ni Ana ni Luis quieren venir.", a: ["Ni Ana ni Luis ne veulent venir.", "Ni Ana ni Luis ne veut venir."], also: ["Ni Luis ni Ana ne veulent venir."], r: ["ngn.ni"] },
           { q: "No encuentro mi celular en ningún lado.", a: ["Je ne trouve mon téléphone nulle part.", "Je ne trouve mon portable nulle part.", "Je ne trouve nulle part mon téléphone.", "Je ne trouve nulle part mon portable."], also: ["Je ne retrouve mon téléphone nulle part.", "Je n'arrive à trouver mon téléphone nulle part.", "Mon téléphone, je ne le trouve nulle part."], r: ["ngn.part"] },
           { q: "Ya no hay nada que hacer.", a: ["Il n'y a plus rien à faire.", "On ne peut plus rien faire."], also: ["Il ne reste plus rien à faire."], r: ["ngn.plus"] },
+        ] },
+        // ── soit … soit ──
+        { id: "fx.ngn.3", t: "translate", end: true, title: "O… o…, ni… ni…", how: "Traduce. Para elegir: **soit … soit**. Para negar las dos: **ne … ni … ni**.", items: [
+          { q: "Tomamos o el tren o el avión.", a: ["On prend soit le train, soit l'avion.", "Nous prenons soit le train, soit l'avion."], also: ["On prend ou le train ou l'avion.", "On va prendre soit le train, soit l'avion."], r: ["ngn.ni"] },
+          { q: "Llego o el lunes o el martes.", a: ["J'arrive soit lundi, soit mardi."], also: ["J'arrive soit le lundi, soit le mardi.", "J'arriverai soit lundi, soit mardi.", "J'arrive ou lundi ou mardi."], r: ["ngn.ni"] },
+          { q: "No me gusta ni el frío ni la lluvia.", a: ["Je n'aime ni le froid ni la pluie."], r: ["ngn.ni"] },
+          { q: "O está enfermo o está cansado.", a: ["Soit il est malade, soit il est fatigué.", "Il est soit malade, soit fatigué."], also: ["Ou il est malade ou il est fatigué."], r: ["ngn.ni"] },
+          { q: "No tenemos ni tiempo ni dinero.", a: ["Nous n'avons ni temps ni argent.", "On n'a ni temps ni argent."], also: ["Nous n'avons ni le temps ni l'argent.", "On n'a ni le temps ni l'argent."], r: ["ngn.ni"] },
+          { q: "Puedes pagar o con tarjeta o en efectivo.", a: ["Tu peux payer soit par carte, soit en espèces."], also: ["Vous pouvez payer soit par carte, soit en espèces.", "Tu peux payer soit par carte, soit en liquide.", "Tu peux payer soit avec une carte, soit en espèces.", "On peut payer soit par carte, soit en espèces."], r: ["ngn.ni"] },
+          { q: "O me ayudas o me voy.", a: ["Soit tu m'aides, soit je pars.", "Soit tu m'aides, soit je m'en vais."], also: ["Ou tu m'aides ou je pars.", "Soit vous m'aidez, soit je pars."], r: ["ngn.ni"] },
+          { q: "Ella no come ni carne ni queso.", a: ["Elle ne mange ni viande ni fromage."], r: ["ngn.ni"] },
         ] },
         // ── 5.18: production — write your own ──
         { id: "f5.18", ex: "5.18", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

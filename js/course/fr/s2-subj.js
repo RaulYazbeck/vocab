@@ -61,6 +61,18 @@ cxPack({
           { q: "Les élèves doivent savoir ce texte.", a: ["Il faut que les élèves sachent ce texte."], r: ["gs:sj2.r2", "gs:sj3.r1"], vf: [["savoir", "sj", "ils"]] },
           { q: "Vous devez avoir votre passeport.", a: ["Il faut que vous ayez votre passeport."], r: ["gs:sj2.r1", "gs:sj3.r1"], vf: [["avoir", "sj", "vous"]] },
         ] },
+        { id: "fx.sj.4", t: "type", title: "Querer, temer, alegrarse", how: "Escribe el verbo del paréntesis en subjonctif.", items: [
+          { q: "Je veux que tu ___ la vérité. (dire)", a: ["dises"], r: ["gs:sj1.r1", "gs:sj3.r1"], vf: [["dire", "sj", "tu"]] },
+          { q: "Il est important que vous ___ de l'eau. (boire)", a: ["buviez"], r: ["gs:sj1.r4"], vf: [["boire", "sj", "vous"]] },
+          { q: "J'ai peur qu'il ___ en retard. (être)", a: ["soit"], r: ["gs:sj2.r1", "gs:sj3.r2"], vf: [["être", "sj", "il"]] },
+          { q: "On est contents que tu ___ venir. (pouvoir)", a: ["puisses"], r: ["gs:sj2.r2", "gs:sj3.r2"], vf: [["pouvoir", "sj", "tu"]] },
+          { q: "Il faut que nous ___ le bus de sept heures. (prendre)", a: ["prenions"], r: ["gs:sj1.r4"], vf: [["prendre", "sj", "nous"]] },
+          { q: "Ma mère veut que je ___ les courses. (faire)", a: ["fasse"], r: ["gs:sj2.r2", "gs:sj3.r1"], vf: [["faire", "sj", "je"]] },
+          { q: "Il faut que les enfants ___ leurs devoirs. (finir)", a: ["finissent"], r: ["gs:sj1.r2"], vf: [["finir", "sj", "ils"]] },
+          { q: "Je doute que cet appartement ___ un balcon. (avoir)", a: ["ait"], r: ["gs:sj2.r1", "gs:sj3.r2"], vf: [["avoir", "sj", "il"]] },
+          { q: "J'aimerais que vous m'___. (écouter)", a: ["écoutiez"], r: ["gs:sj1.r3", "gs:sj3.r1"], vf: [["écouter", "sj", "vous"]] },
+          { q: "Il faut que tu ___ chez le dentiste. (aller)", a: ["ailles"], r: ["gs:sj2.r2"], vf: [["aller", "sj", "tu"]] },
+        ] },
         { id: "fx.sj.2", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: la forma del subjonctif no está bien, o falta.", place: false, fix: true, items: [
           { q: "Il faut que tu soies là.", a: ["Il faut que tu sois là."], r: ["gs:sj2.r1"], vf: [["être", "sj", "tu"]] },
           { q: "Je veux que tu viens demain.", a: ["Je veux que tu viennes demain."], r: ["gs:sj1.r4"], vf: [["venir", "sj", "tu"]], diag: [{ t: "swap", from: "^viens$", to: "^viennes$", rule: "gs:sj1.r4", msg: "Después de *je veux que* va el subjonctif: ils **vienn**ent → que tu **viennes**.", hard: true }] },
@@ -94,6 +106,16 @@ cxPack({
           { q: "Quisiera que me escribieras.", a: ["Je voudrais que tu m'écrives.", "J'aimerais que tu m'écrives.", "J'aimerais bien que tu m'écrives."], also: ["Je voudrais bien que tu m'écrives."], r: ["gs:sj1.r2", "gs:sj3.r1"], vf: [["écrire", "sj", "tu"]] },
           { q: "Tienen que tener paciencia. (ustedes)", a: ["Il faut que vous ayez de la patience.", "Il faut que vous soyez patients.", "Il faut que vous soyez patientes."], r: ["gs:sj2.r1", "gs:sj3.r1"] },
           { q: "Mis papás quieren que yo sepa francés.", a: ["Mes parents veulent que je sache le français.", "Mes parents veulent que je parle le français.", "Mes parents veulent que je parle français.", "Mes parents veulent que je sache parler français."], r: ["gs:sj2.r2", "gs:sj3.r1"] },
+        ] },
+        { id: "fx.sj.5", t: "translate", end: true, title: "Dilo en francés: quiero que, me alegra que", how: "Traduce con **que** + subjonctif.", items: [
+          { q: "Quiero que me escuches.", a: ["Je veux que tu m'écoutes."], also: ["Je veux que vous m'écoutiez."], r: ["gs:sj1.r2", "gs:sj3.r1"], vf: [["écouter", "sj", "tu"]] },
+          { q: "Me alegra que estés aquí.", a: ["Je suis content que tu sois là.", "Je suis contente que tu sois là."], also: ["Je suis content que tu sois ici.", "Je suis contente que tu sois ici.", "Je suis heureux que tu sois là.", "Je suis heureuse que tu sois là.", "Ça me fait plaisir que tu sois là."], r: ["gs:sj2.r1", "gs:sj3.r2"], vf: [["être", "sj", "tu"]] },
+          { q: "Tenemos que salir temprano. (il faut que)", a: ["Il faut que nous partions tôt.", "Il faut qu'on parte tôt."], also: ["Il faut que nous sortions tôt.", "Il faut qu'on sorte tôt.", "Il faut que nous partions de bonne heure."], r: ["gs:sj1.r3", "gs:sj3.r1"] },
+          { q: "Tengo miedo de que ella no venga.", a: ["J'ai peur qu'elle ne vienne pas."], r: ["gs:sj1.r4", "gs:sj3.r2"], vf: [["venir", "sj", "elle"]] },
+          { q: "Es importante que ustedes duerman bien.", a: ["Il est important que vous dormiez bien.", "C'est important que vous dormiez bien."], r: ["gs:sj1.r3", "gs:sj3.r1"], vf: [["dormir", "sj", "vous"]] },
+          { q: "Dudo que él tenga razón.", a: ["Je doute qu'il ait raison."], also: ["Je ne pense pas qu'il ait raison."], r: ["gs:sj2.r1", "gs:sj3.r2"], vf: [["avoir", "sj", "il"]] },
+          { q: "Mi jefa quiere que yo haga una lista.", a: ["Ma chef veut que je fasse une liste.", "Ma cheffe veut que je fasse une liste.", "Ma patronne veut que je fasse une liste."], also: ["Mon chef veut que je fasse une liste.", "Ma directrice veut que je fasse une liste."], r: ["gs:sj2.r2", "gs:sj3.r1"], vf: [["faire", "sj", "je"]] },
+          { q: "Quiero salir. (yo mismo)", a: ["Je veux sortir."], also: ["Je veux partir.", "J'ai envie de sortir."], r: ["gs:sj3.r4"] },
         ] },
         // ── 15.4: production — write your own ──
         { id: "f15.4", ex: "15.4", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

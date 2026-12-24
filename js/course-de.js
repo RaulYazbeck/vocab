@@ -176,6 +176,8 @@ function cxRollDay() {
   if (!Array.isArray(C.seen)) C.seen = [];
   if (!C.seen.includes(today)) { C.seen.push(today); C.seen = C.seen.filter(d => typeof d === "string").sort().slice(-60); }
   C.day = today; C.dd = {}; C.dq = {};
+  // (the French app's: a rule added to a lesson already done goes into review)
+  if (typeof cxfNewRules === "function") cxfNewRules();
 }
 function cxSecState(id) { return (S.course && S.course.sec && S.course.sec[id]) || null; }
 // A section linked to the verb track is done when its verb sheets are.

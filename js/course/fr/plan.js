@@ -31,6 +31,8 @@ cxDefine({
 
     // ── Stage 0 — A1 · Lo básico (each lesson opens with a test-out) ──
     { id: "s0.sounds", ses: 4, stage: 0, level: "A1", prio: "S", title: "Sonidos y ortografía", book: [["t1", "Letras mudas, nasales, e muda, liaison y acentos"]] },
+    // être, avoir and the everyday verbs come first: every lesson after this one asks for whole sentences
+    { id: "s0.etre", ses: 4, stage: 0, level: "A1", prio: "M", kind: "verb", title: "Présent: être, avoir, los verbos en -er, aller, vouloir…", verb: ["pr3", "pr1", "pr2", "pr4", "pr7"], book: [["t9", "Être, avoir y los verbos de todos los días"]] },
     { id: "s0.gender", ses: 4, stage: 0, level: "A1", prio: "M", title: "Género: le / la y las pistas", book: [["t1", "Le o la: las pistas"], ["t1", "Géneros distintos del español"]] },
     { id: "s0.art", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.gender"], title: "Artículos: le, la, l', les · un, une, des", book: [["t2", "Artículos definidos y elisión"], ["t2", "Artículos indefinidos: un, une, des"]] },
     { id: "s0.partitif", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.art"], title: "Partitivos: du, de la, de l', des", book: [["t2", "Partitivos: du, de la, de l', des"]] },
@@ -44,7 +46,7 @@ cxDefine({
     { id: "s0.num", ses: 4, stage: 0, level: "A1", prio: "M", title: "Números, hora y fechas", book: [["t6", "Números: soixante-dix, quatre-vingts"], ["t6", "La hora y las fechas"]] },
     { id: "s0.poss", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.art"], title: "Posesivos y demostrativos", book: [["t3", "Posesivos: mon, ma, mes · son, sa, leur"], ["t3", "Demostrativos y de: le vélo de Paul"]] },
     { id: "s0.place", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.art"], title: "Lugares: à, en, au, aux, chez", book: [["t7", "Ciudades y países: à, en, au, aux"], ["t7", "Contracciones au, du · chez"]] },
-    { id: "s0.verbs", ses: 4, stage: 0, level: "A1", prio: "M", kind: "verb", title: "Présent · futur proche · impératif · la estructura del passé composé", verb: ["pr1", "pr2", "pr3", "pr4", "pr5", "pr6", "pr7", "fp1", "fp2", "ip1", "ip2", "pc1"], book: [["t9", "Présent, futur proche e impératif"]] },
+    { id: "s0.verbs", ses: 4, stage: 0, level: "A1", prio: "M", after: ["s0.etre"], kind: "verb", title: "Verbos en -ir y -re · futur proche · impératif · la estructura del passé composé", verb: ["pr5", "pr6", "fp1", "fp2", "ip1", "ip2", "pc1"], book: [["t9", "Présent, futur proche e impératif"]] },
     { id: "s0.recap", ses: 4, stage: 0, level: "A1", prio: "M", kind: "recap", title: "Prueba: lo básico" },
 
     // ── Stage 1 — A2 · Construir oraciones ──
@@ -72,8 +74,8 @@ cxDefine({
     { id: "s1.pcim", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s1.im"], kind: "contrast", title: "Contraste: passé composé o imparfait", book: [["t9", "Passé composé o imparfait"]] },
     { id: "s1.verbprep", ses: 6, stage: 1, level: "A2", prio: "M", after: ["s1.yen"], title: "Verbo + à / de: penser à, parler de", book: [["t10", "Verbos con à o de"]] },
     { id: "s1.fu", ses: 7, stage: 1, level: "A2", prio: "S", after: ["s0.verbs"], kind: "verb", title: "Futur simple", verb: ["fu1", "fu2", "fu3"], book: [["t9", "Futur simple"]] },
-    { id: "s1.comp", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s0.plural"], title: "Comparativo y superlativo", book: [["t12", "Plus, moins, aussi … que · meilleur, mieux"]] },
     { id: "s1.adv", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s1.order"], title: "Adverbios: -ment, bien / bon, mal / mauvais", book: [["t12", "Adverbios en -ment y su lugar"]] },
+    { id: "s1.comp", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s0.plural"], title: "Comparativo y superlativo", book: [["t12", "Plus, moins, aussi … que · meilleur, mieux"]] },
     { id: "s1.adj", ses: 7, stage: 1, level: "A2", prio: "M", after: ["s0.plural"], title: "Adjetivos: beau / bel / belle, posición", book: [["t2", "Beau, nouveau, vieux · el lugar del adjetivo"]] },
     // 💬 placed right after the grammar it needs
     { id: "s3.shop", ses: 10, stage: 3, level: "A2", prio: "M", after: ["s1.adj", "s1.comp"], kind: "scenario", title: "Compras y precios", book: [["t19", "Comprar: la taille, c'est combien"]] },
@@ -88,7 +90,7 @@ cxDefine({
     { id: "s3.health", ses: 10, stage: 3, level: "A2", prio: "S", after: ["s1.recap"], kind: "scenario", title: "Médico y farmacia", book: [["t19", "En el médico y la farmacia"]] },
 
     // ── Stage 2 — B1 · Oraciones largas ──
-    { id: "s2.rel", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.cod"], title: "Relativos: qui, que, où", book: [["t14", "Qui, que, où"]] },
+    { id: "s2.rel", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.cod"], title: "Relativos: qui, que, où · celui, le mien", book: [["t14", "Qui, que, où"], ["t3", "Celui, celle · le mien, la tienne"]] },
     { id: "s2.relprep", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s2.rel"], title: "dont, ce qui / ce que, lequel", book: [["t14", "Dont, ce qui, ce que, lequel"]] },
     { id: "s2.yen", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.yen", "s1.verbprep"], title: "y / en con verbos: j'y pense, j'en parle", book: [["t8", "Y / en con verbos · à quoi ? de quoi ?"]] },
     { id: "s2.dpron", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.codcoi", "s1.yen"], title: "Dos pronombres: me le, le lui, y en", book: [["t8", "Dos pronombres juntos"]] },
@@ -97,8 +99,8 @@ cxDefine({
     { id: "s2.conj", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s2.sjuse"], title: "bien que, pour que, avant que · après que", book: [["t11", "Conjunciones con subjuntivo o indicativo"]] },
     { id: "s2.quand", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.fu"], kind: "contrast", title: "Contraste: quand + futur · si o quand", book: [["t11", "Quand + futur · si o quand"]] },
     { id: "s2.indq", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.quel"], title: "Preguntas indirectas: si, ce que, où", book: [["t4", "Preguntas indirectas"]] },
-    { id: "s2.disc", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s2.indq", "s1.co"], title: "Discurso indirecto y concordancia de tiempos", book: [["t17", "Discurso indirecto"]] },
     { id: "s2.pq", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.im"], kind: "verb", title: "Plus-que-parfait", verb: ["pq1", "pq2"], book: [["t9", "Plus-que-parfait"]] },
+    { id: "s2.disc", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s2.indq", "s1.co", "s2.pq"], title: "Discurso indirecto y concordancia de tiempos", book: [["t17", "Discurso indirecto"]] },
     { id: "s2.cond", ses: 9, stage: 2, level: "B1", prio: "M", after: ["s1.co", "s2.pq"], title: "Si: si + présent · si + imparfait", book: [["t16", "Si + présent / imparfait"], ["t16", "Comme si"]] },
     // 💬 placed right after the grammar it needs
     { id: "s3.travel", ses: 10, stage: 3, level: "B1", prio: "M", after: ["s2.cond"], kind: "scenario", title: "Viaje y hotel: reservar, reclamar", book: [["t19", "Reservar y reclamar"]] },

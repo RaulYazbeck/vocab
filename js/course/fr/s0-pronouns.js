@@ -5,11 +5,12 @@ cxPack({
   id: "fr-s0-pronouns",
   sections: {
     "s0.pron": {
-      testout: { n: 6, miss: 1 },
+      testout: { n: 7, miss: 1 },
       rules: {
         "prn.always": "el sujeto nunca se omite: je suis mexicain",
         "prn.things": "il / elle también para cosas",
         "prn.ils": "ils: un grupo con al menos un hombre · elles: solo mujeres",
+        "prn.ton": "después de una preposición: avec moi, pour toi, chez lui",
         "prn.tuvous": "tu con confianza · vous de usted",
         "prn.pl": "vous también es ustedes, siempre",
         "prn.on": "on = nosotros al hablar, con el verbo de il",
@@ -18,11 +19,12 @@ cxPack({
         { id: "cxf.prn1", title: "El sujeto: siempre", qn: 3,
           struct: [["je / tu / il / elle", "who"], ["verbo", "verb"], ["…", "end"]],
           why: "En español el verbo basta: *hablo, hablas, habla*. En francés **parle, parles, parlent** suenan igual, así que el sujeto **siempre** se dice: *je parle, tu parles, ils parlent*.",
-          rid: ["prn.always", "prn.things", "prn.ils"],
+          rid: ["prn.always", "prn.things", "prn.ils", "prn.ton"],
           rules: [
             "Toda oración lleva sujeto: *Soy mexicano* → **Je** suis mexicain. *Llueve* → **Il** pleut. **je** se vuelve **j'** antes de vocal o h muda: **J'**habite à Lyon. Solo las órdenes van sin sujeto: Viens !",
             "**il** y **elle** también son para cosas, según su género en francés: Où est le sac ? — **Il** est là. Et la clé ? — **Elle** est sur la table. En español no diríamos nada: *Está ahí*.",
             "**ils**: hombres, cosas masculinas o un grupo mixto (basta un hombre). **elles**: solo mujeres o cosas femeninas. Paul et Marie → **ils**. Marie et Julie → **elles**.",
+            "Solo, o después de una preposición (**avec, pour, chez, sans**…) → **moi, toi, lui, elle, nous, vous, eux, elles**: avec **moi**, pour **toi**, chez **lui**, sans **eux**.",
           ],
           table: { head: ["Español", "Francés", "Ejemplo"], rows: [
             ["yo", "**je / j'**", "**Je** parle. **J'**ai faim."],
@@ -45,6 +47,8 @@ cxPack({
             { at: "r2", k: "pick", q: "Le train ? ___ arrive.", o: ["Il", "Elle", "Le"], a: 0, why: "le train es masculino: **il**." },
             { at: "r3", k: "pick", q: "Paul et Marie ? ___ dansent.", o: ["Ils", "Elles", "Il"], a: 0, why: "Basta un hombre: **ils**." },
             { at: "r3", k: "type", cx: true, q: "Marie et Julie ? ___ travaillent.", a: ["Elles"], r: ["prn.ils"], why: "Solo mujeres: **elles**." },
+            { at: "r4", k: "pick", q: "Ven conmigo.", o: ["Viens avec moi.", "Viens avec je.", "Viens avec me."], a: 0, why: "Después de una preposición: **moi**." },
+            { at: "r4", k: "type", cx: true, q: "C'est pour Paul ? — Oui, c'est pour ___.", a: ["lui"], r: ["prn.ton"], why: "pour + *él*: **lui**." },
             { at: "table", k: "pick", q: "___ habite à Lyon. (yo)", o: ["J'", "Je", "Moi"], a: 0, why: "je → **j'** antes de h muda." },
             { at: "trap", k: "pick", q: "Es tarde.", o: ["Il est tard.", "Est tard."], a: 0, why: "El verbo no va solo: **il** est tard." },
           ] },
@@ -84,6 +88,7 @@ cxPack({
       diag: [
         { t: "swap", from: "^(suis|es|est|sommes|etes|sont)$", to: "^(ai|as|a|avons|avez|ont)$", if: "^(faim|soif|ans|froid|chaud|peur|sommeil)$", rule: "", msg: "*Tener hambre, sed, años* va con **avoir**: **{right}**.", hard: true },
         { t: "swap", from: "^(ce|c')$", to: "^il$", if: "^(tarde?|tot|heures?|midi|minuit)$", rule: "", msg: "La hora va con **il est**: *il est tard, il est midi*.", hard: true },
+        { t: "swap", from: "^(je|j'|me|mi|tu|te|il|le|ils|les|leur)$", to: "^(moi|toi|lui|eux)$", rule: "prn.ton", msg: "Después de *avec, pour, chez, sans*… va **{right}**: avec **moi**, chez **lui**, pour **eux**.", hard: true },
         { t: "missing", no: "^(ce|c'|ca|cela|qui|quelqu'|personne|tout)$", tok: "^(je|j'|tu|il|elle|on|nous|vous|ils|elles)$", rule: "prn.always", msg: "Falta el sujeto: en francés nunca se omite." },
         { t: "swap", from: "^(ils|elles)$", to: "^(ils|elles)$", rule: "prn.ils", msg: "Es **{right}**: elles, solo si todas son mujeres (o cosas femeninas)." },
         { t: "swap", from: "^(il|elle)$", to: "^(il|elle)$", rule: "prn.things", msg: "Es **{right}**: mira el género del sustantivo en francés." },
@@ -160,6 +165,19 @@ cxPack({
           { q: "Nous faisons les courses.", a: ["On fait les courses."], r: ["prn.on"] },
           { q: "Nous arrivons demain.", a: ["On arrive demain."], r: ["prn.on"] },
         ] },
+        // ── moi, toi, lui… after a preposition ──
+        { id: "fx.prn.4", t: "type", title: "Conmigo, para él, sin ellos", how: "Escribe **moi, toi, lui, elle, nous, vous, eux** o **elles**.", items: [
+          { q: "Tu viens avec ___ ? (yo)", a: ["moi"], r: ["prn.ton"] },
+          { q: "Paul est là ? J'ai un message pour ___.", a: ["lui"], r: ["prn.ton"] },
+          { q: "Le café est pour ___, Marie. (tú)", a: ["toi"], r: ["prn.ton"] },
+          { q: "Tes parents sont là ? On mange avec ___ ce soir.", a: ["eux"], r: ["prn.ton", "prn.ils"] },
+          { q: "Ma sœur est au Mexique. La lettre est pour ___.", a: ["elle"], r: ["prn.ton"] },
+          { q: "On est à la maison. Tu manges chez ___ ? (nosotros)", a: ["nous"], r: ["prn.ton"] },
+          { q: "Bonjour madame, j'ai une lettre pour ___.", a: ["vous"], r: ["prn.ton", "prn.tuvous"] },
+          { q: "Ana et Léa partent. Je pars avec ___.", a: ["elles"], r: ["prn.ton", "prn.ils"] },
+          { q: "Qui veut du gâteau ? — ___ ! (yo)", a: ["Moi"], r: ["prn.ton"] },
+          { q: "Les enfants dorment. On part sans ___.", a: ["eux"], r: ["prn.ton", "prn.ils"] },
+        ] },
         // ── correct the mistake: the missing subject ──
         { id: "fx.prn.3", t: "transform", title: "Corrige el error", how: "Falta algo, o el pronombre no es. Escribe la oración bien.", place: false, fix: true, items: [
           { q: "Suis mexicain. (yo)", a: ["Je suis mexicain."], r: ["prn.always"] },
@@ -214,6 +232,17 @@ cxPack({
           { q: "¿Tienes hijos?", a: ["Tu as des enfants ?"], r: ["prn.tuvous"] },
           { q: "¿Ustedes viven en París?", a: ["Vous habitez à Paris ?", "Vous vivez à Paris ?"], r: ["prn.pl"] },
           { q: "Amigos, ¿tienen hambre?", a: ["Les amis, vous avez faim ?", "Mes amis, vous avez faim ?"], also: ["Les amis, est-ce que vous avez faim ?", "Les amis, avez-vous faim ?", "Vous avez faim, les amis ?"], r: ["prn.pl"] },
+        ] },
+        // ── production: moi, toi, lui… ──
+        { id: "fx.prn.5", t: "translate", end: true, title: "Dilo en francés: conmigo, con ella", how: "Traduce. Después de la preposición: **moi, toi, lui, elle, eux**…", items: [
+          { q: "Trabajo con él.", a: ["Je travaille avec lui."], r: ["prn.ton"] },
+          { q: "Es para ti.", a: ["C'est pour toi."], also: ["C'est pour vous.", "Elle est pour toi.", "Il est pour toi."], r: ["prn.ton"] },
+          { q: "Ella vive con ellos.", a: ["Elle habite avec eux.", "Elle vit avec eux."], r: ["prn.ton", "prn.always"] },
+          { q: "¿Vienes conmigo?", a: ["Tu viens avec moi ?", "Est-ce que tu viens avec moi ?"], also: ["Vous venez avec moi ?"], r: ["prn.ton", "prn.tuvous"] },
+          { q: "Señor, tengo un café para usted.", a: ["Monsieur, j'ai un café pour vous."], r: ["prn.ton", "prn.tuvous"] },
+          { q: "Mis papás van al cine. Voy con ellos.", a: ["Mes parents vont au cinéma. Je vais avec eux.", "Mes parents vont au cinéma. J'y vais avec eux."], r: ["prn.ton", "prn.ils"] },
+          { q: "¿Quién tiene hambre? — ¡Yo!", a: ["Qui a faim ? — Moi !"], r: ["prn.ton"] },
+          { q: "Salimos sin ella.", a: ["On sort sans elle.", "Nous sortons sans elle.", "On part sans elle.", "Nous partons sans elle."], also: ["On est sortis sans elle.", "On est partis sans elle.", "Nous sommes partis sans elle.", "Nous sommes sortis sans elle."], r: ["prn.ton", "prn.on"] },
         ] },
         // ── 3.7: production — write your own ──
         { id: "f3.7", ex: "3.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

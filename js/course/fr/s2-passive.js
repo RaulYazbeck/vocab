@@ -68,6 +68,29 @@ cxPack({
           { q: "Le repas est été préparé par mon père.", a: ["Le repas a été préparé par mon père."], r: ["gs:pv2.r1"], vf: [["préparer", "pvpc", "il"]] },
           { q: "Les enfants ont été soigné par une infirmière.", a: ["Les enfants ont été soignés par une infirmière."], r: ["gs:pv1.r2"], vf: [["soigner", "pvpc", "ils"]] },
         ] },
+        // ── more practice: the other way round, and the tenses mixed ──
+        { id: "fx.pv.4", t: "transform", title: "De la pasiva a la activa", how: "Empieza por quien lo hace. El tiempo no cambia.", place: false, items: [
+          { q: "Ce livre a été écrit par une journaliste.", a: ["Une journaliste a écrit ce livre."], r: ["gs:pv2.r1", "gs:pv3.r1"], vf: [["écrire", "pc", "il"]] },
+          { q: "La porte est fermée par le gardien.", a: ["Le gardien ferme la porte."], r: ["gs:pv1.r3", "gs:pv3.r1"], vf: [["fermer", "pr", "il"]] },
+          { q: "Le repas sera préparé par mon frère.", a: ["Mon frère préparera le repas."], r: ["gs:pv2.r2", "gs:pv3.r1"], vf: [["préparer", "fu", "il"]] },
+          { q: "La lettre a été lue par la directrice.", a: ["La directrice a lu la lettre."], r: ["gs:pv2.r1", "gs:pv3.r1"], vf: [["lire", "pc", "il"]] },
+          { q: "Cette maison a été construite par mon grand-père.", a: ["Mon grand-père a construit cette maison."], r: ["gs:pv2.r1", "gs:pv1.r3"], vf: [["construire", "pc", "il"]] },
+          { q: "Le jardin était protégé par un mur.", a: ["Un mur protégeait le jardin."], r: ["gs:pv2.r3", "gs:pv3.r1"], vf: [["protéger", "im", "il"]] },
+          { q: "Les billets sont contrôlés par une machine.", a: ["Une machine contrôle les billets."], r: ["gs:pv1.r3", "gs:pv3.r1"] },
+          { q: "Le voleur a été arrêté par la police.", a: ["La police a arrêté le voleur."], r: ["gs:pv2.r1", "gs:pv3.r1"], vf: [["arrêter", "pc", "il"]] },
+        ] },
+        { id: "fx.pv.5", t: "type", title: "Cuatro tiempos, un participio", how: "Pon el verbo en pasiva, en el tiempo que indica.", items: [
+          { q: "Le pont ___ l'année prochaine. (réparer, futur)", a: ["sera réparé"], r: ["gs:pv2.r2"], vf: [["réparer", "pvfu", "il"]] },
+          { q: "Les portes ___ à vingt heures. (fermer, présent)", a: ["sont fermées"], r: ["gs:pv1.r2"], vf: [["fermer", "pvpr", "elles"]] },
+          { q: "Ma voiture ___ hier soir. (voler, passé composé)", a: ["a été volée"], r: ["gs:pv2.r1", "gs:pv1.r2"] },
+          { q: "Ces tableaux ___ par une artiste mexicaine. (peindre, passé composé)", a: ["ont été peints"], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["peindre", "pvpc", "ils"]] },
+          { q: "Avant, le pain ___ à la maison. (faire, imparfait)", a: ["était fait"], r: ["gs:pv2.r3"] },
+          { q: "Les invités ___ par la directrice. (recevoir, futur)", a: ["seront reçus"], r: ["gs:pv2.r2", "gs:pv1.r2"], vf: [["recevoir", "pvfu", "ils"]] },
+          { q: "Cette chanson ___ dans tout le pays. (chanter, présent)", a: ["est chantée"], r: ["gs:pv1.r1", "gs:pv1.r2"], vf: [["chanter", "pvpr", "elle"]] },
+          { q: "Nos bagages ___ à l'aéroport. (perdre, passé composé)", a: ["ont été perdus"], r: ["gs:pv2.r1"], vf: [["perdre", "pvpc", "ils"]] },
+          { q: "La vaisselle ___ par les enfants. (faire, présent)", a: ["est faite"], r: ["gs:pv1.r2"], vf: [["faire", "pvpr", "elle"]] },
+          { q: "À l'époque, les lettres ___ à la main. (écrire, imparfait)", a: ["étaient écrites"], r: ["gs:pv2.r3", "gs:pv1.r2"] },
+        ] },
         // ── production ──
         { id: "fx.pv.3", t: "compose", end: true, title: "Una noticia corta", how: "Arma el titular en pasiva: *hier* → passé composé, *demain* → futur, *tous les jours* → présent.", d: ["de", "avec"], items: [
           { w: ["hier", ",", "la gare", "fermer", "pendant deux heures"], a: ["Hier, la gare a été fermée pendant deux heures."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["fermer", "pvpc", "elle"]] },
@@ -89,6 +112,29 @@ cxPack({
           { q: "Las cartas están escritas a mano.", a: ["Les lettres sont écrites à la main."], also: ["Ces lettres sont écrites à la main."], r: ["gs:pv1.r2", "gs:pv1.r1"], vf: [["écrire", "pvpr", "elles"]] },
           { q: "Fuimos invitados por los vecinos.", a: ["Nous avons été invités par les voisins.", "Nous avons été invitées par les voisins.", "On a été invités par les voisins.", "On a été invitées par les voisins.", "On a été invité par les voisins."], also: ["On a été invités par nos voisins.", "Nous avons été invités par nos voisins."], r: ["gs:pv3.r1", "gs:pv2.r1"] },
           { q: "El accidente fue visto por dos personas.", a: ["L'accident a été vu par deux personnes."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["voir", "pvpc", "il"]] },
+        ] },
+        // ── more production ──
+        { id: "fx.pv.6", t: "answer", end: true, title: "¿Quién? ¿Cuándo? ¿Dónde?", how: "Contesta en pasiva, con **il, elle, ils, elles** y lo del paréntesis.", items: [
+          { q: "Ce tableau a été peint par qui ? (Frida Kahlo)", a: ["Il a été peint par Frida Kahlo.", "Ce tableau a été peint par Frida Kahlo."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["peindre", "pvpc", "il"]] },
+          { q: "Quand est-ce que l'école sera ouverte ? (en septembre)", a: ["Elle sera ouverte en septembre.", "L'école sera ouverte en septembre."], r: ["gs:pv2.r2"], vf: [["ouvrir", "pvfu", "elle"]] },
+          { q: "Ton sac a été retrouvé ? (non)", a: ["Non, il n'a pas été retrouvé.", "Non, mon sac n'a pas été retrouvé."], also: ["Non, on ne l'a pas retrouvé.", "Non, il n'a pas encore été retrouvé."], r: ["gs:pv2.r1"] },
+          { q: "Où sont fabriquées ces voitures ? (en Allemagne)", a: ["Elles sont fabriquées en Allemagne.", "Ces voitures sont fabriquées en Allemagne."], r: ["gs:pv1.r2"], vf: [["fabriquer", "pvpr", "elles"]] },
+          { q: "Cette chanson a été écrite par qui ? (sa sœur)", a: ["Elle a été écrite par sa sœur.", "Cette chanson a été écrite par sa sœur."], r: ["gs:pv3.r1", "gs:pv1.r2"], vf: [["écrire", "pvpc", "elle"]] },
+          { q: "La maison a été construite quand ? (en 1900)", a: ["Elle a été construite en 1900.", "La maison a été construite en 1900."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["construire", "pvpc", "elle"]] },
+          { q: "Les billets ont été payés ? (oui, ma mère)", a: ["Oui, ils ont été payés par ma mère."], also: ["Oui, les billets ont été payés par ma mère.", "Oui, ma mère les a payés."], r: ["gs:pv3.r1", "gs:pv1.r2"], vf: [["payer", "pvpc", "ils"]] },
+          { q: "Le village est entouré de quoi ? (montagnes)", a: ["Il est entouré de montagnes.", "Le village est entouré de montagnes."], r: ["gs:pv3.r2"] },
+        ] },
+        { id: "fx.pv.7", t: "translate", end: true, title: "Dilo en francés: fue, será, está", how: "Traduce con la pasiva: **être** en su tiempo + participio que concuerda.", items: [
+          { q: "La puerta está cerrada.", a: ["La porte est fermée."], r: ["gs:pv1.r1", "gs:pv1.r2"], vf: [["fermer", "pvpr", "elle"]] },
+          { q: "El vuelo fue cancelado.", a: ["Le vol a été annulé."], r: ["gs:pv2.r1"], vf: [["annuler", "pvpc", "il"]] },
+          { q: "La carta será enviada mañana.", a: ["La lettre sera envoyée demain."], also: ["Demain, la lettre sera envoyée.", "La lettre va être envoyée demain."], r: ["gs:pv2.r2", "gs:pv1.r2"], vf: [["envoyer", "pvfu", "elle"]] },
+          { q: "Los muebles fueron vendidos.", a: ["Les meubles ont été vendus."], also: ["On a vendu les meubles."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["vendre", "pvpc", "ils"]] },
+          { q: "Esta foto fue tomada en Lyon.", a: ["Cette photo a été prise à Lyon."], r: ["gs:pv2.r1", "gs:pv1.r2"], vf: [["prendre", "pvpc", "elle"]] },
+          { q: "A ella la mordió un perro. (en pasiva)", a: ["Elle a été mordue par un chien."], also: ["Elle s'est fait mordre par un chien."], r: ["gs:pv3.r1", "gs:pv2.r1"] },
+          { q: "Las calles estaban cubiertas de nieve.", a: ["Les rues étaient couvertes de neige."], r: ["gs:pv3.r2", "gs:pv2.r3"] },
+          { q: "El pastel fue hecho por mi abuela.", a: ["Le gâteau a été fait par ma grand-mère."], also: ["C'est ma grand-mère qui a fait le gâteau.", "Le gâteau a été préparé par ma grand-mère."], r: ["gs:pv3.r1", "gs:pv2.r1"], vf: [["faire", "pvpc", "il"]] },
+          { q: "Te llamaron. (una llamada)", a: ["On t'a appelé.", "On t'a appelée."], also: ["On t'a téléphoné.", "On vous a appelé."], r: ["gs:pv3.r3"] },
+          { q: "Las ventanas son limpiadas cada mes.", a: ["Les fenêtres sont nettoyées tous les mois.", "Les fenêtres sont nettoyées chaque mois."], also: ["On nettoie les fenêtres tous les mois."], r: ["gs:pv1.r2", "gs:pv1.r1"], vf: [["nettoyer", "pvpr", "elles"]] },
         ] },
         // ── 18.4: production — write your own ──
         { id: "f18.4", ex: "18.4", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

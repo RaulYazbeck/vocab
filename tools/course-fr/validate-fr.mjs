@@ -101,7 +101,8 @@ Object.entries(inv).forEach(([t, th]) => {
 // each lesson: 4–8 planned exercises, ending in production
 CX.sections.filter(s => (s.book || []).length).forEach(s => {
   const ex = s.book.flatMap(([t, p]) => (inv[t] ? inv[t].exercises : []).filter(e => e.section === p));
-  ok(ex.length >= 4 && ex.length <= 8, `${s.id}: 4–8 exercises in the inventory (${ex.length})`);
+  const exMax = s.built && s.sheets.length > 2 ? 14 : 8; // (a lesson of three sheets carries two points)
+  ok(ex.length >= 4 && ex.length <= exMax, `${s.id}: 4–${exMax} exercises in the inventory (${ex.length})`);
   ok(ex.length && PRODT.has(ex[ex.length - 1].type), `${s.id}: its exercises end in production`);
 });
 
@@ -292,6 +293,19 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f5.5", "Fumer ici.", "Ne fumer pas ici.", "neg.inf", "pas"],
     ["f5.7", "J'ai mangé.", "Je n'ai mangé pas.", "neg.nepas", "pas"],
     ["f5.2", "Nous habitons à Paris.", "Nous ne habitons pas à Paris.", "neg.nepas", "n'"],
+    // 24 Dec 2026: celui, le mien · moi after a preposition · malgré, si… que, soit… soit, au cas où
+    ["fx.prn.5", "Trabajo con él.", "Je travaille avec il.", "prn.ton", "avec"],
+    ["fx.prn.5", "Ella vive con ellos.", "Elle habite avec ils.", "prn.ton", "avec"],
+    ["f3.29", "Mi departamento es más chico que el de Ana.", "Mon appartement est plus petit que le d'Ana.", "clu.forms", "celui"],
+    ["f3.29", "Es el mío. (el paraguas)", "C'est mien.", "clu.mien", "le mien"],
+    ["fx.clu.2", "Quelle table ? — Cette.", "Quelle table ? — Cette.", "clu.ci", "celle-ci"],
+    ["fx.cnx.6", "A pesar del frío, salimos. (hoy)", "Malgré du froid, on sort.", "cnx.grace", "malgré"],
+    ["fx.cnx.6", "Es tan caro que nadie lo compra.", "C'est aussi cher que personne ne l'achète.", "cnx.conseq", "tellement"],
+    ["fx.cnx.6", "Ella habla no solo inglés, sino también chino.", "Elle parle non seulement anglais, sinon aussi chinois.", "cnx.add", "mais aussi"],
+    ["fx.ngn.3", "Llego o el lunes o el martes.", "J'arrive soit lundi, ou mardi.", "ngn.ni", "soit"],
+    ["fx.cjs.5", "Toma un paraguas por si llueve.", "Prends un parapluie au cas où il pleuve.", "cjs.cas", "conditionnel"],
+    ["fx.cjs.5", "Toma un paraguas por si llueve.", "Prends un parapluie au cas où il pleut.", "cjs.cas", "pleuvrait"],
+    ["fx.cjs.5", "Llámame en caso de que tengas un problema.", "Appelle-moi au cas que tu aurais un problème.", "cjs.cas", "où"],
     // Session 4 · Stage 0
     ["f1.4", "Ellos hablan francés.", "Ils parle français.", "snd.mute", "mudo"],
     ["f1.8", "un vendeur", "une vendeur", "gnr.pers", "vendeuse"],

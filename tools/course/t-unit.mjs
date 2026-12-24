@@ -670,9 +670,9 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   // (Session 5's possessives come in among them — this test keeps to Sessions 3 and 4; Session 5 has its own)
   const order4 = order.filter(id => C.cxSection(id).ses <= 4 || C.cxSection(id).verb);
   // (the strong Präteritum — a B1 verb lesson — sits after wo? vs wohin? on purpose: Oct 2026, moved one place in Session 4)
-  ok(J(order4) === J(["s1.front", "s1.conj1", "s1.neg2", "s1.resp", "s1.pf", "s1.sep", "s1.accprep", "s1.pt21", "s1.dat", "s1.datpron", "s1.datverb", "s1.accdat", "s1.wer",
-    "s1.datprep", "s1.twoway", "s1.wowohin", "s2.pt2", "s1.conj2", "s1.modal", "s1.wissen", "s1.refl"]),
-    "Stage 0 done: the A2 lessons in course order — und/aber early, the prepositions after the dative, weil/dass before the modals", J(order4));
+  ok(J(order4) === J(["s1.front", "s1.conj1", "s1.neg2", "s1.resp", "s1.conj2", "s1.pf", "s1.sep", "s1.accprep", "s1.pt21", "s1.dat", "s1.datpron", "s1.datverb", "s1.accdat", "s1.wer",
+    "s1.datprep", "s1.twoway", "s1.wowohin", "s2.pt2", "s1.modal", "s1.wissen", "s1.refl"]),
+    "Stage 0 done: the A2 lessons in course order — und/aber early, weil/dass right before the Perfekt drills, the prepositions after the dative", J(order4));
   // what waits for what
   fresh(); C.CX.sections.filter(s => s.stage === 0 && !s.verb).forEach(s => { C.S.course.sec[s.id] = { st: 3 }; }); VERBS0.forEach(v => { C.S.verb.sh[v] = 100; });
   const ready = id => C.cxLessonReady(C.cxSection(id));
@@ -760,8 +760,8 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
     if (s.verb) s.verb.forEach(v => { C.S.verb.sh[v] = 100; }); else C.S.course.sec[s.id] = { st: 3, at: "2026-10-01" };
     if (s.id === "s1.zu") break;
   }
-  ok(J(order) === J(["s1.front", "s1.conj1", "s1.neg2", "s1.resp", "s1.pf", "s1.sep", "s1.accprep", "s1.pt21", "s1.dat", "s1.datpron", "s1.datverb", "s1.accdat", "s1.wer",
-    "s1.datprep", "s3.greet", "s1.twoway", "s1.wowohin", "s3.way", "s2.pt2", "s1.conj2", "s1.modal", "s1.poss", "s1.wissen", "s1.refl", "s1.verbprep", "s3.bus", "s1.fu", "s1.comp", "s1.adj", "s3.shop", "s1.zu"]),
+  ok(J(order) === J(["s1.front", "s1.conj1", "s1.neg2", "s1.resp", "s1.conj2", "s1.pf", "s1.sep", "s1.accprep", "s1.pt21", "s1.dat", "s1.datpron", "s1.datverb", "s1.accdat", "s1.wer",
+    "s1.datprep", "s3.greet", "s1.twoway", "s1.wowohin", "s3.way", "s2.pt2", "s1.modal", "s1.poss", "s1.wissen", "s1.refl", "s1.verbprep", "s3.bus", "s1.fu", "s1.comp", "s1.adj", "s3.shop", "s1.zu"]),
     "Stage 0 done: the possessives after the modals, verb + preposition after the reflexives (built in Session 6), then the future, comparison, adjective endings, zu + infinitive — and the conversation units (Session 8) each right after the lesson it needs", J(order));
   // the checkpoint waits for the whole stage — it never comes before its last lesson
   ok(!order.includes("s1.recap"), "the checkpoint comes after every Stage 1 lesson, verb + preposition too");

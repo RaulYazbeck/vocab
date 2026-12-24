@@ -1643,3 +1643,32 @@
 + | f2.35 | On a mangé une bonne soupe. (quelque chose) | On a mangé quelque chose de délicieux. | Nous avons mangé quelque chose de bon.
 + | f2.35 | Une dame a téléphoné. (quelqu'un) | Quelqu'un a appelé.
 + | f2.35 | Il y a une belle maison à vendre. (rien) | Il n'y a rien de joli à vendre.
++ | fx.prn.5 | Es para ti. | C'est pour toi | C'est pour toi !
++ | fx.prn.5 | ¿Vienes conmigo? | Tu viens avec moi ? | Est-ce que tu viens avec moi ?
++ | fx.prn.5 | Salimos sin ella. | On sort sans elle | Nous sortons sans elle.
+- | fx.prn.5 | Trabajo con él. | Je travaille avec il. | Je travaille avec le.
++ | fx.pc.10 | Perdí mi teléfono. | J'ai perdu mon portable
++ | fx.pc.10 | Nos tomamos un café. | On a bu un café. | Nous avons pris un café.
+- | fx.pc.10 | Nací en Puebla. | J'ai né à Puebla. | Je suis naître à Puebla.
+- | fx.pc.10 | Ella abrió la ventana. | Elle a ouvri la fenêtre.
++ | fx.im.4 | Teníamos un carro rojo. | On avait une voiture rouge
+- | fx.im.4 | Teníamos un carro rojo. | On a eu une voiture rouge.
++ | fx.cnx.6 | A pesar del frío, salimos. (hoy) | Malgré le froid on sort | On sort malgré le froid.
++ | fx.cnx.6 | Hay tanto ruido que no te oigo. | Il y a tellement de bruit que je t'entends pas.
+- | fx.cnx.6 | A pesar del frío, salimos. (hoy) | Malgré du froid, on sort. | Malgré que le froid, on sort.
+- | fx.cnx.6 | Hay tanto ruido que no te oigo. | Il y a si bruit que je ne t'entends pas.
++ | fx.ngn.3 | O me ayudas o me voy. | Soit tu m'aides soit je m'en vais
++ | fx.ngn.3 | O está enfermo o está cansado. | Il est soit malade soit fatigué.
+- | fx.ngn.3 | O me ayudas o me voy. | Ni tu m'aides, ni je pars.
++ | fx.cjs.5 | Toma un paraguas por si llueve. | Prends ton parapluie au cas où il pleuvrait
+- | fx.cjs.5 | Toma un paraguas por si llueve. | Prends un parapluie au cas où il pleuve. | Prends un parapluie par si il pleut.
++ | fx.pv.7 | El vuelo fue cancelado. | Le vol a été annulé
+- | fx.pv.7 | La carta será enviada mañana. | La lettre sera envoyé demain.
+- | fx.pv.7 | Las calles estaban cubiertas de nieve. | Les rues étaient couvertes par neige.
++ | fx.sj.5 | Me alegra que estés aquí. | Je suis contente que tu sois là
+- | fx.sj.5 | Me alegra que estés aquí. | Je suis content que tu es là.
+- | fx.sj.5 | Quiero salir. (yo mismo) | Je veux que je sorte.
++ | fx.pq.5 | Nunca habíamos comido eso. | On avait jamais mangé ça.
+- | fx.pq.5 | Había olvidado mi pasaporte. | J'ai oublié mon passeport.
++ | fx.cp.4 | Debí haber llamado. | J'aurais dû appeler
+- | fx.cp.4 | Si hubiera sabido, me habría quedado. (yo) | Si j'aurais su, je serais resté.
