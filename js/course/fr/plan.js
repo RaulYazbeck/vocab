@@ -88,6 +88,8 @@ cxDefine({
     { id: "s1.recap", ses: 7, stage: 1, level: "A2", prio: "M", kind: "recap", title: "Prueba: construir oraciones" },
     // 💬 placed right after the grammar it needs
     { id: "s3.health", ses: 10, stage: 3, level: "A2", prio: "S", after: ["s1.recap"], kind: "scenario", title: "Médico y farmacia", book: [["t19", "En el médico y la farmacia"]] },
+    // 💬 added 24 Dec 2026 with the German ones (work, housing, offices): prio S, so they give way when behind
+    { id: "s3.home", ses: 10, stage: 3, level: "A2", prio: "S", after: ["s1.recap"], kind: "scenario", title: "Rentar y vivir en un departamento", book: [["t19", "Rentar y vivir en un departamento"]] },
 
     // ── Stage 2 — B1 · Oraciones largas ──
     { id: "s2.rel", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.cod"], title: "Relativos: qui, que, où · celui, le mien", book: [["t14", "Qui, que, où"], ["t3", "Celui, celle · le mien, la tienne"]] },
@@ -99,11 +101,14 @@ cxDefine({
     { id: "s2.conj", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s2.sjuse"], title: "bien que, pour que, avant que · après que", book: [["t11", "Conjunciones con subjuntivo o indicativo"]] },
     { id: "s2.quand", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.fu"], kind: "contrast", title: "Contraste: quand + futur · si o quand", book: [["t11", "Quand + futur · si o quand"]] },
     { id: "s2.indq", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s1.quel"], title: "Preguntas indirectas: si, ce que, où", book: [["t4", "Preguntas indirectas"]] },
+    // 💬 placed right after the grammar it needs
+    { id: "s3.office", ses: 10, stage: 3, level: "B1", prio: "S", after: ["s2.indq", "s1.co"], kind: "scenario", title: "Trámites en la ventanilla", book: [["t19", "Trámites: el guichet, los documentos"]] },
     { id: "s2.pq", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.im"], kind: "verb", title: "Plus-que-parfait", verb: ["pq1", "pq2"], book: [["t9", "Plus-que-parfait"]] },
     { id: "s2.disc", ses: 8, stage: 2, level: "B1", prio: "M", after: ["s2.indq", "s1.co", "s2.pq"], title: "Discurso indirecto y concordancia de tiempos", book: [["t17", "Discurso indirecto"]] },
     { id: "s2.cond", ses: 9, stage: 2, level: "B1", prio: "M", after: ["s1.co", "s2.pq"], title: "Si: si + présent · si + imparfait", book: [["t16", "Si + présent / imparfait"], ["t16", "Comme si"]] },
     // 💬 placed right after the grammar it needs
     { id: "s3.travel", ses: 10, stage: 3, level: "B1", prio: "M", after: ["s2.cond"], kind: "scenario", title: "Viaje y hotel: reservar, reclamar", book: [["t19", "Reservar y reclamar"]] },
+    { id: "s3.work", ses: 10, stage: 3, level: "B1", prio: "S", after: ["s2.cond"], kind: "scenario", title: "El trabajo: entrevista y oficina", book: [["t19", "El trabajo: la entrevista y la oficina"]] },
     { id: "s2.cp", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s2.pq"], kind: "verb", title: "Conditionnel passé", verb: ["cp1", "cp2"], book: [["t16", "Conditionnel passé y si + plus-que-parfait"]] },
     { id: "s2.ge", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.im"], kind: "verb", title: "Gérondif y participe présent", verb: ["ge1", "ge2"], book: [["t9", "Gérondif"]] },
     { id: "s2.pv", ses: 9, stage: 2, level: "B1", prio: "S", after: ["s1.pc"], kind: "verb", title: "Voz pasiva", verb: ["pv1", "pv2", "pv3"], book: [["t18", "Voz pasiva: être + participio"]] },

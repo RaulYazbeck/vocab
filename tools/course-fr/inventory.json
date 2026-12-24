@@ -2578,7 +2578,10 @@
    "Pedir en el café y el restaurante",
    "En el médico y la farmacia",
    "Reservar y reclamar",
-   "Dar y defender una opinión"
+   "Dar y defender una opinión",
+   "Rentar y vivir en un departamento",
+   "El trabajo: la entrevista y la oficina",
+   "Trámites: el guichet, los documentos"
   ],
   "exercises": [
    {
@@ -2818,6 +2821,96 @@
    {
     "id": "19.40",
     "section": "Dar y defender una opinión",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.41",
+    "section": "Rentar y vivir en un departamento",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.42",
+    "section": "Rentar y vivir en un departamento",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.43",
+    "section": "Rentar y vivir en un departamento",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.44",
+    "section": "Rentar y vivir en un departamento",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.45",
+    "section": "Rentar y vivir en un departamento",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.46",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.47",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.48",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.49",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.50",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.51",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.52",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.53",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.54",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.55",
+    "section": "Trámites: el guichet, los documentos",
     "type": "write-own",
     "items": 6
    }

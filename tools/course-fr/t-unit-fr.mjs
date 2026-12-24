@@ -1023,7 +1023,7 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   // only in the 💬 units: a grammar lesson asks for its own sentence
   const it = { q: "x", a: ["Je cherche la gare."], r: [] }, sc = C.CX.sections.find(s => s.kind === "scenario"), gr = C.CX.sections.find(s => s.kind !== "scenario" && s.built);
   ok(C.cxCheck(it, "Bonjour, je cherche la gare.", sc).ok && !C.cxCheck(it, "Bonjour, je cherche la gare.", gr).ok, "polite words are free in the conversation units, not in a grammar lesson");
-  // every right answer of the seven units stays right with Bonjour before and merci after
+  // every right answer of the ten units stays right with Bonjour before and merci after
   {
     let n = 0; const bad = [];
     for (const s of C.CX.sections.filter(s => s.kind === "scenario")) for (const id of s.sets) for (const x of C.CX.sets[id].items) {
@@ -1036,7 +1036,7 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   }
   // where they stand: after their lessons, outside the checkpoints
   const us = C.CX.sections.filter(s => s.kind === "scenario");
-  ok(us.length === 7 && us.every(s => (s.after || []).every(id => C.CX.byId[id] && C.CX.byId[id].built)), "each unit waits only for lessons that exist");
+  ok(us.length === 10 && us.every(s => (s.after || []).every(id => C.CX.byId[id] && C.CX.byId[id].built)), "each unit waits only for lessons that exist");
   // the app's own words are in Spanish
   ok(/conversación/i.test(C.cxT ? C.cxT("the conversation") : "conversación"), "«la conversación» in Spanish");
 }
@@ -1190,7 +1190,7 @@ ok(/au/.test(C.CXF.contract(["mal", "a", "le", "dos"], ["mal", "au", "dos"])) &&
   const planner0 = C.cxPlanner, pin = st => { C.cxPlanner = (...a) => ({ ...planner0(...a), status: st }); };
   pin("green");
   let R = C.cxReadiness();
-  ok(R.days === 265 && R.lessons.done === 7 && R.words.known === 800 && R.talk.total === 7, "readiness: the days to go, the lessons, the words, the conversation units", J({ d: R.days, l: R.lessons }));
+  ok(R.days === 265 && R.lessons.done === 7 && R.words.known === 800 && R.talk.total === 10, "readiness: the days to go, the lessons, the words, the conversation units", J({ d: R.days, l: R.lessons }));
   ok(R.level === "green", `on pace, no mock yet: green (${R.level}: ${R.title})`);
   C.S.course.mock = { open: { "2026-11-b": "2026-11-23" }, hist: { "2026-11-b": { d: "2026-11-24", r: 13, n: 20, st: { 0: [9, 10], 1: [4, 10] } } } };
   R = C.cxReadiness();

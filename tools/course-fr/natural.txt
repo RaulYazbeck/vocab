@@ -1672,3 +1672,17 @@
 - | fx.pq.5 | Había olvidado mi pasaporte. | J'ai oublié mon passeport.
 + | fx.cp.4 | Debí haber llamado. | J'aurais dû appeler
 - | fx.cp.4 | Si hubiera sabido, me habría quedado. (yo) | Si j'aurais su, je serais resté.
+# 24 Dec 2026 · a flat, work, offices
++ | f19.44 | La regadera ya no sirve. | La douche marche plus. | la douche ne marche plus
++ | f19.44 | ¿Cuándo firmamos el contrato? (de renta) | On signe quand le bail ?
++ | f19.49 | ¿Me podría ayudar, por favor? | Vous pouvez m'aider, s'il vous plaît ?
++ | f19.49 | Me gustaría aprender algo nuevo. | J'aimerais bien apprendre quelque chose de nouveau.
++ | f19.47 | Tu viens au bureau vendredi ? (no, pediste el día) | Non, je suis en congé
++ | f19.52 | Pourquoi est-ce que vous revenez ? (faltaba una foto) | Parce qu'il manquait une photo
++ | f19.54 | Perdón, no entendí. | Pardon, j'ai pas compris. | Je n'ai pas compris, pardon.
++ | f19.54 | ¿Sabe si está abierto mañana? | Est-ce que vous savez si c'est ouvert demain ?
+- | f19.54 | Mi licencia está vencida. | Mon permis est perdu.
+- | f19.54 | ¿Falta algo? | Il faut quelque chose ?
+- | f19.49 | Tengo una entrevista mañana. (de trabajo) | J'ai un entretien aujourd'hui.
+- | f19.44 | La regadera ya no sirve. | La douche marche encore.
+- | f19.44 | Quisiera rentar un departamento amueblado. | Je voudrais acheter un appartement meublé.

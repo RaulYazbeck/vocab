@@ -236,12 +236,14 @@ Object.values(CX.sets).forEach(set => {
 // verb sheets, a checkpoint 1) is a day of that runway. A session may
 // build a lesson with more sheets than its estimate only by taking them
 // from another lesson's: the total stays within the budget.
-const CXF_SHEET_BUDGET = 140;
+// (24 Dec 2026: 140 → 146 for the three conversation units I asked for — a flat, work, offices.
+// They are Should: behind schedule they give way. The break at the start may be 0.75.)
+const CXF_SHEET_BUDGET = 146;
 {
   const paced = CX.sections.filter(s => s.prio !== "C"), sheets = paced.reduce((a, s) => a + C.cxLessonSize(s), 0);
   ok(sheets <= CXF_SHEET_BUDGET, `the paced sheets (${sheets}) stay within the budget of ${CXF_SHEET_BUDGET} (PLAN-FR.md §5): take the extra from another lesson's estimate`);
   const G = (204 - sheets) / paced.length;
-  ok(G >= 0.85, `a break of ${G.toFixed(2)} study days after each lesson at the start (at least 0.85)`);
+  ok(G >= 0.75, `a break of ${G.toFixed(2)} study days after each lesson at the start (at least 0.75)`);
 }
 
 // ── sections ──
@@ -748,6 +750,36 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f19.39", "No estoy de acuerdo con el autor, porque olvida a los niños.", "Je ne suis pas d'accord avec l'auteur, parce qu'il oublie aux enfants.", "opin.agree", "directo"],
     ["f19.39", "Este documento habla de la publicidad.", "Ce document s'agit de la publicité.", "opin.doc", "solo va con *il*"],
     ["f19.39", "Este documento habla de la publicidad.", "Ce document parle sur la publicité.", "opin.doc", "de"],
+    // 24 Dec 2026 · a flat, work, offices
+    ["f19.44", "Quisiera rentar un departamento amueblado.", "Je voudrais renter un appartement meublé.", "home.ad", "louer"],
+    ["fx.home.2", "Le ___ est trop cher pour nous. (la renta)", "rente", "home.ad", "loyer"],
+    ["fx.home.2", "Pour la ___, c'est un mois de loyer. (el depósito)", "dépôt", "home.sign", "caution"],
+    ["f19.44", "La recámara da al patio.", "La chambre donne au patio.", "home.say", "sur"],
+    ["f19.44", "La regadera ya no sirve.", "La douche ne sert plus.", "home.fix", "marche"],
+    ["f19.44", "La regadera ya no sirve.", "La douche ne marche pas.", "home.fix", "plus"],
+    ["f19.44", "Es más caro que el otro. (el departamento)", "Il est plus cher comme l'autre.", "home.say", "que"],
+    ["f19.44", "Disculpe la molestia, soy la vecina.", "Excusez-moi de vous molester, je suis la voisine.", "home.neigh", "déranger"],
+    ["fx.home.2", "La cuisine est ___ petite pour une famille. (demasiado)", "très", "home.say", "trop"],
+    ["f19.43", "C'est interdit de jouer dans la cour.", "C'est interdit jouer dans la cour.", "home.neigh", "de"],
+    ["fx.home.3", "«Vous avez dansé toute la nuit !» — ___ — «Ce n'est pas grave.» (disculpe el ruido)", "Je suis désolé par le bruit.", "home.neigh", "pour"],
+    ["f19.49", "Tengo una entrevista mañana. (de trabajo)", "J'ai une interview demain.", "work.job", "entretien"],
+    ["f19.49", "Soy contador en una empresa chica.", "Je suis un comptable dans une petite entreprise.", "work.job", "artículo"],
+    ["f19.49", "Trabajé tres años de mesera.", "J'ai travaillé trois ans de serveuse.", "work.exp", "comme"],
+    ["f19.49", "Voy a llegar un cuarto de hora tarde.", "J'aurai un quart d'heure de tard.", "work.off", "retard"],
+    ["fx.work.4", "Désolée, je suis en retard.", "Désolée, je suis tarde.", "work.off", "retard"],
+    ["f19.49", "Lo necesito para el martes.", "J'en ai besoin par mardi.", "work.ask", "pour"],
+    ["f19.49", "¿Es un trabajo de tiempo completo?", "C'est un travail à complet temps ?", "work.terms", "plein"],
+    ["f19.48", "J'ai travaillé un an comme vendeur.", "J'ai travaillé pour un an comme vendeur.", "work.exp", "sin preposición"],
+    ["fx.work.2", "Je m'occupe ___ enfants l'après-midi. (de + les)", "les", "work.job", "occuper de"],
+    ["fx.work.2", "Le ___ est de mille neuf cents euros. (sueldo)", "sueldo", "work.terms", "salaire"],
+    ["f19.54", "¿Falta algo?", "Il faut quelque chose ?", "off.form", "manque"],
+    ["f19.53", "Il manque deux documents.", "Ils manquent deux documents.", "off.form", "singular"],
+    ["f19.54", "Mi licencia está vencida.", "Mon permis est vencu.", "off.when", "périmé"],
+    ["f19.54", "¿Sabe si está abierto mañana?", "Vous savez que c'est ouvert demain ?", "off.polite", "si"],
+    ["fx.off.2", "Bonjour, je viens ___ un permis de conduire. (por)", "par", "off.want", "pour"],
+    ["fx.off.4", "Vous pourriez me dire où je dois payer ?", "Vous pourriez me dire où est-ce que je dois payer ?", "off.polite", "est-ce que"],
+    ["f19.53", "Ce mot veut dire quoi ?", "Ce mot veut parle quoi ?", "off.again", "dire"],
+    ["fx.off.2", "Je dois ___ ce formulaire en noir ? (llenar)", "compléter", "off.form", "remplir"],
     // Session 11 · the bonus lessons
     ["f9.57", "Elle ___ seule. (vint)", "a venu", "psi.what", "être"],
     ["f9.57", "Il ___ une maison dans la forêt. (vit)", "a vécu", "psi.irr", "vivió"],
@@ -888,7 +920,7 @@ Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.
 // ── the 💬 units (Session 10): a conversation on every sheet, the same shape as the German ones ──
 {
   const units = CX.sections.filter(s => s.kind === "scenario");
-  ok(units.length === 7 && units.every(s => s.built), `the seven conversation units are built (${units.filter(s => s.built).length})`);
+  ok(units.length === 10 && units.every(s => s.built), `the ten conversation units are built (${units.filter(s => s.built).length})`);
   const say = x => String(x || "").replace(/\*+|\{\{|\}\}|\(\(|\)\)|\[\[|\]\]|~~/g, "").replace(/\s+/g, " ").trim();
   units.forEach(s => {
     ok(s.stage === 3 && s.sheets.length >= 1, `${s.id}: its own part (💬), with sheets`);

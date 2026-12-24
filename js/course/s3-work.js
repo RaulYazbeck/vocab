@@ -194,5 +194,5 @@ cxPack({
 });
 
 cxJournal([
-  { id: "w.application", th: "work", lv: "B1", de: "Meine Bewerbung", t: "Write a short application: which job you're applying for, what you do now, what experience you have, why you would be right for it, and when you could start.", help: ["Ich bewerbe mich als …", "Zurzeit arbeite ich …", "Ich habe Erfahrung mit …", "Ich könnte ab … anfangen."], sec: "s3.work" },
+  { id: "w.mycareer", th: "work", lv: "B1", de: "Mein Berufsweg", t: "Write to a company you'd like to work for: what you do now, what you did before and what you learned there, what you'd like to do next, and when you could start.", help: ["Ich interessiere mich für …", "Zurzeit arbeite ich …", "Ich habe Erfahrung mit …", "Ich könnte ab … anfangen."], sec: "s3.work" },
 ]);

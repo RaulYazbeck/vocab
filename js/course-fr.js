@@ -413,7 +413,9 @@ function cxfWrongOrder(typed) {
   const last = String(typed || "").trim().split(/[.!?…]\s+(?=\p{L})/u).pop(), L = cxfSplit(last).w.map(x => x.toLowerCase().replace(/,$/, ""));
   if (L.length < 2 || CXF_WH.test(L[0]) || /^(quel|quelle|quels|quelles|qu')$/.test(L[0])) return false;
   const c = L[0] === "est-ce" && /^(que|qu')$/.test(L[1]) ? L.slice(2) : cxfUninvert(L[0]) && L[0] !== "est-ce" ? L.slice(1) : null;
-  return !!c && cxfInSitu(["", ...c]) && !(cxfUninvert(L[0]) && CXF_KNOW.test(cxfUninvert(L[0])[1])) && !(/^(pouvez|pourriez|peux|pourrais)-/.test(L[0]) && L.some(x => CXF_KNOW.test(x)));
+  return !!c && cxfInSitu(["", ...c]) && !(cxfUninvert(L[0]) && CXF_KNOW.test(cxfUninvert(L[0])[1])) && !(/^(pouvez|pourriez|peux|pourrais)-/.test(L[0]) && L.some(x => CXF_KNOW.test(x)))
+    // («… me dir combien…»: a slip in *dire* doesn't make it a direct question)
+    && !/ (?:pouvez|pourriez|peux|pourrais|pouvez-vous|pourriez-vous|peux-tu|pourrais-tu) (?:me|nous) /.test(` ${L.join(" ")} `);
 }
 function cxfQuestionForms(ans0) {
   // Several sentences: only the last one is the question that turns

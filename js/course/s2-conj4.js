@@ -64,9 +64,9 @@ cxPack({
           ],
           table: { head: ["", "example"], rows: [
             ["je … desto", "**Je** später, **desto** besser."],
-            ["so … dass", "Er ist **so** müde, **dass** er schläft."],
-            ["sodass", "Er war krank, **sodass** er zu Hause blieb."],
-            ["indem", "Man spart Geld, **indem** man selbst kocht."],
+            ["so … dass", "Ich bin **so** müde, **dass** ich gehe."],
+            ["sodass", "Es regnet, **sodass** ich hier bleibe."],
+            ["indem", "Man lernt, **indem** man übt."],
           ] },
           ex: [
             ["**Je** mehr ich lese, **desto** mehr Wörter **verstehe** ich.", "The more I read, the more words I understand."],
