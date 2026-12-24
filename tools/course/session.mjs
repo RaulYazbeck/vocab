@@ -12,7 +12,7 @@ import { loadCourse, ROOT, LANG } from "./load.mjs";
 
 // The last build session finished (bump it at the end of each session):
 // every lesson of a session up to here has all its book exercises covered.
-export const DONE = 9;
+export const DONE = 10;
 // The French course (PLAN-FR.md §8): the last session finished. Every lesson
 // of a session up to here has all its inventory exercises with a status.
 export const DONE_FR = 12;

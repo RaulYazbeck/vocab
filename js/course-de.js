@@ -1110,13 +1110,13 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
       }
       // (whole: not when the word is there, misspelt — «mic» for mich is a slip, not a missing word)
       else if (A.some(x => re.test(x)) && !T.some(x => re.test(x)) && at(d, A.findIndex(x => re.test(x))) && !(CX_FR && !d.lone && CXF.replaced(T, A, re)) && cxMinus(A, T).filter(x => !re.test(x)).length <= 1
-        && !(d.whole && cxMinus(A, T).filter(x => re.test(x)).some(x => cxMinus(T, A).some(y => cxLev(x, y) <= (x.length <= 4 ? 1 : 2) && y.length >= 2 && y[0] === x[0])))) o = {};
+        && !(d.whole && cxMinus(A, T).filter(x => re.test(x)).some(x => cxMinus(T, A).some(y => cxLev(x, y) <= (x.length <= 4 ? 1 : 2) && y.length >= 2 && y[0] === x[0])))) o = { right: spell(A.find(x => re.test(x))) };
     } else if (d.t === "extra") {
       const re = cxRx(d.tok);
       // (count: exactly that word too many — «Wessen die Jacke ist das?» — even when
       // the answer has another word of its kind)
       if (d.count) { const more = cxMinus(T, A); if (more.length === 1 && re.test(more[0]) && !cxMinus(A, T).length) o = { typed: more[0] }; }
-      else if (T.some(x => re.test(x)) && !A.some(x => re.test(x)) && cxMinus(T, A).filter(x => !re.test(x)).length <= 1) o = {};
+      else if (T.some(x => re.test(x)) && !A.some(x => re.test(x)) && cxMinus(T, A).filter(x => !re.test(x)).length <= 1) o = { typed: T.find(x => re.test(x)) };
     } else if (d.t === "grow") {
       // grow { add }: the right word is the one you wrote plus an ending
       // (des Auto → des Autos · des Mann → des Mannes) — add: a regex of endings;

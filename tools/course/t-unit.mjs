@@ -59,7 +59,7 @@ C.applyWrong = ws => { ws.wrong++; ws.lrn = 1; ws.dueAt = Date.now(); return { e
 
 fresh();
 let P = C.cxPlanner();
-ok(P.left > 120 && P.left < 160, `sheets ahead: ${P.left} (the complete course: built lessons' real sheets, the others' estimates, the verb lessons')`);
+ok(P.left > 140 && P.left < 180, `sheets ahead: ${P.left} (the complete course: built lessons' real sheets, the others' estimates, the verb lessons')`);
 ok(P.cl >= 60 && P.cl < P.left, `the course's own: ${P.cl} (the verb track paces the rest)`);
 ok(P.target === "2027-07-06" && P.status === "green", `15 Aug 2027 → all sheets passed by ${P.target}: ${P.status}`);
 C.S.path.deadline = "2027-01-15"; P = C.cxPlanner();
@@ -344,8 +344,11 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   C3.tBuild("s0.plural", C3.cxSection("s0.plural").n + 2);
   ok(C3.cxClock().S === S1 + 2, `a lesson built with 2 sheets more than its estimate: 2 more sheets ahead (${S1} → ${C3.cxClock().S})`);
   // a 3-sheet course lesson: its sheets on days in a row, each with its drill
-  const d0 = C3.addDays(end1, b1 + 1);
-  for (let i = 1; i <= b1 + 1; i++) open(C3.addDays(end1, i));
+  // (G moves a little as days pass and lessons are built: open the app until its day has come)
+  let d0 = C3.addDays(end1, 1);
+  open(d0);
+  for (let i = 0; i < 4 && C3.cxNextLessonDay() !== d0; i++) open(d0 = C3.addDays(d0, 1));
+  ok(C3.cxNextLessonDay() === d0 && Math.abs(C3.daysBetween(end1, d0) - (b1 + 1)) <= 1, `its day comes after the break, ± 1 (${d0})`);
   const kinds = () => C3.cxTodayParts().filter(p => p.sec === "s0.gender").map(p => p.part + ":" + (p.sheet || "")).join(" ");
   ok(kinds() === "sheet:cx.t.s0gender0 drill:", `its day: sheet 1 and its drill (${kinds()})`);
   C3.cxSheetResult("cx.t.s0gender0", 1, true, "path");
@@ -761,13 +764,15 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
     if (s.id === "s1.zu") break;
   }
   ok(J(order) === J(["s1.front", "s1.conj1", "s1.neg2", "s1.resp", "s1.conj2", "s1.pf", "s1.sep", "s1.accprep", "s1.pt21", "s1.dat", "s1.datpron", "s1.datverb", "s1.accdat", "s1.wer",
-    "s1.datprep", "s3.greet", "s1.twoway", "s1.wowohin", "s3.way", "s2.pt2", "s1.modal", "s1.poss", "s1.wissen", "s1.refl", "s1.verbprep", "s3.bus", "s1.fu", "s1.comp", "s1.adj", "s3.shop", "s1.zu"]),
-    "Stage 0 done: the possessives after the modals, verb + preposition after the reflexives (built in Session 6), then the future, comparison, adjective endings, zu + infinitive — and the conversation units (Session 8) each right after the lesson it needs", J(order));
+    "s1.datprep", "s3.greet", "s1.twoway", "s1.wowohin", "s3.way", "s1.times", "s2.pt2", "s1.modal", "s1.poss", "s3.food", "s1.wissen", "s1.refl", "s3.health", "s1.verbprep", "s3.bus", "s1.fu", "s1.comp", "s1.adj", "s3.shop", "s1.zu"]),
+    "Stage 0 done: the possessives after the modals, verb + preposition after the reflexives (built in Session 6), then the future, comparison, adjective endings, zu + infinitive — and the conversation units (Sessions 8 and 10) each right after the lesson it needs", J(order));
   // the checkpoint waits for the whole stage — it never comes before its last lesson
   ok(!order.includes("s1.recap"), "the checkpoint comes after every Stage 1 lesson, verb + preposition too");
   delete C.S.course.sec["s1.verbprep"];
   ok(!C.cxLessonReady(C.cxSection("s1.recap")), "…and waits while verb + preposition isn't done");
   C.S.course.sec["s1.verbprep"] = { st: 3, at: "2026-10-01" };
+  ok(C.cxClockLesson().id === "s3.home", "after zu + infinitive: the flat (Session 10), before the checkpoint");
+  C.S.course.sec["s3.home"] = { st: 3, at: "2026-10-01" };
   ok(C.cxLessonReady(C.cxSection("s1.recap")) && C.cxClockLesson().id === "s1.recap", "the whole stage done: the checkpoint is next");
   const cp = C.cxCheckpointPlan("s1.recap"), cpRules = cp.map(e => e.rule);
   ok(cp.length === 20 && new Set(cpRules).size === 20 && cp.every(e => !["write", "open"].includes(C.cxItemKind(C.cxSet(e.set), e.item))) && cp.every(e => C.CX.rules[e.rule] && C.cxSection(C.CX.rules[e.rule].sec).stage === 1),
@@ -1296,7 +1301,7 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   const planner0 = C.cxPlanner, pin = st => { C.cxPlanner = (...a) => ({ ...planner0(...a), status: st }); };
   pin("green");
   let R = C.cxReadiness();
-  ok(R.days === 265 && R.lessons.done === 7 && R.words.known === 800 && R.talk.total === 6, "readiness: the days to go, the lessons, the words, the conversation units", J({ d: R.days, l: R.lessons }));
+  ok(R.days === 265 && R.lessons.done === 7 && R.words.known === 800 && R.talk.total === 12, "readiness: the days to go, the lessons, the words, the conversation units", J({ d: R.days, l: R.lessons }));
   ok(R.level === "green", `on pace, no mock yet: green (${R.level}: ${R.title})`);
   C.S.course.mock = { open: { "2026-11-b": "2026-11-23" }, hist: { "2026-11-b": { d: "2026-11-24", r: 13, n: 20, st: { 0: [9, 10], 1: [4, 10] } } } };
   R = C.cxReadiness();

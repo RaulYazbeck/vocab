@@ -80,6 +80,9 @@ cxDefine({
     { id: "s1.wowohin", ses: 4, stage: 1, level: "A2", prio: "M", n: 1, after: ["s1.twoway"], kind: "contrast", title: "Contrast: wo? vs wohin?", book: [["c19", "Dative case"], ["c19", "Accusative case"]] },
     // 💬 Asking the way: commands, in / an / neben …, links, geradeaus — after wo? vs wohin?
     { id: "s3.way", ses: 8, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.wowohin"], kind: "scenario", title: "Asking the way", book: [["c30", "Commands"]] },
+    // Added after the nine sessions (24 Dec 2026, my wish): eight lessons the book doesn't have —
+    // ses 10, all new ids, each after what it builds on. Nothing that was here before changed.
+    { id: "s1.times", ses: 10, stage: 1, level: "A2", prio: "S", n: 1, after: ["s1.accprep", "s1.twoway"], kind: "contrast", title: "Contrast: seit, vor, für or in?" },
     // A B1 lesson taught here, among the A2 ones (Oct 2026): strong and mixed
     // Präteritum (+ Plusquamperfekt) a month after the regular Präteritum — time
     // to settle the -te forms and the Perfekt first — instead of near the end
@@ -97,8 +100,12 @@ cxDefine({
     // future with werden: it went to the future lesson in Session 4)
     { id: "s1.modal", ses: 4, stage: 1, level: "A2", prio: "M", n: 2, after: ["s0.verbs", "s0.v2q", "s1.conj2"], title: "Modals: position, and in subordinate clauses", book: [["c17", "Modals used with infinitives"], ["c17", "Modal position in a subordinate clause"], ["c17", "Omission of the infinitive"]] },
     { id: "s1.poss", ses: 5, stage: 1, level: "A2", prio: "M", n: 2, after: ["s1.datprep"], title: "Possessives; von + dative", book: [["c2", "Ein-words"], ["c20", "Possession"]] },
+    // 💬 In the restaurant: Können Sie mir … bringen?, Ich nehme den … — after the modals and the dative pronouns.
+    { id: "s3.food", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.modal", "s1.datpron"], kind: "scenario", title: "In the restaurant" },
     { id: "s1.wissen", ses: 4, stage: 1, level: "A2", prio: "M", n: 1, after: ["s0.verbs"], title: "wissen vs kennen", book: [["c18", ""], ["c18", "Conjugation of wissen"], ["c18", "Meanings of wissen and kennen"]] },
     { id: "s1.refl", ses: 4, stage: 1, level: "A2", prio: "M", n: 2, after: ["s1.datpron"], title: "Reflexive pronouns (accusative and dative)", book: [["c23", "Reflexive pronouns"]] },
+    // 💬 At the doctor's: Mir tut … weh, seit gestern, sich hinlegen — after the dative verbs and the reflexives.
+    { id: "s3.health", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.datverb", "s1.modal", "s1.refl", "s1.times"], kind: "scenario", title: "At the doctor's" },
     // Moved into Stage 1 as A2 (2 Nov 2026, after the Session 4 review): warten auf,
     // sich freuen auf, denken an are everyday spoken A2. After the two-way
     // prepositions (auf den Bus) and the reflexives (sich freuen). Still built in
@@ -118,6 +125,8 @@ cxDefine({
     // Ist das Ihrer? — comparison, the possessives and the endings are taught by then.
     { id: "s3.shop", ses: 8, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.modal", "s1.datpron", "s1.adj"], kind: "scenario", title: "Shopping and prices", book: [["c31", "Shopping"], ["c31", "Euro und Cent"], ["c31", "Einkaufen"], ["c31", "Im Kaufhaus"]] },
     { id: "s1.zu", ses: 5, stage: 1, level: "A2", prio: "M", n: 2, after: ["s1.modal", "s1.conj2"], title: "zu + infinitive; um … zu", book: [["c24", "Infinitive clauses"], ["c24", "Formation of infinitive clauses"], ["c24", "Verbs that introduce infinitive clauses"], ["c24", "Infinitive clauses as nouns"], ["c24", "Prepositions commonly used with infinitive"], ["c24", "Anstatt zu"], ["c24", "Ohne zu"], ["c24", "Um zu"]] },
+    // 💬 A flat: heller als …, einen großen Balkon, Es ist verboten, … zu — after the endings and zu + infinitive.
+    { id: "s3.home", ses: 10, stage: 3, level: "A2", prio: "M", n: 2, after: ["s1.adj", "s1.zu"], kind: "scenario", title: "Finding a flat, living in it" },
     { id: "s1.recap", ses: 5, stage: 1, level: "A2", prio: "M", kind: "recap", title: "Checkpoint: building sentences" },
     // 💬 School and study (studieren vs lernen) — once Stage 1 is done.
     { id: "s3.school", ses: 8, stage: 3, level: "B1", prio: "S", n: 2, after: ["s1.recap"], kind: "scenario", title: "School and study (studieren vs lernen)", book: [["c31", "Schulen"], ["c31", "Studieren and lernen"], ["c31", "Im Klassenzimmer"]] },
@@ -129,10 +138,17 @@ cxDefine({
     // 💬 Travel: ich hätte gern …, ich würde gern … — after Konjunktiv II.
     { id: "s3.travel", ses: 8, stage: 3, level: "B1", prio: "M", n: 2, after: ["s2.k2"], kind: "scenario", title: "Travel", book: [["c31", "Travel"]] },
     { id: "s2.cond", ses: 7, stage: 2, level: "B1", prio: "M", n: 2, after: ["s2.k2", "s1.conj2"], title: "If and wishes; als ob", book: [["c27", "Subjunctive II with wenn-clauses"], ["c27", "Wenn"], ["c26", "Conditional Sentences"], ["c26", "Conditions of Fact"], ["c26", "Present"], ["c26", "Starting with the Conclusion"], ["c26", "Omitting wenn"], ["c26", "Expressing a Wish"], ["c27", "or"], ["c27", "Als ob, als wenn"]] },
+    // 💬 At work: könnte, weil, Wäre es möglich, … zu — after Konjunktiv II.
+    { id: "s3.work", ses: 10, stage: 3, level: "B1", prio: "M", n: 2, after: ["s2.k2", "s2.conj3", "s1.zu"], kind: "scenario", title: "At work: the interview, the day" },
     { id: "s2.indq", ses: 6, stage: 2, level: "B1", prio: "M", n: 2, after: ["s1.conj2", "s0.wq"], title: "Indirect questions · dass vs ob", book: [["c29", "Interrogatives"], ["c26", "Indirect Questions"], ["c26", "sollen in Commands"]] },
+    // 💬 Offices: Könnten Sie mir sagen, wo … ist? — right after the indirect questions.
+    { id: "s3.office", ses: 10, stage: 3, level: "B1", prio: "M", n: 2, after: ["s2.indq", "s2.k2"], kind: "scenario", title: "Public offices: papers and deadlines" },
     { id: "s2.woda", ses: 6, stage: 2, level: "B1", prio: "M", n: 2, after: ["s1.verbprep"], title: "woran? — daran: wo- / da- words", book: [["c19", "Pronouns and prepositional adverbs"], ["c28", "Prepositional adverbs"]] },
     { id: "s2.rel", ses: 6, stage: 2, level: "B1", prio: "M", n: 2, after: ["s1.dat", "s1.conj2"], title: "Relative pronouns: der, den, dem", book: [["c22", "Definite article form of relative pronouns"], ["c22", "Der/die/das"], ["c22", ""], ["c22", "Relative pronouns that replace nouns in the"], ["c22", "Nominative masculine singular"]] },
     { id: "s2.relprep", ses: 6, stage: 2, level: "B1", prio: "M", n: 2, after: ["s2.rel", "s1.twoway"], title: "Relative clauses: mit dem, wo, was, wer", book: [["c22", "Was"], ["c22", "Wer and der"], ["c22", "Using welcher as a relative pronoun"], ["c22", "Welcher"], ["c22", "Two types of relative pronouns"]] },
+    { id: "s2.conj4", ses: 10, stage: 2, level: "B1", prio: "M", n: 2, after: ["s2.conj3", "s1.comp"], title: "entweder … oder, je … desto, sodass, indem" },
+    // 💬 Your opinion: Ich bin dafür, dass …, einerseits … — after the pairs and the da- words.
+    { id: "s3.opinion", ses: 10, stage: 3, level: "B1", prio: "M", n: 2, after: ["s2.conj4", "s2.indq", "s2.woda"], kind: "scenario", title: "Giving your opinion" },
     // (Session 5: chapter 24's opening part — the double infinitive, habe …
     // kaufen wollen, 24•1–24•4 — moved here from the zu-infinitive lesson)
     { id: "s2.modpf", ses: 7, stage: 2, level: "B1", prio: "S", n: 1, after: ["s1.pf", "s1.modal"], title: "Modals in the Perfekt", book: [["c17", "Modal auxiliaries and double infinitives"], ["c10", "Present perfect tense of modal auxiliaries and of"], ["c24", ""]] },

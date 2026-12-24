@@ -524,7 +524,7 @@ if (neg && neg.built) {
 // ── the build plan: every lesson has its session; nothing planned is left behind ──
 {
   const { DONE, sessionPlans } = await import("./session.mjs");
-  CX.sections.forEach(s => ok(s.ses >= 1 && s.ses <= 9, `${s.id}: a build session (ses 1–9)`));
+  CX.sections.forEach(s => ok(s.ses >= 1 && s.ses <= 10, `${s.id}: a build session (ses 1–10)`));
   // a lesson of a finished session: every exercise it draws on has its drill (or a reason)
   CX.sections.filter(s => s.ses <= DONE).forEach(s => (s.book || []).forEach(([ch, h]) => (blueprint[ch] ? blueprint[ch].exercises : []).filter(e => e.section === h).forEach(e =>
     ok(C.cxCovOf(e.id).st !== "none", `${s.id} (session ${s.ses}, done): Übung ${e.id} has its drill`))));
@@ -652,7 +652,7 @@ if (neg && neg.built) {
   const units = CX.sections.filter(s => s.kind === "scenario");
   // (what a dialogue line says on a tap: grammar-ui.js gsLineSay — the German without markup)
   const lineSay = x => String(x || "").replace(/\*+|\{\{|\}\}|\(\(|\)\)|\[\[|\]\]|~~/g, "").replace(/\s+/g, " ").trim();
-  ok(units.length === 6 && units.every(s => s.built), `the six conversation units are built (${units.filter(s => s.built).length})`);
+  ok(units.length === 12 && units.every(s => s.built), `the twelve conversation units are built (${units.filter(s => s.built).length})`);
   units.forEach(s => {
     ok(s.stage === 3 && s.sheets.length >= 1, `${s.id}: its own part (💬), with sheets`);
     s.sheets.forEach(id => {
@@ -762,6 +762,89 @@ if (neg && neg.built) {
     const s = CX.sets[set], it = s.items.find(x => x.q === key || (x.a || [])[0] === key), r = it && C.cxCheck(it, typed, C.cxSection(s.sec));
     ok(r && r.ok, `"${typed}" is right`);
   });
+}
+
+// ── the checker on typical mistakes (Session 10: the lessons the book doesn't have) ──
+{
+  const got = (set, key, typed) => { const s = CX.sets[set], it = s && s.items.find(x => x.q === key || (x.a || [])[0] === key); return it && C.cxCheck(it, typed, C.cxSection(s.sec)); };
+  [
+    ["dti.t", "Ich lerne ___ einem halben Jahr Deutsch. (I still do)", "für", "ti.seit"],
+    ["dti.t", "Das Paket ist ___ einer Stunde gekommen. (ago)", "seit", "ti.vor"],
+    ["dti.t", "Der Zug fährt ___ fünf Minuten ab. (from now)", "nach", "ti.in"],
+    ["dti.f", "Ich bin seit ___ hier. (ein Monat)", "ein Monat", "ti.seit"],
+    ["dti.f", "Vor ___ war ich noch in Mexiko. (drei Jahre)", "drei Jahre", "ti.vor"],
+    ["dp.ti", "I've been living in Zurich for three years.", "Ich wohne für drei Jahre in Zürich.", "ti.seit"],
+    ["dp.ti", "I came to Switzerland two years ago.", "Ich bin seit zwei Jahren in die Schweiz gekommen.", "ti.vor"],
+    ["dp.ti", "We're moving in a month.", "Wir ziehen nach einem Monat um.", "ti.in"],
+    ["dcp.t", "Mein Großvater hat weder ein Handy ___ einen Computer.", "oder", "cp.neither"],
+    ["dcp.t", "Zum Frühstück esse ich entweder Müesli ___ Brot.", "noch", "cp.either"],
+    ["dcp.t", "Die Reise war nicht nur schön, ___ günstig.", "aber auch", "cp.notonly"],
+    ["dcp.join", "Ich habe weder Zeit noch Lust.", "Ich habe nicht weder Zeit noch Lust.", "cp.neither"],
+    ["dcp.je", "Je mehr ich übe, desto besser spreche ich.", "Je mehr ich übe, desto besser ich spreche.", "cp.je"],
+    ["dcp.je", "Je mehr ich übe, desto besser spreche ich.", "Je mehr ich übe, je besser spreche ich.", "cp.je"],
+    ["dcp.je", "Je wärmer es ist, desto mehr trinken wir.", "Je warm es ist, desto mehr trinken wir.", "cp.je"],
+    ["dcp.so", "Der Kaffee ist so heiß, dass ich ihn nicht trinken kann.", "Der Kaffee ist so heiß, dass ich kann ihn nicht trinken.", "cp.sodass"],
+    ["dcp.in", "Wie spart ihr Strom? Wir machen das Licht aus.", "Wir sparen Strom, indem wir machen das Licht aus.", "cp.indem"],
+    ["dp.cp", "I learn German by speaking a lot.", "Ich lerne Deutsch, damit ich viel spreche.", "cp.indem"],
+    ["dfood.t", "Ich nehme ___ Kuchen. (der Kuchen)", "der", "food.order"],
+    ["dfood.t", "Können Sie ___ bitte noch ein Glas bringen? (ich)", "mich", "food.wrong"],
+    ["dfood.t", "Ich habe Tee ___, nicht Kaffee. (ordered)", "gebestellt", "food.wrong"],
+    ["dfood.t", "Für ___ das Schnitzel, bitte. (ich)", "mir", "food.order"],
+    ["dfood.c", "Ich hätte gern einen Tee mit Zitrone.", "Ich hätte gern ein Tee mit Zitrone.", "food.order"],
+    ["dp.food", "Without garlic, please.", "Kein Knoblauch, bitte.", "food.ask"],
+    ["dhlth.t", "___ tut der Kopf weh. (ich)", "Mich", "health.hurt"],
+    ["dhlth.t", "Mir ___ die Ohren weh.", "tut", "health.hurt"],
+    ["dhlth.t", "Ich habe ___ einer Woche Husten. (and still have it)", "für", "health.sym"],
+    ["dhlth.t", "Haben Sie etwas ___ Halsschmerzen?", "für", "health.med"],
+    ["dp.hlth", "I feel sick.", "Ich bin schlecht.", "health.sym"],
+    ["dp.hlth", "My feet hurt.", "Mir tut die Füße weh.", "health.hurt"],
+    ["dhome.t", "Wir möchten eine größere Wohnung ___. (rent)", "vermieten", "home.ad"],
+    ["dhome.t", "Die Wohnung ist ___ dem ersten April frei. (from)", "von", "home.view"],
+    ["dhome.t", "Das Licht im Keller ___ nicht. (work)", "arbeitet", "home.fix"],
+    ["dhome.t", "Hier ist es ruhiger ___ in der Stadt.", "wie", "home.say"],
+    ["dhome.c", "Es ist verboten, hier zu parkieren.", "Es ist verboten, hier parkieren.", "home.neigh"],
+    ["dp.home", "How much is the rent?", "Wie teuer ist die Miete?", "home.ad"],
+    ["dp.home", "The heating isn't working.", "Die Heizung arbeitet nicht.", "home.fix"],
+    ["dwork.c", "Ich arbeite als Verkäufer bei einem Möbelhaus.", "Ich arbeite als ein Verkäufer bei einem Möbelhaus.", "work.job"],
+    ["dwork.c", "Ich interessiere mich für die Stelle.", "Ich interessiere mich in die Stelle.", "work.why"],
+    ["dwork.t", "Ich interessiere ___ für die Stelle.", "mir", "work.why"],
+    ["dp.work", "I need it by Friday.", "Ich brauche es bei Freitag.", "work.ask"],
+    ["dp.work", "I worked at a bank for three years.", "Ich habe für drei Jahre bei einer Bank gearbeitet.", "work.exp"],
+    ["dwork.c", "Wäre es möglich, am Freitag früher zu gehen?", "Wäre es möglich, am Freitag früher gehen?", "work.off"],
+    ["dwork.c", "Ich kann nicht kommen, weil ich krank bin.", "Ich kann nicht kommen, weil ich bin krank.", "work.off"],
+    ["doff.t", "Ich möchte ___ bei der Gemeinde anmelden.", "mir", "off.want"],
+    ["dp.off", "I'd like to register.", "Ich möchte anmelden.", "off.want"],
+    ["doff.t", "Bitte füllen Sie das Formular ___.", "ein", "off.docs"],
+    ["doff.i", "Könnten Sie mir sagen, wo der Eingang ist?", "Könnten Sie mir sagen, wo ist der Eingang?", "off.polite"],
+    ["dp.off", "Do you know whether I need an appointment? (Sie)", "Wissen Sie, wenn ich einen Termin brauche?", "off.polite"],
+    ["doff.t", "Wir antworten innerhalb ___ drei Tagen.", "in", "off.when"],
+    ["dop.v", "Meiner Meinung nach ist das Wasser zu teuer.", "Meiner Meinung nach das Wasser ist zu teuer.", "op.think"],
+    ["dop.v", "Ich finde, dass die Stadt mehr Bäume braucht.", "Ich finde, dass die Stadt braucht mehr Bäume.", "op.think"],
+    ["dp.op", "You're right. (du)", "Du bist recht.", "op.agree"],
+    ["dp.op", "I agree with that.", "Damit habe ich einverstanden.", "op.agree"],
+    ["dp.op", "In my opinion, that's wrong.", "Meine Meinung nach ist das falsch.", "op.think"],
+    ["dop.t", "Ich bin ___, dass man hier nicht mehr raucht. (in favour)", "für", "op.for"],
+    ["dop.c", "Einerseits ist es schön, andererseits ist es weit.", "Einerseits es ist schön, andererseits es ist weit.", "op.weigh"],
+    ["dp.op", "What do you think about it? (du)", "Was meinst du darüber?", "op.ask"],
+  ].forEach(([set, key, typed, rule]) => { const r = got(set, key, typed); ok(r && !r.ok && r.rule === rule && !/\{\w+\}/.test(r.msg || ""), `diagnosis: "${typed}" → ${rule} (got ${r ? r.rule + ": " + r.msg : "no such item in " + set})`); });
+  // right German in other words is still right
+  [
+    ["dp.ti", "I waited for two hours.", "Ich habe zwei Stunden gewartet."],
+    ["dp.cp", "I have neither a car nor a bike.", "Ich habe weder ein Auto noch ein Fahrrad."],
+    ["dp.cp", "I was so tired that I went home.", "Ich war so müde, dass ich nach Hause ging."],
+    ["dp.food", "I'd like a coffee, please.", "Einen Kaffee, bitte."],
+    ["dp.food", "I'd like a coffee, please.", "Ich hätte gerne einen Kaffee"],
+    ["dp.hlth", "My back hurts.", "Ich habe Rückenschmerzen."],
+    ["dp.home", "Could you be a bit quieter, please? (Sie)", "Könnten Sie bitte ein bisschen leiser sein?"],
+    ["dp.work", "I'd like to take Monday off.", "Ich würde gerne am Montag frei nehmen."],
+    ["dp.work", "I'd like to take Monday off.", "Ich möchte am Montag freinehmen."],
+    ["dp.work", "What is the salary?", "Wie hoch ist das Gehalt?"],
+    ["dp.off", "Which documents do you need? (Sie)", "Welche Dokumente brauchen Sie?"],
+    ["dp.op", "What do you think about it? (du)", "Was hältst du davon?"],
+    ["dp.op", "I think that the film is too long.", "Ich finde den Film zu lang."],
+    ["dhlth.a", "«Was fehlt Ihnen?» (your back hurts)", "Ich habe Rückenschmerzen."],
+    ["dop.a", "«Wir teilen die Rechnung, ja?» (you agree)", "Ja, einverstanden!"],
+  ].forEach(([set, key, typed]) => { const r = got(set, key, typed); ok(r && r.ok, `"${typed}" is right (${set})`); });
 }
 
 // ── the checker on typical mistakes (Session 9: the post-B1 bonus) ──
