@@ -10,7 +10,9 @@ cxPack({
     "s1.pc": {
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
-        { t: "swap", from: "^(ai|as|a|avons|avez|ont)$", to: "^(suis|es|est|sommes|etes|sont)$", rule: "", msg: "Este verbo va con **être**: **{right}**, no {typed}. (Movimiento, cambio de estado y todos los pronominales.)", hard: true },
+        { t: "swap", from: "^ete$", to: "^allee?s?$", rule: "", msg: "*J'ai été au cinéma* se oye mucho; aquí practicas **aller**: je suis **{right}**.", hard: true },
+        { t: "swap", from: "^regarde$", to: "^vu$", rule: "", msg: "*Regarder* también sirve para la tele; una película la *ves* con **voir**: **vu**.", hard: true },
+        { t: "swap", from: "^(ai|as|a|avons|avez|ont)$", to: "^(suis|es|est|sommes|etes|sont)$", rule: "", msg: "Este verbo va con **être**: **{right}**, no {typed}. (Van con él algunos verbos de movimiento, los de cambio de estado y todos los pronominales.)", hard: true },
         { t: "swap", from: "^(suis|es|est|sommes|etes|sont)$", to: "^(ai|as|a|avons|avez|ont)$", rule: "gs:pc3.r3", msg: "Este verbo va con **avoir**: **{right}**, no {typed}.", hard: true },
         { t: "missing", whole: true, tok: "^(me|m'|te|t'|se|s')$", rule: "", msg: "Falta el pronombre del verbo pronominal (me, te, se…): va antes del verbo, o antes de être." },
         { t: "grow", add: "e|s|es", tok: "^(all|venu|revenu|devenu|arriv|parti|sorti|rest|tomb|n|entr|rentr|mont|retourn|descendu|lev|couch|reveill|habill|repos|amus|promen|depech|douch)e?e?s?$", rule: "gs:pc3.r2", msg: "Con **être** el participio concuerda con el sujeto: **{right}** (+e femenino, +s plural).", hard: true },
@@ -19,7 +21,7 @@ cxPack({
         { t: "swap", from: "^toi$", to: "^(te|t')$", rule: "gs:ip3.r3", msg: "En una orden negativa el pronombre vuelve adelante: **{right}**." },
         { t: "pos", tok: "^(ne|n')$", rule: "", msg: "**ne** va antes del pronombre y del auxiliar: aquí, {where}." },
         { t: "pos", tok: "^pas$", rule: "", msg: "**pas** va justo después del auxiliar: aquí, {where}." },
-        { t: "swap", from: "^\\w+[eiu]$", to: "^(pris|mis|dit|fait|ecrit|ouvert|vu|lu|bu|eu|pu|du|voulu|ete)$", rule: "", msg: "Participio irregular: **{right}**, no {typed}.", hard: true },
+        { t: "swap", same: true, from: "^\\w+[eiu]$", to: "^(pris|mis|dit|fait|ecrit|ouvert|vu|lu|bu|eu|pu|du|voulu|ete)$", rule: "", msg: "Participio irregular: **{right}**, no {typed}.", hard: true },
       ],
       drills: [
         // ── the tables, made by the verb engine ──
@@ -121,13 +123,13 @@ cxPack({
           { q: "Fui al cine.", a: ["Je suis allé au cinéma.", "Je suis allée au cinéma."], r: ["gs:pc3.r1"], vf: [["aller", "pc", "je"]] },
           { q: "Ella llegó tarde.", a: ["Elle est arrivée en retard.", "Elle est arrivée tard."], r: ["gs:pc3.r2"], vf: [["arriver", "pc", "elle"]] },
           { q: "Vimos una buena película.", a: ["Nous avons vu un bon film.", "On a vu un bon film."], r: ["gs:pc2.r1"] },
-          { q: "Me levanté a las seis.", a: ["Je me suis levé à six heures.", "Je me suis levée à six heures."], r: ["gs:pc4.r1"], vf: [["se lever", "pc", "je"]] },
+          { q: "Me levanté a las seis.", a: ["Je me suis levé à six heures.", "Je me suis levée à six heures."], also: ["À six heures, je me suis levé."], r: ["gs:pc4.r1"], vf: [["se lever", "pc", "je"]] },
           { q: "¿Qué hiciste ayer?", a: ["Qu'est-ce que tu as fait hier ?", "Tu as fait quoi hier ?", "Qu'as-tu fait hier ?", "Hier, tu as fait quoi ?", "Hier, qu'est-ce que tu as fait ?"], r: ["gs:pc2.r2"], vf: [["faire", "pc", "tu"]] },
           { q: "Mis papás se quedaron en la casa.", a: ["Mes parents sont restés à la maison.", "Mes parents sont restés chez eux."], r: ["gs:pc3.r2"], vf: [["rester", "pc", "ils"]] },
           { q: "Tomé el tren.", a: ["J'ai pris le train."], r: ["gs:pc2.r2"], vf: [["prendre", "pc", "je"]] },
-          { q: "¡Apúrate!", a: ["Dépêche-toi !"], r: ["gs:ip3.r2"], vf: [["se dépêcher", "ip", "tu"]] },
-          { q: "Ella se acostó temprano.", a: ["Elle s'est couchée tôt.", "Elle s'est couchée de bonne heure."], r: ["gs:pc4.r2"], vf: [["se coucher", "pc", "elle"]] },
-          { q: "¿Cómo te llamas?", a: ["Comment tu t'appelles ?", "Tu t'appelles comment ?"], r: ["gs:pr8.r2"], vf: [["s'appeler", "pr", "tu"]] },
+          { q: "¡Apúrate!", a: ["Dépêche-toi !"], also: ["Allez, dépêche-toi !"], r: ["gs:ip3.r2"], vf: [["se dépêcher", "ip", "tu"]] },
+          { q: "Ella se acostó temprano.", a: ["Elle s'est couchée tôt.", "Elle s'est couchée de bonne heure."], also: ["Elle est allée se coucher tôt."], r: ["gs:pc4.r2"], vf: [["se coucher", "pc", "elle"]] },
+          { q: "¿Cómo te llamas?", a: ["Comment tu t'appelles ?", "Tu t'appelles comment ?"], also: ["Vous vous appelez comment ?", "Comment vous appelez-vous ?"], r: ["gs:pr8.r2"], vf: [["s'appeler", "pr", "tu"]] },
         ] },
         // ── 9.8: production — write your own ──
         { id: "f9.8", ex: "9.8", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

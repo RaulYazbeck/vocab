@@ -877,6 +877,8 @@ function cxVerbSlip(item, T, A, raw) {
     const stem = CX_FR ? CXF.stem(x.inf) : cxLoose(x.inf).replace(/^sich /, "").replace(/(e?n)$/, "");
     const isForm = w => forms.has(w) || (stem.length >= 3 && w.startsWith(stem.slice(0, Math.max(3, stem.length - 1))));
     if (!extra.every(isForm)) continue;
+    // (*je voudrais* for *je veux*: a right form of that person, only more polite)
+    if (CX_FR && t === "pr") { const g = vxForm(x, "co", p); if (g && extra.every(w => (g.acc || [g.ans]).some(a => cxToks(a).includes(w)))) return ""; }
     const right = (f.acc || [f.ans])[0], typed = extra.map(wrote).join(" ");
     // (ich, du, wir, ihr name the subject; er and sie can stand for many)
     return (CX_FR ? CXF.namePersons : ["ich", "du", "wir", "ihr"]).includes(p) ? cxT("With **{0}**, the verb is **{1}**, not {2}.", p, right, typed)
@@ -984,11 +986,15 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
   // (a noun keeps its capital — Hauses, not hauses; a sentence's first word is written small)
   const spell = t => { const k = A.indexOf(t); return W0 && k >= 0 ? (k === 0 && A.length > 1 ? W0[k].toLowerCase() : W0[k]) : t; };
   const fill = (m, o) => String(m || "").replace(/\{(\w+)\}/g, (s, k) => o[k] !== undefined ? o[k] : s);
-  for (const d of list) {
+  // (French: *là* is no article — it is read with its accent here)
+  if (CX_FR) { T = CXF.keepLa(T, wrote); A = CXF.keepLa(A, W0); }
+  for (const d of CX_FR ? list.concat(CXF.diag) : list) {
     let o = null;
+    if (CX_FR && !CXF.diagFits(d, T, A)) continue;
     if (d.t === "swap") {
       const f = cxRx(d.from), to = cxRx(d.to);
-      const tf = cxMinus(T, A).find(x => f.test(x)), at = cxMinus(A, T).find(x => to.test(x));
+      let tf = cxMinus(T, A).find(x => f.test(x)), at = cxMinus(A, T).find(x => to.test(x));
+      if (CX_FR && tf && at && !(item.diag || []).includes(d)) [tf, at] = CXF.swapPair(d, cxMinus(T, A).filter(x => f.test(x)), cxMinus(A, T).filter(x => to.test(x)), T, A);
       // (French: one word taken for another, in the sentence asked — when seven or more
       // words differ it is another sentence, and the swap's message wouldn't be true of it)
       const other = CX_FR && !(item.diag || []).includes(d) && cxMinus(T, A).length + cxMinus(A, T).length > 6;
@@ -1006,10 +1012,10 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
       }
     } else if (d.t === "seq") {
       const [a, b] = d.seq.map(cxRx);
-      for (let i = 0; i + 1 < T.length; i++) if (a.test(T[i]) && b.test(T[i + 1]) && !A.some((x, k) => a.test(x) && k + 1 < A.length && b.test(A[k + 1]))) { o = { typed: T[i] + " " + T[i + 1] }; break; }
+      for (let i = d.end ? Math.max(0, T.length - 2) : 0; i + 1 < T.length; i++) if (a.test(T[i]) && b.test(T[i + 1]) && !A.some((x, k) => a.test(x) && k + 1 < A.length && b.test(A[k + 1]))) { o = { typed: T[i] + " " + T[i + 1] }; break; }
     } else if (d.t === "pos") {
       const re = cxRx(d.tok);
-      if (cxBagEq(T, A) && T.some(x => re.test(x)) && T.findIndex(x => re.test(x)) !== A.findIndex(x => re.test(x))) o = { where: cxWhere(A, d.tok, orig) };
+      if (cxBagEq(T, A) && T.some(x => re.test(x)) && T.findIndex(x => re.test(x)) !== A.findIndex(x => re.test(x)) && !(CX_FR && CXF.inPlace(T, A, re))) o = { where: cxWhere(A, d.tok, orig) };
     } else if (d.t === "missing") {
       // (only when that word is what's missing — another sentence altogether
       // is not "a missing nicht": it stays the item's own rule)
@@ -1028,7 +1034,7 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
         }
       }
       // (whole: not when the word is there, misspelt — «mic» for mich is a slip, not a missing word)
-      else if (A.some(x => re.test(x)) && !T.some(x => re.test(x)) && cxMinus(A, T).filter(x => !re.test(x)).length <= 1
+      else if (A.some(x => re.test(x)) && !T.some(x => re.test(x)) && !(CX_FR && !d.lone && CXF.replaced(T, A, re)) && cxMinus(A, T).filter(x => !re.test(x)).length <= 1
         && !(d.whole && cxMinus(A, T).filter(x => re.test(x)).some(x => cxMinus(T, A).some(y => cxLev(x, y) <= (x.length <= 4 ? 1 : 2) && y.length >= 2 && y[0] === x[0])))) o = {};
     } else if (d.t === "extra") {
       const re = cxRx(d.tok);
@@ -2497,6 +2503,14 @@ function cxWriteDone(lv) {
   const ids = new Set(CX.wbank.filter(p => p.lv === lv).map(p => p.id));
   return cxJournalList().filter(e => ids.has(e.p)).length;
 }
+// French: every topic of a level — the lessons' own prompts (writing.js), then
+// the bank's (fr/writing-bank.js) —, and those not written yet that are open to me.
+function cxfTopics(lv) { return [...CX.journal, ...CX.wbank].filter(p => p.lv === lv); }
+function cxfNewTopics(lv) {
+  const used = new Set(cxJournalList().map(e => e.p));
+  const l = cxfTopics(lv).filter(p => !used.has(p.id) && (!p.sec || cxSecDone(p.sec)));
+  return [...l.filter(p => p.sec), ...l.filter(p => !p.sec)];
+}
 // The days I wrote a text (not a drill's "write your own"), oldest first.
 function cxWriteDays() { return cxJournalList().filter(e => !/^drill:/.test(e.p)).map(e => e.d).sort(); }
 // The Monday of a day's week.
@@ -2521,13 +2535,19 @@ function cxWritePick() {
   return lvs.flatMap(lv => CX.wbank.filter(p => p.lv === lv && !used.has(p.id)));
 }
 // Where a plan topic stands in its level: [n, of].
-function cxWritePos(p) { const lv = CX.wbank.filter(q => q.lv === p.lv); return [lv.findIndex(q => q.id === p.id) + 1, lv.length]; }
+// (French: how many of its level I've written, and this one.)
+function cxWritePos(p) {
+  if (CX_FR) { const l = cxfTopics(p.lv), used = new Set(cxJournalList().map(e => e.p)), n = l.filter(q => used.has(q.id)).length; return [Math.min(l.length, n + (used.has(p.id) ? 0 : 1)), l.length]; }
+  const lv = CX.wbank.filter(q => q.lv === p.lv); return [lv.findIndex(q => q.id === p.id) + 1, lv.length];
+}
 function cxWordCount(t) { return (String(t || "").match(/[\p{L}\p{N}]+(?:[-'’.][\p{L}\p{N}]+)*/gu) || []).length; }
 // The prompts open to me: my level and below, a section's once it's done.
 // skip: offer the next one instead ("another topic").
 function cxJournalPick(skip = 0) {
   // The writing plan's topics first (never one written before)…
-  const plan = cxWritePick();
+  // (French: a done lesson's prompt before them, then the levels below, then above)
+  const lvs = ["A1", "A2", "B1"], at = lvs.indexOf(cxLevel());
+  const plan = CX_FR ? [...lvs.slice(0, at + 1).reverse(), ...lvs.slice(at + 1)].flatMap(cxfNewTopics) : cxWritePick();
   if (plan.length) return plan[skip % plan.length];
   // …and once they're all written, the older prompts as before.
   if (!CX.journal.length) return null;
@@ -2580,14 +2600,15 @@ function cxJournalPool(th, lv) {
   const last = {};
   cxJournalList().forEach(e => { if (!last[e.p] || e.d > last[e.p]) last[e.p] = e.d; });
   const rank = p => [last[p.id] ? 1 : 0, p.sec ? 0 : 1, last[p.id] || ""];
-  const open = CX.journal.filter(p => p.lv === lv && (!th || p.th === th) && (!p.sec || cxSecDone(p.sec)));
+  // (French: the bank's topics have a theme too, and come after the lessons' prompts)
+  const open = (CX_FR ? cxfTopics(lv) : CX.journal).filter(p => p.lv === lv && (!th || p.th === th) && (!p.sec || cxSecDone(p.sec)));
   const ids = open.map((p, i) => ({ p, i, k: rank(p) })).sort((a, b) => {
     for (let j = 0; j < 3; j++) if (a.k[j] !== b.k[j]) return a.k[j] < b.k[j] ? -1 : 1;
     return a.i - b.i;
   }).map(o => o.p.id);
   if (!ids.length && cxJournalPrompt(`th.${th || "free"}.${lv}`)) ids.push(`th.${th || "free"}.${lv}`);
   // 🎲 Surprise me: the plan's topics of that level not written yet first
-  if (!th) { const used = new Set(Object.keys(last)); return [...CX.wbank.filter(p => p.lv === lv && !used.has(p.id)).map(p => p.id), ...ids]; }
+  if (!th && !CX_FR) { const used = new Set(Object.keys(last)); return [...CX.wbank.filter(p => p.lv === lv && !used.has(p.id)).map(p => p.id), ...ids]; }
   return ids;
 }
 // A text's short name: its prompt's title, or its drill's section.

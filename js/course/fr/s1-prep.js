@@ -141,13 +141,13 @@ cxPack({
         ] },
         // ── 10.4: production — answer ──
         { id: "f10.4", ex: "10.4", t: "answer", end: true, title: "¿Dónde está?", how: "Contesta con una oración completa y lo que hay en el paréntesis.", items: [
-          { q: "Où est la banque ? (en face de / le marché)", a: ["Elle est en face du marché.", "La banque est en face du marché.", "C'est en face du marché."], r: ["prp.de"] },
+          { q: "Où est la banque ? (en face de / le marché)", a: ["Elle est en face du marché.", "La banque est en face du marché.", "C'est en face du marché."], also: ["Elle se trouve en face du marché.", "La banque se trouve en face du marché."], r: ["prp.de"] },
           { q: "Où est ton téléphone ? (sur / la table)", a: ["Il est sur la table.", "Mon téléphone est sur la table."], r: ["prp.on"] },
           { q: "Où sont tes vêtements ? (dans / l'armoire)", a: ["Ils sont dans l'armoire.", "Mes vêtements sont dans l'armoire."], r: ["prp.on"] },
           { q: "Où est le chat ? (sous / le lit)", a: ["Il est sous le lit.", "Le chat est sous le lit."], r: ["prp.on"] },
-          { q: "Tu habites où ? (près de / l'université)", a: ["J'habite près de l'université.", "Je vis près de l'université."], r: ["prp.de"] },
+          { q: "Tu habites où ? (près de / l'université)", a: ["J'habite près de l'université.", "Je vis près de l'université."], also: ["J'habite tout près de l'université."], r: ["prp.de"] },
           { q: "Où est l'arrêt de bus ? (devant / l'école)", a: ["Il est devant l'école.", "L'arrêt de bus est devant l'école.", "C'est devant l'école.", "L'arrêt est devant l'école."], r: ["prp.front"] },
-          { q: "Où est la pharmacie ? (à côté de / le supermarché)", a: ["Elle est à côté du supermarché.", "La pharmacie est à côté du supermarché.", "C'est à côté du supermarché."], r: ["prp.de"] },
+          { q: "Où est la pharmacie ? (à côté de / le supermarché)", a: ["Elle est à côté du supermarché.", "La pharmacie est à côté du supermarché.", "C'est à côté du supermarché."], also: ["Elle se trouve à côté du supermarché.", "Elle est juste à côté du supermarché."], r: ["prp.de"] },
           { q: "Où sont les enfants ? (dans / le jardin)", a: ["Ils sont dans le jardin.", "Les enfants sont dans le jardin.", "Ils jouent dans le jardin."], r: ["prp.dans"] },
           { q: "Où est l'hôtel ? (entre / la poste et le musée)", a: ["Il est entre la poste et le musée.", "L'hôtel est entre la poste et le musée.", "C'est entre la poste et le musée."], r: ["prp.front"] },
           { q: "Vous habitez où ? (loin de / le centre)", a: ["J'habite loin du centre.", "Nous habitons loin du centre.", "On habite loin du centre.", "Je vis loin du centre.", "Nous vivons loin du centre.", "On vit loin du centre."], r: ["prp.de"] },
@@ -165,16 +165,16 @@ cxPack({
         ] },
         // ── 10.6: production — from Spanish ──
         { id: "f10.6", ex: "10.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. ¿Encima, adentro, al lado?", items: [
-          { q: "El libro está en la mesa.", a: ["Le livre est sur la table."], r: ["prp.on"] },
+          { q: "El libro está en la mesa.", a: ["Le livre est sur la table."], also: ["Le livre se trouve sur la table."], r: ["prp.on"] },
           { q: "Las llaves están en mi bolsa.", a: ["Les clés sont dans mon sac.", "Mes clés sont dans mon sac."], r: ["prp.on"] },
-          { q: "La farmacia está al lado del cine.", a: ["La pharmacie est à côté du cinéma."], r: ["prp.de"] },
-          { q: "Hay un café enfrente de la iglesia.", a: ["Il y a un café en face de l'église.", "En face de l'église, il y a un café."], r: ["prp.de"] },
-          { q: "El gato está debajo de la cama.", a: ["Le chat est sous le lit."], r: ["prp.on"] },
-          { q: "Te espero delante del museo.", a: ["Je t'attends devant le musée.", "Je vous attends devant le musée."], r: ["prp.front"] },
-          { q: "Vivo cerca del centro.", a: ["J'habite près du centre.", "Je vis près du centre.", "J'habite près du centre-ville.", "Je vis près du centre-ville.", "J'habite à côté du centre."], r: ["prp.de"] },
-          { q: "Los niños juegan en la calle.", a: ["Les enfants jouent dans la rue."], r: ["prp.dans"] },
-          { q: "El jardín está detrás de la casa.", a: ["Le jardin est derrière la maison."], r: ["prp.front"] },
-          { q: "Estoy en el camión.", a: ["Je suis dans le bus.", "Je suis dans l'autobus."], r: ["prp.dans"], diag: [{ t: "swap", from: "^camion$", to: "^(bus|autobus)$", rule: "", msg: "El *camión* de México es **le bus**. *Un camion* lleva cosas, no pasajeros.", hard: true }] },
+          { q: "La farmacia está al lado del cine.", a: ["La pharmacie est à côté du cinéma."], also: ["La pharmacie se trouve à côté du cinéma.", "La pharmacie est juste à côté du cinéma."], r: ["prp.de"] },
+          { q: "Hay un café enfrente de la iglesia.", a: ["Il y a un café en face de l'église.", "En face de l'église, il y a un café."], also: ["Il y a un café juste en face de l'église."], r: ["prp.de"] },
+          { q: "El gato está debajo de la cama.", a: ["Le chat est sous le lit."], also: ["Le chat se trouve sous le lit."], r: ["prp.on"] },
+          { q: "Te espero delante del museo.", a: ["Je t'attends devant le musée.", "Je vous attends devant le musée."], also: ["Devant le musée, je t'attends."], r: ["prp.front"] },
+          { q: "Vivo cerca del centro.", a: ["J'habite près du centre.", "Je vis près du centre.", "J'habite près du centre-ville.", "Je vis près du centre-ville.", "J'habite à côté du centre."], also: ["J'habite tout près du centre.", "Je vis à côté du centre."], r: ["prp.de"] },
+          { q: "Los niños juegan en la calle.", a: ["Les enfants jouent dans la rue."], also: ["Les enfants sont en train de jouer dans la rue."], r: ["prp.dans"] },
+          { q: "El jardín está detrás de la casa.", a: ["Le jardin est derrière la maison."], also: ["Le jardin se trouve derrière la maison."], r: ["prp.front"] },
+          { q: "Estoy en el camión.", a: ["Je suis dans le bus.", "Je suis dans l'autobus."], also: ["Je suis dans le car."], r: ["prp.dans"], diag: [{ t: "swap", from: "^camion$", to: "^(bus|autobus)$", rule: "", msg: "El *camión* de México es **le bus**. *Un camion* lleva cosas, no pasajeros.", hard: true }] },
         ] },
         // ── 10.7: production — write your own ──
         { id: "f10.7", ex: "10.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

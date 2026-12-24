@@ -99,7 +99,7 @@ cxPack({
           { q: "Pourquoi est-ce que Léa pleure ? (j'aimerais savoir)", a: ["J'aimerais savoir pourquoi Léa pleure."], r: ["inq.mot", "inq.order"] },
           { q: "Quel âge a-t-elle ? (je ne sais pas)", a: ["Je ne sais pas quel âge elle a."], r: ["inq.order", "inq.mot"] },
           { q: "Que veut-il ? (demande-lui)", a: ["Demande-lui ce qu'il veut."], r: ["inq.ce", "inq.order"] },
-          { q: "Comment est-ce qu'on va à la gare ? (je ne sais plus)", a: ["Je ne sais plus comment on va à la gare."], r: ["inq.mot", "inq.order"] },
+          { q: "Comment est-ce qu'on va à la gare ? (je ne sais plus)", a: ["Je ne sais plus comment on va à la gare."], also: ["Je ne sais plus comment aller à la gare."], r: ["inq.mot", "inq.order"] },
           { q: "Est-ce qu'elles ont faim ? (je me demande)", a: ["Je me demande si elles ont faim."], r: ["inq.si"] },
         ] },
         { id: "fx.inq.2", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: la pregunta de adentro no está bien metida.", place: false, fix: true, items: [
@@ -116,7 +116,7 @@ cxPack({
         { id: "f4.22", ex: "4.22", t: "compose", end: true, title: "Pregunta con cortesía", how: "*¿Sabe si…? ¿Me puede decir dónde…?* Arma la pregunta completa, en presente.", d: ["est-ce", "que"], items: [
           { w: ["vous", "savoir", "où", "être", "la gare", "?"], a: ["Vous savez où est la gare ?", "Vous savez où la gare est ?"], r: ["inq.mot", "inq.order"] },
           { w: ["tu", "savoir", "si", "il", "être", "marié", "?"], a: ["Tu sais s'il est marié ?"], r: ["inq.si"] },
-          { w: ["vous", "pouvoir", "me", "dire", "combien", "ça", "coûter", "?"], a: ["Vous pouvez me dire combien ça coûte ?"], r: ["inq.mot", "inq.order"] },
+          { w: ["vous", "pouvoir", "me", "dire", "combien", "ça", "coûter", "?"], a: ["Vous pouvez me dire combien ça coûte ?"], also: ["Vous pourriez me dire combien ça coûte ?"], r: ["inq.mot", "inq.order"] },
           { w: ["tu", "savoir", "ce que", "elle", "vouloir", "?"], a: ["Tu sais ce qu'elle veut ?"], r: ["inq.ce"] },
           { w: ["vous", "savoir", "à quelle heure", "le musée", "ouvrir", "?"], a: ["Vous savez à quelle heure le musée ouvre ?", "Vous savez à quelle heure ouvre le musée ?"], r: ["inq.order", "inq.mot"] },
           { w: ["tu", "pouvoir", "lui", "demander", "si", "elle", "avoir", "le temps", "?"], a: ["Tu peux lui demander si elle a le temps ?"], r: ["inq.si"] },
@@ -124,26 +124,26 @@ cxPack({
           { w: ["tu", "savoir", "pourquoi", "le magasin", "être", "fermé", "?"], a: ["Tu sais pourquoi le magasin est fermé ?"], r: ["inq.mot", "inq.order"] },
         ] },
         { id: "fx.inq.3", t: "answer", end: true, title: "No sé…", how: "Contesta que no sabes, con la pregunta adentro: *Je ne sais pas…*", items: [
-          { q: "Est-ce que Marc parle allemand ?", a: ["Je ne sais pas s'il parle allemand.", "Je ne sais pas si Marc parle allemand.", "Je ne sais pas s'il le parle."], r: ["inq.si"] },
-          { q: "Qu'est-ce que Sophie fait ce soir ?", a: ["Je ne sais pas ce qu'elle fait.", "Je ne sais pas ce qu'elle fait ce soir.", "Je ne sais pas ce que Sophie fait.", "Je ne sais pas ce que Sophie fait ce soir."], r: ["inq.ce", "inq.order"] },
-          { q: "Où est-ce que Paul a mis les clés ?", a: ["Je ne sais pas où il a mis les clés.", "Je ne sais pas où il les a mises.", "Je ne sais pas où Paul a mis les clés.", "Je ne sais pas où Paul les a mises."], r: ["inq.mot", "inq.order"] },
+          { q: "Est-ce que Marc parle allemand ?", a: ["Je ne sais pas s'il parle allemand.", "Je ne sais pas si Marc parle allemand.", "Je ne sais pas s'il le parle."], also: ["Je ne sais pas si Marc parle l'allemand.", "Je ne sais pas du tout s'il parle allemand."], r: ["inq.si"] },
+          { q: "Qu'est-ce que Sophie fait ce soir ?", a: ["Je ne sais pas ce qu'elle fait.", "Je ne sais pas ce qu'elle fait ce soir.", "Je ne sais pas ce que Sophie fait.", "Je ne sais pas ce que Sophie fait ce soir."], also: ["Je ne sais pas ce qu'elle va faire.", "Je ne sais pas ce que fait Sophie ce soir.", "Je ne sais pas ce qu'elle va faire ce soir."], r: ["inq.ce", "inq.order"] },
+          { q: "Où est-ce que Paul a mis les clés ?", a: ["Je ne sais pas où il a mis les clés.", "Je ne sais pas où il les a mises.", "Je ne sais pas où Paul a mis les clés.", "Je ne sais pas où Paul les a mises."], also: ["Je ne sais pas où il a mis ses clés."], r: ["inq.mot", "inq.order"] },
           { q: "Quand est-ce que le concert commence ?", a: ["Je ne sais pas quand il commence.", "Je ne sais pas quand le concert commence.", "Je ne sais pas quand commence le concert.", "Je ne sais pas quand ça commence.", "Je ne sais pas à quelle heure il commence.", "Je ne sais pas à quelle heure le concert commence.", "Je ne sais pas à quelle heure commence le concert.", "Je ne sais pas à quelle heure ça commence."], r: ["inq.mot", "inq.order"] },
           { q: "Qu'est-ce qui fait rire Hugo ?", a: ["Je ne sais pas ce qui le fait rire.", "Je ne sais pas ce qui fait rire Hugo."], r: ["inq.ce"] },
           { q: "Est-ce que tes voisins ont un chien ?", a: ["Je ne sais pas s'ils ont un chien.", "Je ne sais pas si mes voisins ont un chien.", "Je ne sais pas s'ils en ont un."], r: ["inq.si"] },
           { q: "Pourquoi est-ce qu'elle est partie ?", a: ["Je ne sais pas pourquoi elle est partie."], r: ["inq.mot", "inq.order"] },
-          { q: "Combien de langues parle-t-il ?", a: ["Je ne sais pas combien de langues il parle.", "Je ne sais pas combien il en parle."], r: ["inq.mot", "inq.order"] },
+          { q: "Combien de langues parle-t-il ?", a: ["Je ne sais pas combien de langues il parle.", "Je ne sais pas combien il en parle."], also: ["Je ne sais pas combien il parle de langues."], r: ["inq.mot", "inq.order"] },
         ] },
         // ── 4.23: production — from Spanish ──
         { id: "f4.23", ex: "4.23", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. *Qué* adentro es **ce que** o **ce qui**.", items: [
-          { q: "No sé si tiene razón. (él)", a: ["Je ne sais pas s'il a raison."], r: ["inq.si"] },
-          { q: "No entiendo qué dices.", a: ["Je ne comprends pas ce que tu dis.", "Je ne comprends pas ce que vous dites."], r: ["inq.ce"] },
-          { q: "¿Sabes dónde vive Marie?", a: ["Tu sais où habite Marie ?", "Tu sais où Marie habite ?", "Tu sais où Marie vit ?", "Tu sais où vit Marie ?", "Est-ce que tu sais où habite Marie ?", "Est-ce que tu sais où Marie habite ?", "Est-ce que tu sais où Marie vit ?", "Est-ce que tu sais où vit Marie ?", "Sais-tu où habite Marie ?", "Sais-tu où Marie habite ?", "Sais-tu où Marie vit ?", "Sais-tu où vit Marie ?"], r: ["inq.mot", "inq.order"] },
-          { q: "Me pregunto por qué no contesta. (ella)", a: ["Je me demande pourquoi elle ne répond pas."], r: ["inq.mot"] },
-          { q: "Dime qué pasó.", a: ["Dis-moi ce qui s'est passé.", "Dis-moi ce qu'il s'est passé.", "Dites-moi ce qui s'est passé.", "Dites-moi ce qu'il s'est passé.", "Dis-moi ce qui est arrivé.", "Dites-moi ce qui est arrivé."], r: ["inq.ce"] },
+          { q: "No sé si tiene razón. (él)", a: ["Je ne sais pas s'il a raison."], also: ["J'ignore s'il a raison."], r: ["inq.si"] },
+          { q: "No entiendo qué dices.", a: ["Je ne comprends pas ce que tu dis.", "Je ne comprends pas ce que vous dites."], also: ["Je n'arrive pas à comprendre ce que tu dis."], r: ["inq.ce"] },
+          { q: "¿Sabes dónde vive Marie?", a: ["Tu sais où habite Marie ?", "Tu sais où Marie habite ?", "Tu sais où Marie vit ?", "Tu sais où vit Marie ?", "Est-ce que tu sais où habite Marie ?", "Est-ce que tu sais où Marie habite ?", "Est-ce que tu sais où Marie vit ?", "Est-ce que tu sais où vit Marie ?", "Sais-tu où habite Marie ?", "Sais-tu où Marie habite ?", "Sais-tu où Marie vit ?", "Sais-tu où vit Marie ?"], also: ["Tu sais où elle habite, Marie ?"], r: ["inq.mot", "inq.order"] },
+          { q: "Me pregunto por qué no contesta. (ella)", a: ["Je me demande pourquoi elle ne répond pas."], also: ["Je me demande pourquoi elle ne décroche pas."], r: ["inq.mot"] },
+          { q: "Dime qué pasó.", a: ["Dis-moi ce qui s'est passé.", "Dis-moi ce qu'il s'est passé.", "Dites-moi ce qui s'est passé.", "Dites-moi ce qu'il s'est passé.", "Dis-moi ce qui est arrivé.", "Dites-moi ce qui est arrivé."], also: ["Raconte-moi ce qui s'est passé."], r: ["inq.ce"] },
           { q: "¿Me puede decir qué hora es?", a: ["Vous pouvez me dire quelle heure il est ?", "Est-ce que vous pouvez me dire quelle heure il est ?", "Pouvez-vous me dire quelle heure il est ?", "Vous pourriez me dire quelle heure il est ?", "Pourriez-vous me dire quelle heure il est ?", "Tu peux me dire quelle heure il est ?", "Vous pouvez me dire quelle heure il est, s'il vous plaît ?", "Pouvez-vous me dire quelle heure il est, s'il vous plaît ?", "Pourriez-vous me dire quelle heure il est, s'il vous plaît ?", "Vous pouvez me dire l'heure ?", "Pouvez-vous me dire l'heure ?"], r: ["inq.order", "inq.mot"] },
-          { q: "Quisiera saber si la tienda está abierta.", a: ["Je voudrais savoir si le magasin est ouvert.", "J'aimerais savoir si le magasin est ouvert.", "J'aimerais bien savoir si le magasin est ouvert.", "Je voudrais savoir si la boutique est ouverte.", "J'aimerais savoir si la boutique est ouverte."], r: ["inq.si"] },
-          { q: "No sé qué hacen mis vecinos.", a: ["Je ne sais pas ce que mes voisins font.", "Je ne sais pas ce que font mes voisins."], r: ["inq.ce"] },
-          { q: "Pregúntale cuándo regresa. (a ella)", a: ["Demande-lui quand elle revient.", "Demande-lui quand elle rentre.", "Demande-lui quand elle reviendra.", "Demande-lui quand elle rentrera.", "Demande-lui quand elle va revenir.", "Demande-lui quand elle va rentrer.", "Demandez-lui quand elle revient.", "Demandez-lui quand elle rentre."], r: ["inq.mot"] },
+          { q: "Quisiera saber si la tienda está abierta.", a: ["Je voudrais savoir si le magasin est ouvert.", "J'aimerais savoir si le magasin est ouvert.", "J'aimerais bien savoir si le magasin est ouvert.", "Je voudrais savoir si la boutique est ouverte.", "J'aimerais savoir si la boutique est ouverte."], also: ["Je souhaiterais savoir si le magasin est ouvert.", "J'aurais voulu savoir si le magasin est ouvert."], r: ["inq.si"] },
+          { q: "No sé qué hacen mis vecinos.", a: ["Je ne sais pas ce que mes voisins font.", "Je ne sais pas ce que font mes voisins."], also: ["Je ne sais pas ce que mes voisins sont en train de faire."], r: ["inq.ce"] },
+          { q: "Pregúntale cuándo regresa. (a ella)", a: ["Demande-lui quand elle revient.", "Demande-lui quand elle rentre.", "Demande-lui quand elle reviendra.", "Demande-lui quand elle rentrera.", "Demande-lui quand elle va revenir.", "Demande-lui quand elle va rentrer.", "Demandez-lui quand elle revient.", "Demandez-lui quand elle rentre."], also: ["Demande-lui quand elle sera de retour.", "Demande-lui quand elle est de retour.", "Demande-lui à quelle heure elle rentre."], r: ["inq.mot"] },
         ] },
         // ── 4.24: production — write your own ──
         { id: "f4.24", ex: "4.24", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
@@ -260,7 +260,7 @@ cxPack({
         { t: "swap", from: "^(mon|ma|mes|ton|ta|tes|notre|nos|votre|vos)$", to: "^(son|sa|ses|leur|leurs|mon|ma|mes)$", rule: "dsc.pers", msg: "Cambia también el posesivo: **{right}**.", hard: true },
         { t: "missing", tok: "^(que|qu')$", rule: "dsc.que", msg: "Falta **que** (**qu'** ante vocal): en francés no se calla." },
         { t: "seq", seq: ["de", "pas"], rule: "dsc.de", msg: "Así se oye al hablar; escrito, falta **ne**: **de ne pas** + infinitivo." },
-        { t: "seq", seq: ["(dit|demande)", "(a|ne|n'|\\w+(er|ir|re|oir))"], rule: "dsc.de", msg: "Una orden o petición va con **de**: *dire **de***, *demander **de*** + infinitivo." },
+        { t: "seq", ifA: "^(de|d')$", seq: ["(dit|demande)", "(a|ne|n'|\\w+(er|ir|re|oir))"], rule: "dsc.de", msg: "Una orden o petición va con **de**: *dire **de***, *demander **de*** + infinitivo." },
       ],
       drills: [
         { id: "fx.dsc.1", t: "pick", title: "¿Que, si, ce que o de?", how: "¿Afirma, pregunta o pide?", fixed: true, items: [
@@ -297,7 +297,7 @@ cxPack({
         ] },
         // ── 17.2: il dit : « … » → il dit que … (present) ──
         { id: "f17.2", ex: "17.2", t: "transform", title: "Cuéntalo en presente", how: "Sin comillas: **que, si, ce que** o **de**. Cambia las personas.", place: false, fixed: true, d: ["je", "que", "de"], items: [
-          { q: "Luc dit : « Je suis en retard. »", a: ["Luc dit qu'il est en retard."], r: ["dsc.que", "dsc.pers"] },
+          { q: "Luc dit : « Je suis en retard. »", a: ["Luc dit qu'il est en retard."], also: ["Il dit qu'il est en retard."], r: ["dsc.que", "dsc.pers"] },
           { q: "Anna me demande : « Tu fumes ? »", a: ["Anna me demande si je fume."], r: ["dsc.ask", "dsc.pers"] },
           { q: "Maman me dit : « Mange ta soupe ! »", a: ["Maman me dit de manger ma soupe."], r: ["dsc.de", "dsc.pers"] },
           { q: "Ils disent : « Nous vendons notre maison. »", a: ["Ils disent qu'ils vendent leur maison."], r: ["dsc.que", "dsc.pers"] },
@@ -309,12 +309,12 @@ cxPack({
         ] },
         // ── 17.3: il a dit : « … » → il a dit que … (past) ──
         { id: "f17.3", ex: "17.3", t: "transform", title: "Cuéntalo en pasado", how: "Sin comillas, con las personas y los tiempos movidos. *Demain, hier* también cambian: se cuenta mucho después.", place: false, fixed: true, d: ["je", "que", "est"], items: [
-          { q: "Marie a dit : « Je suis contente. »", a: ["Marie a dit qu'elle était contente."], r: ["dsc.im", "dsc.pers"] },
+          { q: "Marie a dit : « Je suis contente. »", a: ["Marie a dit qu'elle était contente."], also: ["Elle a dit qu'elle était contente."], r: ["dsc.im", "dsc.pers"] },
           { q: "Paul a dit : « J'ai raté mon examen. »", a: ["Paul a dit qu'il avait raté son examen."], r: ["dsc.pq", "dsc.pers"] },
           { q: "Ils ont promis : « Nous reviendrons. »", a: ["Ils ont promis qu'ils reviendraient.", "Ils ont promis de revenir."], r: ["dsc.co", "dsc.pers"] },
-          { q: "Elle a dit : « Je partirai demain. »", a: ["Elle a dit qu'elle partirait le lendemain."], r: ["dsc.co", "dsc.time"] },
+          { q: "Elle a dit : « Je partirai demain. »", a: ["Elle a dit qu'elle partirait le lendemain."], also: ["Elle a dit qu'elle partirait le jour suivant."], r: ["dsc.co", "dsc.time"] },
           { q: "Il m'a demandé : « Tu connais ma sœur ? »", a: ["Il m'a demandé si je connaissais sa sœur."], r: ["dsc.ask", "dsc.im", "dsc.pers"] },
-          { q: "Léo a dit : « Je suis arrivé hier. »", a: ["Léo a dit qu'il était arrivé la veille."], r: ["dsc.pq", "dsc.time"] },
+          { q: "Léo a dit : « Je suis arrivé hier. »", a: ["Léo a dit qu'il était arrivé la veille."], also: ["Léo a dit qu'il était arrivé le jour précédent."], r: ["dsc.pq", "dsc.time"] },
           { q: "Le médecin m'a dit : « Dormez plus. »", a: ["Le médecin m'a dit de dormir plus.", "Le médecin m'a dit de plus dormir."], r: ["dsc.de"] },
           { q: "Elle a répondu : « Je ne peux pas venir. »", a: ["Elle a répondu qu'elle ne pouvait pas venir."], r: ["dsc.im", "dsc.pers"] },
           { q: "Il a demandé : « Est-ce qu'il pleuvra ? »", a: ["Il a demandé s'il pleuvrait."], r: ["dsc.co", "dsc.ask"] },
@@ -331,14 +331,14 @@ cxPack({
         ] },
         // ── 17.4: production — answer ──
         { id: "f17.4", ex: "17.4", t: "answer", end: true, title: "¿Qué dijo?", how: "Cuenta lo que dijo, en una oración completa. Empieza con *il a dit, elle a demandé…*", fixed: true, items: [
-          { q: "Hugo : « Je suis malade. » Qu'est-ce qu'il a dit ?", a: ["Il a dit qu'il était malade.", "Il m'a dit qu'il était malade.", "Hugo a dit qu'il était malade.", "Hugo m'a dit qu'il était malade."], r: ["dsc.im", "dsc.pers"] },
+          { q: "Hugo : « Je suis malade. » Qu'est-ce qu'il a dit ?", a: ["Il a dit qu'il était malade.", "Il m'a dit qu'il était malade.", "Hugo a dit qu'il était malade.", "Hugo m'a dit qu'il était malade."], also: ["Qu'il était malade."], r: ["dsc.im", "dsc.pers"] },
           { q: "Emma : « Je viendrai samedi. » Qu'est-ce qu'elle a dit ?", a: ["Elle a dit qu'elle viendrait samedi.", "Elle a dit qu'elle viendrait le samedi.", "Elle a dit qu'elle viendrait le samedi suivant.", "Elle m'a dit qu'elle viendrait samedi.", "Elle m'a dit qu'elle viendrait le samedi.", "Elle m'a dit qu'elle viendrait le samedi suivant.", "Emma a dit qu'elle viendrait samedi.", "Emma a dit qu'elle viendrait le samedi.", "Emma a dit qu'elle viendrait le samedi suivant.", "Emma m'a dit qu'elle viendrait samedi.", "Emma m'a dit qu'elle viendrait le samedi.", "Emma m'a dit qu'elle viendrait le samedi suivant."], r: ["dsc.co", "dsc.pers"] },
           { q: "Le voisin : « J'ai trouvé un chat. » Qu'est-ce qu'il a dit ?", a: ["Il a dit qu'il avait trouvé un chat.", "Il m'a dit qu'il avait trouvé un chat.", "Le voisin a dit qu'il avait trouvé un chat.", "Le voisin m'a dit qu'il avait trouvé un chat."], r: ["dsc.pq", "dsc.pers"] },
-          { q: "La dame : « Vous parlez espagnol ? » Qu'est-ce qu'elle t'a demandé ?", a: ["Elle m'a demandé si je parlais espagnol.", "La dame m'a demandé si je parlais espagnol."], r: ["dsc.ask", "dsc.im"] },
-          { q: "Le policier : « Attendez ici. » Qu'est-ce qu'il t'a dit ?", a: ["Il m'a dit d'attendre ici.", "Il m'a dit d'attendre là.", "Il m'a demandé d'attendre ici.", "Il m'a demandé d'attendre là.", "Le policier m'a dit d'attendre ici.", "Le policier m'a dit d'attendre là.", "Le policier m'a demandé d'attendre ici.", "Le policier m'a demandé d'attendre là."], r: ["dsc.de"] },
-          { q: "Tes amis : « On a adoré ton gâteau ! » Qu'est-ce qu'ils t'ont dit ?", a: ["Ils m'ont dit qu'ils avaient adoré mon gâteau.", "Ils ont dit qu'ils avaient adoré mon gâteau.", "Mes amis m'ont dit qu'ils avaient adoré mon gâteau.", "Mes amis ont dit qu'ils avaient adoré mon gâteau."], r: ["dsc.pq", "dsc.pers"] },
-          { q: "Ton chef : « Ne soyez pas en retard ! » Qu'est-ce qu'il t'a dit ?", a: ["Il m'a dit de ne pas être en retard.", "Il m'a demandé de ne pas être en retard.", "Mon chef m'a dit de ne pas être en retard.", "Mon chef m'a demandé de ne pas être en retard."], r: ["dsc.de"] },
-          { q: "Ta grand-mère : « Qu'est-ce que tu veux manger ? » Qu'est-ce qu'elle t'a demandé ?", a: ["Elle m'a demandé ce que je voulais manger.", "Ma grand-mère m'a demandé ce que je voulais manger."], r: ["dsc.ask", "dsc.im"] },
+          { q: "La dame : « Vous parlez espagnol ? » Qu'est-ce qu'elle t'a demandé ?", a: ["Elle m'a demandé si je parlais espagnol.", "La dame m'a demandé si je parlais espagnol."], also: ["Elle m'a demandé si je parlais l'espagnol.", "Elle a demandé si je parlais espagnol.", "Si je parlais espagnol."], r: ["dsc.ask", "dsc.im"] },
+          { q: "Le policier : « Attendez ici. » Qu'est-ce qu'il t'a dit ?", a: ["Il m'a dit d'attendre ici.", "Il m'a dit d'attendre là.", "Il m'a demandé d'attendre ici.", "Il m'a demandé d'attendre là.", "Le policier m'a dit d'attendre ici.", "Le policier m'a dit d'attendre là.", "Le policier m'a demandé d'attendre ici.", "Le policier m'a demandé d'attendre là."], also: ["Il a dit d'attendre ici."], r: ["dsc.de"] },
+          { q: "Tes amis : « On a adoré ton gâteau ! » Qu'est-ce qu'ils t'ont dit ?", a: ["Ils m'ont dit qu'ils avaient adoré mon gâteau.", "Ils ont dit qu'ils avaient adoré mon gâteau.", "Mes amis m'ont dit qu'ils avaient adoré mon gâteau.", "Mes amis ont dit qu'ils avaient adoré mon gâteau."], also: ["Ils m'ont dit qu'ils avaient beaucoup aimé mon gâteau."], r: ["dsc.pq", "dsc.pers"] },
+          { q: "Ton chef : « Ne soyez pas en retard ! » Qu'est-ce qu'il t'a dit ?", a: ["Il m'a dit de ne pas être en retard.", "Il m'a demandé de ne pas être en retard.", "Mon chef m'a dit de ne pas être en retard.", "Mon chef m'a demandé de ne pas être en retard."], also: ["Il nous a dit de ne pas être en retard.", "Il m'a dit de ne pas arriver en retard."], r: ["dsc.de"] },
+          { q: "Ta grand-mère : « Qu'est-ce que tu veux manger ? » Qu'est-ce qu'elle t'a demandé ?", a: ["Elle m'a demandé ce que je voulais manger.", "Ma grand-mère m'a demandé ce que je voulais manger."], also: ["Mamie m'a demandé ce que je voulais manger.", "Elle m'a demandé ce que j'avais envie de manger."], r: ["dsc.ask", "dsc.im"] },
         ] },
         // ── 17.5: production — build ──
         { id: "f17.5", ex: "17.5", t: "compose", end: true, title: "Constrúyela tú", how: "El primer verbo ya está; el segundo te toca: *dijo que + estaba, había…, vendría*, o **de** + infinitivo.", fixed: true, d: ["si", "que", "de"], items: [
@@ -354,15 +354,15 @@ cxPack({
         // ── 17.6: production — from Spanish ──
         { id: "f17.6", ex: "17.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Los tiempos se mueven como en español; las órdenes van con **de**.", fixed: true, items: [
           { q: "Dice que no tiene tiempo. (él)", a: ["Il dit qu'il n'a pas le temps.", "Il dit qu'il n'a pas de temps."], r: ["dsc.que"] },
-          { q: "Me dijo que estaba cansada.", a: ["Elle m'a dit qu'elle était fatiguée.", "Il m'a dit qu'elle était fatiguée."], r: ["dsc.im"] },
+          { q: "Me dijo que estaba cansada.", a: ["Elle m'a dit qu'elle était fatiguée.", "Il m'a dit qu'elle était fatiguée."], also: ["Il m'a dit que j'étais fatiguée.", "Elle m'a dit que j'étais fatiguée."], r: ["dsc.im"] },
           { q: "Dijeron que vendrían. (ellos)", a: ["Ils ont dit qu'ils viendraient."], r: ["dsc.co"] },
           { q: "Dijo que ya había comido. (él)", a: ["Il a dit qu'il avait déjà mangé."], r: ["dsc.pq"] },
           { q: "Me pidió que cerrara la ventana. (ella)", a: ["Elle m'a demandé de fermer la fenêtre."], r: ["dsc.de"] },
-          { q: "Me preguntó qué hacía. (él a mí)", a: ["Il m'a demandé ce que je faisais.", "Il m'a demandé ce que j'étais en train de faire."], r: ["dsc.ask", "dsc.im"] },
-          { q: "Al día siguiente, me llamó. (ella)", a: ["Le lendemain, elle m'a appelé.", "Le lendemain, elle m'a appelée.", "Le lendemain, elle m'a téléphoné.", "Le jour suivant, elle m'a appelé.", "Le jour suivant, elle m'a appelée.", "Le jour suivant, elle m'a téléphoné.", "Le jour d'après, elle m'a appelé.", "Le jour d'après, elle m'a appelée.", "Le jour d'après, elle m'a téléphoné.", "Elle m'a appelé le lendemain.", "Elle m'a appelée le lendemain.", "Elle m'a téléphoné le lendemain."], r: ["dsc.time"] },
-          { q: "Le dije que no viniera. (a él)", a: ["Je lui ai dit de ne pas venir."], r: ["dsc.de"] },
+          { q: "Me preguntó qué hacía. (él a mí)", a: ["Il m'a demandé ce que je faisais.", "Il m'a demandé ce que j'étais en train de faire."], also: ["Il m'a demandé ce que je faisais là."], r: ["dsc.ask", "dsc.im"] },
+          { q: "Al día siguiente, me llamó. (ella)", a: ["Le lendemain, elle m'a appelé.", "Le lendemain, elle m'a appelée.", "Le lendemain, elle m'a téléphoné.", "Le jour suivant, elle m'a appelé.", "Le jour suivant, elle m'a appelée.", "Le jour suivant, elle m'a téléphoné.", "Le jour d'après, elle m'a appelé.", "Le jour d'après, elle m'a appelée.", "Le jour d'après, elle m'a téléphoné.", "Elle m'a appelé le lendemain.", "Elle m'a appelée le lendemain.", "Elle m'a téléphoné le lendemain."], also: ["Elle m'a appelée le jour suivant.", "Elle m'a passé un coup de fil le lendemain."], r: ["dsc.time"] },
+          { q: "Le dije que no viniera. (a él)", a: ["Je lui ai dit de ne pas venir."], also: ["Je lui ai demandé de ne pas venir."], r: ["dsc.de"] },
           { q: "Ella dice que su hermano vive en Canadá.", a: ["Elle dit que son frère habite au Canada.", "Elle dit que son frère vit au Canada."], r: ["dsc.que", "dsc.pers"] },
-          { q: "Preguntaron si había un hotel cerca. (ellos)", a: ["Ils ont demandé s'il y avait un hôtel près d'ici.", "Ils ont demandé s'il y avait un hôtel près de là.", "Ils ont demandé s'il y avait un hôtel à côté.", "Ils ont demandé s'il y avait un hôtel dans le coin.", "Ils ont demandé s'il y avait un hôtel tout près.", "Ils ont demandé s'il y avait un hôtel à proximité.", "Ils ont demandé s'il y avait un hôtel pas loin.", "Ils ont demandé s'il y avait un hôtel dans les environs."], r: ["dsc.ask", "dsc.im"] },
+          { q: "Preguntaron si había un hotel cerca. (ellos)", a: ["Ils ont demandé s'il y avait un hôtel près d'ici.", "Ils ont demandé s'il y avait un hôtel près de là.", "Ils ont demandé s'il y avait un hôtel à côté.", "Ils ont demandé s'il y avait un hôtel dans le coin.", "Ils ont demandé s'il y avait un hôtel tout près.", "Ils ont demandé s'il y avait un hôtel à proximité.", "Ils ont demandé s'il y avait un hôtel pas loin.", "Ils ont demandé s'il y avait un hôtel dans les environs."], also: ["Ils ont demandé s'il y avait un hôtel dans le quartier.", "Ils ont demandé s'il y avait un hôtel par ici.", "Ils ont demandé s'il y avait un hôtel dans les parages.", "Ils ont demandé s'il y avait un hôtel aux alentours."], r: ["dsc.ask", "dsc.im"] },
         ] },
         // ── 17.7: production — write your own ──
         { id: "f17.7", ex: "17.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

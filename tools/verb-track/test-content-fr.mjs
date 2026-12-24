@@ -228,5 +228,11 @@ console.log(`  (${drawn} drawn questions checked)`);
   const m = G.frCell(G.frForms("aller"), "pc", "ils");
   ok(m.full === "ils sont allés", "the masculine stays ils sont allés", m.full);
 }
+// ── Spanish forms read one by one in Session 12 ──
+{
+  const f = (inf, t, p) => G.esCellForm(G.frVerbBank().byInf.get ? G.frVerbBank().byInf.get(inf).E : G.frVerbBank().byInf[inf].E, t, p);
+  ok(f("se méfier", "pr", "je") === "desconfío" && f("se méfier", "pr", "ils") === "desconfían" && f("se méfier", "pr", "nous") === "desconfiamos", "desconfiar: desconfío, desconfían", f("se méfier", "pr", "je"));
+  ok(f("se retrouver", "pr", "nous") === "quedamos de vernos" && f("se retrouver", "pc", "je") === "quedé de verme" && f("se retrouver", "pr", "ils") === "quedan de verse", "quedar de verse follows its person", f("se retrouver", "pr", "nous"));
+}
 console.log(`content-fr: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

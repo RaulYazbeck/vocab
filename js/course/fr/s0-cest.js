@@ -52,9 +52,10 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
-        { t: "extra", tok: "^(un|une)$", rule: "cet.il", msg: "Con *il / elle est*, la profesión va **sin artículo**: il est médecin." },
+        { t: "swap", from: "^(ce|c')$", to: "^y$", rule: "", msg: "*Hay* es **il y a**, completo.", hard: true },
+        { t: "extra", tok: "^(un|une)$", if: "^(il|elle|ils|elles)$", rule: "cet.il", msg: "Con *il / elle est*, la profesión va **sin artículo**: il est médecin." },
         { t: "swap", from: "^(il|elle)$", to: "^(ce|c')$", rule: "cet.noun", msg: "Aquí va **c'est**." },
-        { t: "swap", from: "^(ce|c')$", to: "^(il|elle)$", rule: "cet.il", msg: "Para describir a alguien, o decir su profesión sin artículo, va **il / elle est**." },
+        { t: "swap", from: "^(ce|c')$", to: "^(il|elle)$", noA: "^y$", rule: "cet.il", msg: "Para describir a alguien, o decir su profesión sin artículo, va **il / elle est**." },
         { t: "missing", tok: "^y$", rule: "cet.ilya", msg: "*Hay* es **il y a**, completo." },
         { t: "swap", from: "^a$", to: "^est$", rule: "cet.ilya", msg: "*Está* es **est**; *hay* es **il y a**." },
       ],
@@ -120,26 +121,26 @@ cxPack({
         ] },
         // ── 3.10: production — answer ──
         { id: "f3.10", ex: "3.10", t: "answer", end: true, title: "¿Qué es? ¿Quién es?", how: "Contesta con una oración completa y las palabras entre paréntesis.", items: [
-          { q: "Qui est-ce ? (mon frère)", a: ["C'est mon frère."], r: ["cet.noun"] },
+          { q: "Qui est-ce ? (mon frère)", a: ["C'est mon frère."], also: ["Ça, c'est mon frère."], r: ["cet.noun"] },
           { q: "Quelle est la profession de Marie ? (infirmière)", a: ["Elle est infirmière.", "Marie est infirmière.", "C'est une infirmière."], r: ["cet.il"] },
           { q: "Qu'est-ce que c'est ? (un cadeau)", a: ["C'est un cadeau."], r: ["cet.noun"] },
-          { q: "Le film est bien ? (oui, très bon)", a: ["Oui, il est très bon.", "Oui, c'est très bon."], r: ["cet.adj", "cet.il"] },
-          { q: "Il y a un restaurant ici ? (oui, deux)", a: ["Oui, il y a deux restaurants.", "Oui, il y en a deux.", "Oui, il y a deux restaurants ici."], r: ["cet.ilya"] },
-          { q: "Où est la gare ? (à droite)", a: ["Elle est à droite.", "La gare est à droite.", "C'est à droite."], r: ["cet.ilya"] },
-          { q: "Comment est ton appartement ? (petit)", a: ["Il est petit.", "Mon appartement est petit.", "C'est petit."], r: ["cet.il"] },
+          { q: "Le film est bien ? (oui, très bon)", a: ["Oui, il est très bon.", "Oui, c'est très bon."], also: ["Oui, c'est un très bon film.", "Oui, le film est très bon."], r: ["cet.adj", "cet.il"] },
+          { q: "Il y a un restaurant ici ? (oui, deux)", a: ["Oui, il y a deux restaurants.", "Oui, il y en a deux.", "Oui, il y a deux restaurants ici."], also: ["Oui, ici, il y a deux restaurants.", "Oui, il y en a deux ici."], r: ["cet.ilya"] },
+          { q: "Où est la gare ? (à droite)", a: ["Elle est à droite.", "La gare est à droite.", "C'est à droite."], also: ["Elle se trouve à droite.", "La gare se trouve à droite."], r: ["cet.ilya"] },
+          { q: "Comment est ton appartement ? (petit)", a: ["Il est petit.", "Mon appartement est petit.", "C'est petit."], also: ["C'est un petit appartement."], r: ["cet.il"] },
           { q: "Paul est de quelle nationalité ? (français)", a: ["Il est français.", "Paul est français."], r: ["cet.il"] },
         ] },
         // ── 3.11: production — from Spanish ──
         { id: "f3.11", ex: "3.11", t: "translate", end: true, title: "Dilo en francés", how: "Traduce: ¿c'est, il est o il y a?", items: [
           { q: "Es mi hermana.", a: ["C'est ma sœur."], r: ["cet.noun"] },
           { q: "Ella es enfermera.", a: ["Elle est infirmière.", "C'est une infirmière."], r: ["cet.il"] },
-          { q: "Hay una farmacia en la calle.", a: ["Il y a une pharmacie dans la rue."], r: ["cet.ilya"] },
+          { q: "Hay una farmacia en la calle.", a: ["Il y a une pharmacie dans la rue."], also: ["Dans la rue, il y a une pharmacie."], r: ["cet.ilya"] },
           { q: "La farmacia está a la derecha.", a: ["La pharmacie est à droite.", "La pharmacie se trouve à droite."], r: ["cet.ilya"] },
           { q: "¡Qué rico! (es bueno)", a: ["C'est bon !", "C'est très bon !", "C'est délicieux !", "Que c'est bon !"], r: ["cet.adj"] },
           { q: "Es un buen restaurante.", a: ["C'est un bon restaurant."], r: ["cet.noun"] },
           { q: "Paul es mesero. Es amable.", a: ["Paul est serveur. Il est gentil.", "Paul est serveur. Il est sympa.", "Paul est serveur. Il est sympathique.", "Paul est serveur. Il est aimable."], r: ["cet.il"] },
           { q: "¿Hay leche?", a: ["Il y a du lait ?", "Est-ce qu'il y a du lait ?", "Y a-t-il du lait ?"], r: ["cet.ilya"] },
-          { q: "El francés es difícil. (en general)", a: ["Le français, c'est difficile.", "Le français est difficile.", "C'est difficile, le français.", "Le français, c'est dur."], r: ["cet.adj"] },
+          { q: "El francés es difícil. (en general)", a: ["Le français, c'est difficile.", "Le français est difficile.", "C'est difficile, le français.", "Le français, c'est dur."], also: ["Le français, c'est compliqué."], r: ["cet.adj"] },
           { q: "Son mis papás.", a: ["Ce sont mes parents.", "C'est mes parents."], r: ["cet.noun"] },
         ] },
         // ── 3.12: production — write your own ──

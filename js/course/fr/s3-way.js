@@ -23,7 +23,7 @@ cxPack({
           why: "En Francia primero se saluda o se pide perdón, y luego se pregunta: **Bonjour** o **Pardon, madame**. Sin eso, la pregunta suena brusca. Con un desconocido, siempre **vous**.",
           rid: ["way.ask", "way.dir", "way.far"],
           rules: [
-            "Pide así: **Pardon, je cherche** la gare · **Pour aller à** la gare, s'il vous plaît ? · **Il y a** une banque **près d'ici** ? El *a* del español no existe: je cherche **la gare**.",
+            "Pide así: **Pardon, je cherche** la gare · **Pour aller à** la gare, s'il vous plaît ? · **Il y a** une banque **près d'ici** ? Va directo, sin preposición: je cherche **la gare**.",
             "Te contestan con **vous** + presente, o con una orden: Vous **allez tout droit jusqu'au** feu · **Tournez à gauche** · **Prenez** la deuxième rue **à droite**.",
             "¿Lejos? → **C'est loin ?** — Non, **c'est à dix minutes à pied**. Se va **à** pied y **à** vélo, pero **en** métro, **en** bus, **en** voiture.",
           ],

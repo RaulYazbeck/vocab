@@ -63,11 +63,12 @@ cxPack({
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
         { t: "swap", from: "^(un|une|du|des)$", to: "^(de|d')$", rule: "neg.pasde", msg: "Después de **pas**, «{typed}» se vuelve **{right}**." },
-        { t: "extra", tok: "^(la|l')$", rule: "neg.pasde", msg: "Después de **pas**, *de la* y *de l'* quedan en **de** (d' antes de vocal)." },
+        { t: "seq", seq: ["de", "(la|l')"], rule: "neg.pasde", msg: "Después de **pas**, *de la* y *de l'* quedan en **de** (d' antes de vocal)." },
         { t: "swap", from: "^(de|d')$", to: "^(le|la|les|l')$", rule: "neg.pasde", msg: "**le, la, les** no cambian con la negación: **pas {right}**." },
         { t: "swap", from: "^(de|d')$", to: "^(un|une|du|des)$", rule: "neg.etre", msg: "Con **être** el artículo se queda: **pas {right}**." },
         { t: "missing", tok: "^(ne|n')$", rule: "neg.nepas", msg: "Falta **ne** (n' antes de vocal): va antes del verbo conjugado; con un infinitivo, **ne pas** van juntos antes de él." },
-        { t: "missing", tok: "^pas$", rule: "neg.nepas", msg: "Falta **pas**: en francés el **ne** solo no basta." },
+        { t: "swap", from: "^(plus|jamais)$", to: "^pas$", rule: "", msg: "Está bien dicho, pero aquí se pide el *no* sencillo: **ne … pas**.", hard: true },
+        { t: "missing", tok: "^pas$", no: "^(plus|jamais|rien|personne|aucune?)$", rule: "neg.nepas", msg: "Falta **pas**: en francés el **ne** solo no basta." },
         { t: "pos", tok: "^pas$", rule: "", msg: "**pas** está fuera de lugar: va {where}." },
         { t: "pos", tok: "^(ne|n')$", rule: "", msg: "**ne** está fuera de lugar: va {where}." },
         { t: "order", rule: "", msg: "Las palabras están bien; el orden no: **ne** antes del verbo conjugado, **pas** justo después (con un infinitivo, **ne pas** juntos antes de él)." },
@@ -140,15 +141,15 @@ cxPack({
         ] },
         // ── 5.6: answer with Non ──
         { id: "f5.6", ex: "5.6", t: "answer", title: "Contesta con Non", how: "Contesta con una oración completa que empiece con Non.", items: [
-          { q: "Tu as une voiture ?", a: ["Non, je n'ai pas de voiture."], r: ["neg.pasde"] },
-          { q: "Vous parlez anglais ?", a: ["Non, je ne parle pas anglais.", "Non, nous ne parlons pas anglais."], r: ["neg.nepas"] },
-          { q: "C'est ton téléphone ?", a: ["Non, ce n'est pas mon téléphone."], r: ["neg.nepas", "neg.etre"] },
-          { q: "Il y a du lait ?", a: ["Non, il n'y a pas de lait."], r: ["neg.pasde"] },
-          { q: "Elle travaille aujourd'hui ?", a: ["Non, elle ne travaille pas aujourd'hui."], r: ["neg.nepas"] },
-          { q: "Tu bois du café ?", a: ["Non, je ne bois pas de café."], r: ["neg.pasde"] },
+          { q: "Tu as une voiture ?", a: ["Non, je n'ai pas de voiture."], also: ["Non, je n'en ai pas.", "Non, nous n'avons pas de voiture."], r: ["neg.pasde"] },
+          { q: "Vous parlez anglais ?", a: ["Non, je ne parle pas anglais.", "Non, nous ne parlons pas anglais."], also: ["Non, on ne parle pas anglais.", "Non, je ne parle pas l'anglais."], r: ["neg.nepas"] },
+          { q: "C'est ton téléphone ?", a: ["Non, ce n'est pas mon téléphone."], also: ["Non, ce n'est pas le mien.", "Non, ce n'est pas à moi."], r: ["neg.nepas", "neg.etre"] },
+          { q: "Il y a du lait ?", a: ["Non, il n'y a pas de lait."], also: ["Non, il n'y en a pas."], r: ["neg.pasde"] },
+          { q: "Elle travaille aujourd'hui ?", a: ["Non, elle ne travaille pas aujourd'hui."], also: ["Non, elle ne travaille pas.", "Non, aujourd'hui, elle ne travaille pas."], r: ["neg.nepas"] },
+          { q: "Tu bois du café ?", a: ["Non, je ne bois pas de café."], also: ["Non, je n'en bois pas."], r: ["neg.pasde"] },
           { q: "C'est un problème ?", a: ["Non, ce n'est pas un problème."], r: ["neg.etre"] },
-          { q: "Vous avez un chien ?", a: ["Non, je n'ai pas de chien.", "Non, nous n'avons pas de chien."], r: ["neg.pasde"] },
-          { q: "Tu aimes le fromage ?", a: ["Non, je n'aime pas le fromage."], r: ["neg.nepas", "neg.pasde"] },
+          { q: "Vous avez un chien ?", a: ["Non, je n'ai pas de chien.", "Non, nous n'avons pas de chien."], also: ["Non, on n'a pas de chien.", "Non, je n'en ai pas.", "Non, nous n'en avons pas."], r: ["neg.pasde"] },
+          { q: "Tu aimes le fromage ?", a: ["Non, je n'aime pas le fromage."], also: ["Non, je n'aime pas ça."], r: ["neg.nepas", "neg.pasde"] },
           { q: "Il est français ?", a: ["Non, il n'est pas français."], r: ["neg.nepas"] },
         ] },
         // ── ne … pas around the first verb (passé composé, modals) ──
@@ -210,11 +211,11 @@ cxPack({
           { w: ["ce", "être", "pas", "mon téléphone"], a: ["Ce n'est pas mon téléphone."], r: ["neg.nepas", "neg.etre"] },
           { w: ["nous", "manger", "pas", "viande"], a: ["Nous ne mangeons pas de viande."], r: ["neg.pasde"] },
           { w: ["il", "vouloir", "pas", "sortir", "ce soir"], a: ["Il ne veut pas sortir ce soir."], r: ["neg.nepas"] },
-          { k: "translate", q: "No tengo tiempo hoy.", a: ["Je n'ai pas le temps aujourd'hui.", "Je n'ai pas de temps aujourd'hui."], r: ["neg.pasde"] },
-          { k: "translate", q: "No hay pan en la casa.", a: ["Il n'y a pas de pain à la maison."], r: ["neg.pasde"] },
+          { k: "translate", q: "No tengo tiempo hoy.", a: ["Je n'ai pas le temps aujourd'hui.", "Je n'ai pas de temps aujourd'hui."], also: ["Aujourd'hui, je n'ai pas le temps.", "Aujourd'hui, je n'ai pas de temps."], r: ["neg.pasde"] },
+          { k: "translate", q: "No hay pan en la casa.", a: ["Il n'y a pas de pain à la maison."], also: ["À la maison, il n'y a pas de pain.", "Il n'y a pas de pain chez moi.", "Il n'y a pas de pain chez nous.", "Il n'y a pas de pain dans la maison.", "On n'a pas de pain à la maison."], r: ["neg.pasde"] },
           { k: "translate", q: "No es un problema.", a: ["Ce n'est pas un problème."], r: ["neg.etre"] },
           { k: "translate", q: "Mi hermano no come carne.", a: ["Mon frère ne mange pas de viande."], r: ["neg.pasde"] },
-          { k: "translate", q: "Prefiero no salir esta noche.", a: ["Je préfère ne pas sortir ce soir."], r: ["neg.inf"] },
+          { k: "translate", q: "Prefiero no salir esta noche.", a: ["Je préfère ne pas sortir ce soir."], also: ["J'aime mieux ne pas sortir ce soir.", "Je préférerais ne pas sortir ce soir."], r: ["neg.inf"] },
         ] },
         // ── Production: write your own (5.8) ──
         { id: "fw.neg", ex: "5.8", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

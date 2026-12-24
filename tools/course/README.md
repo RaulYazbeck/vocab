@@ -308,6 +308,20 @@ B1 160), or the prompt's own `min`. Sheet tables wrap on a narrow phone (`gs-tab
 
 French verb codes besides the usual ones (Session 11): `fa` futur antérieur, `sp` subjonctif passé.
 
+**✍️ topics.** `js/course/fr/writing-bank.js` (`cxWriteBank([...])`, Session 12) holds 60 topics by level that belong
+to no lesson. The day's text takes the done lessons' own prompts first, then the bank at my level, and never
+repeats one while a new one is left (`cxJournalPick`).
+
+**Why it's wrong.** A section's `diag` detectors are the German ones plus, in French, options that keep a message
+from saying something false of a right sentence (`cxfDiagFits`, js/course-fr.js): `if` / `no` (a word the typed line
+must have / not have), `ifA` / `noA` (the same for the answer), `next` (the word after the one typed), `same` (both must be
+forms of one verb), `lone` (missing even if another word stands there), `end` (a seq at the end of the line). `CXF_DIAG` holds
+the slips of every lesson. The engine by itself says nothing when the form typed belongs to another verb or
+another person, or when it was another part of the sentence that moved. `t-unit-fr.mjs` keeps a list of what a message must and mustn't say.
+
+**Parity with the German app**: `tools/fr-parity/CHECKLIST.md` (feature by feature) and
+`t-screens-parity.mjs` (every screen of both real apps side by side).
+
 In a French 💬 unit (`kind: "scenario"`), polite words around a right line are right:
 `CXF.polite` takes *Bonjour, / Pardon, / … s'il vous plaît / merci / madame* away, and `cxCheck`
 judges the line (Session 10). An answer that must have them writes them itself.
@@ -331,10 +345,10 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node coverage.mjs --lang fr [--write]   # the inventory, theme by theme (→ tools/course-fr/COVERAGE.md)
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
     node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
-                                      # (--matrix: 42/54 at Session 9, 23 Dec 2026 — PLAN-FR.md §7, §10)
+                                      # (--matrix: 42/54 at Session 11, 23 Dec 2026 — PLAN-FR.md §7, §10)
     node sim-app.mjs --lang fr --days 45
     node sim-app.mjs --lang fr --days 105 --must s1.order,s1.pc   # these lessons met, done and in review by the
-                                      # end (check-all: fr.sim-app-long, 170 days, Stage 1 and 2A)
+                                      # end (check-all: fr.sim-app-long, 245 days, every lesson)
     node ../course-fr/strings.mjs     # the screen strings still missing their Spanish
     APP=fr node ../sync/sim-two-devices.mjs   # S.course and S.writing across two devices (gv5_fr)
 

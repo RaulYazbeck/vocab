@@ -566,7 +566,7 @@ globalThis.__today = "2026-12-14";
     ["f12.18", "Ellos se mudaron recientemente.", "Ils ont déménagé récamment."],
     ["f12.18", "Entendiste mal mi pregunta.", "Tu as compris mal ma question."],
     ["f2.27", "Tengo un departamento nuevo.", "J'ai un nouvelle appartement."],
-    ["f2.27", "Mi ex profesora vive en Lyon.", "Mon ancien professeure habite à Lyon."],
+    ["f2.27", "Mi exprofesora vive en Lyon.", "Mon ancien professeure habite à Lyon."],
     ["f2.27", "Quiero mi propio cuarto.", "Je veux ma chambre propre."],
     ["f2.27", "Es la última vez.", "C'est la fois dernière."],
     ["f13.6", "Decidimos no comprarlo.", "Nous n'avons pas décidé de l'acheter."],
@@ -1277,12 +1277,82 @@ ok(/au/.test(C.CXF.contract(["mal", "a", "le", "dos"], ["mal", "au", "dos"])) &&
   }
 }
 
+// ── Session 12: the writing plan — no topic twice until the finish date ──
+{
+  fresh();
+  const secs = C.CX.sections.filter(s => s.built), keep = C.cxLevel, today = globalThis.__today;
+  // the course at its real pace (sim.mjs --app fr): A1 to 1 Feb, A2 to 20 Apr, B1 to 10 Jul, then the bonus
+  // — each level's lessons done one after the other
+  const lvOf = d => d < "2027-02-01" ? "A1" : d < "2027-04-20" ? "A2" : "B1", span = { A1: ["2026-12-14", 49], A2: ["2027-02-01", 78], B1: ["2027-04-20", 81], C1: ["2027-07-10", 31] };
+  const by = {}; secs.forEach(s => { const k = span[s.level] && s.prio !== "C" ? s.level : "C1"; (by[k] = by[k] || []).push(s); });
+  const when = {}; Object.entries(by).forEach(([k, l]) => l.forEach((s, i) => { when[s.id] = C.addDays(span[k][0], Math.round(span[k][1] * (i + 1) / l.length)); }));
+  const texts = []; let cur = "";
+  C.cxLevel = () => lvOf(cur);
+  for (let d = "2026-12-14"; d <= "2027-08-15"; d = C.addDays(d, 1)) {
+    cur = d;
+    secs.forEach(s => { if (d >= when[s.id]) { C.S.course.sec[s.id] = { st: 3 }; (s.verb || []).forEach(v => { C.S.verb.sh[v] = 1; }); } });
+    if (!C.cxWriteDue(d)) continue;
+    const p = C.cxJournalPick(0), W = C.cxWritingStore(), y = d.slice(0, 4);
+    if (p) (W[y] || (W[y] = [])).push({ id: "t" + texts.length, d, p: p.id, t: "x", w: 99 });
+    texts.push({ d, p: p && p.id, lv: p && p.lv, want: lvOf(d) });
+  }
+  ok(texts.length >= 100 && texts.length <= 108, `to the finish date, three texts a week: ${texts.length}`);
+  ok(texts.every(t => t.p) && new Set(texts.map(t => t.p)).size === texts.length, "never without a topic, never the same one twice");
+  const off = texts.filter(t => t.lv !== t.want);
+  ok(!off.length, `each at the course's level of that day (${off.slice(0, 4).map(t => t.d + " " + t.lv).join(", ")})`);
+  const left = [...C.CX.journal, ...C.CX.wbank].length - texts.length;
+  ok(left >= 15, `topics to spare (${left})`);
+  // ↻ another topic and the themes never bring a written one back while there are new ones
+  const used = new Set(texts.map(t => t.p));
+  ok([...Array(left)].every((_, k) => !used.has(C.cxJournalPick(k).id)), "↻ another topic: only new ones");
+  ok(C.cxJournalPool("", "B1")[0] && !used.has(C.cxJournalPool("", "B1")[0]), "🎲 the first of a level is new");
+  ok(C.cxJournalPool("city", "B1").some(id => /^wb\./.test(id)), "a theme holds the bank's topics too");
+  C.cxLevel = keep; globalThis.__today = today; fresh();
+  // a done lesson's prompt comes before the bank's
+  C.S.course.sec["s0.neg"] = { st: 3 };
+  if (C.cxSecDone("s0.neg")) ok(!/^wb\./.test(C.cxJournalPick(0).id), "a done lesson's prompt before the bank's topics");
+  const p0 = C.cxJournalPick(0), n0 = C.cxWritePos(p0);
+  ok(n0[0] === 1 && n0[1] === 22, `the first text at A1: topic 1 of 22 (${n0})`);
+  fresh();
+}
+
 // ── answers tried by hand (natural.txt): + right, - wrong ──
 for (const L of fs.readFileSync(new URL("./natural.txt", import.meta.url), "utf8").split("\n")) {
   if (!/^[+-] \|/.test(L)) continue;
   const [sign, sid, q, ...typed] = L.split(" | "), st = C.CX.sets[sid], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q);
   if (!it) { ok(false, `natural.txt: ${sid} «${q}» is gone`); continue; }
   for (const t of typed) { const x = C.cxCheck(it, t, C.cxSection(st.sec)); ok(!!x.ok === (sign === "+"), `${sid}: «${t}» is ${sign === "+" ? "right" : "wrong"}`, J(x)); }
+}
+
+// ── why it's wrong, told truthfully (Session 12, three readers): "says" must be in the message, "!says" must not ──
+for (const [sid, q, t, says] of [
+  ["f4.18", "¿A quién buscas?", "Qu'est-ce que tu cherches ?", "Es una persona: **qui**"],
+  ["f4.18", "¿Con quién vives?", "Avec que tu habites ?", "Es una persona: **qui**"],
+  ["f5.6", "Tu as une voiture ?", "Non, je n'ai plus de voiture.", "aquí se pide el *no* sencillo"],
+  ["f3.11", "Hay una farmacia en la calle.", "C'est une pharmacie dans la rue.", "il y a"],
+  ["f11.6", "No duermo por el ruido.", "Je ne dors pas pour le bruit.", "à cause de"],
+  ["f11.6", "No duermo por el ruido.", "Je ne dors pas à cause de ce bruit.", "!se contrae"],
+  ["f11.6", "No es lunes, sino martes.", "Ce n'est pas lundi, sinon mardi.", "**mais**"],
+  ["f4.6", "¿Él tiene hijos?", "A-il des enfants ?", "a-**t**-il"],
+  ["f3.6", "Es tarde.", "C'est tard.", "il est tard"],
+  ["f9.7", "Fui al cine.", "J'ai été au cinéma.", "aquí practicas **aller**"],
+  ["f9.7", "Vimos una buena película.", "On a regardé un bon film.", "!irregular"],
+  ["f15.10", "Espero que vengas el sábado.", "J'attends que tu viennes samedi.", "**espérer**"],
+  ["f10.17", "Depende del clima.", "Ça dépend de le temps.", "**du**"],
+  ["f12.13", "Hay más gente que ayer.", "Il y a plus monde que hier.", "Falta **de**"],
+  ["f9.26", "¿Te acuerdas de mí?", "Tu te souviens de me ?", "moi, toi"],
+  ["f14.13", "No entiendo lo que dices.", "Je ne comprends pas qu'est-ce que tu dis.", "**ce que**"],
+  ["f11.13", "Come antes de que se enfríe. (la sopa)", "Mange avant qu'elle refroidit.", "refroidisse"],
+  ["f18.7", "Pourquoi tu appelles la police ? (on / voler ma voiture)", "Je me suis fait volé ma voiture.", "**infinitivo**"],
+  ["f13.11", "Déjame hablar.", "Laisse-me parler.", "laisse-**moi**"],
+  ["f3.23", "Eres tú quien tiene los boletos.", "Tu es toi qui as les billets.", "c'est toi qui"],
+  ["f8.29", "¿París? Nunca he ido.", "Paris ? Je n'y suis pas jamais allé.", "Sobra **pas**"],
+  ["f19.4", "Buenas noches. (te vas a dormir)", "Bonsoir.", "**bonne nuit**"],
+  ["f9.42", "¿Qué harías tú?", "Vous feriez quoi ?", "!la forma no es esa"],
+  ["f15.3", "Tenemos que hacer la limpieza.", "Il faut que nous nettoyons la maison.", "!ménage"],
+]) {
+  const st = C.CX.sets[sid], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q), x = it && C.cxCheck(it, t, C.cxSection(st.sec)), m = x && x.msg || "";
+  ok(x && !x.ok && (says[0] === "!" ? !m.includes(says.slice(1)) : m.includes(says)), `why it's wrong: ${sid} «${t}» ${says[0] === "!" ? "does not say" : "says"} «${says.replace(/^!/, "")}»`, m);
 }
 
 console.log(`course unit (fr): ${pass} passed, ${fail} failed`);

@@ -98,7 +98,7 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | 3.3 | transform · 10 | mirrored | `f3.3` De nous a on · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.4 | answer · 10 | mirrored | `f3.4` Contesta con el pronombre · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.5 | compose · 8 | mirrored | `f3.5` Constrúyela tú · 10 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
-| 3.6 | translate · 8 | mirrored | `f3.6` Dilo en francés · 11 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
+| 3.6 | translate · 8 | mirrored | `f3.6` Dilo en francés · 12 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.7 | write-own · 6 | mirrored | `f3.7` Escribe la tuya · 8 | A1 · Pronombres sujeto: tu / vous, on, il / elle para cosas · S4 |
 | 3.8 | fill · 10 | mirrored | `f3.8` ¿C'est, il est o elle est? · 10 | A1 · C'est / il est · il y a · S4 |
 | 3.9 | transform · 10 | mirrored | `f3.9` Completa la presentación · 10 | A1 · C'est / il est · il y a · S4 |
@@ -108,7 +108,7 @@ Each exercise of the inventory (our own plan, 4–8 per lesson, ending in produc
 | 3.13 | fill · 10 | mirrored | `f3.13` ¿mon, ma o mes? · 12 | A1 · Posesivos y demostrativos · S4 |
 | 3.14 | transform · 10 | mirrored | `f3.14` su: ¿de quién? · 10 | A1 · Posesivos y demostrativos · S4 |
 | 3.15 | transform · 10 | mirrored | `f3.15` De quién es, con un posesivo · 10 | A1 · Posesivos y demostrativos · S4 |
-| 3.16 | answer · 10 | mirrored | `f3.16` Dilo en francés · 10 | A1 · Posesivos y demostrativos · S4 |
+| 3.16 | answer · 10 | mirrored | `f3.16` Dilo en francés · 11 | A1 · Posesivos y demostrativos · S4 |
 | 3.17 | compose · 8 | mirrored | `f3.17` ¿ce, cet, cette o ces? · 10 | A1 · Posesivos y demostrativos · S4 |
 | 3.18 | translate · 8 | mirrored | `f3.18` De «un» a «este» · 10 | A1 · Posesivos y demostrativos · S4 |
 | 3.19 | write-own · 6 | mirrored | `f3.19` Escribe la tuya · 8 | A1 · Posesivos y demostrativos · S4 |

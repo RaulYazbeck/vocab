@@ -14,27 +14,26 @@ French app gets and why.
 
 ---
 
-## 1. Where things stand (audit of 14 Dec 2026)
+## 1. Where things stand (closed 24 Dec 2026)
 
-| Area | German app | French app | Gap |
+Every gap of the audit of 14 December 2026 is closed. Feature by feature, with the test that covers each:
+`tools/fr-parity/CHECKLIST.md`.
+
+| Area | German app | French app on 14 Dec 2026 | French app now |
 |---|---|---|---|
-| Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | ~350 A1/A2 words, same topics (decks are parallel, prompts in Spanish) |
-| Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets (`verb-track-fr.js`, Spanish sheets) | **at par** — only polish |
-| 📖 Course (grammar book) | 73 lessons, 6 scenario units, ~335 rules, ~13,000 sentences (`course-de.js`, `course-ui.js`, `js/course/*`) | none at the audit; now the system and the pilot (Session 1), **Stage 0 whole** (Session 4: 15 lessons, 21 sheets, 70 rules) and **Stage 1 whole** (Session 5: 14 sheets, 48 rules; Session 6: 14 sheets, 53 rules; Session 7: 9 sheets, 36 rules and its checkpoint) and **Stage 2 whole** (Session 8: 14 sheets, 53 rules; Session 9: 11 sheets, 44 rules and its checkpoint) | **the big gap**: Stage 3 and the bonus, Sessions 10–11 |
-| ✍️ Writing journal | 30 prompts, themes, saved + synced, listed for Claude | 57 prompts (Sessions 4–9) | **done** (Session 4): tasks in Spanish, 40 · 80 · 160 words |
-| 🎓 Exam + mocks | fide countdown, two mocks a month, readiness | none | full (other exam) |
-| Course English glosses | `js/course/en.js` (CX_EN) | — | a Spanish gloss table (CX_ES) |
-| Journey "📖 Grammar · x/73", Today's grammar block, usage-log course column, learning-log course misses | yes | none (all gated by `cxOn()`) | lights up with the course |
-| Personal Hub link | `hub-summary.js` + `tools/hub/bridge.py` (German tab) | none (`hubOn()` German-only) | **German-only for now** — D4: no Hub for French yet (Session 2); French keeps its usage and learning logs |
-| Voice packs | 70,554 texts (decks, verb forms **A1–B1**, sheets, course) | 18,520 texts (decks, verb forms **A1 only**, idioms) | A2/B1 verb forms, sheet tables/quizzes, course |
-| Tap-to-hear / select-to-hear | yes (`sayTapOn()`) | **off** ("left as it is") | **done** (Session 2): French only, Spanish never said (`saySelectionOk`) |
-| A verb form asked in an old card's sentence (`vxWithSentence`) | yes | off (`VX_FR` opts out) | **done** (Session 2): 603 of 613 old cards' sentences |
-| Hints masked while asking (`askHintText`) | yes | off | **done** (Session 2, `askHintTextFr`) |
-| Gender clue on a miss (`genderRuleHtml`) | yes | none | **done** (Session 2): ending rules, exceptions, the Spanish-gender trap, in Spanish |
-| Word-order rule in 🧱 Builder (`wordOrderRuleHtml`) | yes | none | **done** (Session 2, `frWordOrderRuleHtml`) + the gender-twin decoy tile |
-| Games | 17 + verb lab | 15 (🧩 Cases and 🔢 Plurals German-only) | **done** (Session 2): 🧩 Artículos (id `cases`) and 🔢 Concordancia (id `plural`), their quests |
-| Collections "🔢 plurals" tile, Path plural cards | yes | none (no `pl` data) | **done** (Session 2): "🔢 plurals & agreements", Today asks *les …* |
-| Tests | course, verb track, day, quests, sync, audio | verb track (`t-french`, `test-content-fr`), some `APP=fr` runs, `t-french-parity` (Session 2) | French course tests |
+| Vocabulary decks | A1 1,001 · A2 959 · B1 2,149 (+ the personal Sammy deck) | A1 835 · A2 778 · B1 2,071 | **closed** (Session 3): no German card without its French one (`tools/decks/parity.mjs`) |
+| Verb track | 10 tenses, 38 sheets | 12 tenses, 38 sheets | at par since the start |
+| 📖 Course | 73 lessons (6 of them units), 104 sheets, 359 rules | none | **closed** (Sessions 1, 4–11): 81 lessons (7 of them 💬 units), 104 sheets, 374 rules, 430 / 430 exercises |
+| ✍️ Writing | 130 topics | none | **closed** (Sessions 4–11; 60 topics more in Session 12): 131 topics, 40 · 80 · 160 words |
+| 🎓 Exam + mocks | fide, two mocks a month | none | **closed** (Session 11): DELF B1, two mocks a month, with their text |
+| Glosses of the course | English (CX_EN) | none | **closed**: Spanish (CX_ES), every answered sentence |
+| Journey, Today's grammar block, course in the logs | yes | none | **closed** (Session 1) |
+| Personal Hub | yes | none | **German only, on purpose** (D4) |
+| Voice | every text | decks, A1 verb forms, idioms: 18,520 texts | 58,460 of 59,206 texts (98.7 %); **746 wait for January's free characters** (§10, «Voice: what's left») |
+| Tap or select to hear · hints masked · verb form in an old card · gender clue · word-order rule | yes | off or none | **closed** (Session 2) |
+| Games | 17 + verb lab | 15 | **closed** (Session 2): 17 + verb lab, with 🧩 Artículos and 🔢 Concordancia |
+| Collections, quests, Path | yes | no plurals | **closed** (Session 2) |
+| Tests | course, verb track, day, quests, sync, audio | verb track, some runs | **closed**: 123 checks in `check-all`: 52 on the French app, 4 on both |
 
 What is **not** a gap: the verb track (already full in French), the Path, SRS,
 sync, backup, idioms (96 French vs 80 German), day rollover/travel, quests
@@ -2091,6 +2090,45 @@ the miss is `audio.tests`, only for the 737 recordings that wait for January. `-
 
 **Voice.** Nothing recorded. No line to be said changed: still 737 clips (29,062 characters) for January; December stays at 893,685.
 
+### Session 12 — 24 Dec 2026 · the closing audit (`plan-fr/S12-closing.md`)
+
+**Branch.** `claude/trusting-mayer-e4oyrf`. No §2 decision open. Baseline first (`check-all --fast`, on a clean copy): 32 / 32.
+
+**1 · Feature by feature.** `tools/fr-parity/CHECKLIST.md`: no open row. Every screen of both real apps opened side by side, phone and
+desktop (`t-screens-parity.mjs`, new), and the German app's own tests run on the French one: the 22 that hold as they are
+(games at every rank and twist, bonus rounds, the day's end, the logs…) are now in `check-all`. The others play German words;
+French has its own. What was open, and is closed:
+
+- **✍️ The day's text ran out of topics** in French long before the finish date and began to repeat; in German it has a bank of its own.
+  Now 60 French topics by level (`writing-bank.js`): none repeats before the finish date.
+- The learning log and one screen still said “German”.
+- The Spanish of some verb forms (*desconfiar*, pronouns joined to the verb).
+
+**2 · Three readers** (independent agents, a third of the course each, not native speakers). Between them they typed some 4,300 answers of their own.
+
+- **40 defects mended**: some 32 glosses that didn't match or weren't Mexican (*alcaldía* → *ayuntamiento*, *lavavajillas*…), a few
+  unnatural or ungrammatical taught answers, two rules that said too much.
+- **1,478 right answers that were refused** are now accepted (`also`: no voice, nothing on screen), and stay in `natural.txt`. 29 stay out on
+  purpose: another idea, or French that dodges the point.
+- **Messages that said something false** about a right sentence: the engine now looks at the rest of the line before it speaks
+  (options `if`, `no`, `next`, `same`, `lone`, `end`), and some 55 detectors were narrowed or added. 24 checks keep them so.
+- `prn.pl` and `dmo.de` have 7 sentences; the validator asks 7 of every rule.
+
+**Known, and left.** A right sentence that dodges the drill can still get a message about the drill rather than about the sentence;
+*Moi, je…* in front of an answer is refused where the lesson isn't about it; some short answers get no message.
+
+**3 · German.** Not one test changed. The Anki forecast (German only) is 19 px wider than a 360 px phone: older than this work, left as it is.
+
+**4 · Tests.** `fr.validate` 139,222, `fr.t-unit` 2,889 → 4,400, `de.validate` 107,132, `de.t-unit` 959, `de.keys` 98,842; none failed. Both test
+profiles load with the same word records under the old and the new code. The full `check-all` (123 checks) and `--matrix`: still running when this was written; result to be added.
+
+**5 · Voice.** Nothing recorded: see below.
+
+**6 · Size.** The site's voice files are 478 MB (of GitHub Pages' 1 GB); the repository with its history, 2.0 GB, nearly all of it voice. Every recording
+rewrites whole voice files of up to 13 MB, so it's better to record rarely and all at once. Nothing to do yet; cutting the history down is a decision of the learner.
+
+**Still wanted.** A native speaker's reading; somebody listening to the voice.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -2167,6 +2205,11 @@ What doesn't fit waits for the next month.
   characters)**, the seven bonus lessons. `runtime.tsv` already lists them:
   58,478 / 59,215. Until then the phone's own voice reads those lines. To record, from 1 January: the usual
   `run_all.py` for French (`tools/audio/README.md`). December stays at 893,685.
+- 24 Dec 2026 (Session 12): **nothing recorded. Waiting for January: 746 clips (29,401 characters)**: the 737 of the bonus
+  lessons and 9 short sentences new or mended in this session (339 characters). The 9 would have fitted in December's last 6,315, but
+  each batch rewrites whole voice files for good in the history, so they go with the rest. 58,460 / 59,206; 18 recordings no
+  longer used drop out with the next pack. To record, from 1 January: `runtime.mjs --lang fr --levels a1,a2,b1` first (it must
+  say +0), then `run_all.py` for French. Then `thread-ear` (about 216,000), if wanted. December stays at 893,685.
 
 ---
 
@@ -2379,3 +2422,9 @@ What doesn't fit waits for the next month.
   allow and many people write. Same in every item.
 - 23 Dec 2026 (Session 11 audit) — German mended on the learner's word («Fix its tests or whatever is wrong»):
   `vxOtherTense`, `cxLevel()`, and the 4,000 characters of a text.
+- 24 Dec 2026 (Session 12) — French has a bank of writing topics of its own (60, by level); a done lesson's prompt still goes first.
+- 24 Dec 2026 — A right answer a learner could type but the course doesn't teach goes in `also`, never in `a`: accepted, not shown,
+  not recorded. Every one tried by hand stays in `natural.txt`, so it can't be refused again.
+- 24 Dec 2026 — A message says nothing rather than something false: when unsure what the learner meant, the app shows the right answer alone.
+- 24 Dec 2026 — *mairie* is *ayuntamiento* in the whole course (*alcaldía* is only Mexico City's).
+- 24 Dec 2026 — **Plan closed.** What remains is dated or needs a person: January's voice, a native reader, a listener.

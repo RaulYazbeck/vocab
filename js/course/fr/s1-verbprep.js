@@ -93,6 +93,8 @@ cxPack({
         { t: "swap", from: "^(du|des)$", to: "^(de|d')$", rule: "vpr.part", msg: "Aquí va solo **{right}**, sin artículo: *du* y *des* desaparecen después de **de**." },
         { t: "swap", from: "^(au|aux)$", to: "^(de|d'|du|des)$", rule: "", msg: "Aquí no va *à*, sino **de**: **{right}**.", hard: true },
         { t: "swap", from: "^(de|d'|du|des)$", to: "^(a|au|aux)$", rule: "", msg: "Aquí no va *de*, sino **à**: **{right}**.", hard: true },
+        { t: "seq", seq: ["de", "(le|les)"], rule: "", msg: "**de + le** se contrae en **du**, **de + les** en **des**.", hard: true },
+        { t: "swap", from: "^(touche|touches|touchent)$", to: "^(joue|joues|jouent)$", rule: "", msg: "*Tocar* un instrumento es **jouer de**: je **joue du** piano.", hard: true },
         { t: "swap", from: "^(le|les)$", to: "^(du|des)$", rule: "", msg: "Falta **de**: con el artículo queda **{right}**." },
         { t: "swap", from: "^(le|les)$", to: "^(au|aux)$", rule: "", msg: "Falta **à**: con el artículo queda **{right}**." },
         { t: "missing", tok: "^(de|d')$", rule: "", msg: "Falta **de** (o **d'**): va pegado a este verbo y no se quita." },
@@ -135,8 +137,8 @@ cxPack({
         // ── 10.13: besoin, envie, peur ──
         { id: "f10.13", ex: "10.13", t: "transform", title: "Necesitar, tener ganas", how: "Dilo con la expresión del paréntesis. Ojo con *du, de la, des*.", place: false, d: ["du", "à", "un"], items: [
           { q: "Je veux dormir. (avoir besoin)", a: ["J'ai besoin de dormir."], r: ["vpr.avoir"], vf: [["avoir", "pr", "je"]] },
-          { q: "Il veut un café. (avoir envie)", a: ["Il a envie d'un café."], r: ["vpr.avoir"], vf: [["avoir", "pr", "il"]] },
-          { q: "Nous voulons du temps. (avoir besoin)", a: ["Nous avons besoin de temps."], r: ["vpr.part", "vpr.avoir"], vf: [["avoir", "pr", "nous"]] },
+          { q: "Il veut un café. (avoir envie)", a: ["Il a envie d'un café."], also: ["Il a envie de boire un café."], r: ["vpr.avoir"], vf: [["avoir", "pr", "il"]] },
+          { q: "Nous voulons du temps. (avoir besoin)", a: ["Nous avons besoin de temps."], also: ["On a besoin de temps."], r: ["vpr.part", "vpr.avoir"], vf: [["avoir", "pr", "nous"]] },
           { q: "Tu veux des vacances ? (avoir envie)", a: ["Tu as envie de vacances ?"], r: ["vpr.part", "vpr.avoir"], vf: [["avoir", "pr", "tu"]] },
           { q: "Ils veulent de l'argent. (avoir besoin)", a: ["Ils ont besoin d'argent."], r: ["vpr.part", "vpr.avoir"], vf: [["avoir", "pr", "ils"]] },
           { q: "Elle veut sortir ce soir. (avoir envie)", a: ["Elle a envie de sortir ce soir."], r: ["vpr.avoir"], vf: [["avoir", "pr", "il"]] },
@@ -169,15 +171,15 @@ cxPack({
         ] },
         // ── 10.15: production — answer ──
         { id: "f10.15", ex: "10.15", t: "answer", end: true, title: "Contesta", how: "Contesta con una oración completa y lo que hay en el paréntesis.", items: [
-          { q: "Tu penses à quoi ? (les vacances)", a: ["Je pense aux vacances."], r: ["vpr.a", "vpr.map"], vf: [["penser", "pr", "je"]] },
+          { q: "Tu penses à quoi ? (les vacances)", a: ["Je pense aux vacances."], also: ["Je pense à mes vacances."], r: ["vpr.a", "vpr.map"], vf: [["penser", "pr", "je"]] },
           { q: "De quoi vous parlez ? (le film)", a: ["Nous parlons du film.", "On parle du film."], r: ["vpr.de"] },
           { q: "Tu as besoin de quoi ? (un parapluie)", a: ["J'ai besoin d'un parapluie."], r: ["vpr.avoir"], vf: [["avoir", "pr", "je"]] },
           { q: "Il joue de quel instrument ? (le piano)", a: ["Il joue du piano."], r: ["vpr.jouer"], vf: [["jouer", "pr", "il"]] },
           { q: "À quoi est-ce que tu joues ? (le tennis)", a: ["Je joue au tennis."], r: ["vpr.jouer"], vf: [["jouer", "pr", "je"]] },
           { q: "Elle rêve de quoi ? (un grand jardin)", a: ["Elle rêve d'un grand jardin."], r: ["vpr.de", "vpr.map"], vf: [["rêver", "pr", "il"]] },
           { q: "Tu as envie de quoi ? (dormir)", a: ["J'ai envie de dormir."], r: ["vpr.avoir"], vf: [["avoir", "pr", "je"]] },
-          { q: "Tu te souviens de Paul ? (oui)", a: ["Oui, je me souviens de lui.", "Oui, je me souviens de Paul.", "Oui, je me souviens bien de lui.", "Oui, je me souviens bien de Paul."], r: ["vpr.pers", "vpr.de"], vf: [["se souvenir", "pr", "je"]] },
-          { q: "Qui s'occupe des enfants ? (leur grand-mère)", a: ["Leur grand-mère s'occupe des enfants.", "Leur grand-mère s'occupe d'eux.", "C'est leur grand-mère qui s'occupe des enfants."], r: ["vpr.de", "vpr.pers"], vf: [["s'occuper", "pr", "il"]] },
+          { q: "Tu te souviens de Paul ? (oui)", a: ["Oui, je me souviens de lui.", "Oui, je me souviens de Paul.", "Oui, je me souviens bien de lui.", "Oui, je me souviens bien de Paul."], also: ["Oui, je me souviens très bien de lui."], r: ["vpr.pers", "vpr.de"], vf: [["se souvenir", "pr", "je"]] },
+          { q: "Qui s'occupe des enfants ? (leur grand-mère)", a: ["Leur grand-mère s'occupe des enfants.", "Leur grand-mère s'occupe d'eux.", "C'est leur grand-mère qui s'occupe des enfants."], also: ["C'est leur grand-mère qui s'en occupe.", "C'est leur grand-mère qui s'occupe d'eux."], r: ["vpr.de", "vpr.pers"], vf: [["s'occuper", "pr", "il"]] },
           { q: "Vous avez besoin d'argent ? (non)", a: ["Non, nous n'avons pas besoin d'argent.", "Non, on n'a pas besoin d'argent.", "Non, je n'ai pas besoin d'argent.", "Non, je n'en ai pas besoin.", "Non, nous n'en avons pas besoin.", "Non, on n'en a pas besoin."], r: ["vpr.part", "vpr.avoir"] },
         ] },
         // ── 10.16: production — build ──
@@ -194,12 +196,12 @@ cxPack({
         // ── 10.17: production — from Spanish ──
         { id: "f10.17", ex: "10.17", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. No traduzcas la preposición: usa la del verbo francés.", items: [
           { q: "Pienso en ti.", a: ["Je pense à toi.", "Je pense à vous."], r: ["vpr.map", "vpr.pers"], vf: [["penser", "pr", "je"]] },
-          { q: "Necesito un doctor.", a: ["J'ai besoin d'un médecin.", "J'ai besoin d'un docteur.", "Il me faut un médecin.", "Il me faut un docteur."], r: ["vpr.avoir"] },
+          { q: "Necesito un doctor.", a: ["J'ai besoin d'un médecin.", "J'ai besoin d'un docteur.", "Il me faut un médecin.", "Il me faut un docteur."], also: ["J'ai besoin de voir un médecin."], r: ["vpr.avoir"] },
           { q: "Toco el piano.", a: ["Je joue du piano.", "Je fais du piano."], r: ["vpr.jouer"] },
-          { q: "Sueño con una casa en el campo.", a: ["Je rêve d'une maison à la campagne."], r: ["vpr.map"], vf: [["rêver", "pr", "je"]] },
+          { q: "Sueño con una casa en el campo.", a: ["Je rêve d'une maison à la campagne."], also: ["Je rêve d'avoir une maison à la campagne."], r: ["vpr.map"], vf: [["rêver", "pr", "je"]] },
           { q: "Tengo ganas de dormir.", a: ["J'ai envie de dormir."], r: ["vpr.avoir"], vf: [["avoir", "pr", "je"]] },
-          { q: "Hablamos de la película.", a: ["Nous parlons du film.", "On parle du film.", "Nous avons parlé du film.", "On a parlé du film."], r: ["vpr.de"] },
-          { q: "Depende del clima.", a: ["Ça dépend du temps.", "Cela dépend du temps.", "Ça dépend de la météo."], r: ["vpr.de"] },
+          { q: "Hablamos de la película.", a: ["Nous parlons du film.", "On parle du film.", "Nous avons parlé du film.", "On a parlé du film."], also: ["On discute du film."], r: ["vpr.de"] },
+          { q: "Depende del clima.", a: ["Ça dépend du temps.", "Cela dépend du temps.", "Ça dépend de la météo."], also: ["Cela dépend de la météo.", "Ça dépend du temps qu'il fait."], r: ["vpr.de"] },
           { q: "Ellos necesitan tiempo.", a: ["Ils ont besoin de temps.", "Il leur faut du temps."], r: ["vpr.part", "vpr.avoir"] },
           { q: "Mi hermana juega tenis.", a: ["Ma sœur joue au tennis.", "Ma sœur fait du tennis."], r: ["vpr.jouer"] },
           { q: "Ella participa en la fiesta.", a: ["Elle participe à la fête."], r: ["vpr.map", "vpr.a"], vf: [["participer", "pr", "il"]] },

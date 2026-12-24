@@ -123,10 +123,10 @@ cxPack({
         ] },
         // ── 4.10: production — what was the question? ──
         { id: "f4.10", ex: "4.10", t: "answer", end: true, title: "¿Cuál era la pregunta?", how: "Lee la respuesta y escribe la pregunta, con **tu**. Vale cualquiera de las tres formas.", items: [
-          { q: "J'habite à Lyon. (où)", a: ["Où est-ce que tu habites ?", "Tu habites où ?", "Où tu habites ?", "Où habites-tu ?"], r: ["wqs.words", "wqs.pos"] },
+          { q: "J'habite à Lyon. (où)", a: ["Où est-ce que tu habites ?", "Tu habites où ?", "Où tu habites ?", "Où habites-tu ?"], also: ["Tu vis où ?", "Où est-ce que tu vis ?"], r: ["wqs.words", "wqs.pos"] },
           { q: "Je pars demain. (quand)", a: ["Quand est-ce que tu pars ?", "Tu pars quand ?", "Quand tu pars ?", "Quand pars-tu ?"], r: ["wqs.words", "wqs.pos"] },
           { q: "Je mange une pomme. (que)", a: ["Qu'est-ce que tu manges ?", "Tu manges quoi ?", "Que manges-tu ?"], r: ["wqs.que"] },
-          { q: "Je m'appelle Ana. (comment)", a: ["Comment tu t'appelles ?", "Tu t'appelles comment ?", "Comment t'appelles-tu ?", "Comment est-ce que tu t'appelles ?"], r: ["wqs.words", "wqs.pos"] },
+          { q: "Je m'appelle Ana. (comment)", a: ["Comment tu t'appelles ?", "Tu t'appelles comment ?", "Comment t'appelles-tu ?", "Comment est-ce que tu t'appelles ?"], also: ["Comment vous appelez-vous ?", "Vous vous appelez comment ?"], r: ["wqs.words", "wqs.pos"] },
           { q: "J'ai vingt ans. (quel âge)", a: ["Tu as quel âge ?", "Quel âge as-tu ?", "Quel âge tu as ?", "Quel âge est-ce que tu as ?"], r: ["wqs.quel"] },
           { q: "J'ai deux enfants. (combien)", a: ["Combien d'enfants as-tu ?", "Combien d'enfants tu as ?", "Tu as combien d'enfants ?", "Combien d'enfants est-ce que tu as ?", "Combien as-tu d'enfants ?"], r: ["wqs.words", "wqs.pos"] },
           { q: "Je veux un café. (que)", a: ["Qu'est-ce que tu veux ?", "Tu veux quoi ?", "Que veux-tu ?"], r: ["wqs.que"] },
@@ -135,15 +135,15 @@ cxPack({
         // ── 4.11: production — from Spanish ──
         { id: "f4.11", ex: "4.11", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Vale cualquiera de las tres formas.", items: [
           { q: "¿Dónde vives?", a: ["Où est-ce que tu habites ?", "Tu habites où ?", "Où tu habites ?", "Où habites-tu ?", "Tu vis où ?", "Où vis-tu ?", "Où tu vis ?"], r: ["wqs.words", "wqs.pos"] },
-          { q: "¿Qué haces?", a: ["Qu'est-ce que tu fais ?", "Tu fais quoi ?", "Que fais-tu ?"], r: ["wqs.que"] },
-          { q: "¿Cuánto cuesta?", a: ["Ça coûte combien ?", "Combien ça coûte ?", "C'est combien ?", "Combien est-ce que ça coûte ?", "Ça fait combien ?", "Combien est-ce que c'est ?", "Combien cela coûte ?", "Combien cela coûte-t-il ?", "Combien ça fait ?", "Il coûte combien ?", "Elle coûte combien ?", "Combien coûte-t-il ?", "Combien coûte-t-elle ?"], r: ["wqs.words", "wqs.pos"] },
-          { q: "¿Qué hora es?", a: ["Quelle heure est-il ?", "Il est quelle heure ?", "Quelle heure il est ?", "Quelle heure est-ce qu'il est ?"], r: ["wqs.quel"] },
+          { q: "¿Qué haces?", a: ["Qu'est-ce que tu fais ?", "Tu fais quoi ?", "Que fais-tu ?"], also: ["Qu'est-ce que tu es en train de faire ?", "Tu es en train de faire quoi ?"], r: ["wqs.que"] },
+          { q: "¿Cuánto cuesta?", a: ["Ça coûte combien ?", "Combien ça coûte ?", "C'est combien ?", "Combien est-ce que ça coûte ?", "Ça fait combien ?", "Combien est-ce que c'est ?", "Combien cela coûte ?", "Combien cela coûte-t-il ?", "Combien ça fait ?", "Il coûte combien ?", "Elle coûte combien ?", "Combien coûte-t-il ?", "Combien coûte-t-elle ?"], also: ["Ça vaut combien ?", "C'est à combien ?"], r: ["wqs.words", "wqs.pos"] },
+          { q: "¿Qué hora es?", a: ["Quelle heure est-il ?", "Il est quelle heure ?", "Quelle heure il est ?", "Quelle heure est-ce qu'il est ?"], also: ["Vous avez l'heure ?"], r: ["wqs.quel"] },
           { q: "¿Cómo te llamas?", a: ["Comment tu t'appelles ?", "Tu t'appelles comment ?", "Comment t'appelles-tu ?", "Comment est-ce que tu t'appelles ?"], r: ["wqs.words", "wqs.pos"] },
-          { q: "¿Por qué aprendes francés?", a: ["Pourquoi est-ce que tu apprends le français ?", "Pourquoi tu apprends le français ?", "Pourquoi apprends-tu le français ?"], r: ["wqs.words", "wqs.pos"] },
+          { q: "¿Por qué aprendes francés?", a: ["Pourquoi est-ce que tu apprends le français ?", "Pourquoi tu apprends le français ?", "Pourquoi apprends-tu le français ?"], also: ["Tu apprends le français pourquoi ?", "Pourquoi tu étudies le français ?", "Pourquoi étudies-tu le français ?"], r: ["wqs.words", "wqs.pos"] },
           { q: "¿Quién es? (señalas a alguien)", a: ["Qui est-ce ?", "C'est qui ?", "Qui c'est ?", "Qui est-ce que c'est ?"], r: ["wqs.words"] },
-          { q: "¿Cuál es tu dirección?", a: ["Quelle est ton adresse ?", "C'est quoi ton adresse ?", "C'est quoi, ton adresse ?"], r: ["wqs.quel"] },
-          { q: "¿Cuándo sale el tren?", a: ["Quand est-ce que le train part ?", "Quand part le train ?", "Le train part quand ?", "Quand le train part-il ?", "Quand est-ce que part le train ?", "Quand le train part ?"], r: ["wqs.words", "wqs.pos"] },
-          { q: "¿Cuántos hermanos tienes?", a: ["Combien de frères as-tu ?", "Combien de frères tu as ?", "Tu as combien de frères ?", "Combien de frères est-ce que tu as ?", "Combien de frères et sœurs as-tu ?", "Combien de frères et sœurs tu as ?", "Tu as combien de frères et sœurs ?", "Combien de frères et sœurs est-ce que tu as ?"], r: ["wqs.words"] },
+          { q: "¿Cuál es tu dirección?", a: ["Quelle est ton adresse ?", "C'est quoi ton adresse ?", "C'est quoi, ton adresse ?"], also: ["Ton adresse, c'est quoi ?"], r: ["wqs.quel"] },
+          { q: "¿Cuándo sale el tren?", a: ["Quand est-ce que le train part ?", "Quand part le train ?", "Le train part quand ?", "Quand le train part-il ?", "Quand est-ce que part le train ?", "Quand le train part ?"], also: ["Il part quand, le train ?", "Le train, il part quand ?", "À quelle heure part le train ?", "Le train part à quelle heure ?", "À quelle heure est-ce que le train part ?"], r: ["wqs.words", "wqs.pos"] },
+          { q: "¿Cuántos hermanos tienes?", a: ["Combien de frères as-tu ?", "Combien de frères tu as ?", "Tu as combien de frères ?", "Combien de frères est-ce que tu as ?", "Combien de frères et sœurs as-tu ?", "Combien de frères et sœurs tu as ?", "Tu as combien de frères et sœurs ?", "Combien de frères et sœurs est-ce que tu as ?"], also: ["Combien as-tu de frères ?", "Combien as-tu de frères et sœurs ?"], r: ["wqs.words"] },
         ] },
         // ── 4.12: production — write your own ──
         { id: "f4.12", ex: "4.12", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

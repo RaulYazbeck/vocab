@@ -85,6 +85,7 @@ cxPack({
       diag: [
         { t: "seq", seq: ["(dois|doit|devons|devez|doivent)", "(de|d'|que|a)"], rule: "mdl.inf", msg: "**devoir** va directo con el infinitivo, sin *de* ni *que*: *je dois partir*." },
         { t: "seq", seq: ["(peux|peut|pouvons|pouvez|peuvent|veux|veut|voulons|voulez|veulent)", "(de|d'|a|que)"], rule: "mdl.inf", msg: "Sobra la palabrita: el modal va directo con el infinitivo." },
+        { t: "seq", seq: ["faut", "(que|qu')"], if: "^(je|j'|tu|on|nous|vous|elle|ils|elles)$", rule: "", msg: "*Il faut que* + persona existe y pide subjonctif (lo verás en B1); aquí, **il faut** + infinitivo." },
         { t: "seq", seq: ["faut", "(de|d'|que|a)"], rule: "mdl.faut", msg: "**il faut** va directo con el infinitivo: *il faut partir*." },
         { t: "seq", seq: ["(le|la|l'|les|lui|leur|me|m'|te|t'|en|y)", "(peux|peut|pouvons|pouvez|peuvent|veux|veut|voulons|voulez|veulent|dois|doit|devons|devez|doivent|faut)"], rule: "mdl.pron", msg: "El pronombre tiene un solo lugar: justo antes del infinitivo, después del modal." },
         { t: "swap", from: "^(ai|as|a|avons|avez|ont)$", to: "^(dois|doit|devons|devez|doivent)$", rule: "mdl.must", msg: "*Tener que* no va con *avoir*: es **devoir**, **{right}**." },
@@ -165,8 +166,8 @@ cxPack({
         { id: "fx.mdl.4", t: "transform", title: "Corrige el error", how: "Escribe la oración bien.", place: false, fix: true, items: [
           { q: "Je dois de partir.", a: ["Je dois partir."], r: ["mdl.inf"], vf: [["devoir", "pr", "je"]] },
           { q: "Je la veux voir.", a: ["Je veux la voir."], r: ["mdl.pron"], vf: [["vouloir", "pr", "je"]] },
-          { q: "J'ai que finir ce travail.", a: ["Je dois finir ce travail."], r: ["mdl.must"], vf: [["devoir", "pr", "je"]] },
-          { q: "Il y a que attendre un peu.", a: ["Il faut attendre un peu."], r: ["mdl.faut"], vf: [["falloir", "pr", "il"]] },
+          { q: "J'ai que finir ce travail.", a: ["Je dois finir ce travail."], also: ["Il faut finir ce travail.", "Il faut que je finisse ce travail."], r: ["mdl.must"], vf: [["devoir", "pr", "je"]] },
+          { q: "Il y a que attendre un peu.", a: ["Il faut attendre un peu."], also: ["On doit attendre un peu."], r: ["mdl.faut"], vf: [["falloir", "pr", "il"]] },
           { q: "Ils peuvent pas viennent.", a: ["Ils ne peuvent pas venir."], r: ["mdl.inf", "mdl.neg"], vf: [["pouvoir", "pr", "ils"]], diag: [{ t: "swap", from: "^viennent$", to: "^venir$", rule: "mdl.inf", msg: "Solo se conjuga el modal; el otro verbo va en infinitivo: **venir**.", hard: true }] },
           { q: "Nous pouvons ne sortir pas.", a: ["Nous ne pouvons pas sortir."], r: ["mdl.neg"], vf: [["pouvoir", "pr", "nous"]] },
           { q: "Tu veux de manger ?", a: ["Tu veux manger ?"], r: ["mdl.inf"], vf: [["vouloir", "pr", "tu"]] },
@@ -176,15 +177,15 @@ cxPack({
         ] },
         // ── 9.12: production — answer ──
         { id: "f9.12", ex: "9.12", t: "answer", end: true, title: "Contesta con el modal", how: "Contesta con una oración completa y el modal de la pregunta. Con un pronombre si se puede.", items: [
-          { q: "Tu peux venir samedi ? (non)", a: ["Non, je ne peux pas venir samedi.", "Non, je ne peux pas venir.", "Non, je ne peux pas."], r: ["mdl.neg"], vf: [["pouvoir", "pr", "je"]] },
-          { q: "Tu veux voir ce film ? (oui)", a: ["Oui, je veux le voir.", "Oui, je veux voir ce film.", "Oui, je veux bien le voir.", "Oui, je veux bien voir ce film.", "Oui, je veux bien."], r: ["mdl.pron", "mdl.inf"], vf: [["vouloir", "pr", "je"]] },
-          { q: "Tu dois travailler demain ? (oui)", a: ["Oui, je dois travailler demain.", "Oui, je dois travailler."], r: ["mdl.must", "mdl.inf"], vf: [["devoir", "pr", "je"]] },
-          { q: "Il faut attendre ici ? (non: está prohibido)", a: ["Non, il ne faut pas attendre ici.", "Non, il ne faut pas."], r: ["mdl.faut", "mdl.neg"], vf: [["falloir", "pr", "il"]] },
-          { q: "Tu peux m'aider ? (oui)", a: ["Oui, je peux t'aider."], r: ["mdl.pron"], vf: [["pouvoir", "pr", "je"]] },
+          { q: "Tu peux venir samedi ? (non)", a: ["Non, je ne peux pas venir samedi.", "Non, je ne peux pas venir.", "Non, je ne peux pas."], also: ["Non, samedi, je ne peux pas.", "Non, je ne peux pas samedi.", "Non, désolé, je ne peux pas."], r: ["mdl.neg"], vf: [["pouvoir", "pr", "je"]] },
+          { q: "Tu veux voir ce film ? (oui)", a: ["Oui, je veux le voir.", "Oui, je veux voir ce film.", "Oui, je veux bien le voir.", "Oui, je veux bien voir ce film.", "Oui, je veux bien."], also: ["Oui, je voudrais le voir.", "Oui, j'aimerais bien le voir."], r: ["mdl.pron", "mdl.inf"], vf: [["vouloir", "pr", "je"]] },
+          { q: "Tu dois travailler demain ? (oui)", a: ["Oui, je dois travailler demain.", "Oui, je dois travailler."], also: ["Oui, demain, je dois travailler.", "Oui, il faut que je travaille demain."], r: ["mdl.must", "mdl.inf"], vf: [["devoir", "pr", "je"]] },
+          { q: "Il faut attendre ici ? (non: está prohibido)", a: ["Non, il ne faut pas attendre ici.", "Non, il ne faut pas."], also: ["Non, on ne doit pas attendre ici.", "Non, on ne peut pas attendre ici."], r: ["mdl.faut", "mdl.neg"], vf: [["falloir", "pr", "il"]] },
+          { q: "Tu peux m'aider ? (oui)", a: ["Oui, je peux t'aider."], also: ["Oui, bien sûr, je peux t'aider."], r: ["mdl.pron"], vf: [["pouvoir", "pr", "je"]] },
           { q: "Ils veulent parler à la directrice ? (oui)", a: ["Oui, ils veulent lui parler.", "Oui, ils veulent parler à la directrice."], r: ["mdl.pron", "mdl.forms"], vf: [["vouloir", "pr", "ils"]] },
-          { q: "On peut fumer ici ? (non)", a: ["Non, on ne peut pas fumer ici.", "Non, on ne peut pas.", "Non, vous ne pouvez pas fumer ici."], r: ["mdl.neg"] },
-          { q: "Qu'est-ce qu'il faut acheter ? (du lait)", a: ["Il faut acheter du lait."], r: ["mdl.faut"], vf: [["falloir", "pr", "il"]] },
-          { q: "À quelle heure est-ce que tu dois te lever ? (6 h)", a: ["Je dois me lever à six heures."], r: ["mdl.must", "mdl.pron"], vf: [["devoir", "pr", "je"]] },
+          { q: "On peut fumer ici ? (non)", a: ["Non, on ne peut pas fumer ici.", "Non, on ne peut pas.", "Non, vous ne pouvez pas fumer ici."], also: ["Non, il ne faut pas fumer ici.", "Non, tu ne peux pas fumer ici."], r: ["mdl.neg"] },
+          { q: "Qu'est-ce qu'il faut acheter ? (du lait)", a: ["Il faut acheter du lait."], also: ["On doit acheter du lait."], r: ["mdl.faut"], vf: [["falloir", "pr", "il"]] },
+          { q: "À quelle heure est-ce que tu dois te lever ? (6 h)", a: ["Je dois me lever à six heures."], also: ["Il faut que je me lève à six heures.", "Je dois me lever à six heures du matin."], r: ["mdl.must", "mdl.pron"], vf: [["devoir", "pr", "je"]] },
         ] },
         // ── 9.13: production — build ──
         { id: "f9.13", ex: "9.13", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga el modal; el otro verbo se queda en infinitivo.", d: ["de", "à"], items: [
@@ -201,14 +202,14 @@ cxPack({
         { id: "f9.14", ex: "9.14", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Directo al infinitivo, y el pronombre pegado a él.", items: [
           { q: "Tengo que trabajar mañana.", a: ["Je dois travailler demain.", "Il faut que je travaille demain."], r: ["mdl.must", "mdl.inf"] },
           { q: "No puedo ir.", a: ["Je ne peux pas venir.", "Je ne peux pas y aller."], r: ["mdl.neg"], vf: [["pouvoir", "pr", "je"]] },
-          { q: "Lo quiero comprar.", a: ["Je veux l'acheter.", "Je voudrais l'acheter."], r: ["mdl.pron"] },
-          { q: "Hay que reservar.", a: ["Il faut réserver.", "On doit réserver."], r: ["mdl.faut"] },
-          { q: "¿Me puedes ayudar?", a: ["Tu peux m'aider ?", "Tu pourrais m'aider ?", "Pourrais-tu m'aider ?", "Est-ce que tu pourrais m'aider ?", "Vous pouvez m'aider ?", "Vous pourriez m'aider ?", "Pourriez-vous m'aider ?"], r: ["mdl.ask", "mdl.pron"] },
-          { q: "Quisiera un café, por favor.", a: ["Je voudrais un café, s'il vous plaît.", "J'aimerais un café, s'il vous plaît.", "Je voudrais un café, s'il te plaît.", "Un café, s'il vous plaît."], r: ["mdl.ask"] },
-          { q: "No contesta: seguro está dormido.", a: ["Il ne répond pas : il doit dormir.", "Il ne répond pas, il doit dormir.", "Il ne répond pas : il doit être endormi.", "Il ne répond pas : il dort sûrement."], r: ["mdl.must"] },
-          { q: "No hay que fumar aquí.", a: ["Il ne faut pas fumer ici.", "On ne doit pas fumer ici."], r: ["mdl.faut", "mdl.neg"] },
+          { q: "Lo quiero comprar.", a: ["Je veux l'acheter.", "Je voudrais l'acheter."], also: ["J'aimerais l'acheter.", "J'ai envie de l'acheter."], r: ["mdl.pron"] },
+          { q: "Hay que reservar.", a: ["Il faut réserver.", "On doit réserver."], also: ["Il faut faire une réservation."], r: ["mdl.faut"] },
+          { q: "¿Me puedes ayudar?", a: ["Tu peux m'aider ?", "Tu pourrais m'aider ?", "Pourrais-tu m'aider ?", "Est-ce que tu pourrais m'aider ?", "Vous pouvez m'aider ?", "Vous pourriez m'aider ?", "Pourriez-vous m'aider ?"], also: ["Tu veux bien m'aider ?"], r: ["mdl.ask", "mdl.pron"] },
+          { q: "Quisiera un café, por favor.", a: ["Je voudrais un café, s'il vous plaît.", "J'aimerais un café, s'il vous plaît.", "Je voudrais un café, s'il te plaît.", "Un café, s'il vous plaît."], also: ["S'il vous plaît, je voudrais un café.", "Je voudrais bien un café, s'il vous plaît.", "Je vais prendre un café, s'il vous plaît.", "J'aimerais un café, s'il te plaît."], r: ["mdl.ask"] },
+          { q: "No contesta: seguro está dormido.", a: ["Il ne répond pas : il doit dormir.", "Il ne répond pas, il doit dormir.", "Il ne répond pas : il doit être endormi.", "Il ne répond pas : il dort sûrement."], also: ["Il ne répond pas : il doit être en train de dormir."], r: ["mdl.must"] },
+          { q: "No hay que fumar aquí.", a: ["Il ne faut pas fumer ici.", "On ne doit pas fumer ici."], also: ["Ici, il ne faut pas fumer."], r: ["mdl.faut", "mdl.neg"] },
           { q: "Ellos quieren verte.", a: ["Ils veulent te voir.", "Ils veulent vous voir."], r: ["mdl.pron", "mdl.forms"], vf: [["vouloir", "pr", "ils"]] },
-          { q: "¿Se puede pagar con tarjeta?", a: ["On peut payer par carte ?", "On peut payer avec la carte ?", "On peut payer en carte ?", "Je peux payer par carte ?"], r: ["mdl.ask", "mdl.inf"] },
+          { q: "¿Se puede pagar con tarjeta?", a: ["On peut payer par carte ?", "On peut payer avec la carte ?", "On peut payer en carte ?", "Je peux payer par carte ?"], also: ["On peut payer avec une carte ?", "On peut régler par carte ?", "On peut payer par carte bancaire ?"], r: ["mdl.ask", "mdl.inf"] },
         ] },
         // ── 9.15: production — write your own ──
         { id: "f9.15", ex: "9.15", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
@@ -320,7 +321,7 @@ cxPack({
           { q: "Je connais nager.", a: ["Je sais nager."], r: ["svr.how"], vf: [["savoir", "pr", "je"]] },
           { q: "Je sais Paris.", a: ["Je connais Paris."], r: ["svr.conn"], vf: [["connaître", "pr", "je"]] },
           { q: "Tu connais à Marie ?", a: ["Tu connais Marie ?"], r: ["svr.conn"], vf: [["connaître", "pr", "tu"]] },
-          { q: "Elle connaît où est la poste.", a: ["Elle sait où est la poste."], r: ["svr.fact"], vf: [["savoir", "pr", "il"]] },
+          { q: "Elle connaît où est la poste.", a: ["Elle sait où est la poste."], also: ["Elle sait où se trouve la poste."], r: ["svr.fact"], vf: [["savoir", "pr", "il"]] },
           { q: "Vous savez un bon médecin ?", a: ["Vous connaissez un bon médecin ?"], r: ["svr.conn"], vf: [["connaître", "pr", "vous"]] },
           { q: "Je sais à conduire.", a: ["Je sais conduire."], r: ["svr.how"], vf: [["savoir", "pr", "je"]] },
           { q: "Ils connaissent que je suis malade.", a: ["Ils savent que je suis malade."], r: ["svr.fact"], vf: [["savoir", "pr", "ils"]] },
@@ -328,15 +329,15 @@ cxPack({
         ] },
         // ── 9.18: production — answer ──
         { id: "f9.18", ex: "9.18", t: "answer", end: true, title: "¿Sabes? ¿Conoces?", how: "Contesta con una oración completa.", items: [
-          { q: "Tu sais nager ? (oui)", a: ["Oui, je sais nager."], r: ["svr.how"], vf: [["savoir", "pr", "je"]] },
-          { q: "Tu connais Marseille ? (non)", a: ["Non, je ne connais pas Marseille.", "Non, je ne connais pas.", "Non, je ne connais pas encore Marseille."], r: ["svr.conn"], vf: [["connaître", "pr", "je"]] },
-          { q: "Tu connais mes parents ? (oui)", a: ["Oui, je les connais.", "Oui, je connais tes parents.", "Oui, je les connais bien.", "Oui, je connais bien tes parents."], r: ["svr.conn"], vf: [["connaître", "pr", "je"]] },
-          { q: "Tu sais où est la gare ? (non)", a: ["Non, je ne sais pas où est la gare.", "Non, je ne sais pas.", "Non, je ne sais pas où elle est."], r: ["svr.fact"], vf: [["savoir", "pr", "je"]] },
-          { q: "Ton frère sait conduire ? (non)", a: ["Non, il ne sait pas conduire.", "Non, mon frère ne sait pas conduire."], r: ["svr.how"], vf: [["savoir", "pr", "il"]] },
-          { q: "Tu peux venir demain ? (non)", a: ["Non, je ne peux pas venir demain.", "Non, je ne peux pas venir.", "Non, je ne peux pas.", "Non, demain, je ne peux pas."], r: ["svr.can"], vf: [["pouvoir", "pr", "je"]] },
+          { q: "Tu sais nager ? (oui)", a: ["Oui, je sais nager."], also: ["Oui, je sais très bien nager."], r: ["svr.how"], vf: [["savoir", "pr", "je"]] },
+          { q: "Tu connais Marseille ? (non)", a: ["Non, je ne connais pas Marseille.", "Non, je ne connais pas.", "Non, je ne connais pas encore Marseille."], also: ["Non, je ne connais pas cette ville.", "Non, je ne la connais pas."], r: ["svr.conn"], vf: [["connaître", "pr", "je"]] },
+          { q: "Tu connais mes parents ? (oui)", a: ["Oui, je les connais.", "Oui, je connais tes parents.", "Oui, je les connais bien.", "Oui, je connais bien tes parents."], also: ["Oui, je les connais très bien."], r: ["svr.conn"], vf: [["connaître", "pr", "je"]] },
+          { q: "Tu sais où est la gare ? (non)", a: ["Non, je ne sais pas où est la gare.", "Non, je ne sais pas.", "Non, je ne sais pas où elle est."], also: ["Non, je ne sais pas où se trouve la gare.", "Non, je n'en sais rien."], r: ["svr.fact"], vf: [["savoir", "pr", "je"]] },
+          { q: "Ton frère sait conduire ? (non)", a: ["Non, il ne sait pas conduire.", "Non, mon frère ne sait pas conduire."], also: ["Non, il ne sait pas encore conduire."], r: ["svr.how"], vf: [["savoir", "pr", "il"]] },
+          { q: "Tu peux venir demain ? (non)", a: ["Non, je ne peux pas venir demain.", "Non, je ne peux pas venir.", "Non, je ne peux pas.", "Non, demain, je ne peux pas."], also: ["Non, demain je ne peux pas venir.", "Non, je ne peux pas demain."], r: ["svr.can"], vf: [["pouvoir", "pr", "je"]] },
           { q: "Tu sais que Paul est malade ? (oui)", a: ["Oui, je sais.", "Oui, je sais que Paul est malade.", "Oui, je le sais.", "Oui, je sais qu'il est malade."], r: ["svr.fact"], vf: [["savoir", "pr", "je"]] },
           { q: "On peut entrer ? (oui)", a: ["Oui, vous pouvez entrer.", "Oui, on peut entrer.", "Oui, tu peux entrer.", "Oui, nous pouvons entrer."], r: ["svr.can"] },
-          { q: "Vous connaissez ce quartier ? (oui, bien)", a: ["Oui, je connais bien ce quartier.", "Oui, nous connaissons bien ce quartier.", "Oui, on connaît bien ce quartier.", "Oui, je le connais bien.", "Oui, nous le connaissons bien.", "Oui, on le connaît bien."], r: ["svr.conn"] },
+          { q: "Vous connaissez ce quartier ? (oui, bien)", a: ["Oui, je connais bien ce quartier.", "Oui, nous connaissons bien ce quartier.", "Oui, on connaît bien ce quartier.", "Oui, je le connais bien.", "Oui, nous le connaissons bien.", "Oui, on le connaît bien."], also: ["Oui, je le connais très bien."], r: ["svr.conn"] },
         ] },
         // ── 9.19: production — from Spanish ──
         { id: "f9.19", ex: "9.19", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. ¿Saber, conocer o poder?", items: [
@@ -349,7 +350,7 @@ cxPack({
           { q: "Ya lo sé.", a: ["Je sais.", "Je le sais.", "Je le sais déjà.", "Je sais déjà."], r: ["svr.fact"], vf: [["savoir", "pr", "je"]] },
           { q: "¿Conoce un buen hotel? (de usted)", a: ["Vous connaissez un bon hôtel ?"], r: ["svr.conn"], vf: [["connaître", "pr", "vous"]] },
           { q: "¿Se puede entrar?", a: ["On peut entrer ?", "Est-ce qu'on peut entrer ?", "Je peux entrer ?", "Nous pouvons entrer ?"], r: ["svr.can"] },
-          { q: "Mi abuelo no sabe usar el teléfono.", a: ["Mon grand-père ne sait pas utiliser le téléphone.", "Mon grand-père ne sait pas se servir du téléphone.", "Mon grand-père ne sait pas utiliser son téléphone."], r: ["svr.how"], vf: [["savoir", "pr", "il"]] },
+          { q: "Mi abuelo no sabe usar el teléfono.", a: ["Mon grand-père ne sait pas utiliser le téléphone.", "Mon grand-père ne sait pas se servir du téléphone.", "Mon grand-père ne sait pas utiliser son téléphone."], also: ["Mon grand-père ne sait pas se servir d'un téléphone."], r: ["svr.how"], vf: [["savoir", "pr", "il"]] },
         ] },
         // ── 9.20: production — write your own ──
         { id: "f9.20", ex: "9.20", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

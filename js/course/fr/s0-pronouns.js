@@ -82,7 +82,9 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
-        { t: "missing", tok: "^(je|j'|tu|il|elle|on|nous|vous|ils|elles)$", rule: "prn.always", msg: "Falta el sujeto: en francés nunca se omite." },
+        { t: "swap", from: "^(suis|es|est|sommes|etes|sont)$", to: "^(ai|as|a|avons|avez|ont)$", if: "^(faim|soif|ans|froid|chaud|peur|sommeil)$", rule: "", msg: "*Tener hambre, sed, años* va con **avoir**: **{right}**.", hard: true },
+        { t: "swap", from: "^(ce|c')$", to: "^il$", if: "^(tarde?|tot|heures?|midi|minuit)$", rule: "", msg: "La hora va con **il est**: *il est tard, il est midi*.", hard: true },
+        { t: "missing", no: "^(ce|c'|ca|cela|qui|quelqu'|personne|tout)$", tok: "^(je|j'|tu|il|elle|on|nous|vous|ils|elles)$", rule: "prn.always", msg: "Falta el sujeto: en francés nunca se omite." },
         { t: "swap", from: "^(ils|elles)$", to: "^(ils|elles)$", rule: "prn.ils", msg: "Es **{right}**: elles, solo si todas son mujeres (o cosas femeninas)." },
         { t: "swap", from: "^(il|elle)$", to: "^(il|elle)$", rule: "prn.things", msg: "Es **{right}**: mira el género del sustantivo en francés." },
         { t: "swap", from: "^tu$", to: "^vous$", rule: "prn.tuvous", msg: "Aquí es de usted o son varias personas: **vous**." },
@@ -174,13 +176,13 @@ cxPack({
         ] },
         // ── 3.4: production — answer with a pronoun ──
         { id: "f3.4", ex: "3.4", t: "answer", end: true, title: "Contesta con el pronombre", how: "Oración completa. No repitas el sustantivo: usa **il, elle, ils, elles** o el pronombre que toque.", items: [
-          { q: "Où est le chat ? (dans le jardin)", a: ["Il est dans le jardin."], r: ["prn.things"] },
+          { q: "Où est le chat ? (dans le jardin)", a: ["Il est dans le jardin."], also: ["Il se trouve dans le jardin."], r: ["prn.things"] },
           { q: "Où est la voiture ? (dans la rue)", a: ["Elle est dans la rue."], r: ["prn.things"] },
-          { q: "Où sont tes parents ? (au Mexique)", a: ["Ils sont au Mexique."], r: ["prn.ils"] },
+          { q: "Où sont tes parents ? (au Mexique)", a: ["Ils sont au Mexique."], also: ["Ils habitent au Mexique.", "Ils vivent au Mexique."], r: ["prn.ils"] },
           { q: "Tu parles espagnol ? (oui)", a: ["Oui, je parle espagnol."], r: ["prn.always"] },
           { q: "Où sont Léa et Marie ? (au café)", a: ["Elles sont au café."], r: ["prn.ils"] },
           { q: "Vous êtes mexicains ? (oui, nous)", a: ["Oui, nous sommes mexicains.", "Oui, on est mexicains."], r: ["prn.always", "prn.on"] },
-          { q: "Où habite Paul ? (à Lyon)", a: ["Il habite à Lyon."], r: ["prn.always"] },
+          { q: "Où habite Paul ? (à Lyon)", a: ["Il habite à Lyon."], also: ["Il vit à Lyon."], r: ["prn.always"] },
           { q: "La soupe est chaude ? (oui)", a: ["Oui, elle est chaude."], r: ["prn.things"] },
           { q: "Tu as quel âge ? (trente ans)", a: ["J'ai trente ans."], r: ["prn.always"] },
           { q: "Les magasins sont ouverts ? (oui)", a: ["Oui, ils sont ouverts."], r: ["prn.things", "prn.ils"] },
@@ -202,15 +204,16 @@ cxPack({
         { id: "f3.6", ex: "3.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. El sujeto que el español calla, el francés lo dice.", items: [
           { q: "Soy mexicano.", a: ["Je suis mexicain.", "Je suis Mexicain."], r: ["prn.always"] },
           { q: "Tengo hambre.", a: ["J'ai faim."], r: ["prn.always"] },
-          { q: "Vivimos en París.", a: ["On habite à Paris.", "Nous habitons à Paris.", "On vit à Paris.", "Nous vivons à Paris."], r: ["prn.always", "prn.on"] },
+          { q: "Vivimos en París.", a: ["On habite à Paris.", "Nous habitons à Paris.", "On vit à Paris.", "Nous vivons à Paris."], also: ["On habite Paris.", "Nous habitons Paris."], r: ["prn.always", "prn.on"] },
           { q: "Hace frío.", a: ["Il fait froid."], r: ["prn.always"] },
-          { q: "¿Dónde está la llave? Está en la mesa.", a: ["Où est la clé ? Elle est sur la table.", "Où est la clé ? — Elle est sur la table.", "La clé est où ? Elle est sur la table."], r: ["prn.things"] },
+          { q: "¿Dónde está la llave? Está en la mesa.", a: ["Où est la clé ? Elle est sur la table.", "Où est la clé ? — Elle est sur la table.", "La clé est où ? Elle est sur la table."], also: ["Elle est où, la clé ? Elle est sur la table.", "Où se trouve la clé ? Elle est sur la table."], r: ["prn.things"] },
           { q: "¿Habla usted español?", a: ["Vous parlez espagnol ?"], r: ["prn.tuvous"] },
           { q: "Vamos al cine.", a: ["On va au cinéma.", "Nous allons au cinéma.", "Allons au cinéma !", "On va au ciné.", "Nous allons au ciné."], r: ["prn.always", "prn.on"] },
-          { q: "Mis hermanas trabajan. Están en la oficina.", a: ["Mes sœurs travaillent. Elles sont au bureau."], r: ["prn.ils"] },
-          { q: "Es tarde.", a: ["Il est tard."], r: ["prn.always"] },
+          { q: "Mis hermanas trabajan. Están en la oficina.", a: ["Mes sœurs travaillent. Elles sont au bureau."], also: ["Mes sœurs sont en train de travailler. Elles sont au bureau."], r: ["prn.ils"] },
+          { q: "Es tarde.", a: ["Il est tard."], also: ["Il se fait tard."], r: ["prn.always"] },
           { q: "¿Tienes hijos?", a: ["Tu as des enfants ?"], r: ["prn.tuvous"] },
-          { q: "Amigos, ¿tienen hambre?", a: ["Les amis, vous avez faim ?", "Mes amis, vous avez faim ?"], r: ["prn.pl"] },
+          { q: "¿Ustedes viven en París?", a: ["Vous habitez à Paris ?", "Vous vivez à Paris ?"], r: ["prn.pl"] },
+          { q: "Amigos, ¿tienen hambre?", a: ["Les amis, vous avez faim ?", "Mes amis, vous avez faim ?"], also: ["Les amis, est-ce que vous avez faim ?", "Les amis, avez-vous faim ?", "Vous avez faim, les amis ?"], r: ["prn.pl"] },
         ] },
         // ── 3.7: production — write your own ──
         { id: "f3.7", ex: "3.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

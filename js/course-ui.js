@@ -801,7 +801,7 @@ function cxJournalRender() {
   if (!j) return;
   const p = j.p, min = cxJournalMin(p);
   // A topic of the writing plan: where it stands in its level (topic 14 of 60).
-  const pos = CX.wbank.includes(p) ? cxWritePos(p) : null;
+  const pos = CX.wbank.includes(p) || (CX_FR && CX.journal.includes(p)) ? cxWritePos(p) : null;
   const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">✍️</span>${cxT("Writing")} · ${escapeHtml(p.lv)}${pos ? cxT(" · topic {0} of {1}", pos[0], pos[1]) : ""}</span><h2 class="gs-title">${escapeHtml(p.de)}</h2></div>`;
   if (j.saved) {
     const n = cxJournalList().filter(e => !e.c).length, wk = cxWriteWeek(), next = cxWriteNextDay();
@@ -907,11 +907,14 @@ function cxJournalDone() { const j = _cj; _cj = null; if (j && j.opts.onDone) j.
 function cxWritePlanHtml() {
   if (!CX.wbank.length) return "";
   const wk = cxWriteWeek(), next = cxWriteNextDay(), lv = cxLevel();
-  const left = CX.wbank.filter(p => p.lv === lv).length - cxWriteDone(lv), all = cxWritePick().length;
+  // (French: the lessons' prompts count as topics too, and the words asked don't grow)
+  const used = new Set(cxJournalList().map(e => e.p));
+  const left = CX_FR ? cxfTopics(lv).filter(p => !used.has(p.id)).length : CX.wbank.filter(p => p.lv === lv).length - cxWriteDone(lv);
+  const all = CX_FR ? [...CX.journal, ...CX.wbank].filter(p => !used.has(p.id)).length : cxWritePick().length;
   const dots = Array.from({ length: CX_WRITE_WEEK }, (_, i) => `<span class="cx-wdot ${i < wk ? "on" : ""}"></span>`).join("");
   return `<div class="cx-wplan"><div class="cx-wplan-row"><span class="cx-wdots" aria-label="${cxT("{0} of {1} texts this week", wk, CX_WRITE_WEEK)}">${dots}</span>
       <span>${cxT("<b>{0} of {1}</b> texts this week", Math.min(wk, CX_WRITE_WEEK), CX_WRITE_WEEK)}${next ? cxT(" · next: <b>{0}</b>", escapeHtml(cxDayWord(next))) : ""}</span></div>
-    <small>${all ? cxT("{0} new topics left at {1}, never repeated", Math.max(0, left), lv) : cxT("Every topic written — the older ones come back now")} · ${cxT("{0}+ words now, +5 every {1} texts", cxJournalMin({ lv }), (CX_WRITE_RAMP[lv] || [0, 0, 10])[2])}</small></div>`;
+    <small>${all ? cxT("{0} new topics left at {1}, never repeated", Math.max(0, left), lv) : cxT("Every topic written — the older ones come back now")} · ${CX_FR ? cxT("{0}+ words a text", cxJournalMin({ lv })) : cxT("{0}+ words now, +5 every {1} texts", cxJournalMin({ lv }), (CX_WRITE_RAMP[lv] || [0, 0, 10])[2])}</small></div>`;
 }
 // The next day a text is due (from tomorrow if today's is written or not due), or "".
 function cxWriteNextDay() {

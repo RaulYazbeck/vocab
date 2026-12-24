@@ -82,6 +82,8 @@ cxPack({
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
         { t: "missing", tok: "^(que|qu')$", rule: "qst.est", msg: "La fórmula es completa: **est-ce que** (**qu'** antes de vocal)." },
+        { t: "seq", seq: ["(a|aime|parle|va|habite|travaille|mange|cherche|reste)", "(il|elle|on)"], rule: "", msg: "Entre el verbo que termina en vocal e il / elle / on va **-t-**: a-**t**-il, parle-**t**-elle.", hard: true },
+        { t: "swap", from: "^(suis|es|est|sommes|etes|sont)$", to: "^(ai|as|a|avons|avez|ont)$", if: "^(faim|soif|ans|froid|chaud|peur|sommeil)$", rule: "", msg: "*Tener hambre, sed, años* va con **avoir**: **{right}**.", hard: true },
         { t: "missing", tok: "^t$", rule: "qst.t", msg: "Entre el verbo que termina en vocal e il / elle / on va **-t-**: a-t-il, parle-t-elle." },
         { t: "swap", from: "^oui$", to: "^si$", rule: "qst.si", msg: "A una pregunta negativa, *sí* se dice **si**." },
         { t: "swap", from: "^si$", to: "^oui$", rule: "qst.si", msg: "La pregunta no es negativa: **oui**." },
@@ -162,13 +164,13 @@ cxPack({
         // ── 4.4: production — answer ──
         { id: "f4.4", ex: "4.4", t: "answer", end: true, title: "Contesta: oui, non, si", how: "Oración completa, como dice el paréntesis.", items: [
           { q: "Est-ce que tu parles espagnol ? (oui)", a: ["Oui, je parle espagnol."], r: ["qst.est"] },
-          { q: "Tu n'aimes pas le chocolat ? (¡claro que sí!)", a: ["Si, j'aime le chocolat.", "Si, j'aime bien le chocolat.", "Si, j'adore le chocolat.", "Si, j'aime beaucoup le chocolat."], r: ["qst.si"] },
-          { q: "Avez-vous des enfants ? (oui, deux)", a: ["Oui, j'ai deux enfants.", "Oui, nous avons deux enfants.", "Oui, on a deux enfants.", "Oui, j'en ai deux."], r: ["qst.inv"] },
+          { q: "Tu n'aimes pas le chocolat ? (¡claro que sí!)", a: ["Si, j'aime le chocolat.", "Si, j'aime bien le chocolat.", "Si, j'adore le chocolat.", "Si, j'aime beaucoup le chocolat."], also: ["Mais si, j'aime le chocolat !", "Si, j'aime ça.", "Si, j'adore ça !"], r: ["qst.si"] },
+          { q: "Avez-vous des enfants ? (oui, deux)", a: ["Oui, j'ai deux enfants.", "Oui, nous avons deux enfants.", "Oui, on a deux enfants.", "Oui, j'en ai deux."], also: ["Oui, on en a deux.", "Oui, nous en avons deux."], r: ["qst.inv"] },
           { q: "Est-ce que le musée est ouvert ? (non)", a: ["Non, il n'est pas ouvert.", "Non, le musée n'est pas ouvert.", "Non, il est fermé.", "Non, le musée est fermé."], r: ["qst.est"] },
-          { q: "Vous n'êtes pas français ? (¡claro que sí!)", a: ["Si, je suis français.", "Si, je suis française.", "Si, nous sommes français.", "Si, nous sommes françaises.", "Si, on est français.", "Si, on est françaises."], r: ["qst.si"] },
-          { q: "Paul habite-t-il à Lyon ? (oui)", a: ["Oui, il habite à Lyon.", "Oui, Paul habite à Lyon."], r: ["qst.t", "qst.noun"] },
+          { q: "Vous n'êtes pas français ? (¡claro que sí!)", a: ["Si, je suis français.", "Si, je suis française.", "Si, nous sommes français.", "Si, nous sommes françaises.", "Si, on est français.", "Si, on est françaises."], also: ["Mais si, je suis français.", "Si, si, je suis français."], r: ["qst.si"] },
+          { q: "Paul habite-t-il à Lyon ? (oui)", a: ["Oui, il habite à Lyon.", "Oui, Paul habite à Lyon."], also: ["Oui, il y habite."], r: ["qst.t", "qst.noun"] },
           { q: "Tu viens ce soir ? (oui)", a: ["Oui, je viens.", "Oui, je viens ce soir."], r: ["qst.int"] },
-          { q: "Marie a-t-elle une voiture ? (non)", a: ["Non, elle n'a pas de voiture.", "Non, Marie n'a pas de voiture."], r: ["qst.t", "qst.noun"] },
+          { q: "Marie a-t-elle une voiture ? (non)", a: ["Non, elle n'a pas de voiture.", "Non, Marie n'a pas de voiture."], also: ["Non, elle n'en a pas."], r: ["qst.t", "qst.noun"] },
         ] },
         // ── 4.5: production — build the question ──
         { id: "f4.5", ex: "4.5", t: "compose", end: true, title: "Haz la pregunta", how: "Arma una pregunta y conjuga el verbo. Vale cualquiera de las tres formas.", items: [
@@ -186,13 +188,13 @@ cxPack({
           { q: "¿Tienes hambre?", a: ["Tu as faim ?"], r: ["qst.int", "qst.est"] },
           { q: "¿Habla usted inglés?", a: ["Vous parlez anglais ?"], r: ["qst.int", "qst.est", "qst.inv"] },
           { q: "¿Está lejos?", a: ["C'est loin ?", "Est-ce loin ?", "Est-ce que c'est loin ?", "C'est loin d'ici ?", "Est-ce loin d'ici ?", "Est-ce que c'est loin d'ici ?"], r: ["qst.int", "qst.est"] },
-          { q: "¿Hay una farmacia aquí?", a: ["Il y a une pharmacie ici ?", "Il y a une pharmacie par ici ?", "Y a-t-il une pharmacie ici ?", "Y a-t-il une pharmacie par ici ?", "Est-ce qu'il y a une pharmacie ici ?", "Est-ce qu'il y a une pharmacie par ici ?"], r: ["qst.est", "qst.t"] },
-          { q: "¿Tiene usted una habitación?", a: ["Vous avez une chambre ?"], r: ["qst.int", "qst.inv"] },
-          { q: "¿Marie viene mañana?", a: ["Marie vient demain ?", "Est-ce que Marie vient demain ?", "Marie vient-elle demain ?"], r: ["qst.est", "qst.noun"] },
+          { q: "¿Hay una farmacia aquí?", a: ["Il y a une pharmacie ici ?", "Il y a une pharmacie par ici ?", "Y a-t-il une pharmacie ici ?", "Y a-t-il une pharmacie par ici ?", "Est-ce qu'il y a une pharmacie ici ?", "Est-ce qu'il y a une pharmacie par ici ?"], also: ["Est-ce qu'il y a une pharmacie près d'ici ?", "Il y a une pharmacie près d'ici ?"], r: ["qst.est", "qst.t"] },
+          { q: "¿Tiene usted una habitación?", a: ["Vous avez une chambre ?"], also: ["Vous avez une chambre libre ?", "Avez-vous une chambre libre ?", "Auriez-vous une chambre ?"], r: ["qst.int", "qst.inv"] },
+          { q: "¿Marie viene mañana?", a: ["Marie vient demain ?", "Est-ce que Marie vient demain ?", "Marie vient-elle demain ?"], also: ["Demain, Marie vient ?", "Marie, elle vient demain ?", "Est-ce que demain Marie vient ?"], r: ["qst.est", "qst.noun"] },
           { q: "¿Él tiene hijos?", a: ["Il a des enfants ?"], r: ["qst.t"] },
-          { q: "¿No vienes? — ¡Sí, sí voy!", a: ["Tu ne viens pas ? — Si, je viens !", "Tu viens pas ? — Si, je viens !", "Tu ne viens pas ? — Si, si, je viens !"], r: ["qst.si"] },
+          { q: "¿No vienes? — ¡Sí, sí voy!", a: ["Tu ne viens pas ? — Si, je viens !", "Tu viens pas ? — Si, je viens !", "Tu ne viens pas ? — Si, si, je viens !"], also: ["Tu ne viens pas ? — Mais si, je viens !", "Tu ne viens pas ? — Si, j'arrive !", "Ne viens-tu pas ? — Si, je viens !"], r: ["qst.si"] },
           { q: "¿Les gusta el café? (a ustedes)", a: ["Vous aimez le café ?", "Vous aimez bien le café ?"], r: ["qst.int"] },
-          { q: "¿El museo está abierto?", a: ["Le musée est ouvert ?", "Est-ce que le musée est ouvert ?", "Le musée est-il ouvert ?"], r: ["qst.est", "qst.noun"] },
+          { q: "¿El museo está abierto?", a: ["Le musée est ouvert ?", "Est-ce que le musée est ouvert ?", "Le musée est-il ouvert ?"], also: ["Il est ouvert, le musée ?", "Le musée, il est ouvert ?"], r: ["qst.est", "qst.noun"] },
         ] },
         // ── 4.7: production — write your own ──
         { id: "f4.7", ex: "4.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

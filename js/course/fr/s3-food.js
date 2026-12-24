@@ -34,7 +34,7 @@ cxPack({
             ["Ana", "Merci. Qu'est-ce qu'il y a dans la formule ?", "Gracias. ¿Qué incluye la comida corrida?"],
             ["Le serveur", "Une entrée et un plat, ou un plat et un dessert, pour vingt-deux euros.", "Una entrada y un plato fuerte, o un plato fuerte y un postre, por veintidós euros."],
             ["Ana", "Alors, je vais prendre la formule, avec la soupe et le steak.", "Entonces voy a pedir la comida corrida, con la sopa y el bistec."],
-            ["Le serveur", "Quelle cuisson pour le steak ?", "¿Qué término, el bistec?"],
+            ["Le serveur", "Quelle cuisson pour le steak ?", "¿Qué término quiere para el bistec?"],
             ["Ana", "À point, s'il vous plaît.", "Término medio, por favor."],
             ["Marc", "Pour moi, le canard, et une carafe d'eau, s'il vous plaît.", "Para mí, el pato, y una jarra de agua, por favor."],
             ["Le serveur", "Très bien. Et comme boisson, un verre de vin ?", "Muy bien. ¿Y de tomar, una copa de vino?"],

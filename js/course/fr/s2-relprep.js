@@ -90,6 +90,8 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
+        { t: "seq", seq: ["est", "ce"], rule: "", msg: "Adentro de otra oración no va *qu'est-ce que*, sino **ce que**.", hard: true },
+        { t: "extra", if: "^dont$", tok: "^(de|d')$", count: true, rule: "", msg: "Sobra **de**: *dont* ya lo lleva adentro.", hard: true },
         { t: "seq", seq: ["(avec|pour|chez|sans|sur|dans|a)", "(que|qu')"], rule: "", msg: "Después de una preposición no va *que*: para una persona, **qui**; para una cosa, **lequel, laquelle**." },
         { t: "seq", seq: ["a", "(lequel|lesquels|lesquelles)"], rule: "rlp.auquel", msg: "**à** se junta con *lequel*: **auquel, auxquels, auxquelles** (solo *à laquelle* queda separado)." },
         { t: "seq", seq: ["de", "(lequel|lesquels|lesquelles)"], rule: "rlp.duquel", msg: "**de** se junta con *lequel*: **duquel, desquels, desquelles** (solo *de laquelle* queda separado)." },
@@ -162,12 +164,12 @@ cxPack({
           { q: "C'est une amie. Je pars en vacances avec elle.", a: ["C'est une amie avec qui je pars en vacances.", "C'est une amie avec laquelle je pars en vacances."], r: ["rlp.qui"] },
           { q: "J'ai un vieux sac. Je mets mes affaires de sport dans ce sac.", a: ["J'ai un vieux sac dans lequel je mets mes affaires de sport.", "J'ai un vieux sac où je mets mes affaires de sport."], r: ["rlp.lequel"] },
           { q: "C'est un concours. Mon frère participe à ce concours.", a: ["C'est un concours auquel mon frère participe.", "C'est un concours auquel participe mon frère."], r: ["rlp.auquel"] },
-          { q: "Voilà la gare. Il y a un bon restaurant à côté de cette gare.", a: ["Voilà la gare à côté de laquelle il y a un bon restaurant."], r: ["rlp.duquel"] },
+          { q: "Voilà la gare. Il y a un bon restaurant à côté de cette gare.", a: ["Voilà la gare à côté de laquelle il y a un bon restaurant."], also: ["Voilà la gare à côté de laquelle se trouve un bon restaurant."], r: ["rlp.duquel"] },
           { q: "Ce sont des collègues. Je travaille avec eux depuis dix ans.", a: ["Ce sont des collègues avec qui je travaille depuis dix ans.", "Ce sont des collègues avec lesquels je travaille depuis dix ans."], r: ["rlp.qui"] },
           { q: "C'est une machine. On fait du café avec cette machine.", a: ["C'est une machine avec laquelle on fait du café.", "C'est une machine avec laquelle l'on fait du café."], r: ["rlp.lequel"] },
           { q: "Il m'a posé des questions. Je n'ai pas répondu à ces questions.", a: ["Il m'a posé des questions auxquelles je n'ai pas répondu."], r: ["rlp.auquel"] },
           { q: "Je cherche la dame. J'ai donné mon passeport à cette dame.", a: ["Je cherche la dame à qui j'ai donné mon passeport.", "Je cherche la dame à laquelle j'ai donné mon passeport."], r: ["rlp.qui"] },
-          { q: "C'est un lac. Nous avons campé près de ce lac.", a: ["C'est un lac près duquel nous avons campé."], r: ["rlp.duquel"] },
+          { q: "C'est un lac. Nous avons campé près de ce lac.", a: ["C'est un lac près duquel nous avons campé."], also: ["C'est le lac près duquel nous avons campé."], r: ["rlp.duquel"] },
         ] },
         { id: "fx.rlp.3", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: el relativo no es ese, o le falta algo.", place: false, fix: true, items: [
           { q: "C'est le film que je t'ai parlé.", a: ["C'est le film dont je t'ai parlé."], r: ["rlp.dont"] },
@@ -182,15 +184,15 @@ cxPack({
         ] },
         // ── 14.11: production — answer ──
         { id: "f14.11", ex: "14.11", t: "answer", end: true, title: "¿Cuál es?", how: "Contesta con **C'est** o **Ce sont**, lo del paréntesis y el relativo que toca.", items: [
-          { q: "C'est quel film ? (le film / je t'ai parlé de ce film hier)", a: ["C'est le film dont je t'ai parlé hier.", "C'est celui dont je t'ai parlé hier."], r: ["rlp.dont"] },
-          { q: "C'est qui, Julien ? (l'ami / je joue au foot avec lui)", a: ["C'est l'ami avec qui je joue au foot.", "C'est l'ami avec lequel je joue au foot.", "Julien, c'est l'ami avec qui je joue au foot.", "Julien, c'est l'ami avec lequel je joue au foot."], r: ["rlp.qui"] },
-          { q: "Qu'est-ce qui t'intéresse dans ce travail ? (m'intéresser / les voyages)", a: ["Ce qui m'intéresse, c'est les voyages.", "Ce qui m'intéresse, ce sont les voyages.", "Ce qui m'intéresse dans ce travail, c'est les voyages.", "Ce qui m'intéresse dans ce travail, ce sont les voyages.", "Ce sont les voyages qui m'intéressent."], r: ["rlp.cequi"] },
-          { q: "Qu'est-ce que tu veux pour ton anniversaire ? (vouloir / un vélo)", a: ["Ce que je veux, c'est un vélo.", "Ce que je veux pour mon anniversaire, c'est un vélo.", "Ce que je voudrais, c'est un vélo."], r: ["rlp.ceque"] },
-          { q: "C'est quoi, cette boîte ? (la boîte / je range mes photos dans cette boîte)", a: ["C'est la boîte dans laquelle je range mes photos.", "C'est la boîte où je range mes photos."], r: ["rlp.lequel"] },
-          { q: "C'est qui, cette dame ? (la dame / son fils est dans ma classe)", a: ["C'est la dame dont le fils est dans ma classe."], r: ["rlp.poss"] },
-          { q: "C'est quelle fête ? (la fête / je suis invité à cette fête)", a: ["C'est la fête à laquelle je suis invité.", "C'est la fête à laquelle je suis invitée.", "C'est la fête où je suis invité.", "C'est la fête où je suis invitée."], r: ["rlp.auquel"] },
-          { q: "C'est quoi, ces outils ? (les outils / j'ai besoin de ces outils)", a: ["Ce sont les outils dont j'ai besoin.", "C'est les outils dont j'ai besoin."], r: ["rlp.dont"] },
-          { q: "C'est quel musée ? (le musée / tu habites en face de ce musée)", a: ["C'est le musée en face duquel tu habites.", "C'est le musée en face duquel vous habitez."], r: ["rlp.duquel"] },
+          { q: "C'est quel film ? (le film / je t'ai parlé de ce film hier)", a: ["C'est le film dont je t'ai parlé hier.", "C'est celui dont je t'ai parlé hier."], also: ["Le film dont je t'ai parlé hier."], r: ["rlp.dont"] },
+          { q: "C'est qui, Julien ? (l'ami / je joue au foot avec lui)", a: ["C'est l'ami avec qui je joue au foot.", "C'est l'ami avec lequel je joue au foot.", "Julien, c'est l'ami avec qui je joue au foot.", "Julien, c'est l'ami avec lequel je joue au foot."], also: ["C'est un ami avec qui je joue au foot.", "C'est le copain avec qui je joue au foot."], r: ["rlp.qui"] },
+          { q: "Qu'est-ce qui t'intéresse dans ce travail ? (m'intéresser / les voyages)", a: ["Ce qui m'intéresse, c'est les voyages.", "Ce qui m'intéresse, ce sont les voyages.", "Ce qui m'intéresse dans ce travail, c'est les voyages.", "Ce qui m'intéresse dans ce travail, ce sont les voyages.", "Ce sont les voyages qui m'intéressent."], also: ["Ce qui m'intéresse le plus, ce sont les voyages.", "Ce qui m'intéresse le plus, c'est les voyages."], r: ["rlp.cequi"] },
+          { q: "Qu'est-ce que tu veux pour ton anniversaire ? (vouloir / un vélo)", a: ["Ce que je veux, c'est un vélo.", "Ce que je veux pour mon anniversaire, c'est un vélo.", "Ce que je voudrais, c'est un vélo."], also: ["Pour mon anniversaire, ce que je veux, c'est un vélo."], r: ["rlp.ceque"] },
+          { q: "C'est quoi, cette boîte ? (la boîte / je range mes photos dans cette boîte)", a: ["C'est la boîte dans laquelle je range mes photos.", "C'est la boîte où je range mes photos."], also: ["C'est une boîte dans laquelle je range mes photos.", "C'est celle dans laquelle je range mes photos."], r: ["rlp.lequel"] },
+          { q: "C'est qui, cette dame ? (la dame / son fils est dans ma classe)", a: ["C'est la dame dont le fils est dans ma classe."], also: ["C'est une dame dont le fils est dans ma classe.", "C'est celle dont le fils est dans ma classe."], r: ["rlp.poss"] },
+          { q: "C'est quelle fête ? (la fête / je suis invité à cette fête)", a: ["C'est la fête à laquelle je suis invité.", "C'est la fête à laquelle je suis invitée.", "C'est la fête où je suis invité.", "C'est la fête où je suis invitée."], also: ["C'est celle à laquelle je suis invité.", "C'est celle à laquelle je suis invitée."], r: ["rlp.auquel"] },
+          { q: "C'est quoi, ces outils ? (les outils / j'ai besoin de ces outils)", a: ["Ce sont les outils dont j'ai besoin.", "C'est les outils dont j'ai besoin."], also: ["Ce sont des outils dont j'ai besoin.", "Ce sont ceux dont j'ai besoin."], r: ["rlp.dont"] },
+          { q: "C'est quel musée ? (le musée / tu habites en face de ce musée)", a: ["C'est le musée en face duquel tu habites.", "C'est le musée en face duquel vous habitez."], also: ["C'est celui en face duquel tu habites."], r: ["rlp.duquel"] },
         ] },
         // ── 14.12: production — build ──
         { id: "f14.12", ex: "14.12", t: "compose", end: true, title: "Constrúyela tú", how: "Arma la oración en presente con el relativo que falta: **dont, ce qui, ce que**, o preposición + **qui, lequel**.", d: ["que", "qui"], items: [
@@ -207,14 +209,14 @@ cxPack({
         { id: "f14.13", ex: "14.13", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. ¿Hay un *de* escondido? ¿Persona o cosa?", items: [
           { q: "Es la película de la que te hablé.", a: ["C'est le film dont je t'ai parlé.", "C'est le film dont je vous ai parlé."], r: ["rlp.dont"] },
           { q: "No entiendo lo que dices.", a: ["Je ne comprends pas ce que tu dis.", "Je ne comprends pas ce que vous dites.", "Je ne comprends pas ce que tu racontes."], r: ["rlp.ceque"] },
-          { q: "Lo que me molesta es el ruido.", a: ["Ce qui me dérange, c'est le bruit.", "Ce qui me gêne, c'est le bruit.", "Ce qui m'énerve, c'est le bruit.", "Ce qui m'embête, c'est le bruit.", "Ce qui me dérange est le bruit.", "Ce qui me gêne est le bruit."], r: ["rlp.cequi"] },
+          { q: "Lo que me molesta es el ruido.", a: ["Ce qui me dérange, c'est le bruit.", "Ce qui me gêne, c'est le bruit.", "Ce qui m'énerve, c'est le bruit.", "Ce qui m'embête, c'est le bruit.", "Ce qui me dérange est le bruit.", "Ce qui me gêne est le bruit."], also: ["Ce qui m'agace, c'est le bruit."], r: ["rlp.cequi"] },
           { q: "Compré todo lo que necesitamos.", a: ["J'ai acheté tout ce dont nous avons besoin.", "J'ai acheté tout ce dont on a besoin.", "J'ai acheté tout ce qu'il nous faut.", "J'ai acheté tout ce qu'il faut."], r: ["rlp.dont"] },
           { q: "La chica con la que vivo es alemana.", a: ["La fille avec qui j'habite est allemande.", "La fille avec qui je vis est allemande.", "La fille avec laquelle j'habite est allemande.", "La fille avec laquelle je vis est allemande.", "La femme avec qui j'habite est allemande.", "La femme avec qui je vis est allemande.", "La femme avec laquelle j'habite est allemande.", "La femme avec laquelle je vis est allemande."], r: ["rlp.qui"] },
           { q: "Tengo un amigo cuyo papá es cocinero.", a: ["J'ai un ami dont le père est cuisinier.", "J'ai un ami dont le père est chef cuisinier.", "J'ai un ami dont le papa est cuisinier.", "J'ai un ami dont le papa est chef cuisinier.", "J'ai un copain dont le père est cuisinier.", "J'ai un copain dont le père est chef cuisinier.", "J'ai un copain dont le papa est cuisinier.", "J'ai un copain dont le papa est chef cuisinier."], r: ["rlp.poss"] },
-          { q: "Es una pregunta en la que pienso seguido.", a: ["C'est une question à laquelle je pense souvent."], r: ["rlp.auquel"] },
-          { q: "La razón por la que te llamo es simple.", a: ["La raison pour laquelle je t'appelle est simple.", "La raison pour laquelle je vous appelle est simple.", "La raison pour laquelle je te téléphone est simple.", "La raison pour laquelle je vous téléphone est simple."], r: ["rlp.lequel"] },
-          { q: "El hotel al lado del cual comimos es muy caro.", a: ["L'hôtel à côté duquel nous avons mangé est très cher.", "L'hôtel à côté duquel nous avons déjeuné est très cher.", "L'hôtel à côté duquel on a mangé est très cher.", "L'hôtel à côté duquel on a déjeuné est très cher."], r: ["rlp.duquel"] },
-          { q: "Dime lo que pasó.", a: ["Dis-moi ce qui s'est passé.", "Dites-moi ce qui s'est passé.", "Dis-moi ce qui est arrivé.", "Dites-moi ce qui est arrivé."], r: ["rlp.cequi"] },
+          { q: "Es una pregunta en la que pienso seguido.", a: ["C'est une question à laquelle je pense souvent."], also: ["C'est une question à laquelle je réfléchis souvent."], r: ["rlp.auquel"] },
+          { q: "La razón por la que te llamo es simple.", a: ["La raison pour laquelle je t'appelle est simple.", "La raison pour laquelle je vous appelle est simple.", "La raison pour laquelle je te téléphone est simple.", "La raison pour laquelle je vous téléphone est simple."], also: ["La raison pour laquelle je t'appelle est toute simple."], r: ["rlp.lequel"] },
+          { q: "El hotel al lado del cual comimos es muy caro.", a: ["L'hôtel à côté duquel nous avons mangé est très cher.", "L'hôtel à côté duquel nous avons déjeuné est très cher.", "L'hôtel à côté duquel on a mangé est très cher.", "L'hôtel à côté duquel on a déjeuné est très cher."], also: ["L'hôtel à côté duquel on a mangé coûte très cher.", "L'hôtel à côté duquel nous avons mangé coûte très cher."], r: ["rlp.duquel"] },
+          { q: "Dime lo que pasó.", a: ["Dis-moi ce qui s'est passé.", "Dites-moi ce qui s'est passé.", "Dis-moi ce qui est arrivé.", "Dites-moi ce qui est arrivé."], also: ["Dis-moi ce qu'il s'est passé.", "Raconte-moi ce qui s'est passé."], r: ["rlp.cequi"] },
         ] },
         // ── 14.14: production — write your own ──
         { id: "f14.14", ex: "14.14", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

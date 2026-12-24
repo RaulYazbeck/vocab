@@ -369,7 +369,7 @@ function esInSet(set, inf) {
   if (set.has(inf)) return true;
   return ES_SET_PFX.some(p => inf.startsWith(p) && set.has(inf.slice(p.length)));
 }
-const ES_IAR = new Set(("enviar confiar esquiar guiar vaciar enfriar ampliar fotografiar variar desviar criar fiar espiar resfriar averiar " +
+const ES_IAR = new Set(("enviar confiar desconfiar esquiar guiar vaciar enfriar ampliar fotografiar variar desviar criar fiar espiar resfriar averiar " +
   "desafiar contrariar hastiar rociar reenviar").split(" "));
 const ES_UAR = new Set("continuar actuar evaluar graduar situar acentuar insinuar efectuar habituar perpetuar".split(" "));
 // Spanish verbs whose subject is the thing liked / hurting — "yo gusto"
@@ -487,7 +487,8 @@ function esCellForm(E, tense, person) {
   if (fi < 0) return "";
   const i = ES_IDX[fi];
   const r = E.refl ? ES_REFL[fi] + " " : "";
-  const rest = E.rest ? " " + E.rest : "";
+  // (a reflexive verb inside the phrase follows the person: «quedar de verse» → quedo de verme, quedamos de vernos)
+  const rest = E.rest ? " " + E.rest.replace(/\b([a-záéíóúñ]*[aei]r)se$/i, (m, v) => v + ES_INF_ENC[fi]) : "";
   let core;
   if (tense === "pr") core = r + E.pr[i];
   else if (tense === "pc") core = r + E.pt[i];

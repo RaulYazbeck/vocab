@@ -407,6 +407,7 @@ function cxfInSitu(L) {
 }
 // «Est-ce que tu as quel âge ?», «As-tu quel âge ?»: typed as an answer → true.
 function cxfWrongOrder(typed) {
+  if (/\bn['’]importe\b/i.test(String(typed || ""))) return false; // (*n'importe où* asks nothing)
   const last = String(typed || "").trim().split(/[.!?…]\s+(?=\p{L})/u).pop(), L = cxfSplit(last).w.map(x => x.toLowerCase().replace(/,$/, ""));
   if (L.length < 2 || CXF_WH.test(L[0]) || /^(quel|quelle|quels|quelles|qu')$/.test(L[0])) return false;
   const c = L[0] === "est-ce" && /^(que|qu')$/.test(L[1]) ? L.slice(2) : cxfUninvert(L[0]) && L[0] !== "est-ce" ? L.slice(1) : null;
@@ -746,6 +747,7 @@ const CXF_ES = {
   " · next: <b>{0}</b>": " · siguiente: <b>{0}</b>",
   "{0} new topics left at {1}, never repeated": "Quedan {0} temas nuevos en {1}, nunca repetidos",
   "Every topic written — the older ones come back now": "Ya escribiste todos los temas — ahora vuelven los anteriores",
+  "{0}+ words a text": "{0}+ palabras por texto",
   "{0}+ words now, +5 every {1} texts": "{0}+ palabras por ahora, +5 cada {1} textos",
   "today": "hoy",
   "tomorrow": "mañana",
@@ -1055,7 +1057,104 @@ function cxfGenderMiss(T, A, best) {
   }
   return "";
 }
+// ── WHY IT'S WRONG: what a French detector must check first (24 Dec 2026) ──
+// A detector speaks only when what it says is true of the line typed. Its options:
+//   if / no    a word the typed line must have / must not have
+//   ifA / noA  the same, for the answer
+//   next       swap: the word that must follow the one typed (*le* before a vowel)
+//   same       swap: the two must be forms of one verb (*nettoyions* is no slip for *fassions*)
+//   lone       missing: true even when another word stands in its place
+//   end        seq: only at the end of the line (*tu te souviens de me ?*)
+function cxfDiagFits(d, T, A) {
+  const has = (L, re) => L.some(x => new RegExp(re).test(x));
+  if (d.if && !has(T, d.if)) return false;
+  if (d.no && has(T, d.no)) return false;
+  if (d.ifA && !has(A, d.ifA)) return false;
+  if (d.noA && has(A, d.noA)) return false;
+  if (d.next && d.t === "swap") { const f = new RegExp(d.from), n = new RegExp(d.next); if (!T.some((x, i) => f.test(x) && T[i + 1] && n.test(T[i + 1]))) return false; }
+  return true;
+}
+// *là* and *la* look the same once the accents are off: keep the adverb apart.
+function cxfKeepLa(L, own) {
+  if (!own || own.length !== L.length) return L;
+  return L.map((t, i) => t === "la" && /^là$/i.test(own[i]) ? "là" : t);
+}
+// Whose form is it? loose form → its infinitives, from the verb bank.
+let _cxfForms = null;
+function cxfVerbForms() {
+  if (_cxfForms) return _cxfForms;
+  const M = _cxfForms = new Map();
+  const add = (f, inf) => { const k = cxLoose(String(f || "")); if (k && !/\s/.test(k)) (M.get(k) || M.set(k, new Set()).get(k)).add(inf); };
+  try {
+    for (const x of vxVerbs()) {
+      const inf = x.inf.replace(/^(se\s+|s['’])/, "");
+      add(inf, inf);
+      for (const t of ["pr", "im", "fu", "co", "sj"]) for (const p of VX_PERSONS) {
+        const f = vxForm(x, t, p);
+        if (f) (f.acc || [f.ans]).forEach(a => add(String(a).split(/\s|(?<=['’])/).pop(), inf));
+      }
+      const F = x.F || {};
+      if (F.pp) ["", "e", "s", "es"].forEach(e => add(F.pp + e, inf));
+    }
+  } catch (e) {}
+  return M;
+}
+// (a word after an article is a noun: *le ménage* is no subjonctif, although it ends in -e)
+const cxfIsNoun = (t, A) => /^(le|la|l'|les|un|une|du|des|ce|cet|cette|mon|ma|ton|ta|son|sa)$/.test(A[A.indexOf(t) - 1] || "");
+const CXF_AUX_PR = /^(ai|as|a|avons|avez|ont|suis|es|est|sommes|etes|sont|vais|vas|va|allons|allez|vont)$/;
+const CXF_SMALL = /^(je|j'|tu|il|elle|on|nous|vous|ils|elles|me|m'|te|t'|se|s'|le|la|l'|les|lui|leur|y|en|ne|n'|pas|un|une|des|du|de|d'|a|au|aux|et|ou|que|qu'|qui|si|chez|dans|pour|avec|sans|sur|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leurs|ce|cet|cette|ces|c'|ca)$/;
+// Which typed word stands for which right one. A swap between open classes («any
+// word in -ait → any in -rais») speaks of ONE verb's form: *sait* for *parle* is
+// another verb, another sentence, and the message would be false of it.
+const CXF_OPEN = /(^|[^a-z])\\w/; // «\w+ait» is any word in -ait; «conn\w+» is still connaître
+function cxfSwapPair(d, tfs, ats, T, A) {
+  if (!CXF_OPEN.test(d.to)) {
+    if (!d.same) return [tfs[0], ats[0]];
+    const M = cxfVerbForms(), at = ats[0], w = M.get(at);
+    const tf = tfs.find(x => !w || !M.get(x) || [...M.get(x)].some(i => w.has(i)));
+    return tf && !(w && CXF_SMALL.test(tf) && !CXF_AUX_PR.test(tf)) ? [tf, at] : [];
+  }
+  // (*vous viendrez* for *tu viendras*: the form is right, the person isn't)
+  const tu = L => L.some(x => /^(tu|te|t'|toi)$/.test(x)), vous = L => L.includes("vous");
+  if (tu(T) !== tu(A) && vous(T) !== vous(A)) return [];
+  const M = cxfVerbForms();
+  for (const at of ats) for (const tf of tfs) { const a = M.get(at), t = M.get(tf); if (a && t && [...t].some(i => a.has(i))) return [tf, at]; }
+  for (const at of ats) for (const tf of tfs) {
+    const a = M.get(at), t = M.get(tf);
+    if (a && CXF_AUX_PR.test(tf)) return [tf, at];
+    if (a && t || !a && /subjonctif|futur|imparfait|conditionnel/i.test(d.msg) && cxfIsNoun(at, A) || t && !a && ats.some(x => M.has(x))) continue;
+    if (/\\w/.test(d.from) && CXF_SMALL.test(tf)) continue;
+    if (CXF_SMALL.test(at) && !CXF_AUX_PR.test(at)) continue;
+    return [tf, at];
+  }
+  return [];
+}
+// The piece a «goes elsewhere» message names already has its right neighbour: it was
+// another part of the sentence that moved (*Demain, je n'y vais pas.*).
+function cxfInPlace(T, A, re) {
+  const i = T.findIndex(x => re.test(x)), j = A.findIndex(x => re.test(x));
+  if (T[i + 1] !== undefined && T[i + 1] === A[j + 1]) return true;
+  return i > 0 && j > 0 && T[i - 1] === A[j - 1] && (i === T.length - 1 || j === A.length - 1);
+}
+// Another word stands in its place (*Quelqu'un m'a volé…* for *On m'a volé…*):
+// nothing is missing, it is another way to say it.
+function cxfReplaced(T, A, re) {
+  const k = A.findIndex(x => re.test(x)), a = A[k - 1], b = A[k + 1];
+  return T.some((x, i) => !A.includes(x) && !CXF_AUX_PR.test(x) && (k === 0 ? i === 0 : T[i - 1] === a) && b !== undefined && T[i + 1] === b);
+}
+// The slips of every lesson, after the lesson's own detectors.
+const CXF_DIAG = [
+  { t: "seq", seq: ["(se|s')", "(a|ont|avait|avaient|aurait|auraient|aura|auront)"], rule: "", msg: "Con *se*, el pasado va siempre con **être**: il s'**est**…, ils se **sont**…, on se **serait**…", hard: true },
+  { t: "seq", seq: ["(ai|as|a|avons|avez|ont|avais|avait|aurais|aurait)", "(venue?s?|revenue?s?|devenue?s?|arrivee?s?|allee?s?|partie?s?|restee?s?)"], rule: "", msg: "Este verbo hace el pasado con **être**, no con *avoir*: je **suis** venu, il **est** arrivé.", hard: true },
+  { t: "seq", seq: ["pas", "(jamais|rien|personne|aucune?)"], rule: "", msg: "Sobra **pas**: *jamais, rien, personne* y *aucun* ya ocupan su lugar.", hard: true },
+  { t: "swap", from: "^vous$", to: "^(tu|te|t'|toi)$", rule: "", msg: "Aquí le hablas de *tú*: **tu**, no *vous*.", hard: true },
+  { t: "swap", from: "^(tu|te|t'|toi)$", to: "^vous$", rule: "", msg: "Aquí hablas de *usted*, o a varias personas: **vous**.", hard: true },
+  { t: "seq", seq: ["se", "(reste|restes|restent|restee?s?)"], rule: "", msg: "*Quedarse* es **rester**, sin *se*.", hard: true },
+  { t: "seq", seq: ["(de|a|pour|avec|sans|chez)", "(me|te|je|tu)"], end: true, rule: "", msg: "Después de una preposición, la persona es **moi, toi, lui, elle, eux**.", hard: true },
+];
+
 const CXF = {
+  diag: CXF_DIAG, diagFits: cxfDiagFits, keepLa: cxfKeepLa, swapPair: cxfSwapPair, inPlace: cxfInPlace, replaced: cxfReplaced,
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, spokenTu: cxfSpokenTu, payPaie: cxfPayPaie, femSelf: cxfFemSelf, extraAccent: cxfExtraAccent, choice: cxfChoice,
   grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, contract: cxfContract, genderMiss: cxfGenderMiss, nearness: cxfNearness, digits: cxfDigits, digitsBest: cxfDigitsBest,

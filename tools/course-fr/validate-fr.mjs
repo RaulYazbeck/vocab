@@ -849,6 +849,21 @@ Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.
     ok(!p.sec || (!!CX.byId[p.sec] && (CX.byId[p.sec].level <= p.lv || CX.byId[p.sec].prio === "C")), `${p.id}: opens after a lesson of its level`);
   });
   ok(LV.every(lv => J.some(p => p.lv === lv && !p.sec)), "each level has prompts open from the start");
+  // the writing plan's bank (writing-bank.js, Session 12): no topic twice until the finish date
+  {
+    const B = CX.wbank || [], low = x => x.toLowerCase(), old = new Set([...J.map(p => low(p.de)), ...T.map(t => low(t.de))]);
+    ok(B.length === 60 && LV.map(lv => B.filter(p => p.lv === lv).length).join() === "10,20,30", `the writing bank: 60 topics (${LV.map(lv => lv + " " + B.filter(p => p.lv === lv).length).join(" · ")})`);
+    ok(new Set(B.map(p => p.id)).size === B.length && new Set(B.map(p => low(p.de))).size === B.length, "each bank id and title once");
+    const task = B.filter(p => p.k === "task").length;
+    ok(task >= 18 && task <= 27, `about a third practical, as the DELF's written part (${task})`);
+    B.forEach(p => {
+      ok(/^wb\.(a1|a2|b1)\.\d\d$/.test(p.id) && p.id.slice(3, 5).toUpperCase() === p.lv && T.some(t => t.id === p.th) && ["task", "me"].includes(p.k), `${p.id}: its id, level, theme and kind`);
+      ok(!old.has(low(p.de)), `${p.id}: no title of an older prompt («${p.de}»)`);
+      ok(p.t.length >= 40 && spanish(p.t), `${p.id}: the situation in Spanish`);
+      ok(!!p.de && !/[áíóúñ¿¡]/.test(p.de) && Array.isArray(p.help) && p.help.length >= 3 && p.help.every(h => h.trim() && !/[áíóúñ¿¡]/.test(h)), `${p.id}: a French title and starters`);
+      ok(![p.de, ...p.help].some(x => /[^\s ][?!:;]/.test(x)), `${p.id}: a space before ? ! : ;`);
+    });
+  }
   // (cxJournal drops a second prompt with the same id without a word — Session 10)
   const ids = [...fs.readFileSync(path.join(ROOT, "js/course/fr/writing.js"), "utf8").matchAll(/^\s*\{ id: "(w\.[^"]+)"/gm)].map(m => m[1]), twice = ids.filter((x, i) => ids.indexOf(x) !== i);
   ok(ids.length === J.length && !twice.length, `every writing prompt has its own id (${ids.length} written, ${J.length} in the app; twice: ${twice.join(" ") || "none"})`);
@@ -909,7 +924,7 @@ Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (!it.
     const sets = s.sets.map(C.cxSet).filter(x => x && !x.gen);
     s.rules.forEach(r => {
       const of = sets.flatMap(x => (x.items || []).filter(i => (i.r || x.r || []).includes(r)).map(() => x.t)).filter(t => t !== "write");
-      const prod = of.filter(t => ["answer", "compose", "translate"].includes(t)).length, min = s.ses >= 6 ? 7 : 6;
+      const prod = of.filter(t => ["answer", "compose", "translate"].includes(t)).length, min = 7;
       ok(of.length >= min, `${s.id} · ${r}: only ${of.length} sentences to practise it (at least ${min})`);
       if (s.ses >= 6) ok(prod >= 2, `${s.id} · ${r}: ${prod} sentences where I write it all (at least 2)`);
     });
