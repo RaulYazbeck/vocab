@@ -60,7 +60,7 @@ cxPack({
         { t: "seq", seq: ["ni", "(du|de|des|d')"], rule: "ngn.ni", msg: "Después de **ni** caen *du, de la, des*: *ni café ni thé*." },
         { t: "swap", from: "^(aucune?|quelque|toute|autre|nul)$", to: "^nulle$", rule: "ngn.part", msg: "*En ningún lado* es **nulle part**.", hard: true },
         { t: "extra", if: "^(part|nulle|cote|lieu|endroit)$", tok: "^(en|a|dans)$", rule: "ngn.part", msg: "*En / a ningún lado* es **nulle part**, sin preposición." },
-        { t: "extra", tok: "^(ne|n')$", rule: "ngn.plus", msg: "Con **sans** no va *ne*: **sans rien** dire." },
+        { t: "extra", ifA: "^sans$", tok: "^(ne|n')$", rule: "ngn.plus", msg: "Con **sans** no va *ne*: **sans rien** dire." },
         { t: "swap", from: "^(encore|deja|non|mais)$", to: "^plus$", rule: "ngn.plus", msg: "*Ya no, nunca más* → ne … **plus**: plus rien, plus jamais.", hard: true },
         { t: "swap", from: "^(quelqu'un|quelque|quelqu'|toujours|tout)$", to: "^(personne|jamais|rien)$", rule: "ngn.plus", msg: "Después de **sans** o **plus** va la palabra negativa: **{right}**.", hard: true },
         { t: "missing", tok: "^(ne|n')$", rule: "", msg: "Al escribir, falta **ne** (**n'** ante vocal) antes del verbo." },

@@ -166,7 +166,9 @@ function cxfInfSelf(A, W, i, k) {
 // The word at i, when it agrees with je / tu / nous / vous: { who, fems }.
 function cxfSelfWord(A, W, i) {
   // («Désolée d'être…», with no je suis: still the one who speaks)
-  if (i === 0) return /^(desole|content|heureux|ravi|fier)$/.test(A[0]) && /^(d'|de|que|qu'|pour)$/.test(A[1] || "") ? { who: "je", fems: [A[0] === "desole" ? "desolee" : CXF_FEM[A[0]]] } : null;
+  if (i === 0 && A[0] !== "desole") return /^(content|heureux|ravi|fier)$/.test(A[0]) && /^(d'|de|que|qu'|pour)$/.test(A[1] || "") ? { who: "je", fems: [CXF_FEM[A[0]]] } : null;
+  // («Non, désolée, je ne peux pas»: said on its own, before the sentence)
+  if (A[i] === "desole" && A.slice(0, i).every(w => /^(non|nan|oui|si|ah|oh|ben|bah|mais|bonjour|pardon)$/.test(w))) return { who: "je", fems: ["desolee"] };
   let k = i - 1;
   while (k > 0 && /^(pas|deja|jamais|bien|mal|tres|trop|toujours|vraiment|encore|plus|moins|souvent|si|aussi|un|peu|assez)$/.test(A[k])) k--;
   if (A[k] === "ete") { k--; while (k > 0 && /^(pas|deja|jamais)$/.test(A[k])) k--; if (!/^(ai|as|avons|avez|avais|avions|aviez|aurais|aurions|auriez|aurai|auras|aurons|aurez|aie|aies|ayons|ayez)$/.test(A[k])) return null; }
@@ -1106,6 +1108,7 @@ const CXF_SMALL = /^(je|j'|tu|il|elle|on|nous|vous|ils|elles|me|m'|te|t'|se|s'|l
 // Which typed word stands for which right one. A swap between open classes («any
 // word in -ait → any in -rais») speaks of ONE verb's form: *sait* for *parle* is
 // another verb, another sentence, and the message would be false of it.
+const CXF_TENSE = /subjonctif|futur|imparfait|conditionnel|indicatif|participio/i, CXF_VERBISH = /(ai|ais|ait|ons|ez|ent|ions|iez|aient|ra|ras|ront|ee?s?|is?|us?|t|er|ir|re)$/;
 const CXF_OPEN = /(^|[^a-z])\\w/; // «\w+ait» is any word in -ait; «conn\w+» is still connaître
 function cxfSwapPair(d, tfs, ats, T, A) {
   if (!CXF_OPEN.test(d.to)) {
@@ -1118,10 +1121,14 @@ function cxfSwapPair(d, tfs, ats, T, A) {
   const tu = L => L.some(x => /^(tu|te|t'|toi)$/.test(x)), vous = L => L.includes("vous");
   if (tu(T) !== tu(A) && vous(T) !== vous(A)) return [];
   const M = cxfVerbForms();
+  // («je vais rester jusqu'à ce que le film finissee»: the message about the verb after que speaks of that one)
+  if (/subjonctif/i.test(d.msg) && ats.length > 1) { const q = Math.max(A.lastIndexOf("que"), A.lastIndexOf("qu'")), L = ats.filter(x => A.lastIndexOf(x) > q); if (q >= 0 && L.length) ats = L; }
   for (const at of ats) for (const tf of tfs) { const a = M.get(at), t = M.get(tf); if (a && t && [...t].some(i => a.has(i))) return [tf, at]; }
   for (const at of ats) for (const tf of tfs) {
     const a = M.get(at), t = M.get(tf);
     if (a && CXF_AUX_PR.test(tf)) return [tf, at];
+    // (another word is what's missing — «jusqu'à vingt [heures]», «si je gagnais [au loto]» —: a tense's message isn't about it)
+    if (t && !a && CXF_TENSE.test(d.msg) && !CXF_VERBISH.test(at)) continue;
     if (a && t || !a && /subjonctif|futur|imparfait|conditionnel/i.test(d.msg) && cxfIsNoun(at, A) || t && !a && ats.some(x => M.has(x))) continue;
     if (/\\w/.test(d.from) && CXF_SMALL.test(tf)) continue;
     if (CXF_SMALL.test(at) && !CXF_AUX_PR.test(at)) continue;

@@ -56,7 +56,7 @@ cxPack({
         { t: "swap", from: "^qui$", to: "^quoi$", rule: "yev.quoi", msg: "Preguntas por una **cosa**: **quoi**. *Qui* es para personas.", hard: true },
         { t: "swap", from: "^(quoi|que|qu')$", to: "^qui$", rule: "yev.quoi", msg: "Preguntas por una **persona**: **qui**.", hard: true },
         { t: "seq", seq: ["(a|de|d'|au|du|aux|des)", "(la|l'|le|les|mon|ma|mes|ton|ta|tes|notre|votre|ce|cet|cette|ces)"], rule: "", msg: "No repitas la cosa ni a la persona: va el pronombre (**y**, **en**, o *à / de* + **lui, elle, eux**)." },
-        { t: "seq", seq: ["en", "(quoi|qui)"], rule: "yev.quoi", msg: "La pregunta empieza con la preposición que pide el verbo en francés: **à** o **de**, no *en*." },
+        { t: "seq", if: "^(quoi|qui)$", ifA: "^(a|de)$", seq: ["en", "(quoi|qui)"], rule: "yev.quoi", msg: "La pregunta empieza con la preposición que pide el verbo en francés: **à** o **de**, no *en*." },
         { t: "swap", from: "^en$", to: "^(de|d')$", rule: "yev.pers", msg: "Es una **persona**, y *en* es para cosas: **de** + **lui, elle, eux**.", hard: true },
         { t: "swap", from: "^(en|dans|avec|sur)$", to: "^(a|au|aux|de|d'|du|des)$", rule: "", msg: "*Pensar **en**, soñar **con***: el francés usa *à* o *de* → aquí, **{right}**.", hard: true },
         { t: "swap", from: "^en$", to: "^y$", rule: "yev.y", msg: "Este verbo pide **à**: con una cosa, **y**. (*En* es para los que piden *de*.)", hard: true },

@@ -751,8 +751,8 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .anki-stats-pill.review   { background:var(--teal-dim);         color:var(--teal); }
 .anki-stats-pill.overdue  { background:rgba(255,99,99,0.15);   color:var(--error); }
 .anki-chart-title { font-size:12px; font-weight:600; color:var(--text-3); margin-bottom:8px; }
-.anki-chart { display:flex; gap:6px; align-items:flex-end; height:80px; margin-bottom:4px; }
-.anki-chart-col { display:flex; flex-direction:column; align-items:center; flex:1; }
+.anki-chart { display:flex; gap:clamp(2px, 1vw, 6px); align-items:stretch; height:104px; margin-bottom:4px; }
+.anki-chart-col { display:flex; flex-direction:column; align-items:center; flex:1 1 0; min-width:0; }
 .anki-chart-bar-wrap { flex:1; width:100%; display:flex; flex-direction:column; justify-content:flex-end; }
 .anki-chart-bar { width:100%; background:linear-gradient(180deg,#C3AEF5,var(--purple)); min-height:0; transition:height 0.4s var(--ease); }
 .anki-chart-bar:first-child { border-radius:3px 3px 0 0; }
@@ -760,7 +760,8 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .anki-chart-bar.seg-projected { background:rgba(155,127,232,0.55); }
 .anki-chart-bar.seg-new       { background:#5B8DEF; }
 .anki-chart-count { font-size:10px; color:var(--text-2); margin-top:2px; }
-.anki-chart-label { font-size:10px; color:var(--text-3); }
+.anki-chart-label { font-size:10px; color:var(--text-3); white-space:nowrap; }
+@media (max-width:420px) { .anki-chart-count, .anki-chart-label { font-size:9px; letter-spacing:-0.3px; } }
 .anki-chart-legend { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:8px; font-size:11px; color:var(--text-3); }
 .anki-chart-legend .leg { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
 .anki-chart-legend .leg.seg-review    { background:var(--teal); }
@@ -911,6 +912,10 @@ tr:hover td { background:rgba(255,255,255,0.03); }
   .learn-de{font-size:26px;}
   .timer-clock{font-size:34px;}
 }
+
+/* (the forecast's own tables: every column with its heading; the cards' one scrolls sideways) */
+.anki-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+@media (max-width:600px) { .anki-table-wrap th, .anki-table-wrap td { padding:7px 5px; font-size:12px; white-space:nowrap; } }
 
 /* ── MOBILE STATS TABLE ────────── */
 .stats-table-wrap{padding:0 4px;}

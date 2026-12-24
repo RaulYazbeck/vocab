@@ -97,8 +97,8 @@ cxPack({
         { t: "swap", from: "^(unser|eur|euer)\\w*$", to: "^ihr\\w*$", rule: "poss.who", msg: "Match the owner: **{right}**. unser goes with wir, euer with ihr, Ihr with Sie." },
         { t: "swap", from: "^(mein|dein|sein|ihr|unser|euer)$", to: "^(meiner|meins|meines|deiner|deins|deines|seiner|seins|seines|ihrer|ihrs|ihres|unserer|unseres|unsers|eurer|eures)$", rule: "poss.alone", msg: "On its own, the possessive shows the noun's gender: **{right}**. For example meiner (der), meins (das)." },
         { t: "extra", tok: "^s$", rule: "poss.name", msg: "German uses no apostrophe: write the name and the **s** together, as in Annas, Toms." },
-        { t: "swap", from: "^(mein|dein|sein|ihr|unser|euer|eur)(e|en)?$", to: "^(mein|dein|sein|ihr|unser|eur)(em|er)$", rule: "poss.dat", msg: "After mit, bei, von, zu and the like, use the dative: **{right}**. That's meinem for der and das, meiner for die." },
-        { t: "ending", stem: "(kinder|freunde|grosseltern|leute|schuler|enkel)", rule: "poss.dat", msg: "In the dative plural, the noun adds an **-n** too: **{right}**." },
+        { t: "swap", prev: "^(mit|bei|von|zu|nach|aus|seit|gegenuber|in|an|auf|vor|neben|hinter|unter|uber|zwischen)$", from: "^(mein|dein|sein|ihr|unser|euer|eur)(e|en)?$", to: "^(mein|dein|sein|ihr|unser|eur)(em|er)$", rule: "poss.dat", msg: "After mit, bei, von, zu and the like, use the dative: **{right}**. That's meinem for der and das, meiner for die." },
+        { t: "ending", is: "\\w+n", stem: "(kinder|freunde|grosseltern|leute|schuler|enkel)", rule: "poss.dat", msg: "In the dative plural, the noun adds an **-n** too: **{right}**." },
         { t: "ending", stem: "(mein|dein|sein|ihr|unser|eur|euer)", rule: "poss.acc", msg: "Right word, wrong ending. The ending follows the noun, as with ein: **{right}**." },
       ],
       drills: [
@@ -171,7 +171,7 @@ cxPack({
           { q: "Die Katze von Nina heißt Mimi.", a: ["Ninas Katze heißt Mimi."], r: ["poss.name"], cap: true },
           { q: "Wir feiern am Samstag den Geburtstag von Oma.", a: ["Wir feiern am Samstag Omas Geburtstag."], r: ["poss.name"] },
           { q: "Die Kinder von Petra gehen schon zur Schule.", a: ["Petras Kinder gehen schon zur Schule."], r: ["poss.name"], cap: true },
-        ].map(it => ({ ...it, diag: [{ t: "seq", seq: ["^(der|die|das|den|dem)$", "^[a-z]+s$"], rule: "poss.name", msg: "A name + s takes no article: **Leas** Handy, **Tims** Jacke." }] })) },
+        ].map(it => ({ ...it, diag: [{ t: "seq", more: true, seq: ["^(der|die|das|den|dem)$", "^[a-z]+s$"], rule: "poss.name", msg: "A name + s takes no article: **Leas** Handy, **Tims** Jacke." }] })) },
         // ── our own: von + the dative ──
         { id: "dposs.von", t: "type", title: "von meinem, von der", how: "Write the words in brackets in the dative, after von.", items: [
           { q: "(mein Onkel) Das Ferienhaus von ___ steht im Wallis.", a: ["meinem Onkel"], r: ["poss.von"] },

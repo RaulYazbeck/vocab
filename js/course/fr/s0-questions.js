@@ -82,7 +82,7 @@ cxPack({
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
         { t: "missing", tok: "^(que|qu')$", rule: "qst.est", msg: "La fórmula es completa: **est-ce que** (**qu'** antes de vocal)." },
-        { t: "seq", seq: ["(a|aime|parle|va|habite|travaille|mange|cherche|reste)", "(il|elle|on)"], rule: "", msg: "Entre el verbo que termina en vocal e il / elle / on va **-t-**: a-**t**-il, parle-**t**-elle.", hard: true },
+        { t: "seq", no: "^(ne|n')$", seq: ["(a|aime|parle|va|habite|travaille|mange|cherche|reste)", "(il|elle|on)"], rule: "", msg: "Entre el verbo que termina en vocal e il / elle / on va **-t-**: a-**t**-il, parle-**t**-elle.", hard: true },
         { t: "swap", from: "^(suis|es|est|sommes|etes|sont)$", to: "^(ai|as|a|avons|avez|ont)$", if: "^(faim|soif|ans|froid|chaud|peur|sommeil)$", rule: "", msg: "*Tener hambre, sed, años* va con **avoir**: **{right}**.", hard: true },
         { t: "missing", tok: "^t$", rule: "qst.t", msg: "Entre el verbo que termina en vocal e il / elle / on va **-t-**: a-t-il, parle-t-elle." },
         { t: "swap", from: "^oui$", to: "^si$", rule: "qst.si", msg: "A una pregunta negativa, *sí* se dice **si**." },

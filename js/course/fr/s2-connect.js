@@ -102,7 +102,7 @@ cxPack({
         { t: "seq", seq: ["cause", "(a|au|aux|le|la)"], rule: "cnx.grace", msg: "Es **à cause de** (à cause **du**, à cause **des**)." },
         { t: "swap", from: "^cause$", to: "^grace$", rule: "cnx.grace", msg: "Es algo bueno: **grâce à**. *À cause de* es para algo malo.", hard: true },
         { t: "swap", from: "^grace$", to: "^cause$", rule: "cnx.grace", msg: "Es algo malo: **à cause de**. *Grâce à* es para algo bueno.", hard: true },
-        { t: "seq", seq: ["(en|selon|dans|pour)", "mon"], rule: "cnx.avis", msg: "Se dice **à mon avis**, o **selon moi**." },
+        { t: "seq", ifA: "^avis$", seq: ["(en|selon|dans|pour)", "mon"], rule: "cnx.avis", msg: "Se dice **à mon avis**, o **selon moi**." },
         { t: "swap", if: "^(selon|pour|apres)$", from: "^(je|mi|me|mon)$", to: "^moi$", rule: "cnx.avis", msg: "Después de *selon, pour*: **moi** → **selon moi**.", hard: true },
         { t: "swap", from: "^(tu|te)$", to: "^toi$", rule: "", msg: "Después de *grâce à, selon*: **toi** → grâce à **toi**.", hard: true },
         { t: "missing", tok: "^cause$", rule: "cnx.grace", msg: "Una causa mala con sustantivo (*por culpa de*) → **à cause de**." },

@@ -89,7 +89,7 @@ cxPack({
         { t: "swap", from: "^(il|elle)$", to: "^(il|elle)$", rule: "prn.things", msg: "Es **{right}**: mira el género del sustantivo en francés." },
         { t: "swap", from: "^tu$", to: "^vous$", rule: "prn.tuvous", msg: "Aquí es de usted o son varias personas: **vous**." },
         { t: "swap", from: "^vous$", to: "^tu$", rule: "prn.tuvous", msg: "Hay confianza y es una sola persona: **tu**." },
-        { t: "swap", from: "^(sommes|avons|allons|\\w+ons)$", to: ".*", hard: true, rule: "prn.on", msg: "**on** lleva el verbo de il, en singular: **{right}**." },
+        { t: "swap", from: "^(sommes|avons|allons|\\w+ons)$", to: "^(?!maison$|salon$).*", hard: true, rule: "prn.on", msg: "**on** lleva el verbo de il, en singular: **{right}**." },
       ],
       drills: [
         // ── 3.1: who is it ──

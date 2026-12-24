@@ -14,7 +14,7 @@ cxPack({
       // What a wrong answer gives away (pr6's points).
       diag: [
         { t: "extra", tok: "^(zu|auf|an|ab|ein|mit|aus|um|fern)(mach|steh|komm|ruf|kauf|raum|bring|lad|nehm|fahr|fang|steig|hor|sieh|seh|wach)\\w*$", rule: "gs:pr6.r1", msg: "A separable prefix splits off and goes to the end: du machst das Fenster **zu**." },
-        { t: "pos", tok: "^(zu|auf|an|ab|ein|mit|aus|um|fern)$", rule: "gs:pr6.r1", msg: "The separable prefix belongs at the end: it goes {where}." },
+        { t: "pos", last: true, tok: "^(zu|auf|an|ab|ein|mit|aus|um|fern)$", rule: "gs:pr6.r1", msg: "The separable prefix belongs at the end: it goes {where}." },
       ],
       drills: [
         // ── generated: the tables ──

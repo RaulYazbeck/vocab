@@ -96,7 +96,7 @@ cxPack({
         { t: "swap", from: "^(mag|magst|mogen|mogt)$", to: "^(mochte|mochtest|mochten|mochtet)$", rule: "mod.mean", msg: "For *would like* (now), use **{right}**. mögen means *like* in general." },
         { t: "swap", from: "^(kann|kannst|konnen)$", to: "^(darf|darfst|durfen)$", rule: "mod.mean", msg: "For *allowed to*, use **{right}** (dürfen). können means *can* or *be able to*." },
         { t: "ending", stem: "(moch|wol|wil|sol|ma|mog|kan|kon|mus|dar|dur)", rule: "mod.form", msg: "Right modal, wrong form: **{right}**. ich and er have no ending (ich mag, er will); du adds -st (magst, willst)." },
-        { t: "pos", tok: "^(muss|musst|mussen|kann|kannst|konnen|will|willst|wollen|soll|sollst|sollen|darf|darfst|durfen|mochte|mochtest|mochten|mag)$", rule: "mod.sub", msg: "After weil, dass and wenn, the modal is the very last word: it goes {where}." },
+        { t: "pos", last: true, ifA: "^(weil|dass|wenn|ob|damit|wo|was|wie|warum|wer|wen|wem|wann)$", tok: "^(muss|musst|mussen|kann|kannst|konnen|will|willst|wollen|soll|sollst|sollen|darf|darfst|durfen|mochte|mochtest|mochten|mag)$", rule: "mod.sub", msg: "After weil, dass and wenn, the modal is the very last word: it goes {where}." },
         { t: "pos", tok: "^(arbeiten|kommen|gehen|fahren|bleiben|sein|machen|helfen|essen|trinken|schlafen|warten|parken|lernen|kaufen|sehen|lesen|aufstehen|mitkommen|abholen|einkaufen|anrufen|umziehen|sprechen|bezahlen)$", rule: "mod.end", msg: "The infinitive goes to the end: {where}." },
       ],
       drills: [

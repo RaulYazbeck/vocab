@@ -734,14 +734,17 @@ const CX_LEAD = CX_FR ? /^(Oui|Non), +/ : /^(Ja|Nein), +/;
 const CX_LEAD_TYPED = CX_FR ? /^\s*(oui|non|si\s*,|mais oui|mais non|bien s[uû]r)(?![a-zà-ÿ])/i : /^\s*(ja|nein|doch)(?![a-zäöüß])/i;
 let _cxAskItems = null;
 function cxLeadless(item, typed) {
-  if (!item || item.o || !typed || CX_LEAD_TYPED.test(typed)) return null;
+  if (!item || item.o || !typed) return null;
+  // («Oui, bien sûr, …» is among the answers: «Bien sûr, …» is it without its Oui)
+  const sure = CX_FR && /^\s*bien s/i.test(typed) && [...(item.a || []), ...(item.also || [])].some(a => /^(Oui|Non), +bien s/i.test(a));
+  if (!sure && CX_LEAD_TYPED.test(typed)) return null;
   if (!_cxAskItems) {
     _cxAskItems = new WeakSet();
     Object.values(CX.sets).forEach(set => { if (set.t === "answer" && set.sec !== "s1.resp") (set.items || []).forEach(it => _cxAskItems.add(it)); });
   }
   if (!_cxAskItems.has(item) || !(item.a || []).some(a => CX_LEAD.test(a))) return null;
-  const full = new Map(), a = (item.a || []).map(x => { let y = x.replace(CX_LEAD, "").replace(/^./, c => c.toUpperCase()); if (cxToks(y).length < 2) y = x; if (!full.has(y)) full.set(y, x); return y; });
-  return { item: Object.assign({}, item, { a: [...new Set(a)] }), full: x => full.get(x) || x };
+  const full = new Map(), bare = l => [...new Set((l || []).map(x => { let y = x.replace(CX_LEAD, "").replace(/^./, c => c.toUpperCase()); if (cxToks(y).length < 2) y = x; if (!full.has(y)) full.set(y, x); return y; }))];
+  return { item: Object.assign({}, item, { a: bare(item.a) }, item.also ? { also: bare(item.also) } : {}), full: x => full.get(x) || x };
 }
 // «Also right»: at most three, the ones that say it most differently — an item
 // may accept eighty (every word order), and a wall of them teaches nothing.
@@ -839,7 +842,7 @@ function cxCheck(item, typed, sec) {
   const dig = CX_FR ? CXF.digits(t, best) : "";
   // (French: «est-ce que tu as quel âge ?» — the question word last goes only in the plain question)
   const wo = CX_FR && !dig && CXF.wrongOrder(t);
-  let d = wo ? { rule: (item.r || [])[0] || null, msg: cxT("With **est-ce que** or the verb first, the question word opens the question: **Quel âge** as-tu ? It goes last only in the plain one: Tu as **quel âge** ?"), hard: true } : dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best, CX_FR ? CXF.words(t) : null);
+  let d = wo ? { rule: (item.r || [])[0] || null, msg: cxT("With **est-ce que** or the verb first, the question word opens the question: **Quel âge** as-tu ? It goes last only in the plain one: Tu as **quel âge** ?"), hard: true } : dig ? { rule: (item.r || [])[0] || null, msg: dig, hard: true } : cxDiagnose(item, T, A, sec, CX_FR ? CXF.words(String(best)) : String(best).normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean), best, CX_FR ? CXF.words(t) : t.normalize("NFC").replace(/[.,!?;:„“"«»‚‘’()…–—]/g, " ").split(/\s+/).filter(Boolean));
   // (French: je ai, de le, ne il… — the elision is the mistake, whatever the lesson)
   if (!d && CX_FR) { const el = CXF.elision(T, A); if (el) d = { rule: (item.r || [])[0] || null, msg: cxT("{0} is elided before a vowel: **{1}**.", el.w, el.el + "…"), hard: true }; }
   // (French: à le dos, de le sport, du âge, la musée — the article, whatever the lesson)
@@ -930,6 +933,18 @@ function cxUmlautChoice(item, typed) {
 //                        another word of its kind is in the sentence)
 //   grow    { add }      the right word is yours plus an ending (Auto → Autos: add "e?s")
 //   order                the same words, another order (a lesson's own message for it)
+// When a message is only true of some sentences, the detector says of which
+// (German — cxDiagWhere; French has its own, course-fr.js):
+//   ifA / noA { rx }     a word the right answer must / must not have
+//   is { rx }            the right word itself (is: "\\w+en" — an -en ending)
+//   prev / noPrev, next / noNext { rx }   the word before / after it
+//   clause               it opens a part (first, or right after a comma)
+//   last                 it closes a part (last, or right before a comma)
+//   prevV                right after a verb · prevN after a noun · noun: a noun (false: not one)
+//   of { rx }            order: the words the message is about, besides the verbs
+//                        (only: true — instead of them)
+// A pos or order message is given only when those words are what moved: another
+// word out of place gets the plain "«…» goes …".
 // hard: true on a detector — what it finds is the grammar, never "almost,
 // check the spelling" (teuerer for teurer is one letter off, but it's the rule)
 // Messages fill {right} (the word that goes there), {typed} and {where}
@@ -962,13 +977,54 @@ function cxNounGender(noun) {
   }
   return _cxGender.get(normalize(String(noun || "").replace(/[.,!?;:]+$/, ""))) || null;
 }
+// The German verb forms, loose (gehst, ging, gegangen, gehen), from the verb track.
+let _cxVerbWords = null;
+function cxVerbWords() {
+  if (_cxVerbWords) return _cxVerbWords;
+  const S = _cxVerbWords = new Set("sein bin bist ist sind seid war warst waren wart ware warst waren haben habe hast hat habt hatte hattest hatten hattet werden werde wirst wird werdet wurde wurdest wurden wurdet worden gewesen gehabt mochte mochtest mochten mochtet solle konne musse durfe wolle".split(" "));
+  try {
+    for (const x of vxVerbs()) {
+      S.add(cxLoose(x.inf).split(" ").pop());
+      for (const t of ["pr", "pt", "k2s"]) for (const p of ["ich", "du", "er", "wir", "ihr"]) { let f = null; try { f = vxForm(x, t, p); } catch (e) {} if (f) (f.acc || [f.ans]).forEach(a => S.add(cxLoose(a).split(" ")[0])); }
+      if (x.F && x.F.pp) String(x.F.pp).split(/[\s/,]+/).forEach(w => w && S.add(cxLoose(w)));
+    }
+  } catch (e) {}
+  // (these are nearly always the possessive, the pronoun or the noun)
+  ["meine", "mein", "deine", "sich"].forEach(w => S.delete(w));
+  return S;
+}
+// Is the message true of this sentence? (the conditions listed above)
+// k: where the right word stands in the answer; raw: the answer's words with their commas.
+const CX_NOUN_UP = /^[„"«»(]*[A-ZÄÖÜ]/;
+function cxDiagWhere(d, A, k, raw) {
+  const W = raw && raw.length === A.length ? raw : null;
+  // (a gap alone, «den alten Schrank»: nothing around it to look at)
+  const short = A.length <= 2 || W && A.length <= 4 && !CX_NOUN_UP.test(W[0]);
+  const hit = (rx, x) => x !== undefined && cxRx(rx).test(x);
+  if (d.is && !hit(d.is, A[k])) return false;
+  if (d.prev && !(k === 0 ? short : hit(d.prev, A[k - 1]))) return false;
+  if (d.noPrev && hit(d.noPrev, A[k - 1])) return false;
+  if (d.next && !(k === A.length - 1 ? A.length === 1 : hit(d.next, A[k + 1]))) return false;
+  if (d.noNext && hit(d.noNext, A[k + 1])) return false;
+  if (d.clause && !(k === 0 ? short || d.clause === "first" : W && /[,;:]$/.test(W[k - 1]))) return false;
+  if (d.last && !(k === A.length - 1 || W && /[,.;:!?]$/.test(W[k]))) return false;
+  if (d.noun !== undefined && !(W && CX_NOUN_UP.test(W[k]) === d.noun)) return false;
+  if (d.prevN && !(k === 0 ? short : W && k > 1 && CX_NOUN_UP.test(W[k - 1]))) return false;
+  if (d.prevV && !(k > 0 && cxVerbWords().has(A[k - 1]))) return false;
+  return true;
+}
+// Are these words (a test) all that is out of place? Without them, the two run the same.
+function cxOnlyMoved(T, A, test) { const a = T.filter(x => !test(x)), b = A.filter(x => !test(x)); return a.length === b.length && a.every((x, i) => x === b[i]); }
 // The same words, one of them moved: which, and where it goes — «ist» goes
 // right before «die Ärztin …». (Two words swapped is one move too.) → text or "".
-function cxMovedWord(T, A, orig = null) {
+function cxMovedWord(T, A, orig = null, first = null) {
   if (!cxBagEq(T, A) || T.length < 2) return "";
   const W = orig && orig.length === A.length ? orig : A;
   const same = (x, y) => x.length === y.length && x.every((t, i) => t === y[i]);
-  for (let i = 0; i < T.length; i++) {
+  // (of two neighbours swapped, name the one the lesson is about — the verb)
+  const I = T.map((_, i) => i);
+  if (first) I.sort((a, b) => first(T[b]) - first(T[a]) || a - b);
+  for (const i of I) {
     const t2 = T.filter((_, k) => k !== i);
     for (let j = 0; j < A.length; j++) {
       if (A[j] !== T[i] || !same(t2, A.filter((_, k) => k !== j))) continue;
@@ -979,6 +1035,12 @@ function cxMovedWord(T, A, orig = null) {
   }
   return "";
 }
+// Is the next word the noun this ending goes with? (not the verb's subject —
+// «brachten Wein» — nor a word of the next part — «Neues? — Nichts»)
+function cxNounAfter(A, k, raw) {
+  if (raw && raw.length === A.length && /[,.;:!?]$/.test(raw[k])) return false;
+  return !/^(sie|ihnen)$/.test(A[k + 1]) && !(cxVerbWords().has(A[k]) && !/^(sein|ihr)$/.test(A[k]));
+}
 function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
   const list = [...(item.diag || []), ...((sec && sec.diag) || [])];
   // the right word as the answer spells it (möchte, not mochte), small
@@ -988,35 +1050,46 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
   const fill = (m, o) => String(m || "").replace(/\{(\w+)\}/g, (s, k) => o[k] !== undefined ? o[k] : s);
   // (French: *là* is no article — it is read with its accent here)
   if (CX_FR) { T = CXF.keepLa(T, wrote); A = CXF.keepLa(A, W0); }
+  const raw = CX_FR ? null : String(best || "").trim().split(/\s+/).filter(w => /[\p{L}\d]/u.test(w));
+  const at = (d, k) => CX_FR || cxDiagWhere(d, A, k, raw);
+  // (German: which of two «die» was missed — the one you wrote something else for)
+  const where = w => { const k = CX_FR || T.length !== A.length ? -1 : A.findIndex((x, i) => x === w && T[i] !== w); return k < 0 ? A.indexOf(w) : k; };
+  const isVerb = CX_FR ? null : x => cxVerbWords().has(x);
   for (const d of CX_FR ? list.concat(CXF.diag) : list) {
     let o = null;
     if (CX_FR && !CXF.diagFits(d, T, A)) continue;
+    if (!CX_FR && (d.ifA && !A.some(x => cxRx(d.ifA).test(x)) || d.noA && A.some(x => cxRx(d.noA).test(x)))) continue;
     if (d.t === "swap") {
       const f = cxRx(d.from), to = cxRx(d.to);
-      let tf = cxMinus(T, A).find(x => f.test(x)), at = cxMinus(A, T).find(x => to.test(x));
-      if (CX_FR && tf && at && !(item.diag || []).includes(d)) [tf, at] = CXF.swapPair(d, cxMinus(T, A).filter(x => f.test(x)), cxMinus(A, T).filter(x => to.test(x)), T, A);
+      let tf = cxMinus(T, A).find(x => f.test(x)), ra = cxMinus(A, T).find(x => to.test(x));
+      if (CX_FR && tf && ra && !(item.diag || []).includes(d)) [tf, ra] = CXF.swapPair(d, cxMinus(T, A).filter(x => f.test(x)), cxMinus(A, T).filter(x => to.test(x)), T, A);
       // (French: one word taken for another, in the sentence asked — when seven or more
       // words differ it is another sentence, and the swap's message wouldn't be true of it)
       const other = CX_FR && !(item.diag || []).includes(d) && cxMinus(T, A).length + cxMinus(A, T).length > 6;
-      if (tf && at && !other) o = { typed: tf, right: spell(at) };
+      if (tf && ra && !other && at(d, where(ra))) o = { typed: tf, right: spell(ra) };
     } else if (d.t === "ending") {
       const re = new RegExp("^" + d.stem + "\\w*$");
-      const tf = cxMinus(T, A).find(x => re.test(x)), at = cxMinus(A, T).find(x => re.test(x));
-      if (tf && at) {
-        o = { typed: tf, right: spell(at) };
+      const tf = cxMinus(T, A).find(x => re.test(x)), ra = cxMinus(A, T).find(x => re.test(x));
+      if (tf && ra && at(d, where(ra))) {
+        o = { typed: tf, right: spell(ra) };
         // The noun it goes with, and its gender when the decks know it:
         // "ein Café … It's das Café (neuter)" says why at once.
-        const k = A.indexOf(at), W = orig && orig.length === A.length ? orig : null;
-        const noun = W && W[k + 1] && CX_UP_START.test(W[k + 1]) ? W[k + 1] : "";
-        if (noun) { o.right = `${spell(at)} ${noun}`; const g = cxNounGender(noun); if (g) o.gender = cxT("It's **{0} {1}** ({2}).", g, noun, (CX_FR ? CXF.genderName : CX_GENDER_NAME)[g]); }
+        const k = where(ra), W = orig && orig.length === A.length ? orig : null;
+        const noun = W && W[k + 1] && CX_UP_START.test(W[k + 1]) && (CX_FR || cxNounAfter(A, k, raw)) ? W[k + 1] : "";
+        if (noun) { o.right = `${spell(ra)} ${noun}`; const g = cxNounGender(noun); if (g) o.gender = cxT("It's **{0} {1}** ({2}).", g, noun, (CX_FR ? CXF.genderName : CX_GENDER_NAME)[g]); }
       }
     } else if (d.t === "seq") {
+      if (d.more && cxBagEq(T, A)) continue;
       const [a, b] = d.seq.map(cxRx);
-      for (let i = d.end ? Math.max(0, T.length - 2) : 0; i + 1 < T.length; i++) if (a.test(T[i]) && b.test(T[i + 1]) && !A.some((x, k) => a.test(x) && k + 1 < A.length && b.test(A[k + 1]))) { o = { typed: T[i] + " " + T[i + 1] }; break; }
+      // (French: an *à* typed with its accent is never the verb *a*)
+      const prepA = i => CX_FR && T[i] === "a" && wrote && wrote.length === T.length && /^à$/i.test(wrote[i]) && a.test("ont");
+      for (let i = d.end ? Math.max(0, T.length - 2) : 0; i + 1 < T.length; i++) if (!prepA(i) && a.test(T[i]) && b.test(T[i + 1]) && !A.some((x, k) => a.test(x) && k + 1 < A.length && b.test(A[k + 1]))) { o = { typed: wrote && wrote.length === T.length ? `${wrote[i]} ${wrote[i + 1]}`.toLowerCase() : T[i] + " " + T[i + 1] }; break; }
     } else if (d.t === "pos") {
       const re = cxRx(d.tok);
-      if (cxBagEq(T, A) && T.some(x => re.test(x)) && T.findIndex(x => re.test(x)) !== A.findIndex(x => re.test(x)) && !(CX_FR && CXF.inPlace(T, A, re))) o = { where: cxWhere(A, d.tok, orig) };
+      if (cxBagEq(T, A) && T.some(x => re.test(x)) && T.findIndex(x => re.test(x)) !== A.findIndex(x => re.test(x)) && (CX_FR ? !CXF.inPlace(T, A, re) : cxOnlyMoved(T, A, x => re.test(x)) && at(d, A.findIndex(x => re.test(x))))) o = { where: cxWhere(A, d.tok, orig) };
     } else if (d.t === "missing") {
+      // (French: «Falta **à**» is about the preposition, never about the verb *a* of *elle a pris*)
+      if (CX_FR && W0 && /\*\*à\*\*/.test(d.msg) && cxRx(d.tok).test("a") && !W0.some(x => /^(à|aux?)$/i.test(x))) continue;
       // (only when that word is what's missing — another sentence altogether
       // is not "a missing nicht": it stays the item's own rule)
       const re = cxRx(d.tok);
@@ -1030,11 +1103,11 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
           // noun's article («Das ist Ärztin, die …» lacks an article, not its pronoun)
           let k = -1; for (let i = 0; i < A.length; i++) if (A[i] === lost[0] && cxBagEq(A.filter((_, j) => j !== i), T) && A.filter((_, j) => j !== i).every((x, j) => x === T[j])) { k = i; break; }
           const raw = String(best || "").trim().split(/\s+/);
-          if (!d.comma || (k > 0 && raw.length === A.length && /,$/.test(raw[k - 1]))) o = { right: spell(lost[0]) };
+          if (at(d, A.indexOf(lost[0])) && (!d.comma || (k > 0 && raw.length === A.length && /,$/.test(raw[k - 1])))) o = { right: spell(lost[0]) };
         }
       }
       // (whole: not when the word is there, misspelt — «mic» for mich is a slip, not a missing word)
-      else if (A.some(x => re.test(x)) && !T.some(x => re.test(x)) && !(CX_FR && !d.lone && CXF.replaced(T, A, re)) && cxMinus(A, T).filter(x => !re.test(x)).length <= 1
+      else if (A.some(x => re.test(x)) && !T.some(x => re.test(x)) && at(d, A.findIndex(x => re.test(x))) && !(CX_FR && !d.lone && CXF.replaced(T, A, re)) && cxMinus(A, T).filter(x => !re.test(x)).length <= 1
         && !(d.whole && cxMinus(A, T).filter(x => re.test(x)).some(x => cxMinus(T, A).some(y => cxLev(x, y) <= (x.length <= 4 ? 1 : 2) && y.length >= 2 && y[0] === x[0])))) o = {};
     } else if (d.t === "extra") {
       const re = cxRx(d.tok);
@@ -1047,12 +1120,17 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
       // (des Auto → des Autos · des Mann → des Mannes) — add: a regex of endings;
       // tok (optional): the right words it may speak about (a participle, not «heures»).
       const more = cxMinus(T, A), lost = cxMinus(A, T);
-      for (const x of more) { const at = lost.find(y => y.startsWith(x) && y.length > x.length && cxRx(d.add).test(y.slice(x.length)) && (!d.tok || cxRx(d.tok).test(y))); if (at) { o = { typed: x, right: spell(at) }; break; } }
+      for (const x of more) { const ra = lost.find(y => y.startsWith(x) && y.length > x.length && cxRx(d.add).test(y.slice(x.length)) && (!d.tok || cxRx(d.tok).test(y)) && at(d, A.indexOf(y))); if (ra) { o = { typed: x, right: spell(ra) }; break; } }
     }
     // order: the right words in another order — the lesson says which order
     // it teaches (the verb last in a side sentence) instead of the bare
     // "another order". Put it last: a pos detector that fits says more.
-    else if (d.t === "order") { if (cxBagEq(T, A)) { o = {}; const mv = cxMovedWord(T, A, orig); if (mv) o.tail = cxT(" Here: {0}.", mv); } }
+    else if (d.t === "order") { if (cxBagEq(T, A)) {
+      // (German: one word moved, and not one the lesson speaks of — say only where it goes)
+      const of = CX_FR ? null : x => !!(d.of && cxRx(d.of).test(x) || !d.only && isVerb(x));
+      const mv = cxMovedWord(T, A, orig, of);
+      if (mv && of && !cxOnlyMoved(T, A, of)) continue;
+      o = {}; if (mv) o.tail = cxT(" Here: {0}.", mv); } }
     if (o) {
       // (French: what you wrote, said with its accents — *achèterai*, not *acheterai*)
       if (wrote && wrote.length === T.length && T.includes(o.typed)) o.typed = wrote[T.indexOf(o.typed)].toLowerCase();
@@ -1062,7 +1140,7 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
     }
   }
   if (cxBagEq(T, A)) {
-    const mv = cxMovedWord(T, A, orig);
+    const mv = cxMovedWord(T, A, orig, isVerb);
     return { rule: (item.r || [])[0], msg: mv ? cxT("All the right words — only one is out of place: {0}.", mv) : cxT("All the right words, in another order — compare your line with the answer.") };
   }
   return null;

@@ -260,8 +260,8 @@ cxPack({
         { t: "swap", from: "^das$", to: "^dass$", rule: "sub.dass", msg: "The joining word is **dass**, with ss. das means *the* or *this*." },
         { t: "swap", from: "^(dass|weil|denn)$", to: "^wenn$", rule: "sub.wenn", msg: "*If* or *whenever* is **wenn**." },
         { t: "pos", tok: "^nicht$", rule: "sub.mid", msg: "nicht stays right before the verb at the end: it goes {where}." },
-        { t: "pos", tok: "^(bin|bist|ist|sind|seid|habe|hast|hat|haben|habt|muss|musst|mussen|musst|kann|kannst|konnen|will|willst|wollen|soll|sollst|sollen|darf|darfst|durfen|mochte|mochtest|mochten|war|hatte)$", rule: "sub.end", msg: "After weil, dass and wenn, the conjugated verb goes to the end: it goes {where}." },
-        { t: "pos", tok: "^(ich|du|er|sie|es|wir|ihr|man)$", rule: "sub.first", msg: "After the side sentence comes the verb, then the subject: it goes {where}." },
+        { t: "pos", last: true, tok: "^(bin|bist|ist|sind|seid|habe|hast|hat|haben|habt|muss|musst|mussen|musst|kann|kannst|konnen|will|willst|wollen|soll|sollst|sollen|darf|darfst|durfen|mochte|mochtest|mochten|war|hatte)$", rule: "sub.end", msg: "After weil, dass and wenn, the conjugated verb goes to the end: it goes {where}." },
+        { t: "pos", prevV: true, tok: "^(ich|du|er|sie|es|wir|ihr|man)$", rule: "sub.first", msg: "After the side sentence comes the verb, then the subject: it goes {where}." },
       ],
       drills: [
         // ── our own: where does the verb go? ──

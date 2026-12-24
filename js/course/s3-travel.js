@@ -104,16 +104,18 @@ cxPack({
           ] },
       ],
       diag: [
-        { t: "swap", from: "^nach$", to: "^in$", rule: "travel.where", msg: "A country with an article takes **in** + the accusative: **in die** Türkei, in die USA, in die Schweiz." },
+        { t: "swap", next: "^(die|den|das)$", from: "^nach$", to: "^in$", rule: "travel.where", msg: "A country with an article takes **in** + the accusative: **in die** Türkei, in die USA, in die Schweiz." },
+        { t: "swap", from: "^nach$", to: "^in$", ifA: "^(bin|ist|sind|war|waren|warst|wohne|wohnt|bleiben|bleibe|lebe)$", rule: "travel.where", msg: "Where you are (*wo?*) is **in**: in Rom, in Italien." },
         { t: "swap", from: "^(in|zu)$", to: "^nach$", rule: "travel.where", msg: "A town or a country without an article takes **nach**: nach Rom, nach Italien." },
         { t: "seq", seq: ["^an$", "^das$"], rule: "travel.where", msg: "Here «{typed}» becomes **ans**." },
         { t: "swap", from: "^(am|zum|nach|zu)$", to: "^ans$", rule: "travel.where", msg: "To the sea or a lake: **ans** Meer, an den See." },
         { t: "swap", from: "^(ins|ans)$", to: "^(im|am)$", rule: "travel.where", msg: "Being there (wo?) takes the dative: **{right}**." },
         { t: "swap", from: "^(im|am)$", to: "^(ins|ans)$", rule: "travel.where", msg: "Going there (wohin?) takes the accusative: **{right}**." },
         { t: "swap", from: "^(wie|dann|denn)$", to: "^als$", rule: "", msg: "After a comparative, *than* is **als**; for one moment in the past, *when* is **als** too." },
-        { t: "swap", from: "^(wenn|wann)$", to: "^als$", rule: "travel.tell", msg: "One moment in the past: **als**." },
+        { t: "swap", noPrev: "^\\w+er$", from: "^(wenn|wann)$", to: "^als$", rule: "travel.tell", msg: "One moment in the past: **als**." },
+        { t: "swap", from: "^(wenn|wann)$", to: "^als$", rule: "travel.tell", msg: "After an -er word, *than* is **als**: billiger **als**." },
         { t: "swap", from: "^(habe|hab|hatte)$", to: "^hatte$", rule: "travel.book", hard: true, msg: "Polite *I'd like*: **Ich hätte gern** …" },
-        { t: "extra", tok: "^haben$", rule: "travel.book", msg: "Say **hätte** rather than würde … haben: Ich hätte gern …" },
+        { t: "extra", ifA: "^hatte$", tok: "^haben$", rule: "travel.book", msg: "Say **hätte** rather than würde … haben: Ich hätte gern …" },
         { t: "swap", from: "^(konnen|kann|konnten)$", to: "^konnten$", rule: "travel.polite", msg: "Polite *could*: **Könnten** Sie …?" },
         { t: "swap", from: "^(werde|wurde|will)$", to: "^wurde$", rule: "travel.wish", msg: "*I'd like to* is **ich würde gern** + the infinitive at the end." },
         { t: "swap", from: "^(mehr|sehr)$", to: "^lieber$", rule: "travel.compare", msg: "*Rather* is **lieber**: Ich fahre lieber mit dem Zug." },
@@ -184,7 +186,7 @@ cxPack({
           { w: ["ich", "hätte gern", "ein Zimmer", "mit", "Balkon"], a: ["Ich hätte gern ein Zimmer mit Balkon."], r: ["travel.book"] },
           { w: ["unser Zug", "ausfallen", "(Perfekt)"], a: ["Unser Zug ist ausgefallen."], r: ["travel.polite"] },
           { w: ["wir", "sein", "zwei Wochen", "in Portugal", "(Präteritum)"], a: ["Wir waren zwei Wochen in Portugal."], r: ["travel.tell"] },
-          { w: ["als", "wir", "in Wien", "ankommen", "es", "regnen", "(Präteritum)"], a: ["Als wir in Wien ankamen, regnete es."], r: ["travel.tell"], diag: [{ t: "pos", tok: "^es$", rule: "travel.tell", msg: "After the als part comes the verb, then the subject: es goes {where}." }] },
+          { w: ["als", "wir", "in Wien", "ankommen", "es", "regnen", "(Präteritum)"], a: ["Als wir in Wien ankamen, regnete es."], r: ["travel.tell"], diag: [{ t: "pos", prevV: true, tok: "^es$", rule: "travel.tell", msg: "After the als part comes the verb, then the subject: es goes {where}." }] },
         ] },
         // ── Production: say it ──
         { id: "dp.travel", t: "translate", end: true, title: "Say it in German", how: "Translate it the way people say it.", items: [
@@ -198,7 +200,7 @@ cxPack({
           { q: "Could you help me, please?", a: ["Könnten Sie mir bitte helfen?", "Könnten Sie mir helfen, bitte?", "Würden Sie mir bitte helfen?", "Können Sie mir bitte helfen?", "Können Sie mir helfen, bitte?"], r: ["travel.polite"] },
           { q: "I missed my connection.", a: ["Ich habe meinen Anschluss verpasst.", "Ich habe den Anschluss verpasst."], r: ["travel.polite"] },
           { q: "Last year we were in Greece.", a: ["Letztes Jahr waren wir in Griechenland.", "Wir waren letztes Jahr in Griechenland.", "Letztes Jahr sind wir in Griechenland gewesen.", "Wir sind letztes Jahr in Griechenland gewesen."], r: ["travel.tell"] },
-          { q: "When we arrived, it was raining.", a: ["Als wir ankamen, regnete es.", "Als wir angekommen sind, hat es geregnet.", "Als wir ankamen, hat es geregnet.", "Es regnete, als wir ankamen.", "Es hat geregnet, als wir angekommen sind.", "Es hat geregnet, als wir ankamen."], r: ["travel.tell"], diag: [{ t: "pos", tok: "^es$", rule: "travel.tell", msg: "After the als part comes the verb, then the subject: es goes {where}." }] },
+          { q: "When we arrived, it was raining.", a: ["Als wir ankamen, regnete es.", "Als wir angekommen sind, hat es geregnet.", "Als wir ankamen, hat es geregnet.", "Es regnete, als wir ankamen.", "Es hat geregnet, als wir angekommen sind.", "Es hat geregnet, als wir ankamen."], r: ["travel.tell"], diag: [{ t: "pos", prevV: true, tok: "^es$", rule: "travel.tell", msg: "After the als part comes the verb, then the subject: es goes {where}." }] },
         ] },
         // ── Production: your own lines ──
         { id: "dw.travel", t: "write", end: true, title: "Your own lines", how: "Write what you would say. Saved for Claude to correct.", items: [

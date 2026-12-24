@@ -17,6 +17,8 @@
 const BACKUP_LAST_KEY = "gv_backup_last_" + (typeof WORD_KEY === "string" ? WORD_KEY : "x");
 const BACKUP_KEY_RE = /^(gv|cx-)/;
 
+// (a big progress copy is stored packed — state.js localPack —: the file has it as plain JSON)
+function backupRaw(v) { try { return typeof localUnpack === "function" ? localUnpack(v) : v; } catch (e) { return v; } }
 function buildBackup() {
   const now = new Date();
   const out = {
@@ -30,7 +32,7 @@ function buildBackup() {
   };
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && BACKUP_KEY_RE.test(k)) out.data[k] = localStorage.getItem(k);
+    if (k && BACKUP_KEY_RE.test(k)) out.data[k] = backupRaw(localStorage.getItem(k));
   }
   // The usage event buffer is saved 1.5 s after the last event: take it from memory.
   if (typeof _usageBuf !== "undefined" && Array.isArray(_usageBuf) && typeof USAGE_LOG_KEY === "string")

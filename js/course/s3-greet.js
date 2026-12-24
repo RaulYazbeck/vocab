@@ -105,7 +105,7 @@ cxPack({
       diag: [
         { t: "swap", from: "^von$", to: "^aus$", rule: "greet.from", msg: "Where someone is from takes **aus**: aus Spanien, aus Basel." },
         { t: "swap", from: "^(fur|vor|ab)$", to: "^seit$", rule: "greet.from", msg: "Since a time and still going on: **seit** + the present." },
-        { t: "extra", tok: "^(ein|eine)$", rule: "greet.from", msg: "No **ein** with a job: Ich bin **Koch** · Sie ist **Ärztin**." },
+        { t: "extra", noA: "^k?ein\\w*$", tok: "^(ein|eine)$", rule: "greet.from", msg: "No **ein** with a job: Ich bin **Koch** · Sie ist **Ärztin**." },
         { t: "swap", from: "^(dir|euch|dich)$", to: "^ihnen$", rule: "greet.dusie", msg: "To someone you call Sie, *to you* is **Ihnen**." },
         { t: "swap", from: "^(dein|deine|deinen|deinem|deiner|euer|eure|euren|eurem)$", to: "^(ihr|ihre|ihren|ihrem|ihrer)$", rule: "greet.dusie", msg: "With Sie, *your* is **{right}**, with a capital." },
         { t: "swap", from: "^(ihnen|euch|dich)$", to: "^dir$", rule: "greet.dusie", msg: "To a friend, *to you* is **dir**." },

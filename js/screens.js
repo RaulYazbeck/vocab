@@ -518,13 +518,13 @@ function renderAnkiForecast() {
       </div>
       <div style="font-size:13px;color:var(--text-2);margin-top:1rem;text-align:center;">${finishLabel}</div>
       <div class="stats-section-title" style="margin-top:1.5rem;">Day by day</div>
-      <div class="stats-table-wrap"><table>
+      <div class="anki-table-wrap"><table>
         <thead><tr><th>Day</th><th>Reviews</th><th>Projected</th><th>New</th><th>Total owed</th></tr></thead>
         <tbody>${dayRows}</tbody>
       </table></div>
       ${wordRows ? `
       <div class="stats-section-title" style="margin-top:1.5rem;">Card detail</div>
-      <div class="stats-table-wrap"><table>
+      <div class="anki-table-wrap"><table>
         <thead><tr><th>English</th><th>Target</th><th>Phase</th><th>Interval</th><th>Due</th><th>Ease</th><th>Lapses</th></tr></thead>
         <tbody>${wordRows}</tbody>
       </table></div>` : `<div style="text-align:center;color:#aaa;margin-top:2rem;font-size:13px;">No cards studied yet — clear your first day to populate the forecast.</div>`}

@@ -934,19 +934,24 @@ function syncShortError(e) {
 // at once when the page hides or unloads (flushPendingSave below).
 function scheduleLocalSave() {
   if (_localSaveT) return;
-  _localSaveT = setTimeout(() => { _localSaveT = 0; saveLocalOnly(); }, LOCAL_SAVE_DEBOUNCE_MS);
+  // (a big copy on a slow phone takes a while to pack: fewer of them, so an
+  // answer never stutters; hiding or closing the app still saves at once)
+  _localSaveT = setTimeout(() => { _localSaveT = 0; const t = performance.now(); saveLocalOnly(); _localSaveMs = performance.now() - t; }, _localSaveMs > 60 ? 1500 : LOCAL_SAVE_DEBOUNCE_MS);
 }
 function flushLocalSave() {
   if (!_localSaveT) return;
   clearTimeout(_localSaveT); _localSaveT = 0;
   saveLocalOnly();
 }
+let _localSaveTold = false, _localSaveMs = 0;
 function saveLocalOnly() {
   if (_localSaveT) { clearTimeout(_localSaveT); _localSaveT = 0; }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+    localStore(STORAGE_KEY, JSON.stringify(S));
   } catch (e) {
     console.error("localStorage write failed:", e);
+    // (once a visit, and only when it matters: signed in, the cloud has it)
+    if (!_localSaveTold && /quota/i.test(`${e && e.name} ${e && e.message}`)) { _localSaveTold = true; showCelebrateToast("💾", "This phone's storage is full", "Stay online so your progress reaches the cloud"); }
   }
 }
 

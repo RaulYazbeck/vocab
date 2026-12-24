@@ -47,8 +47,9 @@ const course = lang => {
   return [
     C(p + "validate", lang, "tools/course/validate.mjs", L, { needs }),
     C(p + "t-unit", lang, "tools/course/t-unit.mjs", L, { needs }),
-    C(p + "keys", lang, "tools/course/keys.mjs", L, { needs }),
+    ...(lang === "fr" ? ["1/2", "2/2"].map(n => C(p + "keys-" + n[0], lang, "tools/course/keys.mjs", [...L, "--part", n], { needs })) : [C(p + "keys", lang, "tools/course/keys.mjs", L, { needs })]),
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
+    C(p + "t-width", lang, "tools/course/t-width.mjs", L, { browser: true, needs }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
       C(p + "t-edge", lang, "tools/course/t-edge.mjs", [], { browser: true }),
@@ -93,6 +94,7 @@ const CHECKS = [
   C("quests.t-quests-fr", "fr", "tools/quests/t-quests.mjs", [], { browser: true, slow: true, env: { APP: "fr" } }),
   // sync
   C("sync.test-merge", "both", "tools/sync/test-merge.mjs"),
+  C("sync.test-local-pack", "both", "tools/sync/test-local-pack.mjs"),
   C("sync.sim-two-devices", "both", "tools/sync/sim-two-devices.mjs", [], { browser: true }),
   C("sync.sim-two-devices-fr", "fr", "tools/sync/sim-two-devices.mjs", [], { browser: true, env: { APP: "fr" } }),
   // the French decks: append-only and no gap with the German decks (tools/decks)

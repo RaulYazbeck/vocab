@@ -1350,6 +1350,14 @@ for (const [sid, q, t, says] of [
   ["f19.4", "Buenas noches. (te vas a dormir)", "Bonsoir.", "**bonne nuit**"],
   ["f9.42", "¿Qué harías tú?", "Vous feriez quoi ?", "!la forma no es esa"],
   ["f15.3", "Tenemos que hacer la limpieza.", "Il faut que nous nettoyons la maison.", "!ménage"],
+  // (the audit of 24 Dec: the message must be true of this sentence)
+  ["f16.4", "Qu'est-ce que tu ferais si tu gagnais au loto ? (acheter une maison)", "Si je gagnais, j'achèterai une maison.", "!**loto**"],
+  ["f1.10", "couleur être jolie", "La couleur est joli.", "En femenino es **jolie**"],
+  ["f3.3", "Nous sommes à la maison.", "On est à la maisons.", "!lleva el verbo de il"],
+  ["f4.4", "Marie a-t-elle une voiture ? (non)", "Non, n'a elle pas de voiture.", "!**-t-**"],
+  ["f19.37", "Alors, la ville ou la campagne ? (por un lado hay trabajo; por el otro, hay ruido)", "D'un côté, il y est du travail ; de l'autre, il y a du bruit.", "!Tener razón"],
+  ["f11.11", "Tu restes jusqu'à quelle heure ? (jusqu'à ce que / le film / finir)", "Je vais rester jusqu'à ce que le film finissee.", "!**reste**"],
+  ["f9.62", "Elle arrive à Lyon, puis elle cherche un hôtel. (quand)", "Quand elle sera à arrivée Lyon, elle cherchera un hôtel.", "!hace el pasado con"],
 ]) {
   const st = C.CX.sets[sid], it = st && st.items.find(x => (x.q || (x.w || []).join(" ")) === q), x = it && C.cxCheck(it, t, C.cxSection(st.sec)), m = x && x.msg || "";
   ok(x && !x.ok && (says[0] === "!" ? !m.includes(says.slice(1)) : m.includes(says)), `why it's wrong: ${sid} «${t}» ${says[0] === "!" ? "does not say" : "says"} «${says.replace(/^!/, "")}»`, m);

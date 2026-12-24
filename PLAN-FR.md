@@ -29,7 +29,7 @@ Every gap of the audit of 14 December 2026 is closed. Feature by feature, with t
 | Glosses of the course | English (CX_EN) | none | **closed**: Spanish (CX_ES), every answered sentence |
 | Journey, Today's grammar block, course in the logs | yes | none | **closed** (Session 1) |
 | Personal Hub | yes | none | **German only, on purpose** (D4) |
-| Voice | every text | decks, A1 verb forms, idioms: 18,520 texts | 58,460 of 59,206 texts (98.7 %); **746 wait for January's free characters** (§10, «Voice: what's left») |
+| Voice | every text | decks, A1 verb forms, idioms: 18,520 texts | **closed** (24 Dec 2026): 59,206 of 59,206 texts |
 | Tap or select to hear · hints masked · verb form in an old card · gender clue · word-order rule | yes | off or none | **closed** (Session 2) |
 | Games | 17 + verb lab | 15 | **closed** (Session 2): 17 + verb lab, with 🧩 Artículos and 🔢 Concordancia |
 | Collections, quests, Path | yes | no plurals | **closed** (Session 2) |
@@ -2137,6 +2137,41 @@ rewrites whole voice files of up to 13 MB, so it's better to record rarely and a
 
 **Still wanted.** A native speaker's reading; somebody listening to the voice.
 
+### Session 12 audit — 24 Dec 2026 · content, safety of the progress, scale, messages, German, voice
+
+**1 · 🔴 Progress could be wiped (both apps, older than the French plan) — fixed.** If the phone's own copy was ever cut or
+unreadable while its sync record survived, the app took the cloud as «already here» and sent its empty copy **over it**. Shown
+with two simulated devices (0 of 1,082 word records left), then fixed (`state.js loadState`: no copy → no sync record → the cloud
+comes down whole first). New scenario `damaged` in `sync/sim-two-devices.mjs`, both apps: every record, the streak, the XP and the settings come back.
+
+**2 · A year didn't fit the phone — fixed.** After 330 simulated days one app's saved state is 3.5–3.9 million characters. A phone gives
+the whole site about 5 MB, for both apps, and may count two bytes a character; a refused save was only written to the console. Past 600,000 characters the
+phone's copy is now stored **packed** (3.8 million → 0.41 million, read back and compared before it's trusted); under it, plain as always. Only the
+device's storage: the cloud, the sync and the backup file don't change. If the phone is still full, the app says so. `sync/test-local-pack.mjs`, new.
+The largest cloud document after a year: 303 KB (limit 1,024). With every word of the decks known, at a quarter of the computer's speed: Today's session is built in 0.55 s, a wrong answer explained in 0.2 s at most.
+
+**3 · Content.** All 60 writing topics and all 1,478 `also` answers read again: one wrong (*cinq heures moins quart*), removed. «Désolée» is right wherever «désolé» is.
+An `also` answer without its *Oui, / Non, / bien sûr* was refused (392 ways of typing): accepted. `keys` now types the `also` answers too (140,522 lines, in two halves).
+
+**4 · «Why it's wrong».** Every kind of message of both courses, listed on real sentences and read. **German**: some 40 of 292 kinds said something untrue of some
+sentence (a modal «very last», «no *ein* with a job» for *eine Laptop*…): detectors take conditions now and a true, plain message is the fallback. **French**: some 20
+the same way. 22 new checks hold them. What counts as right didn't change in German.
+
+**5 · Style.** 536 screens, sheets, lessons and drills of both apps measured at 360 px: nothing overflows, no text cut (`course/t-width.mjs`, new, in check-all).
+German's Anki forecast: 19 px too wide, **its bars invisible**, and its day table read as ✓ / ✗ on a phone: the three fixed.
+
+**6 · Tracking.** 330 days of each app, day by day: logs, usage report, course credits, cloud round trips agree. Two of the simulation's own
+expectations were wrong and are corrected: a 30-question test-out is one card, with no place for a bonus round between questions.
+@@SIM@@
+
+**7 · Voice.** The 746 recordings that waited are made (29,485 characters; December **923,170**, stop set at 930,000, nothing charged).
+
+@@TESTS@@
+
+**For whoever comes next.** (a) December is closed for voice: some 26,000 characters to the ceiling. (b) `thread-ear`, about 216,000, is optional: the phone's voice reads those forms.
+(c) A version older than this one can't read a packed copy: don't publish an older `state.js` again. (d) `sim-app` for over 200 days needs some 6 GB of memory: one at a time.
+(e) Still wanted: a native speaker's reading, somebody listening to the voice, a decision on the repository's size.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -2216,8 +2251,9 @@ What doesn't fit waits for the next month.
 - 24 Dec 2026 (Session 12): **nothing recorded. Waiting for January: 746 clips (29,401 characters)**: the 737 of the bonus
   lessons and 9 short sentences new or mended in this session (339 characters). The 9 would have fitted in December's last 6,315, but
   each batch rewrites whole voice files for good in the history, so they go with the rest. 58,460 / 59,206; 18 recordings no
-  longer used drop out with the next pack. To record, from 1 January: `runtime.mjs --lang fr --levels a1,a2,b1` first (it must
-  say +0), then `run_all.py` for French. Then `thread-ear` (about 216,000), if wanted. December stays at 893,685.
+  longer used drop out with the next pack.
+- 24 Dec 2026 (Session 12 audit): **all recorded: 746 clips; 59,206 / 59,206. December 923,170** (the learner allowed going past
+  900,000, strictly below 950,000; run with `--max-chars-month 930000`). **Nothing more in December.** Only `thread-ear` is left (about 216,000), if wanted.
 
 ---
 
@@ -2436,3 +2472,5 @@ What doesn't fit waits for the next month.
 - 24 Dec 2026 — A message says nothing rather than something false: when unsure what the learner meant, the app shows the right answer alone.
 - 24 Dec 2026 — *mairie* is *ayuntamiento* in the whole course (*alcaldía* is only Mexico City's).
 - 24 Dec 2026 — **Plan closed.** What remains is dated or needs a person: January's voice, a native reader, a listener.
+- 24 Dec 2026 (Session 12 audit) — The learner allowed voice past the scripts' usual 900,000 this month, strictly below 950,000: January's voice is made.
+- 24 Dec 2026 — No copy on the phone (or an unreadable one) means a new device: its sync record goes too, and the cloud comes first.

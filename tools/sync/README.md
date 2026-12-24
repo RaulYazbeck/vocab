@@ -19,6 +19,8 @@ from this checkout, see `serve-disk.mjs`):
 
     node sim-two-devices.mjs   # web + phone on one fake Firestore, every scenario
     node sim-two-devices.mjs tap timeout   # just some
+    node sim-two-devices.mjs damaged       # the phone's own copy cut, gone or unreadable: all comes back
+    node test-local-pack.mjs      # the phone's packed copy (state.js localPack): equal when read back, damage noticed
 
 Scenarios: the web studies two days (days kept, not all quests) while the
 phone's copy gets old; then the phone opens today —

@@ -1162,7 +1162,7 @@
 + | fp.neg | Prefiero no salir esta noche. | J'aime mieux ne pas sortir ce soir. | Je préférerais ne pas sortir ce soir.
 + | f6.4 | El café cuesta dos euros con cincuenta. | Le café coûte deux euros cinquante centimes. | Le café coûte deux euros et cinquante centimes. | Un café coûte deux euros cinquante.
 + | f6.6 | Son las dos. | Il est deux heures de l'après-midi. | Il est deux heures du matin.
-+ | f6.6 | Es cuarto para las cinco. | Il est cinq heures moins quart.
+- | f6.6 | Es cuarto para las cinco. | Il est cinq heures moins quart.
 + | f6.6 | Hoy es primero de mayo. | On est le premier mai. | Nous sommes le premier mai. | C'est le premier mai. | On est le premier mai aujourd'hui.
 + | f6.6 | Los lunes trabajo. | Je travaille les lundis. | Les lundis, je travaille. | Je travaille tous les lundis. | Chaque lundi, je travaille.
 + | f6.6 | Comemos a las doce y cuarto. | À midi et quart, on mange. | À midi et quart, nous mangeons. | On mange à douze heures quinze.

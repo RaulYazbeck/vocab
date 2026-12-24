@@ -102,7 +102,8 @@ cxPack({
         { t: "swap", from: "^(wer|wen|wem)$", to: "^was$", rule: "wer.was", msg: "For a thing, use **was**." },
         { t: "swap", from: "^(wer|wen|wem|was)$", to: "^wessen$", rule: "wer.wessen", msg: "*Whose* is **wessen**." },
         { t: "ending", stem: "welch", rule: "wer.welch", msg: "*welcher* takes the same endings as der: **{right}**." },
-        { t: "ending", stem: "k?ein", rule: "wer.wasfur", msg: "In *was für ein*, ein takes the noun's case: **{right}**." },
+        { t: "ending", ifA: "^was$", stem: "k?ein", rule: "wer.wasfur", msg: "In *was für ein*, ein takes the noun's case: **{right}**." },
+        { t: "ending", stem: "k?ein", rule: "wer.wasfur", msg: "Right word, wrong ending: **{right}**." },
         { t: "swap", from: "^(haben|sind|kommen|wohnen|warten|kosten|stehen)$", to: "^(hat|ist|kommt|wohnt|wartet|kostet|steht)$", rule: "wer.was", msg: "*wer* and *was* take a singular verb: **{right}**." },
       ],
       drills: [

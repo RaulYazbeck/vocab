@@ -100,9 +100,11 @@ cxPack({
       ],
       diag: [
         { t: "swap", from: "^(wer|wem|wen|was)$", to: "^wessen$", rule: "geni.wessen", hard: true, msg: "*whose?* is **wessen**, right before its noun, with no article." },
-        { t: "swap", from: "^(der|die|das|den|dem)$", to: "^des$", rule: "geni.art", hard: true, msg: "A der- or das-noun takes **des** in the genitive, and the noun gets -s or -es." },
-        { t: "swap", from: "^(des|die|das|den|dem)$", to: "^der$", rule: "geni.art", hard: true, msg: "A die-noun or a plural takes **der** in the genitive." },
-        { t: "ending", stem: "(mein|dein|sein|kein|ein|unser|eur|euer|ihr|dies|jed)", rule: "geni.art", hard: true, msg: "The genitive ending is -es for der- and das-nouns and -er for die-nouns and plurals: **{right}**." },
+        { t: "swap", noPrev: "^(vor|von|in|an|auf|mit|bei|zu|nach|aus|seit|hinter|neben|unter|uber|zwischen|fur|ohne|gegen|durch|um)$", prevN: true, from: "^(der|die|das|den|dem)$", to: "^des$", rule: "geni.art", hard: true, msg: "A der- or das-noun takes **des** in the genitive, and the noun gets -s or -es." },
+        { t: "swap", noPrev: "^(vor|von|in|an|auf|mit|bei|zu|nach|aus|seit|hinter|neben|unter|uber|zwischen|fur|ohne|gegen|durch|um)$", prevN: true, from: "^(des|die|das|den|dem)$", to: "^der$", rule: "geni.art", hard: true, msg: "A die-noun or a plural takes **der** in the genitive." },
+        { t: "swap", from: "^(der|die|das|den|dem)$", to: "^(der|die|das|den|dem)$", rule: "geni.art", msg: "It's **{right}** here, not {typed}." },
+        { t: "ending", is: "\\w+(es|er)", prevN: true, stem: "(mein|dein|sein|kein|ein|unser|eur|euer|ihr|dies|jed)", rule: "geni.art", hard: true, msg: "The genitive ending is -es for der- and das-nouns and -er for die-nouns and plurals: **{right}**." },
+        { t: "ending", stem: "(mein|dein|sein|kein|ein|unser|eur|euer|ihr|dies|jed)", rule: "geni.art", msg: "Right word, wrong ending: **{right}**." },
         { t: "grow", add: "e?s", rule: "geni.s", hard: true, msg: "A der- or das-noun also gets an ending in the genitive: **{right}** (-s, or -es after s, ß, x, z, sch and often after one syllable)." },
         { t: "extra", tok: "^von$", rule: "geni.order", msg: "No von here. Use the written genitive, owner second: das Büro **des Chefs**." },
       ],
@@ -183,7 +185,7 @@ cxPack({
           { q: "Das ist die Nummer von dem Arzt.", a: ["Das ist die Nummer des Arztes."], r: ["geni.order", "geni.s"] },
           { q: "Der Preis von dem Auto ist zu hoch.", a: ["Der Preis des Autos ist zu hoch."], r: ["geni.order", "geni.s"] },
           { q: "Die Namen von den Gästen stehen auf der Liste.", a: ["Die Namen der Gäste stehen auf der Liste."], r: ["geni.order"] },
-        ].map(it => ({ ...it, diag: [{ t: "order", rule: "geni.order", msg: "The thing comes first, the owner second: das Auto **meines Bruders**." }] })) },
+        ].map(it => ({ ...it, diag: [{ t: "order", of: "^(des|der|meine[sr]|deine[sr]|seine[sr]|ihre[sr]|unsere[sr])$", only: true, rule: "geni.order", msg: "The thing comes first, the owner second: das Auto **meines Bruders**." }] })) },
         // ── our own: the genitive → the way you say it ──
         { id: "dgeni.spoken", t: "transform", title: "Say it: von + dative", how: "Say it the everyday way: von + dative. A name takes -s, in front.", items: [
           { q: "Das ist das Velo meines Bruders.", a: ["Das ist das Velo von meinem Bruder."], r: ["geni.von"] },
@@ -197,7 +199,7 @@ cxPack({
           { q: "Der Lehrer unserer Tochter ist sehr nett.", a: ["Der Lehrer von unserer Tochter ist sehr nett."], r: ["geni.von"] },
         ].map(it => ({ ...it, diag: [
           { t: "missing", whole: true, tok: "^(von|vom)$", rule: "geni.von", msg: "The everyday way is **von** + the dative: das Velo **von meinem** Bruder." },
-          { t: "swap", from: "^(meines|des|meiner|der|unserer)$", to: "^(meinem|dem|vom|meiner|der|meinen|den|unserer)$", rule: "geni.von", hard: true, msg: "After von comes the **dative**: **{right}**." },
+          { t: "swap", prev: "^von$", from: "^(meines|des|meiner|der|unserer)$", to: "^(meinem|dem|vom|meiner|der|meinen|den|unserer)$", rule: "geni.von", hard: true, msg: "After von comes the **dative**: **{right}**." },
         ] })) },
         // ── our own: wessen ──
         { id: "dgeni.wessen", t: "transform", low: true, title: "Wessen …?", how: "Ask whose it is: wessen + the noun, with no article.", items: [
@@ -256,7 +258,7 @@ cxPack({
           { w: ["die Wohnung", "deine", "deutsch", "Freundin"], a: ["Wo ist die Wohnung deiner deutschen Freundin?"], r: ["geni.adj"] },
           { w: ["das Velo", "sein", "klein", "Bruder"], a: ["Wo ist das Velo seines kleinen Bruders?"], r: ["geni.adj", "geni.s"] },
           { w: ["der Laden", "dieser", "nett", "Frau"], a: ["Wo ist der Laden dieser netten Frau?"], r: ["geni.adj"] },
-        ].map(it => ({ ...it, diag: [{ t: "order", rule: "geni.order", msg: "The thing comes first, the owner second: das Auto **meines Bruders**." }] })) },
+        ].map(it => ({ ...it, diag: [{ t: "order", of: "^(des|der|meine[sr]|deine[sr]|seine[sr]|ihre[sr]|unsere[sr])$", only: true, rule: "geni.order", msg: "The thing comes first, the owner second: das Auto **meines Bruders**." }] })) },
         // ── Production ──
         { id: "dp.geni", t: "translate", end: true, title: "Say it in German", how: "Translate with the genitive: the owner second; a name just takes -s.", items: [
           { q: "That's my brother's car.", a: ["Das ist das Auto meines Bruders."], r: ["geni.order", "geni.s"] },
@@ -339,10 +341,12 @@ cxPack({
         { t: "swap", from: "^obwohl$", to: "^trotz$", rule: "gp.weil", hard: true, msg: "Before a noun it's the preposition **trotz**. obwohl starts a sentence." },
         { t: "swap", from: "^trotz$", to: "^obwohl$", rule: "gp.weil", hard: true, msg: "Before a sentence it's **obwohl**. trotz goes before a noun." },
         { t: "swap", from: "^(wegen|trotz|wahrend|statt|anstatt|innerhalb|ausserhalb)$", to: "^(wegen|trotz|wahrend|statt|anstatt|innerhalb|ausserhalb)$", rule: "", hard: true, msg: "The preposition that fits the meaning here is **{right}**." },
-        { t: "swap", from: "^(dem|den|das|die|der)$", to: "^des$", rule: "", hard: true, msg: "In writing these prepositions take the **genitive**: **des**, with -s or -es on the noun." },
-        { t: "swap", from: "^(dem|den|das|die|des)$", to: "^der$", rule: "", hard: true, msg: "In writing these prepositions take the **genitive**; for a die-noun or a plural, that's **der**." },
+        { t: "swap", prev: "^(wegen|trotz|wahrend|statt|anstatt|innerhalb|ausserhalb)$", from: "^(dem|den|das|die|der)$", to: "^des$", rule: "", hard: true, msg: "In writing these prepositions take the **genitive**: **des**, with -s or -es on the noun." },
+        { t: "swap", prev: "^(wegen|trotz|wahrend|statt|anstatt|innerhalb|ausserhalb)$", from: "^(dem|den|das|die|des)$", to: "^der$", rule: "", hard: true, msg: "In writing these prepositions take the **genitive**; for a die-noun or a plural, that's **der**." },
+        { t: "swap", from: "^(der|die|das|den|dem)$", to: "^(der|die|das|den|dem)$", rule: "", msg: "It's **{right}** here, not {typed}." },
         { t: "grow", add: "e?s", rule: "", hard: true, msg: "A der- or das-noun also gets an ending in the genitive: **{right}** (-s, or -es after s, ß, x, z, sch and often after one syllable)." },
-        { t: "ending", stem: "(mein|dein|sein|kein|ein|unser|eur|euer|ihr|dies|jed)", rule: "", hard: true, msg: "The genitive ending is -es for der- and das-nouns and -er for die-nouns and plurals: **{right}**." },
+        { t: "ending", is: "\\w+(es|er)", prev: "^(wegen|trotz|wahrend|statt|anstatt|innerhalb|ausserhalb)$", stem: "(mein|dein|sein|kein|ein|unser|eur|euer|ihr|dies|jed)", rule: "", hard: true, msg: "The genitive ending is -es for der- and das-nouns and -er for die-nouns and plurals: **{right}**." },
+        { t: "ending", stem: "(mein|dein|sein|kein|ein|unser|eur|euer|ihr|dies|jed)", rule: "", msg: "Right word, wrong ending: **{right}**." },
       ],
       drills: [
         // ── our own: which preposition ──

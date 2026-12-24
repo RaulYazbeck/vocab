@@ -23,7 +23,7 @@ cxPack({
         { t: "swap", from: "^durch$", to: "^(von|vom)$", rule: "gs:pv4.r1", hard: true, msg: "The person or group who does it takes **von** + dative." },
         { t: "ending", stem: "wurd", rule: "gs:pv2.r1", msg: "wurde must match the subject: **{right}** (er wurde, sie wurden)." },
         { t: "ending", stem: "(wird|werd)", rule: "gs:pv1.r2", msg: "werden must match the subject: **{right}** (es wird, sie werden)." },
-        { t: "swap", from: "^(?!ge)\\w+(en|ern|eln)$", to: "^(ge\\w+|\\w+iert|\\w+ge\\w+|(be|ver|er|ent|zer|ge|unter|uber)\\w+(t|en))$", rule: "gs:pv1.trap", msg: "werden + an infinitive is the future. The passive takes the **Partizip II**: **{right}**." },
+        { t: "swap", is: "ge\\w+(t|en)|\\w+iert|\\w+ge\\w+(t|en)|(be|ver|er|ent|zer|ge|unter|uber)\\w+(t|en)", from: "^(?!ge)\\w+(en|ern|eln)$", to: "^(ge\\w+|\\w+iert|\\w+ge\\w+|(be|ver|er|ent|zer|ge|unter|uber)\\w+(t|en))$", rule: "gs:pv1.trap", msg: "werden + an infinitive is the future. The passive takes the **Partizip II**: **{right}**." },
         { t: "pos", tok: "^(werden|worden)$", rule: "gs:pv3.r3", msg: "At the end, the Partizip II comes first and werden or worden last: put it {where}." },
       ],
       drills: [

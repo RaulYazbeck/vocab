@@ -9,6 +9,8 @@
 //   offline  the phone can't read the cloud, you study on it, then it can
 //   repair   the state 2026-10-11's sync left behind (kept days gone, a
 //            plan made from the phone's old words): put right on open
+//   damaged  the phone's own copy is cut, gone or unreadable while its sync
+//            record says it's up to date: all comes back from the cloud
 //   outdated the cloud was saved by newer sync rules than the phone runs:
 //            it reloads once, then writes nothing
 //   resume   the phone was synced, then left open in the background (not
@@ -44,7 +46,7 @@ import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
 import { closePage } from "../day/close-page.mjs";
 const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const APP = process.env.APP === "fr" ? "fr" : "de", KEY = "gv5_" + APP;
-const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : APP === "fr" ? ["plain", "course"] : ["plain", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
+const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : APP === "fr" ? ["plain", "course", "damaged"] : ["plain", "damaged", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
 const DAY = 864e5;
 function chrome() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
@@ -202,6 +204,23 @@ for (const sc of SCENARIOS) {
   if (sc === "plain") {
     await open(s.phone, today10);
     reference = await checkBoth(sc, s);
+  } else if (sc === "damaged") {
+    // the phone is in sync with the newest cloud; then its own copy is damaged
+    // (its sync record isn't): the next opens must not send an empty copy up
+    await open(s.phone, today10 - 3600e3); await settle(s.phone.page);
+    const words = await s.phone.page.evaluate(() => Object.keys(S.words).length), ref0 = reference;
+    reference = await snap(s.phone.page); // (today's plan, made an hour before the other scenarios': the same one must come back)
+    for (const how of ["cut", "gone", "packed"]) {
+      await s.phone.page.close(); s.phone.page = null;
+      const pg = await s.phone.ctx.newPage(); await pg.goto(BASE + "/404");
+      await pg.evaluate(([k, how]) => { const v = localStorage.getItem(k); if (how === "gone") localStorage.removeItem(k); else localStorage.setItem(k, how === "cut" ? v.slice(0, v.length >> 1) : "~Z1:900:123:abc"); }, [KEY, how]);
+      await pg.close();
+      await open(s.phone, today10 + 60e3); await study(s.phone.page, 3); await settle(s.phone.page);
+      const now = await s.phone.page.evaluate(() => Object.keys(S.words).length);
+      ok(now >= words, `damaged: the copy ${how}: every word record back from the cloud (${now} of ${words})`);
+    }
+    await checkBoth(sc, s);
+    reference = ref0;
   } else if (sc === "tap") {
     s.phone.delay = 4000; // every cloud call takes 4 s
     await open(s.phone, today10, { during: async pg => { await tapLong(pg); ok(!(await pg.evaluate(() => initialLoadComplete)), "tap: Long tapped before the sync finished"); } });

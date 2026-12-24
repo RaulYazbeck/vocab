@@ -68,7 +68,7 @@ Every game is played to its end at every rank and with every twist it offers in
 | Never said: a wrong answer, a prompt that is wrong on purpose | yes | yes | same | `fr.validate` |
 | 🎧 picks by ear in the course | — | yes (silent letters, nasals) | French version | `fr.t-course` |
 | Voice log: flags, missing phrases | yes | yes | same | `sync.test-voice-log-fr` |
-| Recordings of the bonus lessons and of the last corrections | — | wait for January 2027 (free characters); the phone's voice reads them | dated, not a gap of the app | `audio.tests` (red until then) |
+| Recordings of the bonus lessons and of the last corrections | yes | yes (24 Dec 2026) | same | `audio.tests` |
 
 ## Logs and sync
 

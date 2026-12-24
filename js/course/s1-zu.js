@@ -103,7 +103,7 @@ cxPack({
         // a detector on that word alone, so «um zu Hause», «fängt an zu regnen» never set it off)
         { t: "missing", tok: "^(an|auf|aus|ein|mit|ab|vor|zuruck|um|weg|los|fern|kennen|wieder|nach|zusammen|hin|her)zu\\w+$", rule: "zu.sep", msg: "A separable verb takes zu **inside**, as one word: an**zu**rufen, auf**zu**stehen. Not zu anrufen, not an zu rufen." },
         { t: "swap", from: "^\\w+zu\\w+(en|n)$", to: "^(an|auf|aus|ein|mit|ab|vor|zuruck|um|weg|los|fern|kennen)\\w{3,}(en|n)$", rule: "zu.modal", hard: true, msg: "After a modal or werden there's no zu: **{right}**." },
-        { t: "extra", tok: "^zu$", rule: "zu.modal", msg: "No zu after a modal, werden or möchte: just the infinitive, as in Ich muss **arbeiten**." },
+        { t: "extra", noA: "^(zu|nach|\\w+zu\\w+)$", tok: "^zu$", rule: "zu.modal", msg: "No zu after a modal, werden or möchte: just the infinitive, as in Ich muss **arbeiten**." },
         { t: "swap", from: "^(fur|damit|zum)$", to: "^um$", rule: "zu.um", msg: "*In order to* is **um … zu**: …, **um** Geld zu sparen." },
         { t: "missing", tok: "^um$", rule: "zu.um", msg: "*In order to* needs **um** at the start of the zu-part: …, **um** Geld **zu** sparen." },
         { t: "missing", tok: "^zu$", rule: "", msg: "**zu** is missing. It goes right before the infinitive: … Deutsch **zu** lernen." },

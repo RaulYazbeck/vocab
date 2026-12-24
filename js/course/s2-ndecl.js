@@ -90,7 +90,7 @@ cxPack({
       ],
       diag: [
         { t: "swap", from: "^herr$", to: "^herrn$", rule: "nd.herr", hard: true, msg: "Herr takes **-n** when it isn't the subject: **Herrn** Meier." },
-        { t: "grow", add: "e?n", rule: "nd.cases", msg: "Not the subject, so it adds -(e)n: **{right}**." },
+        { t: "grow", noun: true, add: "e?n", rule: "nd.cases", msg: "Not the subject, so it adds -(e)n: **{right}**." },
         { t: "swap", from: "^(kollegen|kunden|jungen|neffen|lowen|studenten|praktikanten|polizisten|touristen|menschen|nachbarn|bauern|herrn|patienten|assistenten|prasidenten|journalisten|elefanten)$", to: "^(kollege|kunde|junge|neffe|lowe|student|praktikant|polizist|tourist|mensch|nachbar|bauer|herr|patient|assistent|prasident|journalist|elefant)$", rule: "nd.cases", hard: true, msg: "As the subject it has no -n: **{right}**." },
         { t: "swap", from: "^\\w+(es|s)$", to: "^\\w+(en|n)$", rule: "nd.cases", msg: "These nouns take **-n** in the genitive too, no -s: **{right}**." },
         { t: "ending", stem: "(deutsch|bekannt|verwandt|angestellt|erwachsen|krank|jugendlich|arbeitslos|reisend|fremd|neu|gut|besonder|schon|interessant|wichtig|schlecht|alt|klein|gross)", rule: "", hard: true, msg: "Right word, wrong ending: **{right}** — it takes the adjective's ending." },

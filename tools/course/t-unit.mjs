@@ -1434,5 +1434,28 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   const bad = Object.values(C.CX.sets).flatMap(st => (st.items || []).filter(it => it.k !== "order" && st.t !== "order" && !it.fixed).flatMap(it => C.cxOrders(it).filter(o => /[.!?…]\s+\S/.test(o)).map(o => st.id + ": " + o)));
   ok(!bad.length, "an answer of two sentences keeps its words where they are", bad.slice(0, 3).join(" · "));
 }
+// ── why it's wrong, told truthfully (24 Dec 2026): the message must be true of the sentence — [answer, typed, says ("!…": must not say)] ──
+for (const [a, t, says] of [
+  ["Herr Meier darf keinen Zucker essen.", "Herr darf Meier keinen Zucker essen.", "!After weil, dass and wenn"],
+  ["Wenn es morgen schön ist, wandern wir.", "Wenn morgen es schön ist, wandern wir.", "!After the side sentence"],
+  ["Weil er krank ist, bleibt er zu Hause.", "Weil er ist krank, bleibt er zu Hause.", "the conjugated verb goes to the end"],
+  ["Seit einer Woche wohne ich hier.", "Seit eine Woche wohne ich hier.", "!No **ein** with a job"],
+  ["In der Schweiz ist die Sechs die beste Note.", "In der Schweiz hat die Sechs die beste Note.", "The verb here is **ist**"],
+  ["Der Zug ist billiger als der Flug.", "Der Zug ist billiger wenn der Flug.", "*than* is **als**"],
+  ["Letztes Jahr waren wir in Griechenland.", "Letztes Jahr waren wir nach Griechenland.", "Where you are"],
+  ["Uns gegenüber ist eine Bäckerei.", "Uns gegenüber ist ein Bäckerei.", "!dative"],
+  ["Mein Mann hat viele Geschichten erzählt.", "Mein Mann hat viele erzählt. Geschichten", "!The participle belongs"],
+  ["Das ist die Frau, die hier wohnt.", "Das ist die Frau, der hier wohnt.", "The pronoun here is **die**"],
+  ["Hast du den Mann, dem dieser Koffer gehört, gesehen?", "Hast du dem Mann, dem dieser Koffer gehört, gesehen?", "It's **den** here"],
+  ["Für wen sind die Blumen?", "Für wem sind die Blumen?", "«für wem»"],
+  ["Wegen eines Unfalls ist der Zug zu spät.", "Wegen eines Unfalls ist die Zug zu spät.", "!genitive"],
+  ["Lea lässt sich die Haare schneiden.", "Lea sich lässt die Haare schneiden.", "«lässt» goes"],
+  ["Petras Kinder gehen schon zur Schule.", "Petras Kindern gehen schon zur Schule.", "!adds an **-n**"],
+]) {
+  // (the same line may be in several lessons: each one's message is held to it)
+  const at = Object.values(C.CX.sets).flatMap(st => (st.items || []).filter(x => !x.o && (x.a || []).includes(a) && !["order", "write", "open"].includes(C.cxItemKind(st, x))).map(x => [x, C.cxSection(st.sec)]));
+  const ms = at.map(([x, sc]) => C.cxCheck(x, t, sc)).filter(x => !x.ok).map(x => x.msg || "");
+  ok(ms.length && (says[0] === "!" ? ms.every(m => !m.includes(says.slice(1))) : ms.some(m => m.includes(says))), `why it's wrong: «${t}» ${says[0] === "!" ? "does not say" : "says"} «${says.replace(/^!/, "")}»`, ms);
+}
 console.log(`course unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

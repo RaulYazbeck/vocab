@@ -86,7 +86,8 @@ cxPack({
         { t: "swap", from: "^den$", to: "^der$", rule: "acc.what", msg: "This is the subject, so it stays **der**." },
         { t: "swap", from: "^den$", to: "^(die|das)$", rule: "acc.same", msg: "Only masculine words change as objects. This one stays **{right}**." },
         { t: "ending", stem: "k?ein", rule: "acc.den", msg: "Right word, wrong ending: it's **{right}**. A masculine object takes -en (einen, keinen); feminine and neuter stay the same." },
-        { t: "ending", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "acc.words", msg: "Right word, wrong ending: it's **{right}**. Before a masculine object, these words end in -en." },
+        { t: "ending", is: "\\w+en", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "acc.words", msg: "Right word, wrong ending: it's **{right}**. Before a masculine object, these words end in -en." },
+        { t: "ending", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "acc.words", msg: "Right word, wrong ending: it's **{right}**." },
       ],
       drills: [
         // ── Übung 7•1: masculine → the object form ──

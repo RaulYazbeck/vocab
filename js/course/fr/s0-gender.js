@@ -88,10 +88,10 @@ cxPack({
       diag: [
         { t: "swap", from: "^(la|une)$", to: "^(le|un)$", rule: "", msg: "Es **{right}**, no {typed}: en francés este sustantivo es masculino." },
         { t: "swap", from: "^(le|un)$", to: "^(la|une)$", rule: "", msg: "Es **{right}**, no {typed}: en francés este sustantivo es femenino." },
-        { t: "missing", tok: "^(le|la|un|une|l')$", rule: "", msg: "Falta el artículo: en francés el sustantivo casi nunca va solo." },
+        { t: "missing", no: "^(les|des|l|d|du|au)$", tok: "^(le|la|un|une|l')$", rule: "", msg: "Falta el artículo: en francés el sustantivo casi nunca va solo." },
         { t: "swap", from: "\\w*(eur|eure)", to: "\\w*(euse|rice)", rule: "gnr.pers", msg: "Para una mujer, -eur cambia: **{right}**, no {typed}.", hard: true },
         { t: "swap", from: "\\w*ier", to: "\\w*i[eè]re", rule: "gnr.pers", msg: "Para una mujer, -ier → **-ière**: {right}, no {typed}.", hard: true },
-        { t: "grow", add: "^(e|ne|re)$", rule: "gnr.pers", msg: "Para una mujer es **{right}**, no {typed}.", hard: true },
+        { t: "grow", add: "^(e|ne|re)$", tok: "^\\w{3,}$", rule: "gnr.pers", msg: "En femenino es **{right}**, no {typed}.", hard: true },
       ],
       drills: [
         // ── 1.6: the ending decides ──
