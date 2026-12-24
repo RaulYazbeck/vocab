@@ -249,7 +249,9 @@ const SETUP = () => {
       for (const a of (it.a || []).slice(0, 1)) for (const [m, f] of M) for (const [x, y] of [[m, f], [f, m]]) {
         const rx = new RegExp("(^| )" + x + " (?=[a-zé])", "i"); if (!rx.test(a)) continue;
         const t = a.replace(rx, "$1" + y + " "), R = cxCheck(it, t, cxSection(st.sec)); n++;
-        if (R.ok) bad.push("accepted: " + t);
+        // («elle nous la dira», la réponse: there it's a pronoun, not an article, and the line is one the lesson accepts)
+        const pron = new RegExp("(^| )(me|te|se|nous|vous) " + x + " ", "i").test(a) && (it.also || []).includes(t);
+        if (R.ok && !pron) bad.push("accepted: " + t);
         const g = /^\*\*(.+)\*\* es (femenino|masculino): \*\*(la|le|une?) /.exec(R.msg || "");
         if (g) { named++; if ((cxNounGender(g[1]) === "la") !== (g[2] === "femenino") || /^la?$|^le$/.test(g[3]) && /^[aeiouéèêh]/i.test(g[1])) bad.push(R.msg); }
       }

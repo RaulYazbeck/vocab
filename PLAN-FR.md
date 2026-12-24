@@ -316,7 +316,7 @@ give way. What the French runway holds (`sim.mjs --app fr --on`, 3 seeds each):
 | a 30-day break in December | ✓ on target | all |
 | a 45-day break in spring | 22–25 Jul (3 weeks before the exam) | 99–100 % |
 
-Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9, **43/54** at Session 10, **42/54** at Session 11 (chance, measured: §10) (German 54/54); the misses are the rows above plus
+Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Session 6 (chance: §10), **42/54** at Sessions 7, 8 and 9, **43/54** at Session 10, **42/54** at Sessions 11 and 12 (chance, measured: §10) (German 54/54); the misses are the rows above plus
 «starts 5 / 6.5 months late», which from a 14 Dec start leave 54 / 4 days for
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
@@ -2120,7 +2120,15 @@ French has its own. What was open, and is closed:
 **3 · German.** Not one test changed. The Anki forecast (German only) is 19 px wider than a 360 px phone: older than this work, left as it is.
 
 **4 · Tests.** `fr.validate` 139,222, `fr.t-unit` 2,889 → 4,400, `de.validate` 107,132, `de.t-unit` 959, `de.keys` 98,842; none failed. Both test
-profiles load with the same word records under the old and the new code. The full `check-all` (123 checks) and `--matrix`: still running when this was written; result to be added.
+profiles load with the same word records under the old and the new code. The full `check-all`: **121 / 123**. The two misses:
+
+- `audio.tests`: only for the 746 recordings that wait for January. The test isn't loosened.
+- `fr.t-edge`: it swaps *le* and *la* and wants every line refused, but *elle nous **la** dira* (la réponse) is right and accepted since this
+  session: a pronoun, not an article. The test now knows that one case (a pronoun after *nous, vous, me…* and a line the lesson accepts); run again, passes.
+
+`--matrix` **42 / 54**, as at Session 11, the same four situations three seeds each: half the days skipped (17 July to 11 August), a 45-day break
+in spring (21–23 July), a start 5 or 6.5 months late (less than a day a sheet: it can't be met). German's 54 / 54 is from an earlier session, not run again here.
+Instead of the 150 days asked, `fr.sim-app-long` plays 245, to the finish date: passes.
 
 **5 · Voice.** Nothing recorded: see below.
 
