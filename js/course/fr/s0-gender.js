@@ -88,10 +88,10 @@ cxPack({
       diag: [
         { t: "swap", from: "^(la|une)$", to: "^(le|un)$", rule: "", msg: "Es **{right}**, no {typed}: en francés este sustantivo es masculino." },
         { t: "swap", from: "^(le|un)$", to: "^(la|une)$", rule: "", msg: "Es **{right}**, no {typed}: en francés este sustantivo es femenino." },
-        { t: "missing", tok: "^(le|la|un|une|l')$", rule: "", msg: "Falta el artículo: en francés el sustantivo casi nunca va solo." },
+        { t: "missing", no: "^(les|des|l|d|du|au)$", tok: "^(le|la|un|une|l')$", rule: "", msg: "Falta el artículo: en francés el sustantivo casi nunca va solo." },
         { t: "swap", from: "\\w*(eur|eure)", to: "\\w*(euse|rice)", rule: "gnr.pers", msg: "Para una mujer, -eur cambia: **{right}**, no {typed}.", hard: true },
         { t: "swap", from: "\\w*ier", to: "\\w*i[eè]re", rule: "gnr.pers", msg: "Para una mujer, -ier → **-ière**: {right}, no {typed}.", hard: true },
-        { t: "grow", add: "^(e|ne|re)$", rule: "gnr.pers", msg: "Para una mujer es **{right}**, no {typed}.", hard: true },
+        { t: "grow", add: "^(e|ne|re)$", tok: "^\\w{3,}$", rule: "gnr.pers", msg: "En femenino es **{right}**, no {typed}.", hard: true },
       ],
       drills: [
         // ── 1.6: the ending decides ──
@@ -193,16 +193,16 @@ cxPack({
         ] },
         // ── 1.11: production — from Spanish ──
         { id: "f1.11", ex: "1.11", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. El artículo cuenta.", items: [
-          { q: "La leche está en la mesa.", a: ["Le lait est sur la table."], r: ["gnr.lait"] },
+          { q: "La leche está en la mesa.", a: ["Le lait est sur la table."], also: ["Le lait se trouve sur la table."], r: ["gnr.lait"] },
           { q: "La cama es grande.", a: ["Le lit est grand."], r: ["gnr.lait"] },
           { q: "El mar está frío.", a: ["La mer est froide."], r: ["gnr.mer"] },
-          { q: "El problema es difícil.", a: ["Le problème est difficile."], r: ["gnr.le"] },
+          { q: "El problema es difícil.", a: ["Le problème est difficile."], also: ["Le problème est compliqué."], r: ["gnr.le"] },
           { q: "El color es bonito.", a: ["La couleur est jolie.", "La couleur est belle."], r: ["gnr.eur"] },
-          { q: "La sal está en la mesa.", a: ["Le sel est sur la table."], r: ["gnr.lait"] },
+          { q: "La sal está en la mesa.", a: ["Le sel est sur la table."], also: ["Le sel se trouve sur la table."], r: ["gnr.lait"] },
           { q: "El viaje es largo.", a: ["Le voyage est long."], r: ["gnr.le"] },
           { q: "El carro es rojo.", a: ["La voiture est rouge."], r: ["gnr.la", "gnr.mer"] },
-          { q: "Es una amiga.", a: ["C'est une amie."], r: ["gnr.pers"] },
-          { q: "¿Dónde está el museo?", a: ["Où est le musée ?", "Le musée est où ?", "Où se trouve le musée ?", "Où est-ce que se trouve le musée ?"], r: ["gnr.la"] },
+          { q: "Es una amiga.", a: ["C'est une amie."], also: ["C'est une copine."], r: ["gnr.pers"] },
+          { q: "¿Dónde está el museo?", a: ["Où est le musée ?", "Le musée est où ?", "Où se trouve le musée ?", "Où est-ce que se trouve le musée ?"], also: ["Il est où, le musée ?", "Le musée se trouve où ?", "Où est-ce que le musée se trouve ?"], r: ["gnr.la"] },
         ] },
         // ── 1.12: production — write your own ──
         { id: "f1.12", ex: "1.12", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

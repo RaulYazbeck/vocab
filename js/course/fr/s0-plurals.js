@@ -199,14 +199,14 @@ cxPack({
         { id: "f2.18", ex: "2.18", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Escribe también lo que no se oye.", items: [
           { q: "Me gustan los animales.", a: ["J'aime les animaux.", "J'aime bien les animaux."], r: ["plr.al"] },
           { q: "Las calles son chicas.", a: ["Les rues sont petites."], r: ["adj.agr"] },
-          { q: "Compro dos pasteles.", a: ["J'achète deux gâteaux."], r: ["plr.x"] },
+          { q: "Compro dos pasteles.", a: ["J'achète deux gâteaux."], also: ["Je vais acheter deux gâteaux."], r: ["plr.x"] },
           { q: "Mis hermanas son altas.", a: ["Mes sœurs sont grandes."], r: ["adj.agr"] },
-          { q: "Los periódicos están en la mesa.", a: ["Les journaux sont sur la table."], r: ["plr.al"] },
+          { q: "Los periódicos están en la mesa.", a: ["Les journaux sont sur la table."], also: ["Les journaux se trouvent sur la table."], r: ["plr.al"] },
           { q: "Ella tiene los ojos verdes.", a: ["Elle a les yeux verts.", "Elle a des yeux verts."], r: ["plr.al", "adj.agr"] },
           { q: "Tengo un carro blanco.", a: ["J'ai une voiture blanche."], r: ["adj.fem", "adj.pos"] },
           { q: "Es una casa bonita.", a: ["C'est une belle maison.", "C'est une jolie maison."], r: ["adj.fem", "adj.pos"] },
           { q: "Los niños tienen regalos.", a: ["Les enfants ont des cadeaux."], r: ["plr.s", "plr.x"] },
-          { q: "Es una buena amiga.", a: ["C'est une bonne amie."], r: ["adj.fem", "adj.pos"] },
+          { q: "Es una buena amiga.", a: ["C'est une bonne amie."], also: ["C'est une bonne copine."], r: ["adj.fem", "adj.pos"] },
         ] },
         // ── 2.21: production — write your own ──
         { id: "f2.21", ex: "2.21", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

@@ -644,7 +644,7 @@
 + | fx.sjp.3 | Je suis désolé que je sois arrivé en retard. | Je suis désolée d'être arrivée en retard.
 + | fx.sjp.3 | Je suis triste que tu partes hier. | Je suis triste que tu sois partie hier.
 + | fx.sjp.3 | Je suis ravi qu'ils soient aimé le film. | Je suis ravie qu'ils aient aimé le film.
-+ | fx.sjp.4 | Il a plu pendant votre mariage ? (oui, c'est dommage que) | Oui, c'est dommage qu'il ait plu pendant votre mariage. | Oui. C'est dommage qu'il ait plu. | C'est dommage qu'il ait plu. | Oui, c'est dommage qu'il ait plu ce jour-là. | Oui, c'est dommage qu'il ait plu toute la journée.
++ | fx.sjp.4 | Il a plu pendant votre mariage ? (oui, c'est dommage que) | Oui, c'est dommage qu'il ait plu pendant notre mariage. | Oui. C'est dommage qu'il ait plu. | C'est dommage qu'il ait plu. | Oui, c'est dommage qu'il ait plu ce jour-là. | Oui, c'est dommage qu'il ait plu toute la journée.
 + | fx.sjp.4 | Tu sais que Paul a trouvé du travail ? (je suis content que) | Je suis contente qu'il ait trouvé du travail. | Je suis content que Paul ait trouvé du travail. | Oui, je suis très content qu'il ait trouvé du travail. | Je suis content qu'il en ait trouvé.
 + | fx.sjp.4 | Pourquoi est-ce que tu t'excuses ? (je suis désolé de / crier) | Je suis désolé d'avoir crié hier. | Je m'excuse parce que je suis désolé d'avoir crié. | Parce que je suis désolée d'avoir crié.
 + | fx.sjp.4 | Marie n'est pas là. Elle est déjà partie ? (il est possible que) | Il est possible que Marie soit déjà partie. | Oui, il est possible qu'elle soit déjà partie. | Il est possible qu'elle soit partie. | Il est possible qu'elle soit déjà rentrée.
@@ -857,3 +857,789 @@
 - | f15.14 | Siento haber llegado tarde. | Désolé d'être arrivée en retard. | Désolée d'être arrivé en retard.
 + | f15.14 | Siento haber llegado tarde. | Je m'excuse d'être arrivée en retard.
 - | fx.sjp.3 | Je suis désolé que je sois arrivé en retard. | Je suis désolée d'être arrivé en retard. | Je suis désolé d'être arrivée en retard.
+# Session 12: what three readers tried by hand over the whole course (24 Dec 2026)
++ | fx.svr.3 | Elle connaît où est la poste. | Elle sait où se trouve la poste.
++ | f9.18 | Tu sais nager ? (oui) | Oui, je sais très bien nager.
++ | f9.18 | Tu connais Marseille ? (non) | Non, je ne connais pas cette ville. | Non, je ne la connais pas.
++ | f9.18 | Tu connais mes parents ? (oui) | Oui, je les connais très bien.
++ | f9.18 | Tu sais où est la gare ? (non) | Non, je ne sais pas où se trouve la gare. | Non, je n'en sais rien.
++ | f9.18 | Ton frère sait conduire ? (non) | Non, il ne sait pas encore conduire.
++ | f9.18 | Tu peux venir demain ? (non) | Non, demain je ne peux pas venir. | Non, je ne peux pas demain.
++ | f9.18 | Vous connaissez ce quartier ? (oui, bien) | Oui, je le connais très bien.
++ | f9.19 | Mi abuelo no sabe usar el teléfono. | Mon grand-père ne sait pas se servir d'un téléphone.
++ | f9.24 | Tu te lèves à quelle heure ? (7 h) | Je me lève à sept heures du matin.
++ | f9.24 | Elle s'est réveillée tôt ? (non) | Non, elle ne s'est pas réveillée tôt, elle s'est réveillée tard.
++ | f9.24 | Tu restes à la maison ce soir ? (oui) | Oui, je reste chez moi ce soir. | Oui, je vais rester à la maison.
++ | f9.24 | Tu te souviens de Paul ? (oui) | Oui, je me souviens très bien de lui.
++ | f9.24 | Qui s'occupe des enfants ? (ma mère) | Ma mère s'en occupe. | C'est ma mère qui s'en occupe. | C'est ma mère qui s'occupe d'eux.
++ | f9.24 | Tu t'es lavé les mains ? (oui) | Oui, je me suis déjà lavé les mains.
++ | f9.24 | Vous vous connaissez ? (oui, bien) | Oui, on se connaît très bien. | Oui, nous nous connaissons très bien.
++ | f9.25 | je aller se reposer un peu | Je vais un peu me reposer.
++ | f9.25 | on rester à l'hôtel ce soir | On reste ce soir à l'hôtel.
++ | f9.26 | Me quedo en la casa. | Je vais rester à la maison.
++ | f9.26 | Nos llevamos bien. | On s'entend très bien. | Nous nous entendons très bien.
++ | f9.29 | On va à la mer en été. | L'été, on allait à la mer.
++ | f9.29 | Je prends le bus. | Avant, je prenais le bus.
++ | f9.30 | Antes vivía en México. | Auparavant, j'habitais au Mexique.
++ | f9.30 | Cuando era niño, jugaba en la calle. | Lorsque j'étais petit, je jouais dans la rue. | Lorsque j'étais enfant, je jouais dans la rue. | Quand j'étais gamin, je jouais dans la rue.
++ | f9.30 | Había mucha gente. | Il y avait plein de monde. | Il y avait plein de gens.
++ | f9.30 | Los domingos comíamos con mi abuela. | Tous les dimanches, on mangeait avec ma grand-mère. | On mangeait avec ma grand-mère tous les dimanches. | Chaque dimanche, on mangeait avec ma grand-mère.
++ | f9.30 | Yo quería ser maestra. | Je voulais devenir institutrice. | Je voulais devenir enseignante.
++ | f9.30 | La tienda cerraba a las ocho. | La boutique fermait à huit heures. | La boutique fermait à vingt heures.
++ | f9.33 | Il fait beau et on mange dehors. | Il faisait beau et on mangeait dehors.
++ | f9.33 | Je suis au marché quand je perds mes clés. | J'étais au marché lorsque j'ai perdu mes clés.
++ | f9.33 | Elle est fatiguée, alors elle rentre. | Elle était fatiguée, donc elle est rentrée.
++ | fx.pci.5 | Qu'est-ce que tu faisais à huit heures ? (dormir) | J'étais en train de dormir.
++ | fx.pci.5 | Qu'est-ce que tu as fait hier ? (rester à la maison) | Je suis resté chez moi. | Je suis restée chez moi. | Hier, je suis resté chez moi. | Hier, je suis restée chez moi. | Je suis resté à la maison toute la journée. | Je suis restée à la maison toute la journée.
++ | fx.pci.5 | Où est-ce que tu habitais quand tu étais petit ? (Puebla) | Je vivais à Puebla. | Quand j'étais petit, je vivais à Puebla. | Quand j'étais petite, je vivais à Puebla.
++ | fx.pci.5 | Où est-ce que tu as rencontré ta femme ? (au travail) | Nous nous sommes rencontrés au travail.
++ | fx.pci.5 | Pourquoi tu n'es pas venu ? (être malade) | Je n'ai pas pu venir parce que j'étais malade.
++ | fx.pci.5 | Tu as vécu combien de temps à Paris ? (2 años) | J'ai vécu à Paris deux ans. | J'ai vécu pendant deux ans à Paris. | J'ai habité deux ans à Paris. | J'ai habité à Paris pendant deux ans.
++ | f9.34 | Estaba cansado, así que me quedé en la casa. | Comme j'étais fatigué, je suis resté à la maison. | Comme j'étais fatiguée, je suis restée à la maison. | J'étais fatigué et je suis resté à la maison. | J'étais fatiguée et je suis restée à la maison.
++ | f9.34 | Viví dos años en Francia. | J'ai vécu en France deux ans.
++ | f9.34 | Conocí a Paul en el trabajo. | J'ai rencontré Paul au bureau. | J'ai rencontré Paul à mon travail.
++ | f9.34 | Había mucha gente, pero encontré un lugar. | Il y avait plein de monde, mais j'ai trouvé une place.
++ | f9.34 | ¿Ya comiste? | Tu as déjà déjeuné ? | Tu as déjeuné ?
++ | f9.34 | Todavía no he comido. | Je n'ai pas encore déjeuné.
++ | f9.34 | Llovía cuando salí. | Il pleuvait lorsque je suis sorti. | Il pleuvait lorsque je suis sortie. | Il pleuvait quand je suis parti. | Il pleuvait quand je suis partie.
++ | f9.34 | Antes íbamos al mar cada verano. | Avant, on allait à la plage chaque été. | Avant, chaque été, on allait à la mer.
++ | f10.13 | Il veut un café. (avoir envie) | Il a envie de boire un café.
++ | f10.13 | Nous voulons du temps. (avoir besoin) | On a besoin de temps.
++ | f10.15 | Tu penses à quoi ? (les vacances) | Je pense à mes vacances.
++ | f10.15 | Tu te souviens de Paul ? (oui) | Oui, je me souviens très bien de lui.
++ | f10.15 | Qui s'occupe des enfants ? (leur grand-mère) | C'est leur grand-mère qui s'en occupe. | C'est leur grand-mère qui s'occupe d'eux.
++ | f10.17 | Necesito un doctor. | J'ai besoin de voir un médecin.
++ | f10.17 | Sueño con una casa en el campo. | Je rêve d'avoir une maison à la campagne.
++ | f10.17 | Hablamos de la película. | On discute du film.
++ | f10.17 | Depende del clima. | Cela dépend de la météo. | Ça dépend du temps qu'il fait.
++ | f9.37 | On va savoir la réponse lundi. | Nous saurons la réponse lundi.
++ | fx.fu.2 | Il aura le temps. Il viendra nous voir. | Quand il aura du temps, il viendra nous voir.
++ | fx.fu.4 | Tu viendras à ma fête ? (oui) | Oui, bien sûr que je viendrai. | Oui, je serai là.
++ | fx.fu.4 | Tu prendras le train ? (non, le bus) | Non, je prendrai plutôt le bus. | Non, je ne prendrai pas le train, je prendrai le bus.
++ | fx.fu.4 | Où est-ce que vous irez cet été ? (au Mexique) | Nous partirons au Mexique. | On partira au Mexique.
++ | fx.fu.4 | Quand est-ce qu'elle arrivera ? (lundi) | Elle sera là lundi.
++ | fx.fu.4 | Qu'est-ce que tu feras samedi ? (dormir) | Je dormirai toute la journée. | Samedi, je dormirai toute la journée.
++ | fx.fu.4 | On se verra quand ? (mardi) | On se verra mardi prochain.
++ | fx.fu.4 | Qu'est-ce que tu m'apporteras du Mexique ? (du chocolat) | Je te rapporterai du chocolat.
++ | f9.38 | Algún día hablaré bien francés. | Un jour, je parlerai français couramment.
++ | f9.38 | ¿Qué harás en las vacaciones? | Pendant les vacances, qu'est-ce que tu feras ? | Pendant les vacances, tu feras quoi ?
++ | f9.38 | Habrá que esperar. | Nous devrons attendre. | Il faudra qu'on attende.
++ | f12.9 | J'ai des amis à Lyon. (+ / à Paris) | À Lyon, j'ai plus d'amis qu'à Paris.
++ | f12.10 | C'est un vieux musée. (la ville) | C'est le musée le plus ancien de la ville. | C'est le plus ancien musée de la ville.
++ | f12.10 | C'est une bonne chanson. (le groupe) | C'est la meilleure chanson de ce groupe.
++ | f12.11 | Tu travailles autant que ton collègue ? (non, −) | Non, il travaille plus que moi. | Non, mon collègue travaille plus que moi.
++ | f12.11 | Quel est le plus beau quartier de ta ville ? (le centre) | Le plus beau, c'est le centre.
++ | f12.11 | Il y a autant de monde que ce matin ? (non, +) | Non, il y a beaucoup plus de monde. | Non, il y a beaucoup plus de monde que ce matin.
++ | f12.11 | Le métro est plus rapide que le bus ? (oui) | Oui, il est beaucoup plus rapide. | Oui, le métro est beaucoup plus rapide.
++ | f12.13 | Es el mejor restaurante de la ciudad. | C'est le meilleur resto de la ville.
++ | f12.16 | On se voit de façon régulière. | Nous nous voyons régulièrement.
++ | fx.avb.3 | Ce sont de bons cuisiniers. | Ils font bien la cuisine.
++ | fx.avb.5 | Comment est-ce qu'il joue ? (bon) | Il joue vraiment bien.
++ | fx.avb.5 | Comment vont tes parents ? (bon) | Ils vont bien, merci beaucoup.
++ | fx.avb.5 | Quand est-ce que tu as vu Marie ? (récent) | Je l'ai vue très récemment. | Je l'ai vue tout récemment.
++ | fx.avb.5 | Tu as trouvé la maison ? (oui / facile) | Oui, je l'ai trouvée très facilement.
++ | fx.avb.5 | Comment est-ce que ta fille travaille à l'école ? (sérieux) | Elle travaille sérieusement à l'école.
++ | f12.18 | Habla más despacio, por favor. (a un amigo) | Tu peux parler plus lentement, s'il te plaît ?
++ | f12.18 | De verdad me gusta esta canción. | Cette chanson, je l'aime vraiment. | J'adore vraiment cette chanson.
++ | f12.18 | Entendiste mal mi pregunta. | Tu n'as pas bien compris ma question.
++ | f2.24 | C'est une montre. (cher = cara) | C'est une montre très chère.
++ | f2.25 | Qu'est-ce que tu as acheté ? (nouveau / ordinateur) | Je me suis acheté un nouvel ordinateur.
++ | f2.25 | De quelle couleur est ta veste ? (gris foncé) | J'ai une veste gris foncé.
++ | f2.25 | Qui est cette femme ? (ancien = ex / voisine) | C'est l'ancienne voisine. | Cette femme est mon ancienne voisine.
++ | f2.25 | C'est un hôtel moderne ? (non, vieux) | Non, c'est un très vieil hôtel.
++ | f2.25 | Tu partages ta chambre ? (non, propre = propio) | Non, je ne partage pas ma chambre, j'ai ma propre chambre. | Non, moi, j'ai ma propre chambre.
++ | f2.25 | La soupe est bonne ? (non / froid / trop salé) | Non, elle est trop salée et elle est froide.
++ | f2.25 | Comment est ta sœur ? (grand, sportif) | Elle est grande et elle est sportive. | Elle est très grande et sportive.
++ | f2.27 | Es un viejo amigo. | C'est un vieux copain.
++ | f2.27 | Mi exprofesora vive en Lyon. | Mon ancienne enseignante habite à Lyon. | Mon ex-prof habite à Lyon.
++ | f2.27 | Ella compró unos zapatos bonitos. | Elle s'est acheté de belles chaussures. | Elle s'est acheté de jolies chaussures.
++ | f13.2 | Nous partons demain. (espérer, presente) | On espère partir demain.
++ | fx.ifv.4 | Je vais au marché. J'achète des fruits. (pour) | Pour acheter des fruits, je vais au marché.
++ | f13.4 | Pourquoi est-ce que tu apprends le français ? (pour / travailler au Canada) | J'apprends le français pour aller travailler au Canada. | Pour aller travailler au Canada.
++ | f13.4 | Quand est-ce que tu prends ta douche ? (avant de / me coucher) | Je prends ma douche le soir, avant de me coucher. | Avant de me coucher, je me douche.
++ | f13.4 | Qu'est-ce que tu as fait après le travail ? (manger, puis dormir) | Après avoir mangé, je suis allé dormir. | Après avoir mangé, je suis allée dormir.
++ | f13.4 | Vous venez en voiture ? (non / marcher / au lieu de) | Non, je préfère marcher au lieu de conduire. | Non, on va marcher au lieu de prendre la voiture. | Non, au lieu de prendre la voiture, je marche.
++ | f13.4 | Qu'est-ce que vous allez faire ce soir ? (rester à la maison) | On va rester chez nous. | Nous allons rester chez nous. | Je vais rester chez moi.
++ | f13.6 | Olvidé comprar leche. | J'ai oublié de prendre du lait.
++ | f13.6 | Voy a llamarte mañana. | Je vais te passer un coup de fil demain.
++ | f13.6 | Después de comer, salimos a caminar. | Après avoir mangé, on a fait une balade. | Après avoir mangé, nous avons fait une promenade. | Après avoir mangé, nous avons fait une balade. | Après avoir mangé, on a fait une promenade. | Après avoir mangé, nous sommes partis marcher.
++ | f13.6 | Tomo un café antes de trabajar. | Je bois un café avant d'aller travailler. | Je prends un café avant d'aller au travail.
++ | f9.41 | On veut payer, s'il vous plaît. | On aimerait payer, s'il vous plaît.
++ | f9.41 | Je veux un thé. | J'aimerais un thé. | Je voudrais bien un thé.
++ | fx.co.5 | Que ferais-tu avec mille euros ? (partir en voyage) | Je ferais un voyage. | Moi, je partirais en voyage.
++ | fx.co.5 | On fait quoi ce soir ? (pouvoir / aller au cinéma) | On pourrait aller voir un film au cinéma.
++ | fx.co.5 | Si tu pouvais, tu changerais de travail ? (oui) | Oui, je changerais tout de suite. | Oui, bien sûr, je changerais de travail.
++ | fx.co.5 | Qu'est-ce que tu achèterais si tu étais riche ? (un bateau) | Je m'achèterais un bateau. | Si j'étais riche, je m'achèterais un bateau.
++ | fx.co.5 | Tu viendrais avec moi ? (oui) | Oui, bien sûr, je viendrais avec toi. | Oui, j'aimerais bien venir avec toi.
++ | f9.42 | Quisiera reservar una mesa para dos. | J'aimerais bien réserver une table pour deux personnes. | Je souhaiterais réserver une table pour deux personnes.
++ | f9.42 | Podríamos ir a la playa. | Est-ce qu'on pourrait aller à la plage ?
++ | f9.42 | ¡Sería genial! | Ce serait trop bien ! | Ce serait cool ! | Ce serait chouette !
++ | f9.42 | Si viviera en París, hablaría mejor francés. | Si j'habitais Paris, je parlerais mieux français.
++ | f9.42 | Me gustaría vivir en el campo. | J'adorerais vivre à la campagne.
++ | f2.30 | Je bois du café tous les matins. | Je bois un café chaque matin.
++ | fx.tot.4 | J'ai étudié toute nuit. | J'ai étudié pendant toute la nuit. | Toute la nuit, j'ai étudié.
++ | f2.31 | Tu fais du sport ? (oui / todos los días) | Oui, je fais du sport chaque jour. | Oui, j'en fais chaque jour. | Oui, chaque jour.
++ | f2.31 | Tu as déjà visité Paris ? (oui / varias veces) | Oui, j'y suis déjà allé plusieurs fois. | Oui, j'y suis déjà allée plusieurs fois. | Oui, je suis déjà allé à Paris plusieurs fois. | Oui, je suis déjà allée à Paris plusieurs fois.
++ | f2.31 | Qui paie le repas ? (cada uno, su parte: sa part) | On paie chacun sa part. | Chacun va payer sa part. | Chacun doit payer sa part.
++ | f2.31 | Tu as compris la leçon ? (oui / todo) | Oui, j'ai tout bien compris.
++ | f2.31 | Combien de temps est-ce que tu as attendu ? (toda la mañana) | J'ai attendu pendant toute la matinée.
++ | f2.31 | Il reste du pain ? (oui / unas pocas rebanadas: tranches) | Oui, il en reste encore quelques tranches.
++ | f2.31 | Vos filles ont une chambre ? (oui / cada una / su cuarto) | Oui, elles ont chacune leur propre chambre.
++ | f2.32 | Algunos prefieren el té, otros el café. | Certaines personnes préfèrent le thé, d'autres le café. | Il y en a qui préfèrent le thé, d'autres le café.
++ | f2.32 | Cada uno tiene sus problemas. | Chacun a ses propres problèmes.
++ | f2.32 | Llovió toda la tarde. | Il a plu pendant tout l'après-midi.
++ | fx.ipn.5 | J'achète ces chaussures ? (oui) | Oui, prends-les ! | Oui, bien sûr, achète-les !
++ | fx.ipn.5 | Je vais chez le médecin ? (oui) | Oui, vas-y tout de suite !
++ | fx.ipn.5 | Je prends du dessert ? (oui) | Oui, prends-en un peu. | Oui, prends-en un.
++ | fx.ipn.5 | Je te donne la clé ? (oui) | Oui, donne-la-moi, s'il te plaît.
++ | fx.ipn.5 | Je parle au directeur ? (non) | Non, ne lui dis rien.
++ | f8.34 | No lo compres, es muy caro. | Ne l'achète pas, ça coûte très cher. | Ne l'achète pas, ça coûte trop cher.
++ | f8.34 | Hay pan: ¡come! (un poco) | Il y a du pain : prends-en !
++ | f8.34 | Espérenme aquí, por favor. | Attendez-moi là, s'il vous plaît.
++ | f14.2 | J'ai une amie. Elle parle japonais. | J'ai une copine qui parle japonais.
++ | f14.4 | C'est qui, Hugo ? (le garçon / il habite en face) | C'est le garçon qui habite en face de chez moi.
++ | f14.4 | C'est quoi, ce livre ? (le livre / ma sœur l'a écrit) | C'est un livre que ma sœur a écrit.
++ | f14.4 | C'est qui, ces gens ? (des amis / ils travaillent avec moi) | Ces gens, ce sont des amis qui travaillent avec moi.
++ | f14.4 | Quel gâteau tu veux ? (le gâteau / tu l'as fait) | Celui que tu as fait. | Je veux celui que tu as fait.
++ | f14.4 | C'est quel jour, le 14 juillet ? (le jour / les Français font la fête ce jour-là) | Le 14 juillet, c'est le jour où les Français font la fête.
++ | f14.4 | C'est quoi, ces chaussures ? (les chaussures / je les ai achetées à Lyon) | Ce sont des chaussures que j'ai achetées à Lyon. | Ce sont celles que j'ai achetées à Lyon.
++ | f14.4 | C'est quoi, une bibliothèque ? (un endroit / on y emprunte des livres) | C'est un lieu où on emprunte des livres. | C'est l'endroit où on emprunte des livres.
++ | f14.4 | C'est quelle année, 2019 ? (l'année / j'ai commencé le français cette année-là) | C'est l'année où j'ai commencé à apprendre le français.
++ | f14.6 | Es el restaurante donde comemos los domingos. | C'est le restaurant où l'on mange le dimanche. | C'est le resto où on mange le dimanche.
++ | f14.6 | La gente que toma el metro está cansada. | Les personnes qui prennent le métro sont fatiguées.
++ | f14.6 | ¿Cómo se llama la chica que él ama? | Elle s'appelle comment, la fille qu'il aime ?
++ | f14.6 | ¿Dónde está la llave que te di? | Où se trouve la clé que je t'ai donnée ? | Où est-ce qu'elle est, la clé que je t'ai donnée ?
++ | f14.10 | Voilà la gare. Il y a un bon restaurant à côté de cette gare. | Voilà la gare à côté de laquelle se trouve un bon restaurant.
++ | f14.10 | C'est un lac. Nous avons campé près de ce lac. | C'est le lac près duquel nous avons campé.
++ | f14.11 | C'est quel film ? (le film / je t'ai parlé de ce film hier) | Le film dont je t'ai parlé hier.
++ | f14.11 | C'est qui, Julien ? (l'ami / je joue au foot avec lui) | C'est un ami avec qui je joue au foot. | C'est le copain avec qui je joue au foot.
++ | f14.11 | Qu'est-ce qui t'intéresse dans ce travail ? (m'intéresser / les voyages) | Ce qui m'intéresse le plus, ce sont les voyages. | Ce qui m'intéresse le plus, c'est les voyages.
++ | f14.11 | Qu'est-ce que tu veux pour ton anniversaire ? (vouloir / un vélo) | Pour mon anniversaire, ce que je veux, c'est un vélo.
++ | f14.11 | C'est quoi, cette boîte ? (la boîte / je range mes photos dans cette boîte) | C'est une boîte dans laquelle je range mes photos. | C'est celle dans laquelle je range mes photos.
++ | f14.11 | C'est qui, cette dame ? (la dame / son fils est dans ma classe) | C'est une dame dont le fils est dans ma classe. | C'est celle dont le fils est dans ma classe.
++ | f14.11 | C'est quelle fête ? (la fête / je suis invité à cette fête) | C'est celle à laquelle je suis invité. | C'est celle à laquelle je suis invitée.
++ | f14.11 | C'est quoi, ces outils ? (les outils / j'ai besoin de ces outils) | Ce sont des outils dont j'ai besoin. | Ce sont ceux dont j'ai besoin.
++ | f14.11 | C'est quel musée ? (le musée / tu habites en face de ce musée) | C'est celui en face duquel tu habites.
++ | f14.13 | Lo que me molesta es el ruido. | Ce qui m'agace, c'est le bruit.
++ | f14.13 | Es una pregunta en la que pienso seguido. | C'est une question à laquelle je réfléchis souvent.
++ | f14.13 | La razón por la que te llamo es simple. | La raison pour laquelle je t'appelle est toute simple.
++ | f14.13 | El hotel al lado del cual comimos es muy caro. | L'hôtel à côté duquel on a mangé coûte très cher. | L'hôtel à côté duquel nous avons mangé coûte très cher.
++ | f14.13 | Dime lo que pasó. | Dis-moi ce qu'il s'est passé. | Raconte-moi ce qui s'est passé.
++ | fx.yev.3 | Je pense à l'avenir. | À quoi vous pensez ? | À quoi pensez-vous ?
++ | f8.38 | Tu penses souvent à ton pays ? (oui) | Oui, j'y pense chaque jour.
++ | f8.38 | Tu te souviens de ton premier professeur ? (oui) | Oui, je me souviens encore de lui. | Oui, je me souviens toujours de lui.
++ | f8.38 | Vous avez parlé du prix ? (oui / hier) | Oui, nous en avons déjà parlé hier. | Oui, on en a déjà parlé hier. | Oui, on en a discuté hier.
++ | f8.38 | Tu crois à la chance ? (non) | Non, je n'y ai jamais cru. | Non, moi, je n'y crois pas.
++ | f8.38 | Elle pense encore à Marc ? (oui) | Oui, elle pense à lui tous les jours. | Oui, elle pense encore souvent à lui.
++ | f8.38 | Tu as envie de ce voyage ? (oui, très) | Oui, j'en ai bien envie.
++ | f8.38 | Tu vas réfléchir à mon idée ? (oui) | Oui, bien sûr, je vais y réfléchir.
++ | f8.38 | Tu as besoin de ton ordinateur ce soir ? (non) | Non, je n'en aurai pas besoin. | Non, je n'en ai pas du tout besoin.
++ | f8.39 | ¿Mis hermanas? Pienso mucho en ellas. | Mes sœurs ? Je pense à elles souvent. | Mes sœurs ? Je pense tout le temps à elles. | Mes sœurs ? Je pense à elles tout le temps.
++ | f8.39 | ¿Los boletos? Yo me encargo. | Les billets ? Je vais m'en occuper. | Les billets ? Moi, je m'en charge. | Les tickets ? Je m'en occupe.
++ | f8.39 | ¿Esa canción? Sí, me acuerdo. | Cette chanson ? Oui, je m'en souviens bien.
++ | fx.dpr.4 | Tu me prêtes ton stylo ? (oui) | Oui, tiens, je te le prête. | Oui, bien sûr, je vais te le prêter.
++ | fx.dpr.4 | Tu as donné la lettre à Marie ? (oui) | Oui, je la lui ai donnée ce matin. | Oui, bien sûr, je la lui ai donnée.
++ | fx.dpr.4 | Il y a encore du café ? (oui / un peu) | Oui, il en reste encore un peu. | Oui, il y en a encore un petit peu.
++ | fx.dpr.4 | Tu vas dire la vérité à tes parents ? (oui) | Oui, bien sûr, je vais la leur dire.
++ | fx.dpr.4 | Le serveur vous a apporté l'addition ? (non) | Non, il ne nous l'a toujours pas apportée.
++ | fx.dpr.4 | Je t'envoie les photos ? (oui, con una orden) | Oui, envoie-les-moi maintenant. | Oui, envoie-les-moi tout de suite.
++ | fx.dpr.4 | Elle montre ses dessins à ses amis ? (non, jamais) | Non, elle ne les leur a jamais montrés.
++ | fx.dpr.4 | Tu me rends mon livre demain ? (oui) | Oui, je vais te le rendre demain. | Oui, je te le rendrai.
++ | f8.44 | ¿El libro? Se lo doy mañana. (a ella) | Le livre ? Je vais le lui donner demain. | Le livre ? Demain, je le lui donnerai.
++ | f8.44 | ¿El pastel? Le voy a dar un poco. (a Hugo) | Le gâteau ? Je vais lui en donner un petit peu. | Le gâteau ? Je vais lui en donner une part.
++ | f15.2 | Nous devons attendre ici. | Il faut qu'on attende ici.
++ | f15.2 | Tu dois mettre un manteau. | Il faut que tu mettes ton manteau.
++ | fx.sj.2 | Il faut que nous allons à la mairie. | Il faut qu'on aille à la mairie.
++ | fx.sj.3 | il faut que nous être à l'heure | Il faut qu'on soit à l'heure.
++ | f15.3 | Tienes que estar aquí a las ocho. | Il faut que tu sois là à vingt heures. | Il faut que tu sois ici à vingt heures.
++ | f15.3 | Quiero que vengas conmigo. | J'aimerais que tu viennes avec moi. | J'ai envie que tu viennes avec moi.
++ | f15.3 | Tengo que irme. | Il faut que je parte maintenant.
++ | f15.3 | Tenemos que hacer la limpieza. | Il faut que l'on fasse le ménage. | Il faut que nous nettoyions la maison. | Il faut qu'on nettoie la maison.
++ | f15.3 | Ella tiene que ir con el doctor. | Il faut qu'elle voie un médecin. | Il faut qu'elle aille voir le docteur.
++ | f15.3 | Quisiera que me escribieras. | Je voudrais bien que tu m'écrives.
++ | f15.7 | Nous pensons que le train part à l'heure. | On ne pense pas que le train parte à l'heure.
++ | fx.sju.2 | Nous mangeons dehors. (nous / préférer) | On préfère manger dehors.
++ | f15.8 | Il va pleuvoir demain ? (j'espère que non: faire beau) | J'espère que non, il va faire beau. | Non, j'espère que demain il fera beau. | J'espère qu'il ne pleuvra pas.
++ | f15.8 | Le restaurant est ouvert le lundi ? (je ne crois pas que) | Je ne crois pas que ce soit ouvert. | Je ne crois pas que ce soit ouvert le lundi.
++ | f15.8 | Je peux partir maintenant ? (non, je préfère que / rester) | Non, je préfère que tu restes avec moi. | Non, je préfère que tu restes avec nous.
++ | f15.8 | Marie va venir ? (il est possible que) | Il est possible qu'elle vienne ce soir. | Il est possible qu'elle ne vienne pas. | Il est possible qu'elle vienne demain.
++ | f15.8 | Je me suis fait mal au dos. Qu'est-ce que je dois faire ? (il faut que / voir un médecin) | Il faut que tu voies vite un médecin.
++ | f15.8 | Ton frère part vivre au Canada ? (oui, je suis triste que) | Oui, je suis très triste qu'il parte. | Oui, je suis triste qu'il s'en aille. | Oui, je suis triste qu'il aille vivre au Canada. | Oui, je suis triste qu'il parte vivre là-bas.
++ | f15.8 | Elle parle japonais ? (oui, je pense que) | Oui, je pense qu'elle parle très bien japonais. | Oui, je pense qu'elle le parle bien. | Oui, je pense qu'elle sait parler japonais.
++ | f15.10 | Me da gusto que estés aquí. (dicho por una mujer) | Je suis si contente que tu sois là.
++ | f15.10 | No creo que él lo sepa. | Je ne crois pas qu'il soit au courant.
++ | f15.10 | Más vale que salgamos temprano. | Mieux vaut qu'on parte tôt. | Mieux vaut que nous partions tôt.
++ | f15.10 | ¡Qué lástima que no puedas venir! | C'est vraiment dommage que tu ne puisses pas venir !
++ | f15.10 | Dudo que este restaurante sea bueno. | Je ne suis pas sûr que ce restaurant soit bon. | Je ne suis pas sûre que ce restaurant soit bon.
++ | f15.10 | Espero que vengas el sábado. | J'espère que tu pourras venir samedi. | J'espère que tu viendras ce samedi.
++ | f11.9 | Partons. Il y a trop de circulation. (avant que) | Partons avant qu'il n'y ait trop de circulation.
++ | f11.9 | Je te prête ce livre. Tu apprends l'histoire. (pour que) | Pour que tu apprennes l'histoire, je te prête ce livre.
++ | f11.10 | Même si j'ai peur, je vais sauter. (bien que) | Je vais sauter bien que j'aie peur. | Je vais sauter, bien que j'aie peur.
++ | f11.10 | Il court parce qu'il veut arriver à l'heure. (pour) | Pour arriver à l'heure, il court.
++ | fx.cjs.3 | J'étudie pour que j'aie un bon travail. | J'étudie pour trouver un bon travail. | J'étudie afin d'avoir un bon travail.
++ | f11.11 | Pourquoi tu parles si fort ? (pour que / mon grand-père / entendre) | Je parle si fort pour que mon grand-père entende. | Pour que mon grand-père entende. | Pour que mon grand-père puisse m'entendre. | Je parle fort pour que mon grand-père puisse m'entendre.
++ | f11.11 | Tu restes jusqu'à quelle heure ? (jusqu'à ce que / le film / finir) | Je resterai jusqu'à ce que le film finisse. | Je vais rester jusqu'à ce que le film finisse.
++ | f11.11 | Tu me prêtes ta moto ? (oui, à condition que / mettre un casque) | Oui, à condition que tu mettes ton casque. | Oui, à condition que tu portes un casque. | Oui, je veux bien, à condition que tu mettes un casque.
++ | f11.11 | Tu aimes ton quartier ? (oui, bien que / être bruyant) | Oui, bien qu'il soit très bruyant. | Oui, bien qu'il soit un peu bruyant. | Oui, bien que ce soit bruyant. | Oui, j'aime bien mon quartier, bien qu'il soit bruyant.
++ | f11.11 | Pourquoi elle apprend l'anglais ? (pour / voyager) | Pour pouvoir voyager. | Elle apprend l'anglais pour pouvoir voyager.
++ | f11.11 | Tu fais quoi pendant que les enfants dorment ? (je / lire) | Pendant que les enfants dorment, moi, je lis. | Je lis un livre pendant que les enfants dorment.
++ | f11.11 | Quand est-ce que Paul est arrivé ? (après que / nous / manger) | Il est arrivé après qu'on a mangé. | Paul est arrivé après qu'on a mangé. | Après que nous avons mangé.
++ | f11.11 | Quand est-ce que tu te laves les dents ? (avant de / me coucher) | Je me brosse les dents avant de me coucher. | Je me lave les dents le soir avant de me coucher. | Juste avant de me coucher.
++ | f11.13 | Come antes de que se enfríe. (la sopa) | Mange-la avant que ça refroidisse. | Mange ta soupe avant qu'elle refroidisse. | Mange avant que ce soit froid.
++ | f11.13 | Salió sin decir nada. (él) | Il est parti sans dire un mot.
++ | f11.13 | Voy con tal de que me acompañes. | Je vais y aller à condition que tu m'accompagnes. | J'y vais pourvu que tu m'accompagnes.
++ | f11.13 | Aunque es tarde, no tengo sueño. | Bien qu'il soit tard, je n'ai pas envie de dormir. | Quoiqu'il soit tard, je n'ai pas envie de dormir.
++ | f11.13 | Espera aquí hasta que regrese yo. | Attends là jusqu'à ce que je revienne. | Attends-moi là jusqu'à ce que je revienne. | Reste ici jusqu'à ce que je revienne.
++ | f1.11 | La leche está en la mesa. | Le lait se trouve sur la table.
++ | f1.11 | La sal está en la mesa. | Le sel se trouve sur la table.
++ | f1.11 | El problema es difícil. | Le problème est compliqué.
++ | f1.11 | Es una amiga. | C'est une copine.
++ | f1.11 | ¿Dónde está el museo? | Il est où, le musée ? | Le musée se trouve où ? | Où est-ce que le musée se trouve ?
++ | f2.4 | Qu'est-ce que c'est ? (livre) | Ça, c'est un livre.
++ | f2.4 | Qu'est-ce que tu aimes ? (chocolat) | J'adore le chocolat.
++ | f2.4 | Qu'est-ce que tu as dans ton sac ? (stylos) | Il y a des stylos dans mon sac. | Dans mon sac, il y a des stylos.
++ | f2.5 | nous avoir amis à Lyon | À Lyon, nous avons des amis.
++ | f2.6 | Tengo amigos en Francia. | En France, j'ai des amis. | J'ai des copains en France.
++ | f2.6 | La escuela está cerca. | L'école est tout près d'ici.
++ | f2.6 | Hay niños en el parque. | Au parc, il y a des enfants.
++ | f2.6 | El hotel es caro. | L'hôtel coûte cher.
++ | f2.6 | A los niños les gustan los pasteles. | Les enfants aiment bien les gâteaux.
++ | f2.13 | Quiero pan. | Je voudrais du pain. | J'aimerais du pain.
++ | f2.13 | Tengo muchos amigos. | J'ai beaucoup de copains.
++ | f2.13 | Un kilo de manzanas, por favor. | S'il vous plaît, un kilo de pommes. | Je voudrais un kilo de pommes, s'il vous plaît.
++ | f2.13 | Hay leche en el refri. | Dans le réfrigérateur, il y a du lait. | Il y a du lait au frigo.
++ | f2.13 | Ya no hay pan. | On n'a plus de pain. | Nous n'avons plus de pain.
++ | f2.12 | Qu'est-ce que tu manges le matin ? (pain) | Le matin, je prends du pain. | Je prends du pain.
++ | f2.12 | Qu'est-ce que tu prends ? (soupe) | Je vais prendre de la soupe.
++ | f2.12 | Il y a encore du pain ? (non, plus) | Non, il ne reste plus de pain. | Non, on n'a plus de pain.
++ | f2.18 | Compro dos pasteles. | Je vais acheter deux gâteaux.
++ | f2.18 | Los periódicos están en la mesa. | Les journaux se trouvent sur la table.
++ | f2.18 | Es una buena amiga. | C'est une bonne copine.
++ | f3.4 | Où est le chat ? (dans le jardin) | Il se trouve dans le jardin.
++ | f3.4 | Où sont tes parents ? (au Mexique) | Ils habitent au Mexique. | Ils vivent au Mexique.
++ | f3.4 | Où habite Paul ? (à Lyon) | Il vit à Lyon.
++ | f3.6 | Vivimos en París. | On habite Paris. | Nous habitons Paris.
++ | f3.6 | ¿Dónde está la llave? Está en la mesa. | Elle est où, la clé ? Elle est sur la table. | Où se trouve la clé ? Elle est sur la table.
++ | f3.6 | Mis hermanas trabajan. Están en la oficina. | Mes sœurs sont en train de travailler. Elles sont au bureau.
++ | f3.6 | Amigos, ¿tienen hambre? | Les amis, est-ce que vous avez faim ? | Les amis, avez-vous faim ? | Vous avez faim, les amis ?
++ | f3.6 | Es tarde. | Il se fait tard.
++ | f3.10 | Qui est-ce ? (mon frère) | Ça, c'est mon frère.
++ | f3.10 | Le film est bien ? (oui, très bon) | Oui, c'est un très bon film. | Oui, le film est très bon.
++ | f3.10 | Il y a un restaurant ici ? (oui, deux) | Oui, ici, il y a deux restaurants. | Oui, il y en a deux ici.
++ | f3.10 | Où est la gare ? (à droite) | Elle se trouve à droite. | La gare se trouve à droite.
++ | f3.10 | Comment est ton appartement ? (petit) | C'est un petit appartement.
++ | f3.11 | Hay una farmacia en la calle. | Dans la rue, il y a une pharmacie.
++ | f3.11 | El francés es difícil. (en general) | Le français, c'est compliqué.
++ | f4.4 | Tu n'aimes pas le chocolat ? (¡claro que sí!) | Mais si, j'aime le chocolat ! | Si, j'aime ça. | Si, j'adore ça !
++ | f4.4 | Avez-vous des enfants ? (oui, deux) | Oui, on en a deux. | Oui, nous en avons deux.
++ | f4.4 | Vous n'êtes pas français ? (¡claro que sí!) | Mais si, je suis français. | Si, si, je suis français.
++ | f4.4 | Marie a-t-elle une voiture ? (non) | Non, elle n'en a pas.
++ | f4.4 | Paul habite-t-il à Lyon ? (oui) | Oui, il y habite.
++ | f4.6 | ¿Hay una farmacia aquí? | Est-ce qu'il y a une pharmacie près d'ici ? | Il y a une pharmacie près d'ici ?
++ | f4.6 | ¿Tiene usted una habitación? | Vous avez une chambre libre ? | Avez-vous une chambre libre ? | Auriez-vous une chambre ?
++ | f4.6 | ¿Marie viene mañana? | Demain, Marie vient ? | Marie, elle vient demain ? | Est-ce que demain Marie vient ?
++ | f4.6 | ¿No vienes? — ¡Sí, sí voy! | Tu ne viens pas ? — Mais si, je viens ! | Tu ne viens pas ? — Si, j'arrive ! | Ne viens-tu pas ? — Si, je viens !
++ | f4.6 | ¿El museo está abierto? | Il est ouvert, le musée ? | Le musée, il est ouvert ?
++ | f4.10 | J'habite à Lyon. (où) | Tu vis où ? | Où est-ce que tu vis ?
++ | f4.10 | Je m'appelle Ana. (comment) | Comment vous appelez-vous ? | Vous vous appelez comment ?
++ | f4.11 | ¿Qué haces? | Qu'est-ce que tu es en train de faire ? | Tu es en train de faire quoi ?
++ | f4.11 | ¿Cuánto cuesta? | Ça vaut combien ? | C'est à combien ?
++ | f4.11 | ¿Qué hora es? | Vous avez l'heure ?
++ | f4.11 | ¿Por qué aprendes francés? | Tu apprends le français pourquoi ? | Pourquoi tu étudies le français ? | Pourquoi étudies-tu le français ?
++ | f4.11 | ¿Cuál es tu dirección? | Ton adresse, c'est quoi ?
++ | f4.11 | ¿Cuándo sale el tren? | Il part quand, le train ? | Le train, il part quand ? | À quelle heure part le train ? | Le train part à quelle heure ? | À quelle heure est-ce que le train part ?
++ | f4.11 | ¿Cuántos hermanos tienes? | Combien as-tu de frères ? | Combien as-tu de frères et sœurs ?
++ | f5.6 | Tu as une voiture ? | Non, je n'en ai pas. | Non, nous n'avons pas de voiture.
++ | f5.6 | Vous parlez anglais ? | Non, on ne parle pas anglais. | Non, je ne parle pas l'anglais.
++ | f5.6 | C'est ton téléphone ? | Non, ce n'est pas le mien. | Non, ce n'est pas à moi.
++ | f5.6 | Il y a du lait ? | Non, il n'y en a pas.
++ | f5.6 | Elle travaille aujourd'hui ? | Non, elle ne travaille pas. | Non, aujourd'hui, elle ne travaille pas.
++ | f5.6 | Tu bois du café ? | Non, je n'en bois pas.
++ | f5.6 | Vous avez un chien ? | Non, on n'a pas de chien. | Non, je n'en ai pas. | Non, nous n'en avons pas.
++ | f5.6 | Tu aimes le fromage ? | Non, je n'aime pas ça.
++ | fp.neg | No tengo tiempo hoy. | Aujourd'hui, je n'ai pas le temps. | Aujourd'hui, je n'ai pas de temps.
++ | fp.neg | No hay pan en la casa. | À la maison, il n'y a pas de pain. | Il n'y a pas de pain chez moi. | Il n'y a pas de pain chez nous. | Il n'y a pas de pain dans la maison. | On n'a pas de pain à la maison.
++ | fp.neg | Prefiero no salir esta noche. | J'aime mieux ne pas sortir ce soir. | Je préférerais ne pas sortir ce soir.
++ | f6.4 | El café cuesta dos euros con cincuenta. | Le café coûte deux euros cinquante centimes. | Le café coûte deux euros et cinquante centimes. | Un café coûte deux euros cinquante.
++ | f6.6 | Son las dos. | Il est deux heures de l'après-midi. | Il est deux heures du matin.
+- | f6.6 | Es cuarto para las cinco. | Il est cinq heures moins quart.
++ | f6.6 | Hoy es primero de mayo. | On est le premier mai. | Nous sommes le premier mai. | C'est le premier mai. | On est le premier mai aujourd'hui.
++ | f6.6 | Los lunes trabajo. | Je travaille les lundis. | Les lundis, je travaille. | Je travaille tous les lundis. | Chaque lundi, je travaille.
++ | f6.6 | Comemos a las doce y cuarto. | À midi et quart, on mange. | À midi et quart, nous mangeons. | On mange à douze heures quinze.
++ | f6.6 | Mi cumpleaños es el tres de junio. | Le trois juin, c'est mon anniversaire. | C'est le trois juin, mon anniversaire.
++ | f3.16 | Mi hermana vive en París. | Ma sœur habite Paris.
++ | f3.16 | Es mi amiga Ana. | Voici mon amie Ana. | C'est Ana, mon amie.
++ | f3.16 | ¿Dónde están tus llaves? | Où se trouvent tes clés ?
++ | f3.16 | Mis papás venden su casa. | Mes parents sont en train de vendre leur maison.
++ | f3.16 | Este hotel es caro. | Il est cher, cet hôtel. | Cet hôtel coûte cher.
++ | f3.16 | Me gusta esta ciudad. | J'aime beaucoup cette ville.
++ | f3.16 | Hoy en la noche trabajo. | Cette nuit, je travaille. | Je travaille cette nuit. | Ce soir, je vais travailler.
++ | f7.3 | Où est-ce que tu habites ? (Lyon) | Je vis à Lyon.
++ | f7.3 | Où sont tes parents ? (le Mexique) | Ils habitent au Mexique.
++ | f7.3 | Où est-ce que tu vas en juillet ? (l'Espagne) | Je pars en Espagne. | En juillet, je pars en Espagne.
++ | f7.3 | Dans quel pays est Paris ? (la France) | Paris se trouve en France.
++ | f7.3 | Où habite Hugo ? (Bruxelles) | Il vit à Bruxelles.
++ | f7.3 | Où est-ce que vous allez ? (l'Italie, nous) | On part en Italie. | Nous partons en Italie.
++ | f7.6 | Vamos a Francia en julio. | On part en France en juillet. | On va en France au mois de juillet.
++ | f7.6 | Vengo de la oficina. | Je reviens du bureau. | J'arrive du bureau.
++ | f7.6 | El hotel está cerca de la estación. | L'hôtel se trouve près de la gare. | L'hôtel est tout près de la gare.
++ | f9.3 | Hacemos el súper el sábado. | On va faire les courses samedi. | On fait nos courses samedi.
++ | f9.3 | Mis amigos vienen hoy en la noche. | Mes amis vont venir ce soir. | Ce soir, mes copains viennent.
++ | f9.3 | ¡Espera! (a un amigo) | Attends-moi ! | Attends un peu !
++ | f9.3 | ¿Puede usted repetir? | Vous pouvez répéter ça ? | Pouvez-vous le répéter ?
++ | f12.4 | souvent au parc elle court le dimanche | Souvent, elle court au parc le dimanche.
++ | f12.6 | Siempre tomamos el metro. | On prend tout le temps le métro.
++ | f12.6 | Dormí bien. | J'ai bien dormi cette nuit.
++ | f12.6 | ¿Ya comiste? | Vous avez déjà mangé ? | Tu as déjà déjeuné ?
++ | f12.6 | No entendí bien la pregunta. | Je n'ai pas très bien compris la question.
++ | fn5.11 | Tu vois quelque chose ? (rien) | Non, je ne vois rien du tout.
++ | fn5.11 | Vous connaissez quelqu'un à Lyon ? (personne) | Non, je ne connais personne là-bas. | Non, nous n'y connaissons personne. | Non, on n'y connaît personne.
++ | fn5.11 | Tu as mangé quelque chose ? (rien) | Non, je n'ai rien mangé du tout.
++ | fn5.11 | Quelqu'un a téléphoné ? (personne) | Non, personne n'a appelé.
++ | fn5.11 | Il y a encore du pain ? (plus) | Non, on n'a plus de pain. | Non, il ne reste plus de pain. | Non, on n'en a plus.
++ | fn5.12 | No veo nada. | Je ne vois rien du tout. | Je n'y vois rien.
++ | fn5.12 | Ya no trabajo los sábados. | Les samedis, je ne travaille plus.
++ | fn5.12 | No comí nada. | Je n'ai rien mangé du tout.
++ | fn5.12 | Solo tengo diez euros. | Je n'ai que dix euros sur moi. | J'ai uniquement dix euros. | J'ai dix euros seulement.
++ | fn5.12 | Ya no hay leche. | On n'a plus de lait. | Il ne reste plus de lait.
++ | f19.2 | Tu ne parles pas français. | Mais si, je parle français. | Si, si, je parle français.
++ | f19.2 | Ce n'est pas loin. | Mais si, c'est loin.
++ | f19.2 | Tu n'as pas de travail. | Si, j'en ai.
++ | f19.3 | Tu n'as pas faim ? (que sí) | Mais si, j'ai faim. | Si, j'ai un peu faim.
++ | f19.3 | Tu ne viens pas ce soir ? (que no) | Non, ce soir, je ne viens pas.
++ | f19.3 | Tu ne connais pas Paris ? (que sí) | Si, je connais bien Paris.
++ | f19.3 | Elle n'est pas mexicaine ? (que sí) | Mais si, elle est mexicaine.
++ | f19.3 | Je n'aime pas l'hiver. Et toi ? (tú tampoco) | Je n'aime pas l'hiver non plus. | Moi, je n'aime pas l'hiver non plus.
++ | f19.4 | ¿No tienes hambre? — Sí, tengo mucha hambre. | N'as-tu pas faim ? — Si, j'ai très faim. | Tu n'as pas faim ? — Mais si, j'ai très faim.
++ | f19.4 | ¡Con mucho gusto! (te invitan a cenar) | Oui, avec plaisir ! | Avec plaisir, merci ! | Oui, volontiers ! | Bien volontiers !
++ | f19.4 | De nada. (a una señora) | Il n'y a pas de quoi, madame. | Avec plaisir. | Pas de quoi.
++ | f19.4 | Buenas noches. (llegas a un restaurante) | Bonsoir messieurs dames. | Bonsoir messieurs-dames.
++ | f19.4 | ¡Que tenga buen día! (al salir de una tienda) | Bonne journée, madame ! | Bonne journée, monsieur ! | Bonne journée à vous ! | Au revoir et bonne journée ! | Merci, bonne journée ! | Passez une bonne journée, au revoir !
++ | f19.4 | ¿No vienes? — Sí, ya voy. | Tu ne viens pas ? — Mais si, j'arrive. | Tu ne viens pas ? — Si, si, j'arrive.
++ | f9.7 | Me levanté a las seis. | À six heures, je me suis levé.
++ | f9.7 | Ella se acostó temprano. | Elle est allée se coucher tôt.
++ | f9.7 | ¡Apúrate! | Allez, dépêche-toi !
++ | f9.7 | ¿Cómo te llamas? | Vous vous appelez comment ? | Comment vous appelez-vous ?
++ | f8.5 | Tu connais Marie ? (oui) | Oui, je la connais très bien.
++ | f8.5 | Tu regardes les infos ? (oui) | Oui, je les regarde tous les jours. | Oui, je les regarde souvent.
++ | f8.5 | Vous comprenez cette phrase ? (non) | Non, je ne la comprends pas bien. | Non, on ne la comprend pas du tout.
++ | f8.5 | Tu veux voir mes photos ? (oui) | Oui, je voudrais les voir. | Oui, j'aimerais bien les voir.
++ | f8.5 | Elle a vu ce film ? (non) | Non, elle ne l'a jamais vu.
++ | f8.6 | La conozco bien. | Je la connais très bien.
++ | f8.6 | ¿El camión? No lo tomo nunca. | L'autobus ? Je ne le prends jamais.
++ | f8.6 | Quiero verlo. (a él) | J'aimerais le voir.
++ | f8.6 | ¿Puedes ayudarla? | Vous pouvez l'aider ? | Tu pourrais l'aider ?
++ | f8.6 | ¿Esa película? Ya la vi. | Ce film-là ? Je l'ai déjà vu. | Ce film ? Je l'ai vu.
++ | f8.6 | ¿Tu mensaje? No lo leí. | Ton message ? Je ne l'ai pas encore lu.
++ | f8.6 | ¿El café? Me gusta mucho. | Le café ? J'adore. | Le café ? J'aime bien ça.
++ | f8.11 | Tu parles à tes voisins ? (oui) | Oui, je leur parle tous les jours.
++ | f8.11 | Tu écris à ta sœur ? (non) | Non, je ne lui écris jamais.
++ | f8.11 | Tu me comprends ? (oui) | Oui, je te comprends bien. | Oui, je te comprends très bien.
++ | f8.11 | Tu peux m'aider ? (oui) | Oui, bien sûr, je peux t'aider. | Oui, je vais t'aider.
++ | f8.13 | Les escribo seguido. (a mis abuelos) | Je leur écris régulièrement.
++ | f8.13 | ¿Me oyes? | Vous m'entendez ? | Tu m'entends bien ?
++ | f8.13 | Quiero hablarte. | J'ai envie de te parler.
++ | f8.13 | ¿Le puedo hacer una pregunta? (a una señora) | Madame, je peux vous poser une question ? | Madame, est-ce que je peux vous poser une question ? | Est-ce que je pourrais vous poser une question ? | Je pourrais vous poser une question ? | Excusez-moi, je peux vous poser une question ?
++ | f8.13 | Nos invitan el sábado. | Ils nous invitent ce samedi. | Ils nous invitent pour samedi.
++ | f8.17 | Tu ressembles à qui ? (ma mère) | Je ressemble beaucoup à ma mère.
++ | f8.17 | Tu aides tes parents ? (oui) | Oui, je les aide souvent. | Oui, je les aide beaucoup.
++ | f8.17 | Cette robe te plaît ? (oui) | Oui, elle me plaît bien.
++ | f8.17 | Tu demandes l'adresse à qui ? (un policier) | Je la demande à un policier.
++ | f8.18 | Busco a mi hijo. | Je suis en train de chercher mon fils.
++ | f8.18 | Llamo a mis papás los domingos. | Tous les dimanches, j'appelle mes parents. | Tous les dimanches, je téléphone à mes parents. | Chaque dimanche, j'appelle mes parents. | Chaque dimanche, je téléphone à mes parents. | J'appelle mes parents les dimanches.
++ | f8.18 | Me gusta este barrio. (con plaire) | Ce quartier me plaît beaucoup. | Ce quartier me plaît bien. | Il me plaît, ce quartier.
++ | f8.18 | Estamos oyendo música. | On écoute la musique. | Nous écoutons la musique.
++ | f8.22 | Lo veo mañana. (a mi hermano) | Je le verrai demain.
++ | f8.22 | Le hablo todos los días. (a mi hermana) | Chaque jour, je lui parle.
++ | f8.22 | Le espero aquí. (a él) | Ici, je l'attends. | Je l'attends là.
++ | f8.22 | ¿La carta? Se la mando a Paul. | La lettre ? Je vais l'envoyer à Paul.
++ | f8.22 | Le doy la llave. (a él) | Je vais lui donner la clé.
++ | f8.22 | ¿Mis amigos? Los invito el sábado. | Mes amis ? Samedi, je les invite. | Mes amis ? Je vais les inviter samedi. | Mes amis ? Je les invite ce samedi.
++ | f8.27 | Tu vas à Paris demain ? (non) | Non, demain, je n'y vais pas.
++ | f8.27 | Tu es déjà allé au Canada ? (oui) | Oui, j'y suis allé une fois. | Oui, j'y ai déjà été.
++ | f8.27 | Tu manges souvent dans ce restaurant ? (oui) | Oui, j'y mange très souvent.
++ | f8.27 | Tu veux du dessert ? (oui) | Oui, je veux bien. | Oui, j'en voudrais.
++ | f8.27 | Il y a du lait ? (non) | Non, on n'en a plus. | Non, on n'en a pas.
++ | f8.29 | ¿El mercado? Voy los sábados. | Le marché ? J'y vais les samedis. | Le marché ? J'y vais chaque samedi. | Au marché ? J'y vais le samedi.
++ | f8.29 | ¡Vamos! | Allez, on y va !
++ | f8.29 | ¿París? Nunca he ido. | Paris ? Je n'y ai jamais été. | À Paris ? Je n'y suis jamais allé.
++ | f8.29 | ¿El concierto? Quiero ir. | Le concert ? J'aimerais bien y aller. | Le concert ? Je veux bien y aller.
++ | f8.29 | ¿Pan? Sí, quiero. | Du pain ? Oui, j'en voudrais. | Du pain ? Oui, j'en veux un peu.
++ | f8.29 | ¿Hermanos? Tengo tres. | Des frères ? Oui, j'en ai trois.
++ | f8.29 | ¿Dinero? No tengo. | De l'argent ? Non, je n'en ai pas. | De l'argent ? Je n'en ai pas du tout.
++ | f8.29 | ¿Manzanas? Quiero un kilo, por favor. | Des pommes ? J'en voudrais un kilo, s'il te plaît. | Des pommes ? Je vais en prendre un kilo, s'il vous plaît.
++ | f8.29 | ¿Leche? Ya no hay. | Du lait ? On n'en a plus. | Du lait ? Il n'en reste plus. | Le lait ? Il n'y en a plus.
++ | f8.29 | ¿Los boletos? Los tengo. | Les billets ? Oui, je les ai. | Les billets ? C'est moi qui les ai.
++ | f4.15 | Mon adresse est 5, rue de Lyon. | Ton adresse, c'est quoi ? | Votre adresse, c'est quoi ?
++ | f4.15 | Mon numéro est le 06 12. | Quel est ton numéro de téléphone ? | Quel est votre numéro de téléphone ? | Ton numéro, c'est quoi ?
++ | f4.16 | Je mange une pizza. (¿qué?) | Qu'est-ce que vous mangez ? | Vous mangez quoi ? | Que mangez-vous ?
++ | f4.16 | Je parle à Marie. (¿a quién?) | À qui parlez-vous ? | Vous parlez à qui ? | À qui vous parlez ? | À qui est-ce que vous parlez ?
++ | f4.16 | Je parle de mon travail. (¿de qué?) | De quoi parlez-vous ? | Vous parlez de quoi ? | De quoi vous parlez ? | De quoi est-ce que vous parlez ?
++ | f4.16 | Je pars avec Paul. (¿con quién?) | Vous partez avec qui ? | Avec qui partez-vous ? | Avec qui vous partez ? | Avec qui est-ce que vous partez ?
++ | f4.16 | Mon numéro est le 06 24. (¿cuál es?) | Quel est votre numéro ? | Quel est votre numéro de téléphone ?
++ | f4.16 | Mon ordinateur ne marche pas. (¿qué no funciona?) | Qu'est-ce qui ne fonctionne pas ?
++ | f4.16 | Je parle espagnol et anglais. (¿qué idiomas?) | Quelles langues parlez-vous ? | Vous parlez quelles langues ? | Quelles langues vous parlez ? | Quelles langues est-ce que vous parlez ?
++ | f4.16 | De ces deux robes, je préfère la bleue. (¿cuál?) | Laquelle préférez-vous ? | Vous préférez laquelle ? | Laquelle vous préférez ? | Laquelle est-ce que vous préférez ?
++ | f4.18 | ¿Qué pasa? | Qu'y a-t-il ? | Qu'est-ce qui arrive ?
++ | f4.18 | ¿Qué es eso? | Ça, c'est quoi ?
++ | f4.18 | Tengo dos boletos. ¿Cuál quieres? | J'ai deux places. Laquelle tu veux ? | J'ai deux places. Tu veux laquelle ? | J'ai deux places. Laquelle veux-tu ? | J'ai deux billets. Tu préfères lequel ?
++ | f4.18 | ¿Qué película quieres ver? | Quel film tu as envie de voir ? | Quel film tu veux regarder ? | Tu veux regarder quel film ?
++ | fx.qel.5 | Qu'est-ce que se passe ? | Il se passe quoi ?
++ | f10.4 | Où est la banque ? (en face de / le marché) | Elle se trouve en face du marché. | La banque se trouve en face du marché.
++ | f10.4 | Où est la pharmacie ? (à côté de / le supermarché) | Elle se trouve à côté du supermarché. | Elle est juste à côté du supermarché.
++ | f10.4 | Tu habites où ? (près de / l'université) | J'habite tout près de l'université.
++ | f10.6 | El libro está en la mesa. | Le livre se trouve sur la table.
++ | f10.6 | La farmacia está al lado del cine. | La pharmacie se trouve à côté du cinéma. | La pharmacie est juste à côté du cinéma.
++ | f10.6 | Hay un café enfrente de la iglesia. | Il y a un café juste en face de l'église.
++ | f10.6 | El gato está debajo de la cama. | Le chat se trouve sous le lit.
++ | f10.6 | Te espero delante del museo. | Devant le musée, je t'attends.
++ | f10.6 | Vivo cerca del centro. | J'habite tout près du centre. | Je vis à côté du centre.
++ | f10.6 | Los niños juegan en la calle. | Les enfants sont en train de jouer dans la rue.
++ | f10.6 | El jardín está detrás de la casa. | Le jardin se trouve derrière la maison.
++ | f10.6 | Estoy en el camión. | Je suis dans le car.
++ | f10.10 | Vivo en Lyon desde hace dos años. | Cela fait deux ans que j'habite à Lyon. | Il y a deux ans que j'habite à Lyon. | Il y a deux ans que je vis à Lyon. | J'habite Lyon depuis deux ans.
++ | f10.10 | Llevo una hora esperando. | Cela fait une heure que j'attends. | Ça fait déjà une heure que j'attends. | J'attends depuis déjà une heure.
++ | f10.10 | Regreso en diez minutos. | Dans dix minutes, je suis de retour. | Dans dix minutes, je rentre. | Je suis là dans dix minutes. | Je reviendrai dans dix minutes. | Je vais revenir dans dix minutes.
++ | f10.10 | Terminé en una hora. | En une heure, j'ai fini. | En une heure, j'ai terminé. | J'ai tout fini en une heure.
++ | f10.10 | Me voy a México por tres semanas. | Je pars au Mexique trois semaines. | Je vais au Mexique trois semaines. | Je vais partir au Mexique pour trois semaines. | Je m'en vais au Mexique pour trois semaines.
++ | f10.10 | La película empieza en cinco minutos. | Dans cinq minutes, le film commence. | Le film va commencer dans cinq minutes.
++ | f10.10 | Conocí a Ana hace un año. | Il y a un an, j'ai connu Ana. | Il y a un an, j'ai fait la connaissance d'Ana.
++ | f10.10 | Vengo por tres días. | Je suis ici pour trois jours. | Je suis là pour trois jours. | Je viens ici pour trois jours.
++ | f10.10 | Vamos a rentar un coche por una semana. | On loue une voiture pour une semaine. | Nous louons une voiture pour une semaine. | On va louer une voiture une semaine.
++ | f10.10 | Leí el libro en una semana. | En une semaine, j'ai lu le livre. | J'ai fini le livre en une semaine.
++ | fx.tmp.5 | Ça fait une heure qu'il dort. | Depuis une heure, il dort.
++ | fx.tmp.5 | Ça fait vingt minutes que vous parlez. | Depuis vingt minutes, vous parlez.
++ | fx.tmp.6 | Hier, on a parlé depuis deux heures. | Hier, on a parlé deux heures.
++ | fx.tmp.6 | J'ai acheté ce vélo depuis un an. | Il y a un an, j'ai acheté ce vélo.
++ | fx.tmp.6 | Nous vivons ici il y a six ans. | Depuis six ans, nous vivons ici. | Il y a six ans que nous vivons ici.
++ | fx.tmp.6 | Je pars à Rome depuis une semaine. (el viaje dura una semana) | Je pars à Rome une semaine.
++ | fx.tmp.6 | Je travaille ici depuis il y a deux mois. | Depuis deux mois, je travaille ici. | Il y a deux mois que je travaille ici.
++ | fx.tmp.7 | Tu habites ici depuis quand ? (3 años) | J'y habite depuis trois ans. | Ça fait trois ans que j'habite ici. | Je vis ici depuis trois ans.
++ | fx.tmp.7 | Tu as acheté ce vélo quand ? (hace 2 meses) | Il y a deux mois, j'ai acheté ce vélo.
++ | fx.tmp.7 | Le train part quand ? (dentro de 5 minutos) | Il va partir dans cinq minutes.
++ | fx.tmp.7 | Elle a appelé quand ? (hace 1 hora) | Elle a téléphoné il y a une heure. | Elle m'a appelé il y a une heure.
++ | fx.tmp.7 | Tu reviens quand ? (dentro de 10 minutos) | Dans dix minutes, je reviens. | Je vais revenir dans dix minutes.
++ | f11.4 | Pourquoi tu es en retard ? (le métro) | C'est à cause du métro.
++ | f11.4 | Pourquoi vous restez à la maison ? (la pluie) | C'est à cause de la pluie.
++ | f11.4 | Pourquoi l'avion ne part pas ? (la neige) | C'est à cause de la neige.
++ | f11.4 | Pourquoi tu es content ? (c'est vendredi) | Parce qu'on est vendredi.
++ | f11.4 | Tu penses que c'est cher ? (oui) | Oui, je trouve que c'est cher.
++ | f11.4 | Tu es sûr que c'est ici ? (oui) | Oui, je suis sûr. | Oui, je suis sûre. | Oui, j'en suis certain.
++ | f11.6 | Creo que tienes razón. | Je crois bien que tu as raison.
++ | f11.6 | Si llueve, nos quedamos en la casa. | S'il pleut, on va rester à la maison. | S'il pleut, on restera à la maison. | S'il pleut, nous resterons à la maison.
++ | f11.6 | No duermo por el ruido. | À cause du bruit, je ne dors pas. | Je ne peux pas dormir à cause du bruit.
++ | f11.6 | Estoy segura de que es aquí. | Je suis certaine que c'est ici. | Je suis sûre que c'est bien ici.
++ | f11.6 | No salgo porque estoy cansado. | Je ne vais pas sortir parce que je suis fatigué.
++ | f11.6 | No es lunes, sino martes. | On n'est pas lundi, mais mardi. | Nous ne sommes pas lundi, mais mardi.
++ | f11.6 | ¿Quieres té o café? | Du thé ou du café ? | Un thé ou un café ? | Tu préfères du thé ou du café ?
++ | f11.6 | Es tarde, así que me voy. | Il est tard, alors je rentre. | Il se fait tard, donc je m'en vais. | Il est tard, donc je vais y aller. | Il est tard, du coup je m'en vais.
++ | f11.6 | Cuando tengo tiempo, cocino. | Quand j'ai le temps, je fais la cuisine. | Je fais la cuisine quand j'ai le temps.
++ | f11.6 | Si ella quiere, vamos al cine. | Si elle veut, on ira au cinéma. | Si elle veut bien, on va au cinéma.
++ | f9.12 | Tu peux venir samedi ? (non) | Non, samedi, je ne peux pas. | Non, je ne peux pas samedi. | Non, désolé, je ne peux pas.
++ | f9.12 | Tu veux voir ce film ? (oui) | Oui, je voudrais le voir. | Oui, j'aimerais bien le voir.
++ | f9.12 | Tu dois travailler demain ? (oui) | Oui, demain, je dois travailler. | Oui, il faut que je travaille demain.
++ | f9.12 | Il faut attendre ici ? (non: está prohibido) | Non, on ne doit pas attendre ici. | Non, on ne peut pas attendre ici.
++ | f9.12 | On peut fumer ici ? (non) | Non, il ne faut pas fumer ici. | Non, tu ne peux pas fumer ici.
++ | f9.12 | Tu peux m'aider ? (oui) | Oui, bien sûr, je peux t'aider.
++ | f9.12 | Qu'est-ce qu'il faut acheter ? (du lait) | On doit acheter du lait.
++ | f9.12 | À quelle heure est-ce que tu dois te lever ? (6 h) | Il faut que je me lève à six heures. | Je dois me lever à six heures du matin.
++ | f9.14 | Lo quiero comprar. | J'aimerais l'acheter. | J'ai envie de l'acheter.
++ | f9.14 | Hay que reservar. | Il faut faire une réservation.
++ | f9.14 | ¿Me puedes ayudar? | Tu veux bien m'aider ?
++ | f9.14 | Quisiera un café, por favor. | S'il vous plaît, je voudrais un café. | Je voudrais bien un café, s'il vous plaît. | Je vais prendre un café, s'il vous plaît. | J'aimerais un café, s'il te plaît.
++ | f9.14 | No contesta: seguro está dormido. | Il ne répond pas : il doit être en train de dormir.
++ | f9.14 | No hay que fumar aquí. | Ici, il ne faut pas fumer.
++ | f9.14 | ¿Se puede pagar con tarjeta? | On peut payer avec une carte ? | On peut régler par carte ? | On peut payer par carte bancaire ?
++ | fx.mdl.4 | J'ai que finir ce travail. | Il faut finir ce travail. | Il faut que je finisse ce travail.
++ | fx.mdl.4 | Il y a que attendre un peu. | On doit attendre un peu.
++ | fx.qnd.3 | Quand est-ce que tu vas te marier ? (quand / trouver la bonne personne) | Quand j'aurai rencontré la bonne personne. | Quand je trouverai la bonne personne, je me marierai.
++ | fx.qnd.3 | Quand est-ce que tu me rappelles ? (dès que / rentrer chez moi) | Dès que je rentrerai chez moi, je te rappellerai. | Je vais te rappeler dès que je rentrerai chez moi. | Je t'appellerai dès que je serai rentrée. | Je t'appellerai dès que je serai rentré.
++ | fx.qnd.3 | Tu achèteras une maison ? (oui, quand / avoir assez d'argent) | Oui, je l'achèterai quand j'aurai assez d'argent. | Oui, quand j'aurai assez d'argent, j'achèterai une maison. | Oui, dès que j'aurai assez d'argent.
++ | fx.qnd.3 | Où est-ce que tu habitais quand tu étais petit ? (à la campagne) | Petit, j'habitais à la campagne. | Quand j'étais petite, je vivais à la campagne. | Quand j'étais petit, je vivais à la campagne.
++ | fx.qnd.3 | Et si tu rates ton train ? (prendre le bus) | Alors je prendrai le bus. | Je prends le bus. | Si je le rate, je prendrai un bus.
++ | fx.qnd.3 | On mange quand ? (dès que / Papa / être là) | Nous mangerons dès que papa sera là. | On va manger dès que papa sera là.
++ | f11.17 | Si llegas tarde, llámame. | Téléphone-moi si tu arrives en retard. | Si tu arrives en retard, tu m'appelles.
++ | f11.17 | En cuanto termine, salgo. | Dès que j'ai terminé, je pars. | Je m'en vais dès que j'ai fini.
++ | f11.17 | Cuando tenga dinero, compraré un carro. | Quand j'aurai l'argent, j'achèterai une voiture.
++ | f11.17 | Cuando era chico, vivía en Guadalajara. | Enfant, j'habitais à Guadalajara. | Quand j'étais petit, j'habitais Guadalajara.
++ | f11.17 | Si hace buen tiempo mañana, iremos a la playa. | On ira à la plage demain s'il fait beau. | Nous irons à la plage demain s'il fait beau.
++ | f11.17 | En cuanto puedas, mándame la dirección. | Envoie-moi ton adresse dès que tu peux. | Envoie-moi ton adresse dès que tu pourras.
++ | f11.17 | Cuando estoy cansado, tomo café. (siempre) | Quand je suis fatigué, je bois toujours du café. | Quand je suis fatigué, je bois toujours un café. | Lorsque je suis fatigué, je bois du café.
++ | f11.17 | ¿Qué vas a hacer cuando seas grande? | Quand tu seras grand, qu'est-ce que tu feras ? | Quand tu seras grande, tu feras quoi ? | Quand tu seras grand, tu feras quoi ? | Tu veux faire quoi quand tu seras grand ?
++ | f11.16 | Si elle a la réponse, elle nous le dira. (dès que) | Elle nous le dira dès qu'elle aura la réponse. | Dès qu'elle aura la réponse, elle nous la dira.
++ | f11.16 | Si nous vendons la voiture, nous achèterons des vélos. (quand) | Quand nous aurons vendu la voiture, nous achèterons des vélos. | Nous achèterons des vélos quand nous vendrons la voiture.
++ | f11.16 | S'il finit son travail, il passera nous voir. (dès que) | Il passera nous voir dès qu'il aura fini son travail. | Il passera nous voir dès qu'il finira son travail.
++ | fx.qnd.2 | Aussitôt que vous ayez la clé, vous pourrez entrer. | Dès que vous aurez la clé, vous pourrez entrer.
++ | fx.qnd.2 | Quand j'aurai six ans, j'habitais à Puebla. | J'habitais à Puebla quand j'avais six ans.
++ | fx.qnd.4 | dès que ils partir , je ranger la maison | Dès qu'ils seront partis, je rangerai la maison. | Je rangerai la maison dès qu'ils partiront.
++ | fx.qnd.4 | dès que elle arriver , nous manger | Dès qu'elle sera arrivée, nous mangerons. | Nous mangerons dès qu'elle arrivera.
++ | fx.qnd.4 | si vous avoir faim , je faire des crêpes | Je ferai des crêpes si vous avez faim. | Si vous avez faim, je fais des crêpes. | Si vous avez faim, je vais faire des crêpes.
++ | fx.qnd.4 | si tu ne pas venir , on être triste | On sera triste si tu ne viens pas. | On sera tristes si tu ne viens pas.
++ | fx.qnd.4 | quand tu voir Léa , tu lui dire bonjour | Tu lui diras bonjour quand tu verras Léa.
++ | fx.inq.3 | Est-ce que Marc parle allemand ? | Je ne sais pas si Marc parle l'allemand. | Je ne sais pas du tout s'il parle allemand.
++ | fx.inq.3 | Qu'est-ce que Sophie fait ce soir ? | Je ne sais pas ce qu'elle va faire. | Je ne sais pas ce que fait Sophie ce soir. | Je ne sais pas ce qu'elle va faire ce soir.
++ | fx.inq.3 | Où est-ce que Paul a mis les clés ? | Je ne sais pas où il a mis ses clés.
++ | fx.inq.3 | Combien de langues parle-t-il ? | Je ne sais pas combien il parle de langues.
++ | f4.23 | No sé si tiene razón. (él) | J'ignore s'il a raison.
++ | f4.23 | ¿Sabes dónde vive Marie? | Tu sais où elle habite, Marie ?
++ | f4.23 | No entiendo qué dices. | Je n'arrive pas à comprendre ce que tu dis.
++ | f4.23 | Me pregunto por qué no contesta. (ella) | Je me demande pourquoi elle ne décroche pas.
++ | f4.23 | Dime qué pasó. | Raconte-moi ce qui s'est passé.
++ | f4.23 | Quisiera saber si la tienda está abierta. | Je souhaiterais savoir si le magasin est ouvert. | J'aurais voulu savoir si le magasin est ouvert.
++ | f4.23 | No sé qué hacen mis vecinos. | Je ne sais pas ce que mes voisins sont en train de faire.
++ | f4.23 | Pregúntale cuándo regresa. (a ella) | Demande-lui quand elle sera de retour. | Demande-lui quand elle est de retour. | Demande-lui à quelle heure elle rentre.
++ | f4.21 | Comment est-ce qu'on va à la gare ? (je ne sais plus) | Je ne sais plus comment aller à la gare.
++ | f4.22 | vous pouvoir me dire combien ça coûter ? | Vous pourriez me dire combien ça coûte ?
++ | f17.4 | Hugo : « Je suis malade. » Qu'est-ce qu'il a dit ? | Qu'il était malade.
++ | f17.4 | La dame : « Vous parlez espagnol ? » Qu'est-ce qu'elle t'a demandé ? | Elle m'a demandé si je parlais l'espagnol. | Elle a demandé si je parlais espagnol. | Si je parlais espagnol.
++ | f17.4 | Le policier : « Attendez ici. » Qu'est-ce qu'il t'a dit ? | Il a dit d'attendre ici.
++ | f17.4 | Ton chef : « Ne soyez pas en retard ! » Qu'est-ce qu'il t'a dit ? | Il nous a dit de ne pas être en retard. | Il m'a dit de ne pas arriver en retard.
++ | f17.4 | Tes amis : « On a adoré ton gâteau ! » Qu'est-ce qu'ils t'ont dit ? | Ils m'ont dit qu'ils avaient beaucoup aimé mon gâteau.
++ | f17.4 | Ta grand-mère : « Qu'est-ce que tu veux manger ? » Qu'est-ce qu'elle t'a demandé ? | Mamie m'a demandé ce que je voulais manger. | Elle m'a demandé ce que j'avais envie de manger.
++ | f17.6 | Me dijo que estaba cansada. | Il m'a dit que j'étais fatiguée. | Elle m'a dit que j'étais fatiguée.
++ | f17.6 | Me preguntó qué hacía. (él a mí) | Il m'a demandé ce que je faisais là.
++ | f17.6 | Al día siguiente, me llamó. (ella) | Elle m'a appelée le jour suivant. | Elle m'a passé un coup de fil le lendemain.
++ | f17.6 | Le dije que no viniera. (a él) | Je lui ai demandé de ne pas venir.
++ | f17.6 | Preguntaron si había un hotel cerca. (ellos) | Ils ont demandé s'il y avait un hôtel dans le quartier. | Ils ont demandé s'il y avait un hôtel par ici. | Ils ont demandé s'il y avait un hôtel dans les parages. | Ils ont demandé s'il y avait un hôtel aux alentours.
++ | f17.2 | Luc dit : « Je suis en retard. » | Il dit qu'il est en retard.
++ | f17.3 | Marie a dit : « Je suis contente. » | Elle a dit qu'elle était contente.
++ | f17.3 | Léo a dit : « Je suis arrivé hier. » | Léo a dit qu'il était arrivé le jour précédent.
++ | f17.3 | Elle a dit : « Je partirai demain. » | Elle a dit qu'elle partirait le jour suivant.
++ | fx.pq.4 | Pourquoi est-ce que tu étais fatigué hier ? (mal dormir) | Hier, j'étais fatigué parce que j'avais mal dormi. | Parce que j'avais très mal dormi. | Parce que j'avais mal dormi la veille.
++ | fx.pq.4 | Pourquoi est-ce qu'elle était triste ? (perdre son travail) | Parce qu'elle avait perdu son boulot. | Elle avait perdu son travail.
++ | fx.pq.4 | Pourquoi est-ce que vous étiez en retard, tous les deux ? (rater le bus) | On avait raté le bus. | Nous étions en retard parce qu'on avait raté le bus. | Nous avions raté le bus.
++ | fx.pq.4 | Pourquoi est-ce qu'il n'avait pas faim ? (trop manger à midi) | Parce qu'à midi, il avait trop mangé.
++ | fx.pq.4 | Pourquoi est-ce que les rues étaient blanches ? (neiger) | Parce qu'il avait neigé pendant la nuit. | Parce qu'il avait beaucoup neigé.
++ | fx.pq.4 | Pourquoi est-ce que la maison était vide ? (tout le monde / sortir) | Tout le monde était sorti. | Parce que tout le monde était parti.
++ | fx.pq.4 | Pourquoi est-ce que Léa avait mal aux pieds ? (aller au travail à pied) | Parce qu'elle était allée à pied au travail. | Elle était allée au travail à pied.
++ | f9.46 | Cuando llegué, el tren ya había salido. | À mon arrivée, le train était déjà parti.
++ | f9.46 | Nunca había visto el mar. (yo) | Moi, je n'avais jamais vu la mer.
++ | f9.46 | Habíamos comido antes de salir. | Nous avions déjeuné avant de sortir. | On avait dîné avant de sortir. | Nous avions dîné avant de sortir. | On avait déjeuné avant de sortir.
++ | f9.46 | Estaba contenta porque había encontrado trabajo. (ella) | Elle était contente parce qu'elle avait trouvé un boulot.
++ | f9.46 | Todavía no habíamos terminado. | On n'avait toujours pas fini. | Nous n'avions toujours pas terminé. | Nous n'avions toujours pas fini. | On n'avait toujours pas terminé.
++ | f9.46 | Ella se había equivocado de tren. | Elle, elle s'était trompée de train.
++ | fx.pq.3 | nous ne pas encore dîner | Nous n'avions encore pas dîné.
++ | f16.4 | Qu'est-ce que tu ferais si tu gagnais au loto ? (acheter une maison) | Si je gagnais, j'achèterais une maison. | Si je gagnais au loto, je m'achèterais une maison.
++ | f16.4 | Qu'est-ce que tu feras si le train a du retard ? (attendre au café) | J'attendrai dans un café. | S'il est en retard, j'attendrai au café.
++ | f16.4 | Comment il parle, le nouveau chef ? (comme si / nous / être des enfants) | Le nouveau chef parle comme si nous étions des enfants.
++ | f16.4 | On fait quoi ce soir ? (et si on / regarder un film) | Et si on se regardait un film ? | Si on regardait un film ?
++ | f16.4 | Et si tu rates ton avion ? (prendre le suivant) | Alors, je prendrai le suivant. | Si je rate l'avion, je prendrai le suivant.
++ | f16.6 | Si tuviera tiempo, iría contigo. | Si j'avais plus de temps, j'irais avec toi.
++ | f16.6 | Si quieres, te ayudo. | Si tu veux, je te donne un coup de main.
++ | f16.6 | ¡Ojalá viviéramos más cerca! | Ah, si seulement on habitait plus près !
++ | f16.6 | ¿Y si pedimos una pizza? | Et si on se commandait une pizza ? | Si on commandait une pizza ?
++ | f16.6 | Vamos a la playa, a menos que llueva. | On va à la plage, à moins qu'il se mette à pleuvoir. | Allons à la plage, sauf s'il pleut.
++ | f16.6 | Si lloviera, nos quedaríamos en casa. | S'il se mettait à pleuvoir, on resterait à la maison.
++ | f16.6 | Llámame si tienes un problema. | Téléphone-moi si tu as un problème. | Si tu as un souci, appelle-moi. | Appelle-moi s'il y a un problème.
++ | f16.3 | Je n'ai pas de vélo, donc je marche. (si / ne pas marcher) | Si j'avais un vélo, je n'irais pas à pied.
++ | f16.3 | Il pleut, donc on ne sort pas. (s'il ne…) | S'il ne pleuvait pas, nous sortirions.
++ | f16.3 | Nous ne savons pas nager, donc nous restons sur la plage. (si / aller dans l'eau) | Si on savait nager, on irait dans l'eau.
++ | f16.5 | il dépenser comme si il être riche | Il dépensait comme s'il était riche.
++ | f16.5 | elle chanter comme si elle être seule | Elle chantait comme si elle était seule.
++ | f16.5 | nous venir si nous avoir une voiture | Si nous avions une voiture, nous viendrions.
++ | fx.cp.3 | Tu as mal au ventre ? (je / devoir / manger moins) | Oui, je n'aurais pas dû manger autant. | J'aurais dû moins manger. | Oui, j'aurais dû moins manger.
++ | fx.cp.3 | Je t'ai attendu une heure sous la pluie ! (tu / pouvoir / m'appeler) | Mais tu aurais pu m'appeler !
++ | fx.cp.3 | Elle est fatiguée ce matin. (elle / devoir / se coucher plus tôt) | Elle aurait dû se coucher plus tôt hier soir.
++ | fx.cp.3 | Il n'y a plus de billets ! (nous / devoir / réserver) | On aurait dû les réserver. | Nous aurions dû réserver à l'avance. | On aurait dû réserver des billets. | On aurait dû réserver à l'avance.
++ | fx.cp.3 | Et sans GPS ? (nous / se perdre) | On se serait sûrement perdus. | On se serait complètement perdus.
++ | fx.cp.3 | Tu serais venu avec plus de temps ? (oui, si / avoir le temps) | Oui, si j'avais eu plus de temps.
++ | fx.cp.3 | Qu'est-ce que tu aurais fait à ma place ? (dire la vérité) | Moi, j'aurais dit la vérité. | J'aurais dit la vérité, moi.
++ | fx.cp.3 | Pourquoi vous n'êtes pas venus à la fête ? (nous / aimer venir, mais Paul était malade) | On aurait adoré venir, mais Paul était malade.
++ | f16.10 | Me habría gustado verte. | J'aurais été content de te voir. | J'aurais été contente de te voir.
++ | f16.10 | Debiste habérmelo dicho. (tú) | Tu aurais dû m'en parler.
++ | f16.10 | Yo no habría dicho eso. | Je n'aurais jamais dit ça. | Moi, je ne l'aurais pas dit. | Je n'aurais pas dit ça, moi.
++ | f16.10 | Habrías podido ayudarme. | Tu aurais pu me donner un coup de main.
++ | f16.10 | Ella se habría quedado más tiempo. | Elle, elle serait restée plus longtemps.
++ | f16.9 | Il n'a pas couru, donc il a raté le bus. | S'il avait couru, il aurait eu le bus. | S'il avait couru, il aurait attrapé le bus.
++ | f16.9 | Nous n'avons pas réservé, donc nous n'avons pas eu de table. | Si on avait réservé, on aurait eu une table.
++ | f16.9 | Ils ne sont pas partis tôt, donc ils ont eu des embouteillages. | S'ils étaient partis tôt, ils auraient évité les embouteillages. | S'ils étaient partis plus tôt, ils n'auraient pas eu d'embouteillages.
++ | fx.ge.4 | Comment tu as appris le français ? (écouter des chansons) | En écoutant des chansons françaises. | J'ai appris le français en écoutant beaucoup de chansons.
++ | fx.ge.4 | Comment elle s'est cassé la jambe ? (faire du ski) | En skiant. | Elle s'est cassé la jambe en skiant. | C'est en faisant du ski.
++ | fx.ge.4 | Comment on peut faire des économies ? (prendre le vélo) | En prenant son vélo. | On fait des économies en prenant le vélo.
++ | fx.ge.4 | Tu fais quoi quand tu cuisines ? (chanter) | Moi, je cuisine en chantant. | Je chante tout en cuisinant.
++ | fx.ge.4 | Tu peux venir m'aider ? (non / être en train de travailler) | Non, désolé, je suis en train de travailler. | Non, je ne peux pas, je suis en train de travailler. | Désolé, je suis en train de travailler.
++ | fx.ge.4 | Comment il a eu son accident ? (changer de file — cambiar de carril) | C'est en changeant de file.
++ | f9.50 | Aprendí francés viendo películas. | Moi, j'ai appris le français en regardant des films. | C'est en regardant des films que j'ai appris le français.
++ | f9.50 | Al llegar a casa, encendí la luz. | En entrant chez moi, j'ai allumé la lumière.
++ | f9.50 | Estoy comiendo. | Je suis en train de déjeuner. | Je suis en train de dîner.
++ | f9.50 | Se fue llorando. (ella) | Elle s'en est allée en pleurant. | Elle est repartie en pleurant.
++ | f9.50 | Se gana dinero trabajando. | C'est en travaillant qu'on gagne de l'argent.
++ | f9.50 | ¿Qué estás haciendo? | Tu fais quoi, là ? | Qu'es-tu en train de faire ? | Qu'est-ce que tu fais là ?
++ | f9.50 | Sabiendo la verdad, no puedo callarme. | Je ne peux pas me taire en sachant la vérité. | Connaissant la vérité, je ne peux pas me taire.
++ | f9.49 | Je cuisine et je chante. | Je chante en cuisinant. | Je cuisine tout en chantant.
++ | f9.49 | Nous parlons et nous mangeons. | Nous mangeons en parlant.
++ | f9.49 | Quand elle est entrée, elle a souri. | Elle a souri en entrant.
++ | f9.49 | Quand tu pars, éteins la lumière. | Éteins la lumière en partant.
++ | fx.ge.3 | Nous sommes en cherchant un appartement. | On cherche un appartement. | On est en train de chercher un appartement.
++ | f18.3 | Esta iglesia fue construida en 1850. | L'église a été construite en 1850. | En 1850, cette église a été construite.
++ | f18.3 | Me robaron el celular. | On m'a piqué mon téléphone. | On m'a volé mon mobile. | Je me suis fait piquer mon portable. | On m'a pris mon téléphone.
++ | f18.3 | El museo será abierto en mayo. | Le musée va être ouvert en mai. | En mai, le musée sera ouvert. | Le musée sera inauguré en mai.
++ | f18.3 | Las cartas están escritas a mano. | Ces lettres sont écrites à la main.
++ | f18.3 | Fuimos invitados por los vecinos. | On a été invités par nos voisins. | Nous avons été invités par nos voisins.
++ | f18.2 | Tout le monde aime cette chanteuse. | Cette chanteuse est aimée de tous. | Cette chanteuse est aimée par tous.
++ | fx.pv.2 | Le musée a été fermé demain pour travaux. | Le musée est fermé demain pour travaux. | Demain, le musée sera fermé pour travaux. | Le musée va être fermé demain pour travaux.
++ | fx.pv.3 | demain , le nouveau pont ouvrir au public | Demain, le nouveau pont va être ouvert au public.
++ | fx.pv.3 | tous les jours , ces rues nettoyer par la ville | Ces rues sont nettoyées tous les jours par la ville. | Ces rues sont nettoyées par la ville tous les jours.
++ | fx.pv.3 | hier , deux voitures voler dans le quartier | Deux voitures ont été volées hier dans le quartier.
++ | f18.7 | Quelle langue on parle au Brésil ? (portugais) | On y parle le portugais. | Au Brésil, on parle le portugais.
++ | f18.7 | Pourquoi tu appelles la police ? (on / voler ma voiture) | Parce que je me suis fait voler ma voiture. | On vient de me voler ma voiture.
++ | f18.7 | Ce fromage, ça se mange comment ? (avec du pain) | Avec du pain. | On mange ça avec du pain. | On mange ce fromage avec du pain.
++ | f18.7 | Tu as changé de coiffure ? (oui / se faire couper les cheveux) | Oui, je viens de me faire couper les cheveux. | Oui, je me les suis fait couper.
++ | f18.7 | Ça s'écrit comment, « appeler » ? (avec deux p) | « Appeler », ça s'écrit avec deux p. | Appeler s'écrit avec deux p. | Ça s'écrit avec deux p et un l.
++ | f18.7 | Qu'est-ce qu'on fait en France pour le 14 juillet ? (danser et regarder le feu d'artifice) | On regarde le feu d'artifice et on danse. | On danse et on regarde les feux d'artifice.
++ | f18.7 | Il a eu un problème dans le métro ? (oui / se faire voler son portefeuille) | Oui, on lui a volé son portefeuille. | Oui, il s'est fait piquer son portefeuille.
++ | f18.7 | Comment tu sais que le magasin ferme ? (on / me le dire) | On me l'a dit hier.
++ | f18.8 | Aquí se come bien. | On mange très bien ici.
++ | f18.8 | Me robaron la cartera. | On m'a piqué mon portefeuille. | On m'a volé mon porte-monnaie. | On m'a pris mon portefeuille.
++ | f18.8 | Se cortó el pelo. (ella, en el salón) | Elle est allée se faire couper les cheveux. | Elle s'est fait couper les cheveux au salon de coiffure.
++ | f18.8 | ¿Cómo se dice «ventana» en francés? | Ça se dit comment, « ventana », en français ? | Comment dites-vous « ventana » en français ?
++ | f18.8 | Dicen que es muy difícil. | Les gens disent que c'est très difficile.
++ | f18.8 | Los libros usados se venden bien. | Les livres d'occasion, ça se vend bien. | On vend bien les livres d'occasion. | Les livres de seconde main se vendent bien.
++ | f18.8 | Lo multaron. (a él) | On lui a donné une amende. | Il s'est fait verbaliser.
++ | fx.onn.2 | Ne se fait pas ! | Cela ne se fait pas !
++ | fx.onn.2 | M'ont volé mon téléphone. | On m'a volé mon portable. | Quelqu'un m'a volé mon téléphone.
++ | fx.onn.2 | Ici se parle espagnol. | On parle l'espagnol ici.
++ | fx.onn.2 | Disent qu'il va neiger. | Les gens disent qu'il va neiger. | Il paraît qu'il va neiger.
++ | f13.10 | Tu répares toi-même ta voiture ? (non / faire réparer au garage) | Non, je la fais réparer par un garagiste. | Non, je la fais toujours réparer au garage. | Non, je la fais réparer dans un garage.
++ | f13.10 | Pourquoi tu pleures ? (ce film / me faire pleurer) | Il me fait pleurer, ce film. | C'est le film qui me fait pleurer. | C'est à cause de ce film, il me fait pleurer.
++ | f13.10 | Où est-ce que tu te fais couper les cheveux ? (chez Marco) | C'est chez Marco que je me fais couper les cheveux. | Je me fais toujours couper les cheveux chez Marco.
++ | f13.10 | Tes parents te laissaient sortir le soir ? (non, jamais) | Non, ils ne m'ont jamais laissé sortir.
++ | f13.10 | Elle a cousu sa robe elle-même ? (non / se la faire faire) | Non, elle s'est fait faire sa robe. | Non, elle a fait faire sa robe. | Non, elle se l'est fait faire par une couturière.
++ | f13.10 | Vous peignez la cuisine vous-mêmes ? (non, nous / faire venir un peintre) | Non, nous avons fait venir un peintre. | Non, nous ferons venir un peintre. | Non, on a fait venir un peintre.
++ | f13.10 | Je peux dire quelque chose ? (non / me laisser finir) | Non, attends, laisse-moi finir ! | Non, laisse-moi terminer !
++ | f13.10 | Qu'est-ce qui te fait rire ? (les vidéos de chats) | Ce sont les vidéos de chats. | C'est les vidéos de chats. | Les vidéos de chats, ça me fait rire.
++ | f13.11 | Me haces reír. | Tu me fais rigoler. | Toi, tu me fais rire.
++ | f13.11 | Tengo que mandar arreglar mi bicicleta. | Faut que je fasse réparer mon vélo.
++ | f13.11 | Me corté el pelo ayer. (en el salón) | Je suis allé me faire couper les cheveux hier. | Je suis allée me faire couper les cheveux hier. | Je me suis fait couper les cheveux au salon hier.
++ | f13.11 | ¿El coche? Lo mandé lavar. | Ma voiture ? Je l'ai fait laver.
++ | f13.11 | La lluvia hace crecer las plantas. | La pluie, ça fait pousser les plantes.
++ | f13.11 | Se hizo construir una casa en la playa. (él) | Il s'est fait construire une maison en bord de mer. | Il s'est fait bâtir une maison au bord de la mer.
++ | fx.fai.2 | On va faire goûter la soupe à Léo. | On va lui faire goûter la soupe. | On va la lui faire goûter.
++ | f13.9 | Je vais laver la voiture. | Je vais faire laver ma voiture.
++ | f9.54 | Pourquoi tu n'es pas venu hier ? (devoir travailler — tuve que) | Je n'ai pas pu, j'ai dû travailler. | Désolé, j'ai dû travailler. | J'ai dû travailler hier.
++ | f9.54 | Il est où, Karim ? (devoir oublier le rendez-vous — debe de haber) | Je ne sais pas, il a dû oublier. | Il a dû oublier qu'on avait rendez-vous.
++ | f9.54 | Tu as mal au dos ? (oui / ne pas devoir porter ce carton — no debí haber) | Oui, je n'aurais jamais dû porter ce carton.
++ | f9.54 | Qu'est-ce que tu voulais faire quand tu étais petit ? (devenir cuisinier) | Petit, je voulais devenir cuisinier. | Je voulais devenir cuisinière. | Quand j'étais petite, je voulais devenir cuisinière.
++ | f9.54 | Comment vous êtes rentrés après la fête ? (il / falloir / marcher — hubo que) | Il nous a fallu marcher. | Il a fallu rentrer à pied. | Il a fallu qu'on marche.
++ | f9.54 | Qu'est-ce qu'il fallait apporter à la mairie ? (un justificatif de domicile) | Un justificatif de domicile.
++ | f9.54 | Vous n'êtes pas entrés dans le château, toi et Léa ? (non / ne pas pouvoir, c'était fermé) | Non, on n'a pas pu entrer parce que c'était fermé. | Non, nous n'avons pas pu parce que c'était fermé. | Non, on n'a pas pu, il était fermé.
++ | f9.54 | À quelle heure tu devais arriver ? (à midi, mais / le train / avoir du retard) | À midi, mais le train a eu du retard. | Je devais arriver à midi, mais mon train a eu du retard. | À midi, mais le train avait du retard.
++ | f9.55 | Tuve que esperar una hora. | Il m'a fallu attendre une heure.
++ | f9.55 | Debiste haberme llamado. (tú) | Tu aurais dû me passer un coup de fil.
++ | f9.55 | No pudieron entrar. (ellos) | Ils n'ont pas pu rentrer. | Eux, ils n'ont pas pu entrer.
++ | f9.55 | Hubo que llamar a un médico. | On a dû appeler un médecin. | Nous avons dû appeler un médecin. | Il a fallu appeler le médecin. | Il a fallu qu'on appelle un médecin.
++ | f9.55 | Tenía que ir al banco, pero se me olvidó. (yo) | Je devais passer à la banque, mais j'ai oublié. | Je devais aller à la banque, mais j'ai complètement oublié. | Je devais aller à la banque, mais ça m'est sorti de la tête.
++ | f9.55 | Se debe de haber equivocado. (él) | Il a dû faire une erreur.
++ | f9.55 | Había que levantarse a las cinco. | On devait se lever à cinq heures. | Il fallait qu'on se lève à cinq heures. | Il fallait se réveiller à cinq heures. | Fallait se lever à cinq heures.
++ | f9.55 | Habrías podido ganar. | Toi, tu aurais pu gagner.
++ | f9.53 | Il faut changer de train. | Il a fallu qu'on change de train.
++ | fx.mpf.2 | Je n'ai pas pris de parapluie. | J'aurais dû prendre mon parapluie. | J'aurais dû en prendre un.
++ | fx.mpf.2 | On n'a pas pris de photo. | On aurait dû prendre des photos. | Nous aurions dû prendre une photo. | On aurait dû en prendre une.
++ | fx.mpf.2 | Tu ne m'as pas dit la vérité. | Tu aurais dû me la dire.
++ | f11.22 | Pourquoi le concert est annulé ? (à cause de / la pluie) | On l'a annulé à cause de la pluie. | Ils l'ont annulé à cause de la pluie.
++ | f11.22 | Que pensez-vous du télétravail ? (à mon avis / être une bonne solution) | À mon avis, c'est une très bonne solution. | C'est, à mon avis, une bonne solution. | À mon avis, ça peut être une bonne solution.
++ | f11.22 | Comment tu as trouvé cet appartement ? (grâce à / une amie) | C'est grâce à une amie. | C'est grâce à une amie que je l'ai trouvé. | On l'a trouvé grâce à une amie.
++ | f11.22 | Tu aimes la ville ? (oui / par contre / ne pas aimer le bruit) | Oui, beaucoup. Par contre, je n'aime pas le bruit. | Oui, mais par contre je n'aime pas le bruit. | Oui, j'adore. Par contre, je n'aime pas le bruit.
++ | f11.22 | Il a réussi son examen ? (non / pourtant / beaucoup travailler) | Non, il a échoué. Pourtant, il avait beaucoup travaillé. | Non, il l'a raté. Pourtant, il a beaucoup travaillé.
++ | f11.22 | Pourquoi vous êtes rentrés à pied, toi et Ana ? (comme / il / ne plus y avoir de bus) | Comme il n'y avait plus de bus, on a marché.
++ | f11.22 | Tu as raté ton train ? Et alors ? (donc / prendre un taxi, passé composé) | J'ai donc pris un taxi. | Oui, j'ai raté mon train, donc j'ai pris un taxi. | Oui, je l'ai raté, donc j'ai pris un taxi.
++ | f11.22 | Qu'est-ce que tu fais le matin ? (d'abord / me doucher ; ensuite / prendre un café) | Je me douche d'abord et ensuite je prends un café. | D'abord je prends une douche, ensuite je prends un café. | D'abord je me douche, ensuite je bois un café.
++ | f11.22 | Pourquoi vous ne prenez pas cette chambre ? (trop chère / de plus / pas de fenêtre) | Elle est trop chère et, en plus, elle n'a pas de fenêtre. | Parce qu'elle est trop chère et, de plus, il n'y a pas de fenêtre. | Elle coûte trop cher. De plus, elle n'a pas de fenêtre.
++ | f11.24 | Como estoy enfermo, me quedo en casa. | Vu que je suis malade, je reste à la maison.
++ | f11.24 | En mi opinión, es demasiado caro. | À mon avis, ça coûte trop cher. | Selon moi, ça coûte trop cher. | À mon sens, c'est trop cher.
++ | f11.24 | Estudió mucho. Sin embargo, reprobó. (él) | Il a beaucoup révisé. Pourtant, il a raté son examen. | Il a beaucoup étudié mais il a pourtant échoué. | Il a beaucoup étudié. Néanmoins, il a échoué.
++ | f11.24 | Llueve, por lo tanto tomo el camión. | Il pleut, je prends donc le bus. | Il pleut. Je prends donc le bus.
++ | f11.24 | Gracias a ti, entendí todo. | C'est grâce à toi que j'ai tout compris.
++ | f11.24 | Es un buen hotel. Además, está cerca de la playa. | C'est un bon hôtel et, en plus, il est à côté de la plage. | C'est un bon hôtel. En plus, il est proche de la plage. | C'est un bon hôtel. De plus, il se trouve près de la plage. | C'est un bon hôtel. Par ailleurs, il est près de la plage.
++ | f11.24 | A mí me gusta leer; en cambio, mi hermano prefiere el futbol. | Moi, j'aime bien lire, alors que mon frère préfère le foot. | J'aime lire, tandis que mon frère préfère le foot. | Moi, j'aime lire, mais mon frère, lui, préfère le foot. | J'aime la lecture. Par contre, mon frère préfère le foot.
++ | f11.24 | Primero comemos, luego vemos una película. | On mange d'abord et ensuite on regarde un film. | D'abord on mange et après on regarde un film. | On va d'abord manger, puis on va regarder un film.
++ | f11.24 | No dormí por culpa de los vecinos. | À cause des voisins, je n'ai pas dormi. | Je n'ai pas pu dormir à cause des voisins.
++ | f11.20 | Paul est grand. Son frère est petit. (alors que) | Alors que Paul est grand, son frère est petit.
++ | f11.20 | Tu es là. Aide-moi. (puisque) | Aide-moi, puisque tu es là.
++ | f11.20 | C'est loin. C'est dangereux. (de plus) | C'est loin et, de plus, c'est dangereux.
++ | f11.21 | Je trouve que ce projet est trop cher. (à mon avis) | Ce projet est trop cher, à mon avis. | Ce projet est, à mon avis, trop cher.
++ | f11.21 | J'ai réussi parce que tu m'as donné des conseils. (grâce à tes conseils) | Grâce à tes conseils, j'ai réussi. | C'est grâce à tes conseils que j'ai réussi.
++ | fx.cnx.3 | Grâce de toi, j'ai trouvé un travail. | J'ai trouvé un travail grâce à toi. | Grâce à toi, j'ai trouvé du travail.
++ | fx.cnx.3 | En mon avis, c'est une erreur. | C'est une erreur, à mon avis. | D'après moi, c'est une erreur.
++ | f11.23 | comme il faire froid , nous rester à la maison | Comme il fait froid, nous resterons à la maison. | Comme il faisait froid, nous sommes restés à la maison.
++ | f11.23 | d'abord , on manger , puis on jouer aux cartes | On mange d'abord, puis on joue aux cartes. | D'abord, on a mangé, puis on a joué aux cartes. | D'abord, on mangera, puis on jouera aux cartes.
++ | f11.23 | je ne pas avoir d'argent , donc je rester chez moi | Je n'ai pas d'argent, je reste donc chez moi. | Je n'avais pas d'argent, donc je suis resté chez moi.
++ | f11.23 | tout aller mieux grâce à les voisins | Grâce aux voisins, tout va mieux. | Tout ira mieux grâce aux voisins. | Tout allait mieux grâce aux voisins.
++ | f17.10 | Tu viens ce soir ? (non / pouvoir) | Nan, je peux pas. | Non, désolé, je peux pas. | Ben non, je peux pas. | Non, je peux pas ce soir.
++ | f17.10 | Vous restez dîner ? (non / avoir le temps, on) | Non, désolé, on a pas le temps. | Non, on peut pas, on a pas le temps.
++ | f17.10 | Il reste du fromage ? (non / y a plus) | Non, y'en a plus. | Ben non, y en a plus.
++ | f17.10 | Tu connais ce groupe ? (non / connaître) | Non, je les connais pas. | Non, je connais pas du tout.
++ | f17.10 | C'est cher ? (non / être) | Non, c'est pas très cher. | Nan, c'est pas cher.
++ | f17.10 | Tu fumes encore ? (non / plus) | Non, je fume plus du tout.
++ | f17.10 | Tu as entendu quelque chose ? (non / rien) | Non, j'ai rien entendu du tout. | Nan, j'ai rien entendu.
++ | f17.10 | Vous partez en vacances, toi et Zoé ? (non / jamais, on) | Non, nous, on part jamais.
++ | f17.11 | (a un amigo) No entiendo. | J'y comprends rien. | Je pige pas. | Je comprends pas, là.
++ | f17.11 | (a tu jefe) No entiendo. | Pardon, je ne comprends pas. | Je suis désolé, je ne comprends pas. | Je ne comprends pas bien.
++ | f17.11 | (a un amigo) ¿Tienes hambre? | T'as la dalle ? | T'as faim, toi ?
++ | f17.11 | (a tu jefe) ¿Tiene usted cinco minutos? | Bonjour, vous avez cinq minutes ? | Avez-vous cinq minutes, s'il vous plaît ? | Vous avez cinq minutes à m'accorder ?
++ | f17.11 | (a un amigo) Nos vamos, ¿eh? | Bon, on y va, hein. | On y va, OK ?
++ | f17.11 | (a tu jefe) No puedo venir mañana. | Désolé, je ne peux pas venir demain. | Je suis désolé, mais je ne peux pas venir demain. | Je ne peux pas être là demain.
++ | f17.11 | (a un amigo) No hay problema. | Y a aucun problème. | Aucun problème. | C'est pas un problème. | T'inquiète.
++ | f17.11 | (a un amigo) Pues, no sé. | Bah, j'en sais rien. | Ben, je sais pas, moi. | Ben j'en sais rien.
++ | f17.11 | (a tu jefe) No he terminado. | Je n'ai pas tout à fait fini. | Je n'ai pas encore tout à fait terminé. | Je ne l'ai pas encore fini.
++ | f17.9 | Je ne sais pas. | Je sais pas, moi.
++ | f17.9 | Il n'y a pas de pain. | Y'a pas de pain.
++ | f17.9 | Il faut partir. | Faut qu'on parte.
++ | f17.9 | Tu as fini ? | T'as terminé ?
++ | fx.rlf.3 | Qui a mangé le gâteau ? (moi) | C'est moi qui l'ai mangé, le gâteau. | Moi !
++ | fx.rlf.3 | Tu cherches Paul ? (non / Léa) | Non, ce n'est pas Paul, c'est Léa que je cherche. | Non, moi, je cherche Léa.
++ | fx.rlf.3 | Vous êtes tous végétariens, chez vous ? (mon mari oui, moi non) | Mon mari est végétarien, moi non. | Mon mari, lui, est végétarien, mais pas moi. | Lui, il est végétarien, mais pas moi. | Mon mari l'est, mais pas moi.
++ | fx.rlf.3 | Tu habites avec tes parents ? (oui) | Oui, je vis avec eux. | Oui, avec eux. | Oui, j'habite chez eux. | Oui, j'habite encore avec eux.
++ | fx.rlf.3 | Qui fait la cuisine chez toi ? (nous, les enfants) | C'est nous qui cuisinons. | Nous, les enfants, on fait la cuisine. | Chez moi, c'est nous, les enfants, qui faisons la cuisine.
++ | fx.rlf.3 | Où est-ce que vous vous êtes connus ? (à Oaxaca) | C'est à Oaxaca qu'on s'est rencontrés. | C'est à Oaxaca que nous nous sommes rencontrés. | Nous, on s'est connus à Oaxaca.
++ | fx.rlf.3 | Ton frère aime le sport. Et toi ? (détester ça) | Ah non, moi, je déteste ça ! | Pas moi, je déteste ça. | Moi, au contraire, je déteste ça.
++ | fx.rlf.3 | Ce cadeau est pour Emma ? (oui) | Oui, pour elle. | Oui, c'est un cadeau pour elle. | Oui, c'est pour elle que je l'ai acheté.
++ | f3.23 | ¡Yo pago! | C'est moi qui vais payer !
++ | f3.23 | Yo no tomo café, pero él sí. | Moi, je ne bois pas de café, lui si. | Moi, je ne bois pas de café, mais lui, il en prend. | Lui, il boit du café, mais pas moi.
++ | f3.23 | Ven con nosotros. (tú) | Allez, viens avec nous ! | Toi, viens avec nous.
++ | f3.23 | Eres tú quien tiene los boletos. | Les billets, c'est toi qui les as. | C'est toi qui as les places.
++ | f3.23 | Es contigo con quien quiero hablar. | C'est à toi que je voudrais parler. | C'est avec toi que j'aimerais parler. | C'est avec toi que je veux discuter.
++ | f3.23 | No puedo vivir sin ellos. | Sans eux, je ne peux pas vivre. | Moi, je ne peux pas vivre sans eux. | Je n'arrive pas à vivre sans eux. | Je ne peux vivre sans eux.
++ | f3.23 | ¿Y tú qué piensas? (con énfasis en *tú*) | Et toi, tu en dis quoi ? | Et toi, que penses-tu de ça ?
++ | f3.21 | Nous nous sommes rencontrés à Marseille. | C'est à Marseille qu'on s'est rencontrés.
++ | fx.rlf.2 | Je reste, mais il part, il. | Je reste, mais lui part. | Moi, je reste, mais lui part.
++ | f3.22 | je eux sans pars ne pas | Sans eux, je ne pars pas.
++ | f5.16 | Tu parles allemand et russe ? (ni … ni) | Non, ni allemand ni russe. | Non, ni l'un ni l'autre.
++ | f5.16 | Vous partez quelque part cet été, toi et ta femme ? (nulle part) | Non, nulle part. | Non, cet été, on ne part nulle part.
++ | f5.16 | Il reste du gâteau ? (plus rien) | Non, plus rien. | Non, il ne reste plus rien du gâteau.
++ | f5.16 | Tu veux du sucre ou du lait dans ton café ? (ni … ni) | Ni sucre ni lait, merci. | Non merci, ni sucre ni lait. | Je ne prends ni sucre ni lait. | Je ne veux ni l'un ni l'autre.
++ | f5.16 | Tu connais encore des gens dans ton village ? (plus personne) | Non, plus personne. | Dans mon village, je ne connais plus personne.
++ | f5.16 | Est-ce qu'un magasin est ouvert le 1er janvier ? (aucun) | Non, il n'y a aucun magasin ouvert. | Non, aucun magasin n'est ouvert ce jour-là. | Non, le 1er janvier, aucun magasin n'est ouvert.
++ | f5.16 | Tu as trouvé mes lunettes ? (nulle part) | Non, nulle part. | Non, je ne les vois nulle part. | Non, elles ne sont nulle part.
++ | f5.17 | No como ni carne ni pescado. | Moi, je ne mange ni viande ni poisson. | Je ne mange pas de viande ni de poisson.
++ | f5.17 | No tengo ningún problema. | Je n'ai aucun problème, moi.
++ | f5.17 | No vamos a ningún lado. | Nous, on ne va nulle part.
++ | f5.17 | Nunca más lo volveré a ver. (a él) | Je ne vais plus jamais le voir. | Plus jamais je ne le verrai. | Jamais plus je ne le reverrai.
++ | f5.17 | Se fue sin despedirse de nadie. (ella) | Elle s'en est allée sans dire au revoir à personne. | Elle est partie sans dire adieu à personne. | Elle est partie sans prendre congé de personne.
++ | f5.17 | Ninguno de mis amigos habla francés. | Aucun de mes amis ne parle le français.
++ | f5.17 | Ni Ana ni Luis quieren venir. | Ni Luis ni Ana ne veulent venir.
++ | f5.17 | No encuentro mi celular en ningún lado. | Je ne retrouve mon téléphone nulle part. | Je n'arrive à trouver mon téléphone nulle part. | Mon téléphone, je ne le trouve nulle part.
++ | f5.17 | Ya no hay nada que hacer. | Il ne reste plus rien à faire.
++ | f5.15 | Je connais encore quelqu'un ici. (plus personne) | Ici, je ne connais plus personne.
++ | f5.15 | J'aime le froid et la neige. (ni … ni) | Je n'aime ni la neige ni le froid.
++ | f5.15 | Je mange du fromage et du beurre. (ni … ni) | Je ne mange ni beurre ni fromage.
++ | f2.36 | Qu'est-ce que tu veux boire ? (quelque chose / frais) | Je prendrais bien quelque chose de frais. | Je boirais bien quelque chose de frais. | Quelque chose de bien frais. | Je vais prendre quelque chose de frais. | J'ai envie de quelque chose de frais. | Quelque chose de frais, s'il te plaît.
++ | f2.36 | Où est-ce qu'on peut se garer ? (n'importe où) | Nous pouvons nous garer n'importe où. | Gare-toi n'importe où. | Garez-vous n'importe où. | N'importe où dans la rue.
++ | f2.36 | Qui a cassé la fenêtre ? (quelqu'un / autre) | Ce n'est pas moi, c'est quelqu'un d'autre. | C'était quelqu'un d'autre. | Pas moi, quelqu'un d'autre.
++ | f2.36 | Tu as acheté quelque chose au marché ? (non / rien / intéressant) | Non, il n'y avait rien d'intéressant au marché.
++ | f2.36 | Quand est-ce que je peux t'appeler ? (n'importe quand) | Tu peux appeler n'importe quand. | Quand tu veux, n'importe quand.
++ | f2.36 | Il est comment, ton nouveau chef ? (quelqu'un / calme) | C'est quelqu'un de très calme. | Mon chef, c'est quelqu'un de calme. | C'est quelqu'un d'assez calme.
++ | f2.36 | Il n'y a que cette chambre ? (non / d'autres chambres) | Non, il y a aussi d'autres chambres. | Non, il y a d'autres chambres libres. | Non, on en a d'autres. | Non, il reste d'autres chambres.
++ | f2.36 | Où est ton parapluie ? (quelque part / dans la voiture) | Il doit être quelque part dans la voiture. | Il est dans la voiture, quelque part. | Dans la voiture, quelque part. | Je l'ai laissé quelque part dans la voiture.
++ | f2.37 | Quiero comer algo bueno. | Je veux manger quelque chose de très bon. | Je veux manger quelque chose de délicieux. | J'ai envie de manger un truc bon.
++ | f2.37 | Alguien tocó a la puerta. | On a frappé à la porte. | Quelqu'un a tapé à la porte. | Il y a quelqu'un qui a frappé à la porte.
++ | f2.37 | Cualquiera puede hacerlo. | Ça, n'importe qui peut le faire. | N'importe qui est capable de le faire. | N'importe qui peut y arriver.
++ | f2.37 | ¿Quieres otro café? (tú) | Un autre café ? | Tu veux un autre café, toi ? | Tu reprends un café ? | Encore un café ?
++ | f2.37 | No hay nada nuevo. | Y a rien de nouveau. | Y a rien de neuf.
++ | f2.37 | Podemos comer donde sea. | On peut déjeuner n'importe où. | Nous, on peut manger n'importe où.
++ | f2.37 | Hablemos de otra cosa. | Et si on parlait d'autre chose ? | Parlons plutôt d'autre chose. | Allez, parlons d'autre chose. | Parlons de quelque chose d'autre.
++ | f2.37 | La conozco de algún lado. (a ella) | Je l'ai vue quelque part. | Elle, je la connais de quelque part.
++ | f2.37 | ¡Dices puras tonterías! (tú) | Toi, tu dis n'importe quoi ! | T'es en train de dire n'importe quoi ! | Tu ne dis que des bêtises !
++ | f2.35 | On a mangé une bonne soupe. (quelque chose) | On a mangé quelque chose de délicieux. | Nous avons mangé quelque chose de bon.
++ | f2.35 | Une dame a téléphoné. (quelqu'un) | Quelqu'un a appelé.
++ | f2.35 | Il y a une belle maison à vendre. (rien) | Il n'y a rien de joli à vendre.

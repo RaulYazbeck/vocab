@@ -82,13 +82,13 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
-        { t: "swap", from: "^en$", to: "^(au|aux)$", rule: "plc.au", msg: "Es un país masculino o plural: **{right}**, no *en*." },
+        { t: "swap", from: "^en$", to: "^(au|aux)$", rule: "plc.au", msg: "Con un país masculino o plural, y con un lugar (*el cine*), va **{right}**, no *en*." },
         { t: "swap", from: "^(au|aux)$", to: "^en$", rule: "plc.en", msg: "Es un país femenino o que empieza con vocal: **en**." },
-        { t: "swap", from: "^(en|au)$", to: "^a$", rule: "plc.city", msg: "Con una ciudad va **à**." },
+        { t: "swap", from: "^(en|au)$", to: "^a$", rule: "plc.city", msg: "Con una ciudad, y con un lugar como *l'école*, va **à**." },
         { t: "swap", from: "^(a|au|aux)$", to: "^chez$", rule: "plc.chez", msg: "Con una persona va **chez**." },
         { t: "swap", from: "^chez$", to: "^(a|au|aux)$", rule: "plc.contr", msg: "**chez** es para personas; con un lugar va **à / au**." },
         { t: "swap", from: "^(a|le|les)$", to: "^(au|aux)$", rule: "plc.contr", msg: "**à + le** se contrae en **au**, **à + les** en **aux**." },
-        { t: "swap", from: "^(de|le|les)$", to: "^(du|des)$", rule: "plc.du", msg: "**de + le** se contrae en **du**, **de + les** en **des**." },
+        { t: "swap", from: "^(de|le|les)$", to: "^(du|des)$", no: "^(mon|ma|mes|ton|ta|tes|son|sa|ses|ce|cette)$", rule: "plc.du", msg: "**de + le** se contrae en **du**, **de + les** en **des**." },
       ],
       drills: [
         // ── 7.1: à, en, au or aux ──
@@ -167,26 +167,26 @@ cxPack({
         ] },
         // ── 7.3: production — answer ──
         { id: "f7.3", ex: "7.3", t: "answer", end: true, title: "Contesta: ¿dónde?", how: "Oración completa, con el lugar entre paréntesis.", items: [
-          { q: "Où est-ce que tu habites ? (Lyon)", a: ["J'habite à Lyon."], r: ["plc.city"] },
-          { q: "Où sont tes parents ? (le Mexique)", a: ["Ils sont au Mexique.", "Mes parents sont au Mexique."], r: ["plc.au"] },
-          { q: "Où est-ce que tu vas en juillet ? (l'Espagne)", a: ["Je vais en Espagne.", "En juillet, je vais en Espagne.", "Je vais en Espagne en juillet."], r: ["plc.en"] },
+          { q: "Où est-ce que tu habites ? (Lyon)", a: ["J'habite à Lyon."], also: ["Je vis à Lyon."], r: ["plc.city"] },
+          { q: "Où sont tes parents ? (le Mexique)", a: ["Ils sont au Mexique.", "Mes parents sont au Mexique."], also: ["Ils habitent au Mexique."], r: ["plc.au"] },
+          { q: "Où est-ce que tu vas en juillet ? (l'Espagne)", a: ["Je vais en Espagne.", "En juillet, je vais en Espagne.", "Je vais en Espagne en juillet."], also: ["Je pars en Espagne.", "En juillet, je pars en Espagne."], r: ["plc.en"] },
           { q: "Où travaille Ana ? (les États-Unis)", a: ["Elle travaille aux États-Unis.", "Ana travaille aux États-Unis."], r: ["plc.au"] },
-          { q: "Dans quel pays est Paris ? (la France)", a: ["Paris est en France.", "C'est en France."], r: ["plc.en"] },
+          { q: "Dans quel pays est Paris ? (la France)", a: ["Paris est en France.", "C'est en France."], also: ["Paris se trouve en France."], r: ["plc.en"] },
           { q: "Où est ton frère ? (le Canada)", a: ["Il est au Canada.", "Mon frère est au Canada."], r: ["plc.au"] },
-          { q: "Où habite Hugo ? (Bruxelles)", a: ["Il habite à Bruxelles.", "Hugo habite à Bruxelles."], r: ["plc.city"] },
-          { q: "Où est-ce que vous allez ? (l'Italie, nous)", a: ["Nous allons en Italie.", "On va en Italie."], r: ["plc.en"] },
+          { q: "Où habite Hugo ? (Bruxelles)", a: ["Il habite à Bruxelles.", "Hugo habite à Bruxelles."], also: ["Il vit à Bruxelles."], r: ["plc.city"] },
+          { q: "Où est-ce que vous allez ? (l'Italie, nous)", a: ["Nous allons en Italie.", "On va en Italie."], also: ["On part en Italie.", "Nous partons en Italie."], r: ["plc.en"] },
         ] },
         // ── 7.6: production — from Spanish ──
         { id: "f7.6", ex: "7.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. *En* y *a* no siempre son la misma palabra.", items: [
           { q: "Vivo en México. (el país)", a: ["J'habite au Mexique.", "Je vis au Mexique."], r: ["plc.au"] },
           { q: "Voy al cine.", a: ["Je vais au cinéma."], r: ["plc.contr"] },
           { q: "Ella trabaja en París.", a: ["Elle travaille à Paris."], r: ["plc.city"] },
-          { q: "Vamos a Francia en julio.", a: ["On va en France en juillet.", "Nous allons en France en juillet."], r: ["plc.en"] },
+          { q: "Vamos a Francia en julio.", a: ["On va en France en juillet.", "Nous allons en France en juillet."], also: ["On part en France en juillet.", "On va en France au mois de juillet."], r: ["plc.en"] },
           { q: "Mañana voy con el doctor.", a: ["Demain, je vais chez le médecin.", "Demain, je vais chez le docteur."], r: ["plc.chez"] },
           { q: "Comemos en casa de Ana.", a: ["On mange chez Ana.", "Nous mangeons chez Ana.", "On déjeune chez Ana.", "Nous déjeunons chez Ana."], r: ["plc.chez"] },
-          { q: "Vengo de la oficina.", a: ["Je viens du bureau."], r: ["plc.du"] },
+          { q: "Vengo de la oficina.", a: ["Je viens du bureau."], also: ["Je reviens du bureau.", "J'arrive du bureau."], r: ["plc.du"] },
           { q: "Los niños están en la escuela.", a: ["Les enfants sont à l'école."], r: ["plc.contr"] },
-          { q: "El hotel está cerca de la estación.", a: ["L'hôtel est près de la gare."], r: ["plc.du"] },
+          { q: "El hotel está cerca de la estación.", a: ["L'hôtel est près de la gare."], also: ["L'hôtel se trouve près de la gare.", "L'hôtel est tout près de la gare."], r: ["plc.du"] },
           { q: "Mi hermana está en Estados Unidos.", a: ["Ma sœur est aux États-Unis."], r: ["plc.au"] },
         ] },
         // ── 7.4: production — countries and cities ──

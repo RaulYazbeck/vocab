@@ -1299,10 +1299,15 @@ function buildPathQueue(lenKey, opts = {}) {
         : Math.min(Math.round(budget / 3), Math.max(Math.round(budget / 5), spare));
       const have = new Set([...reviews.filter(r => r.w).map(r => r.w.deckId + "_" + r.w.idx), ...spots.map(w => w.deckId + "_" + w.idx)]);
       const per = Math.ceil(room / nudges.focus.length), extra = [];
-      nudges.focus.forEach(({ focus: f, param, need: qn }) => {
-        focusWords(f, param).filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, pathDeadlineOn() && qn > 0 ? Math.min(per, qn) : per).forEach(x => {
-          have.add(x.d.id + "_" + x.i); extra.push({ ...focusItem(x, f), nudge: true });
-        });
+      const bring = (f, param, n) => { const l = focusWords(f, param).filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, n); l.forEach(x => {
+        have.add(x.d.id + "_" + x.i); extra.push({ ...focusItem(x, f), nudge: true });
+      }); return l.length; };
+      const got = nudges.focus.map(({ focus: f, param, need: qn }) => bring(f, param, pathDeadlineOn() && qn > 0 ? Math.min(per, qn) : per));
+      // (a quest that asked for less than its share leaves the rest to the
+      // others — else Regular brought 28 cards and Long 30 for the same day)
+      if (pathDeadlineOn()) nudges.focus.forEach(({ focus: f, param, need: qn }, i) => {
+        const n = Math.min(room - extra.length, qn > 0 ? qn - got[i] : 0);
+        if (n > 0) bring(f, param, n);
       });
       if (extra.length) {
         const step = Math.max(1, Math.floor((reviews.length + extra.length) / extra.length));

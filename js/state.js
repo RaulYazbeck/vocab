@@ -71,9 +71,84 @@ const VOICE_PARAMS = {
 function loadState() {
   try {
     const r = localStorage.getItem(APP_CONFIG.storageKey);
-    if (r) return JSON.parse(r);
+    const st = r && JSON.parse(localUnpack(r));
+    if (st && typeof st === "object" && !Array.isArray(st)) return st;
   } catch(e) {}
+  // No copy here, or an unreadable one: what the sync record says this copy
+  // holds is no longer true. Kept, it had the app take the cloud as already
+  // here and send the empty copy over it (24 Dec 2026, sim "damaged"). Without
+  // it this is a new device: the cloud comes down whole first.
+  try { localStorage.removeItem(APP_CONFIG.storageKey + "_sync"); } catch(e) {}
   return { words:{}, exp:0, badges:[], unlocked:{}, loginDates:[], totalCorrect:0, lastLoginDate:"", savedAt:0 };
+}
+// ── THE COPY ON THE PHONE, PACKED (24 Dec 2026) ──
+// A site has about 5 MB on a phone for both apps together, and a character
+// may count as two bytes: a year of one app is 3.5–4 million characters. Past
+// LOCAL_PACK_FROM the copy is stored packed (about an eighth of its size);
+// under it, as always, plain JSON. Only this device's storage: the cloud, S
+// and the backup file never see it. The format: "~Z1:<bytes>:<check>:" and an
+// LZ4 block, 15 bits a character (no lone surrogates). A copy is only stored
+// packed after reading it back equal (localPack returns "" otherwise).
+// (function declarations with no top-level const: loadState runs on line 2)
+function localPackFrom() { return 600000; }
+function localCheck(b) { let h = 2166136261; for (let i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619); return h >>> 0; }
+function localPack(json) {
+  const src = new TextEncoder().encode(json), n = src.length, out = new Uint8Array(n + Math.ceil(n / 200) + 32), seen = new Int32Array(65536).fill(-1);
+  let o = 0, from = 0, i = 0;
+  const len = x => { while (x >= 255) { out[o++] = 255; x -= 255; } out[o++] = x; };
+  const put = (upTo, off, match) => {
+    const lit = upTo - from, m = match - 4;
+    out[o++] = (lit < 15 ? lit : 15) << 4 | (match ? (m < 15 ? m : 15) : 0);
+    if (lit >= 15) len(lit - 15);
+    out.set(src.subarray(from, upTo), o); o += lit;
+    if (match) { out[o++] = off & 255; out[o++] = off >> 8; if (m >= 15) len(m - 15); }
+  };
+  while (i + 4 <= n) {
+    const v = src[i] | src[i + 1] << 8 | src[i + 2] << 16 | src[i + 3] << 24, h = Math.imul(v, 2654435761) >>> 16, at = seen[h];
+    seen[h] = i;
+    if (at >= 0 && i - at < 65536 && src[at] === src[i] && src[at + 1] === src[i + 1] && src[at + 2] === src[i + 2] && src[at + 3] === src[i + 3]) {
+      let m = 4; while (i + m < n && src[at + m] === src[i + m]) m++;
+      put(i, i - at, m); i += m; from = i;
+    } else i++;
+  }
+  put(n, 0, 0);
+  const chars = new Uint16Array(Math.ceil(o * 8 / 15)); let c = 0, bits = 0, acc = 0;
+  for (let k = 0; k < o; k++) { acc = acc << 8 | out[k]; bits += 8; if (bits >= 15) { bits -= 15; chars[c++] = (acc >> bits & 32767) + 32; acc &= (1 << bits) - 1; } }
+  if (bits) chars[c++] = (acc << 15 - bits & 32767) + 32;
+  let txt = `~Z1:${n}:${localCheck(src)}:`;
+  for (let k = 0; k < c; k += 8192) txt += String.fromCharCode.apply(null, chars.subarray(k, Math.min(c, k + 8192)));
+  try { return localUnpack(txt) === json ? txt : ""; } catch (e) { return ""; }
+}
+// What's stored → the JSON (a plain copy comes back as it is; a damaged one throws).
+function localUnpack(txt) {
+  const h = /^~Z1:(\d+):(\d+):/.exec(txt.slice(0, 40));
+  if (!h) return txt;
+  const n = +h[1], out = new Uint8Array(n);
+  let p = h[0].length, bits = 0, acc = 0, o = 0;
+  const next = () => {
+    if (bits < 8) { if (p >= txt.length) throw new Error("packed copy cut short"); acc = (acc & (1 << bits) - 1) << 15 | txt.charCodeAt(p++) - 32; bits += 15; }
+    bits -= 8; return acc >> bits & 255;
+  };
+  const more = x => { if (x === 15) { let b; do { b = next(); x += b; } while (b === 255); } return x; };
+  while (true) {
+    const t = next(), lit = more(t >> 4);
+    if (o + lit > n) throw new Error("packed copy damaged");
+    for (let k = 0; k < lit; k++) out[o++] = next();
+    if (o >= n) break;
+    const off = next() | next() << 8, m = more(t & 15) + 4;
+    if (!off || off > o || o + m > n) throw new Error("packed copy damaged");
+    for (let k = 0; k < m; k++, o++) out[o] = out[o - off];
+  }
+  if (localCheck(out) !== +h[2]) throw new Error("packed copy damaged");
+  return new TextDecoder().decode(out);
+}
+// Stores this device's copy: packed when it's big or when the plain one
+// doesn't fit. (→ throws only when neither fits)
+function localStore(key, json) {
+  const big = json.length > localPackFrom() && localPack(json);
+  if (big) return localStorage.setItem(key, big);
+  try { localStorage.setItem(key, json); }
+  catch (e) { const z = localPack(json); if (!z) throw e; localStorage.setItem(key, z); }
 }
 function saveState() {
   saveToCloud(); // stamps savedAt, writes localStorage, debounces Firestore

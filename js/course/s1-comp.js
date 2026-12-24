@@ -98,7 +98,7 @@ cxPack({
         { t: "swap", from: "^\\w+[tdsz]sten$", to: "^\\w+esten$", rule: "comp.am", hard: true, msg: "After -t, -d, -s, -ß or -z, add an e: am **{right}**." },
         { t: "swap", from: "^\\w+[^tdszaeiouh]esten$", to: "^\\w+[^e]sten$", rule: "comp.am", hard: true, msg: "-esten is only for words ending in -t, -d, -s, -ß or -z. Here it's am **{right}**." },
         { t: "missing", tok: "^am$", rule: "comp.am", msg: "For *the most* after a verb, use **am** + -sten: am schnellsten." },
-        { t: "ending", stem: "\\w+st", rule: "comp.am", msg: "After am, the superlative always ends in **-sten**: am **{right}**." },
+        { t: "ending", is: "\\w+sten", stem: "\\w+st", rule: "comp.am", msg: "After am, the superlative always ends in **-sten**: am **{right}**." },
         { t: "ending", stem: "(billig|teu|dunk|interessant|gross|alt|neu|schnell|langsam|schwer|leicht|kurz|lang|nah|warm|kalt|jung|stark|ruhig|fruh|spat|gesund|hell|laut|oft|praktisch|bequem|gemutlich|wichtig|suss|heiss|klein|fleissig)", rule: "", msg: "Right word, wrong form: **{right}**. To compare two, add -er; for the most, use am …sten." },
       ],
       drills: [

@@ -151,7 +151,9 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     if (MIX) {
       const qOf = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
       const q = s.items.reduce((n, x) => n + qOf(x), 0), b = s.items.filter(x => x.t === "bonus").length;
-      if (!s.focus && b !== pathBonusSlots(q).length) fail(`${studyToday()}: ${b} bonus rounds in a session of ${q} questions (want ${pathBonusSlots(q).length})`);
+      // (one card holding every question — a 30-question test-out — has no place between questions for a round: pathPlaceBonus)
+      const many = s.items.filter(qOf).length > 1;
+      if (!s.focus && b !== (many ? pathBonusSlots(q).length : 0)) fail(`${studyToday()}: ${b} bonus rounds in a session of ${q} questions (want ${pathBonusSlots(q).length}): ${s.items.map(x => x.t + (x.part ? ":" + x.part : "") + (qOf(x) ? "·" + qOf(x) : "")).join(" ").slice(0, 300)}`);
       mixStats.bonusChecked++;
     }
     stats.sessions++;
@@ -187,7 +189,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     const keep = [JSON.stringify(S.path), JSON.stringify(S.quests), seed];
     const q = buildPathQueue(len);
     S.path = JSON.parse(keep[0]); S.quests = JSON.parse(keep[1]); seed = keep[2]; invalidatePathScan();
-    return { n: q.items.reduce((a, x) => a + qOfL(x), 0), keys: q.items.filter(x => x.w).map(x => wordKey(x.w)) };
+    return { n: q.items.reduce((a, x) => a + qOfL(x), 0), keys: q.items.filter(x => x.w).map(x => wordKey(x.w)), desc: q.items.filter(x => x.t !== "bonus").map(x => x.t + (x.part ? ":" + x.part : "") + (qOfL(x) > 1 ? "·" + qOfL(x) : "") + (x.w ? ":" + wordKey(x.w) : "")) };
   };
   const lenStats = { checked: 0, sameAtEnd: 0, lessonWaits: 0, endsAtZero: 0, waited: 0, waitedFirst: 0 };
   const checkLengths = tag => {
@@ -199,7 +201,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     // bigger than the room left waits, and Long, with room, brings it)
     if (L.regular.n < PATH.SESSION_LENGTHS.regular) {
       const spare = PATH.SESSION_LENGTHS.regular - L.regular.n, extra = L.long.n - L.regular.n;
-      if (extra > 0 && extra <= spare) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}`);
+      if (extra > 0 && extra <= spare) fail(`${tag}: the day fits in Regular (${L.regular.n}) but Long brings ${L.long.n}: ${L.long.keys.filter(k => !L.regular.keys.includes(k)).join(", ")} · ${L.long.desc.filter(x => !L.regular.desc.includes(x)).join(" ")}`);
       else if (!extra) lenStats.sameAtEnd++; else lenStats.lessonWaits++;
     }
     // a slip missed again in its repair round: in no session today
@@ -212,10 +214,17 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     const t = pathTodaySummary(), vx = vxTodayCounts(), cx = cxTodayCounts(), ow = pathOwed(true);
     return { fix: t.fix + vx.fix + cx.fix, due: ow.words + vx.due + cx.due, owed: ow.total };
   };
+  let sizes = "";
   const roundTrips = tag => {
     const j = JSON.parse(JSON.stringify(S));
     if (JSON.stringify(j.course) !== JSON.stringify(S.course) || JSON.stringify(j.writing) !== JSON.stringify(S.writing)) fail(`${tag}: the state doesn't survive a JSON round trip`);
     const docs = buildSyncDocs(S), snap = Object.entries(docs).map(([k, v]) => ({ id: k, data: () => JSON.parse(JSON.stringify(v)) }));
+    // scale: the phone's own copy (iPhones give a site 5 MB) and the largest cloud doc (Firestore: 1 MB)
+    const kb = x => Math.round(new Blob([typeof x === "string" ? x : JSON.stringify(x)]).size / 1024), big = Object.entries(docs).map(([k, v]) => [k, kb(v)]).sort((x, y) => y[1] - x[1]);
+    sizes = `${tag}: saved state ${kb(S)} KB · cloud docs ${big.length}, the largest ${big.slice(0, 3).map(([k, n]) => `${k} ${n} KB`).join(", ")} · of the state: ${Object.keys(S).map(k => [k, kb(S[k] === undefined ? "" : S[k])]).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([k, n]) => `${k} ${n}`).join(", ")}`;
+    if (big[0][1] > 800) fail(`${tag}: cloud doc ${big[0][0]} is ${big[0][1]} KB (it can't pass 1,024)`);
+    const z = localPack(JSON.stringify(S)).length; sizes += ` · packed on the phone ${Math.round(z / 1000)} thousand characters`;
+    if (!z || z > 1000000) fail(`${tag}: the phone's packed copy has ${z} characters (both apps must fit in 2.6 million)`);
     const back = syncCloudState({ forEach: f => snap.forEach(f) }).state;
     if (JSON.stringify(back.writing || {}) !== JSON.stringify(S.writing || {})) fail(`${tag}: writing doesn't come back the same from the cloud docs`);
     if (JSON.stringify(back.course) !== JSON.stringify(S.course)) fail(`${tag}: the course doesn't come back the same from the cloud docs`);
@@ -295,7 +304,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);
   }
-  roundTrips("the end");
+  roundTrips("the end"); log.push(sizes);
 
   // ── the logs agree ──
   const L = buildLearningReport(), U = buildUsageReport();

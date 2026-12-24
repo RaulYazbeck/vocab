@@ -87,7 +87,7 @@ cxPack({
           { q: "Man arbeitet in Gruppen.", a: ["Es wird in Gruppen gearbeitet."], r: ["imp.es"] },
           { q: "Man stellt viele Fragen.", a: ["Es werden viele Fragen gestellt."], r: ["imp.es"] },
           { q: "Man singt ein Lied.", a: ["Es wird ein Lied gesungen."], r: ["imp.es"] },
-        ].map(it => ({ ...it, diag: [{ t: "order", rule: "imp.es", msg: "**Es** first, then **wird**, the rest, and the Partizip II at the very end: Es wird viel **gelacht**." }] })) },
+        ].map(it => ({ ...it, diag: [{ t: "order", of: "^es$", rule: "imp.es", msg: "**Es** first, then **wird**, the rest, and the Partizip II at the very end: Es wird viel **gelacht**." }] })) },
         // ── Übung 25•10: start with es ──
         { id: "d25.10", ex: "25.10", t: "transform", fixed: true, title: "Start with Es", how: "Say it again starting with Es. The verb stays second.", items: [
           { q: "Am Abend wird musiziert.", a: ["Es wird am Abend musiziert."], r: ["imp.es"] },

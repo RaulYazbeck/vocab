@@ -87,6 +87,7 @@ cxPack({
       diag: [
         { t: "seq", seq: ["qui", "(tu|je|il|elle|on|nous|vous|ils|elles)"], rule: "qel.que", msg: "Antes de un sujeto (tu, il, vous…) va **qu'est-ce que**; **qu'est-ce qui** es solo antes del verbo." },
         { t: "swap", from: "^qui$", to: "^(que|qu')$", rule: "qel.que", msg: "Sigue un sujeto: **qu'est-ce que**, no *qui*." },
+        { t: "swap", from: "^(que|qu')$", to: "^qui$", ifA: "^(cherches?|cherchez|habites?|habitez|vis|vivez|parles?|parlez|appelles?|avec|tu|vous|a|de|chez|pour)$", rule: "", msg: "Es una persona: **qui**.", hard: true },
         { t: "swap", from: "^(que|qu')$", to: "^qui$", rule: "qel.quii", msg: "*Qué* es el sujeto y sigue el verbo: **qu'est-ce qui**." },
         { t: "swap", from: "^(que|qu')$", to: "^quoi$", rule: "qel.quoi", msg: "Después de una preposición, y al final, *qué* es **quoi**." },
         { t: "swap", from: "^quoi$", to: "^(que|qu')$", rule: "qel.que", msg: "Al principio de la pregunta va **que** o **qu'est-ce que**; **quoi** es para el final o tras una preposición." },
@@ -95,7 +96,7 @@ cxPack({
         { t: "swap", from: "^(que|qu'|quoi)$", to: "^quel(le)?s?$", rule: "qel.quel", msg: "Antes de un sustantivo (o de *est* + sustantivo), va **{right}**." },
         { t: "swap", from: "^quel(le)?s?$", to: "^(lequel|laquelle|lesquels|lesquelles)$", rule: "qel.lequel", msg: "Sin sustantivo después, *cuál* es **{right}**.", hard: true },
         { t: "swap", from: "^(lequel|laquelle|lesquels|lesquelles)$", to: "^quel(le)?s?$", rule: "qel.quel", msg: "Con el sustantivo al lado, va **{right}**.", hard: true },
-        { t: "swap", from: "^quel(le)?s?$", to: "^quel(le)?s?$", rule: "", msg: "Concuerda con el sustantivo: **{right}**.", hard: true },
+        { t: "swap", no: "^(genre|type|sorte)$", from: "^quel(le)?s?$", to: "^quel(le)?s?$", rule: "", msg: "Concuerda con el sustantivo: **{right}**.", hard: true },
         { t: "swap", from: "^(lequel|laquelle|lesquels|lesquelles)$", to: "^(lequel|laquelle|lesquels|lesquelles)$", rule: "qel.lequel", msg: "Concuerda con lo que nombraste antes: **{right}**.", hard: true },
       ],
       drills: [
@@ -176,9 +177,9 @@ cxPack({
           { q: "Je prends le bus 12.", hl: "le bus 12", a: ["Tu prends quel bus ?", "Quel bus tu prends ?", "Quel bus prends-tu ?", "Quel bus est-ce que tu prends ?", "Vous prenez quel bus ?", "Quel bus prenez-vous ?", "Quel bus vous prenez ?", "Quel bus est-ce que vous prenez ?"], r: ["qel.quel"] },
           { q: "Je lis une histoire de Hugo.", hl: "une histoire de Hugo", a: ["Tu lis quelle histoire ?", "Quelle histoire tu lis ?", "Quelle histoire lis-tu ?", "Quelle histoire est-ce que tu lis ?", "Vous lisez quelle histoire ?", "Quelle histoire lisez-vous ?", "Quelle histoire vous lisez ?", "Quelle histoire est-ce que vous lisez ?"], r: ["qel.quel"] },
           { q: "J'aime les films français.", hl: "les films français", a: ["Tu aimes quels films ?", "Quels films tu aimes ?", "Quels films aimes-tu ?", "Quels films est-ce que tu aimes ?", "Vous aimez quels films ?", "Quels films aimez-vous ?", "Quels films vous aimez ?", "Quels films est-ce que vous aimez ?"], r: ["qel.quel"] },
-          { q: "Je parle trois langues.", hl: "trois langues", a: ["Tu parles quelles langues ?", "Quelles langues tu parles ?", "Quelles langues parles-tu ?", "Quelles langues est-ce que tu parles ?", "Vous parlez quelles langues ?", "Quelles langues parlez-vous ?", "Quelles langues vous parlez ?", "Quelles langues est-ce que vous parlez ?"], r: ["qel.quel"] },
-          { q: "Mon adresse est 5, rue de Lyon.", hl: "5, rue de Lyon", a: ["Quelle est ton adresse ?", "Quelle est votre adresse ?", "C'est quoi ton adresse ?", "C'est quoi, votre adresse ?"], r: ["qel.est"] },
-          { q: "Mon numéro est le 06 12.", hl: "le 06 12", a: ["Quel est ton numéro ?", "Quel est votre numéro ?", "C'est quoi ton numéro ?", "C'est quoi, votre numéro ?"], r: ["qel.est"] },
+          { q: "Je parle arabe et russe.", hl: "arabe et russe", a: ["Tu parles quelles langues ?", "Quelles langues tu parles ?", "Quelles langues parles-tu ?", "Quelles langues est-ce que tu parles ?", "Vous parlez quelles langues ?", "Quelles langues parlez-vous ?", "Quelles langues vous parlez ?", "Quelles langues est-ce que vous parlez ?"], r: ["qel.quel"] },
+          { q: "Mon adresse est 5, rue de Lyon.", hl: "5, rue de Lyon", a: ["Quelle est ton adresse ?", "Quelle est votre adresse ?", "C'est quoi ton adresse ?", "C'est quoi, votre adresse ?"], also: ["Ton adresse, c'est quoi ?", "Votre adresse, c'est quoi ?"], r: ["qel.est"] },
+          { q: "Mon numéro est le 06 12.", hl: "le 06 12", a: ["Quel est ton numéro ?", "Quel est votre numéro ?", "C'est quoi ton numéro ?", "C'est quoi, votre numéro ?"], also: ["Quel est ton numéro de téléphone ?", "Quel est votre numéro de téléphone ?", "Ton numéro, c'est quoi ?"], r: ["qel.est"] },
           { q: "Je préfère la chambre bleue.", hl: "la chambre bleue", a: ["Tu préfères quelle chambre ?", "Quelle chambre tu préfères ?", "Quelle chambre préfères-tu ?", "Quelle chambre est-ce que tu préfères ?", "Vous préférez quelle chambre ?", "Quelle chambre préférez-vous ?", "Quelle chambre vous préférez ?", "Quelle chambre est-ce que vous préférez ?"], r: ["qel.quel"] },
           { q: "Je regarde un match de foot.", hl: "un match de foot", a: ["Tu regardes quel match ?", "Quel match tu regardes ?", "Quel match regardes-tu ?", "Quel match est-ce que tu regardes ?", "Vous regardez quel match ?", "Quel match regardez-vous ?", "Quel match vous regardez ?", "Quel match est-ce que vous regardez ?"], r: ["qel.quel"] },
         ] },
@@ -188,7 +189,7 @@ cxPack({
           { q: "Avec que tu écris ?", a: ["Avec quoi tu écris ?", "Avec quoi est-ce que tu écris ?", "Avec quoi écris-tu ?", "Tu écris avec quoi ?"], r: ["qel.quoi"] },
           { q: "Que film tu préfères ?", a: ["Quel film tu préfères ?", "Quel film préfères-tu ?", "Quel film est-ce que tu préfères ?", "Tu préfères quel film ?"], r: ["qel.quel"] },
           { q: "Quel est ton adresse ?", a: ["Quelle est ton adresse ?"], r: ["qel.est"] },
-          { q: "Qu'est-ce que se passe ?", a: ["Qu'est-ce qui se passe ?", "Qu'est-ce qu'il se passe ?", "Que se passe-t-il ?"], r: ["qel.quii"] },
+          { q: "Qu'est-ce que se passe ?", a: ["Qu'est-ce qui se passe ?", "Qu'est-ce qu'il se passe ?", "Que se passe-t-il ?"], also: ["Il se passe quoi ?"], r: ["qel.quii"] },
           { q: "Quel langues tu parles ?", a: ["Quelles langues tu parles ?", "Quelles langues parles-tu ?", "Quelles langues est-ce que tu parles ?", "Tu parles quelles langues ?"], r: ["qel.quel"] },
           { q: "Quoi tu veux ?", a: ["Qu'est-ce que tu veux ?", "Tu veux quoi ?", "Que veux-tu ?"], r: ["qel.que"] },
           { q: "Deux robes ? Quelle tu préfères ?", a: ["Deux robes ? Laquelle tu préfères ?", "Deux robes ? Laquelle préfères-tu ?", "Deux robes ? Tu préfères laquelle ?", "Deux robes ? Laquelle est-ce que tu préfères ?"], r: ["qel.lequel"] },
@@ -196,14 +197,14 @@ cxPack({
         ] },
         // ── 4.16: production — ask the question ──
         { id: "f4.16", ex: "4.16", t: "answer", end: true, title: "¿Cuál era la pregunta?", how: "Esta es la respuesta. Escribe la pregunta por lo que va entre paréntesis, de **tu**.", items: [
-          { q: "Je mange une pizza. (¿qué?)", a: ["Qu'est-ce que tu manges ?", "Tu manges quoi ?", "Que manges-tu ?"], r: ["qel.que", "qel.quoi"] },
-          { q: "Je parle à Marie. (¿a quién?)", a: ["À qui tu parles ?", "Tu parles à qui ?", "À qui parles-tu ?", "À qui est-ce que tu parles ?"], r: ["qel.qui"] },
-          { q: "Je parle de mon travail. (¿de qué?)", a: ["De quoi tu parles ?", "Tu parles de quoi ?", "De quoi parles-tu ?", "De quoi est-ce que tu parles ?"], r: ["qel.quoi"] },
-          { q: "Je pars avec Paul. (¿con quién?)", a: ["Avec qui tu pars ?", "Tu pars avec qui ?", "Avec qui pars-tu ?", "Avec qui est-ce que tu pars ?"], r: ["qel.qui"] },
-          { q: "Mon numéro est le 06 24. (¿cuál es?)", a: ["Quel est ton numéro ?", "C'est quoi ton numéro ?", "C'est quoi, ton numéro ?", "Quel est ton numéro de téléphone ?"], r: ["qel.est"] },
-          { q: "Mon ordinateur ne marche pas. (¿qué no funciona?)", a: ["Qu'est-ce qui ne marche pas ?"], r: ["qel.quii"] },
-          { q: "Je parle espagnol et anglais. (¿qué idiomas?)", a: ["Quelles langues tu parles ?", "Tu parles quelles langues ?", "Quelles langues parles-tu ?", "Quelles langues est-ce que tu parles ?"], r: ["qel.quel"] },
-          { q: "De ces deux robes, je préfère la bleue. (¿cuál?)", a: ["Laquelle tu préfères ?", "Tu préfères laquelle ?", "Laquelle préfères-tu ?", "Laquelle est-ce que tu préfères ?"], r: ["qel.lequel"] },
+          { q: "Je mange une pizza. (¿qué?)", a: ["Qu'est-ce que tu manges ?", "Tu manges quoi ?", "Que manges-tu ?"], also: ["Qu'est-ce que vous mangez ?", "Vous mangez quoi ?", "Que mangez-vous ?"], r: ["qel.que", "qel.quoi"] },
+          { q: "Je parle à Marie. (¿a quién?)", a: ["À qui tu parles ?", "Tu parles à qui ?", "À qui parles-tu ?", "À qui est-ce que tu parles ?"], also: ["À qui parlez-vous ?", "Vous parlez à qui ?", "À qui vous parlez ?", "À qui est-ce que vous parlez ?"], r: ["qel.qui"] },
+          { q: "Je parle de mon travail. (¿de qué?)", a: ["De quoi tu parles ?", "Tu parles de quoi ?", "De quoi parles-tu ?", "De quoi est-ce que tu parles ?"], also: ["De quoi parlez-vous ?", "Vous parlez de quoi ?", "De quoi vous parlez ?", "De quoi est-ce que vous parlez ?"], r: ["qel.quoi"] },
+          { q: "Je pars avec Paul. (¿con quién?)", a: ["Avec qui tu pars ?", "Tu pars avec qui ?", "Avec qui pars-tu ?", "Avec qui est-ce que tu pars ?"], also: ["Vous partez avec qui ?", "Avec qui partez-vous ?", "Avec qui vous partez ?", "Avec qui est-ce que vous partez ?"], r: ["qel.qui"] },
+          { q: "Mon numéro est le 06 24. (¿cuál es?)", a: ["Quel est ton numéro ?", "C'est quoi ton numéro ?", "C'est quoi, ton numéro ?", "Quel est ton numéro de téléphone ?"], also: ["Quel est votre numéro ?", "Quel est votre numéro de téléphone ?"], r: ["qel.est"] },
+          { q: "Mon ordinateur ne marche pas. (¿qué no funciona?)", a: ["Qu'est-ce qui ne marche pas ?"], also: ["Qu'est-ce qui ne fonctionne pas ?"], r: ["qel.quii"] },
+          { q: "Je parle espagnol et anglais. (¿qué idiomas?)", a: ["Quelles langues tu parles ?", "Tu parles quelles langues ?", "Quelles langues parles-tu ?", "Quelles langues est-ce que tu parles ?"], also: ["Quelles langues parlez-vous ?", "Vous parlez quelles langues ?", "Quelles langues vous parlez ?", "Quelles langues est-ce que vous parlez ?"], r: ["qel.quel"] },
+          { q: "De ces deux robes, je préfère la bleue. (¿cuál?)", a: ["Laquelle tu préfères ?", "Tu préfères laquelle ?", "Laquelle préfères-tu ?", "Laquelle est-ce que tu préfères ?"], also: ["Laquelle préférez-vous ?", "Vous préférez laquelle ?", "Laquelle vous préférez ?", "Laquelle est-ce que vous préférez ?"], r: ["qel.lequel"] },
         ] },
         // ── 4.17: production — build ──
         { id: "f4.17", ex: "4.17", t: "compose", end: true, title: "Constrúyela tú", how: "Arma la pregunta: conjuga y elige la forma correcta de **que, qui, quoi** o **quel**.", items: [
@@ -219,15 +220,15 @@ cxPack({
         // ── 4.18: production — from Spanish ──
         { id: "f4.18", ex: "4.18", t: "translate", end: true, title: "Dilo en francés", how: "Traduce, de tú.", items: [
           { q: "¿Qué comes?", a: ["Qu'est-ce que tu manges ?", "Tu manges quoi ?", "Que manges-tu ?"], r: ["qel.que"] },
-          { q: "¿Qué pasa?", a: ["Qu'est-ce qui se passe ?", "Qu'est-ce qu'il se passe ?", "Que se passe-t-il ?", "Il se passe quoi ?", "Qu'est-ce qu'il y a ?"], r: ["qel.quii"] },
+          { q: "¿Qué pasa?", a: ["Qu'est-ce qui se passe ?", "Qu'est-ce qu'il se passe ?", "Que se passe-t-il ?", "Il se passe quoi ?", "Qu'est-ce qu'il y a ?"], also: ["Qu'y a-t-il ?", "Qu'est-ce qui arrive ?"], r: ["qel.quii"] },
           { q: "¿Con quién vives?", a: ["Avec qui tu habites ?", "Tu habites avec qui ?", "Avec qui habites-tu ?", "Avec qui est-ce que tu habites ?", "Avec qui tu vis ?", "Tu vis avec qui ?", "Avec qui vis-tu ?", "Avec qui est-ce que tu vis ?"], r: ["qel.qui"] },
           { q: "¿De qué hablas?", a: ["De quoi tu parles ?", "Tu parles de quoi ?", "De quoi parles-tu ?", "De quoi est-ce que tu parles ?"], r: ["qel.quoi"] },
           { q: "¿Cuál es tu dirección?", a: ["Quelle est ton adresse ?", "C'est quoi ton adresse ?", "C'est quoi, ton adresse ?", "Ton adresse, c'est quoi ?"], r: ["qel.est"] },
           { q: "¿Qué idiomas hablas?", a: ["Quelles langues tu parles ?", "Tu parles quelles langues ?", "Quelles langues parles-tu ?", "Quelles langues est-ce que tu parles ?"], r: ["qel.quel"] },
-          { q: "¿Qué es eso?", a: ["Qu'est-ce que c'est ?", "C'est quoi ?", "C'est quoi ça ?", "C'est quoi, ça ?", "Qu'est-ce que c'est que ça ?", "Qu'est-ce que c'est, ça ?"], r: ["qel.est"] },
-          { q: "Tengo dos boletos. ¿Cuál quieres?", a: ["J'ai deux billets. Lequel tu veux ?", "J'ai deux billets. Tu veux lequel ?", "J'ai deux billets. Lequel veux-tu ?", "J'ai deux billets. Lequel est-ce que tu veux ?", "J'ai deux tickets. Lequel tu veux ?", "J'ai deux tickets. Tu veux lequel ?", "J'ai deux tickets. Lequel veux-tu ?", "J'ai deux tickets. Lequel est-ce que tu veux ?"], r: ["qel.lequel"] },
+          { q: "¿Qué es eso?", a: ["Qu'est-ce que c'est ?", "C'est quoi ?", "C'est quoi ça ?", "C'est quoi, ça ?", "Qu'est-ce que c'est que ça ?", "Qu'est-ce que c'est, ça ?"], also: ["Ça, c'est quoi ?"], r: ["qel.est"] },
+          { q: "Tengo dos boletos. ¿Cuál quieres?", a: ["J'ai deux billets. Lequel tu veux ?", "J'ai deux billets. Tu veux lequel ?", "J'ai deux billets. Lequel veux-tu ?", "J'ai deux billets. Lequel est-ce que tu veux ?", "J'ai deux tickets. Lequel tu veux ?", "J'ai deux tickets. Tu veux lequel ?", "J'ai deux tickets. Lequel veux-tu ?", "J'ai deux tickets. Lequel est-ce que tu veux ?"], also: ["J'ai deux places. Laquelle tu veux ?", "J'ai deux places. Tu veux laquelle ?", "J'ai deux places. Laquelle veux-tu ?", "J'ai deux billets. Tu préfères lequel ?"], r: ["qel.lequel"] },
           { q: "¿A quién buscas?", a: ["Qui est-ce que tu cherches ?", "Tu cherches qui ?", "Qui cherches-tu ?", "Qui tu cherches ?"], r: ["qel.qui"] },
-          { q: "¿Qué película quieres ver?", a: ["Quel film tu veux voir ?", "Tu veux voir quel film ?", "Quel film veux-tu voir ?", "Quel film est-ce que tu veux voir ?"], r: ["qel.quel"] },
+          { q: "¿Qué película quieres ver?", a: ["Quel film tu veux voir ?", "Tu veux voir quel film ?", "Quel film veux-tu voir ?", "Quel film est-ce que tu veux voir ?"], also: ["Quel film tu as envie de voir ?", "Quel film tu veux regarder ?", "Tu veux regarder quel film ?"], r: ["qel.quel"] },
         ] },
         // ── 4.19: production — write your own ──
         { id: "f4.19", ex: "4.19", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

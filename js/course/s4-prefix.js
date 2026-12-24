@@ -65,7 +65,7 @@ cxPack({
       ],
       diag: [
         ...CX_PFX_GE,
-        { t: "order", rule: "", msg: "A separable prefix goes to the very end of the clause: Ich ziehe im März **um**. An inseparable one stays on its verb: Ich **übersetze** den Brief." },
+        { t: "order", of: "^(an|auf|aus|ein|mit|ab|vor|um|weg|los|her|hin|zuruck)$", rule: "", msg: "A separable prefix goes to the very end of the clause: Ich ziehe im März **um**. An inseparable one stays on its verb: Ich **übersetze** den Brief." },
       ],
       drills: [
         // ── Übung 12•5: one splits, one doesn't ──

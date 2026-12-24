@@ -469,6 +469,6 @@ function _wscore(ws) {
 function copyLearningReport() {
   const text = buildLearningReport();
   copyTextToClipboard(text)
-    .then(() => showCelebrateToast("📚", "Learning log copied", "Paste it into your German project in Claude"))
+    .then(() => showCelebrateToast("📚", "Learning log copied", `Paste it into your ${_LL_FR ? "French" : "German"} project in Claude`))
     .catch(() => { window.prompt("Copy the learning log:", text); });
 }

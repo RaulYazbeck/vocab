@@ -25,12 +25,15 @@ const WAYS = {
 };
 const LEAD = lang === "fr" ? /^(Oui|Non), +/ : /^(Ja|Nein), +/;
 let tried = 0, bare = 0; const bad = [];
-for (const set of Object.values(C.CX.sets)) for (const item of set.items || []) {
+// (--part 1/2: half of the lessons, to run side by side)
+const _p = process.argv.indexOf("--part"), [PART, OF] = _p > 0 ? process.argv[_p + 1].split("/").map(Number) : [1, 1];
+for (const [si, set] of Object.values(C.CX.sets).entries()) if (si % OF === PART - 1) for (const item of set.items || []) {
   if (item.o || set.t === "write") continue; // (picked, or free writing)
   const sec = C.cxSection(set.sec);
   // («Also right»: three at most, real answers, never the one just shown)
   for (const a of (item.a || []).slice(0, 5)) { const x = C.cxAlso(item, a), n = item.a.filter(b => b !== a).length; if (x.list.length !== Math.min(3, n) || x.list.length + x.more !== n || x.list.some(b => b === a || !item.a.includes(b)) || new Set(x.list).size !== x.list.length) bad.push(`${set.id}: «Also right» for «${a}»: ${JSON.stringify(x)}`); }
-  for (const a of item.a || []) {
+  // (also: the ones only accepted — French — typed the same ways)
+  for (const a of [...(item.a || []), ...(item.also || [])]) {
     for (const [how, type] of Object.entries(WAYS)) {
       tried++;
       if (!C.cxCheck(item, type(a), sec).ok) bad.push(`${set.id}, ${how}: «${type(a)}»`);
@@ -42,11 +45,12 @@ for (const set of Object.values(C.CX.sets)) for (const item of set.items || []) 
       tried++; bare++;
       const r = C.cxCheck(item, b, sec);
       if (!r.ok) bad.push(`${set.id}, without its first word: «${b}»`);
-      else if (!(item.a || []).includes(r.right)) bad.push(`${set.id}: «${b}» is shown as «${r.right}», which no answer is`);
+      else if (!(item.a || []).includes(r.right) && !(item.also || []).some(y => [y, y.replace(LEAD, "")].some(z => C.cxLoose(z) === C.cxLoose(r.right)))) bad.push(`${set.id}: «${b}» is shown as «${r.right}», which no answer is`);
       // … but with the opposite one it is still wrong
       const other = /^(Oui|Ja)/.test(a) ? (lang === "fr" ? "Non, " : "Nein, ") : (lang === "fr" ? "Oui, " : "Ja, ");
-      const x = a.replace(LEAD, other);
-      if (!(item.a || []).some(y => C.cxLoose(y) === C.cxLoose(x)) && C.cxCheck(item, x, sec).ok) bad.push(`${set.id}: «${x}» passes`);
+      const x = a.replace(LEAD, other), all = [...(item.a || []), ...(item.also || [])];
+      // (a line that stands without either — «Serait-il possible de changer ?» — takes any polite word before it)
+      if (!all.some(y => C.cxLoose(y) === C.cxLoose(b)) && ![...(item.a || []), ...(item.also || [])].some(y => C.cxLoose(y) === C.cxLoose(x)) && C.cxCheck(item, x, sec).ok) bad.push(`${set.id}: «${x}» passes`);
     }
   }
 }

@@ -18,7 +18,7 @@ cxPack({
         { t: "swap", from: "^\\w+tet$", to: "^\\w+te$", rule: "gs:pt21.r2", msg: "With ich and er/sie/es, there is no extra ending: **{right}**." },
         { t: "swap", from: "^\\w+[^e]te(st|n|t)?$", to: "^\\w+ete(st|n|t)?$", rule: "gs:pt21.r3", msg: "After -t or -d (and in öffnen, atmen, regnen), add an **e** before -te: **{right}**." },
         { t: "swap", from: "^\\w+(e|st|t|en)$", to: "^\\w+te(st|n|t)?$", rule: "gs:pt21.r1", msg: "The Präteritum is the stem + **te** + the ending: **{right}**." },
-        { t: "ending", stem: "\\w+te", rule: "gs:pt21.table", msg: "Right past form, wrong person: **{right}**. The endings are -te, -test, -te, -ten, -tet, -ten." },
+        { t: "ending", is: "\\w+te(st|n|t)?", stem: "\\w+te", rule: "gs:pt21.table", msg: "Right past form, wrong person: **{right}**. The endings are -te, -test, -te, -ten, -tet, -ten." },
       ],
       drills: [
         // ── generated: Übung 14•1 — one verb, one person ──

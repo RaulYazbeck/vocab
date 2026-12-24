@@ -24,7 +24,7 @@ cxPack({
         { t: "swap", from: "^ge(an|auf|aus|ein|mit|ab|zu|um|vor|kennen)\\w+$", to: "^(an|auf|aus|ein|mit|ab|zu|um|vor|kennen)ge\\w+$", rule: "gs:pf4.r1", msg: "A separable verb puts ge- in the middle: **{right}**." },
         { t: "swap", from: "^ge\\w+t$", to: "^ge\\w+en$", rule: "gs:pf3.r2", msg: "A strong verb's participle ends in -en: **{right}**." },
         { t: "swap", from: "^ge\\w+en$", to: "^ge\\w+t$", rule: "gs:pf3.r1", msg: "A regular verb's participle ends in -t: **{right}**." },
-        { t: "pos", tok: "^ge\\w+(t|en)$", rule: "gs:pf1.r3", msg: "The participle belongs at the end: it goes {where}." },
+        { t: "pos", tok: "^(?!geschichten|geschaft|getranke)ge\\w+(t|en)$", rule: "gs:pf1.r3", msg: "The participle belongs at the end: it goes {where}." },
       ],
       drills: [
         // ── generated: Übung 10•9 — the auxiliary and the participle ──

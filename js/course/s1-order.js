@@ -92,7 +92,8 @@ cxPack({
       diag: [
         { t: "seq", seq: ["^(deshalb|trotzdem|dann|danach|ausserdem|leider|vielleicht|glueck|gluck)$", "^(ich|du|er|sie|es|wir|ihr|man)$"], rule: "front.conn", msg: "«{typed}»: after deshalb, trotzdem, dann… the **verb** comes next, then the subject." },
         { t: "swap", from: "^der$", to: "^den$", rule: "front.obj", msg: "In first place it is still the object, so it's **den**. The ending shows who does what." },
-        { t: "ending", stem: "(k?ein|dies|jed|mein|dein|sein|ihr|unser|eu)", rule: "front.obj", msg: "In first place the object keeps its ending: **{right}**." },
+        { t: "ending", is: "\\w+en", stem: "(k?ein|dies|jed|mein|dein|sein|ihr|unser|eu)", rule: "front.obj", msg: "In first place the object keeps its ending: **{right}**." },
+        { t: "ending", stem: "(k?ein|dies|jed|mein|dein|sein|ihr|unser|eu)", rule: "front.obj", msg: "Right word, wrong ending: **{right}**." },
         { t: "pos", tok: "^(ich|du|er|sie|es|wir|ihr|man)$", rule: "front.one", msg: "One thing first, then the **verb**, then the subject. The subject goes {where}." },
       ],
       drills: [

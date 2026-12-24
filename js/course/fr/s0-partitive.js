@@ -83,7 +83,7 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
-        { t: "missing", tok: "^(du|des|de|d')$", rule: "", msg: "Falta algo antes del sustantivo: el francés no deja el hueco del español." },
+        { t: "missing", no: "^(le|la|l'|les|un|une)$", tok: "^(du|des|de|d')$", rule: "", msg: "Falta algo antes del sustantivo: el francés no deja el hueco del español." },
         { t: "swap", from: "^(du|des|la|le|les|l')$", to: "^(de|d')$", rule: "", msg: "Después de una cantidad o de una negación queda solo **de** ({right}), no {typed}." },
         { t: "swap", from: "^(de|d')$", to: "^(du|des)$", rule: "", msg: "Aquí no hay cantidad ni negación: va **{right}**." },
         { t: "swap", from: "^(le|la|l'|les)$", to: "^(du|des)$", rule: "ptf.gen", msg: "Es una parte, no la cosa en general: **{right}**." },
@@ -186,28 +186,28 @@ cxPack({
         ] },
         // ── 2.12: production — answer ──
         { id: "f2.12", ex: "2.12", t: "answer", end: true, title: "Contesta", how: "Oración completa, con las palabras entre paréntesis.", items: [
-          { q: "Qu'est-ce que tu manges le matin ? (pain)", a: ["Je mange du pain.", "Le matin, je mange du pain.", "Je mange du pain le matin."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Qu'est-ce que tu manges le matin ? (pain)", a: ["Je mange du pain.", "Le matin, je mange du pain.", "Je mange du pain le matin."], also: ["Le matin, je prends du pain.", "Je prends du pain."], r: ["ptf.forms", "ptf.some"] },
           { q: "Qu'est-ce que tu bois ? (eau)", a: ["Je bois de l'eau."], r: ["ptf.forms", "ptf.some"] },
           { q: "Tu manges de la viande ? (non)", a: ["Non, je ne mange pas de viande.", "Non, je n'en mange pas."], r: ["ptf.neg"] },
           { q: "Combien d'enfants est-ce que tu as ? (deux)", a: ["J'ai deux enfants.", "J'en ai deux."], r: ["ptf.qte"] },
           { q: "Qu'est-ce que tu achètes ? (un kilo, pommes)", a: ["J'achète un kilo de pommes."], r: ["ptf.cont"] },
           { q: "Qu'est-ce qu'il y a dans le frigo ? (lait)", a: ["Il y a du lait.", "Dans le frigo, il y a du lait.", "Il y a du lait dans le frigo."], r: ["ptf.forms", "ptf.some"] },
-          { q: "Il y a encore du pain ? (non, plus)", a: ["Non, il n'y a plus de pain.", "Non, il n'y en a plus."], r: ["ptf.neg"] },
+          { q: "Il y a encore du pain ? (non, plus)", a: ["Non, il n'y a plus de pain.", "Non, il n'y en a plus."], also: ["Non, il ne reste plus de pain.", "Non, on n'a plus de pain."], r: ["ptf.neg"] },
           { q: "Tu as du travail ? (oui, beaucoup)", a: ["Oui, j'ai beaucoup de travail.", "Oui, j'en ai beaucoup."], r: ["ptf.qte"] },
           { q: "Tu aimes le café ? (oui)", a: ["Oui, j'aime le café.", "Oui, j'aime bien le café.", "Oui, j'aime beaucoup le café."], r: ["ptf.gen"] },
-          { q: "Qu'est-ce que tu prends ? (soupe)", a: ["Je prends de la soupe.", "Je prends une soupe.", "Je prends la soupe."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Qu'est-ce que tu prends ? (soupe)", a: ["Je prends de la soupe.", "Je prends une soupe.", "Je prends la soupe."], also: ["Je vais prendre de la soupe."], r: ["ptf.forms", "ptf.some"] },
         ] },
         // ── 2.13: production — from Spanish ──
         { id: "f2.13", ex: "2.13", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Llena el hueco que deja el español.", items: [
-          { q: "Quiero pan.", a: ["Je veux du pain."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Quiero pan.", a: ["Je veux du pain."], also: ["Je voudrais du pain.", "J'aimerais du pain."], r: ["ptf.forms", "ptf.some"] },
           { q: "Tomo agua.", a: ["Je bois de l'eau.", "Je prends de l'eau."], r: ["ptf.forms", "ptf.some"] },
-          { q: "Tengo muchos amigos.", a: ["J'ai beaucoup d'amis."], r: ["ptf.qte"] },
+          { q: "Tengo muchos amigos.", a: ["J'ai beaucoup d'amis."], also: ["J'ai beaucoup de copains."], r: ["ptf.qte"] },
           { q: "¿Tienes dinero?", a: ["Tu as de l'argent ?"], r: ["ptf.forms", "ptf.some"] },
-          { q: "Un kilo de manzanas, por favor.", a: ["Un kilo de pommes, s'il vous plaît.", "Un kilo de pommes, s'il te plaît."], r: ["ptf.cont"] },
+          { q: "Un kilo de manzanas, por favor.", a: ["Un kilo de pommes, s'il vous plaît.", "Un kilo de pommes, s'il te plaît."], also: ["S'il vous plaît, un kilo de pommes.", "Je voudrais un kilo de pommes, s'il vous plaît."], r: ["ptf.cont"] },
           { q: "No como carne.", a: ["Je ne mange pas de viande."], r: ["ptf.neg"] },
-          { q: "Hay leche en el refri.", a: ["Il y a du lait dans le frigo.", "Il y a du lait dans le réfrigérateur.", "Dans le frigo, il y a du lait."], r: ["ptf.forms", "ptf.some"] },
+          { q: "Hay leche en el refri.", a: ["Il y a du lait dans le frigo.", "Il y a du lait dans le réfrigérateur.", "Dans le frigo, il y a du lait."], also: ["Dans le réfrigérateur, il y a du lait.", "Il y a du lait au frigo."], r: ["ptf.forms", "ptf.some"] },
           { q: "Me gusta el café, pero tomo té.", a: ["J'aime le café, mais je bois du thé.", "J'aime le café, mais je prends du thé.", "J'aime bien le café, mais je bois du thé.", "J'aime bien le café, mais je prends du thé."], r: ["ptf.gen"] },
-          { q: "Ya no hay pan.", a: ["Il n'y a plus de pain.", "Il ne reste plus de pain."], r: ["ptf.neg"] },
+          { q: "Ya no hay pan.", a: ["Il n'y a plus de pain.", "Il ne reste plus de pain."], also: ["On n'a plus de pain.", "Nous n'avons plus de pain."], r: ["ptf.neg"] },
           { q: "Quisiera un vaso de agua.", a: ["Je voudrais un verre d'eau.", "J'aimerais un verre d'eau."], r: ["ptf.cont"] },
         ] },
         // ── 2.14: production — write your own ──

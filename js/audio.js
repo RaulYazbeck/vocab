@@ -631,7 +631,7 @@ function migrateVoiceLog() {
   if (!had) return;
   try {
     if (typeof saveLocalOnly === "function") saveLocalOnly();
-    else localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+    else localStore(STORAGE_KEY, JSON.stringify(S));
     localStorage.removeItem(AUDIO_FLAGS);
     localStorage.removeItem(AUDIO_MISS);
   } catch (e) {}

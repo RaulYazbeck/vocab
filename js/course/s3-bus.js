@@ -105,7 +105,7 @@ cxPack({
         { t: "swap", from: "^(fur|vor|ab)$", to: "^seit$", rule: "bus.wait", msg: "Still waiting after ten minutes: **seit** + the present." },
         { t: "swap", from: "^(an|um|aus)$", to: "^ab$", rule: "bus.when", msg: "To leave is **abfahren**: … fährt um acht **ab**." },
         { t: "swap", from: "^(jede|jeden|jedes)$", to: "^alle$", rule: "bus.when", msg: "*Every ten minutes* is **alle** zehn Minuten." },
-        { t: "extra", tok: "^(ein|eine)$", rule: "bus.who", msg: "No **ein** with a job or a nationality: Sie ist **Lehrerin**." },
+        { t: "extra", noA: "^k?ein\\w*$", tok: "^(ein|eine)$", rule: "bus.who", msg: "No **ein** with a job or a nationality: Sie ist **Lehrerin**." },
         { t: "swap", from: "^(kenne|kennst|kennt|kennen)$", to: "^(weiss|weisst|wissen|wisst)$", rule: "bus.know", hard: true, msg: "A fact is **wissen**: **{right}**. kennen is for people and places." },
         { t: "swap", from: "^(weiss|weisst|wissen|wisst)$", to: "^(kenne|kennst|kennt|kennen)$", rule: "bus.know", hard: true, msg: "A person or a place is **kennen**: **{right}**." },
         { t: "swap", from: "^(nein|kein)$", to: "^nicht$", rule: "bus.talk", msg: "*…, isn't it?* is **…, nicht?**" },

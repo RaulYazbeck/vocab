@@ -1541,6 +1541,7 @@ s	_course:s0.poss	C'est l'ordinateur d'Ana.
 s	_course:s0.poss	C'est la bicyclette de Marie.
 s	_course:s0.poss	C'est la chambre de mon fils et c'est le vélo d'Ana.
 s	_course:s0.poss	C'est la sœur d'Hélène.
+s	_course:s0.poss	C'est le chat de ma sœur.
 s	_course:s0.poss	C'est le frère de Marie.
 s	_course:s0.poss	C'est le vélo de Marie.
 s	_course:s0.poss	C'est le vélo de Paul.
@@ -1763,10 +1764,12 @@ s	_course:s0.pron	Tu vois la voiture ? Elle est belle !
 s	_course:s0.pron	Vous avez du pain?
 s	_course:s0.pron	Vous avez une minute?
 s	_course:s0.pron	Vous connaissez la rue Victor Hugo?
+s	_course:s0.pron	Vous habitez à Paris?
 s	_course:s0.pron	Vous jouez au foot?
 s	_course:s0.pron	Vous mangez ici?
 s	_course:s0.pron	Vous parlez espagnol?
 s	_course:s0.pron	Vous parlez très bien.
+s	_course:s0.pron	Vous vivez à Paris?
 s	_course:s0.pron	Vous êtes libre lundi?
 s	_course:s0.pron	Vous êtes mexicains?
 s	_course:s0.pron	Vous êtes à la maison?
@@ -5257,6 +5260,7 @@ s	_course:s1.quel	J'aime ces chaussures. Lesquelles? Les noires?
 s	_course:s1.quel	J'aime les films français.
 s	_course:s1.quel	Je lis une histoire de Hugo.
 s	_course:s1.quel	Je mange une pizza.
+s	_course:s1.quel	Je parle arabe et russe.
 s	_course:s1.quel	Je parle de mon travail.
 s	_course:s1.quel	Je parle espagnol et anglais.
 s	_course:s1.quel	Je parle à Marie.
@@ -6489,7 +6493,7 @@ s	_course:s1.yen	Le marché? J'y vais tous les samedis.
 s	_course:s1.yen	Le marché? Le samedi, j'y vais.
 s	_course:s1.yen	Les billets? Je les ai.
 s	_course:s1.yen	Les tickets? Je les ai.
-s	_course:s1.yen	Mes clés? Je les ai. Des clés du voisin? Je n'en ai pas.
+s	_course:s1.yen	Mes clés? Je les ai. Les clés du voisin? Je ne les ai pas.
 s	_course:s1.yen	Non, il n'y en a pas.
 s	_course:s1.yen	Non, je n'en ai pas.
 s	_course:s1.yen	Non, je n'y vais pas demain.
@@ -7024,19 +7028,13 @@ s	_course:s2.connect	D'abord, coupez les légumes.
 s	_course:s2.connect	D'abord, coupez les oignons. Ensuite, ajoutez les tomates, puis le piment. Enfin, laissez cuire vingt minutes.
 s	_course:s2.connect	D'abord, je me douche, puis je prends un café.
 s	_course:s2.connect	D'abord, je me douche. Ensuite, je prends un café.
-s	_course:s2.connect	D'abord, nous mangeons, après, nous regardons un film.
-s	_course:s2.connect	D'abord, nous mangeons, après, on regarde un film.
+s	_course:s2.connect	D'abord, nous mangeons, après nous regardons un film.
 s	_course:s2.connect	D'abord, nous mangeons, ensuite, nous regardons un film.
-s	_course:s2.connect	D'abord, nous mangeons, ensuite, on regarde un film.
-s	_course:s2.connect	D'abord, nous mangeons, puis, nous regardons un film.
-s	_course:s2.connect	D'abord, nous mangeons, puis, on regarde un film.
-s	_course:s2.connect	D'abord, on mange, après, nous regardons un film.
-s	_course:s2.connect	D'abord, on mange, après, on regarde un film.
-s	_course:s2.connect	D'abord, on mange, ensuite, nous regardons un film.
+s	_course:s2.connect	D'abord, nous mangeons, puis nous regardons un film.
+s	_course:s2.connect	D'abord, on mange, après on regarde un film.
 s	_course:s2.connect	D'abord, on mange, ensuite, on regarde un film.
 s	_course:s2.connect	D'abord, on mange, puis on joue aux cartes.
-s	_course:s2.connect	D'abord, on mange, puis, nous regardons un film.
-s	_course:s2.connect	D'abord, on mange, puis, on regarde un film.
+s	_course:s2.connect	D'abord, on mange, puis on regarde un film.
 s	_course:s2.connect	D'abord, on va manger, ensuite on va regarder un film.
 s	_course:s2.connect	D'abord, on va manger, puis on va regarder un film.
 s	_course:s2.connect	D'abord, ouvrez le document. Ensuite, imprimez-le.
@@ -7724,11 +7722,9 @@ s	_course:s2.dpron	Tu veux du thé? Je t'en sers.
 s	_course:s2.dpron	Une fois, j'ai cassé un vase. Je ne le leur ai jamais dit.
 s	_course:s2.dpron	Vos passeports? On vous les rend tout de suite.
 s	_course:s2.dpron	Vous cherchez le menu? Je vous l'apporte.
-s	_course:s2.faire	C'est ce film me fait pleurer.
 s	_course:s2.faire	C'est ce film qui me fait pleurer.
 s	_course:s2.faire	Ce film m'a fait pleurer.
 s	_course:s2.faire	Ce film me fait pleurer.
-s	_course:s2.faire	Ce film qui me fait pleurer.
 s	_course:s2.faire	Ce livre fait réfléchir les gens.
 s	_course:s2.faire	Ce qui me fait rire, ce sont les vidéos de chats.
 s	_course:s2.faire	Ce sont les vidéos de chats qui me font rire.
@@ -7788,7 +7784,6 @@ s	_course:s2.faire	Je me suis fait couper les cheveux hier.
 s	_course:s2.faire	Je me suis fait livrer une pizza.
 s	_course:s2.faire	Je peins les murs moi-même, mais je fais réparer la machine à laver.
 s	_course:s2.faire	Je peux dire quelque chose?
-s	_course:s2.faire	Je pleure parce que ce film me fait pleurer.
 s	_course:s2.faire	Je répare mon vélo.
 s	_course:s2.faire	Je vais faire laver la voiture.
 s	_course:s2.faire	Je vais laver la voiture.
@@ -7991,8 +7986,6 @@ w	_course:s2.ge	en en étant
 s	_course:s2.indef	Appelle-moi n'importe quand.
 s	_course:s2.indef	Arrête, tu dis n'importe quoi!
 s	_course:s2.indef	Avec ce travail, je peux vivre n'importe où dans le monde.
-s	_course:s2.indef	C'est quelqu'un d'autre a cassé la fenêtre.
-s	_course:s2.indef	C'est quelqu'un d'autre l'a cassée.
 s	_course:s2.indef	C'est quelqu'un d'autre qui a cassé la fenêtre.
 s	_course:s2.indef	C'est quelqu'un d'autre qui l'a cassée.
 s	_course:s2.indef	C'est quelqu'un d'autre.
@@ -8006,7 +7999,6 @@ s	_course:s2.indef	Changeons de sujet.
 s	_course:s2.indef	Diego, c'est quelqu'un de généreux et de très drôle.
 s	_course:s2.indef	Est-ce que quelqu'un parle espagnol ici?
 s	_course:s2.indef	Il est comment, ton nouveau chef?
-s	_course:s2.indef	Il est quelqu'un de calme.
 s	_course:s2.indef	Il est quelque part dans la voiture.
 s	_course:s2.indef	Il n'a rien dit de nouveau.
 s	_course:s2.indef	Il n'y a que cette chambre?
@@ -8523,7 +8515,6 @@ s	_course:s2.neg3	Vous partez quelque part cet été, toi et ta femme?
 s	_course:s2.neg3	À minuit, il n'y avait plus personne dans la rue.
 s	_course:s2.on	Attends, on frappe à la porte!
 s	_course:s2.on	Au Brésil, on parle portugais.
-s	_course:s2.on	Au Brésil, on y parle portugais.
 s	_course:s2.on	Au Québec, on parle français.
 s	_course:s2.on	Avec deux p.
 s	_course:s2.on	Ce fromage se mange avec du pain.

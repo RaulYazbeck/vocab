@@ -47,8 +47,9 @@ const course = lang => {
   return [
     C(p + "validate", lang, "tools/course/validate.mjs", L, { needs }),
     C(p + "t-unit", lang, "tools/course/t-unit.mjs", L, { needs }),
-    C(p + "keys", lang, "tools/course/keys.mjs", L, { needs }),
+    ...(lang === "fr" ? ["1/2", "2/2"].map(n => C(p + "keys-" + n[0], lang, "tools/course/keys.mjs", [...L, "--part", n], { needs })) : [C(p + "keys", lang, "tools/course/keys.mjs", L, { needs })]),
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
+    C(p + "t-width", lang, "tools/course/t-width.mjs", L, { browser: true, needs }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
       C(p + "t-edge", lang, "tools/course/t-edge.mjs", [], { browser: true }),
@@ -93,6 +94,7 @@ const CHECKS = [
   C("quests.t-quests-fr", "fr", "tools/quests/t-quests.mjs", [], { browser: true, slow: true, env: { APP: "fr" } }),
   // sync
   C("sync.test-merge", "both", "tools/sync/test-merge.mjs"),
+  C("sync.test-local-pack", "both", "tools/sync/test-local-pack.mjs"),
   C("sync.sim-two-devices", "both", "tools/sync/sim-two-devices.mjs", [], { browser: true }),
   C("sync.sim-two-devices-fr", "fr", "tools/sync/sim-two-devices.mjs", [], { browser: true, env: { APP: "fr" } }),
   // the French decks: append-only and no gap with the German decks (tools/decks)
@@ -111,6 +113,18 @@ const CHECKS = [
     C("vt.t-gamematrix-" + (i + 1), "de", "tools/verb-track/t-gamematrix.mjs", [], { browser: true, slow: true, env: { PART: "ranks,twists,bonus,rankup", ONLY: g } })),
   C("day.t-sounds-fr", "fr", "tools/day/t-sounds.mjs", [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } }),
   C("sync.test-hub-fr", "fr", "tools/sync/test-hub.mjs", [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } }),
+  // the German app's own tests that hold as they are on the French one (Session 12) —
+  // the rest of them play German words, and the French app has its own (t-french…)
+  ...["t-screens", "t-switch", "t-typing"].map(n => C(`vt.${n}-fr`, "fr", `tools/verb-track/${n}.mjs`, [], { browser: true, env: { APP: "fr" } })),
+  ...["t-gamesweep", "t-slots-edge", "t-slots-tense"].map(n => C(`vt.${n}-fr`, "fr", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr" } })),
+  ...["t-bonus", "t-dayend", "t-leave", "t-report", "t-scroll"].map(n => C(`day.${n}-fr`, "fr", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
+  ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C(`quests.${n}-fr`, "fr", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
+  ...["test-usage-archive", "test-voice-log"].map(n => C(`sync.${n}-fr`, "fr", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
+  C("vt.t-gamematrix-menu-fr", "fr", "tools/verb-track/t-gamematrix.mjs", [], { browser: true, slow: true, env: { APP: "fr", PART: "menu,runs" } }),
+  ...["match,blitz,rain", "gender,listen,plural", "cloze,scramble,builder", "cases,conj,timeline,boss", "thread,truefalse,typerush,timer"].map((g, i) =>
+    C(`vt.t-gamematrix-${i + 1}-fr`, "fr", "tools/verb-track/t-gamematrix.mjs", [], { browser: true, slow: true, env: { APP: "fr", PART: "ranks,twists,bonus,rankup", ONLY: g } })),
+  // both apps side by side: every screen has the same parts, and none speaks of the other's language
+  C("parity.screens", "both", "tools/fr-parity/t-screens-parity.mjs", [], { browser: true }),
   // voice (both apps)
   C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "runtime"], { slow: true }),
 ];

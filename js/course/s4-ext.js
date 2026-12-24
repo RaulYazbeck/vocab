@@ -60,7 +60,7 @@ cxPack({
         { t: "swap", from: "^ge\\w+$", to: "^\\w+end\\w*$", rule: "ext.which", hard: true, msg: "It's active and happening: the **-end** form, **{right}**." },
         { t: "swap", from: "^\\w+end\\w*$", to: "^(ge\\w+|\\w+(t|en)e[nrms]?)$", rule: "ext.which", hard: true, msg: "It's passive or already done: the Partizip II, **{right}**." },
         { t: "swap", from: "^(\\w+end|ge\\w+|\\w+iert)\\w*$", to: "^(\\w+end|ge\\w+|\\w+iert)(e|en|er|es|em)$", rule: "ext.build", msg: "Right word, wrong ending: **{right}** — it takes the adjective's ending." },
-        { t: "order", rule: "", msg: "Everything from the relative clause goes between the article and the noun, with the participle last: das **an der Ecke stehende** Haus." },
+        { t: "order", of: "^\\w+(end|t|en)(e|en|er|es|em)$", only: true, rule: "", msg: "Everything from the relative clause goes between the article and the noun, with the participle last: das **an der Ecke stehende** Haus." },
       ],
       drills: [
         // ── ours: unpack it ──

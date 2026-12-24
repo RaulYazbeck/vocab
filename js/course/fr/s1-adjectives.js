@@ -60,7 +60,7 @@ cxPack({
             "**ancien**: mon **ancien** prof (mi ex) / un meuble **ancien** (antiguo). **grand**: un **grand** homme (un gran hombre) / un homme **grand** (alto). **pauvre**: le **pauvre** homme (¡pobrecito!) / un homme **pauvre** (sin dinero).",
             "**propre**: ma **propre** chambre (mi propio cuarto) / une chambre **propre** (limpio). **cher**: mon **cher** ami (querido) / un hôtel **cher** (caro).",
             "Con semanas, meses y años, *pasado* y *próximo* van **después**: la semaine **dernière**, le mois **prochain**. *Último* y *siguiente* van **antes**: la **dernière** page, la **prochaine** fois.",
-            "Los colores concuerdan (une robe **verte**), menos los que son el nombre de una cosa: **marron** (castaña), **orange**: des yeux **marron**. Tampoco cambian con **clair** o **foncé**: une veste **bleu foncé**.",
+            "Los colores concuerdan (une robe **verte**), menos los que son el nombre de una cosa: **marron** (castaña), **orange** (**rose** sí concuerda: des fleurs **roses**): des yeux **marron**. Tampoco cambian con **clair** o **foncé**: une veste **bleu foncé**.",
           ],
           table: { head: ["Español", "Francés"], rows: [
             ["mi **ex** jefe", "mon **ancien** chef"],
@@ -78,7 +78,7 @@ cxPack({
           ],
           trap: "~~une robe marrone~~, ~~des chaussures oranges~~ → une robe **marron**, des chaussures **orange**. Y *la semana pasada* no es ~~la dernière semaine~~, sino la semaine **dernière**.",
           quiz: [
-            { at: "r1", k: "pick", q: "mi ex profesor", o: ["mon ancien professeur", "mon professeur ancien"], a: 0, why: "**ancien** antes = *ex*." },
+            { at: "r1", k: "pick", q: "mi exprofesor", o: ["mon ancien professeur", "mon professeur ancien"], a: 0, why: "**ancien** antes = *ex*." },
             { at: "r1", k: "pick", q: "un hombre alto", o: ["un homme grand", "un grand homme"], a: 0, why: "Después: el sentido literal, *alto*." },
             { at: "r2", k: "pick", q: "una camisa limpia", o: ["une chemise propre", "une propre chemise"], a: 0, why: "Después: *limpio*." },
             { at: "r2", k: "order", q: "Arma la oración: Tengo mi propio cuarto.", a: ["J'ai", "ma", "propre", "chambre"], why: "Antes: *propio*." },
@@ -147,7 +147,7 @@ cxPack({
         ] },
         // ── before or after: the meaning ──
         { id: "fx.ajf.2", t: "pick", title: "¿Antes o después?", how: "Las dos existen: ¿cuál dice lo del español?", items: [
-          { q: "Es mi ex jefe.", o: ["C'est mon ancien chef.", "C'est mon chef ancien."], a: ["C'est mon ancien chef."], r: ["ajf.old"] },
+          { q: "Es mi exjefe.", o: ["C'est mon ancien chef.", "C'est mon chef ancien."], a: ["C'est mon ancien chef."], r: ["ajf.old"] },
           { q: "Es un mueble antiguo.", o: ["C'est un meuble ancien.", "C'est un ancien meuble."], a: ["C'est un meuble ancien."], r: ["ajf.old"] },
           { q: "Tengo mi propio cuarto.", o: ["J'ai ma propre chambre.", "J'ai ma chambre propre."], a: ["J'ai ma propre chambre."], r: ["ajf.own"] },
           { q: "Quiero un plato limpio.", o: ["Je veux une assiette propre.", "Je veux une propre assiette."], a: ["Je veux une assiette propre."], r: ["ajf.own"] },
@@ -164,7 +164,7 @@ cxPack({
           { q: "J'ai acheté une table. (ancien = antigua)", a: ["J'ai acheté une table ancienne."], r: ["ajf.old"] },
           { q: "Elle a sa voiture. (propre = propio)", a: ["Elle a sa propre voiture."], r: ["ajf.own"] },
           { q: "Il met une chemise. (propre = limpia)", a: ["Il met une chemise propre."], r: ["ajf.own"] },
-          { q: "C'est une montre. (cher = cara)", a: ["C'est une montre chère."], r: ["ajf.own", "ajf.eux"] },
+          { q: "C'est une montre. (cher = cara)", a: ["C'est une montre chère."], also: ["C'est une montre très chère."], r: ["ajf.own", "ajf.eux"] },
           { q: "Voici mon ami Paul. (cher = querido)", a: ["Voici mon cher ami Paul."], r: ["ajf.own"] },
           { q: "Je descends à la station. (prochain = siguiente)", a: ["Je descends à la prochaine station."], r: ["ajf.last"] },
           { q: "C'est un homme. (grand = alto)", a: ["C'est un homme grand."], r: ["ajf.old"] },
@@ -197,16 +197,16 @@ cxPack({
         ] },
         // ── 2.25: production — answer ──
         { id: "f2.25", ex: "2.25", t: "answer", end: true, title: "¿Cómo es?", how: "Contesta con una oración completa y lo que hay en el paréntesis.", items: [
-          { q: "Qu'est-ce que tu as acheté ? (nouveau / ordinateur)", a: ["J'ai acheté un nouvel ordinateur."], r: ["ajf.bel"] },
+          { q: "Qu'est-ce que tu as acheté ? (nouveau / ordinateur)", a: ["J'ai acheté un nouvel ordinateur."], also: ["Je me suis acheté un nouvel ordinateur."], r: ["ajf.bel"] },
           { q: "De quelle couleur sont tes yeux ? (marron)", a: ["Mes yeux sont marron.", "Ils sont marron.", "J'ai les yeux marron."], r: ["ajf.color"] },
-          { q: "De quelle couleur est ta veste ? (gris foncé)", a: ["Ma veste est gris foncé.", "Elle est gris foncé."], r: ["ajf.color"] },
-          { q: "Qui est cette femme ? (ancien = ex / voisine)", a: ["C'est mon ancienne voisine.", "C'est notre ancienne voisine.", "C'est une ancienne voisine."], r: ["ajf.old"] },
+          { q: "De quelle couleur est ta veste ? (gris foncé)", a: ["Ma veste est gris foncé.", "Elle est gris foncé."], also: ["J'ai une veste gris foncé."], r: ["ajf.color"] },
+          { q: "Qui est cette femme ? (ancien = ex / voisine)", a: ["C'est mon ancienne voisine.", "C'est notre ancienne voisine.", "C'est une ancienne voisine."], also: ["C'est l'ancienne voisine.", "Cette femme est mon ancienne voisine."], r: ["ajf.old"] },
           { q: "Quand est-ce que tu es arrivé ? (la semana pasada)", a: ["Je suis arrivé la semaine dernière.", "Je suis arrivée la semaine dernière.", "La semaine dernière, je suis arrivé.", "La semaine dernière, je suis arrivée.", "Je suis arrivé la semaine passée.", "Je suis arrivée la semaine passée."], r: ["ajf.last"] },
           { q: "Quand est-ce que vous partez ? (el mes próximo)", a: ["Je pars le mois prochain.", "Nous partons le mois prochain.", "On part le mois prochain.", "Je partirai le mois prochain.", "Nous partirons le mois prochain.", "On partira le mois prochain.", "Je vais partir le mois prochain.", "Nous allons partir le mois prochain.", "On va partir le mois prochain."], r: ["ajf.last"] },
-          { q: "C'est un hôtel moderne ? (non, vieux)", a: ["Non, c'est un vieil hôtel.", "Non, il est vieux.", "Non, cet hôtel est vieux.", "Non, l'hôtel est vieux.", "Non, c'est un hôtel vieux."], r: ["ajf.bel"] },
-          { q: "Tu partages ta chambre ? (non, propre = propio)", a: ["Non, j'ai ma propre chambre."], r: ["ajf.own"] },
-          { q: "Comment est ta sœur ? (grand, sportif)", a: ["Elle est grande et sportive.", "Elle est grande et très sportive.", "Ma sœur est grande et sportive.", "Ma sœur est grande et très sportive.", "Elle est sportive et grande.", "Ma sœur est sportive et grande."], r: ["ajf.eux"] },
-          { q: "La soupe est bonne ? (non / froid / trop salé)", a: ["Non, elle est froide et trop salée.", "Non, elle est trop salée et froide.", "Non, la soupe est froide et trop salée.", "Non, elle est froide et elle est trop salée."], r: ["ajf.irr"] },
+          { q: "C'est un hôtel moderne ? (non, vieux)", a: ["Non, c'est un vieil hôtel.", "Non, il est vieux.", "Non, cet hôtel est vieux.", "Non, l'hôtel est vieux.", "Non, c'est un hôtel vieux."], also: ["Non, c'est un très vieil hôtel."], r: ["ajf.bel"] },
+          { q: "Tu partages ta chambre ? (non, propre = propio)", a: ["Non, j'ai ma propre chambre."], also: ["Non, je ne partage pas ma chambre, j'ai ma propre chambre.", "Non, moi, j'ai ma propre chambre."], r: ["ajf.own"] },
+          { q: "Comment est ta sœur ? (grand, sportif)", a: ["Elle est grande et sportive.", "Elle est grande et très sportive.", "Ma sœur est grande et sportive.", "Ma sœur est grande et très sportive.", "Elle est sportive et grande.", "Ma sœur est sportive et grande."], also: ["Elle est grande et elle est sportive.", "Elle est très grande et sportive."], r: ["ajf.eux"] },
+          { q: "La soupe est bonne ? (non / froid / trop salé)", a: ["Non, elle est froide et trop salée.", "Non, elle est trop salée et froide.", "Non, la soupe est froide et trop salée.", "Non, elle est froide et elle est trop salée."], also: ["Non, elle est trop salée et elle est froide."], r: ["ajf.irr"] },
         ] },
         // ── 2.26: production — build ──
         { id: "f2.26", ex: "2.26", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga en presente, elige la forma del adjetivo y ponlo en su lugar.", items: [
@@ -221,16 +221,16 @@ cxPack({
         ] },
         // ── 2.27: production — from Spanish ──
         { id: "f2.27", ex: "2.27", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Cuida la forma del adjetivo y su lugar.", items: [
-          { q: "Es un viejo amigo.", a: ["C'est un vieil ami."], r: ["ajf.bel"] },
+          { q: "Es un viejo amigo.", a: ["C'est un vieil ami."], also: ["C'est un vieux copain."], r: ["ajf.bel"] },
           { q: "Tengo un departamento nuevo.", a: ["J'ai un nouvel appartement.", "J'ai un appartement neuf.", "J'ai un nouvel appart.", "J'ai un appart neuf."], r: ["ajf.bel"] },
           { q: "Ella tiene los ojos cafés.", a: ["Elle a les yeux marron.", "Elle a des yeux marron.", "Ses yeux sont marron."], r: ["ajf.color"] },
-          { q: "Mi ex profesora vive en Lyon.", a: ["Mon ancienne professeure habite à Lyon.", "Mon ancienne professeure vit à Lyon.", "Mon ancienne professeur habite à Lyon.", "Mon ancienne professeur vit à Lyon.", "Mon ancienne prof habite à Lyon.", "Mon ancienne prof vit à Lyon."], r: ["ajf.old"] },
+          { q: "Mi exprofesora vive en Lyon.", a: ["Mon ancienne professeure habite à Lyon.", "Mon ancienne professeure vit à Lyon.", "Mon ancienne professeur habite à Lyon.", "Mon ancienne professeur vit à Lyon.", "Mon ancienne prof habite à Lyon.", "Mon ancienne prof vit à Lyon."], also: ["Mon ancienne enseignante habite à Lyon.", "Mon ex-prof habite à Lyon."], r: ["ajf.old"] },
           { q: "Nos vimos la semana pasada.", a: ["On s'est vus la semaine dernière.", "On s'est vues la semaine dernière.", "On s'est vu la semaine dernière.", "Nous nous sommes vus la semaine dernière.", "Nous nous sommes vues la semaine dernière.", "La semaine dernière, on s'est vus.", "La semaine dernière, on s'est vues.", "La semaine dernière, on s'est vu.", "La semaine dernière, nous nous sommes vus.", "La semaine dernière, nous nous sommes vues.", "On s'est vus la semaine passée.", "On s'est vues la semaine passée.", "On s'est vu la semaine passée.", "Nous nous sommes vus la semaine passée.", "Nous nous sommes vues la semaine passée."], r: ["ajf.last"] },
           { q: "Quiero mi propio cuarto.", a: ["Je veux ma propre chambre.", "Je veux avoir ma propre chambre.", "Je voudrais ma propre chambre.", "Je voudrais avoir ma propre chambre."], r: ["ajf.own"] },
           { q: "Mi hermana es muy trabajadora y muy seria.", a: ["Ma sœur est très travailleuse et très sérieuse.", "Ma sœur est très sérieuse et très travailleuse."], r: ["ajf.eux"] },
           { q: "¡Qué bonito día!", a: ["Quelle belle journée !", "Quel beau jour !", "Quelle jolie journée !"], r: ["ajf.fem"] },
           { q: "Es la última vez.", a: ["C'est la dernière fois."], r: ["ajf.last"] },
-          { q: "Ella compró unos zapatos bonitos.", a: ["Elle a acheté de belles chaussures.", "Elle a acheté des belles chaussures.", "Elle a acheté de jolies chaussures.", "Elle a acheté des jolies chaussures."], r: ["ajf.fem"] },
+          { q: "Ella compró unos zapatos bonitos.", a: ["Elle a acheté de belles chaussures.", "Elle a acheté des belles chaussures.", "Elle a acheté de jolies chaussures.", "Elle a acheté des jolies chaussures."], also: ["Elle s'est acheté de belles chaussures.", "Elle s'est acheté de jolies chaussures."], r: ["ajf.fem"] },
         ] },
         // ── 2.28: production — write your own ──
         { id: "f2.28", ex: "2.28", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

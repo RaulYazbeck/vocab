@@ -104,7 +104,7 @@ cxPack({
         { t: "swap", from: "^(sehr|viel)$", to: "^zu$", rule: "adv.zu", msg: "More than is good means *too*: **zu**." },
         { t: "swap", from: "^(oben|unten|draussen|drinnen|dort|hier|da)$", to: "^(dorthin|hierher|raus|rein|dahin|hin|her)$", rule: "adv.dir", hard: true, msg: "It's a movement (*wohin?*), so it's **{right}**." },
         { t: "swap", from: "^(dorthin|hierher|raus|rein|dahin|hin|her)$", to: "^(oben|unten|draussen|drinnen|dort|hier|da)$", rule: "adv.dir", hard: true, msg: "Nothing moves here (*wo?*), so it's **{right}**." },
-        { t: "missing", whole: true, tok: "^nach$", rule: "adv.dir", msg: "A movement up, down or out needs **nach**: **nach** oben, **nach** unten, **nach** draußen." },
+        { t: "missing", next: "^(oben|unten|draussen|drinnen|rechts|links|hause)$", whole: true, tok: "^nach$", rule: "adv.dir", msg: "A movement up, down or out needs **nach**: **nach** oben, **nach** unten, **nach** draußen." },
         { t: "swap", from: "^nicht$", to: "^kein\\w*$", rule: "adv.neg", msg: "With a noun, use gar or überhaupt + **{right}**." },
         { t: "missing", whole: true, tok: "^(gar|uberhaupt)$", rule: "adv.neg", msg: "*not at all* is **gar** nicht or **überhaupt** nicht." },
         { t: "pos", tok: "^genug$", rule: "adv.zu", msg: "genug goes **after** an adjective (groß genug) but before a noun (genug Geld)." },
@@ -212,7 +212,7 @@ cxPack({
           { q: "Wir treffen uns am Bahnhof. (immer)", a: ["Wir treffen uns immer am Bahnhof."], r: ["adv.order"] },
           { q: "Ich kann morgen nicht kommen. (leider)", a: ["Ich kann morgen leider nicht kommen.", "Ich kann leider morgen nicht kommen."], r: ["adv.order"] },
           { q: "Sie liest Bücher. (gern)", a: ["Sie liest gern Bücher."], r: ["adv.order"] },
-        ].map(it => ({ ...it, diag: [{ t: "order", rule: "adv.order", msg: "A short adverb goes after the verb and its pronouns, but before a noun or the rest: Ich sehe **ihn oft** · Ich trinke **oft Kaffee**." }] })) },
+        ].map(it => ({ ...it, diag: [{ t: "order", of: "^(oft|selten|immer|gern|nie|schon|meistens|leider|manchmal|wieder|noch|auch|bald|vielleicht|sofort)$", only: true, rule: "adv.order", msg: "A short adverb goes after the verb and its pronouns, but before a noun or the rest: Ich sehe **ihn oft** · Ich trinke **oft Kaffee**." }] })) },
         // ── our own: wo or wohin ──
         { id: "dadv.dir", t: "pick", title: "oben or nach oben?", how: "Where it is: oben, draußen, dort. Where it goes: nach oben, raus, dorthin.", items: [
           { q: "Das Schlafzimmer ist ___.", o: ["oben", "nach oben"], a: ["oben"], r: ["adv.dir"] },

@@ -135,7 +135,7 @@ cxPack({
         { id: "f12.4", ex: "12.4", t: "compose", title: "Pon las palabras en orden", how: "Usa todas las palabras. El tiempo puede ir al principio o al final.", items: [
           { w: ["demain", "à la plage", "nous", "allons"], a: ["Demain, nous allons à la plage.", "Nous allons à la plage demain.", "Nous allons demain à la plage."], r: ["ord.time"] },
           { w: ["au restaurant", "ce soir", "mange", "on"], a: ["Ce soir, on mange au restaurant.", "On mange au restaurant ce soir.", "On mange ce soir au restaurant."], r: ["ord.time"] },
-          { w: ["souvent", "au parc", "elle", "court", "le dimanche"], a: ["Le dimanche, elle court souvent au parc.", "Elle court souvent au parc le dimanche.", "Elle court souvent le dimanche au parc."], r: ["ord.adv", "ord.time"] },
+          { w: ["souvent", "au parc", "elle", "court", "le dimanche"], a: ["Le dimanche, elle court souvent au parc.", "Elle court souvent au parc le dimanche.", "Elle court souvent le dimanche au parc."], also: ["Souvent, elle court au parc le dimanche."], r: ["ord.adv", "ord.time"] },
           { w: ["une", "noire", "il", "petite", "a", "voiture"], a: ["Il a une petite voiture noire."], r: ["ord.adj"] },
           { w: ["beaucoup", "mon frère", "le soir", "travaille"], a: ["Mon frère travaille beaucoup le soir.", "Le soir, mon frère travaille beaucoup."], r: ["ord.adv"] },
           { w: ["toujours", "le train", "je", "le lundi", "prends"], a: ["Le lundi, je prends toujours le train.", "Je prends toujours le train le lundi."], r: ["ord.adv", "ord.time"] },
@@ -218,16 +218,16 @@ cxPack({
         ] },
         // ── 12.6: production — from Spanish ──
         { id: "f12.6", ex: "12.6", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Primero el verbo, luego el adverbio.", items: [
-          { q: "Siempre tomamos el metro.", a: ["Nous prenons toujours le métro.", "On prend toujours le métro."], r: ["ord.adv"] },
+          { q: "Siempre tomamos el metro.", a: ["Nous prenons toujours le métro.", "On prend toujours le métro."], also: ["On prend tout le temps le métro."], r: ["ord.adv"] },
           { q: "Tengo un carrito rojo.", a: ["J'ai une petite voiture rouge."], r: ["ord.adj"] },
           { q: "Mañana trabajo en la casa.", a: ["Demain, je travaille à la maison.", "Demain, je travaille chez moi.", "Demain, je vais travailler à la maison.", "Demain, je vais travailler chez moi."], r: ["ord.time"] },
           { q: "Mi hermana habla bien inglés.", a: ["Ma sœur parle bien anglais.", "Ma sœur parle bien l'anglais."], r: ["ord.adv"] },
-          { q: "Dormí bien.", a: ["J'ai bien dormi."], r: ["ord.pc"] },
-          { q: "¿Ya comiste?", a: ["Tu as déjà mangé ?"], r: ["ord.pc"] },
+          { q: "Dormí bien.", a: ["J'ai bien dormi."], also: ["J'ai bien dormi cette nuit."], r: ["ord.pc"] },
+          { q: "¿Ya comiste?", a: ["Tu as déjà mangé ?"], also: ["Vous avez déjà mangé ?", "Tu as déjà déjeuné ?"], r: ["ord.pc"] },
           { q: "Todavía no termino.", a: ["Je n'ai pas encore fini.", "Je n'ai pas encore terminé.", "Je n'ai toujours pas fini.", "Je n'ai toujours pas terminé."], r: ["ord.neg"] },
           { q: "Ayer trabajé mucho.", a: ["Hier, j'ai beaucoup travaillé."], r: ["ord.pc", "ord.late"] },
           { q: "Regresé tarde.", a: ["Je suis rentré tard.", "Je suis rentrée tard.", "Je suis revenu tard.", "Je suis revenue tard."], r: ["ord.late"] },
-          { q: "No entendí bien la pregunta.", a: ["Je n'ai pas bien compris la question.", "J'ai mal compris la question."], r: ["ord.neg"] },
+          { q: "No entendí bien la pregunta.", a: ["Je n'ai pas bien compris la question.", "J'ai mal compris la question."], also: ["Je n'ai pas très bien compris la question."], r: ["ord.neg"] },
         ] },
         // ── 12.7: production — write your own ──
         { id: "f12.7", ex: "12.7", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

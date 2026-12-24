@@ -64,7 +64,7 @@ cxPack({
         { t: "swap", from: "^ge\\w+$", to: "^\\w+end\\w*$", rule: "pta.pres", hard: true, msg: "It is happening at that moment: the **-d** form, **{right}**." },
         { t: "swap", from: "^\\w+end\\w*$", to: "^ge\\w+$|^\\w+(t|en)e[nrms]?$", rule: "pta.past", hard: true, msg: "It is done already: the Partizip II, **{right}**." },
         { t: "swap", from: "^(\\w+end|ge\\w+|\\w+iert)\\w*$", to: "^(\\w+end|ge\\w+|\\w+iert)(e|en|er|es|em)$", rule: "pta.end", msg: "Right word, wrong ending: **{right}**. It takes the adjective's ending." },
-        { t: "grow", add: "(e|en|er|es|em)$", rule: "pta.end", msg: "Before a noun it needs the adjective's ending: **{right}**." },
+        { t: "grow", noun: false, is: "\\w{2,}(end|t|en)(e|en|er|es|em)", add: "(e|en|er|es|em)$", rule: "pta.end", msg: "Before a noun it needs the adjective's ending: **{right}**." },
       ],
       drills: [
         // ── Übung 29•11: the present participle ──

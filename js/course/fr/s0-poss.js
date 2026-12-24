@@ -87,6 +87,7 @@ cxPack({
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
+        { t: "swap", from: "^copine$", to: "^amie$", rule: "", msg: "*Ma copine* también se dice (y puede ser *mi novia*); aquí practicas **mon amie**.", hard: true },
         { t: "swap", from: "^(ma|ta|sa)$", to: "^(mon|ton|son)$", rule: "", msg: "Aquí va **{right}**: la palabra es masculina o empieza con vocal." },
         { t: "swap", from: "^(mon|ton|son)$", to: "^(ma|ta|sa)$", rule: "pss.mon", msg: "La palabra es femenina: **{right}**." },
         { t: "swap", from: "^(son|sa|ses)$", to: "^(leur|leurs)$", rule: "pss.leur", msg: "Es de ellos (varias personas): **{right}**." },
@@ -200,16 +201,17 @@ cxPack({
         ] },
         // ── 3.16: production — from Spanish ──
         { id: "f3.16", ex: "3.16", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Cuidado con *su* y con las vocales.", items: [
-          { q: "Mi hermana vive en París.", a: ["Ma sœur habite à Paris.", "Ma sœur vit à Paris."], r: ["pss.mon"] },
-          { q: "Es mi amiga Ana.", a: ["C'est mon amie Ana."], r: ["pss.vowel"] },
-          { q: "¿Dónde están tus llaves?", a: ["Où sont tes clés ?", "Tes clés sont où ?", "Elles sont où, tes clés ?"], r: ["pss.mon"] },
+          { q: "Mi hermana vive en París.", a: ["Ma sœur habite à Paris.", "Ma sœur vit à Paris."], also: ["Ma sœur habite Paris."], r: ["pss.mon"] },
+          { q: "Es mi amiga Ana.", a: ["C'est mon amie Ana."], also: ["Voici mon amie Ana.", "C'est Ana, mon amie."], r: ["pss.vowel"] },
+          { q: "¿Dónde están tus llaves?", a: ["Où sont tes clés ?", "Tes clés sont où ?", "Elles sont où, tes clés ?"], also: ["Où se trouvent tes clés ?"], r: ["pss.mon"] },
           { q: "Paul busca su maleta.", a: ["Paul cherche sa valise."], r: ["pss.son"] },
-          { q: "Mis papás venden su casa.", a: ["Mes parents vendent leur maison."], r: ["pss.leur"] },
+          { q: "Mis papás venden su casa.", a: ["Mes parents vendent leur maison."], also: ["Mes parents sont en train de vendre leur maison."], r: ["pss.leur"] },
+          { q: "Es el gato de mi hermana.", a: ["C'est le chat de ma sœur."], r: ["dmo.de"] },
           { q: "Es la bicicleta de Marie.", a: ["C'est le vélo de Marie.", "C'est la bicyclette de Marie."], r: ["dmo.de"] },
-          { q: "Este hotel es caro.", a: ["Cet hôtel est cher."], r: ["dmo.cet"] },
-          { q: "Me gusta esta ciudad.", a: ["J'aime cette ville.", "J'aime bien cette ville.", "Cette ville me plaît."], r: ["dmo.ce"] },
+          { q: "Este hotel es caro.", a: ["Cet hôtel est cher."], also: ["Il est cher, cet hôtel.", "Cet hôtel coûte cher."], r: ["dmo.cet"] },
+          { q: "Me gusta esta ciudad.", a: ["J'aime cette ville.", "J'aime bien cette ville.", "Cette ville me plaît."], also: ["J'aime beaucoup cette ville."], r: ["dmo.ce"] },
           { q: "Nuestros hijos hablan francés.", a: ["Nos enfants parlent français."], r: ["pss.mon"] },
-          { q: "Hoy en la noche trabajo.", a: ["Ce soir, je travaille."], r: ["dmo.ce"] },
+          { q: "Hoy en la noche trabajo.", a: ["Ce soir, je travaille."], also: ["Cette nuit, je travaille.", "Je travaille cette nuit.", "Ce soir, je vais travailler."], r: ["dmo.ce"] },
         ] },
         // ── 3.19: production — write your own ──
         { id: "f3.19", ex: "3.19", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

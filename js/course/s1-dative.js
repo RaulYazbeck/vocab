@@ -91,9 +91,12 @@ cxPack({
         { t: "swap", from: "^der$", to: "^dem$", rule: "dat.art", msg: "Masculine and neuter nouns take **dem** in the dative." },
         { t: "swap", from: "^(dem|die)$", to: "^der$", rule: "dat.art", msg: "A feminine noun takes **der** in the dative." },
         { t: "swap", from: "^(die|das)$", to: "^(dem|den)$", rule: "dat.art", msg: "The person who gets something is in the dative: **{right}**." },
-        { t: "ending", stem: "k?ein", rule: "dat.art", msg: "Right word, wrong ending: **{right}**. In the dative: einem (m, n), einer (f), keinen (plural)." },
-        { t: "ending", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "dat.words", msg: "Right word, wrong ending: **{right}**. Dative endings: -em (m, n), -er (f), -en (plural)." },
-        { t: "ending", stem: "(alt|neu|klein|nett|jung|gross|lieb|best(?!ell)|freundlich|krank|italienisch)", rule: "dat.adj", msg: "After an article in the dative, the adjective ends in **-en**: {right}." },
+        { t: "ending", is: "k?eine[mr]|keinen", stem: "k?ein", rule: "dat.art", msg: "Right word, wrong ending: **{right}**. In the dative: einem (m, n), einer (f), keinen (plural)." },
+        { t: "ending", stem: "k?ein", rule: "dat.art", msg: "Right word, wrong ending: **{right}**." },
+        { t: "ending", is: "\\w+e?(em|er|en|rn)", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "dat.words", msg: "Right word, wrong ending: **{right}**. Dative endings: -em (m, n), -er (f), -en (plural)." },
+        { t: "ending", stem: "(dies|jed|welch|mein|dein|sein|ihr|unser|eu)", rule: "dat.words", msg: "Right word, wrong ending: **{right}**." },
+        { t: "ending", is: "\\w+en", stem: "(alt|neu|klein|nett|jung|gross|lieb|best(?!ell)|freundlich|krank|italienisch)", rule: "dat.adj", msg: "After an article in the dative, the adjective ends in **-en**: {right}." },
+        { t: "ending", stem: "(alt|neu|klein|nett|jung|gross|lieb|best(?!ell)|freundlich|krank|italienisch)", rule: "dat.adj", msg: "Right word, wrong ending: **{right}**." },
       ],
       drills: [
         // ── our own: recognise the dative ──

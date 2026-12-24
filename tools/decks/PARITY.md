@@ -139,7 +139,7 @@ Every card matched in the twin deck.
 ### a2_school (34) ↔ a2_escuela (29)
 
 **Covered elsewhere:** die Tafel → *le tableau* (a1_ocio (A1)) · der Stift → *le stylo* (a1_ocio (A1)) · das Beispiel → *l'exemple* (a1_funcion (A1))
-**Not needed:** der Antwortbogen (the answer sheet) — an exam-paper word; the DELF deck has «la consigne», «l'épreuve» · Religion (religion (subject)) — French public schools teach no religion (laïcité) · die Sozialkunde (social studies) — French school's «éducation morale et civique» isn't A2 vocabulary · Französisch (French (language)) — the German deck's own language; its French twin is «l'espagnol» (the learner's)
+**Not needed:** der Antwortbogen (the answer sheet) — an exam-paper word; the DELF deck has «la consigne», «l'épreuve» · Religion (religion (subject)) — French public schools teach no religion (laïcité) · die Sozialkunde (the social studies) — French school's «éducation morale et civique» isn't A2 vocabulary · Französisch (French (language)) — the German deck's own language; its French twin is «l'espagnol» (the learner's)
 
 ### a2_home (25) ↔ a2_casa (23)
 
