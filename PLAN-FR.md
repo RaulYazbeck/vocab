@@ -33,7 +33,7 @@ Every gap of the audit of 14 December 2026 is closed. Feature by feature, with t
 | Tap or select to hear · hints masked · verb form in an old card · gender clue · word-order rule | yes | off or none | **closed** (Session 2) |
 | Games | 17 + verb lab | 15 | **closed** (Session 2): 17 + verb lab, with 🧩 Artículos and 🔢 Concordancia |
 | Collections, quests, Path | yes | no plurals | **closed** (Session 2) |
-| Tests | course, verb track, day, quests, sync, audio | verb track, some runs | **closed**: 123 checks in `check-all`: 52 on the French app, 4 on both |
+| Tests | course, verb track, day, quests, sync, audio | verb track, some runs | **closed**: 127 checks in `check-all`: 54 on the French app, 5 on both |
 
 What is **not** a gap: the verb track (already full in French), the Path, SRS,
 sync, backup, idioms (96 French vs 80 German), day rollover/travel, quests
@@ -2162,11 +2162,13 @@ German's Anki forecast: 19 px too wide, **its bars invisible**, and its day tabl
 
 **6 · Tracking.** 330 days of each app, day by day: logs, usage report, course credits, cloud round trips agree. Two of the simulation's own
 expectations were wrong and are corrected: a 30-question test-out is one card, with no place for a bonus round between questions.
-@@SIM@@
+Two real slips, both apps, fixed: after a passed test-out the day's plan asked one answer more than the course has (a half rounded up twice); with two
+quests open, one needing less than its share, the rest of the room went unused (Regular 28 cards, Long 30, for the same day).
 
 **7 · Voice.** The 746 recordings that waited are made (29,485 characters; December **923,170**, stop set at 930,000, nothing charged).
 
-@@TESTS@@
+**8 · Tests.** The full `check-all`: **127 / 127**, `audio.tests` among them (123 before, 1 split in two and 3 new). `--matrix`: German **54 / 54**, French **42 / 54**, the same four
+situations as before (half the days skipped, a long break in spring, a start months late). No German check was loosened.
 
 **For whoever comes next.** (a) December is closed for voice: some 26,000 characters to the ceiling. (b) `thread-ear`, about 216,000, is optional: the phone's voice reads those forms.
 (c) A version older than this one can't read a packed copy: don't publish an older `state.js` again. (d) `sim-app` for over 200 days needs some 6 GB of memory: one at a time.

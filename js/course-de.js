@@ -2030,7 +2030,8 @@ function cxPlanTarget(cx) { return cx ? Math.round((cx.q || 0) * (typeof PLAN_K 
 function cxPlanTrim(secId) {
   const plan = S.path && S.path.plan;
   if (!plan || plan.day !== studyToday() || !plan.cx || !plan.cx.cut || !plan.cx.cut[secId]) return;
-  plan.cx.q = Math.max(0, Math.round(plan.cx.q - plan.cx.cut[secId]));
+  // (down: half of 17 is 8.5 and q was already rounded up with it — rounded up again, the plan asked one answer more than the course has)
+  plan.cx.q = Math.max(0, Math.floor(plan.cx.q - plan.cx.cut[secId]));
   delete plan.cx.cut[secId];
   if (typeof planTarget !== "function") return;
   const t = typeof planTargetOf === "function" ? planTargetOf(plan) : plan.target;
