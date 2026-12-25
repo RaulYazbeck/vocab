@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadCourse, courseFiles, ROOT, LANG } from "./load.mjs";
+import { checkTexts } from "./texts.mjs";
 
 // --lang fr: the French validator (its own file; it exits when done).
 if (LANG === "fr") await import("../course-fr/validate-fr.mjs");
@@ -31,9 +32,12 @@ const C = loadCourse();
 const { CX } = C;
 const blueprint = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/book/blueprint.json"), "utf8"));
 
+// ── 📖 Read and listen: the texts, the sound pairs ──
+checkTexts(C, "de", ok);
+
 // ── files ──
 const listed = courseFiles();
-const onDisk = ["js/course-de.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course")).filter(f => f.endsWith(".js")).map(f => "js/course/" + f)];
+const onDisk = ["js/course-de.js", "js/course-read.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course")).filter(f => f.endsWith(".js")).map(f => "js/course/" + f)];
 onDisk.forEach(f => ok(listed.includes(f), `de/index.html loads ${f}`));
 ok(listed[0] === "js/course-de.js" && listed[listed.length - 1] === "js/course-ui.js", "the engine first, the screens last");
 // (Since the French course — PLAN-FR.md, Session 1 — the French app loads the shared engine and

@@ -20,6 +20,7 @@ import { loadCourse, courseFiles, ROOT } from "../course/load.mjs";
 import { DONE_FR, blueprintOf } from "../course/session.mjs";
 import { enTexts } from "../course/en.mjs";
 import { cxtKeys } from "./strings.mjs";
+import { checkTexts } from "../course/texts.mjs";
 
 let pass = 0, fail = 0;
 const bad = [];
@@ -30,10 +31,13 @@ const { CX } = C;
 const inv = blueprintOf("fr");
 const parity = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/course-fr/parity.json"), "utf8"));
 
+// ── 📖 Leer y escuchar: the texts, the sound pairs ──
+checkTexts(C, "fr", ok);
+
 // ── files ──
 {
   const listed = courseFiles("fr"), de = courseFiles("de");
-  const onDisk = ["js/course-fr.js", "js/course-de.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course/fr")).filter(f => f.endsWith(".js")).map(f => "js/course/fr/" + f)];
+  const onDisk = ["js/course-fr.js", "js/course-de.js", "js/course-read.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course/fr")).filter(f => f.endsWith(".js")).map(f => "js/course/fr/" + f)];
   onDisk.forEach(f => ok(listed.includes(f), `fr/index.html loads ${f}`));
   ok(listed[0] === "js/course-fr.js" && listed[1] === "js/course-de.js" && listed[2] === "js/course/fr/plan.js" && listed[listed.length - 1] === "js/course-ui.js", "the French side first, then the engine and the skeleton, the screens last");
   ok(listed.indexOf("js/course/fr/es.js") === listed.length - 2, "the Spanish (es.js) right before the screens");

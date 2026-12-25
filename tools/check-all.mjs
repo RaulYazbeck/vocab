@@ -50,6 +50,7 @@ const course = lang => {
     ...(lang === "fr" ? ["1/2", "2/2"].map(n => C(p + "keys-" + n[0], lang, "tools/course/keys.mjs", [...L, "--part", n], { needs })) : [C(p + "keys", lang, "tools/course/keys.mjs", L, { needs })]),
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
     C(p + "t-width", lang, "tools/course/t-width.mjs", L, { browser: true, needs }),
+    C(p + "t-read", lang, "tools/course/t-read.mjs", L, { browser: true, needs }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
       C(p + "t-edge", lang, "tools/course/t-edge.mjs", [], { browser: true }),

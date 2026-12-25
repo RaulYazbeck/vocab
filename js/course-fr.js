@@ -976,7 +976,48 @@ const CXF_ES = {
   "Coming": "Próximo",
   "Not yet": "Todavía no",
   "{0} questions from everything you've learned, A1 to B1 — about 15 minutes, in one go. No sheet to peek at: what you miss goes back into your reviews.": "{0} preguntas de todo lo que ya viste, de A1 a B1: unos 15 minutos, de una sola vez. Sin fichas a la mano: lo que falles vuelve a tus repasos.",
-  "Then a text to write, as in the DELF: today or another day.": "Después, un texto como en el DELF: hoy mismo u otro día.",
+  // 📖 Leer y escuchar (course-read.js)
+  "Read and listen": "Leer y escuchar",
+  "texts, recordings, similar sounds": "textos, audios, sonidos parecidos",
+  "<b>Your mock's listening</b> is still to do": "<b>El audio de tu simulacro</b> está pendiente",
+  "<b>Your mock's reading</b> is still to do": "<b>La lectura de tu simulacro</b> está pendiente",
+  "Now the listening 🎧": "Ahora el audio 🎧",
+  "Now the reading text 📖": "Ahora la lectura 📖",
+  "Then something to listen to, something to read and a text to write, as in the DELF: today or another day.": "Después, un audio, una lectura y un texto para escribir, como en el DELF: hoy mismo u otro día.",
+  "Then a short text to read, with questions: today or another day.": "Después, una lectura corta con preguntas: hoy mismo u otro día.",
+  "best {0}/{1}": "tu mejor: {0}/{1}",
+  "{0} more to come": "Faltan {0} por abrir",
+  "the next one opens after the lesson “{0}”": "el siguiente se abre después de la lección «{0}»",
+  "Extra practice, whenever you like: it changes nothing in your lessons or reviews.": "Práctica extra, cuando quieras: no cambia nada en tus lecciones ni en tus repasos.",
+  "Read": "Leer",
+  "Similar sounds": "Sonidos parecidos",
+  "The voice is off: turn it on in ⚙️ Settings to listen.": "La voz está apagada: préndela en ⚙️ Ajustes para escuchar.",
+  "Listen again": "Escuchar otra vez",
+  "Slower": "Más lento",
+  "Stop": "Parar",
+  "Played once": "Lo oíste una vez",
+  "Played {0} times": "Lo oíste {0} veces",
+  "Read the questions first, then listen: twice, as in an exam.": "Lee primero las preguntas y luego escucha dos veces, como en el examen.",
+  "The mock's listening": "El audio del simulacro",
+  "The mock's reading": "La lectura del simulacro",
+  "Words of the text": "Palabras del texto",
+  "{0} of {1} right": "{0} de {1} bien",
+  "The text is above now: tap a line to hear it again.": "Arriba ya está el texto: toca una línea para oírla otra vez.",
+  "You read it instead of listening, so this score isn't kept.": "Lo leíste en vez de escucharlo, así que este resultado no se guarda.",
+  "Look for the line in the text that gives each answer.": "Busca en el texto la línea que da cada respuesta.",
+  "1 question left": "Falta 1 pregunta",
+  "{0} questions left": "Faltan {0} preguntas",
+  "Can't listen now? Read it instead": "¿No puedes escuchar ahora? Léelo",
+  "Listening:": "Audio:",
+  "Reading:": "Lectura:",
+  "{0} questions": "{0} preguntas",
+  "A short recording with questions, as in the exam. It has its own score: your mock's result stays as it is.": "Un audio corto con preguntas, como en el examen. Lleva su propio resultado: el de tu simulacro no cambia.",
+  "A short text with questions, as in the exam. It has its own score: your mock's result stays as it is.": "Un texto corto con preguntas, como en el examen. Lleva su propio resultado: el de tu simulacro no cambia.",
+  "Listen 🎧": "Escuchar 🎧",
+  "Read it 📖": "Leer 📖",
+  "Which word do you hear?": "¿Qué palabra oyes?",
+  "It was “{0}”. Tap each one to compare them.": "Era «{0}». Toca cada una para compararlas.",
+  "Next": "Siguiente",
   "Due {0} — {1} days left": "Hasta el {0}: quedan {1} días",
   "Start the {0} mock ▶": "Empezar el simulacro ▶",
   " · a few days late": " · con unos días de atraso",
@@ -1018,11 +1059,11 @@ const CXF_EXAM = { name: "DELF B1", mocks: true, screen: true, skills: ["Compren
   },
   about: `<details class="gr-how ex-about"><summary>ℹ️ Qué pide el DELF B1</summary>
       <p>Cuatro partes de 25 puntos. Se aprueba con <b>50 de 100</b> y al menos <b>5 en cada parte</b>.</p>
-      <p><b>🎧 Comprensión oral</b> (unos 25 min): grabaciones cortas que se oyen dos veces. <b>En la app:</b> las preguntas 🎧 y la voz de cada oración. <b>Fuera:</b> radio y pódcast en francés, un poco cada día.</p>
-      <p><b>📖 Comprensión escrita</b> (unos 45 min): encontrar datos en varios textos y entender un artículo. <b>En la app:</b> las fichas, los diálogos y las palabras. <b>Fuera:</b> una noticia corta al día.</p>
+      <p><b>🎧 Comprensión oral</b> (unos 25 min): grabaciones cortas que se oyen dos veces. <b>En la app:</b> los audios de 🧩 Practicar › Leer y escuchar, el de cada simulacro y la voz de cada oración. <b>Fuera:</b> radio y pódcast en francés, un poco cada día.</p>
+      <p><b>📖 Comprensión escrita</b> (unos 45 min): encontrar datos en varios textos y entender un artículo. <b>En la app:</b> las lecturas de 🧩 Practicar › Leer y escuchar y la de cada simulacro. <b>Fuera:</b> una noticia corta al día.</p>
       <p><b>✍️ Producción escrita</b> (45 min): un texto de al menos <b>160 palabras</b> con tu opinión o tu experiencia. <b>En la app:</b> ✍️ Escritura y el texto de cada simulacro. <b>Fuera:</b> que Claude o alguien te lo corrija.</p>
       <p><b>🗣️ Producción oral</b> (unos 15 min, más 10 para preparar la última parte): hablar de ti, resolver una situación con el examinador y defender una opinión a partir de un texto. <b>En la app:</b> las unidades 💬. <b>Fuera:</b> hablar con personas, unas tres horas por semana. Es lo que más ayuda.</p>
-      <p><b>Los simulacros:</b> dos al mes, cada uno con una semana para hacerlo. El de mediados de mes se abre el día 8 y vence el 15; el de fin de mes se abre una semana antes del último día y vence ese día. Sale en tu tarjeta de Hoy hasta que lo haces. ¿Se te pasó la fecha? Hazlo de todos modos (queda como atrasado) hasta que se abra el siguiente. Solo se guarda tu primer intento. El simulacro revisa gramática y escritura: no califica tu oído ni cómo hablas.</p>
+      <p><b>Los simulacros:</b> dos al mes, cada uno con una semana para hacerlo. El de mediados de mes se abre el día 8 y vence el 15; el de fin de mes se abre una semana antes del último día y vence ese día. Sale en tu tarjeta de Hoy hasta que lo haces. ¿Se te pasó la fecha? Hazlo de todos modos (queda como atrasado) hasta que se abra el siguiente. Solo se guarda tu primer intento. Después de las 20 preguntas vienen un audio, una lectura y un texto para escribir, cada uno con su propio resultado. Lo que ningún simulacro califica es cómo hablas.</p>
     </details>`,
 };
 

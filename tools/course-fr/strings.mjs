@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/screens.js", "js/grammar-ui.js"];
+export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/course-read.js", "js/screens.js", "js/grammar-ui.js"];
 
 // The first argument of every cxT( … ) in a source text.
 function firstArgs(src, fn = "cxT") {

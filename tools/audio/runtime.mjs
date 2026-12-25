@@ -21,7 +21,7 @@
 // level go with the first). The full list is large (German ~700k
 // characters, French ~510k), more than one month of Google's free tier,
 // so it is recorded level by level, a month apart. --skip leaves out
-// sources (cloze, idioms, sheets, tables, quiz, course, course-sheets, track, conj, thread, thread-ear, agree). Both
+// sources (cloze, idioms, sheets, tables, quiz, course, course-sheets, reading, track, conj, thread, thread-ear, agree). Both
 // are remembered in the file's first line, so a plain re-run (after
 // adding verbs or sheets) keeps them. --verbs lists single verbs whose
 // forms go in whatever their level (a month's leftover characters spent on
@@ -169,6 +169,8 @@ const found = await page.evaluate(() => {
       tables(sh); quiz(sh);
     });
   }
+  // 📖 Read and listen (course-read.js): the texts' lines and the sound pairs' words.
+  if (typeof cxrSayAll === "function") cxrSayAll().forEach(([t, k]) => add(t, k, "_course:read", "", "reading"));
   return out;
 });
 await browser.close(); srv.close();
