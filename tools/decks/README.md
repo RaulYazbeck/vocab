@@ -18,6 +18,9 @@ a1_saludos …), card by card. `parity-map.json` holds what that reading found:
 
 - `frBefore` — each French deck's size before Session 3 and a fingerprint of
   those words. `--check` fails if any of them changed or moved (append-only).
+  It covers the Spanish too: correcting a card's Spanish on purpose means
+  refreshing that deck's `fp`, once every French word is proved to be in its
+  old place (25 Dec 2026: 14 decks, after the full check of the cards).
   `--freeze` records decks that have no entry yet (a new French deck): run it
   **before** appending to such a deck.
 - `decks` — per German deck: its French twin (`fr`), how many German cards were

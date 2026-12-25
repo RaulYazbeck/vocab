@@ -18,14 +18,12 @@ s	_agree	Elle est attentive.
 s	_agree	Elle est autorisée.
 s	_agree	Elle est basse.
 s	_agree	Elle est blonde.
-s	_agree	Elle est bonne.
 s	_agree	Elle est brillante.
 s	_agree	Elle est bruyante.
 s	_agree	Elle est canadienne.
 s	_agree	Elle est carrée.
 s	_agree	Elle est cassée.
 s	_agree	Elle est centrale.
-s	_agree	Elle est chaude.
 s	_agree	Elle est chère.
 s	_agree	Elle est claire.
 s	_agree	Elle est colorée.
@@ -225,14 +223,12 @@ s	_agree	Elles sont attentives.
 s	_agree	Elles sont autorisées.
 s	_agree	Elles sont basses.
 s	_agree	Elles sont blondes.
-s	_agree	Elles sont bonnes.
 s	_agree	Elles sont brillantes.
 s	_agree	Elles sont bruyantes.
 s	_agree	Elles sont canadiennes.
 s	_agree	Elles sont carrées.
 s	_agree	Elles sont cassées.
 s	_agree	Elles sont centrales.
-s	_agree	Elles sont chaudes.
 s	_agree	Elles sont chères.
 s	_agree	Elles sont claires.
 s	_agree	Elles sont colorées.
@@ -426,14 +422,12 @@ s	_agree	Ils sont artificiels.
 s	_agree	Ils sont attentifs.
 s	_agree	Ils sont autorisés.
 s	_agree	Ils sont blonds.
-s	_agree	Ils sont bons.
 s	_agree	Ils sont brillants.
 s	_agree	Ils sont bruyants.
 s	_agree	Ils sont canadiens.
 s	_agree	Ils sont carrés.
 s	_agree	Ils sont cassés.
 s	_agree	Ils sont centraux.
-s	_agree	Ils sont chauds.
 s	_agree	Ils sont chers.
 s	_agree	Ils sont clairs.
 s	_agree	Ils sont colorés.
@@ -585,6 +579,12 @@ s	_agree	Ils sont élégants.
 s	_agree	Ils sont épicés.
 s	_agree	Ils sont épuisés.
 s	_agree	Ils sont étroits.
+s	_agree	La soupe est bonne.
+s	_agree	La soupe est chaude.
+s	_agree	Les plats sont bons.
+s	_agree	Les plats sont chauds.
+s	_agree	Les soupes sont bonnes.
+s	_agree	Les soupes sont chaudes.
 w	_agree	les accès
 w	_agree	les agneaux
 w	_agree	les baux
@@ -1481,7 +1481,6 @@ s	_course:s0.plural	La maison est belle.
 s	_course:s0.plural	La maison est grande.
 s	_course:s0.plural	La porte est ouverte.
 s	_course:s0.plural	La robe est blanche.
-s	_course:s0.plural	La soupe est bonne.
 s	_course:s0.plural	La voiture est blanche.
 s	_course:s0.plural	Le gâteau est bon.
 s	_course:s0.plural	Le jardin est beau.
@@ -2368,8 +2367,6 @@ s	_course:s1.adj	Mon ancien appartement était petit et sombre. J'ai un nouvel a
 s	_course:s1.adj	Mon ancien appartement était plus petit.
 s	_course:s1.adj	Mon ancienne prof habite à Lyon.
 s	_course:s1.adj	Mon ancienne prof vit à Lyon.
-s	_course:s1.adj	Mon ancienne professeur habite à Lyon.
-s	_course:s1.adj	Mon ancienne professeur vit à Lyon.
 s	_course:s1.adj	Mon ancienne professeure habite à Lyon.
 s	_course:s1.adj	Mon ancienne professeure vit à Lyon.
 s	_course:s1.adj	Mon frère est sérieux.
@@ -7890,7 +7887,7 @@ s	_course:s2.ge	En sortant de la gare, tu verras un grand hôtel.
 s	_course:s2.ge	En voyant la facture, j'ai eu peur.
 s	_course:s2.ge	En écoutant des chansons.
 s	_course:s2.ge	Ferme la porte en partant.
-s	_course:s2.ge	Il a accepté ce travail en sachant bien que c'était difficile.
+s	_course:s2.ge	Il a accepté ce travail en sachant que c'était difficile.
 s	_course:s2.ge	Il a eu son accident en changeant de file.
 s	_course:s2.ge	Il a eu un accident en changeant de file.
 s	_course:s2.ge	Il a perdu dix kilos en mangeant moins de sucre.
@@ -9975,7 +9972,6 @@ s	_course:s2.sjuse	Elle habite à Paris.
 s	_course:s2.sjuse	Elle n'est pas certaine que nous puissions entrer.
 s	_course:s2.sjuse	Elle ne pense pas que ce film soit intéressant.
 s	_course:s2.sjuse	Elle parle japonais?
-s	_course:s2.sjuse	Elle perd son travail.
 s	_course:s2.sjuse	Elle préfère que nous prenions le train.
 s	_course:s2.sjuse	Il conduit la nuit.
 s	_course:s2.sjuse	Il est important que les parents aient du temps et qu'ils écoutent leurs enfants.
@@ -10158,6 +10154,7 @@ s	_course:s2.sjuse	Oui, je suis triste que mon frère parte.
 s	_course:s2.sjuse	Oui, je suis très content de travailler ici.
 s	_course:s2.sjuse	Oui, je suis très contente de travailler ici.
 s	_course:s2.sjuse	Quel dommage que tu ne puisses pas venir!
+s	_course:s2.sjuse	Son mari perd son travail.
 s	_course:s2.sjuse	Ton frère part vivre au Canada?
 s	_course:s2.sjuse	Tu as un bon travail.
 s	_course:s2.sjuse	Tu es content de ton travail?
@@ -11123,7 +11120,7 @@ s	_course:s3.opinion	Ce texte parle de la pollution.
 s	_course:s3.opinion	Ce texte parle de la pub.
 s	_course:s3.opinion	Ce texte parle de la publicité.
 s	_course:s3.opinion	Ce texte parle du sport.
-s	_course:s3.opinion	Certains pays, comme le Danemark, par exemple, ont beaucoup de pistes cyclables.
+s	_course:s3.opinion	Certains pays, le Danemark par exemple, ont beaucoup de pistes cyclables.
 s	_course:s3.opinion	Certes, c'est cher, mais ça dure longtemps.
 s	_course:s3.opinion	Certes, c'est loin, mais le trajet est beau.
 s	_course:s3.opinion	Certes, elles sont chères, mais je suis pour.
@@ -11751,6 +11748,7 @@ s	_course:s3.travel	La douche ne fonctionne pas.
 s	_course:s3.travel	La douche ne marche pas.
 s	_course:s3.travel	La taxe de séjour n'est pas comprise.
 s	_course:s3.travel	La taxe est comprise?
+s	_course:s3.travel	La télé est en panne.
 s	_course:s3.travel	La télé ne fonctionne pas.
 s	_course:s3.travel	La télé ne marche pas.
 s	_course:s3.travel	La télévision ne fonctionne pas.
@@ -49754,6 +49752,7 @@ w	a1_numeros	mètres carrés
 w	a1_ocio	La musique
 w	a1_ocio	Le match
 w	a1_ocio	Le tableau
+w	a1_ocio	Le téléviseur
 w	a1_ocio	anniversaire
 w	a1_ocio	arbre
 w	a1_ocio	barbecue
@@ -50224,9 +50223,9 @@ w	a2_ropa	pull
 w	a2_ropa	robe
 w	a2_ropa	shirt
 w	a2_salud	La consultation
+w	a2_salud	Le corps
 w	a2_salud	assurance maladie
 w	a2_salud	comprimés le
-w	a2_salud	corps
 w	a2_salud	cou
 w	a2_salud	dents
 w	a2_salud	douleurs
@@ -50547,6 +50546,7 @@ w	b1_dinero	impôt
 w	b1_dinero	pièce de monnaie
 w	b1_dinero	retirer de
 w	b1_dinero	retraite
+w	b1_educacion	Institut
 w	b1_educacion	La dictée
 w	b1_educacion	La fac
 w	b1_educacion	La grammaire
@@ -50582,7 +50582,6 @@ w	b1_educacion	Les cours particuliers
 w	b1_educacion	accent
 w	b1_educacion	explication
 w	b1_educacion	exposé
-w	b1_educacion	institut
 w	b1_educacion	introduction
 w	b1_educacion	la langue étrangère la
 w	b1_educacion	licence
@@ -51276,6 +51275,7 @@ w	b1_transporte	hôtesse de
 w	b1_transporte	immatriculation
 w	b1_transporte	piéton
 w	b1_transporte	sens unique
+w	b1_verbos_irregulares	Punir
 w	b1_verbos_irregulares	convient
 w	b1_verbos_irregulares	grandissent
 w	b1_verbos_locuciones	aime faire semblant
@@ -51306,6 +51306,7 @@ w	b1_verbos_regulares	constaté
 w	b1_verbos_regulares	gêne
 w	b1_verbos_regulares	oblige
 w	b1_verbos_regulares	renoncé
+w	b1_verbos_regulares	représente
 w	b1_verbos_regulares	sautent
 w	b1_verbos_regulares	tirez
 w	b1_vivienda	La climatisation

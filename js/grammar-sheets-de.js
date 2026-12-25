@@ -367,7 +367,7 @@ const GS_SHEETS = [
     struct: [["verb first", "verb"], ["…", "mid"], ["!", "end"]],
     why: "A command starts with the verb. Its form depends on who you talk to: one friend (du), several friends (ihr) or someone formal (Sie).",
     rules: [
-      "For **du**, use the stem with no ending and leave out du: komm!, mach! If the stem ends in -t or -d, add an e: wart**e**!",
+      "For **du**, use the stem with no ending and leave out du: komm!, mach! If the stem ends in -t, -d or -ig, add an e: wart**e**!, entschuldig**e**!",
       "For **ihr**, use the normal ihr form and leave out ihr: kommt!, wartet!",
       "For **Sie**, use the infinitive followed by Sie: kommen Sie!, warten Sie!",
     ],
@@ -378,7 +378,7 @@ const GS_SHEETS = [
       {"at": "table", "k": "type", "q": "(ihr) ___! (machen)", "a": ["macht"], "chk": ["machen", "im", "ihr"], "why": "ihr: the normal ihr form, without ihr: macht!"},
       {"at": "table", "k": "type", "q": "(du) ___! (warten)", "a": ["warte"], "chk": ["warten", "im", "du"], "why": "The stem ends in -t, so add an e: warte!"},
       {"at": "r1", "k": "type", "q": "(du) ___! (kommen)", "a": ["komm", "komme"], "chk": ["kommen", "im", "du"], "why": "du: just the stem, komm! (komme! is also correct)."},
-      {"at": "r1", "g": "form", "t": "im", "p": ["du"], "v": "imReg", "fb": ["kommen", "machen", "warten", "trinken", "kaufen"], "why": "du: the stem, with no -st and no du. After -t or -d, add an e."},
+      {"at": "r1", "g": "form", "t": "im", "p": ["du"], "v": "imReg", "fb": ["kommen", "machen", "warten", "trinken", "kaufen"], "why": "du: the stem, with no -st and no du. After -t, -d or -ig, add an e."},
       {"at": "r2", "k": "type", "q": "(ihr) ___! (warten)", "a": ["wartet"], "chk": ["warten", "im", "ihr"], "why": "ihr: the normal ihr form, without ihr: wartet!"},
       {"at": "r2", "g": "form", "t": "im", "p": ["ihr"], "v": "imReg", "fb": ["kommen", "machen", "warten", "trinken", "kaufen"], "why": "ihr: the normal ihr form, without the word ihr."},
       {"at": "r3", "k": "type", "q": "(Sie) ___ bitte! (warten)", "a": ["warten Sie"], "chk": ["warten", "im", "Sie"], "why": "Sie: the infinitive, then Sie: warten Sie!"},
@@ -426,7 +426,7 @@ const GS_SHEETS = [
       {"at": "r1", "g": "form", "t": "imsep", "p": ["du", "ihr", "Sie"], "v": "imSep", "fb": ["aufstehen", "anrufen", "mitkommen", "einkaufen"], "lbl": " — the whole command", "why": "The prefix goes last."},
       {"at": "r1", "k": "order", "q": "Build it: Call me tomorrow!", "a": ["Ruf", "mich", "morgen", "an"], "why": "The verb comes first, and the prefix goes last."},
       {"at": "r2", "k": "type", "q": "(du) ___ ___! (sich setzen)", "a": ["setz dich", "setze dich"], "chk": ["sich setzen", "imfull", "du"], "why": "du uses dich: Setz dich!"},
-      {"at": "r2", "k": "type", "q": "(Sie) ___ ___ ___! (sich setzen)", "a": ["setzen sie sich"], "chk": ["sich setzen", "imfull", "Sie"], "why": "The order is verb, Sie, sich."},
+      {"at": "r2", "k": "type", "q": "(Sie) ___ ___ ___! (sich setzen)", "a": ["setzen Sie sich"], "chk": ["sich setzen", "imfull", "Sie"], "why": "The order is verb, Sie, sich."},
       {"at": "r2", "g": "form", "t": "imsep", "p": ["du", "ihr", "Sie"], "v": "imRefl", "fb": ["sich setzen", "sich beeilen", "sich freuen"], "lbl": " — the whole command", "why": "The pronoun matches the person: dich (du), euch (ihr), Sie … sich (Sie)."},
       {"at": "r3", "k": "order", "q": "Build it: Do drop by sometime!", "a": ["Komm", "doch", "mal", "vorbei"], "why": "doch mal makes the invitation friendly."},
       {"at": "r3", "k": "pick", "q": "The friendlier one:", "o": ["Mach bitte die Tür zu!", "Tür zu!"], "a": 0, "why": "bitte, doch and mal make a command softer."},
@@ -434,7 +434,7 @@ const GS_SHEETS = [
       {"at": "r3", "k": "pick", "q": "The friendlier one:", "o": ["Komm doch mal her!", "Komm her!"], "a": 0, "why": "doch mal makes a command softer."},
       {"at": "r3", "k": "order", "q": "Build it: Please close the door!", "a": ["Mach", "bitte", "die", "Tür", "zu"], "also": ["Mach die Tür bitte zu"], "why": "bitte makes it polite, and the prefix zu goes last."},
       {"at": "trap", "k": "pick", "q": "Hurry up! (formal)", "o": ["Beeilen Sie sich!", "Beeilen sich Sie!", "Sich beeilen Sie!"], "a": 0, "why": "The order is verb, Sie, then the pronoun."},
-      {"at": "trap", "k": "type", "q": "(Sie) ___ ___ ___! (sich beeilen)", "a": ["beeilen sie sich"], "chk": ["sich beeilen", "imfull", "Sie"], "why": "The order is verb, Sie, sich."},
+      {"at": "trap", "k": "type", "q": "(Sie) ___ ___ ___! (sich beeilen)", "a": ["beeilen Sie sich"], "chk": ["sich beeilen", "imfull", "Sie"], "why": "The order is verb, Sie, sich."},
     ] },
 
   // ── ✎ PRÄTERITUM I ─────────────────────────

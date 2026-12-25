@@ -37,7 +37,7 @@ cxPack({
             ["J'aime les anim**aux**, surtout les chev**aux**.", "Me gustan los animales, sobre todo los caballos."],
             ["Il a les **yeux** bleus.", "Tiene los ojos azules."],
           ],
-          trap: "~~Les chevals~~, ~~les journals~~: el reflejo español de agregar *-s* no sirve con **-al** → les chev**aux**, les journ**aux**. Y no olvides la **-s** aunque no la oigas: *les livre~~s~~* se escribe con **s**.",
+          trap: "~~Les chevals~~, ~~les journals~~: el reflejo español de agregar *-s* no sirve con **-al** → les chev**aux**, les journ**aux**. Y no olvides la **-s** aunque no la oigas: *les livres* se escribe con **s**.",
           quiz: [
             { at: "r1", k: "type", cx: true, q: "un livre → des ___", a: ["livres"], r: ["plr.s"], why: "La -s se escribe, aunque no se oiga." },
             { at: "r1", k: "pick", q: "un prix → des ___", o: ["prix", "prixs", "prixes"], a: 0, why: "Ya termina en -x: no cambia." },

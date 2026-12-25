@@ -387,7 +387,7 @@ function renderPathTyped(it) {
     placeholder = "the word as it appears in the sentence…";
   } else if (it.agree) {
     body = `<div class="g-q-label">Agree it</div>
-      <div class="english-word p-target">${escapeHtml(AGREE_FRAMES[it.agree.slot][0])} <span class="hint-redacted"></span>.</div>
+      <div class="english-word p-target">${escapeHtml(agreeFrame(it.agree.F, it.agree.slot))} <span class="hint-redacted"></span>.</div>
       <div class="word-hint">${escapeHtml(it.agree.F.ms)} = ${escapeHtml(gamePrompt(w))}</div>`;
     placeholder = "the adjective…";
   } else if (it.plural) {
@@ -581,7 +581,7 @@ function pathCheckTyped() {
   }
   if (it.agree) {
     // the form alone, or the whole frame typed back («Elles sont heureuses»)
-    const frame = AGREE_FRAMES[it.agree.slot][0];
+    const frame = agreeFrame(it.agree.F, it.agree.slot);
     const bare = String(val).trim().replace(new RegExp("^" + frame + "\\s+", "i"), "").replace(/[.!]\s*$/, "").trim();
     if (frFormOk(bare, it.agree.form)) return pathGradeTyped(val, true);
     // (the ending is the point: only an accent slip is "almost")

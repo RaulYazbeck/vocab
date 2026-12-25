@@ -48,7 +48,7 @@ cxPack({
             { at: "r1", k: "order", q: "Arma: Primero, hay que leer el texto.", a: ["D'abord", ",", "il faut", "lire", "le texte"], why: "**D'abord** abre la lista." },
             { at: "r1", k: "pick", q: "D'abord, on mange. ___, on fait la vaisselle.", o: ["Ensuite", "Grâce à", "Car"], a: 0, why: "Lo que sigue: **ensuite**." },
             { at: "r2", k: "pick", q: "L'hôtel est sale. ___, il est bruyant.", o: ["De plus", "Grâce à", "Comme"], a: 0, why: "Una razón más: **de plus**." },
-            { at: "r3", k: "pick", q: "Como no tengo coche, tomo el tren.", o: ["Comme je n'ai pas de voiture, je prends le train.", "Car je n'ai pas de voiture, je prends le train."], a: 0, why: "**Comme** al principio; **car**, nunca." },
+            { at: "r3", k: "pick", q: "Como no tengo carro, tomo el tren.", o: ["Comme je n'ai pas de voiture, je prends le train.", "Car je n'ai pas de voiture, je prends le train."], a: 0, why: "**Comme** al principio; **car**, nunca." },
             { at: "r3", k: "type", cx: true, q: "___ tu connais la ville, sois notre guide ! (ya que)", a: ["Puisque", "Comme"], r: ["cnx.cause"], why: "*Ya que*, los dos lo sabemos: **puisque**." },
             { at: "r4", k: "pick", q: "J'ai trouvé ce travail ___ un ami.", o: ["grâce à", "à cause", "grâce de"], a: 0, why: "Algo bueno: **grâce à**." },
             { at: "r4", k: "type", cx: true, q: "On ne dort pas ___ bruit. (por culpa del)", a: ["à cause du"], r: ["cnx.grace"], why: "à cause **de + le** → à cause **du**." },
