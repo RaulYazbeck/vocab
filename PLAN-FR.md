@@ -2204,7 +2204,8 @@ saved progress: every word, rule, verb sheet and finished lesson identical.
 - **The mock follows the DELF's papers:** after the 20 questions, a recording (5 kept for them), a text to read (6) and the text to
   write it had. Each has its own score; a mock already done asks for nothing new.
 - **The sheet budget:** 140 → **146** (145 used), so the break at the start is 0.76 study day instead of 0.9 (§7, §11).
-- **Voice:** nothing recorded; 817 texts (40,052 characters) are listed for January.
+- **Voice:** nothing recorded; 1,330 texts wait for January: 817 of these (40,052 characters) and the 513 of the section above.
+- **The matrix** with the new sheets: 42/54, as before (half the days skipped, a 45-day break in spring and very late starts miss the date).
 
 ### Voice: what's left (French)
 
