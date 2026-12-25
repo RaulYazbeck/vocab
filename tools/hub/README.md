@@ -64,7 +64,7 @@ fields as optional, and bump `v` only for a breaking change.
 
 **Reversed cards** (Today: the German word → its meaning, `path:reverse`): in the word lists a miss of one carries `right`, the
 meaning that was right; without `right`, what was right is the word itself. In `mistakes` those examples already have the
-meaning as `w` and the German word as `en`. (The Hub ignores `right` until its `GermanReviewWord` / `hardWords` know it.)
+meaning as `w` and the German word as `en`. (In the Hub: `GermanLastMiss` in `shared/germanSummary.ts`; a Hub without it just ignores `right`.)
 
 ## Tests
 ```bash
