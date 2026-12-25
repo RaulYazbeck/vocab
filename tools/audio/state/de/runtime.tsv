@@ -16439,7 +16439,6 @@ w	_v:ankündigen	ihr kündigt an
 w	_v:ankündigen	ihr kündigtet an
 w	_v:ankündigen	ihr werdet ankündigen
 w	_v:ankündigen	ihr würdet ankündigen
-w	_v:ankündigen	kündig an
 w	_v:ankündigen	kündige an
 w	_v:ankündigen	kündigen Sie an
 w	_v:ankündigen	kündigen an
@@ -21269,7 +21268,6 @@ w	_v:bekommen	würde bekommen
 w	_v:bekommen	würden bekommen
 w	_v:bekommen	würdest bekommen
 w	_v:bekommen	würdet bekommen
-w	_v:beleidigen	beleidig
 w	_v:beleidigen	beleidige
 w	_v:beleidigen	beleidigen Sie
 w	_v:beleidigen	beleidigst
@@ -21481,7 +21479,6 @@ w	_v:benutzen	würde benutzen
 w	_v:benutzen	würden benutzen
 w	_v:benutzen	würdest benutzen
 w	_v:benutzen	würdet benutzen
-w	_v:benötigen	benötig
 w	_v:benötigen	benötige
 w	_v:benötigen	benötigen Sie
 w	_v:benötigen	benötigst
@@ -21806,7 +21803,6 @@ w	_v:berichten	würde berichten
 w	_v:berichten	würden berichten
 w	_v:berichten	würdest berichten
 w	_v:berichten	würdet berichten
-w	_v:beruhigen	beruhig
 w	_v:beruhigen	beruhige
 w	_v:beruhigen	beruhigen Sie
 w	_v:beruhigen	beruhigst
@@ -22066,7 +22062,6 @@ w	_v:beschränken	würde beschränken
 w	_v:beschränken	würden beschränken
 w	_v:beschränken	würdest beschränken
 w	_v:beschränken	würdet beschränken
-w	_v:beschädigen	beschädig
 w	_v:beschädigen	beschädige
 w	_v:beschädigen	beschädigen Sie
 w	_v:beschädigen	beschädigst
@@ -22146,7 +22141,6 @@ w	_v:beschädigen	würde beschädigen
 w	_v:beschädigen	würden beschädigen
 w	_v:beschädigen	würdest beschädigen
 w	_v:beschädigen	würdet beschädigen
-w	_v:beschäftigen	beschäftig
 w	_v:beschäftigen	beschäftige
 w	_v:beschäftigen	beschäftigen Sie
 w	_v:beschäftigen	beschäftigst
@@ -22277,7 +22271,6 @@ w	_v:besetzen	würde besetzen
 w	_v:besetzen	würden besetzen
 w	_v:besetzen	würdest besetzen
 w	_v:besetzen	würdet besetzen
-w	_v:besichtigen	besichtig
 w	_v:besichtigen	besichtige
 w	_v:besichtigen	besichtigen Sie
 w	_v:besichtigen	besichtigst
@@ -22751,7 +22744,6 @@ w	_v:bestrafen	würde bestrafen
 w	_v:bestrafen	würden bestrafen
 w	_v:bestrafen	würdest bestrafen
 w	_v:bestrafen	würdet bestrafen
-w	_v:bestätigen	bestätig
 w	_v:bestätigen	bestätige
 w	_v:bestätigen	bestätigen Sie
 w	_v:bestätigen	bestätigst
@@ -27024,7 +27016,6 @@ w	_v:entschuldigen	du hast entschuldigt
 w	_v:entschuldigen	du hattest entschuldigt
 w	_v:entschuldigen	du wirst entschuldigen
 w	_v:entschuldigen	du würdest entschuldigen
-w	_v:entschuldigen	entschuldig
 w	_v:entschuldigen	entschuldige
 w	_v:entschuldigen	entschuldigen Sie
 w	_v:entschuldigen	entschuldigst
@@ -28113,7 +28104,6 @@ w	_v:erledigen	er hat erledigt
 w	_v:erledigen	er hatte erledigt
 w	_v:erledigen	er wird erledigen
 w	_v:erledigen	er würde erledigen
-w	_v:erledigen	erledig
 w	_v:erledigen	erledige
 w	_v:erledigen	erledigen Sie
 w	_v:erledigen	erledigst
@@ -31426,7 +31416,6 @@ w	_v:genehmigen	er hat genehmigt
 w	_v:genehmigen	er hatte genehmigt
 w	_v:genehmigen	er wird genehmigen
 w	_v:genehmigen	er würde genehmigen
-w	_v:genehmigen	genehmig
 w	_v:genehmigen	genehmige
 w	_v:genehmigen	genehmigen Sie
 w	_v:genehmigen	genehmigst
@@ -35568,7 +35557,6 @@ w	_v:kündigen	ihr kündigt
 w	_v:kündigen	ihr kündigtet
 w	_v:kündigen	ihr werdet kündigen
 w	_v:kündigen	ihr würdet kündigen
-w	_v:kündigen	kündig
 w	_v:kündigen	kündige
 w	_v:kündigen	kündigen Sie
 w	_v:kündigen	kündigst
@@ -40563,7 +40551,6 @@ w	_v:reinigen	ihr reinigt
 w	_v:reinigen	ihr reinigtet
 w	_v:reinigen	ihr werdet reinigen
 w	_v:reinigen	ihr würdet reinigen
-w	_v:reinigen	reinig
 w	_v:reinigen	reinige
 w	_v:reinigen	reinigen Sie
 w	_v:reinigen	reinigst
@@ -43891,7 +43878,7 @@ w	_v:sich beschweren	würden sich beschweren
 w	_v:sich beschweren	würden uns beschweren
 w	_v:sich beschweren	würdest dich beschweren
 w	_v:sich beschweren	würdet euch beschweren
-w	_v:sich beteiligen	beteilig dich
+w	_v:sich beteiligen	beteilige dich
 w	_v:sich beteiligen	beteilige mich
 w	_v:sich beteiligen	beteiligen Sie sich
 w	_v:sich beteiligen	beteiligen sich
@@ -44136,7 +44123,7 @@ w	_v:sich einigen	du hast dich geeinigt
 w	_v:sich einigen	du hattest dich geeinigt
 w	_v:sich einigen	du wirst dich einigen
 w	_v:sich einigen	du würdest dich einigen
-w	_v:sich einigen	einig dich
+w	_v:sich einigen	einige dich
 w	_v:sich einigen	einige mich
 w	_v:sich einigen	einigen Sie sich
 w	_v:sich einigen	einigen sich
@@ -44587,7 +44574,7 @@ w	_v:sich erkundigen	er hat sich erkundigt
 w	_v:sich erkundigen	er hatte sich erkundigt
 w	_v:sich erkundigen	er wird sich erkundigen
 w	_v:sich erkundigen	er würde sich erkundigen
-w	_v:sich erkundigen	erkundig dich
+w	_v:sich erkundigen	erkundige dich
 w	_v:sich erkundigen	erkundige mich
 w	_v:sich erkundigen	erkundigen Sie sich
 w	_v:sich erkundigen	erkundigen sich
@@ -61058,7 +61045,6 @@ w	b1_verbs_regular	Drehen
 w	b1_verbs_regular	Guck
 w	b1_verbs_regular	Kritisiere
 w	b1_verbs_regular	Präsentieren
-w	b1_verbs_regular	Schalten
 w	b1_verbs_regular	Schau
 w	b1_verbs_regular	Spüren
 w	b1_verbs_regular	Testen
@@ -61266,8 +61252,8 @@ w	module_4	Jemand
 w	module_4	Menge
 w	module_4	Ort
 w	module_4	Schlafzimmer
+w	module_4	So weit
 w	module_4	Sorge
-w	module_4	Soweit
 w	module_4	Sätze
 w	module_4	Tellern
 w	module_4	Verbinde

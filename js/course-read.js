@@ -167,7 +167,7 @@ function cxrDraw() {
   }).join("")}</div>${r.done ? `<div class="cxr-why ${r.sel[i] === 0 ? "ok" : "bad"}">${r.sel[i] === 0 ? "✓" : "✗"} ${gsMd(q.why)}</div>` : ""}</div>`).join("");
   const gloss = (r.done || !r.m) && t.gloss && t.gloss.length && (!ear || r.done || r.seen) ? `<details class="gr-how cxr-gloss"><summary>💡 ${cxT("Words of the text")}</summary><p>${t.gloss.map(([a, b]) => `<b>${escapeHtml(a)}</b> ${escapeHtml(b)}`).join(" · ")}</p></details>` : "";
   const pct = right / t.q.length;
-  const res = r.done ? `<div class="gs-result ${pct >= 0.8 ? "ok" : pct >= 0.6 ? "mid" : "bad"}" id="cxr-res"><div class="gs-result-title">${cxT("{0} of {1} right", right, t.q.length)}</div><div class="gs-result-note">${ear && !r.seen ? cxT("The text is above now: tap a line to hear it again.") : ear ? cxT("You read it instead of listening, so this score isn't kept.") : cxT("Look for the line in the text that gives each answer.")}</div></div>` : "";
+  const res = r.done ? `<div class="gs-result ${pct >= 0.8 ? "ok" : pct >= 0.6 ? "mid" : "bad"}" id="cxr-res"><div class="gs-result-title">${cxT("{0} of {1} right", right, t.q.length)}</div><div class="gs-result-note">${ear && !r.seen ? cxT("The text is above now: tap a line to hear it again.") : ear ? cxT("You read it instead of listening, so this score isn't kept.") : cxT(right === t.q.length ? "You found every answer in the text." : "Look for the line in the text that gives each answer.")}</div></div>` : "";
   const nextK = r.done && r.m ? cxrMockDue() : null;
   const act = !r.done ? `<button class="g-big-btn cxr-go" id="cxr-check" ${left ? "disabled" : ""} onclick="cxrCheck()">${left ? cxT(left === 1 ? "1 question left" : "{0} questions left", left) : cxT("Check")}</button>`
     : r.m ? `<button class="g-big-btn cxr-go" id="cxr-done" onclick="${nextK ? `renderText('${nextK.t.id}', '${nextK.m}')` : cxrBack()}">${nextK ? cxT(nextK.k === "listen" ? "Now the listening 🎧" : "Now the reading text 📖") : cxT("Done ✓")}</button>`
@@ -269,4 +269,11 @@ function cxrReportLine() {
   const D = cxrData(), one = id => D[id] ? `${id} ${D[id].b}/${D[id].t}` : "";
   const T = CXR.texts.map(t => one(t.id)).filter(Boolean), P = CXR.sounds.map(s => one(s.id)).filter(Boolean), M = Object.keys(D).filter(k => k.startsWith("m:")).sort().map(k => `${k.slice(2)} ${D[k].r}/${D[k].t}`);
   return T.length || P.length || M.length ? `Read and listen (best): ${T.join(", ") || "no text yet"}${P.length ? ` · sounds: ${P.join(", ")}` : ""}${M.length ? ` · mocks' texts: ${M.join(", ")}` : ""}` : "";
+}
+// The learning log's line, for a tutor: by name, best score each.
+function cxrLearnLine() {
+  const D = cxrData(), of = (list, name) => list.filter(x => cxrGet(x.id)).map(x => `${name(x)} ${D[x.id].b}/${D[x.id].t}`).join(", ");
+  const by = k => of(CXR.texts.filter(t => t.k === k), t => `"${t.title}" (${t.lv})`);
+  const parts = [["read", by("read")], ["listened to", by("listen")], ["similar sounds", of(CXR.sounds, s => s.title)]].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`);
+  return parts.length ? `Texts with questions, best score — ${parts.join(" · ")}` : "";
 }

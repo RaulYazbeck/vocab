@@ -34,6 +34,9 @@
 //   drills under every section's rules; no writing prompts until Session 4)
 //   --must s1.pc,s1.cod: these lessons must be built, met and done by the last day (a
 //   short run never reaches a new stage: PLAN-FR.md §10, Session 5 audit)
+//   --save state.json: a real saved state (the "gv5_de" value of a backup) instead of the test profile, with the
+//   real course packs only — the file stays private, never in git; the run changes nothing in it.
+//   --len long: the length of the sessions played (regular)
 //   (serve the repo root on :8765; npm install once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? +process.argv[i + 1] : d; };
@@ -41,10 +44,12 @@ const DAYS = arg("days", 45), ACC = arg("acc", 0.85), SEED = arg("seed", 3), SKI
 const _li = process.argv.indexOf("--lang"), APP = _li > 0 && process.argv[_li + 1] === "fr" ? "fr" : "de";
 
 const _mi = process.argv.indexOf("--must"), MUST = _mi > 0 ? process.argv[_mi + 1].split(",").filter(Boolean) : [];
+const word = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
+const SAVE = word("save", ""), LEN = word("len", "regular");
 
-const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, app: APP });
+const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, app: APP, ...(SAVE ? { state: SAVE } : {}) });
 page.setDefaultTimeout(0);
-const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) => {
+const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAVE, LEN]) => {
   const FR = APP === "fr";
   // ── the fake clock, quiet effects, a seeded dice ──
   const real = Date.now.bind(Date), RD = Date; let off = 0;
@@ -62,7 +67,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
   // ── the whole course: synthetic packs shaped like the pilot ──
   const pilot = CX.byId["s0.neg"], ps = CX.sheets[pilot.sheets[0]];
   CX.sections.forEach(sec => {
-    if (sec.built || sec.verb) return;
+    if (sec.built || sec.verb || SAVE) return;
     const k = sec.id.replace(/\W/g, "");
     if (sec.kind === "recap") { cxPack({ id: "sim-" + k, sections: { [sec.id]: { checkpoint: { n: 20, pass: 0.8 } } } }); return; }
     const n = sec.n || 1, rid = Array.from({ length: 4 * n }, (_, i) => "sim." + k + "-r" + (i + 1));
@@ -84,6 +89,15 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
   const fail = m => { if (fails.length < 40) fails.push(m); };
   const wordKeys0 = Object.keys(S.words).filter(k => !/^cx_/.test(k));
   const stats = { answers: 0, cxAnswers: 0, sessions: 0, sheets: 0, cxSheets: 0, texts: 0, words: 0, metDays: 0, perfectDays: 0, perfectMet: 0, newSecs: 0, shrunk: 0, skipped: 0, wordShort: 0 };
+
+  // (what the save had already logged: the reports are compared with what this run adds)
+  const readWr = u => [...u.matchAll(/✍️(\d+) \((\d+)w\)/g)].reduce((a, m) => [a[0] + +m[1], a[1] + +m[2]], [0, 0]);
+  const readCx = u => [...u.matchAll(/✎(\d+)\/(\d+)/g)].reduce((a, m) => a + +m[2], 0);
+  const U0 = SAVE ? buildUsageReport() : "", wr0 = readWr(U0), cxAll0 = readCx(U0);
+  const mixDays = () => usageAllDays().reduce((a, [, v]) => { const m = v.mixp || [], b = v.bonus || [0, 0]; return [a[0] + (m[0] || 0), a[1] + (m[2] || 0), a[2] + ((v.vsent || [])[0] || 0), a[3] + b[0] + b[1]]; }, [0, 0, 0, 0]);
+  const mix0 = SAVE ? mixDays() : [0, 0, 0, 0];
+  const stagesNow = () => { const n = Array(8).fill(0); Object.entries(S.words).forEach(([k, ws]) => { if (ws && !/^(vx|cx)_/.test(k) && ws.st >= 0) n[ws.st || 0]++; }); return n.join(" "); };
+  const stages0 = stagesNow(), scan0 = pathScan(true), level0 = [scan0.met, scan0.known].join("/");
 
   // ── playing a card ──
   let perfect = false; // a day with every answer right (words, sheets, the course)
@@ -145,7 +159,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
   };
   const isQ = it => it && !["learn", "bonus", "sheet", "repairOffer", "cx"].includes(it.t);
   const playSession = (allRight) => {
-    startPathSession("regular", MIX ? {} : { noBonus: true });
+    startPathSession(LEN, MIX ? {} : { noBonus: true });
     const s = pathSession;
     if (!s) return false;
     if (MIX) {
@@ -233,7 +247,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
   };
 
   // ── the days ──
-  const days = [];
+  const days = [], day0 = studyToday();
   for (let day = 0; day < DAYS; day++) {
     if (day > 0) { off += 864e5; to8pm(); }
     const today = studyToday();
@@ -278,7 +292,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     const texts = cxJournalList().filter(e => !/^drill:/.test(e.p)).length - texts0;
     if (texts > 1) fail(`${today}: ${texts} writing prompts in one day`);
     // the writing plan: never two days running, 3 a week at most
-    const wd = cxWriteDays();
+    const wd = cxWriteDays().filter(d => !SAVE || d >= day0);
     if (wd.some((d, i) => i && daysBetween(wd[i - 1], d) < 2)) fail(`${today}: two writing days in a row (${wd.slice(-4).join(", ")})`);
     if (cxWriteWeek(today, wd) > 3) fail(`${today}: ${cxWriteWeek(today, wd)} texts this week`);
     // mix-ups: both sides, 3 at most a word, only between met words
@@ -306,13 +320,16 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
   }
   roundTrips("the end"); log.push(sizes);
 
+  const scan1 = pathScan(true);
+  log.push(`cards by stage 0-7: ${stages0} → ${stagesNow()} · met/known ${level0} → ${scan1.met}/${scan1.known}`);
+
   // ── the logs agree ──
   const L = buildLearningReport(), U = buildUsageReport();
   const open = cxJournalList().filter(e => !e.c);
   if (!/## MY WRITING/.test(L) || open.some(e => !L.includes(e.t))) fail("the learning log misses a text to correct");
-  const wr = [...U.matchAll(/✍️(\d+) \((\d+)w\)/g)].reduce((a, m) => [a[0] + +m[1], a[1] + +m[2]], [0, 0]);
+  const wr = readWr(U).map((n, i) => n - wr0[i]);
   if (wr[0] !== stats.texts || wr[1] !== stats.words) fail(`usage report: ✍️ ${wr[0]} texts / ${wr[1]} words, written ${stats.texts} / ${stats.words}`);
-  const cxAll = [...U.matchAll(/✎(\d+)\/(\d+)/g)].reduce((a, m) => a + +m[2], 0);
+  const cxAll = readCx(U) - cxAll0;
   if (cxAll < stats.cxAnswers) fail(`usage report: ${cxAll} course answers, given ${stats.cxAnswers}`);
   const rules = Object.keys(S.words).filter(k => /^cx_/.test(k)).length, started = Object.keys(CX.rules).filter(r => (cxRuleWS(r) || {}).st).length;
   if (rules !== started) fail(`${rules} rule items, ${started} rules started`);
@@ -338,15 +355,14 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
   if (MIX) {
     const made = mixEv.new, sorted = mixEv.sorted;
     const open = Object.values(S.words).reduce((n, ws) => n + (ws && ws.mix ? Object.keys(ws.mix).length : 0), 0) / 2;
-    const days2 = usageAllDays(), mp = days2.reduce((a, [, v]) => a.map((x, i) => x + ((v.mixp || [])[i] || 0)), [0, 0, 0]);
-    if (mp[0] !== made || mp[2] !== sorted) fail(`usage log: mix-ups ${mp[0]} new / ${mp[2]} sorted, events ${made} / ${sorted}`);
+    const [mpNew, mpSorted, vs, bo] = mixDays().map((n, i) => n - mix0[i]);
+    if (mpNew !== made || mpSorted !== sorted) fail(`usage log: mix-ups ${mpNew} new / ${mpSorted} sorted, events ${made} / ${sorted}`);
     if (!(U.includes(`open now ${Math.round(open)}`))) fail(`usage report: open pairs not ${Math.round(open)}`);
     if (mixStats.typed && !made) fail("mix-ups typed but no pair made");
     // the usage log agrees: verb cards in a sentence, bonus rounds offered; the learning log lists open pairs
-    const vs = days2.reduce((a, [, v]) => a + ((v.vsent || [])[0] || 0), 0), bo = days2.reduce((a, [, v]) => a + (v.bonus ? v.bonus[0] + v.bonus[1] : 0), 0);
     if (vs !== mixStats.sentence) fail(`usage log: ${vs} verb answers in a sentence, asked ${mixStats.sentence}`);
     // (the report has the line only when there were some — the French verb track asks none yet: PLAN-FR.md §10)
-    if (vs ? !U.includes(`Verb exercises asked in an old card's sentence: ${vs} `) : U.includes("asked in an old card's sentence")) fail("usage report: the sentence line doesn't say " + vs);
+    if (vs ? !U.includes(`Verb exercises asked in an old card's sentence: ${vs + mix0[2]} `) : U.includes("asked in an old card's sentence")) fail("usage report: the sentence line doesn't say " + vs);
     if (bo !== mixStats.bonusSeen) fail(`usage log: ${bo} bonus rounds offered, seen ${mixStats.bonusSeen}`);
     if (open && !/Being practised as pairs in Today now: /.test(L)) fail("the learning log doesn't list the open pairs");
     if (DAYS >= 20 && made && !sorted) fail("no mix-up pair sorted in " + DAYS + " days");
@@ -354,7 +370,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST]) =>
     log.push(`mix-ups: typed ${mixStats.typed} · pairs made ${made} · again ${mixEv.again} · sorted ${sorted} · open ${open} · partners asked ${mixStats.partners} · verb cards in a sentence ${mixStats.sentence} (${mixStats.sentenceOk} take their form) · sessions' bonus checked ${mixStats.bonusChecked}`);
   }
   return { fails, log, stats, days };
-}, [DAYS, ACC, SEED, SKIP, MIX, APP, MUST]);
+}, [DAYS, ACC, SEED, SKIP, MIX, APP, MUST, !!SAVE, LEN]);
 
 console.table(process.argv.includes("--all") ? r.days : r.days.filter((_, i) => i % 3 === 0 || i === r.days.length - 1));
 r.log.forEach(l => console.log(l));

@@ -108,6 +108,7 @@ const CHECKS = [
   C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
   // the rest of the browser and sync tests, one name a script — here so none
   // goes stale unseen (three had, 22 Dec 2026)
+  C("day.t-also-fr", "fr", "tools/day/t-also.mjs", [], { browser: true, slow: true, env: { PORT: xport(), APP: "fr" } }),
   ...["t-also", "t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["test-hub", "test-hub-marks", "test-usage-archive", "test-voice-log"].map(n => C("sync." + n, "de", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
@@ -132,7 +133,7 @@ const CHECKS = [
   // both apps side by side: every screen has the same parts, and none speaks of the other's language
   C("parity.screens", "both", "tools/fr-parity/t-screens-parity.mjs", [], { browser: true }),
   // voice (both apps)
-  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "runtime"], { slow: true }),
+  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "logs", "runtime"], { slow: true }),
 ];
 
 let checks = CHECKS.filter(c => (!only || c.app === only || c.app === "both") && (!fast || !c.slow) && (!named.length || named.includes(c.name)));

@@ -1005,6 +1005,7 @@ const CXF_ES = {
   "The text is above now: tap a line to hear it again.": "Arriba ya está el texto: toca una línea para oírla otra vez.",
   "You read it instead of listening, so this score isn't kept.": "Lo leíste en vez de escucharlo, así que este resultado no se guarda.",
   "Look for the line in the text that gives each answer.": "Busca en el texto la línea que da cada respuesta.",
+  "You found every answer in the text.": "Encontraste todas las respuestas en el texto.",
   "1 question left": "Falta 1 pregunta",
   "{0} questions left": "Faltan {0} preguntas",
   "Can't listen now? Read it instead": "¿No puedes escuchar ahora? Léelo",

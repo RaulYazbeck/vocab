@@ -78,6 +78,10 @@ for (const id of await page.evaluate(() => CXR.sounds.map(s => s.id))) { await p
 for (const id of await page.evaluate(() => CXR.texts.map(s => s.id))) { await page.evaluate(id => { renderText(id); _cxr.sel = _cxr.sel.map(() => 0); _cxr.done = true; cxrDraw(); }, id); ok(await wide(), `${id} fits the phone`); }
 ok(await page.evaluate(() => __rest()) === before, "lessons, reviews, words, verbs, plan and quests: not a thing moved");
 
+// ── the logs: both name what was done ──
+ok(await page.evaluate(id => { const u = buildUsageReport(), l = buildLearningReport(); return u.includes(`${id} 7/10`) && l.includes(`${CXR.sndId[id].title} 7/10`) && /Texts with questions, best score — /.test(l); }, sp), "the usage report and the learning log both have the round");
+ok(await page.evaluate(() => { const k = S.course.rd; delete S.course.rd; const l = buildLearningReport(); S.course.rd = k; return !/Texts with questions/.test(l); }), "nothing done: no line about it");
+
 // ── the mocks ──
 const M = await page.evaluate(() => {
   const today = studyToday(), out = {};
