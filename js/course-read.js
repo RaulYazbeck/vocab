@@ -104,7 +104,7 @@ function renderReading() {
   showGameScreen();
   cxClose();
   migrateCourse();
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
     <div class="screen-top"><div class="screen-label">📖 ${cxT("Read and listen")}</div>${cxBackHtml("renderDrills()", cxT("Practise"))}</div>
     <div class="gr-unote">${cxT("Extra practice, whenever you like: it changes nothing in your lessons or reviews.")}</div>
     <div class="gr-h">🎧 ${cxT("Listen")}</div><div class="gr-sheets">${cxrListHtml("listen")}</div>

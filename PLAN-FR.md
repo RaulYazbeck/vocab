@@ -2516,3 +2516,8 @@ What doesn't fit waits for the next month.
 - 25 Dec 2026 — The learner asked for work, housing and offices: the sheet budget goes from 140 to **146** and the break at the start
   from 0.85 to **0.75**. A *Should* unit gives way when behind, so the *Must* lessons lose nothing. This one is full too.
 - 25 Dec 2026 — The mock's recording and reading have their own scores and never enter the mock's result.
+- 25 Dec 2026 — Full check of the French content (cards, verb track, course, games, idioms) and its fixes. No card, lesson, question or id
+  added, removed or moved. The hints of revoir / refaire / relire never say «verbo»: that would add them to the verb track.
+- 25 Dec 2026 — *carro*, not *coche*, and *la radio*, in the whole course. Idiom cards explain themselves in Spanish.
+- 25 Dec 2026 — «Elle est chaude / bonne» is crude of a person: 🔢 Concordancia asks those two with a thing (`AGREE_THINGS`).
+- 25 Dec 2026 — Voice: 41 clips, 59,207 / 59,207. December 925,172 with the German fix of the same day, under the 950,000 the learner allowed.

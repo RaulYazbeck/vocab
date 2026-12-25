@@ -164,6 +164,11 @@ function vxfForm1(x, kind, p) {
     const st = x.F.bare.slice(0, -2), alt = st.replace(/é([^aeiouyé]+)$/, "è$1");
     r.acc = [...new Set([...r.acc, ...r.acc.map(a => a.replace(st, alt))])];
   }
+  // s'asseoir: je m'assois and je m'assieds are both right, all through.
+  if (r && /asseoir$/.test(x.F.bare)) {
+    r.acc = [...new Set([...r.acc, ...r.acc.map(a => a.replace(/assieds/, "assois").replace(/assied/, "assoit").replace(/assiér/, "assoir")
+      .replace(/assey(?=e(?:s|nt)?\b)/, "assoi").replace(/assey/, "assoy"))])];
+  }
   return r;
 }
 function vxfForm0(x, kind, p) {

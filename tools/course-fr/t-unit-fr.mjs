@@ -758,7 +758,7 @@ globalThis.__today = "2026-12-14";
     ["f13.11", "Tengo que mandar arreglar mi bicicleta.", "Il faut que je fasse réparer mon vélo"],
     ["f13.11", "Déjame hablar.", "Laisse-moi parler !"],
     ["f13.11", "Me corté el pelo ayer. (en el salón)", "Hier, je me suis fait couper les cheveux."],
-    ["f13.11", "¿El coche? Lo mandé lavar.", "La voiture, je l'ai fait laver."],
+    ["f13.11", "¿El carro? Lo mandé lavar.", "La voiture, je l'ai fait laver."],
     ["f13.11", "No lo dejes salir. (al perro)", "Le laisse pas sortir."],
     ["f13.11", "Se hizo construir una casa en la playa. (él)", "Il a fait construire une maison à la mer."],
     ["f9.55", "Tuve que esperar una hora.", "J'ai dû attendre une heure"],

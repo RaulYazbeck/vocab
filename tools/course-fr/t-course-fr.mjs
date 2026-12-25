@@ -95,8 +95,8 @@ const HELP = () => {
     renderHome();
     const line0 = ((document.querySelector(".cx-today") || {}).innerText || "").replace(/\s+/g, " ");
     ok(line0.length > 0 && !ENGLISH.test(line0) && (/lecci/i.test(line0) || line0.includes(L.title)), `Today's grammar line, in Spanish («${line0}»)`);
-    const jl = (renderJourney(), document.getElementById("main-screen").innerText);
-    ok(/Curso|lecci/i.test(jl) && !/\bCourse\b/.test(jl), `the Journey: its course line in Spanish («${(jl.match(/.*(Curso|lecci).*/i) || [""])[0].slice(0, 90)}»)`);
+    const jl = (renderJourney(), document.querySelector("#main-screen .jl-cx").innerText.replace(/\s+/g, " "));
+    ok(/Gramática/i.test(jl) && !/\b(Course|Grammar|on track|behind)\b/.test(document.getElementById("main-screen").innerText), `the Journey: its course line in Spanish («${jl.slice(0, 90)}»)`);
     backToMenu();
     ok(L === CX.sections.filter(s => s.built && s.sheets.length)[0] && L.stage === 0, `the clock gives the course's first lesson (${L.id} · ${sh0})`);
     startPathSession("long", { noBonus: true });
@@ -254,7 +254,8 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   };
   await page.evaluate(() => {
     const menu = settingsMenuHtml().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    ok(/📖 Curso/.test(menu) && /🎓 Examen/.test(menu) && !/fide/i.test(menu), `☰: 📖 Curso and 🎓 Examen (${(menu.match(/📖[^›]*/) || [""])[0]})`);
+    navDrawTabs(); const tabs = document.querySelector(".tabs-bottom").innerText;
+    ok(/Curso/.test(tabs) && /🎓 Examen/.test(menu) && !/fide/i.test(menu), `the 📖 Curso tab, ☰: 🎓 Examen (${tabs.replace(/\s+/g, " ")})`);
     renderCourse();
   });
   await noOverflow("Curso"); await spanish("Curso");

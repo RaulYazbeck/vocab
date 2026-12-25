@@ -429,6 +429,11 @@ order moves on. If nothing built is ready, the break simply continues
 
 ## 10. Menu and screens
 
+- **The tabs** (`js/nav.js`, both apps): Today · Course · Games · Journey, at
+  the bottom of a phone, in the header of a wide screen. On Today and every
+  screen you browse; gone while you answer, and in Grandma mode. ☰ keeps the
+  rest: Exam, Collection, Stats, Achievements, Settings, account.
+- **The phone's back** goes one step back inside the app; only on Today does it leave it.
 - **Today** stays one button that runs the whole loop.
 - **📖 Course** (replaces 📐 Grammar), built like the verb track's screens:
   the next lesson · one line on the pace · the parts (A1 · A2 · B1 ·
@@ -1401,6 +1406,24 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   Auto.*), with the full answer shown — not *Doch*, not the opposite word; the verb message
   quotes my umlauts (*not fährt*, it said *not fahrt*). «Also right» shows three answers at
   most (the most different; +N for the rest). New check: `tools/course/keys.mjs`.
+- 24 Dec 2026 (the look and feel, both apps) — **Four places one tap away.** Today, Course, Games and Journey are tabs
+  (`js/nav.js`); ☰ lost those rows, Bosses (it lives in Games) and the links at the foot of Journey. A screen you
+  browse says which tab it belongs to: `data-nav` on its `.screen`, `data-root` on a tab's own screen (no back button).
+- 24 Dec 2026 — **Back is on the left, then a real title**, on every screen you browse; the study cards, games, Today
+  and the exam keep their layout: nothing was wrong with it. Faint text reads (4.5:1 or more: `--text-3` 0.30 → 0.54,
+  `--text-2` 0.55 → 0.70), what you tap is 36–44 px.
+- 24 Dec 2026 — **Resets are out of the way:** all progress in ⚙️ › Account & data, a deck's at the foot of that deck,
+  each asked in the app's own dialog with Cancel in focus. (They were one tap from every deck's row.)
+- 24 Dec 2026 — ⚙️ has five pages, not six: Games joined Modes. An option shows only where it does something (speech
+  recognition with the mic on, surprise rounds with Classic on).
+- 25 Dec 2026 (🎨 the Collection, both apps) — **What you win is shown, and changes something you see.** A theme now
+  colours the whole app (sky, Today card, glows: `--accent-rgb`, `--sky-1…3`), not just the buttons; every card pattern
+  is a drawing of its own; a boss skin has an aura and a line. A chest shows the prize itself with "Use it now"; the
+  Collection's tiles show the thing, not an emoji, and the ones to win can be looked at.
+- 25 Dec 2026 — **Ids never change, looks may:** looks that were twins were redrawn or renamed (Rose/Cherry/Coral,
+  Violet/Lavender, Hearts/Dots; the scorpion, octopus and T-rex skins, faces of ordinary bosses, are now a bee, a parrot
+  and a unicorn). What you own stays owned. All of it lives in `js/cosmetics.js` and `cosmetics.css`; `t-cosmetics.mjs`
+  measures that no two look alike and that every colour reads.
 
 - 24 Dec 2026 — **A learner's progress comes first:** a new point goes in a new lesson after the current one, never in a lesson
   already done; anything else new is optional practice. Every step is run on a real backup, old app against new, before it goes out.

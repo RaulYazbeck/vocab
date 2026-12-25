@@ -341,7 +341,7 @@ function pathAnswerChoice(i) {
   // (the word plays again on a tap: sayTapAttrs)
   const tapW = `<span${sayTapAttrs(gameForm(w))}>${colorArticleHtml(gameForm(w))}</span>`;
   if (fb) fb.innerHTML = ok ? `<div class="p-ok">✓ ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`
-    : `<div class="p-bad">✗ ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`;
+    : `<div class="p-bad">✗ Answer: ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`;
   pathSetActions(`<button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
   if (!ok) holdAfterMistake("p-go");
   // Never auto-skip: you always move on yourself (Enter or Next).
@@ -387,7 +387,7 @@ function renderPathTyped(it) {
     placeholder = "the word as it appears in the sentence…";
   } else if (it.agree) {
     body = `<div class="g-q-label">Agree it</div>
-      <div class="english-word p-target">${escapeHtml(AGREE_FRAMES[it.agree.slot][0])} <span class="hint-redacted"></span>.</div>
+      <div class="english-word p-target">${escapeHtml(agreeFrame(it.agree.F, it.agree.slot))} <span class="hint-redacted"></span>.</div>
       <div class="word-hint">${escapeHtml(it.agree.F.ms)} = ${escapeHtml(gamePrompt(w))}</div>`;
     placeholder = "the adjective…";
   } else if (it.plural) {
@@ -581,7 +581,7 @@ function pathCheckTyped() {
   }
   if (it.agree) {
     // the form alone, or the whole frame typed back («Elles sont heureuses»)
-    const frame = AGREE_FRAMES[it.agree.slot][0];
+    const frame = agreeFrame(it.agree.F, it.agree.slot);
     const bare = String(val).trim().replace(new RegExp("^" + frame + "\\s+", "i"), "").replace(/[.!]\s*$/, "").trim();
     if (frFormOk(bare, it.agree.form)) return pathGradeTyped(val, true);
     // (the ending is the point: only an accent slip is "almost")

@@ -954,7 +954,7 @@ function renderJournal() {
   const list = cxJournalList().slice().reverse(), open = list.filter(e => !e.c).length;
   const lv = _cjPick.lv || cxLevel(), th = _cjPick.th, pool = cxJournalPool(th, lv), p = pool.length && cxJournalPrompt(pool[0]);
   const theme = (t, ico, name) => `<button class="cx-theme ${th === t ? "on" : ""}" onclick="cxJournalChoose('th','${t}')"><span>${ico}</span>${escapeHtml(name)}</button>`;
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course cx-wscreen">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course cx-wscreen" data-nav="course">
     <div class="screen-top"><div class="screen-label">✍️ ${cxT("Writing")}</div>${cxBackHtml()}</div>
     ${cxWritePlanHtml()}
     <div class="cx-seg">${["A1", "A2", "B1"].map(l => `<button class="${l === lv ? "on" : ""}" onclick="cxJournalChoose('lv','${l}')"><b>${l}</b><small>${cxT("{0}+ words", cxJournalMin({ lv: l }))}</small></button>`).join("")}</div>
@@ -1095,7 +1095,7 @@ function renderCourse() {
   const { fix, due } = cxDueRules();
   const inRev = Object.keys(CX.rules).filter(r => (cxRuleWS(r) || {}).st).length, learned = Object.keys(CX.rules).filter(cxRuleLearned).length;
   const doneN = CX.sections.filter(s => cxSecStatus(s).k === "done").length;
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course" data-root>
     <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${backBtnHtml()}</div>
     ${next ? `<button class="gr-next" onclick="renderCourseSection('${next.id}')" style="${cxStyle(next.stage)}"><span class="gr-next-k">📖 ${cxT("Your next lesson — {0}", nextOn <= studyToday() ? cxT("comes in Today") : cxT("in Today on {0}, or open it now", escapeHtml(cxShortDate(nextOn))))}</span><span class="gr-next-t">${escapeHtml(cxStage(next.stage).sign)} · ${escapeHtml(next.title)}</span></button>` : ""}
     ${cxPlannerHtml()}
@@ -1172,7 +1172,7 @@ function renderCourseSection(id) {
       ${started ? `<div class="gr-rules">${s.rules.map(cxRuleRowHtml).join("")}</div>`
         : `<div class="gr-unote">${cxT("Each rule becomes a review card after the lesson:")}</div><ul class="cx-rlist">${s.rules.map(r => `<li>${escapeHtml(cxRule(r).title)}</li>`).join("")}</ul>`}`;
   }
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" style="${cxStyle(s.stage)}">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course" style="${cxStyle(s.stage)}">
     <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${window._cxChap ? cxBackHtml(`renderCourseChapter('${window._cxChap}')`, cxChapName(window._cxChap)) : cxBackHtml()}</div>
     <div class="gr-uhead"><span class="gr-sign big">${escapeHtml(cxStage(s.stage).sign)}</span><div><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(ss.txt)}</p></div></div>
     ${body}
@@ -1272,7 +1272,7 @@ function renderDrills() {
   const D = pathDues(), dn = k => D[k].fix.length + D[k].due.length;
   const parts = [["🌱", dn("words")], ["📐", dn("verbs")], ["📏", dn("rules")]].filter(x => x[1]).map(x => `${x[0]} ${x[1]}`).join("  ");
   const row = (ico, title, sub, go, on) => `<button class="gr-sheet cx-prow ${on ? "" : "off"}" ${on ? `onclick="${go}"` : "disabled"}><span class="gr-sn">${ico}</span><span class="gr-stt">${title}<small>${sub}</small></span>${on ? `<span class="set-chev">›</span>` : ""}</button>`;
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
     <div class="screen-top"><div class="screen-label">🧩 ${cxT("Practise")}</div>${cxBackHtml()}</div>
     <div class="gr-sheets">
       ${D.n ? `<button class="gr-mastery cx-dues-btn" style="${cxStyle(0)}" onclick="renderDues()"><span class="gr-m-ico">✅</span><span class="gr-m-t"><b>${cxT("Due today · {0}", D.n)}</b><small>${parts}</small></span><span class="set-chev">›</span></button>`
@@ -1305,7 +1305,7 @@ function renderDues() {
   const rules = [...D.rules.fix.map(r => [cxRule(r).title, 1]), ...D.rules.due.map(r => [cxRule(r).title, 0])];
   const group = (ico, list) => list.length ? `<div class="gr-h">${ico} ${list.length}</div><div class="cx-dues">${cxDueChips(list)}</div>` : "";
   const n = Math.min(D.n, cap), len = n <= PATH.SESSION_LENGTHS.quick ? "quick" : n <= PATH.SESSION_LENGTHS.regular ? "regular" : "long";
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
     <div class="screen-top"><div class="screen-label">✅ ${cxT("Due today")}</div>${cxBackHtml("renderDrills()", cxT("Practise"))}</div>
     <div class="cx-dnum">${D.n}</div>
     <button class="g-big-btn cx-jgo" onclick="startPathSession('${len}', { focus: 'dues' })">${D.n > cap ? cxT("Drill {0} ▶", cap) : cxT("Drill them ▶")}</button>
@@ -1344,7 +1344,7 @@ function renderCourseBook() {
   showGameScreen();
   cxClose();
   const chs = Object.keys(CX.chapters).filter(ch => cxSectionsOfChapter(ch).length).sort((a, b) => cxChapterKey(a) - cxChapterKey(b));
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
     <div class="screen-top"><div class="screen-label">📚 ${cxT("By chapter")}</div>${cxBackHtml()}</div>
     <div class="gr-unote">${cxT("Study along your grammar book: each chapter and the lessons that teach it.")}</div>
     <div class="gr-sheets">${chs.map(ch => { const secs = cxSectionsOfChapter(ch), done = secs.filter(s => cxSecStatus(s).k === "done").length, lv = [...new Set(secs.map(s => cxStage(s.stage).sign))].join(" ");
@@ -1357,7 +1357,7 @@ function renderCourseChapter(ch) {
   if (!secs.length) return renderCourseBook();
   showGameScreen();
   window._cxChap = ch; // its lessons come back here
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
     <div class="screen-top"><div class="screen-label">📚 ${escapeHtml(CX_FR ? cxT("Theme {0}", cxChapNum(ch)) : cxChapName(ch))}</div>${cxBackHtml("renderCourseBook()", cxT("By chapter"))}</div>
     <div class="gr-uhead"><div><h2>${escapeHtml(CX.chapters[ch] || ch)}</h2><p>${cxT(secs.length > 1 ? "{0} lessons teach it" : "{0} lesson teaches it", secs.length)}</p></div></div>
     <div class="gr-sheets">${secs.map(s => { const ss = cxSecStatus(s), sign = ss.k === "done" ? "✓" : escapeHtml(cxStage(s.stage).sign), body = `<span class="gr-sn">${sign}</span><span class="gr-stt">${escapeHtml(s.title)}<small>${escapeHtml(ss.txt)}</small></span>`;
@@ -1574,7 +1574,7 @@ function renderExam() {
       </div>
       ${s.st === "done" && !trend && !R.mock.missed ? "" : `<div class="ex-last">🎓 ${cxT("Last mock:")} ${mp !== null ? `<b>${mp}%</b>${trend}` : `<b>${cxT("none yet")}</b>`}${R.mock.missed ? ` · <span class="ex-down">${cxT("{0} missed", R.mock.missed)}</span>` : ""}</div>`}</div>`;
   const hist = cxMockHistory(today);
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course exam" style="${CX_EXAM_STYLE}">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar course exam" data-nav="course" style="${CX_EXAM_STYLE}">
     <div class="screen-top"><div class="screen-label">🎓 ${cxT("Exam")}</div>${back}</div>
     ${hero}
     ${mock}

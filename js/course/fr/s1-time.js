@@ -214,7 +214,7 @@ cxPack({
           { q: "La película empieza en cinco minutos.", a: ["Le film commence dans cinq minutes."], also: ["Dans cinq minutes, le film commence.", "Le film va commencer dans cinq minutes."], r: ["tmp.dans"] },
           { q: "Conocí a Ana hace un año.", a: ["J'ai rencontré Ana il y a un an.", "J'ai connu Ana il y a un an.", "J'ai fait la connaissance d'Ana il y a un an.", "Il y a un an, j'ai rencontré Ana."], also: ["Il y a un an, j'ai connu Ana.", "Il y a un an, j'ai fait la connaissance d'Ana."], r: ["tmp.ilya"] },
           { q: "Vengo por tres días.", a: ["Je viens pour trois jours.", "Je viens trois jours."], also: ["Je suis ici pour trois jours.", "Je suis là pour trois jours.", "Je viens ici pour trois jours."], r: ["tmp.pour"] },
-          { q: "Vamos a rentar un coche por una semana.", a: ["On va louer une voiture pour une semaine.", "Nous allons louer une voiture pour une semaine."], also: ["On loue une voiture pour une semaine.", "Nous louons une voiture pour une semaine.", "On va louer une voiture une semaine."], r: ["tmp.pour"] },
+          { q: "Vamos a rentar un carro por una semana.", a: ["On va louer une voiture pour une semaine.", "Nous allons louer une voiture pour une semaine."], also: ["On loue une voiture pour une semaine.", "Nous louons une voiture pour une semaine.", "On va louer une voiture une semaine."], r: ["tmp.pour"] },
           { q: "Leí el libro en una semana.", a: ["J'ai lu le livre en une semaine.", "J'ai lu ce livre en une semaine."], also: ["En une semaine, j'ai lu le livre.", "J'ai fini le livre en une semaine."], r: ["tmp.en"] },
         ] },
         // ── 10.11: production — write your own ──

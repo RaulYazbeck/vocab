@@ -14,7 +14,7 @@ const r = await ev(() => {
   // 1 · before the switch (only the tests load without it): the old behaviour, no offer
   out.before = { thread: vlLevelTenses(), pace: pathPace() };
   out.todayOffer = vxTodayHtml();
-  out.menu = settingsMenuHtml().includes("Grammar");
+  out.menu = (navDrawTabs(), document.querySelector(".tabs-bottom").innerHTML.includes("Grammar"));
   renderGrammar(); out.grammarOff = host().innerText.slice(0, 300);
   // 2 · the preview changes nothing
   const snap = JSON.stringify(S);
@@ -25,7 +25,7 @@ const r = await ev(() => {
 });
 ok(r.avail && r.fr, "the verb track is available in the French app");
 ok(!r.todayOffer, "Today never offers a switch", r.todayOffer);
-ok(r.menu, "☰ has Grammar");
+ok(r.menu, "the tabs have Grammar");
 ok(/Gramática/.test(r.grammarOff) && /12 tiempos/.test(r.grammarOff), "the Grammar screen is in Spanish, 12 tenses", r.grammarOff);
 ok(r.previewPure, "the preview leaves the state untouched");
 ok(r.preview.items > 200 && r.preview.cells > 1000, "the preview counts items and cells", JSON.stringify(r.preview));

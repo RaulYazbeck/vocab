@@ -90,7 +90,7 @@ cxPack({
           { q: "Ellos tenían un perro.", a: ["Ils avaient un chien."], r: ["gs:im1.r2"], vf: [["avoir", "im", "ils"]] },
           { q: "Yo quería ser maestra.", a: ["Je voulais être professeur.", "Je voulais être professeure.", "Je voulais être prof.", "Je voulais être maîtresse.", "Je voulais être institutrice.", "Je voulais devenir professeur.", "Je voulais être enseignante.", "Je voulais devenir professeure.", "Je voulais devenir prof."], also: ["Je voulais devenir institutrice.", "Je voulais devenir enseignante."], r: ["gs:im1.r1"], vf: [["vouloir", "im", "je"]] },
           { q: "Mi papá trabajaba mucho.", a: ["Mon père travaillait beaucoup.", "Mon papa travaillait beaucoup."], r: ["gs:im1.r2", "gs:im2.r1"], vf: [["travailler", "im", "il"]] },
-          { q: "La tienda cerraba a las ocho.", a: ["Le magasin fermait à huit heures.", "Le magasin fermait à vingt heures."], also: ["La boutique fermait à huit heures.", "La boutique fermait à vingt heures."], r: ["gs:im1.r2", "gs:im2.r1"], vf: [["fermer", "im", "il"]] },
+          { q: "La tienda cerraba a las ocho.", a: ["Le magasin fermait à huit heures.", "Le magasin fermait à vingt heures."], also: ["À huit heures, le magasin fermait.", "À vingt heures, le magasin fermait.", "La boutique fermait à huit heures.", "La boutique fermait à vingt heures."], r: ["gs:im1.r2", "gs:im2.r1"], vf: [["fermer", "im", "il"]] },
         ] },
         { id: "fx.im.4", t: "translate", end: true, title: "Dilo en francés: antes", how: "Traduce. *Era, tenía, íbamos*: imparfait.", items: [
           { q: "Mi abuela cocinaba muy bien.", a: ["Ma grand-mère cuisinait très bien.", "Ma grand-mère faisait très bien la cuisine."], also: ["Ma grand-mère cuisinait vraiment bien."], r: ["gs:im1.r2", "gs:im2.r1"] },
@@ -192,7 +192,7 @@ cxPack({
             { at: "r4", k: "pick", q: "Conocí a Ana en 2020.", o: ["J'ai rencontré Ana en 2020.", "Je connaissais Ana en 2020."], a: 0, why: "El primer encuentro es un hecho: **ai rencontré**." },
             { at: "r4", k: "pick", q: "Estuve enfermo dos días.", o: ["J'ai été malade deux jours.", "J'étais malade deux jours."], a: 0, why: "Dos días, contados: **ai été**." },
             { at: "table", k: "pick", q: "He visto esa película.", o: ["J'ai vu ce film.", "Je voyais ce film."], a: 0, why: "*He visto* = **j'ai vu**." },
-            { at: "trap", k: "order", q: "Arma la oración: Estaba leyendo.", a: ["Je", "lisais", "un livre"], why: "Sin *être*: **lisais**." },
+            { at: "trap", k: "order", q: "Arma la oración: Estaba leyendo un libro.", a: ["Je", "lisais", "un livre"], why: "Sin *être*: **lisais**." },
           ] },
       ],
       diag: [

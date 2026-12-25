@@ -51,7 +51,7 @@ cxPack({
             { at: "r2", k: "pick", q: "L'hôtel est sale. ___, il est bruyant.", o: ["De plus", "Grâce à", "Comme"], a: 0, why: "Una razón más: **de plus**." },
             { at: "r2", k: "pick", q: "No solo es bueno, sino también rápido.", o: ["C'est non seulement bon, mais aussi rapide.", "C'est pas seul bon, sinon aussi rapide."], a: 0, why: "**non seulement … mais aussi**." },
             { at: "r4", k: "pick", q: "A pesar del frío, salimos.", o: ["Malgré le froid, on sort.", "Malgré du froid, on sort.", "Malgré que le froid, on sort."], a: 0, why: "**malgré** + sustantivo, sin *de*." },
-            { at: "r3", k: "pick", q: "Como no tengo coche, tomo el tren.", o: ["Comme je n'ai pas de voiture, je prends le train.", "Car je n'ai pas de voiture, je prends le train."], a: 0, why: "**Comme** al principio; **car**, nunca." },
+            { at: "r3", k: "pick", q: "Como no tengo carro, tomo el tren.", o: ["Comme je n'ai pas de voiture, je prends le train.", "Car je n'ai pas de voiture, je prends le train."], a: 0, why: "**Comme** al principio; **car**, nunca." },
             { at: "r3", k: "type", cx: true, q: "___ tu connais la ville, sois notre guide ! (ya que)", a: ["Puisque", "Comme"], r: ["cnx.cause"], why: "*Ya que*, los dos lo sabemos: **puisque**." },
             { at: "r4", k: "pick", q: "J'ai trouvé ce travail ___ un ami.", o: ["grâce à", "à cause", "grâce de"], a: 0, why: "Algo bueno: **grâce à**." },
             { at: "r4", k: "type", cx: true, q: "On ne dort pas ___ bruit. (por culpa del)", a: ["à cause du"], r: ["cnx.grace"], why: "à cause **de + le** → à cause **du**." },

@@ -111,10 +111,10 @@ function deckProgress(deck) {
   const masteryPlus = words.filter((_,i) => { const ws = peek(i); return !!ws && isMasteryPlus(ws); }).length;
   return { mastered, masteryPlus, total:words.length, all:deck.words.length };
 }
-function resetDeck(deckId) {
-  if (!confirm("Reset all progress for this deck?")) return;
+async function resetDeck(deckId) {
   const deck = getDeck(deckId);
   if (!deck) return;
+  if (!await appConfirm({ title: `Reset ${deck.name}?`, body: "Its words start again from zero. The rest of your progress stays. This can't be undone.", ok: "Reset", danger: true, focus: "cancel" })) return;
   deck.words.forEach((_,i) => { delete S.words[deckId + "_" + i]; });
   S.unlocked[deckId] = Math.min(UNLOCK_INITIAL, deck.words.length);
   // Remembered so a sync merge drops this deck's old words from other
@@ -125,8 +125,8 @@ function resetDeck(deckId) {
   renderStatsScreen();
   renderGroups();
 }
-function resetAll() {
-  if (!confirm("Reset ALL progress across every deck? This cannot be undone.")) return;
+async function resetAll() {
+  if (!await appConfirm({ title: "Reset ALL progress?", body: "Every word in every deck, your XP, level and achievements go back to zero, on all your devices. This can't be undone. (For developers › Download backup keeps a copy first.)", ok: "Reset everything", danger: true, focus: "cancel" })) return;
   S.words = {}; S.exp = 0; S.badges = []; S.unlocked = {};
   // Achievement levels are worked out again from what's left (quietly).
   delete S.ach; S.achLevels = {};
@@ -135,7 +135,9 @@ function resetAll() {
   saveState();
   renderExpBar();
   renderGroups();
-  renderStatsScreen();
+  renderHome();
+  if (sheetOpen()) renderSettingsPanel();
+  showCelebrateToast("🗑️", "Progress reset", "A fresh start");
 }
 
 

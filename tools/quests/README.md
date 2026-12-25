@@ -38,3 +38,12 @@ The rule: a quest is finished by your effort — the daily plus a little extra �
 - **🛡️ Shield it**: only offered when the miss drops the word a stage — not on a Known word's first slip
   (🩹 repair, the badge is kept), a word already dropped a step today, a stage-1 word, with no shield
   left, or in Grandma mode.
+
+🎨 The cosmetics and the Collection (`js/cosmetics.js`, `cosmetics.css`):
+
+    node t-cosmetics.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-cosmetics.mjs)
+
+- **unique**: themes measured against each other (CIE Lab), every pattern its own drawing, names and icons once;
+- **readable**: every theme's accent as text and the text on its buttons, 4.5:1 or more;
+- **won**: a chest shows the thing itself and "Use it now" wears it, all on a 360 × 740 phone; NEW until looked at;
+- **worn**: a theme colours button, glow, Today card and sky, and Amber leaves nothing behind; a boss skin leads its fight.

@@ -674,7 +674,7 @@ Object.entries(CX.cov).forEach(([ex]) => {
     ["f13.11", "Me haces reír.", "Tu fais me rire.", "fai.pron", "antes"],
     ["f13.11", "Tengo que mandar arreglar mi bicicleta.", "Je dois mander réparer mon vélo.", "fai.inf", "faire"],
     ["f13.11", "Déjame hablar.", "Me laisse parler.", "fai.laisser", "moi"],
-    ["f13.11", "¿El coche? Lo mandé lavar.", "La voiture ? Je l'ai faite laver.", "fai.pron", "fait"],
+    ["f13.11", "¿El carro? Lo mandé lavar.", "La voiture ? Je l'ai faite laver.", "fai.pron", "fait"],
     ["f13.11", "Me haces reír.", "Tu me fais que je ris.", "fai.pron", "infinitivo"],
     ["f9.55", "Tuve que esperar una hora.", "Je devais attendre une heure.", "mpf.im", "dû"],
     ["f9.55", "Debiste haberme llamado. (tú)", "Tu devrais m'avoir appelé.", "mpf.cp", "aurais dû"],
