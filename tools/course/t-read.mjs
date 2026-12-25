@@ -95,6 +95,7 @@ const M = await page.evaluate(() => {
 });
 ok(M.old[0] === "done" && M.old[1] === null && M.oldHtml === 0, `a mock done before this never asks a text (${JSON.stringify(M.old)})`);
 ok(M.newHtml === 1 && /tc-mock/.test(M.today), "one done from now on does: on the Exam page and in Today"); await shot("exam");
+if (FR) ok(await page.evaluate(() => { __on = false; const k = cxrMockDue().k; __on = true; return k + cxrMockDue().k; }) === "readlisten", "the voice off: the reading first, the recording waits");
 const used = [];
 for (const k of M.kinds) {
   await page.locator('[onclick="renderMockRead()"]').count() && await page.click('[onclick="renderMockRead()"]');

@@ -76,7 +76,9 @@ function cxrMockDue(today = studyToday()) {
   if (!CXR.texts.length) return null;
   const s = cxMockState(today);
   if (s.st !== "done" || !s.res || !s.res.t) return null;
-  const k = cxrMockKinds().find(k => !cxrMockGot(s.m, k) && cxrMockPick(k));
+  // (the voice off, or muted for today: what can be read comes first, the recording waits)
+  const mute = typeof audioOk === "function" && !audioOk(), kinds = cxrMockKinds();
+  const k = (mute ? kinds.slice().reverse() : kinds).find(k => !cxrMockGot(s.m, k) && cxrMockPick(k));
   return k ? { m: s.m, k, t: cxrMockPick(k) } : null;
 }
 
@@ -168,7 +170,7 @@ function cxrDraw() {
   const res = r.done ? `<div class="gs-result ${pct >= 0.8 ? "ok" : pct >= 0.6 ? "mid" : "bad"}" id="cxr-res"><div class="gs-result-title">${cxT("{0} of {1} right", right, t.q.length)}</div><div class="gs-result-note">${ear && !r.seen ? cxT("The text is above now: tap a line to hear it again.") : ear ? cxT("You read it instead of listening, so this score isn't kept.") : cxT("Look for the line in the text that gives each answer.")}</div></div>` : "";
   const nextK = r.done && r.m ? cxrMockDue() : null;
   const act = !r.done ? `<button class="g-big-btn cxr-go" id="cxr-check" ${left ? "disabled" : ""} onclick="cxrCheck()">${left ? cxT(left === 1 ? "1 question left" : "{0} questions left", left) : cxT("Check")}</button>`
-    : r.m ? `<button class="g-big-btn cxr-go" id="cxr-done" onclick="${nextK ? `renderText('${nextK.t.id}', '${nextK.m}')` : cxrBack()}">${nextK ? cxT("Now the reading text 📖") : cxT("Done ✓")}</button>`
+    : r.m ? `<button class="g-big-btn cxr-go" id="cxr-done" onclick="${nextK ? `renderText('${nextK.t.id}', '${nextK.m}')` : cxrBack()}">${nextK ? cxT(nextK.k === "listen" ? "Now the listening 🎧" : "Now the reading text 📖") : cxT("Done ✓")}</button>`
       : `<button class="g-big-btn cxr-go" id="cxr-done" onclick="${cxrBack()}">${cxT("Done ✓")}</button><button class="g-sec-btn cxr-again" onclick="renderText('${t.id}')">🔁 ${cxT("Once more")}</button>`;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen cxr ${r.m ? "ex-run" : ""}" ${r.m ? `style="${CX_EXAM_STYLE}"` : ""}>
     <div class="screen-top"><div class="screen-label">${r.m ? "🎓" : ear ? "🎧" : "📖"} ${title}</div>${cxBackHtml(cxrBack(), cxT(r.m ? "Exam" : "Read and listen"))}</div>
