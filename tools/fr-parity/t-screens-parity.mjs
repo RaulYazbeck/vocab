@@ -44,7 +44,7 @@ async function walk(app, width, height) {
     };
     const main = () => document.getElementById("main-screen"), home = () => document.getElementById("home");
     backToMenu(); await wait(60); look("today", document.querySelector(".app"));
-    for (const p of ["menu", "main", "plan", "sound", "modes", "games", "account"]) { openSettings(p); await wait(30); document.querySelectorAll("#settings-panel details").forEach(d => { d.open = true; }); look("settings:" + p, document.getElementById("settings-panel")); }
+    for (const p of ["menu", "main", "plan", "sound", "modes", "anki", "account"]) { openSettings(p); await wait(30); document.querySelectorAll("#settings-panel details").forEach(d => { d.open = true; }); look("settings:" + p, document.getElementById("settings-panel")); }
     closeSettings(); await wait(350);
     for (const s of ["games", "journey", "course", "drills", "writing", "exam", "bosses", "collection", "stats", "badges", "forecast", "edits", "grammar"]) { showScreen(s, "menu"); await wait(80); look(s, main()); }
     renderCourseBook(); look("course book", main());

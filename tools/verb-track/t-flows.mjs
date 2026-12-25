@@ -37,8 +37,8 @@ const r = await page.evaluate(() => {
   out.learn = ll.includes("## VERB TRACK") && ll.includes("Verb ledger");
   // 7 · achievements ladders exist, levels quiet
   out.ach = ACHIEVEMENTS.filter(a => a.id.startsWith("vx_")).map(a => [a.id, a.tiers.length, S.ach[a.id] || 0]);
-  // 8 · menu row and Today line
-  out.menu = settingsMenuHtml().includes("Grammar");
+  // 8 · its tab and Today line
+  out.menu = (navDrawTabs(), document.querySelector(".tabs-bottom").innerHTML.includes("Grammar"));
   out.todayLesson = vxTodayHtml();
   // 9 · gated deck: a2_praeteritum never in new words before Präteritum I
   out.gated = vxGated("a2_praeteritum");
@@ -69,7 +69,7 @@ ok(r.card.cov, "a conjugation card answered right fills the ledger", JSON.string
 ok(r.report.length >= 2, "usage report has the Verbs lines", JSON.stringify(r.report));
 ok(r.learn, "learning log has the verb track");
 ok(r.ach.length === 5, "five Grammar ladders", JSON.stringify(r.ach));
-ok(r.menu, "☰ has Grammar");
+ok(r.menu, "the tabs have Grammar");
 ok(/Imperativ/.test(r.todayLesson), "Today names the lesson", r.todayLesson);
 ok(r.gated && r.gatedPicked === 0, "a gated grammar deck is never picked", JSON.stringify([r.gated, r.gatedPicked]));
 ok(r.retiredPicked === 0, "a retired card is never a new word");

@@ -190,7 +190,8 @@ function idiomSectionHtml() {
   // a wall of locked tiles.
   const own = list.filter(c => idiomOwned(c.id)).sort((a, b) => (b.rar === "legendary") - (a.rar === "legendary"));
   const left = list.length - own.length, leftLeg = list.filter(c => c.rar === "legendary" && !idiomOwned(c.id)).length;
-  return `<div class="stats-section-title" style="margin-top:14px">📜 Idioms · ${own.length}/${list.length}</div>
+  return `<div class="coll-sec"><div class="coll-head"><div class="stats-section-title">📜 Idioms</div><span>${own.length}/${list.length}</span></div>
+    <div class="coll-sub">Real sayings: tap a card for its story</div></div>
     ${own.length ? `<div class="idiom-grid">${own.map(c => `<button class="idiom-card r-${c.rar}" onclick="openIdiom('${c.id}')"><span class="idiom-icon">${c.icon}</span><span class="idiom-p">${escapeHtml(c.p)}</span><span class="idiom-mean">${escapeHtml(c.mean)}</span></button>`).join("")}</div>` : ""}
     ${left ? `<div class="idiom-left">🔒 ${left} still to find${leftLeg ? ` · ${leftLeg} legendary` : ""} — in Epic and Legendary chests</div>` : `<div class="idiom-left">✓ Every idiom collected!</div>`}`;
 }

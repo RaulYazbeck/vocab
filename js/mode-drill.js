@@ -39,7 +39,7 @@ function initDrillScreen() {
         onkeydown="handleDrillKey(event)"/>
       ${say ? "" : accentBarHtml("german-input")}
       <div class="action-row" id="drill-actions">
-        ${say ? `<button class="check-btn say-primary" onclick="drillSayReveal()">Show ▶</button>` : `<button class="check-btn"    onclick="checkDrill()">Check</button>`}
+        ${say ? `<button class="check-btn say-primary" onclick="drillSayReveal()">Show ▶</button>` : `<button class="check-btn say-primary" onclick="checkDrill()">Check</button>`}
         <button class="hint-btn"     id="hint-btn" onclick="showDrillHint()">💡 Hint</button>
         <button class="dontknow-btn" onclick="dontKnow()">? Don't know</button>
       </div>

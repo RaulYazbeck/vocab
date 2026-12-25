@@ -1955,7 +1955,7 @@ function renderGamesHub() {
 
   if (!pool.length) {
     const names = ids ? ids.map(id => getDeck(id).name).join(", ") : "";
-    el.innerHTML = `<div class="screen game-screen">${top}
+    el.innerHTML = `<div class="screen game-screen" data-nav="games" data-root>${top}
       ${gm ? "" : `<button class="g-pool-chip" onclick="openPoolPicker()">📚 ${escapeHtml(poolLabel(ids, pool))} <span class="g-pool-edit">change</span></button>`}
       <div class="g-empty">
         <div class="g-empty-icon">🌱</div>
@@ -2006,7 +2006,7 @@ function renderGamesHub() {
 
   const mixOk = GAMES.filter(g => g.inRuns !== false && !GAME_RUN_EXCLUDE.has(g.id) && gameUsableNow(g) && gameRequirement(g, pool, "short").ok).length >= 2;
   const pick = playForTodayPick();
-  el.innerHTML = `<div class="screen game-screen">${top}
+  el.innerHTML = `<div class="screen game-screen" data-nav="games" data-root>${top}
     ${pick ? `<button class="g-today-btn" onclick="playForToday()"><span class="g-today-main">▶ Play for today</span><span class="g-today-sub">${pick.icon} ${escapeHtml(gameName(pick))} with the words you need most</span></button>` : ""}
     <div class="g-rows">
       ${dailyHtml}

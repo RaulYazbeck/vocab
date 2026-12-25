@@ -192,10 +192,10 @@ function resetSyncSession(uid) {
 function handleAuth() {
   if (!auth) { showCelebrateToast("☁️", "Sign-in unavailable", "Needs a connection — your progress is saved on this device"); return; }
   if (currentUser) {
-    if (confirm("Sign out?")) auth.signOut();
+    appConfirm({ title: "Sign out?", body: "Your progress stays on this device and in your account; it just stops syncing here.", ok: "Sign out", focus: "cancel" }).then(yes => { if (yes) auth.signOut(); });
   } else {
     const provider = new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(provider).catch(e => alert("Sign in failed: " + e.message));
+    auth.signInWithPopup(provider).catch(e => showCelebrateToast("☁️", "Sign-in failed", e.message));
   }
 }
 

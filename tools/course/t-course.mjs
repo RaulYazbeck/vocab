@@ -566,7 +566,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     ok(/corrected ✓/.test(document.getElementById("main-screen").innerText) && !/Please correct/.test(L2) && /Already corrected[^\n]*Über mich|Already corrected[^\n]*\d+w ✓/.test(L2), "ticked as corrected: kept, listed by date as corrected in the learning log");
     ok(/Already corrected[\s\S]*Ich heiße <b>Raul<\/b>/.test(cxJournalCopyText()), "and ✍️ Copy my texts still has it in full");
   });
-  await page.evaluate(() => { openSettings("menu"); ok(/Course/.test(document.getElementById("settings-panel").innerText) && !/Drills/.test(document.getElementById("settings-panel").innerText), "☰ has 📖 Course (Drills live inside it — one row, not two)"); closeSettings();
+  await page.evaluate(() => { navDrawTabs(); const tabs = document.querySelector(".tabs-bottom").textContent; ok(/Course/.test(tabs) && !/Drills/.test(tabs), "the tabs have 📖 Course (Drills live inside it — one place, not two)");
     openSettingsPage("plan"); ok(/Grammar course/.test(document.getElementById("settings-panel").innerText) && /Grammar course[\s\S]*set by your finish date/.test(document.getElementById("settings-panel").innerText) && !/Minutes a day/.test(document.getElementById("settings-panel").innerText), "⚙️ Study plan: the grammar pace, set by the finish date (no minutes to pick)"); closeSettings(); });
   // 🧩 Practise: three rows · ✅ Due today: today's share, listed, drilled alone
   await page.evaluate(() => {
@@ -625,13 +625,12 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     ok(/Grammar/.test(t) && /\d+\/73/.test(t) && /on track|tight|behind/.test(t), "Journey: 📖 Grammar · lessons done · the pace, in a few words");
     const days = m.querySelectorAll(".cx-wday");
     ok(days.length === 7 && days[0].classList.contains("on") && /📖/.test(days[0].textContent) && !m.querySelector(".jf-cx") && !/Today: \d+ reviews/.test(t), `the next 7 days, today's lesson lit; nothing under the bars, no long note (${[...days].map(d => d.textContent).join(" ")})`);
-    ok(/🎯/.test(t) && !/Quests are sized/.test(t) && !/via the verb track/.test(t) && /📖 Course/.test(t) && !/📐 Grammar/.test(t), "the header: the goal date only, no long lines; the link opens the Course");
+    ok(/🎯/.test(t) && !/Quests are sized/.test(t) && !/via the verb track/.test(t) && !!m.querySelector(".jl-cx") && !/📐 Grammar/.test(t), "the header: the goal date only, no long lines; the link opens the Course");
     m.querySelector(".jl-cx").click(); ok(/parts, in the order/i.test(document.getElementById("main-screen").innerText), "tap: the Course");
     renderJourney();
   });
   await noOverflow("Journey");
   await page.evaluate(() => {
-    ok(/\d+ \/ 73 lessons/.test(settingsMenuHtml()) || /rules? due/.test(settingsMenuHtml()), "☰: lessons, not sections");
     ok(!/sections/.test(settingsMenuHtml()), "☰: no 'sections'");
   });
   const r = await page.evaluate(() => ({ log: __log, fails: __fails }));
@@ -652,8 +651,8 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     ok(Object.keys(CX.sheets).every(k => /^cxf\./.test(k)) && Object.keys(CX.sets).every(k => /^f/.test(k)), "none of the German sheets or drill sets");
     ok(Object.keys(CX.rules).every(k => Object.keys(CX.sheets).some(sh => cxSheet(sh).rid.includes(k))), `every rule belongs to a French sheet — none of the German rules (${Object.keys(CX.rules).length})`);
     ok(!Object.keys(S.words).some(k => /^cx_/.test(k)), "no cx_ items before a lesson is learned");
-    const menu = settingsMenuHtml().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    ok(!menu.includes("📖 Course") && menu.includes("📖 Curso"), "☰ says 📖 Curso, in Spanish");
+    navDrawTabs(); const tabs = document.querySelector(".tabs-bottom").textContent;
+    ok(!tabs.includes("Course") && tabs.includes("Curso"), "the tab says 📖 Curso, in Spanish");
     return { log, fails: f };
   });
   say(r, "French app");

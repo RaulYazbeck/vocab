@@ -971,7 +971,7 @@ function questFocusCtaHtml() {
   const open = questFocusOpen().slice(0, 2);
   if (!open.length) return "";
   return `<div class="g-missed p-moves"><div class="examples-title">Still open — a short round finishes ${open.length > 1 ? "them" : "it"}</div>${open.map(([q, i]) => `
-    <div class="p-move"><span class="p-move-w">${questIcon(q)} ${escapeHtml(questTitle(q, true))}<small>${q.prog} / ${q.target}</small></span>
+    <div class="p-move"><span class="p-move-w txt">${questIcon(q)} ${escapeHtml(questTitle(q, true))}<small>${q.prog} / ${q.target}</small></span>
     <button class="g-sec-btn" onclick="questGo(${i})">▶ Go</button></div>`).join("")}</div>`;
 }
 // Recompute every quest; pay out newly finished ones.
@@ -1356,7 +1356,7 @@ function questSagaCheck() {
     if (sg.idx >= 3) {
       sg.done = true; Q.sagas++;
       const c = grantCosmetic(null, "epic");
-      showCelebrateToast("📜", "Weekly saga complete!", c ? `${c.icon} ${c.name} unlocked` : "+200 XP");
+      showCelebrateToast("📜", "Weekly saga complete!", c ? `${c.icon} ${c.name} unlocked — see 🎨 Collection` : "+200 XP");
     } else {
       sg.ch[sg.idx].base = sagaValue(sg.ch[sg.idx].id);
       showCelebrateToast("📜", `Saga chapter ${sg.idx}/3`, `Next: ${sg.ch[sg.idx].title}`);
@@ -1433,12 +1433,13 @@ function openChest(ch) {
   const L = CHEST_LOOT[rar];
   let item = "";
   delete Q._lastIdiom;
+  let prize = null; // the collectible, shown as a card of its own: { idiom } | { cos }
   const loot = [];
   const r = Math.random;
   let xp = L.xp[0] + Math.floor(r() * (L.xp[1] - L.xp[0] + 1));
   if (L.collectible) {
     const got = grantCollectible(L.collectible);
-    if (got) { loot.push(got); item = got.startsWith("📜") ? "idiom" : "cosmetic"; }
+    if (got) { prize = Q._lastIdiom ? { idiom: Q._lastIdiom, text: got } : { cos: Q.cos.owned[Q.cos.owned.length - 1], text: got }; loot.push(got); item = Q._lastIdiom ? "idiom" : "cosmetic"; }
     else xp += 83;
   }
   let x = r();
@@ -1455,8 +1456,8 @@ function openChest(ch) {
   logEvent("chest", { src: ch.src, rar, min: ch.min, why: info.why, item: item || "xp", xp, from: typeof _lastScreen === "string" ? _lastScreen : "", waited: ch.at ? Math.round((Date.now() - ch.at) / 60000) : 0 });
   checkAchievements({ type: "chest" });
   // 👵 Grandma mode never sees the items (they're still kept): just XP.
-  const idiom = Q._lastIdiom || null; delete Q._lastIdiom;
-  return { rar, idiom, loot: grandmaOn() ? loot.slice(0, 1) : loot };
+  delete Q._lastIdiom;
+  return { rar, prize: grandmaOn() ? null : prize, loot: grandmaOn() ? loot.slice(0, 1) : loot };
 }
 // Epic/Legendary collectible: an idiom card or a cosmetic, whichever
 // collection still has pieces of that rarity — weighted by what's left,
@@ -1565,8 +1566,9 @@ function showChestModal(ch, res) {
       <div class="chx-pips" id="chx-pips">${"<i></i>".repeat(CHEST_TAPS)}</div>
       <div class="chx-tap" id="chx-tap">Tap anywhere!</div>
       <div class="chx-reveal" id="chx-reveal" hidden>
-        <ul class="chest-loot">${res.loot.map((l, i) => `<li style="animation-delay:${0.25 + i * 0.12}s">${escapeHtml(l)}</li>`).join("")}</ul>
-        <div class="modal-actions">${res.idiom && !grandmaOn() ? `<button class="modal-btn secondary" onclick="openIdiom('${res.idiom}')">📜 Read it</button>` : ""}${S.quests.pending.length ? `<button class="modal-btn secondary" onclick="closeChestModal();openPendingChest()">Next chest (${S.quests.pending.length}) →</button>` : ""}
+        ${res.prize ? prizeHtml(res.prize) : ""}
+        <ul class="chest-loot">${res.loot.filter(l => !res.prize || l !== res.prize.text).map((l, i) => `<li style="animation-delay:${0.25 + i * 0.12}s">${escapeHtml(l)}</li>`).join("")}</ul>
+        <div class="modal-actions">${S.quests.pending.length ? `<button class="modal-btn secondary" onclick="closeChestModal();openPendingChest()">Next chest (${S.quests.pending.length}) →</button>` : ""}
           <button class="modal-btn primary" id="chx-ok" onclick="closeChestModal()">Nice!</button></div>
       </div>
     </div>`;
@@ -1646,106 +1648,7 @@ function closeChestModal() {
   if (typeof renderHome === "function" && document.getElementById("today-card")) renderHome();
 }
 
-// ── COSMETICS ─────────────────────────────────
-// 46 collectables: accent themes, boss skins, card backs, titles.
-const COSMETICS = [
-  // themes: [accent, accent-hi]
-  { id: "th_amber", kind: "theme", icon: "🟠", name: "Amber (default)", rar: "common", v: ["#F5A623", "#FFD166"], free: true },
-  { id: "th_ocean", kind: "theme", icon: "🌊", name: "Ocean", rar: "epic", v: ["#38BDF8", "#7DD3FC"] },
-  { id: "th_rose", kind: "theme", icon: "🌹", name: "Rose", rar: "epic", v: ["#FB7185", "#FDA4AF"] },
-  { id: "th_mint", kind: "theme", icon: "🌿", name: "Mint", rar: "epic", v: ["#34D399", "#6EE7B7"] },
-  { id: "th_violet", kind: "theme", icon: "🔮", name: "Violet", rar: "epic", v: ["#A78BFA", "#C4B5FD"] },
-  { id: "th_sunset", kind: "theme", icon: "🌇", name: "Sunset", rar: "epic", v: ["#FB923C", "#FDBA74"] },
-  { id: "th_ice", kind: "theme", icon: "🧊", name: "Ice", rar: "epic", v: ["#67E8F9", "#CFFAFE"] },
-  { id: "th_lime", kind: "theme", icon: "🍋", name: "Lime", rar: "epic", v: ["#A3E635", "#D9F99D"] },
-  { id: "th_cherry", kind: "theme", icon: "🍒", name: "Cherry", rar: "epic", v: ["#F43F5E", "#FB7185"] },
-  { id: "th_lavender", kind: "theme", icon: "🪻", name: "Lavender", rar: "epic", v: ["#C084FC", "#E9D5FF"] },
-  { id: "th_coral", kind: "theme", icon: "🪸", name: "Coral", rar: "epic", v: ["#FF7F6E", "#FFB4A8"] },
-  { id: "th_gold", kind: "theme", icon: "🏆", name: "Royal Gold", rar: "legendary", v: ["#EAB308", "#FDE68A"] },
-  { id: "th_aurora", kind: "theme", icon: "🌌", name: "Aurora", rar: "legendary", v: ["#2DD4BF", "#A78BFA"] },
-  { id: "th_ember", kind: "theme", icon: "🔥", name: "Ember", rar: "legendary", v: ["#EF4444", "#F59E0B"] },
-  // boss skins (the Weakest-words boss wears it)
-  { id: "bs_dragon", kind: "boss", icon: "🐲", name: "Jade Dragon", rar: "epic" },
-  { id: "bs_squid", kind: "boss", icon: "🦑", name: "Deep Squid", rar: "epic" },
-  { id: "bs_ghost", kind: "boss", icon: "👻", name: "Forgetful Ghost", rar: "epic" },
-  { id: "bs_robot", kind: "boss", icon: "🤖", name: "Grammar Bot", rar: "epic" },
-  { id: "bs_scorpion", kind: "boss", icon: "🦂", name: "Case Scorpion", rar: "epic" },
-  { id: "bs_zombie", kind: "boss", icon: "🧟", name: "Undead Umlaut", rar: "epic" },
-  { id: "bs_shark", kind: "boss", icon: "🦈", name: "Syntax Shark", rar: "epic" },
-  { id: "bs_croc", kind: "boss", icon: "🐊", name: "Article Croc", rar: "epic" },
-  { id: "bs_bat", kind: "boss", icon: "🦇", name: "Night Verb", rar: "epic" },
-  { id: "bs_spider", kind: "boss", icon: "🕷️", name: "Web of Tenses", rar: "epic" },
-  { id: "bs_octopus", kind: "boss", icon: "🐙", name: "Ink Octopus", rar: "epic" },
-  { id: "bs_trex", kind: "boss", icon: "🦖", name: "Lexi-Rex", rar: "legendary" },
-  { id: "bs_alien", kind: "boss", icon: "👽", name: "Foreign Word", rar: "legendary" },
-  // card backs (Today card pattern)
-  { id: "cb_none", kind: "card", icon: "▫️", name: "Plain", rar: "common", free: true },
-  { id: "cb_stars", kind: "card", icon: "✨", name: "Starfield", rar: "epic" },
-  { id: "cb_waves", kind: "card", icon: "〰️", name: "Waves", rar: "epic" },
-  { id: "cb_dots", kind: "card", icon: "⚪", name: "Polka", rar: "epic" },
-  { id: "cb_grid", kind: "card", icon: "🔲", name: "Grid", rar: "epic" },
-  { id: "cb_stripes", kind: "card", icon: "🟰", name: "Stripes", rar: "epic" },
-  { id: "cb_hearts", kind: "card", icon: "💞", name: "Hearts", rar: "epic" },
-  { id: "cb_zigzag", kind: "card", icon: "⚡", name: "Zigzag", rar: "epic" },
-  { id: "cb_glow", kind: "card", icon: "🌟", name: "Glow", rar: "legendary" },
-  { id: "cb_prism", kind: "card", icon: "🔷", name: "Prism", rar: "legendary" },
-  // titles (shown next to your level)
-  { id: "ti_none", kind: "title", icon: "—", name: "No title", rar: "common", free: true },
-  { id: "ti_word", kind: "title", icon: "🖋️", name: "Wordsmith", rar: "epic" },
-  { id: "ti_knight", kind: "title", icon: "🛡️", name: "Grammar Knight", rar: "epic" },
-  { id: "ti_owl", kind: "title", icon: "🦉", name: "Night Scholar", rar: "epic" },
-  { id: "ti_rocket", kind: "title", icon: "🚀", name: "Speed Speller", rar: "epic" },
-  { id: "ti_heart", kind: "title", icon: "💗", name: "Word Collector", rar: "epic" },
-  { id: "ti_idiom", kind: "title", icon: "📜", name: "Idiom Hunter", rar: "epic" },
-  { id: "ti_keeper", kind: "title", icon: "🧊", name: "Streak Keeper", rar: "epic" },
-  { id: "ti_slayer", kind: "title", icon: "⚔️", name: "Boss Slayer", rar: "epic" },
-  { id: "ti_dict", kind: "title", icon: "📖", name: "Living Dictionary", rar: "legendary" },
-  { id: "ti_sage", kind: "title", icon: "🧙", name: "Polyglot Sage", rar: "legendary" },
-  { id: "ti_crown", kind: "title", icon: "👑", name: "Vocab Royalty", rar: "legendary" },
-];
-function cosmeticOwned(id) { const c = COSMETICS.find(x => x.id === id); return !!c && (c.free || S.quests.cos.owned.includes(id)); }
-function grantCosmetic(kind, minRar = "epic") {
-  const idx = RARITIES.indexOf(minRar);
-  let cands = COSMETICS.filter(c => !c.free && !S.quests.cos.owned.includes(c.id) && (!kind || c.kind === kind));
-  const exact = cands.filter(c => c.rar === minRar);
-  if (exact.length) cands = exact;
-  else cands = cands.filter(c => RARITIES.indexOf(c.rar) >= Math.min(idx, 2));
-  if (!cands.length) return null;
-  const c = cands[Math.floor(Math.random() * cands.length)];
-  S.quests.cos.owned.push(c.id);
-  logEvent("cosmetic", { id: c.id });
-  return c;
-}
-function equipCosmetic(id) {
-  const c = COSMETICS.find(x => x.id === id);
-  if (!c || !cosmeticOwned(id)) return;
-  S.quests.cos.on[c.kind] = id;
-  saveState();
-  applyCosmetics();
-  renderCollection();
-}
-function activeCosmetic(kind) {
-  const id = S.quests && S.quests.cos && S.quests.cos.on[kind];
-  return id && cosmeticOwned(id) ? COSMETICS.find(x => x.id === id) : null;
-}
-function applyCosmetics() {
-  if (!S.quests) return;
-  const th = activeCosmetic("theme");
-  const root = document.documentElement.style;
-  if (th && th.id !== "th_amber") {
-    const [a, b] = th.v;
-    root.setProperty("--accent", a); root.setProperty("--accent-hi", b);
-    root.setProperty("--accent-dim", hexA(a, 0.13)); root.setProperty("--accent-glow", hexA(a, 0.35));
-  } else ["--accent", "--accent-hi", "--accent-dim", "--accent-glow"].forEach(p => root.removeProperty(p));
-  const cb = activeCosmetic("card");
-  document.body.dataset.cardback = cb ? cb.id : "";
-}
-function hexA(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
-}
-function activeTitle() { const t = activeCosmetic("title"); return t && t.id !== "ti_none" ? t : null; }
-function activeBossSkin() { return activeCosmetic("boss"); }
+// (🎨 the cosmetics and the Collection page: js/cosmetics.js)
 
 // ── UI ────────────────────────────────────────
 function questTitle(q, plain = false) {
@@ -2059,39 +1962,6 @@ function renderDayComplete(force = false) {
   confettiBurst(70); playLevelUp();
 }
 
-// ── COLLECTION PAGE ───────────────────────────
-function renderCollection() {
-  showGameScreen();
-  logScreen("collection");
-  const kinds = [["theme", "🎨 Themes"], ["card", "🃏 Card backs"], ["title", "🏷️ Titles"], ["boss", "👾 Boss skins"]];
-  const owned = COSMETICS.filter(c => !c.free && cosmeticOwned(c.id)).length;
-  const total = COSMETICS.filter(c => !c.free).length;
-  const Q = S.quests;
-  document.getElementById("main-screen").innerHTML = `<div class="screen">
-    <div class="screen-top"><div class="screen-label">🎨 Collection · ${owned}/${total}</div>${backBtnHtml()}</div>
-    <div class="coll-stats">
-      <span class="p-chip" title="Covers a missed day automatically">🧊 ${Q.freezes}/${FREEZE_CAP} freezes</span>
-      <span class="p-chip" title="Tap 🎲 on a quest to swap it — each reroll uses a token">🎟️ ${Q.tokens}/${TOKEN_CAP} rerolls</span>
-      <span class="p-chip" title="Each one gives ×1.5 XP to your next Today session, automatically">⚡ ${Q.boosts} boost${Q.boosts === 1 ? "" : "s"}</span>
-      <span class="p-chip" title="When a miss in a Today session would drop a word a stage, tap “🛡️ Shield it” to keep it">🛡️ ${Q.shields}/${SHIELD_CAP} shields</span>
-      <span class="p-chip" title="Games → Bosses: summon a minion whenever you like">🗝️ ${Q.keys} key${Q.keys === 1 ? "" : "s"}</span>
-      <span class="p-chip" title="Bring them to a 👑 deck boss: one mistake each (1 per 20 words of the deck). Losing the fight spends them.">❤️ ${Q.hearts}/${heartCap()} hearts</span>
-      <span class="p-chip">📦 ${Q.chest.opened} chests opened</span>
-      ${Q.pending.length ? `<button class="p-chip gold" onclick="openPendingChest()">🎁 ${Q.pending.length} to open</button>` : ""}
-    </div>
-    ${kinds.map(([k, label]) => `<div class="stats-section-title" style="margin-top:14px">${label}</div>
-      <div class="coll-grid">${COSMETICS.filter(c => c.kind === k).map(c => {
-        const own = cosmeticOwned(c.id), on = (Q.cos.on[k] || (c.free ? c.id : "")) === c.id;
-        return `<button class="coll-item ${own ? "own" : "locked"} ${on ? "on" : ""} r-${c.rar}" ${own ? `onclick="equipCosmetic('${c.id}')"` : "disabled"}
-          style="${c.kind === "theme" && own ? `--sw:${c.v[0]}` : ""}">
-          <span class="coll-icon">${own ? c.icon : "🔒"}</span><span class="coll-name">${own ? escapeHtml(c.name) : "???"}</span>
-          <span class="coll-rar">${RARITY_INFO[c.rar].name}${on ? " · on" : ""}</span></button>`;
-      }).join("")}</div>`).join("")}
-    ${typeof collectionsSummaryHtml === "function" ? collectionsSummaryHtml() : ""}
-    ${typeof idiomSectionHtml === "function" ? idiomSectionHtml() : ""}
-    <div class="p-sub" style="margin-top:14px">Epic and Legendary chests hold a new idiom card or cosmetic. Weekly sagas always give a cosmetic.</div>
-  </div>`;
-}
 function questWotdKey() {
   if (!S.quests || !S.quests.list) return null;
   const q = S.quests.list.find(x => x.tpl === "d_wotd" && !x.done) || (S.quests.list.find(x => x.hidden && x.hidden.tpl === "d_wotd" && !x.done) || {}).hidden;

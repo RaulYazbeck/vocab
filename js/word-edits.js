@@ -173,7 +173,7 @@ function renderWordEditsScreen() {
     </div>`;
   });
 
-  document.getElementById("main-screen").innerHTML = `<div class="screen">
+  document.getElementById("main-screen").innerHTML = `<div class="screen" data-nav="">
     <div class="screen-top">
       <div class="screen-label">✏️ My word edits</div>
       ${backBtnHtml()}
@@ -184,7 +184,7 @@ function renderWordEditsScreen() {
         <div class="we-note">Paste the copied list into GitHub (or hand it to an AI) to update the original deck files. Once the files are updated, revert the edits here.</div>
       </div>
       ${items}` : `
-      <div class="we-empty">No edits yet. Open <strong>Stats → a deck → ✏️</strong> next to any word to change its texts. Edits apply instantly, sync to your other devices, and never touch your progress.</div>`}
+      <div class="we-empty">No edits yet. Open <strong>☰ → Stats → Words by deck → a deck → ✏️</strong> next to any word to change its texts. Edits apply instantly, sync to your other devices, and never touch your progress.</div>`}
   </div>`;
 }
 

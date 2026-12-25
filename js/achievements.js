@@ -449,9 +449,9 @@ function renderBadgesScreen() {
     </div>`;
   }).join("");
 
-  document.getElementById("main-screen").innerHTML = `<div class="screen">
+  document.getElementById("main-screen").innerHTML = `<div class="screen" data-nav="">
     <div class="screen-top">
-      <div class="screen-label">Achievements · ${earnedLevels}/${totalLevels} levels</div>
+      <div class="screen-label">🏆 Achievements · ${earnedLevels}/${totalLevels} levels</div>
       ${backBtnHtml()}
     </div>
     ${sections}
