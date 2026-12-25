@@ -2480,4 +2480,4 @@ What doesn't fit waits for the next month.
   added, removed or moved. The hints of revoir / refaire / relire never say «verbo»: that would add them to the verb track.
 - 25 Dec 2026 — *carro*, not *coche*, and *la radio*, in the whole course. Idiom cards explain themselves in Spanish.
 - 25 Dec 2026 — «Elle est chaude / bonne» is crude of a person: 🔢 Concordancia asks those two with a thing (`AGREE_THINGS`).
-- 25 Dec 2026 — Voice: 41 clips, 59,207 / 59,207. December 924,429, under the 950,000 the learner allowed.
+- 25 Dec 2026 — Voice: 41 clips, 59,207 / 59,207. December 925,172 with the German fix of the same day, under the 950,000 the learner allowed.
