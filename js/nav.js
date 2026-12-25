@@ -114,7 +114,11 @@ window.addEventListener("popstate", e => {
 });
 
 let _navT = 0;
-function navSync() { _navT = 0; navDrawTabs(); navSyncHistory(); }
+function navSync() {
+  _navT = 0;
+  if (!document.getElementById("main-screen")) return; // (a test page holding one exercise only)
+  navDrawTabs(); navSyncHistory();
+}
 function navInit() {
   document.querySelector(".hdr-title").closest("h1").insertAdjacentHTML("afterend", `<nav class="tabs tabs-top" aria-label="Main"></nav>`);
   document.body.insertAdjacentHTML("beforeend", `<nav class="tabs tabs-bottom" aria-label="Main"></nav>`);
