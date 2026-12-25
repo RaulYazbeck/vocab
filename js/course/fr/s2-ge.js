@@ -44,7 +44,7 @@ cxPack({
           { q: "On ne se fait pas d'amis ___ toujours en retard. (être)", a: ["en étant"], r: ["gs:ge1.r3"], vf: [["être", "ge", "il"]] },
           { q: "Vous gagnerez du temps ___ par les questions faciles. (commencer)", a: ["en commençant"], r: ["gs:ge1.r2", "gs:ge2.r2"], vf: [["commencer", "ge", "vous"]] },
           { q: "___ la nouvelle, elle a pleuré de joie. (apprendre)", a: ["En apprenant"], r: ["gs:ge2.r3"], vf: [["apprendre", "ge", "il"]] },
-          { q: "Il a accepté ce travail ___ bien que c'était difficile. (savoir)", a: ["en sachant"], r: ["gs:ge1.r3"], vf: [["savoir", "ge", "il"]] },
+          { q: "Il a accepté ce travail ___ que c'était difficile. (savoir)", a: ["en sachant"], r: ["gs:ge1.r3"], vf: [["savoir", "ge", "il"]] },
         ] },
         // ── 9.49: two actions → one sentence ──
         { id: "f9.49", ex: "9.49", t: "transform", title: "Dos cosas, una oración", how: "Lo marcado pasa a **en** + *-ant*. El orden no cambia.", place: false, d: ["à", "suis"], items: [

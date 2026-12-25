@@ -60,7 +60,7 @@
 + | f13.11 | Me haces reír. | Tu me fais rire.
 + | f13.11 | Tengo que mandar arreglar mi bicicleta. | Il faut que je fasse réparer ma bicyclette. | J'ai besoin de faire réparer mon vélo. | Je dois faire réparer mon vélo.
 + | f13.11 | Déjame hablar. | Laisse-moi parler ! | Laisse moi parler.
-+ | f13.11 | ¿El coche? Lo mandé lavar. | La voiture, je l'ai fait laver.
++ | f13.11 | ¿El carro? Lo mandé lavar. | La voiture, je l'ai fait laver.
 + | f13.11 | La lluvia hace crecer las plantas. | La pluie fait pousser les plantes.
 + | f9.55 | Tuve que esperar una hora. | J'ai dû attendre une heure.
 + | f9.55 | No pudieron entrar. (ellos) | Ils n'ont pas pu entrer. | Ils ont pas pu entrer.
@@ -1305,7 +1305,7 @@
 + | f10.10 | La película empieza en cinco minutos. | Dans cinq minutes, le film commence. | Le film va commencer dans cinq minutes.
 + | f10.10 | Conocí a Ana hace un año. | Il y a un an, j'ai connu Ana. | Il y a un an, j'ai fait la connaissance d'Ana.
 + | f10.10 | Vengo por tres días. | Je suis ici pour trois jours. | Je suis là pour trois jours. | Je viens ici pour trois jours.
-+ | f10.10 | Vamos a rentar un coche por una semana. | On loue une voiture pour une semaine. | Nous louons une voiture pour une semaine. | On va louer une voiture une semaine.
++ | f10.10 | Vamos a rentar un carro por una semana. | On loue une voiture pour une semaine. | Nous louons une voiture pour une semaine. | On va louer une voiture une semaine.
 + | f10.10 | Leí el libro en una semana. | En une semaine, j'ai lu le livre. | J'ai fini le livre en une semaine.
 + | fx.tmp.5 | Ça fait une heure qu'il dort. | Depuis une heure, il dort.
 + | fx.tmp.5 | Ça fait vingt minutes que vous parlez. | Depuis vingt minutes, vous parlez.
@@ -1511,7 +1511,7 @@
 + | f13.11 | Me haces reír. | Tu me fais rigoler. | Toi, tu me fais rire.
 + | f13.11 | Tengo que mandar arreglar mi bicicleta. | Faut que je fasse réparer mon vélo.
 + | f13.11 | Me corté el pelo ayer. (en el salón) | Je suis allé me faire couper les cheveux hier. | Je suis allée me faire couper les cheveux hier. | Je me suis fait couper les cheveux au salon hier.
-+ | f13.11 | ¿El coche? Lo mandé lavar. | Ma voiture ? Je l'ai fait laver.
++ | f13.11 | ¿El carro? Lo mandé lavar. | Ma voiture ? Je l'ai fait laver.
 + | f13.11 | La lluvia hace crecer las plantas. | La pluie, ça fait pousser les plantes.
 + | f13.11 | Se hizo construir una casa en la playa. (él) | Il s'est fait construire une maison en bord de mer. | Il s'est fait bâtir une maison au bord de la mer.
 + | fx.fai.2 | On va faire goûter la soupe à Léo. | On va lui faire goûter la soupe. | On va la lui faire goûter.
@@ -1643,3 +1643,25 @@
 + | f2.35 | On a mangé une bonne soupe. (quelque chose) | On a mangé quelque chose de délicieux. | Nous avons mangé quelque chose de bon.
 + | f2.35 | Une dame a téléphoné. (quelqu'un) | Quelqu'un a appelé.
 + | f2.35 | Il y a une belle maison à vendre. (rien) | Il n'y a rien de joli à vendre.
+# The full check of 25 Dec 2026: right answers that were refused.
++ | f13.6 | Después de comer, salimos a caminar. | Après avoir mangé, on sort marcher. | Après avoir mangé, nous sortons nous promener.
++ | f15.14 | Aunque estudió mucho, reprobó el examen. (ella) | Bien qu'elle ait beaucoup révisé, elle a raté l'examen.
+- | f15.14 | Aunque estudió mucho, reprobó el examen. (ella) | Bien qu'elle a beaucoup révisé, elle a raté l'examen.
++ | f19.34 | Mi maleta no llegó. | Mon bagage n'est pas arrivé.
++ | f19.39 | Este documento habla de la publicidad. | Ce document traite de la publicité.
++ | f19.39 | Para concluir, diría que estoy a favor. | Pour finir, je dirais que je suis pour.
++ | f19.24 | Estuvo delicioso, pero ya no tengo hambre. | C'était excellent, mais je n'ai plus faim.
++ | f19.14 | ¿A qué se dedica usted? | Quel est votre travail ?
++ | f5.17 | No encuentro mi celular en ningún lado. | Je ne trouve mon téléphone portable nulle part.
++ | f9.63 | No contesta. Habrá perdido su celular. (él) | Il ne répond pas. Il aura perdu son téléphone portable.
++ | f18.3 | Me robaron el celular. | Ils m'ont volé mon téléphone.
++ | f15.10 | Dudo que este restaurante sea bueno. | Je doute que ce soit un bon restaurant.
++ | f8.39 | ¿La política? Me interesa mucho. | La politique m'intéresse beaucoup.
++ | f3.5 | nous manger à huit heures | À huit heures, nous mangeons.
++ | f9.12 | À quelle heure est-ce que tu dois te lever ? (6 h) | À six heures, je dois me lever.
++ | f9.24 | Tu te lèves à quelle heure ? (7 h) | À sept heures, je me lève.
++ | f9.30 | La tienda cerraba a las ocho. | À huit heures, le magasin fermait.
++ | f9.55 | Había que levantarse a las cinco. | À cinq heures, il fallait se lever.
++ | f15.3 | Tienes que estar aquí a las ocho. | À huit heures, il faut que tu sois ici.
++ | f20.3 | La llegada del tren está prevista a las ocho. | À huit heures, l'arrivée du train est prévue.
++ | f8.13 | Les escribo seguido. (a mis abuelos) | Souvent, je leur écris.

@@ -187,7 +187,7 @@ cxPack({
         ] },
         // ── 9.24: production — answer ──
         { id: "f9.24", ex: "9.24", t: "answer", end: true, title: "Contesta", how: "Contesta con una oración completa y lo que hay en el paréntesis.", items: [
-          { q: "Tu te lèves à quelle heure ? (7 h)", a: ["Je me lève à sept heures."], also: ["Je me lève à sept heures du matin."], r: ["rfl.match"], vf: [["se lever", "pr", "je"]] },
+          { q: "Tu te lèves à quelle heure ? (7 h)", a: ["Je me lève à sept heures."], also: ["À sept heures, je me lève.", "Je me lève à sept heures du matin."], r: ["rfl.match"], vf: [["se lever", "pr", "je"]] },
           { q: "Tu vas te coucher ? (oui)", a: ["Oui, je vais me coucher."], r: ["rfl.inf"] },
           { q: "Elle s'est réveillée tôt ? (non)", a: ["Non, elle ne s'est pas réveillée tôt.", "Non, elle s'est réveillée tard."], also: ["Non, elle ne s'est pas réveillée tôt, elle s'est réveillée tard."], r: ["rfl.pc"], vf: [["se réveiller", "pc", "elle"]] },
           { q: "Tu restes à la maison ce soir ? (oui)", a: ["Oui, je reste à la maison ce soir.", "Oui, je reste à la maison.", "Oui, ce soir, je reste à la maison.", "Oui, j'y reste.", "Oui, je reste chez moi."], also: ["Oui, je reste chez moi ce soir.", "Oui, je vais rester à la maison."], r: ["rfl.none"] },

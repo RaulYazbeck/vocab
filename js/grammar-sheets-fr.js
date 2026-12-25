@@ -22,7 +22,7 @@ const GS_SHEETS = [
   // ── ◉ PRÉSENT ─────────────────────────────
   { id: "pr1", unit: "pr", title: "La máquina: raíz + terminación (-er)",
     struct: [["Quién", "who"], ["raíz", "verb"], ["+ terminación", "end"]],
-    why: "Nueve de cada diez verbos franceses terminan en **-er** y todos funcionan igual: la **raíz** + una **terminación** que dice quién.",
+    why: "Nueve de cada diez verbos franceses terminan en **-er** y casi todos funcionan igual (**aller** va por su cuenta): la **raíz** + una **terminación** que dice quién.",
     rules: [
       "Raíz = infinitivo menos **-er**: parl~~er~~ → parl · habit~~er~~ → habit",
       "Terminaciones: je **-e** · tu **-es** · il **-e** · nous **-ons** · vous **-ez** · ils **-ent**",
@@ -180,11 +180,11 @@ const GS_SHEETS = [
     ] },
   { id: "pr6", unit: "pr", title: "Verbos en -re: vendre, attendre",
     struct: [["Quién", "who"], ["vend / attend", "verb"], ["+ s · s · — · ons · ez · ent", "end"]],
-    why: "Los verbos en **-dre** pierden **-re** y toman terminaciones cortas; con **il** no llevan nada.",
+    why: "Muchos verbos en **-re** (vendre, attendre, répondre…) pierden **-re** y toman terminaciones cortas; con **il** no llevan nada.",
     rules: [
       "Raíz = infinitivo menos **-re**: vend~~re~~ → vend · attend~~re~~ → attend",
       "Terminaciones: je **-s** · tu **-s** · il **—** · nous **-ons** · vous **-ez** · ils **-ent**",
-      "Igual: répondre, entendre, perdre, rendre, descendre",
+      "Igual: répondre, entendre, perdre, rendre, descendre. Prendre y mettre van por su cuenta: il **prend**, ils **prennent**",
     ],
     table: { head: ["", "vendre", "attendre", "répondre"], rows: [["je", "vend**s**", "attend**s**", "répond**s**"], ["tu", "vend**s**", "attend**s**", "répond**s**"], ["il/elle/on", "vend", "attend", "répond"], ["nous", "vend**ons**", "attend**ons**", "répond**ons**"], ["vous", "vend**ez**", "attend**ez**", "répond**ez**"], ["ils/elles", "vend**ent**", "attend**ent**", "répond**ent**"]] },
     ex: [["J'[[attends]] le bus.", "Estoy esperando el camión."], ["Il [[vend]] des fruits au marché.", "Vende fruta en el mercado."], ["Vous [[répondez]] vite !", "¡Responden rápido!"]],
@@ -400,7 +400,7 @@ const GS_SHEETS = [
     rules: [
       "Con être: aller / venir · arriver / partir · entrer / sortir · monter / descendre · naître / mourir · rester · tomber · retourner · devenir · revenir · rentrer",
       "Concuerda con el sujeto: elle est all**ée** · ils sont part**is** · elles sont venu**es**",
-      "Todos los demás verbos van con avoir: j'ai marché, j'ai couru, j'ai voyagé",
+      "Los demás verbos van con avoir (j'ai marché, j'ai couru, j'ai voyagé), menos los reflexivos: je me **suis** levé. Y con una cosa detrás, sortir, monter, descendre… también llevan avoir: elle **a sorti** le chien",
     ],
     lines: [["aller", "il est allé · elle est allée · ils sont allés · elles sont allées"], ["partir", "il est parti · elle est partie · ils sont partis · elles sont parties"], ["venir", "il est venu · elle est venue · ils sont venus · elles sont venues"], ["naître", "il est né · elle est née · ils sont nés · elles sont nées"]],
     ex: [["Elle [[est arrivée]] en retard.", "Llegó tarde."], ["Nous [[sommes allés]] à la plage.", "Fuimos a la playa."], ["Mes grands-parents [[sont nés]] à Puebla.", "Mis abuelos nacieron en Puebla."]],
@@ -428,7 +428,7 @@ const GS_SHEETS = [
     why: "Todos los verbos pronominales usan **être** en el passé composé: *je me suis levé* = me levanté.",
     rules: [
       "pronombre + **être** + participio: je **me suis** levé · tu **t'es** couché",
-      "Concuerda con el sujeto: elle s'est levé**e** · nous nous sommes promené**s**",
+      "Concuerda con el sujeto: elle s'est levé**e** · nous nous sommes promené**s** — pero no si detrás viene la cosa: elle s'est **lavé** les mains",
       "Negación: je **ne** me suis **pas** réveillé — el ne va antes del pronombre",
     ],
     table: { head: ["", "se lever", "s'habiller"], rows: [["je", "me suis levé", "me suis habillé"], ["tu", "t'es levé", "t'es habillé"], ["il/elle/on", "s'est levé", "s'est habillé"], ["nous", "nous sommes levés", "nous sommes habillés"], ["vous", "vous êtes levés", "vous êtes habillés"], ["ils/elles", "se sont levés", "se sont habillés"]] },
@@ -465,7 +465,7 @@ const GS_SHEETS = [
     ],
     table: { head: ["", "parler", "finir", "attendre"], rows: [["tu", "parle", "finis", "attends"], ["nous", "parlons", "finissons", "attendons"], ["vous", "parlez", "finissez", "attendez"]] },
     ex: [["[[Parle]] plus fort, s'il te plaît !", "¡Habla más fuerte, por favor!"], ["[[Attendez]] ici !", "¡Espere aquí! / ¡Esperen aquí!"], ["[[Allons]] au parc !", "¡Vamos al parque!"]],
-    trap: "La **s** solo se cae en los verbos en **-er** (y en aller): **Parle !** pero **Finis !**, **Attends !**, **Viens !**",
+    trap: "La **s** solo se cae en los verbos en **-er**, en aller y en los que van como ellos (ouvrir, offrir): **Parle !**, **Ouvre !** pero **Finis !**, **Attends !**, **Viens !**",
     mine: "ipReg",
     quiz: [
       {"at": "r1", "k": "type", "q": "(vous) ___ ! (finir)", "a": ["finissez"], "chk": ["finir", "ip", "vous"], "why": "El presente sin vous: finissez."},
@@ -1031,7 +1031,7 @@ const GS_SHEETS = [
       "Activa → pasiva: On vend les billets en ligne. → Les billets **sont vendus** en ligne.",
     ],
     ex: [["Ce fromage [[est fabriqué]] en Normandie.", "Este queso se fabrica en Normandía."], ["Les billets [[sont vendus]] en ligne.", "Los boletos se venden en línea."], ["La salle [[est décorée]] pour la fête.", "El salón está decorado para la fiesta."]],
-    trap: "En español decimos mucho *se vende, se habla*: el francés usa la pasiva o **on**: *Ici, on parle français.*",
+    trap: "En español decimos mucho *se vende, se habla*: el francés prefiere **on** (*Ici, on parle français*) o la pasiva; a veces también **se**: *Ça se vend bien.*",
     mine: "pv",
     quiz: [
       {"at": "r1", "k": "type", "q": "La maison ___ ___ (construire) — pasiva", "a": ["est construite"], "chk": ["construire", "pvpr", "elle"], "why": "est + construite."},
@@ -1085,7 +1085,7 @@ const GS_SHEETS = [
       {"at": "r1", "k": "pick", "q": "Le livre a été écrit ___ Victor Hugo.", "o": ["par", "de", "pour"], "a": 0, "why": "El agente: par."},
       {"at": "r1", "k": "pick", "q": "La maison a été construite ___ mon grand-père.", "o": ["par", "pour", "de"], "a": 0, "why": "El agente: par."},
       {"at": "r1", "k": "pick", "q": "Fue pintado por Diego Rivera.", "o": ["Il a été peint par Diego Rivera.", "Il a été peint pour Diego Rivera."], "a": 0, "why": "por (agente) = par; pour = para."},
-      {"at": "r2", "k": "pick", "q": "Elle est aimée ___ tous.", "o": ["de", "par"], "a": 0, "why": "Un sentimiento: de (también se oye par tous)."},
+      {"at": "r2", "k": "pick", "q": "Elle est aimée ___ tous.", "o": ["de", "à"], "a": 0, "why": "Un sentimiento: de (también se oye par tous)."},
       {"at": "r2", "k": "pick", "q": "La table est couverte ___ livres.", "o": ["de", "par"], "a": 0, "why": "Un estado: de."},
       {"at": "r2", "k": "pick", "q": "Le village est entouré ___ montagnes.", "o": ["de", "par"], "a": 0, "why": "Un estado: de."},
       {"at": "r3", "k": "pick", "q": "Me robaron la bici.", "o": ["On m'a volé mon vélo.", "M'a volé mon vélo.", "Se m'a volé mon vélo."], "a": 0, "why": "Sin agente: on — el francés siempre necesita sujeto."},

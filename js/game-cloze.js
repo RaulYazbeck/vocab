@@ -158,6 +158,8 @@ function clozeKind(x) {
   const p = posOf(x);
   if (p === "verb" || p === "participle") return "verb";
   if (p === "adj" || p === "adv") return "mod";
+  // (revoir, refaire, relire: their hint tells the prefix, not «verbo»)
+  if (IS_FRENCH_APP && p === "other" && /re- [+=]/.test(x.hint || "") && /(er|ir|re)$/.test(x[WORD_KEY] || "")) return "verb";
   if (p === "other") return /conj|praet|präter|perfekt|imparfait|futur|pass/i.test(x.deckId || "") ? "verb" : "func";
   return p;
 }
@@ -288,6 +290,9 @@ function clozeDistractors(w, info, pool, n, formFn, hard, mode, useCase) {
   // Never the gap's own word under another card ("erlaubt" for erlauben).
   const fillsGap = x => [formFn(x), gameForm(x), nounParts(x) ? nounParts(x).noun : ""].some(f => f && normalize(f) === gapN);
   const banned = new Set(czAlsoFits(w));
+  // «Paul n'est pas là» = «… n'est pas ici»: both are right.
+  if (IS_FRENCH_APP && gapN === normalize("là")) banned.add("ici");
+  if (IS_FRENCH_APP && gapN === "ici") { banned.add("là"); banned.add("la"); }
   const wv = czVerb(w);
   // Verbs: never the answer's own verb in another form (sprang for
   // springen, besitzen for besaß), and the same shape as the answer —
@@ -367,7 +372,8 @@ function clozeDistractors(w, info, pool, n, formFn, hard, mode, useCase) {
     // m / n only when the plural looks different (die Zimmer is plural).
     const pl = germanPluralNoun(w), plDiffers = !!pl && pl !== np.noun;
     const ok = { m: { die: plDiffers, das: true }, f: { das: true }, n: { die: plDiffers, der: plDiffers } }[CZ_GENDER[np.answer]] || {};
-    const wrong = IS_FRENCH_APP ? [articleTrap(w)].filter(Boolean) : shuffle(Object.keys(ok).filter(a => ok[a])).map(a => `${a} ${np.noun}`);
+    const wrong = IS_FRENCH_APP ? (frEpicene(np.noun) ? [] : [articleTrap(w)].filter(Boolean)) // (la journaliste is as right as le)
+      : shuffle(Object.keys(ok).filter(a => ok[a])).map(a => `${a} ${np.noun}`);
     add(wrong.map(text => ({ opt: { text, correct: false, trap: true } })));
   } else if (kind === "verb" && !IS_FRENCH_APP && wv && wv.shape === "form" && !CZ_PAST_RE.test((w.hint || "") + " " + (w.deckId || ""))
       && /\p{L}/u.test(info.before || "") && !/(^|[^\p{L}])(sie|Sie)([^\p{L}]|$)/u.test(info.example[WORD_KEY] || "")) {

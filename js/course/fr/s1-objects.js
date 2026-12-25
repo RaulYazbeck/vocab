@@ -457,7 +457,7 @@ cxPack({
         // ── 8.13: production — from Spanish ──
         { id: "f8.13", ex: "8.13", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Piensa en el verbo francés: ¿lleva à?", items: [
           { q: "Le hablo en francés. (a ella)", a: ["Je lui parle en français.", "Je lui parle français."], r: ["coi.lui", "coi.before"] },
-          { q: "Les escribo seguido. (a mis abuelos)", a: ["Je leur écris souvent."], also: ["Je leur écris régulièrement."], r: ["coi.lui", "coi.before", "coi.leur"] },
+          { q: "Les escribo seguido. (a mis abuelos)", a: ["Je leur écris souvent."], also: ["Je leur écris régulièrement.", "Souvent, je leur écris."], r: ["coi.lui", "coi.before", "coi.leur"] },
           { q: "Le doy el libro a Marie.", a: ["Je donne le livre à Marie."], r: ["coi.dbl"] },
           { q: "No le contesto. (a él)", a: ["Je ne lui réponds pas."], r: ["coi.before"] },
           { q: "¿Me oyes?", a: ["Tu m'entends ?"], also: ["Vous m'entendez ?", "Tu m'entends bien ?"], r: ["coi.me"] },
@@ -508,7 +508,7 @@ cxPack({
             ["parecerse **a** Paul", "ressembler **à** Paul"],
           ] },
           ex: [
-            ["J'écoute la radio le matin.", "En la mañana oigo el radio."],
+            ["J'écoute la radio le matin.", "En la mañana escucho la radio."],
             ["Tu as répondu **à** ton chef ?", "¿Le contestaste a tu jefe?"],
             ["Cette ville **me** plaît beaucoup.", "Esta ciudad me gusta mucho."],
             ["Mes parents **me** manquent.", "Extraño a mis papás."],
