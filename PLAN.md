@@ -1260,11 +1260,11 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - **Safe.** Old app against new on the whole backup: 0 differences in the saved progress. Two devices, one on the old app, one on
   the new, 285 changed cards, merged both ways: nothing lost, no count lower. The new app's save opens in the old one.
 - **Right answers were refused.** Re-grading the learner's own misses showed it: *die Bushaltestelle* for "the bus stop", *daheim*
-  for *zu Hause*. Now: `also: […]` on a deck card (49 alternatives on 30 German cards, 81 on 57 French ones) — right everywhere a card is
+  for *zu Hause*. Now: `also: […]` on a deck card (see *Every other right answer*, below) — right everywhere a card is
   typed, and the feedback names the word the card teaches; `also` on course items works in German too; `CX_SWAPS`
   (`js/course-de.js`) swaps everyday pairs (*warum / wieso*, *offen / geöffnet*, *Lift / Aufzug*…) in a lesson's translations, except where the
   prompt names one of them. `tools/course/natural.txt` keeps 177 answers tried by hand, right and wrong: **add to it every answer
-  the learner says was refused**, then fix the item. An alternative that is another card's own word is never added.
+  the learner says was refused**, then fix the item.
 - **Logs.** The learning log's "words met" left out the cards the verb track took over (now 2,053, as in the Journey) and wrote "die die
   Tische"; both fixed. It lists the texts and sounds done, as the usage report did. The new screens are counted in the usage report.
 - **Buttons.** Every kind of button pressed on the real save, both apps, phone and desktop width: no error, nothing dead.
@@ -1276,6 +1276,22 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   before anything that touches Today, and never commit the file. The two voice tests left red are looked at too: `logs` read
   the history by year (a stale check; it now runs in `check-all`), `update` — an update of
   a few words is small again since the re-split, so it arrives without a tap; the test now fills the waiting recordings first.
+
+### Every other right answer — 25 Dec 2026 · both vocabularies read card by card
+
+- All 5,122 German and 3,772 French cards read: 3,296 alternatives on 1,859 German cards, 1,691 on 1,159 French ones (`also: […]`). Nothing else on any card
+  changed. Of the learner's own 767 logged misses
+  (gender, plural and case slips aside), 61 are right now.
+- **What goes in:** a word that fits the *whole* prompt. Swiss everyday words count (*das Velo, das Natel, parkieren*); the feminine counts where the
+  prompt names no gender. "a / b" with two different meanings: it must fit both. A remark in brackets that tells two cards apart
+  (*over a loudspeaker*, *with numbers*) is respected: the other card's word stays wrong there.
+- **Another card's own word may be an alternative** when nothing on the card tells the two apart (*oft / häufig*). The feedback still names the word the
+  card teaches, and no mix-up is noted. The games never offer such a word as a wrong choice or on the same Match board
+  (`answersOverlap`, `js/games-core.js`).
+- **Punctuation is never asked for** (`unpunctuated`, `js/config.js`): *wie bitte* without "?", *Es schmeckt gut* without the card's „ “, *zwar aber*, *zB*. They were
+  refused before.
+- Left out: the conjugation and participle decks (one right form each), a reflexive verb without *sich*, a noun without its article.
+- `t-also.mjs` checks each alternative is right and needed, the punctuation, and the wrong choices.
 
 ### Definition of done (every session)
 

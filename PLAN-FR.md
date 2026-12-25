@@ -2206,8 +2206,8 @@ saved progress: every word, rule, verb sheet and finished lesson identical.
 - **The sheet budget:** 140 → **146** (145 used), so the break at the start is 0.76 study day instead of 0.9 (§7, §11).
 - **Voice:** 1,244 texts (55,499 characters) wait for January; `s0.pron` and `s0.etre` were recorded on 25 Dec (86 clips, 2,201 characters), and
   the sentence files re-split to about 2 MB (48): that update is 102 MB once, later ones a fraction.
-- **25 Dec 2026, audit** (PLAN.md, *Session 10 audit*): 57 cards take 81 everyday alternatives (*je vous en prie, que se passe-t-il ?, déposer
-  plainte*) through `also: […]`; the learning log lists the texts and sounds done; both checked by `t-also.mjs` (APP=fr) and `t-read.mjs --lang fr`.
+- **25 Dec 2026, audit** (PLAN.md, *Session 10 audit*): 1,159 cards take 1,691 alternatives (*je vous en prie, que se passe-t-il ?, déposer
+  plainte*; the rules in PLAN.md, *Every other right answer*) through `also: […]`; the learning log lists the texts and sounds done; both checked by `t-also.mjs` (APP=fr) and `t-read.mjs --lang fr`.
 - **The matrix** with the new sheets: 42/54, as before (half the days skipped, a 45-day break in spring and very late starts miss the date).
 
 ### Voice: what's left (French)

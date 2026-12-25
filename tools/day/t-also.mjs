@@ -21,6 +21,21 @@ const r = await page.evaluate(() => {
     ? ["porter plainte", "déposer plainte", "la gare", [["porter", "porter plainte"], ["une plainte", "porter plainte"], ["le bulletin", "la fiche de paie"], ["la mi-temps", "le temps partiel"], ["", "de rien"]]]
     : ["die Haltestelle", "die Bushaltestelle", "der Bahnhof", [["das Haltestelle", "die Haltestelle"], ["der Bushaltestelle", "die Haltestelle"], ["die Badezimmer", "das Bad"], ["", "die Haltestelle"], ["die Halte", "die Haltestelle"]]];
   const H = f(own);
+  // Punctuation is never asked for: every card's word typed without it.
+  const plain = t => t.replace(/[.,;:!?¿¡…„“”"«»]/g, " ").replace(/\s+/g, " ").trim();
+  out.punct = all.filter(w => plain(gameForm(w)) !== gameForm(w) && plain(gameForm(w)) && !pathOwnOk(plain(gameForm(w)), w)).map(w => gameForm(w));
+  out.abbr = FR ? [] : ["zB", "z.B.", "z. B."].filter(t => !isCorrect(t, "z.B."));
+  // A word that is another card's `also` is never one of the wrong choices
+  // for it (a second right answer), nor on the same match board.
+  const own2 = new Map(all.map(w => [gameForm(w), w])), twins = all.flatMap(w => (w.also || []).filter(a => own2.has(a)).map(a => [w, own2.get(a)]));
+  out.twins = twins.length; out.second = [];
+  twins.filter((x, i) => i % Math.ceil(twins.length / 60) === 0).forEach(([w, t]) => {
+    for (const [a, pool] of [[w, [t]], [t, [w]], [w, null]]) {
+      const got = pickDistractors(a, pool ? pool.concat(all.slice(0, 40)) : all, 3, gameForm, null, { hard: !pool });
+      if (got.length < 3) out.second.push("too few for " + gameForm(a));
+      got.forEach(d => { if (typedCorrect(gameForm(d), a)) out.second.push(gameForm(d) + " beside " + gameForm(a)); });
+    }
+  });
   out.wrong = wrong.map(([t, w]) => [t, f(w)]).filter(([t, w]) => pathTypedOk(t, w)).map(x => x[0]);
   startPathSession("regular");
   const s = pathSession, ask = (w, val, t = "typed", x = {}) => { s.cur = { t, w, ...x }; s.answered = false; s.shownAt = Date.now() - 4000; const c = document.getElementById("p-card"); if (!document.getElementById("p-fb")) c.insertAdjacentHTML("beforeend", `<div id="p-fb"></div>`); pathGradeTyped(val, pathTypedOk(val, w)); return document.getElementById("p-fb").innerText.replace(/\s+/g, " "); };
@@ -36,8 +51,10 @@ const r = await page.evaluate(() => {
   out.die = (rep.match(/→ die die /g) || []).length;
   return out;
 });
-ok(r.cards >= 30 && r.n >= 45 && !r.bad.length, `${r.n} other answers on ${r.cards} cards, each right and each needed`, r.bad.join(" · "));
+ok(r.cards >= 1100 && r.n >= 1600 && !r.bad.length, `${r.n} other answers on ${r.cards} cards, each right and each needed`, r.bad.join(" · "));
 ok(!r.wrong.length, "the wrong article, a piece of the word, nothing: still wrong", r.wrong.join(" · "));
+ok(!r.punct.length && !r.abbr.length, "a card's word without its punctuation is right (and zB, z. B.)", [...r.punct, ...r.abbr].join(" · "));
+ok(r.twins > 200 && !r.second.length, `another right answer is never among the wrong choices (${r.twins} words that are another card's too)`, r.second.join(" · "));
 ok(r.fb.startsWith(r.teaches), "the feedback: also right, and the word the card teaches", r.fb);
 ok(r.counted === 1 && r.mx && !r.mix, "it counts as right: no mistake noted, no mix-up pair", JSON.stringify([r.counted, r.mx, r.mix]));
 ok(/^✓ Correct!/.test(r.own), "the card's own word is simply correct", r.own);

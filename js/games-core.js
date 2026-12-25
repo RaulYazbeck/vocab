@@ -144,8 +144,10 @@ function gameUmlautAsk(ctx, ch, input, done) {
 }
 // Two words one answer fits — a verb item's form that is right for
 // another's prompt too (käme for "kommen (Konjunktiv II) — er": würde
-// kommen and käme are both right). Never a distractor or a match pair.
+// kommen and käme are both right), or a card's other right answer (`also`)
+// that is the other card's word. Never a distractor or a match pair.
 function answersOverlap(a, b) {
+  if (cardAlso(gameForm(b), a) || cardAlso(gameForm(a), b)) return true;
   return !!((a && a.vx && typedCorrect(gameForm(b), a)) || (b && b.vx && typedCorrect(gameForm(a), b)));
 }
 // Almost right (a typo): a retry, not a miss. A verb item's answer may
