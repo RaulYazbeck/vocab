@@ -28,6 +28,7 @@ const MISTAKE_LABEL = {
   agree: "verb: participle agreement (-e / -s)",
   agreement: "adjective agreement (feminine / plural)",
   confused: "mixed up with another word", meaning: "didn't know the word", blank: "no answer / don't know",
+  reverse: `didn't know its meaning (${_LL_FR ? "French → Spanish" : "German → English"})`,
   listening: "misheard (listening)", recognition: "picked the wrong meaning", context: "wrong word for the sentence",
   grammar: "grammar course: broke a rule (see the course section)",
 };
@@ -256,6 +257,7 @@ function buildLearningReport() {
     ["correct", "wrong", "near"].forEach(x => m[x] = (a[x] || 0) + (ws[x] || 0));
     ["mx", "sf"].forEach(x => { if (a[x] || ws[x]) { m[x] = { ...(a[x] || {}) }; Object.entries(ws[x] || {}).forEach(([t, n]) => m[x][t] = (m[x][t] || 0) + n); } });
     if (a.g || ws.g) m.g = [(a.g || [0, 0])[0] + (ws.g || [0, 0])[0], (a.g || [0, 0])[1] + (ws.g || [0, 0])[1]];
+    if (a.rv || ws.rv) m.rv = [0, 1].map(i => ((a.rv || [])[i] || 0) + ((ws.rv || [])[i] || 0));
     if (a.mh || ws.mh) m.mh = [...(a.mh || []), ...(ws.mh || [])].sort((x, y) => String(x[0]).localeCompare(String(y[0]))).slice(-LEARN_HIST);
     m.st = Math.max(a.st || 0, ws.st || 0); m.k = Math.min(a.k || 1, ws.k || 1);
     m.metOn = [a.metOn, ws.metOn].filter(Boolean).sort()[0]; m.rp = a.rp || ws.rp; m.fl = a.fl || ws.fl;
@@ -420,6 +422,19 @@ function buildLearningReport() {
   });
   if (words.filter(x => _wscore(x.ws) > 1).length > 80) L(`(more in the JSON below)`);
 
+  // Both directions (Today: path.js pathReverseChance)
+  {
+    const [to, from] = _LL_FR ? ["Spanish → French", "French → Spanish"] : ["English → German", "German → English"];
+    const by = usageDirections(usageAllDays()), rv = words.filter(x => x.ws.rv && x.ws.rv[1] > 0).sort((a, b) => b.ws.rv[1] - a.ws.rv[1] || a.ws.rv[0] - b.ws.rv[0]);
+    if (by.length || rv.length) {
+      L(``, `## BOTH DIRECTIONS (Today, from 🌿 Familiar on)`);
+      by.forEach(({ tier, use, rev }) => L(`${tier.name}: ${to} ${use[0] ? `${use[1]}/${use[0]} right` : "—"} · ${from} ${rev[0] ? `${rev[1]}/${rev[0]} right` : "—"}`));
+      if (rv.length) L(`Meanings I miss when I see the word (right/wrong that way · what I answered): ` + rv.slice(0, 60).map(x => {
+        const gave = [...new Set((x.ws.mh || []).filter(h => h[1] === "path:reverse" && h[3]).map(h => `"${h[3]}"`))].join(", ");
+        return `${form(x.w)} = ${x.w.en} (${x.ws.rv[0]}/${x.ws.rv[1]}${gave ? " · " + gave : ""})`; }).join(" · "));
+    }
+  }
+
   // Confusions
   const conf = (S.games && S.games.confuse) || {};
   const cl = Object.entries(conf).map(([k, list]) => { const a = _learnWord(k); const bs = (list || []).map(_learnWord).filter(Boolean); return a && bs.length ? `${form(a)} ↔ ${bs.map(form).join(", ")}` : ""; }).filter(Boolean);
@@ -448,6 +463,8 @@ function buildLearningReport() {
     // Words with recorded mistakes or 3+ misses: [form, stage, right, wrong, types, slips, last misses]
     words: words.filter(x => x.ws.mx || x.ws.sf || (x.ws.wrong || 0) + (x.ws.g ? x.ws.g[1] : 0) >= 3).map(x => [form(x.w), x.ws.st || 0,
       (x.ws.correct || 0) + (x.ws.g ? x.ws.g[0] : 0), (x.ws.wrong || 0) + (x.ws.g ? x.ws.g[1] : 0), x.ws.mx || {}, x.ws.sf || {}, (x.ws.mh || []).map(h => [h[0], h[2], h[3]])]),
+    // Asked reversed (the word → its meaning): [form, right, wrong]
+    reversed: words.filter(x => x.ws.rv).map(x => [form(x.w), x.ws.rv[0] || 0, x.ws.rv[1] || 0]),
     verbs: S.learn.verbs, cases: cs,
     course: typeof cxLearnJson === "function" ? cxLearnJson() : null,
     verbTrack: typeof vxOn === "function" && vxOn() ? { on: S.verb.on, units: S.verb.tu, sheets: S.verb.sh, mastery: S.verb.ma || {}, quizWeak: vxQuizWeakPoints(), ledger: vxLedger().levels } : null,

@@ -152,6 +152,15 @@ function usageGameTimes(days) {
   }));
   return out;
 }
+// Today's answers by direction, for each tier from 🌿 on: use = the usual
+// way (typed, or into a sentence), rev = reversed — [answers, right] each,
+// from day.bt (💎 spot checks count as the usual way).
+function usageDirections(days) {
+  return TIERS.filter(t => t.min >= REVERSE.FROM).map(tier => {
+    const sum = ids => days.reduce((a, [, v]) => { ids.forEach(id => { const x = ((v.bt || {})[tier.id] || {})[id]; if (x) { a[0] += x[0]; a[1] += x[1]; } }); return a; }, [0, 0]);
+    return { tier, use: sum(["typed", "cloze", "spot"]), rev: sum(["reverse"]) };
+  }).filter(x => x.use[0] || x.rev[0]);
+}
 // Fields added later (2026-10): filled in on first use so older days
 // simply lack them.
 function _uf(day, k, make) { if (!day[k]) day[k] = make(); return day[k]; }
@@ -559,6 +568,9 @@ function buildUsageReport(nDays = 0) {
     return `${t.icon}${t.name} ${n} (${pct(ok, n)}): ` + ex.map(([k, x]) => `${k} ${x[0]}/${pct(x[1], x[0])}`).join(", ");
   });
   if (btl.length) lines.push(`Path answers by the word's tier before the answer (answers, ok%: exercise answers/ok%; recorded since ${days.find(([, v]) => v.bt)[0]}): ` + btl.join(" | "));
+  const dirs = usageDirections(days);
+  if (dirs.some(x => x.rev[0])) lines.push(`Today by direction, 🌿 on (answers/ok% the usual way: typed + sentence · reversed: the word → its meaning): ` +
+    dirs.map(({ tier, use, rev }) => `${tier.icon}${tier.name} ${use[0]}/${pct(use[1], use[0])} · ${rev[0]}/${pct(rev[1], rev[0])}`).join(" | "));
   lines.push(...usageRebuiltLines(days));
   // Last 7 active days against the 7 before them.
   const doneDays = activeDays.filter(([d]) => d !== today); // today is still partial

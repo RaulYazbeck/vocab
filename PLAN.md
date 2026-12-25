@@ -1466,6 +1466,13 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - 24 Dec 2026 — **A learner's progress comes first:** a new point goes in a new lesson after the current one, never in a lesson
   already done; anything else new is optional practice. Every step is run on a real backup, old app against new, before it goes out.
 - 25 Dec 2026 — The mock's reading text has its own score and never enters the mock's: the results before and after stay comparable.
+- 25 Dec 2026 (both apps) — **🔁 Both directions from 🌿 to ⭐** (`js/path.js` BOTH DIRECTIONS, `REVERSE` in config.js). Reversed
+  cards came only at ⭐, one time in four: three words in four reached 💎 without one. Now a review is even either way, leans to
+  the way not asked last (75 %), and never goes the same way three times; a ⭐ word never asked reversed gets it before 💎. It
+  takes a typed review's place: no card more. A miss is repaired the way it was missed, and has its own kind of mistake; a
+  fast reversed answer doesn't stretch the gaps; verb forms, gaps and endings are never reversed. What was right and refused
+  now counts (a "/" inside brackets, no Spanish article, the meaning of a card written the same).
+- 25 Dec 2026 — 💎 words wait: look at the two directions in the usage report around 8 Jan 2027, then maybe some spot checks reversed.
 
 ## 15. Parked — for later
 

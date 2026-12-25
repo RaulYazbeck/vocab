@@ -314,6 +314,18 @@ ok(m.path.sessionLen === "long" && m.quests.tokens === 1, "nothing new in the cl
   const mm = merge({ savedAt: 2, words: { a1_1: w1 } }, { savedAt: 1, words: { a1_1: w2 } }, { localWins: true });
   ok(J(mm.words.a1_1.td) === J(["2026-12-10", "2026-12-11", "2026-12-12"]), "recall days: both sides', once each", J(mm.words.a1_1.td));
 }
+// ── a word asked reversed (ws.rv: right / wrong that way): the higher of each; whose turn it is (ws.dr) and
+// the way its repair asks (ws.fx) go with the last answer ──
+{
+  const w1 = { st: 4, correct: 9, wrong: 1, lastAnsweredAt: 5000, rv: [2, 0], dr: -1 };
+  const w2 = { st: 4, correct: 8, wrong: 2, lastAnsweredAt: 4000, rv: [1, 1], dr: 2, fx: "rv", lrn: 1 };
+  for (const [l, c] of [[w1, w2], [w2, w1]]) {
+    const m = merge({ savedAt: 2, words: { a1_1: l } }, { savedAt: 1, words: { a1_1: c } }, { localWins: true }).words.a1_1;
+    ok(J(m.rv) === "[2,1]" && m.dr === -1 && !m.fx, "asked reversed: both sides' counts, the last answer's turn", J(m));
+  }
+  const old = merge({ savedAt: 2, words: { a1_1: { st: 4, correct: 9, wrong: 1, lastAnsweredAt: 5000 } } }, { savedAt: 1, words: { a1_1: w2 } }, { localWins: true }).words.a1_1;
+  ok(J(old.rv) === "[1,1]" && !("dr" in old), "…and with a device that never asked it reversed", J(old));
+}
 // ── 📖 Read and listen (S.course.rd): the best of both devices; no key where nobody used it ──
 {
   const co = rd => ({ course: { v: 1, sec: {}, ...(rd ? { rd } : {}) } });

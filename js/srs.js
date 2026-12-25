@@ -30,6 +30,9 @@ function wilsonLower(correct, total) {
 //   mt       💎 maintenance check-ins done (see LOCKED_CHECKS)
 //   rc       1 = a repaired 💎 word's extra check-in is pending
 //   mastered sticky: reached Known once (achievements never go down)
+//   dr       reviews in a row asked the same way: > 0 reversed (the word →
+//            its meaning), < 0 the usual way (path.js pathNoteDirection)
+//   rv       [right, wrong] reversed answers; absent = never asked reversed
 //   sk       ⏭️ lifted to ⭐ by Skip a level, not yet answered right (1 =
 //            met before, 2 = never met, 3 = already Known) — no reviews,
 //            left out of sessions and of achievements it didn't earn
@@ -309,10 +312,12 @@ function applyCorrect(ws, opts = {}) {
   // multiple choice, not the German→English card): the Hub's Review drops a
   // word once it has WORD_RECALL_DAYS of them since its last miss. Last few only.
   if (opts.w && (opts.kind || "recall") === "recall" && !opts.rev) noteRecallDay(ws);
-  const res = srsReview(ws, true, opts.kind || "recall", Date.now(), { ms: opts.ms });
+  // (a reversed card is the easier way round: a fast answer to it doesn't stretch the word's gaps)
+  const res = srsReview(ws, true, opts.kind || "recall", Date.now(), { ms: opts.rev ? 0 : opts.ms });
   // (a slip that waited — slipWaits — is over once it's really put right:
   // a recognition answer leaves it waiting)
   if (ws.tmw && !(ws.lrn || ws.rp || ws.fl)) delete ws.tmw;
+  if (ws.fx === "rv" && !(ws.lrn || ws.rp || ws.fl)) delete ws.fx; // (a reversed miss put right)
   res._w = opts.w || null;
   celebrateReview(res, opts.quiet);
   if (sessionConsecutive > (S.bestCombo || 0)) S.bestCombo = sessionConsecutive;

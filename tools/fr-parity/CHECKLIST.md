@@ -12,6 +12,7 @@ desktop, and compares their parts, so most rows have it besides the one named.
 | Feature | German | French | Status | Test |
 |---|---|---|---|---|
 | New words and reviews, half and whole steps, typed answers | decks A1–B1 + Sammy | decks A1–B1, prompts in Spanish | French version | `vt.t-session-fr`, `vt.t-typing-fr`, `decks.parity`, `decks.append` |
+| 🔁 Both directions from 🌿 to ⭐: the word → its meaning about half the time | meaning in English | meaning in Spanish, with or without its article | French version | `day.t-reverse-fr` |
 | Accents and spelling | umlaut never asked for | accent asked only where it makes another word (*a / à*) | French version | `fr.keys`, `fr.t-unit` |
 | Warm-up, lesson sheet, its quiz, drills, rule reviews | 73 lessons, 6 of them 💬 units | 81 lessons, 7 of them 💬 units | French version | `fr.t-course`, `fr.t-edge`, `fr.sim-app`, `fr.sim-app-long` |
 | Verb sheet and verb-form reviews | 10 tenses | 12 tenses | French version | `vt.t-sheetday-fr`, `vt.t-drill-fr`, `vt.t-drillsweep-fr`, `vt.t-tense-fr` |

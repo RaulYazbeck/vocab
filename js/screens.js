@@ -1173,12 +1173,13 @@ function stageGuideHtml() {
     ["Day 0", "🌱 Meet it", `card · pick it · ${sayOr("type", "say")} it twice, spaced out in the session`],
     ["Day 1 · 3 · 7", "🌱→🌿", `${sayOr("typed", "spoken")} recall each time, just before you'd forget`],
     ["≈ Day 14", "🌳 Known", "the main finish line"],
-    ["≈ Day 28", "⭐ Strong", sayOr("sometimes typed into a sentence, or reversed", "sometimes said into a sentence, or heard and explained")],
+    ["≈ Day 28", "⭐ Strong", sayOr("sometimes typed into a sentence", "sometimes said into a sentence")],
     ["≈ Day 58", "💎 Locked in", "badge earned"],
     ["+4 mo · +1 yr", "💎 Check-ins", "two quiet checks, then it's done for good"],
   ];
   return `<details class="stage-guide"><summary>ℹ️ How a word moves</summary>
     <div class="sg-rows">${rows.map(r => `<div class="sg-row"><b>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></div>`).join("")}</div>
+    <div class="p-sub">🔁 From 🌿 Familiar to ⭐ Strong, about half the reviews are reversed: ${sayOr("see the word, type its meaning", "hear the word, say its meaning")}. Never the same way three times in a row.</div>
     <div class="p-sub">Every step is a real recall — ≈ 12 in all, more if a word is hard. Gaps adapt per word: ones you answer fast stretch a little; a slip brings the word back tomorrow, shrinks its gaps and, if it keeps slipping, asks for two correct reviews per step. A slip on a 🌳/⭐/💎 word keeps its badge (🩹 repair).</div>
   </details>`;
 }

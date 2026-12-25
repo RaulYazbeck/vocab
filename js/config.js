@@ -145,6 +145,12 @@ const STAGE_DAYS = [0, 1, 2, 4, 7, 14, 30, 0]; // interval after reaching st
 const STAGE_KNOWN = 5, STAGE_STRONG = 6, STAGE_LOCKED = 7, STAGE_MAX = 7;
 const STAGE_RECOG_CAP = 3;          // recognition can lift a word up to here
 const RELEARN_MS = 2 * 60 * 1000;   // a missed word comes back this soon
+// 🔁 Both directions (path.js pathReverseChance): from stage FROM (🌿) to ⭐
+// a review is either the usual way (its English → the word) or reversed
+// (the word → its meaning). SHARE is the even chance of a reversed one; the
+// way just asked makes the other likelier by STEP, and RUN times the same
+// way makes the other certain.
+const REVERSE = { FROM: 3, SHARE: 0.5, STEP: 0.25, RUN: 2 };
 // Per-word ease (FSRS-inspired personalisation): every interval is
 // scaled by ws.k. Easy words (fast, never slipping) stretch up to ×1.6;
 // words you slip on shrink down to ×0.5 and, below HARD_K, need two

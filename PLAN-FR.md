@@ -2524,3 +2524,4 @@ What doesn't fit waits for the next month.
 - 25 Dec 2026 — *carro*, not *coche*, and *la radio*, in the whole course. Idiom cards explain themselves in Spanish.
 - 25 Dec 2026 — «Elle est chaude / bonne» is crude of a person: 🔢 Concordancia asks those two with a thing (`AGREE_THINGS`).
 - 25 Dec 2026 — Voice: 41 clips, 59,207 / 59,207. December 925,172 with the German fix of the same day, under the 950,000 the learner allowed.
+- 25 Dec 2026 — 🔁 Both directions from 🌿 to ⭐, as in the German app (`PLAN.md`, decisions log): *le poisson* → *(el) pescado* or *(el) pez*.

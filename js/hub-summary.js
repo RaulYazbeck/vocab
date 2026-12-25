@@ -65,12 +65,22 @@ function hubCleanWS(ws, right) {
   const R = right ? hubFold(right) : null;
   const mh = (ws.mh || []).filter(h => {
     if (!Array.isArray(h) || HUB_SOFT_TYPES.has(h[2])) return false;
-    if (R && h[3] && hubFold(h[3]) === R) { if (mx[h[2]] > 0) { mx[h[2]]--; soft++; } return false; }
+    if (R && h[3] && h[1] !== "path:reverse" && hubFold(h[3]) === R) { if (mx[h[2]] > 0) { mx[h[2]]--; soft++; } return false; }
     return true;
   });
   const c = { ...ws, mx, wrong: Math.max(0, (ws.wrong || 0) - soft), mh };
   delete c.sf; // soft slips (no umlaut, lower-case noun) were accepted anyway
   return c;
+}
+// A reversed miss (Today: the word → its meaning) — what was right is the
+// meaning, and the word is what was asked.
+function hubReversed(h) { return h[1] === "path:reverse"; }
+function hubAsked(h, form, en) { return hubReversed(h) ? { w: String(en).slice(0, 160), en: form } : { w: form, en }; }
+// One of a word's last wrong answers. right: only when it isn't the word
+// itself (a reversed miss) — the Hub shows the word's form otherwise.
+function hubMiss(h, w) {
+  return { d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "",
+    ...(hubReversed(h) ? { right: String(w.en || "").slice(0, 160) } : {}) };
 }
 function hubSafe(fn, fallback = null) { try { return fn(); } catch (e) { console.warn("[hub]", e && e.message); return fallback; } }
 
@@ -123,7 +133,7 @@ function hubSummary() {
         mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
         types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
         // the last wrong answers, newest first: what I wrote, when, and what kind of mistake
-        last: hist.slice(-4).reverse().map(h => ({ d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "" })),
+        last: hist.slice(-4).reverse().map(h => hubMiss(h, w)),
         lastMiss, flags, due: isDue(ws, now), ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
         _s: score + (recent ? 2 : 0) });
     }
@@ -141,7 +151,7 @@ function hubSummary() {
       const item = { w: form(w), en: w.en || "", tier: hubTierId(ws.st), ok: okN, bad,
         mx: types[0] ? (MISTAKE_LABEL[types[0][0]] || types[0][0]) : "",
         types: types.slice(0, 4).map(([t, n]) => ({ label: MISTAKE_LABEL[t] || t, n })),
-        last: hist.slice(-4).reverse().map(h => ({ d: String(h[0]).slice(0, 10), gave: String(h[3] || "").slice(0, 120), type: MISTAKE_LABEL[h[2]] || h[2] || "" })),
+        last: hist.slice(-4).reverse().map(h => hubMiss(h, w)),
         lastMiss, flags: [ws.rp && "repair", ws.fl && "flagged", (ws.k || 1) < EASE.HARD_K && "hard"].filter(Boolean), due: isDue(ws, now),
         ...(w.pl ? { pl: String(w.pl).slice(0, 80) } : {}),
         verb: !!inf || /^to /i.test(w.en || ""), ...(inf ? { inf } : {}), met: ws.metOn || "", td,
@@ -226,7 +236,7 @@ function hubSummary() {
       const w = typeof _learnWord === "function" ? _learnWord(k) : null;
       if (!w || w.anki) return;
       const f = form(w);
-      hubCleanWS(ws, f).mh.forEach(h => { if (h[2]) add(h[2], { w: f, en: w.en || "", gave: String(h[3] || "").slice(0, 120), d: String(h[0] || "").slice(0, 10) }); });
+      hubCleanWS(ws, f).mh.forEach(h => { if (h[2]) add(h[2], { ...hubAsked(h, f, w.en || ""), gave: String(h[3] || "").slice(0, 120), d: String(h[0] || "").slice(0, 10) }); });
     });
     // the course's rules (cx_<rule>): the sentence I wrote and the right one, under the rule's title
     Object.entries(S.words || {}).forEach(([k, ws]) => {

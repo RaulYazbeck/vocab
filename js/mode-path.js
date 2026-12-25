@@ -532,8 +532,19 @@ function pathDontKnow() {
 // "die Katze, -n").
 function pathTypedOk(val, w) { return pathOwnOk(val, w) || !!cardAlso(val, w); }
 function pathOwnOk(val, w) { return isCorrect(val, w[WORD_KEY]) || isCorrect(val, gameForm(w)); }
+// A meaning as compared: no brackets, no accents, no articles or "to" — in
+// the French app the Spanish articles too ("pescado" for "el pescado").
+const REVERSE_DROP = typeof WORD_KEY !== "undefined" && WORD_KEY === "fr" ? /(^|\s)(el|la|los|las|un|una|unos|unas|a)(?=\s)/g : /(^|\s)(to|the|a|an)(?=\s)/g;
+function reverseNorm(s) {
+  return normalize(String(s || "").replace(/\(.*?\)/g, " ")).replace(REVERSE_DROP, " ").replace(/\s+/g, " ").trim();
+}
+// The meanings a card accepts. The brackets go first: a "/" inside them is
+// no alternative ("to taste (good/bad)" is "taste"). An ending in brackets
+// counts with and without it: "when(ever)".
 function reverseAlternatives(w) {
-  return String(w.en || "").split(/\s+\/\s+|\//).map(a => normalize(a.replace(/\(.*?\)/g, " ").replace(/\b(to|the|a|an)\s+/gi, " ")).trim()).filter(Boolean);
+  const en = String(w.en || ""), out = new Set();
+  [en, en.replace(/(\w)\((\w+)\)/g, "$1$2")].forEach(x => x.replace(/\(.*?\)/g, " ").split("/").forEach(a => { const n = reverseNorm(a); if (n) out.add(n); }));
+  return [...out];
 }
 // Possible base forms of an English word, so an inflected version of the
 // stored answer counts: going → go, making → make, running → run,
@@ -555,9 +566,19 @@ function sameEnglishForms(a, v) {
   return x.length === y.length && x.every((t, i) => { const b = englishBases(y[i]); return [...englishBases(t)].some(f => b.has(f)); });
 }
 function reverseOk(val, w) {
-  const v = normalize(String(val).replace(/\(.*?\)/g, " ").replace(/\b(to|the|a|an)\s+/gi, " ")).trim();
+  const v = reverseNorm(val);
   if (!v) return false;
   return reverseAlternatives(w).some(a => a === v || (a.length >= 5 && levenshtein(a, v) <= 1) || (v.length >= 4 && a.split(/[,;]\s*/).includes(v)) || sameEnglishForms(a, v));
+}
+// Another card written just the same whose meaning this is ("the invoice"
+// for die Rechnung = the bill): right too. → that card, or null.
+function reverseTwin(val, w) {
+  for (const g of vocabGroups()) for (const d of g.decks) for (let i = 0; i < d.words.length; i++) {
+    if (d.words[i][WORD_KEY] !== w[WORD_KEY] || (d.id === w.deckId && i === w.idx)) continue;
+    const o = pathWord(d.id, i);
+    if (pathCanReverse(o) && reverseOk(val, o)) return o;
+  }
+  return null;
 }
 function pathCheckTyped() {
   const s = pathSession;
@@ -578,6 +599,7 @@ function pathCheckTyped() {
   }
   if (it.t === "reverse") {
     if (reverseOk(val, w)) return pathGradeTyped(val, true);
+    if (reverseTwin(val, w)) { it.twin = true; return pathGradeTyped(val, true); }
     return pathReverseMismatch(val);
   }
   if (it.agree) {
@@ -722,7 +744,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   let missType = null, mixSorted = [];
   if (typeof learnNoteMiss === "function" && !it.said && !spoken) {
     if (ok === true) { if (!fromReverse && it.t !== "reverse" && it.t !== "cloze" && !it.plural && !it.agree && !also) learnNoteSoft(w, val); }
-    else if (it.t === "reverse") learnNoteMiss(w, { src: "path:reverse", type: String(val).trim() ? "meaning" : "blank", given: val });
+    else if (it.t === "reverse") learnNoteMiss(w, { src: "path:reverse", type: "reverse", given: val });
     else if (it.t === "cloze") missType = learnNoteMiss(w, { src: "path:cloze", given: val, expected: it.cloze.answer, alsoOk: [w[WORD_KEY], gameForm(w)], noNoun: true,
       type: ok === "near" ? "spelling" : undefined });
     else if (it.plural) learnNoteMiss(w, { src: "path:plural", given: val, type: ok === "near" ? "spelling" : "plural", expected: [it.plural] });
@@ -731,6 +753,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   }
   // After the mistake note above, so learnUndoLast removes exactly that one.
   if (typoOk || nearOk) snap();
+  pathNoteDirection(ws, it, ok, from); // (after the snapshot: "my typo" grades the answer again)
   // 🔀 Another word I know typed for this one: the two become a pair
   // (path.js MIX-UPS) — after the snapshot, so "my typo" takes it back.
   const mixed = ok !== true && ok !== "near" && missType === "confused" && ["typed", "cloze", "spot"].includes(it.t) ? pathMixMiss(w, val) : null;
@@ -766,6 +789,8 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     s.stats.near++;
     ws.lastAnsweredAt = Date.now(); ws.near = (ws.near || 0) + 1;
     pathMissed(w); // a slip is a mistake too: it gets its try in the repair round
+    s.nearRev = s.nearRev || new Set(); // (asked the way it slipped)
+    if (it.t === "reverse") s.nearRev.add(wordKey(w)); else s.nearRev.delete(wordKey(w));
     questEvent("answer", { mode: "path", ok: "near", typed: true, st: from, w });
     if (input) input.classList.add("near");
     haptic("select");
@@ -776,6 +801,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     // A plural missed again: its repair asks it, and it is watched after.
     if (it.plural) { ws.fx = "pl"; pluralMissed(ws); }
     if (it.agree) ws.fx = "ag"; // (and an agreement: asked again in its repair)
+    if (it.t === "reverse") ws.fx = "rv"; // (and a meaning)
     // 🛡️ A memory shield (chest item) can take back a stage loss — you
     // pick the word: the button sits on this feedback. Only offered when
     // this miss really costs the word a stage: not on a 🩹 repair (the
@@ -829,7 +855,8 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     : mixSorted.length ? `<span class="p-chip ok">🔀 Sorted — ${mixSorted.map(o => `${escapeHtml(gameForm(o))} / ${escapeHtml(gameForm(w))}`).join(", ")}: told apart on ${MIX_WATCH} days</span>` : "";
   // (French: a le / la slip on a noun — the gender clue, grammar-fr.js)
   const frGMiss = ok !== true && it.t !== "reverse" && it.t !== "cloze" && typeof frGenderMissHtml === "function" ? frGenderMissHtml(w, val) : "";
-  const head = also ? `<div class="p-ok">✓ Also right! This card teaches <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
+  const head = it.twin && ok === true ? `<div class="p-ok">✓ Also right! On this card it's <strong>${escapeHtml(answerText)}</strong></div>`
+    : also ? `<div class="p-ok">✓ Also right! This card teaches <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
     : ok === true ? `<div class="p-ok">✓ Correct! <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
     : ok === "near" && it.said ? `<div class="p-near">≈ Close — say it once more: <strong>${colorArticleHtml(answerText)}</strong></div><div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
     : ok === "near" ? `<div class="p-near">${nearOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">≈</span>` : "≈"} Almost — check the spelling</div><div class="p-diff">${diffHtml(val, answerText)}</div>${note ? `<div class="p-sub">${note}</div>` : ""}<div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
@@ -1033,7 +1060,8 @@ function pathRepair(yes) {
   list.forEach(w => {
     // A missed verb drill: the same verb and tense, another person.
     if (pathIsDrill(w)) { const ex = vxCellExercise({ x: w.vx.x, t: w.vx.tense }); s.items.push({ t: "typed", w: ex ? vxWord(ex) : w, fix: true, repair: true }); return; }
-    const ws = S.words[wordKey(w)]; s.items.push({ t: "typed", w, fix: true, repair: true, practice: !(ws.lrn || ws.rp || ws.fl), ask: pathFixAsk(w, ws) });
+    const ws = S.words[wordKey(w)], open = !!(ws.lrn || ws.rp || ws.fl);
+    s.items.push(pathFixItem(w, ws, { repair: true, practice: !open }, open ? ws.fx === "rv" : !!s.nearRev && s.nearRev.has(wordKey(w))));
     // 🔀 the word I mixed it up with, right after it (practice: nothing missed there)
     (s.mixq || []).filter(x => x.after === wordKey(w) && !slipWaits(S.words[wordKey(x.w)])).forEach(x => s.items.push({ t: "typed", w: x.w, practice: true, mix: wordKey(w) }));
   });

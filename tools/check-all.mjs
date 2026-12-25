@@ -108,6 +108,8 @@ const CHECKS = [
   C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
   // the rest of the browser and sync tests, one name a script — here so none
   // goes stale unseen (three had, 22 Dec 2026)
+  C("day.t-reverse-fr", "fr", "tools/day/t-reverse.mjs", [], { browser: true, env: { APP: "fr" } }),
+  C("day.t-reverse", "de", "tools/day/t-reverse.mjs", [], { browser: true }),
   C("day.t-also-fr", "fr", "tools/day/t-also.mjs", [], { browser: true, slow: true, env: { PORT: xport(), APP: "fr" } }),
   ...["t-also", "t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),

@@ -765,9 +765,52 @@ function pathSpotCandidates(n = 1, rng = Math.random) {
 // ── ITEM FORMAT ───────────────────────────────
 // What kind of exercise a review becomes, by stage (drill-first):
 //   st ≤ 1  choice (either direction) or listen-pick
-//   st 2–4  typed
-//   st ≥ 5  typed; every second review typed into its example sentence;
-//           ⭐+ sometimes reversed (type the meaning)
+//   st 2    typed
+//   st 3–6  typed, or reversed (the word → type its meaning): about half
+//           each, never the same way three times (pathReverseChance)
+//   st ≥ 5  every second typed one goes into its example sentence
+//
+// ── 🔁 BOTH DIRECTIONS ───
+// Can this card be asked reversed? Not a verb form ("sein — ich ___"), not
+// a gap or an ending ("-ung"), not a card whose English explains a rule
+// instead of naming a meaning (nothing in it short enough to type).
+const REVERSE_MAX_WORDS = 4;
+function pathCanReverse(w) {
+  if (!w || w.vx || w.anki || (typeof VX_LEGACY_DECKS !== "undefined" && VX_LEGACY_DECKS.has(w.deckId))) return false;
+  const form = String(w[WORD_KEY] || "").trim(), en = String(w.en || "").replace(/\(.*?\)/g, " ");
+  if (!form || /^-|-$/.test(form) || /_{2,}|→| — /.test(en)) return false;
+  return reverseAlternatives(w).some(a => a.split(" ").length <= REVERSE_MAX_WORDS);
+}
+// The chance that this review is reversed: even at first, then leaning to
+// the way not asked last (REVERSE in config.js). A ⭐ word never asked
+// reversed gets it now — its last review before 💎.
+function pathReverseChance(ws) {
+  const st = stageOf(ws), run = (ws && ws.dr) || 0;
+  if (st < REVERSE.FROM || st >= STAGE_LOCKED) return 0;
+  if (Math.abs(run) >= REVERSE.RUN) return run < 0 ? 1 : 0;
+  if (st >= STAGE_STRONG && !ws.rv) return 1;
+  return Math.max(0, Math.min(1, REVERSE.SHARE - REVERSE.STEP * run));
+}
+// An answer given (never at queue time: a session left early asked nothing).
+// The run counts from 🌿 on (`from`: the stage it was asked at), and not a
+// repair: that one asks again the way that was missed.
+function pathNoteDirection(ws, it, ok, from) {
+  const rev = it.t === "reverse";
+  if (!rev && (it.plural || it.agree || !["typed", "spot", "cloze"].includes(it.t))) return;
+  if (rev) {
+    const rv = ws.rv || (ws.rv = [0, 0]);
+    if (ok === true) rv[0]++; else if (ok !== "near") rv[1]++;
+  }
+  if (from < REVERSE.FROM || it.fix) return;
+  const run = ws.dr || 0;
+  ws.dr = rev ? Math.min(REVERSE.RUN, run > 0 ? run + 1 : 1) : Math.max(-REVERSE.RUN, run < 0 ? run - 1 : -1);
+}
+// A repair: asked the way it was missed — the word, its meaning (fx "rv"),
+// its plural or its agreement (pathFixAsk).
+function pathFixItem(w, ws, extra = {}, rev = !!ws && ws.fx === "rv") {
+  if (rev && pathCanReverse(w)) return { t: "reverse", w, fix: true, ...extra };
+  return { t: "typed", w, fix: true, ...extra, ask: pathFixAsk(w, ws) };
+}
 // A word flagged for its plural alone (Plural Hunt): its fix asks the plural.
 function pathFixAsk(w, ws) {
   if (ws && ws.fx === "ag" && typeof frAgreeItem === "function" && frAgreeItem(w)) return "ag"; // (French: an adjective's agreement)
@@ -790,7 +833,7 @@ function pluralRight(ws) {
 }
 function pathItemFor(w, ws, rng = Math.random) {
   const st = ws ? ws.st || 0 : 0;
-  if (ws && (ws.rp || ws.lrn || ws.fl)) return { t: "typed", w, fix: true, ask: pathFixAsk(w, ws) };
+  if (ws && (ws.rp || ws.lrn || ws.fl)) return pathFixItem(w, ws);
   // A watched plural: this review asks it (not twice the same day).
   if (ws && ws.plw > 0 && ws.plDay !== studyToday() && pathHasPlural(w)) return { t: "typed", w, ask: "pl", watch: true };
   if (st >= STAGE_LOCKED) return { t: "spot", w, maint: true };
@@ -798,10 +841,11 @@ function pathItemFor(w, ws, rng = Math.random) {
     if (audioOk() && rng() < 0.25) return { t: "listen", w };
     return { t: "choice", w, rev: rng() < 0.5 };
   }
+  const rev = pathReverseChance(ws);
+  if (rev > 0 && pathCanReverse(w) && rng() < rev) return { t: "reverse", w };
   if (st >= STAGE_KNOWN) {
     const canCloze = !!clozeTarget(w);
     ws.czAlt = !ws.czAlt; // alternate between plain and sentence recall
-    if (st >= STAGE_STRONG && rng() < 0.25) return { t: "reverse", w };
     if (canCloze && ws.czAlt) return { t: "cloze", w };
   }
   return { t: "typed", w };
@@ -840,7 +884,7 @@ function focusWords(focus, param) {
       else if (focus === "stale30") keep = !!ws.lastAnsweredAt && now - ws.lastAnsweredAt > 30 * 864e5;
       else if (focus === "oldest") keep = ws.st >= STAGE_KNOWN && ws.st < STAGE_LOCKED;
       else if (focus === "comeback") keep = miss.has(d.id + "_" + i);
-      else if (focus === "reverse") keep = ws.st >= 4;
+      else if (focus === "reverse") keep = ws.st >= 4 && pathCanReverse(pathWord(d.id, i));
       else if (focus === "cloze") keep = ws.st >= 3 && !!clozeTarget(pathWord(d.id, i));
       else if (focus === "spot") keep = ws.st >= STAGE_LOCKED;
       else if (focus === "rescue") keep = ws.st < (ws.pk || 0);
