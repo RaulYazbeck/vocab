@@ -1268,11 +1268,14 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - **Logs.** The learning log's "words met" left out the cards the verb track took over (now 2,053, as in the Journey) and wrote "die die
   Tische"; both fixed. It lists the texts and sounds done, as the usage report did. The new screens are counted in the usage report.
 - **Buttons.** Every kind of button pressed on the real save, both apps, phone and desktop width: no error, nothing dead.
-- **The days ahead** (`sim-app.mjs --save … --len long`, the learner's save played forward): RESULT240
+- **The days ahead** (`sim-app.mjs --save … --len long`, the learner's save played forward): 240 days to 21 Aug 2027, one
+  answer in eight wrong: the plan met every day, nothing owed any evening, 35,947 answers, every card known, the reports agree. The last
+  core lessons land in the first days of July, right at the target (amber, then red for a few days): five weeks before the exam.
 - **Size.** The saved state is 1.9 MB of text, but the phone keeps it packed (0.3 million characters of the 5 it may use).
 - **For next sessions:** `sim-app.mjs --save state.json` is the test for "does this disturb my progress": run it on a fresh backup
   before anything that touches Today, and never commit the file. The two voice tests left red are looked at too: `logs` read
-  the history by year (a stale check; it now runs in `check-all`), `update` — UPDATERESULT
+  the history by year (a stale check; it now runs in `check-all`), `update` — an update of
+  a few words is small again since the re-split, so it arrives without a tap; the test now fills the waiting recordings first.
 
 ### Definition of done (every session)
 
@@ -1492,7 +1495,7 @@ What's left of it:
 ## Voice: what's left
 
 **For January 2027:** 1,290 texts (50,284 characters) of Session 10: `s2.conj4` and the six 💬 units, none of which the learner reaches
-before spring; until then the phone's own voice says them.
+before February; until then the phone's own voice says them.
 
 **25 Dec 2026 — what the learner reaches first, recorded** (asked for by the learner: up to 950,000, not past it). Every text of 📖 Read and
 listen, the sound pairs, `s1.times` whole, and the four card texts that had none (*beteilige dich, einige dich, erkundige dich, So weit*):

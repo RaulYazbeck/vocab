@@ -134,6 +134,7 @@ const CHECKS = [
   C("parity.screens", "both", "tools/fr-parity/t-screens-parity.mjs", [], { browser: true }),
   // voice (both apps)
   C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "logs", "runtime"], { slow: true }),
+  C("audio.update", "both", "tools/audio/tests/run.mjs", ["update"], { slow: true }),
 ];
 
 let checks = CHECKS.filter(c => (!only || c.app === only || c.app === "both") && (!fast || !c.slow) && (!named.length || named.includes(c.name)));
