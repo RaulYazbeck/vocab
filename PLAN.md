@@ -382,7 +382,7 @@ The course runs **lesson, consolidate, lesson, consolidate**. The verb
 lessons are lessons of the course like any other (they follow the same clock;
 their sheets still live in the verb track).
 
-- **Lesson:** one of the 73 in `js/course/plan.js` (course lessons, verb
+- **Lesson:** one of the 81 in `js/course/plan.js` (course lessons, verb
   lessons, checkpoints, the post-B1 bonus). *nᵢ* = its sheets (a checkpoint
   counts 1).
 - **Study day:** a day I open the app.
@@ -449,7 +449,7 @@ order moves on. If nothing built is ready, the break simply continues
   spots · 🔀 mixed. One lesson: its page; one Übung or a chapter's Übungen
   mixed: 📚 By chapter.
 - **🗺️ Journey (German):** few words — the goal date, the tiers as icons and
-  numbers, "📖 Grammar · 0/73 · 🟢" and the next 7 days with the lesson days
+  numbers, "📖 Grammar · 0/81 · 🟢" and the next 7 days with the lesson days
   lit, then "Coming up" (the graph, a short legend).
 - **✍️ Writing:** a level (A1 · A2 · B1), a theme (13, one line per level,
   or 🎲) and one Write button; my texts below, kept forever, copied for Claude.
@@ -1230,6 +1230,26 @@ no longer asks the post-B1 bonus, and the conversation units — the oral test's
 they're done (by their share of the rules they had 2). A late mock says until when it's still open. Voice: 85 changed
 sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
 
+### Session 10 — 24–25 Dec 2026 · what the comparison with French found missing (asked for by the learner)
+
+The learner's first condition: **no progress disturbed**. So every new thing is a lesson of its own, placed after the
+learner's current one, or optional; no lesson, sheet, rule, word or drill that exists changed its id, and none is asked again.
+
+- **Eight lessons (73 → 81):** `s1.times` (seit · vor · für · in, side by side), `s2.conj4` (entweder … oder, weder … noch,
+  sowohl … als auch, nicht nur … sondern auch, je … desto, sodass, indem), and six 💬 units: `s3.food`, `s3.health`, `s3.home`,
+  `s3.work`, `s3.office`, `s3.opinion`. Each comes right after the grammar it needs, like the units of Session 8.
+- **📖 Read and listen** (`js/course-read.js`; data `js/course/reading.js`, `listening.js`, `soundpairs.js`), a row in 🧩 Practise:
+  10 texts to read, 9 to listen to (the text hidden until answered), 18 groups of words that sound alike. A text opens after the
+  lesson it needs. Optional: it never touches lessons, reviews, quests or the pace.
+- **A text after each new mock:** 7 kept for them, 4–5 questions, with its own score. The mock's result carries a mark
+  (`t: 1`) from now on; a mock done before has none and never asks one.
+- **What's saved:** one new key, `S.course.rd` (synced: the best of both devices). It doesn't exist until something is finished.
+- **Checked on the learner's own backup**, old app against new: 0 differences in 2,352 words, every rule, verb sheet and the
+  18 lessons done. The course's last lesson moves from 25 March to **9 April 2027** (target 6 July).
+- **Checks:** `tools/course/texts.mjs` (every answer quoted in a *why* stands in its text word for word; the right option isn't
+  given away by its length), `t-read.mjs` (both apps), the typical mistakes of the new lessons in the validator.
+- **Voice:** nothing recorded; 1,620 texts (70,942 characters) are listed for January.
+
 ### Definition of done (every session)
 
 - Every built section has its sheet(s), rules, mirrored drills and at least
@@ -1382,6 +1402,10 @@ sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
   quotes my umlauts (*not fährt*, it said *not fahrt*). «Also right» shows three answers at
   most (the most different; +N for the rest). New check: `tools/course/keys.mjs`.
 
+- 24 Dec 2026 — **A learner's progress comes first:** a new point goes in a new lesson after the current one, never in a lesson
+  already done; anything else new is optional practice. Every step is run on a real backup, old app against new, before it goes out.
+- 25 Dec 2026 — The mock's reading text has its own score and never enters the mock's: the results before and after stay comparable.
+
 ## 15. Parked — for later
 
 ### Post-B1: what the course leaves for after the exam (Session 9)
@@ -1424,6 +1448,8 @@ What's left of it:
 ---
 
 ## Voice: what's left
+
+**For January 2027:** 1,620 texts (70,942 characters) of Session 10; until then the phone's own voice says them. December stopped at 923,170, past the scripts' 900,000: nothing more this month.
 
 *(kept up to date by the voice sessions; the pipeline is in `tools/audio/README.md`)*
 

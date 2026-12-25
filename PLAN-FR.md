@@ -322,7 +322,7 @@ Full matrix: **39/54** at that audit, **41/54** at Session 5, **40/54** at Sessi
 139 sheets (German's absolute dates, not a French case). **So:** keep the app
 open about two days in three and the course lands on time; less and it still
 ends before the exam, with fewer rules Known. To keep it so, the content
-sessions hold the paced sheets at **140 at most** (`CXF_SHEET_BUDGET`,
+sessions hold the paced sheets at **146 at most** (140 until 24 Dec 2026; `CXF_SHEET_BUDGET`,
 checked by the validator — `plan-fr/CONTENT-RECIPE.md` §3). If the runway must
 grow, the levers (each a decision for §11, none taken): a later finish date;
 `CX_LAG` 40 → 30 days for French (+10 days, less exam-prep margin); more
@@ -535,7 +535,7 @@ and resume, HTML typed into an answer, a damaged `S.course`, 👵 Grandma and
 🗣️ Speak, the sheet passed on another device, the day rolling over
 mid-drill, a peek and back, **a day of Regular sessions only** (the lesson
 comes whole the same day: session 5 on the French profile). The validator's
-**sheet budget** (§7): ≤ 140 paced sheets, a break ≥ 0.85 at the start.
+**sheet budget** (§7): ≤ 146 paced sheets, a break ≥ 0.75 at the start (≤ 140 and ≥ 0.85 until 24 Dec 2026).
 
 **Verified, nothing to change.**
 - *Content:* the pilot's French (agreement, elision, *ne* placement, *pas de*
@@ -2194,6 +2194,18 @@ futur, conditionnel, plus-que-parfait, gérondif and conditionnel passé.
 review like one just learned; nothing that has a record is touched. Checked in both apps, old version against new, on the same
 saved progress: every word, rule, verb sheet and finished lesson identical.
 
+### After closing II — 24–25 Dec 2026 · work, housing, offices; reading and listening (asked for by the learner)
+
+- **Three 💬 units (82 → 85 lessons):** `s3.home` (renting and living in a flat, after `s1.recap`), `s3.work` (the interview and the
+  office, after `s2.cond`), `s3.office` (the counter, papers, deadlines, after `s2.indq`); inventory 19.41–19.55. They are *Should*:
+  behind schedule they give way.
+- **📖 Leer y escuchar** (`js/course-read.js`, shared; data `js/course/fr/reading.js`, `listening.js`, `soundpairs.js`): 9 texts and 8
+  recordings by level, 12 groups of words that sound alike, in 🧩 Practicar. Optional: it touches no lesson, review, quest or pace.
+- **The mock follows the DELF's papers:** after the 20 questions, a recording (5 kept for them), a text to read (6) and the text to
+  write it had. Each has its own score; a mock already done asks for nothing new.
+- **The sheet budget:** 140 → **146** (145 used), so the break at the start is 0.76 study day instead of 0.9 (§7, §11).
+- **Voice:** nothing recorded; 817 texts (40,052 characters) are listed for January.
+
 ### Voice: what's left (French)
 
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
@@ -2500,3 +2512,6 @@ What doesn't fit waits for the next month.
 - 24 Dec 2026 (Session 12 audit) — The learner allowed voice past the scripts' usual 900,000 this month, strictly below 950,000: January's voice is made.
 - 24 Dec 2026 — No copy on the phone (or an unreadable one) means a new device: its sync record goes too, and the cloud comes first.
 - 24 Dec 2026 — être, avoir and the everyday verbs are the second lesson. **The 140-sheet budget is full:** a new French point goes into a sheet that exists.
+- 25 Dec 2026 — The learner asked for work, housing and offices: the sheet budget goes from 140 to **146** and the break at the start
+  from 0.85 to **0.75**. A *Should* unit gives way when behind, so the *Must* lessons lose nothing. This one is full too.
+- 25 Dec 2026 — The mock's recording and reading have their own scores and never enter the mock's result.

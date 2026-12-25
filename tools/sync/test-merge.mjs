@@ -314,4 +314,12 @@ ok(m.path.sessionLen === "long" && m.quests.tokens === 1, "nothing new in the cl
   const mm = merge({ savedAt: 2, words: { a1_1: w1 } }, { savedAt: 1, words: { a1_1: w2 } }, { localWins: true });
   ok(J(mm.words.a1_1.td) === J(["2026-12-10", "2026-12-11", "2026-12-12"]), "recall days: both sides', once each", J(mm.words.a1_1.td));
 }
+// ── 📖 Read and listen (S.course.rd): the best of both devices; no key where nobody used it ──
+{
+  const co = rd => ({ course: { v: 1, sec: {}, ...(rd ? { rd } : {}) } });
+  const x = merge({ savedAt: 2, words: {}, ...co({ "rd.a": { n: 2, b: 3, t: 5, d: "2027-01-02" } }) }, { savedAt: 1, words: {}, ...co({ "rd.a": { n: 1, b: 4, t: 5, d: "2027-01-05" }, "m:2027-01-a:read": { r: 4, t: 5 } }) }, { localWins: true }).course.rd;
+  ok(J(x["rd.a"]) === J({ n: 2, b: 4, t: 5, d: "2027-01-05" }) && x["m:2027-01-a:read"].r === 4, "texts read: the best of both", J(x));
+  ok(merge({ savedAt: 1, words: {}, ...co() }, { savedAt: 2, words: {}, ...co({ "rd.a": { n: 1, b: 4, t: 5, d: "2027-01-05" } }) }, { localWins: true }).course.rd["rd.a"].b === 4, "read on the other device only: kept");
+  ok(!("rd" in merge({ savedAt: 1, words: {}, ...co() }, { savedAt: 2, words: {}, ...co() }, { localWins: true }).course), "nobody opened it: no key");
+}
 console.log(`merge: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

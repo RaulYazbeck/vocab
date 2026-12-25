@@ -653,6 +653,210 @@ w	_agree	les tribunaux
 w	_agree	les trous
 w	_agree	les virus
 w	_agree	les voix
+s	_course:read	Alors, que faites-vous ?
+s	_course:read	Appelez-nous aujourd'hui, s'il vous plaît, au zéro quatre, soixante-douze, treize, vingt, seize.
+s	_course:read	Attention, ce soir, nous fermons à dix-neuf heures et non à vingt heures.
+s	_course:read	Attention, il n'y a pas de parking.
+s	_course:read	Attention, on ne peut pas mettre de vélos dans les cars. Pour les personnes en fauteuil roulant, il y a un taxi : appelez-nous la veille.
+s	_course:read	Au quotidien, c'est plus simple que je ne pensais. On a acheté un grand vélo pour les courses et pour emmener les enfants à la crèche. Ce qui est compliqué, c'est d'aller chez mes parents. Ils habitent un village où il n'y a qu'un bus toutes les deux heures.
+s	_course:read	Au rayon fromages, venez goûter notre nouveau fromage de montagne.
+s	_course:read	Aujourd'hui, elle y est toujours. Elle va à Paris deux jours par mois, pour les réunions importantes.
+s	_course:read	Aujourd'hui, les pommes de la région sont à un euro quatre-vingts le kilo.
+s	_course:read	Aujourd'hui, plus de soixante personnes y jardinent. Certaines n'avaient jamais eu de plante ; d'autres viennent de la campagne et ont retrouvé le plaisir de travailler la terre. « Au début, c'était pour les légumes, dit Selma Aydin, qui a lancé le projet. Maintenant, ce sont les conversations qui comptent. »
+s	_course:read	Aujourd'hui, à quarante et un ans, elle est sur le point de devenir infirmière. Dans sa classe, c'est la plus âgée. Au début, cela la gênait, puis elle a remarqué que les jeunes venaient la voir dès qu'ils avaient besoin d'un conseil.
+s	_course:read	Avant d'entrer dans l'eau, il faut prendre une douche. Le bonnet de bain est obligatoire pour tout le monde. Vous n'en avez pas ? On en vend à l'accueil, à trois euros.
+s	_course:read	Avec plaisir. J'apporterai un gâteau.
+s	_course:read	Beaucoup ! Il est plus clair que notre ancien appartement. Mais je ne sais pas où mettre les bouteilles.
+s	_course:read	Bonjour et bienvenue au musée des Transports.
+s	_course:read	Bonjour madame Rivas,
+s	_course:read	Bonjour, ici le cabinet du docteur Vidal.
+s	_course:read	Bonjour. J'ai oublié mon sac à dos dans le bus, hier soir.
+s	_course:read	Bonsoir ! Vous êtes la nouvelle voisine du deuxième ?
+s	_course:read	C'est une bibliothèque d'objets. On y trouve des outils, des tentes, des machines à coudre… Tout ce qu'on utilise deux fois par an.
+s	_course:read	Ce n'est pas la peine. Laissez-moi votre numéro et je vous appelle.
+s	_course:read	Ce qui me manque ? La mer ! Je n'y suis pas allée une seule fois depuis mon arrivée. Cet été, ça va changer.
+s	_course:read	Ce week-end, le temps sera sec, mais il fera encore froid.
+s	_course:read	Chers clients, bienvenue dans votre magasin.
+s	_course:read	Chers parents,
+s	_course:read	Chers voisins,
+s	_course:read	Chers voyageurs,
+s	_course:read	Chère madame Dubreuil,
+s	_course:read	Cordialement, Pauline Garnier
+s	_course:read	Cordialement, le service des inscriptions
+s	_course:read	Coucou, c'est Julie !
+s	_course:read	D'après les spécialistes, ce n'est pas une question de temps, mais d'émotion : on évite ce qui nous fait peur ou ce qui nous ennuie.
+s	_course:read	D'où vient l'idée ?
+s	_course:read	Dans la nuit, il commencera à pleuvoir à l'ouest, et il neigera au-dessus de mille mètres.
+s	_course:read	De temps en temps, on loue une voiture. Ça nous revient quand même beaucoup moins cher que d'en avoir une.
+s	_course:read	Demain, dimanche, nous sommes ouverts le matin, de neuf heures à midi. Bonne journée à tous.
+s	_course:read	Depuis la gare, prenez le tramway, ligne deux, et descendez à l'arrêt Hôtel de Ville. Le musée est juste en face.
+s	_course:read	Depuis que notre école ramasse les téléphones, j'entends de nouveau les enfants rire dans la cour. Bien sûr, ils ont protesté au début. Mais si c'était volontaire, tout le monde aurait vite son portable à la main.
+s	_course:read	Depuis un mois, je vais à un cours de danse le jeudi soir. C'est ma voisine qui m'y a emmenée. Je danse assez mal, mais tout le monde rit avec moi et, après le cours, on va toujours manger quelque chose.
+s	_course:read	Dimanche, on fait un pique-nique au parc avec Hugo et Léa. Tu viens ? On se retrouve à une heure devant la boulangerie de la place, et après on marche dix minutes.
+s	_course:read	Donc, plus jamais de voiture ?
+s	_course:read	Donnez à votre enfant un pique-nique et une bouteille d'eau. Pas de bonbons ni d'argent, s'il vous plaît. Il faut de bonnes chaussures, parce que nous marchons une heure dans la forêt.
+s	_course:read	En classe, je n'ai pas besoin de mon portable, je suis d'accord. Mais à midi, j'aimerais pouvoir écrire à ma mère. Pourquoi est-ce qu'on ne choisit pas un moment où c'est permis ?
+s	_course:read	En montagne, le vent sera fort l'après-midi. Si vous partez en randonnée, prenez une veste chaude.
+s	_course:read	En échange, je prends ton samedi. Comme ça, tu as tout le week-end !
+s	_course:read	Enchanté, moi, c'est Paul. J'habite ici depuis vingt ans. L'appartement vous plaît ?
+s	_course:read	Enfin, le paiement ne se fait qu'au premier cours. N'envoyez donc pas de chèque.
+s	_course:read	Enfin, ne soyez pas trop dur avec vous. Plus on se fait de reproches, plus on attend.
+s	_course:read	Ensuite, parlez-en à quelqu'un. Il est bien plus difficile de décevoir une amie que de se décevoir soi-même.
+s	_course:read	Envoie-moi un message ce soir pour me dire si c'est possible. Merci !
+s	_course:read	Est-ce que tu peux travailler à ma place ? Je commence à six heures et je finis à quatorze heures.
+s	_course:read	Est-ce que vous pouvez venir vendredi à deux heures et demie ?
+s	_course:read	Et avec deux petits enfants, comment est-ce que vous faites ?
+s	_course:read	Et les objets reviennent en bon état ?
+s	_course:read	Et maintenant, la météo de demain, mercredi.
+s	_course:read	Et qu'est-ce qu'il y avait dedans ?
+s	_course:read	Et si c'était à refaire ? « Tout de suite, répond-elle. Mais dix ans plus tôt. »
+s	_course:read	Et surtout, ne lui dis rien ! Bisous.
+s	_course:read	Honnêtement, ce n'était pas pour la planète ! La voiture était en panne et la réparation aurait coûté deux mille euros. On s'est dit : et si on essayait sans ?
+s	_course:read	Il a vingt minutes de retard, à cause d'un problème électrique.
+s	_course:read	Il n'y a pas de restaurant dans ce train. Vous pouvez acheter à boire et à manger dans le hall.
+s	_course:read	Il y a trois ans, Nadia était comptable à Paris. Elle passait deux heures par jour dans les transports et ne voyait presque jamais la lumière.
+s	_course:read	Il y a un conteneur au coin de la rue. Mais jamais après vingt-deux heures, sinon madame Vasseur se fâche !
+s	_course:read	Ils sont huit maintenant : un traducteur, une architecte, deux informaticiens… Et à midi, quand il fait beau, ils mangent sur la plage.
+s	_course:read	J'ai déjà acheté le fromage et les fruits. Hugo apporte du pain. Toi, tu peux prendre des boissons ? Pas de vin, Léa n'aime pas ça.
+s	_course:read	Je cherche encore deux parents pour nous accompagner. Si vous êtes libre, écrivez-moi avant vendredi.
+s	_course:read	Je comprends l'école, pourtant je trouve qu'interdire est une erreur. Les enfants doivent apprendre à se servir d'un téléphone. Où le feraient-ils, sinon là ? Il vaudrait mieux un cours où l'on en parle.
+s	_course:read	Je ne dis pas jamais. Si on déménageait à la campagne, il nous en faudrait sans doute une. Mais pour l'instant, rien ne me manque. À part chanter au volant, peut-être.
+s	_course:read	Je reviens demain, alors ?
+s	_course:read	Je t'appelle pour l'anniversaire de Samir. Il va avoir trente ans samedi, mais il ne sait pas qu'on prépare une fête.
+s	_course:read	Je vous embrasse, Lucía
+s	_course:read	L'aide est gratuite, on paie seulement les pièces neuves. Ceux qui veulent laissent un peu d'argent dans une boîte. Et pendant qu'on attend, il y a du gâteau. Pour certains, c'est même la meilleure raison de venir.
+s	_course:read	L'entrée coûte neuf euros, six euros pour les étudiants. C'est gratuit pour les moins de douze ans.
+s	_course:read	La chambre fait treize mètres carrés. Elle n'est pas meublée. Le loyer est de 480 euros par mois, avec l'eau et internet. L'électricité, on la partage à trois.
+s	_course:read	La neuf, vers dix-huit heures. C'est un petit sac bleu.
+s	_course:read	Laissez vos objets de valeur à la maison. Pour les casiers, prévoyez une pièce d'un euro : la machine vous la rend à la fin.
+s	_course:read	Le chef est déjà au courant, il est d'accord.
+s	_course:read	Le matin, il y aura du brouillard dans les vallées, avec quatre degrés seulement.
+s	_course:read	Le plus dur n'a pas été la théorie, mais l'argent : pendant sa formation, elle gagne moins qu'avant, et la famille n'est pas partie en vacances depuis deux ans. Son fils, qui est lui-même apprenti, l'aide parfois à réviser.
+s	_course:read	Le premier samedi du mois, il y a du monde à la maison de quartier : sur les tables, des lampes, des radios, des pantalons. Au « Café répar' », des bénévoles aident les visiteurs à réparer leurs objets cassés.
+s	_course:read	Le train de quinze heures douze pour Marseille partira aujourd'hui de la voie sept, et non de la voie quatre.
+s	_course:read	Les enfants de moins de dix ans doivent venir avec un adulte. Le grand bassin est réservé aux personnes qui savent nager.
+s	_course:read	Les spécialistes conseillent de dormir dans une chambre bien noire et d'éviter les repas lourds avant de se coucher. Ils recommandent aussi de travailler moins la nuit à mesure qu'on vieillit. Ce n'est pas une obligation, mais certaines entreprises proposent à leurs employés les plus âgés de passer à un horaire de jour.
+s	_course:read	Les trains circulent de nouveau lundi, à partir de cinq heures.
+s	_course:read	Les voitures de première classe sont en tête du train.
+s	_course:read	Là où il y avait des voitures, au dernier étage du parking, poussent maintenant des tomates, des haricots et des herbes. Il y a deux ans, des voisins ont demandé à la ville s'ils pouvaient utiliser ce toit, presque toujours vide. Après de longues discussions, ils ont eu l'autorisation, d'abord pour un seul été.
+s	_course:read	Ma femme est à Bordeaux toute la semaine, alors je dois rester à la maison.
+s	_course:read	Madame Morel, dans votre bibliothèque, on peut emprunter une perceuse, mais pas un roman. Expliquez-nous.
+s	_course:read	Malheureusement, le docteur est malade.
+s	_course:read	Merci de votre compréhension.
+s	_course:read	Merci de votre patience. La gardienne de nuit ne travaille pas cette semaine.
+s	_course:read	Merci du conseil. Au fait, samedi, on fait une petite fête. Vous voulez venir ?
+s	_course:read	Merci et au revoir.
+s	_course:read	Merci pour vos cours de français. Sans vous, je serais restée à Veracruz.
+s	_course:read	Mesdames, messieurs, votre attention, s'il vous plaît.
+s	_course:read	Monsieur Navarro,
+s	_course:read	Notre invitée aujourd'hui s'appelle Claire Rousseau. Claire, il y a un an, vous avez vendu votre voiture. Pourquoi ?
+s	_course:read	Nous sommes Inès (26 ans) et Tom (29 ans) et nous cherchons une troisième personne pour notre appartement, à partir du 1er avril. Il est au quatrième étage, sans ascenseur, mais il a un grand balcon plein sud.
+s	_course:read	Nous sommes ouverts du mercredi au lundi, de dix heures à dix-huit heures. Le musée est fermé le mardi.
+s	_course:read	Nous travaillons beaucoup la semaine et nous aimons le calme le soir. Le dimanche, on cuisine souvent ensemble. Vous fumez ? Sur le balcon seulement. Désolés, pas d'animaux : Tom est allergique.
+s	_course:read	On croit souvent que c'est de la paresse. Mais le paresseux ne fait rien ! Celui qui remet à plus tard, lui, travaille beaucoup, simplement pas au bon endroit.
+s	_course:read	On peut manger à la cafétéria et sur l'herbe, mais jamais au bord de l'eau.
+s	_course:read	On sait depuis longtemps que le travail de nuit fatigue le corps : on dort moins et moins bien pendant la journée. Pourtant, certains ne voudraient pas changer. « J'emmène mes enfants à l'école avant de me coucher et, quand ils rentrent, je suis réveillé, explique Yann, boulanger. Mon frère, avec son travail de bureau, ne voit les siens que le soir. »
+s	_course:read	On se retrouve chez moi à dix-neuf heures. Lui, il arrive à vingt heures, il croit qu'on dîne à deux.
+s	_course:read	Oui, c'est ça. Je m'appelle Inès. On a emménagé la semaine dernière, mon mari, notre chien et moi.
+s	_course:read	Pendant ses vacances en Bretagne, elle avait remarqué une petite maison à louer. Elle a demandé à son chef si elle pouvait travailler à distance. Il a d'abord refusé, puis il a accepté pour six mois.
+s	_course:read	Pour le cadeau, on lui offre une guitare. Chacun donne quinze euros.
+s	_course:read	Pour réserver une visite guidée, tapez un.
+s	_course:read	Prenez les cars : ils partent toutes les vingt minutes devant la gare, pas sur le quai. Le voyage dure environ une demi-heure de plus. Votre billet de train est valable dans le car.
+s	_course:read	Presque toujours. En trois ans, on n'en a perdu que deux. Le plus dur, ce n'est pas la casse : c'est de trouver de la place. Les gens nous donnent trop de choses !
+s	_course:read	Quand Rosa Mendes est arrivée en France, à dix-neuf ans, elle ne parlait pas un mot de français. Elle a fait des ménages, élevé deux enfants et appris la langue le soir, avec un vieux dictionnaire. « Chaque fois que j'étais fatiguée, je me disais : encore un mot », raconte-t-elle.
+s	_course:read	Quand les autres vont se coucher, leur journée commence. En France, des millions de personnes travaillent la nuit, au moins de temps en temps. Ce ne sont pas seulement des médecins ou des policiers, mais aussi des boulangers, des chauffeurs routiers et ceux qui nettoient les trains.
+s	_course:read	Quand on lui demande si elle gagne moins, Nadia sourit : « Un peu. Mais je dépense beaucoup moins. »
+s	_course:read	Quatre mois plus tard, on a sonné à sa porte. C'était un vieux monsieur qu'il ne connaissait pas, avec le vélo, propre comme un sou neuf. Il l'avait acheté quatre-vingts euros au marché aux puces et, en le nettoyant, il avait trouvé sous la selle un papier avec le nom et l'adresse de Lucas.
+s	_course:read	Que faire ? D'abord, commencer petit. Ne prévoyez pas de tout finir, prévoyez dix minutes. En général, on continue.
+s	_course:read	Quelle ligne avez-vous prise ?
+s	_course:read	Réponds-moi avant samedi. Bises, Zoé
+s	_course:read	S'il pleut, nous y allons jeudi. Dans ce cas, vous recevez un message le matin, avant sept heures.
+s	_course:read	S'il pleut, on va au cinéma. Il y a un nouveau film mexicain !
+s	_course:read	Salut Marco, c'est Bruno.
+s	_course:read	Salut Pablo !
+s	_course:read	Samedi, je suis chez ma sœur. Mais venez prendre un café chez moi dimanche !
+s	_course:read	Si vous n'avez pas encore passé le test, ne vous inquiétez pas. Il aura lieu dans nos locaux le 20 septembre à 18 heures et dure une quarantaine de minutes. Il est gratuit, mais il faut s'inscrire.
+s	_course:read	Tout le monde doit sortir de l'eau vingt minutes avant la fermeture.
+s	_course:read	Tout le monde n'est pas ravi : quelques commerçants craignent qu'on manque bientôt de places de parking. La ville doit donc décider à l'automne de la suite. Selma, elle, reste calme. Elle vient de commander des pommiers qui ne donneront des fruits que dans trois ans.
+s	_course:read	Tout n'est pas parfait. L'hiver est long, et ses collègues lui manquent. Elle a donc ouvert, avec d'autres, un bureau partagé dans l'ancienne école du village.
+s	_course:read	Tu peux apporter un dessert ? Pas de gâteau, ma mère en fait un. Une salade de fruits, par exemple.
+s	_course:read	Un jour, j'ai voulu acheter une échelle pour changer une ampoule. Mon voisin en avait une, et le voisin du dessous aussi. Je me suis dit que c'était absurde.
+s	_course:read	Un matin d'octobre, quand Lucas Ferrand est sorti de chez lui, son vélo avait disparu. Il est allé au commissariat, mais on ne lui a pas donné beaucoup d'espoir : sur dix vélos volés, on en retrouve à peine un.
+s	_course:read	Une veste, un livre et mes clés. Heureusement, mon portefeuille était dans ma poche.
+s	_course:read	Vers midi, le soleil arrivera partout et il fera jusqu'à quatorze degrés.
+s	_course:read	Vingt-cinq euros par an, et ensuite, chaque objet est gratuit pendant une semaine. Si on le rend en retard, on n'a pas d'amende, mais on doit nous aider une heure le samedi.
+s	_course:read	Voilà. Et maintenant, éteignez-moi. Vous savez très bien pourquoi.
+s	_course:read	Vous avez des sacs lourds ? Karim, le gardien, est là tous les jours, de neuf heures à midi. Il aide les personnes âgées.
+s	_course:read	Vous avez rendez-vous demain à dix heures.
+s	_course:read	Vous connaissez ça ? Vous devez remplir votre déclaration d'impôts et, tout à coup, il vous semble très important de laver les vitres.
+s	_course:read	Vous ne pouvez pas venir ? Signez au dos, et une autre personne peut le prendre pour vous.
+s	_course:read	Vous pouvez le retirer dès demain, à partir de 14 heures, au bureau de poste de la place du Marché. Apportez cet avis et une pièce d'identité. Nous gardons le colis quinze jours ; après, il repart chez l'expéditeur.
+s	_course:read	Vous pouvez nous les envoyer par mail ou les déposer à l'accueil, au plus tard le 30 septembre. Passé ce délai, votre place sera donnée à une autre personne : la liste d'attente est longue.
+s	_course:read	Vous préférez une deuxième livraison ? C'est gratuit : choisissez le jour sur notre site.
+s	_course:read	Voyons… J'ai bien un sac bleu, mais on l'a trouvé dans la ligne douze et il est vide. Le vôtre n'est pas encore arrivé.
+s	_course:read	je suis arrivée à Lyon il y a trois mois et je pense souvent à vous. Au début, c'était difficile : je ne connaissais personne et les gens parlaient trop vite pour moi. Au bureau, maintenant, je comprends presque tout. Mais au marché, je demande encore de répéter !
+s	_course:read	l'ascenseur est en panne. Le technicien arrive mercredi matin, à huit heures. Prenez l'escalier, s'il vous plaît.
+s	_course:read	les 14 et 15 mai, il n'y a pas de trains entre Vienne et Valence. Nous changeons les rails.
+s	_course:read	mardi 8 juin, nous allons au parc animalier avec la classe. Rendez-vous à 8 h 15 devant l'école ; nous rentrons vers 16 heures.
+s	_course:read	nous avons bien reçu votre demande d'inscription au cours de français du soir et nous vous en remercions. Pour que votre dossier soit complet, il nous manque encore deux documents : une copie de votre titre de séjour et le résultat de votre test de niveau.
+s	_course:read	nous sommes passés aujourd'hui à 10 h 40 pour vous donner un colis, mais il n'y avait personne. Il est trop grand pour votre boîte aux lettres.
+s	_course:read	« Il n'a même pas voulu que je lui rende l'argent », raconte Lucas. Il l'a donc invité à dîner et, depuis, il leur arrive de rouler ensemble le dimanche. Lucas n'a pas enlevé le papier. Il y a seulement ajouté son numéro de téléphone.
+s	_course:read	« La plupart des appareils ne sont pas vraiment morts », explique Marcel Pons, un électricien à la retraite qui est là depuis le début. « Souvent, c'est juste un fil. On en a pour cinq minutes. » Les appareils récents sont plus difficiles : beaucoup ne s'ouvrent même plus.
+s	_course:read	Ça vous intéresse ? Écrivez-nous quelques lignes pour vous présenter. Nous ne répondons pas aux appels.
+s	_course:read	Écoute, j'ai un problème : ma fille a de la fièvre et elle ne peut pas aller à l'école demain.
+w	_course:read	avis
+w	_course:read	baiser
+w	_course:read	banc
+w	_course:read	bancs
+w	_course:read	beau
+w	_course:read	bons
+w	_course:read	bouche
+w	_course:read	bouge
+w	_course:read	boule
+w	_course:read	bulle
+w	_course:read	cache
+w	_course:read	cage
+w	_course:read	case
+w	_course:read	casse
+w	_course:read	ces
+w	_course:read	ceux
+w	_course:read	choix
+w	_course:read	chou
+w	_course:read	chêne
+w	_course:read	coussin
+w	_course:read	cœur
+w	_course:read	des
+w	_course:read	dessert
+w	_course:read	dessus
+w	_course:read	deux ans
+w	_course:read	douze ans
+w	_course:read	douze heures
+w	_course:read	désert
+w	_course:read	eux
+w	_course:read	grain
+w	_course:read	habit
+w	_course:read	italien
+w	_course:read	italienne
+w	_course:read	joie
+w	_course:read	joue
+w	_course:read	les
+w	_course:read	manche
+w	_course:read	me
+w	_course:read	mes
+w	_course:read	paysan
+w	_course:read	paysanne
+w	_course:read	peur
+w	_course:read	pire
+w	_course:read	pleine
+w	_course:read	ponce
+w	_course:read	poule
+w	_course:read	première
+w	_course:read	roue
+w	_course:read	teint
+w	_course:read	veau
+w	_course:read	vie
+w	_course:read	voisine
+w	_course:read	vus
 s	_course:s0.art	Bonjour, je voudrais un café et un croissant, s'il vous plaît.
 s	_course:s0.art	C'est un bon restaurant.
 s	_course:s0.art	C'est un livre.
@@ -11603,6 +11807,397 @@ s	_course:s3.health	Vous êtes tombé?
 s	_course:s3.health	Ça fait deux jours que je suis malade.
 s	_course:s3.health	Ça fait une semaine.
 w	_course:s3.health	Aaah…
+s	_course:s3.home	Ah, zut. Et l'eau chaude ?
+s	_course:s3.home	Allô, le plombier? Qu'est-ce qui se passe?
+s	_course:s3.home	Allô, monsieur Petit ? C'est Ana Soto, la locataire du troisième.
+s	_course:s3.home	Alors, il vous plaît, ce studio?
+s	_course:s3.home	Au quatrième étage.
+s	_course:s3.home	Au quatrième.
+s	_course:s3.home	Avez-vous un garant?
+s	_course:s3.home	Bien sûr. Demain à dix-huit heures?
+s	_course:s3.home	Bien sûr. Je suis désolée pour le bruit.
+s	_course:s3.home	Bonjour ! Vous venez pour l'appartement ?
+s	_course:s3.home	Bonjour monsieur, le four ne marche plus depuis mercredi. Vous pouvez envoyer un technicien cette semaine? Merci d'avance.
+s	_course:s3.home	Bonjour, Ana. Tout va bien ?
+s	_course:s3.home	Bonjour, il y a une fuite chez moi!
+s	_course:s3.home	Bonjour, j'aimerais visiter un appartement.
+s	_course:s3.home	Bonjour, je m'appelle Laura Medina et je suis infirmière à Lyon. Votre appartement m'intéresse beaucoup. Est-ce que je peux le visiter samedi ou dimanche?
+s	_course:s3.home	Bonjour, je voudrais visiter un appartement.
+s	_course:s3.home	Bonjour, je vous appelle pour l'annonce.
+s	_course:s3.home	Bonsoir ! La musique est trop forte ?
+s	_course:s3.home	Bonsoir! On fait trop de bruit?
+s	_course:s3.home	Bonsoir, excusez-moi de vous déranger. Je suis votre voisin.
+s	_course:s3.home	Bonsoir, je suis la voisine du dessous.
+s	_course:s3.home	C'est cinq cent quatre-vingts euros par mois.
+s	_course:s3.home	C'est combien, le loyer?
+s	_course:s3.home	C'est interdit de jouer dans la cour.
+s	_course:s3.home	C'est interdit de laisser les vélos dans l'entrée.
+s	_course:s3.home	C'est plus cher que l'autre.
+s	_course:s3.home	C'est trop bruyant.
+s	_course:s3.home	C'est un meublé?
+s	_course:s3.home	C'est un mois de loyer.
+s	_course:s3.home	C'est vrai, on n'entend rien.
+s	_course:s3.home	C'est vrai. Et la chambre, elle donne sur la rue ?
+s	_course:s3.home	C'est ça. Je peux le visiter?
+s	_course:s3.home	Cet immeuble est plus moderne que l'autre.
+s	_course:s3.home	Chers voisins, samedi soir je fête mon anniversaire. Je suis désolé d'avance pour le bruit. Si c'est trop fort, venez me voir, au deuxième étage!
+s	_course:s3.home	Claire et calme.
+s	_course:s3.home	Comment est la chambre?
+s	_course:s3.home	D'accord, ça me va.
+s	_course:s3.home	D'accord. Je vous envoie le plombier cet après-midi.
+s	_course:s3.home	D'un mois de loyer.
+s	_course:s3.home	Dans la salle de bains, sous le lavabo.
+s	_course:s3.home	Dans quelle pièce?
+s	_course:s3.home	Demain matin, vers dix heures.
+s	_course:s3.home	Désolé pour le bruit.
+s	_course:s3.home	Désolée pour le bruit.
+s	_course:s3.home	Elle est claire et calme.
+s	_course:s3.home	Elle est d'un mois de loyer.
+s	_course:s3.home	Elle est lumineuse et calme.
+s	_course:s3.home	Elle est un peu petite, non?
+s	_course:s3.home	Est-ce que je peux visiter l'appartement samedi?
+s	_course:s3.home	Est-ce que je peux voir l'appartement samedi?
+s	_course:s3.home	Est-ce que l'appartement est toujours disponible?
+s	_course:s3.home	Est-ce que l'appartement est toujours libre?
+s	_course:s3.home	Est-ce que vous avez un garant?
+s	_course:s3.home	Est-ce que vous pouvez envoyer quelqu'un aujourd'hui?
+s	_course:s3.home	Et il est libre à partir de quand ?
+s	_course:s3.home	Excusez-moi de vous déranger si tard.
+s	_course:s3.home	Excusez-moi de vous déranger, je suis la voisine.
+s	_course:s3.home	Excusez-moi de vous déranger, je suis votre voisine.
+s	_course:s3.home	Excusez-moi de vous déranger, madame.
+s	_course:s3.home	Excusez-moi de vous déranger, mais il est très tard et je travaille demain. Vous pouvez faire moins de bruit, s'il vous plaît?
+s	_course:s3.home	Fermez l'eau, j'arrive tout de suite.
+s	_course:s3.home	Il est au quatrième étage.
+s	_course:s3.home	Il est au quatrième.
+s	_course:s3.home	Il est de combien, le loyer?
+s	_course:s3.home	Il est plus cher que l'autre.
+s	_course:s3.home	Il est tard, vous faites trop de bruit!
+s	_course:s3.home	Il est trop bruyant.
+s	_course:s3.home	Il est à quel étage, ton appartement?
+s	_course:s3.home	Il me faut votre dossier.
+s	_course:s3.home	Il y a un ascenseur?
+s	_course:s3.home	Il y a une fuite dans la cuisine.
+s	_course:s3.home	Il y a une fuite dans la salle de bains.
+s	_course:s3.home	J'ai une fuite dans la cuisine.
+s	_course:s3.home	J'aimerais louer un appartement meublé.
+s	_course:s3.home	J'aimerais visiter un appartement.
+s	_course:s3.home	J'habite dans un petit deux-pièces au cinquième étage, sans ascenseur! Il est clair et la vue est belle, mais la cuisine est trop petite.
+s	_course:s3.home	Je cherche un T2.
+s	_course:s3.home	Je cherche un deux-pièces.
+s	_course:s3.home	Je cherche un studio meublé dans le centre.
+s	_course:s3.home	Je cherche un studio meublé près de la fac.
+s	_course:s3.home	Je peux signer le bail demain?
+s	_course:s3.home	Je peux venir le visiter samedi matin.
+s	_course:s3.home	Je peux venir samedi matin.
+s	_course:s3.home	Je peux vous l'envoyer par mail?
+s	_course:s3.home	Je suis désolé pour le bruit.
+s	_course:s3.home	Je suis désolée pour le bruit.
+s	_course:s3.home	Je voudrais louer un appartement meublé.
+s	_course:s3.home	Je voudrais louer un studio.
+s	_course:s3.home	Je voudrais visiter un appartement.
+s	_course:s3.home	Jusqu'à minuit, pas plus.
+s	_course:s3.home	L'appartement est encore disponible?
+s	_course:s3.home	L'appartement est encore libre?
+s	_course:s3.home	L'appartement est toujours disponible?
+s	_course:s3.home	L'appartement est toujours libre?
+s	_course:s3.home	L'appartement me plaît. Qu'est-ce que je dois faire?
+s	_course:s3.home	L'ascenseur est en panne.
+s	_course:s3.home	L'ascenseur ne marche pas.
+s	_course:s3.home	L'eau, oui, mais pas l'électricité.
+s	_course:s3.home	L'interphone est en panne.
+s	_course:s3.home	La caution est de combien?
+s	_course:s3.home	La chambre donne sur la cour.
+s	_course:s3.home	La cuisine est trop petite pour une famille.
+s	_course:s3.home	La douche ne marche plus.
+s	_course:s3.home	La lumière du couloir ne marche plus.
+s	_course:s3.home	La machine ne marche plus depuis trois jours.
+s	_course:s3.home	La machine à laver ne marche plus.
+s	_course:s3.home	La maison est libre à partir du premier septembre.
+s	_course:s3.home	Le balcon donne sur la rue.
+s	_course:s3.home	Le chauffage ne marche plus.
+s	_course:s3.home	Le loyer est de combien ?
+s	_course:s3.home	Le loyer est de combien?
+s	_course:s3.home	Le loyer est de combien? Les charges sont comprises? Il y a une cave? Il est libre à partir de quand?
+s	_course:s3.home	Le loyer est de neuf cents euros.
+s	_course:s3.home	Le loyer est de sept cents euros.
+s	_course:s3.home	Le loyer est de six cents euros par mois.
+s	_course:s3.home	Le loyer est trop cher pour nous.
+s	_course:s3.home	Le loyer, c'est combien?
+s	_course:s3.home	Le salon est plus clair que la cuisine.
+s	_course:s3.home	Le salon est plus grand que la chambre.
+s	_course:s3.home	Le studio est libre à partir du quinze.
+s	_course:s3.home	Les charges sont comprises?
+s	_course:s3.home	Merci de me prévenir. Jusqu'à quelle heure?
+s	_course:s3.home	Merci. Il peut passer après cinq heures ?
+s	_course:s3.home	Mon appartement est moins grand que la maison de mes parents, mais il est mieux placé.
+s	_course:s3.home	Mon appartement est plus petit que le tien.
+s	_course:s3.home	Mon chauffage ne marche plus.
+s	_course:s3.home	Non, c'est interdit.
+s	_course:s3.home	Non, il est libre à partir du premier juillet.
+s	_course:s3.home	Non, le chauffage ne marche plus depuis hier soir.
+s	_course:s3.home	Non, mais c'est au premier étage.
+s	_course:s3.home	Non, sur la cour. C'est beaucoup plus calme.
+s	_course:s3.home	Non, à partir du premier juillet.
+s	_course:s3.home	Nous signons le bail lundi.
+s	_course:s3.home	Nous signons le bail quand?
+s	_course:s3.home	Nous voulons louer une maison à la campagne.
+s	_course:s3.home	On peut fumer dans l'entrée?
+s	_course:s3.home	On peut visiter la maison demain?
+s	_course:s3.home	On signe le bail quand?
+s	_course:s3.home	On signe quand le bail?
+s	_course:s3.home	On va signer le bail vendredi.
+s	_course:s3.home	On va signer le contrat vendredi.
+s	_course:s3.home	Oui, bien sûr, excusez-moi.
+s	_course:s3.home	Oui, bonjour. Il est toujours libre ?
+s	_course:s3.home	Oui, ce soir si possible.
+s	_course:s3.home	Oui, il est clair et calme.
+s	_course:s3.home	Oui, il y a un lit et une table.
+s	_course:s3.home	Oui, je lui dis.
+s	_course:s3.home	Oui, l'ascenseur est en panne.
+s	_course:s3.home	Oui, l'ascenseur ne marche pas.
+s	_course:s3.home	Oui, le studio de la rue Pasteur?
+s	_course:s3.home	Oui, ma cousine. Il me plaît beaucoup, je vous laisse mon dossier.
+s	_course:s3.home	Oui, mais elle est trop petite.
+s	_course:s3.home	Oui, mais elle est très calme.
+s	_course:s3.home	Oui, mes parents.
+s	_course:s3.home	Oui, voici mon dossier.
+s	_course:s3.home	Oui, voilà mon dossier.
+s	_course:s3.home	Oui, vous voulez le visiter?
+s	_course:s3.home	Oui. Elle est de combien?
+s	_course:s3.home	Oui. Entrez. Voici le salon, il est très clair.
+s	_course:s3.home	Parce qu'il est trop bruyant.
+s	_course:s3.home	Parce que c'est trop bruyant.
+s	_course:s3.home	Parce que le chauffage ne marche plus.
+s	_course:s3.home	Pardon, on arrête tout de suite.
+s	_course:s3.home	Pas de problème, amusez-vous bien.
+s	_course:s3.home	Pour la caution, c'est un mois de loyer.
+s	_course:s3.home	Pourquoi est-ce que tu as froid chez toi?
+s	_course:s3.home	Pourquoi est-ce que tu ne prends pas ce studio?
+s	_course:s3.home	Pourriez-vous baisser la musique?
+s	_course:s3.home	Pouvez-vous baisser la musique?
+s	_course:s3.home	Pouvez-vous envoyer quelqu'un aujourd'hui?
+s	_course:s3.home	Prépare un dossier avec ton passeport, ton contrat et tes trois dernières fiches de paie. Souvent, il faut aussi un garant et une caution d'un mois.
+s	_course:s3.home	Qu'est-ce qui se passe, madame?
+s	_course:s3.home	Quand est-ce qu'on signe le bail?
+s	_course:s3.home	Quand est-ce que le plombier peut venir?
+s	_course:s3.home	Quel est le loyer?
+s	_course:s3.home	Samedi matin.
+s	_course:s3.home	Samedi, je fais une petite fête.
+s	_course:s3.home	Sept cent cinquante euros, charges comprises.
+s	_course:s3.home	Sept cents euros, charges comprises.
+s	_course:s3.home	Six cents euros, charges comprises.
+s	_course:s3.home	Six cents euros, charges incluses.
+s	_course:s3.home	Très bien. Je vous appelle demain soir.
+s	_course:s3.home	Un T2.
+s	_course:s3.home	Un deux-pièces.
+s	_course:s3.home	Un mois de loyer.
+s	_course:s3.home	Un peu, et je me lève à cinq heures.
+s	_course:s3.home	Un peu, oui. Vous pouvez la baisser ? Mon fils dort.
+s	_course:s3.home	Voici mon dossier.
+s	_course:s3.home	Voilà la chambre.
+s	_course:s3.home	Voilà mon dossier.
+s	_course:s3.home	Voilà. Et quand est-ce que vous me la rendez?
+s	_course:s3.home	Vous avez apporté quelque chose, monsieur?
+s	_course:s3.home	Vous avez un garant?
+s	_course:s3.home	Vous me donnez la caution aujourd'hui?
+s	_course:s3.home	Vous pourriez baisser la musique?
+s	_course:s3.home	Vous pouvez baisser la musique, s'il vous plaît?
+s	_course:s3.home	Vous pouvez baisser la musique?
+s	_course:s3.home	Vous pouvez envoyer quelqu'un aujourd'hui?
+s	_course:s3.home	Vous pouvez envoyer quelqu'un ce matin?
+s	_course:s3.home	Vous pouvez venir le visiter quand?
+s	_course:s3.home	À partir du premier juin. Vous avez un garant ?
+s	_course:s3.home	Ça marche, mais il y a une fuite sous l'évier.
+s	_course:s3.office	Ah, merci ! Je reviens demain matin.
+s	_course:s3.office	Alors, dépêchez-vous, on est le vingt-huit!
+s	_course:s3.office	Apportez une carte d'identité.
+s	_course:s3.office	Apportez une pièce d'identité.
+s	_course:s3.office	Au fond, à gauche.
+s	_course:s3.office	Au guichet cinq, mais prenez d'abord un ticket.
+s	_course:s3.office	Avant le quinze juin.
+s	_course:s3.office	Avant le vingt.
+s	_course:s3.office	Avec madame Blanc.
+s	_course:s3.office	Bien sûr. Vous avez deux semaines, jusqu'au douze octobre.
+s	_course:s3.office	Bienvenue! Vous voulez vous inscrire à la bibliothèque?
+s	_course:s3.office	Bonjour, c'est pour quoi?
+s	_course:s3.office	Bonjour, j'ai perdu mon portefeuille hier soir dans le métro, ligne 4. Il est noir et il y a mon permis dedans.
+s	_course:s3.office	Bonjour, je n'ai pas encore reçu l'acte de naissance de Mexico. Est-ce que je peux déposer ma demande une semaine plus tard?
+s	_course:s3.office	Bonjour, je suis Rafael Luna. J'ai rendez-vous à onze heures pour renouveler ma carte de séjour.
+s	_course:s3.office	Bonjour, je viens d'emménager dans le quartier.
+s	_course:s3.office	Bonjour, je viens pour un passeport.
+s	_course:s3.office	Bonjour, je viens pour un permis de conduire.
+s	_course:s3.office	Bonjour, monsieur. Vous avez rendez-vous ?
+s	_course:s3.office	C'est au deuxième, couloir B, porte 214.
+s	_course:s3.office	C'est clair, monsieur?
+s	_course:s3.office	C'est pour quoi, madame?
+s	_course:s3.office	C'est pour une carte de bibliothèque.
+s	_course:s3.office	C'est un papier de votre banque, avec le numéro de votre compte.
+s	_course:s3.office	C'est à rendre quand?
+s	_course:s3.office	Ce mot veut dire quoi?
+s	_course:s3.office	D'accord. Et un RIB, ça veut dire quoi ?
+s	_course:s3.office	Deuxième étage, porte 214.
+s	_course:s3.office	Désolé, je n'ai pas compris.
+s	_course:s3.office	Désolée, je n'ai pas compris.
+s	_course:s3.office	Elle est de mars. Tenez.
+s	_course:s3.office	En bas de la page.
+s	_course:s3.office	En bas, à droite.
+s	_course:s3.office	Est-ce qu'il manque quelque chose?
+s	_course:s3.office	Est-ce que vous pourriez me dire combien de temps ça prend?
+s	_course:s3.office	Est-ce que vous pourriez me dire où est le guichet deux?
+s	_course:s3.office	Est-ce que vous pourriez me dire où je dois signer?
+s	_course:s3.office	Est-ce que vous savez si c'est ouvert demain?
+s	_course:s3.office	Et je signe où?
+s	_course:s3.office	Excusez-moi, je n'ai pas compris.
+s	_course:s3.office	Excusez-moi, je n'ai pas tout compris. Vous pouvez parler un peu plus lentement et m'écrire la date?
+s	_course:s3.office	Excusez-moi, vous pourriez me dire où je dois aller pour une carte d'étudiant ?
+s	_course:s3.office	Il faut remplir ce formulaire.
+s	_course:s3.office	Il faut une photo et une pièce d'identité.
+s	_course:s3.office	Il manquait une photo.
+s	_course:s3.office	Il manque deux documents.
+s	_course:s3.office	Il manque la date de naissance.
+s	_course:s3.office	Il manque la signature.
+s	_course:s3.office	Il manque quelque chose à mon dossier?
+s	_course:s3.office	Il manque quelque chose?
+s	_course:s3.office	Il manque trois photos.
+s	_course:s3.office	Il manque votre contrat de travail.
+s	_course:s3.office	Il manque votre signature, ici.
+s	_course:s3.office	Il vous faut un acte de naissance.
+s	_course:s3.office	Il vous faut une copie de mon passeport?
+s	_course:s3.office	Il vous faut une photocopie de mon passeport?
+s	_course:s3.office	J'ai besoin d'un justificatif de domicile.
+s	_course:s3.office	J'ai jusqu'au dix mai.
+s	_course:s3.office	J'ai mon passeport.
+s	_course:s3.office	J'ai pris rendez-vous sur internet pour jeudi.
+s	_course:s3.office	J'ai rendez-vous avec madame Blanc.
+s	_course:s3.office	J'ai rendez-vous à dix heures.
+s	_course:s3.office	J'apporte mon passeport, trois photos et un justificatif de domicile. J'ai aussi fait des photocopies de tout.
+s	_course:s3.office	Je dois remplir ce formulaire en noir?
+s	_course:s3.office	Je dois remplir toutes les pages?
+s	_course:s3.office	Je dois répondre avant le trente avril.
+s	_course:s3.office	Je l'ai oublié à la maison!
+s	_course:s3.office	Je la dépose avant le quinze juin.
+s	_course:s3.office	Je viens d'emménager.
+s	_course:s3.office	Je viens de déménager.
+s	_course:s3.office	Je viens pour ma carte de résident.
+s	_course:s3.office	Je viens pour renouveler mon passeport.
+s	_course:s3.office	Je viens pour une carte de bibliothèque.
+s	_course:s3.office	Je viens pour une carte de transport.
+s	_course:s3.office	Je voudrais envoyer ce colis au Mexique.
+s	_course:s3.office	Je voudrais renouveler mon passeport.
+s	_course:s3.office	Jusqu'au dix mai.
+s	_course:s3.office	Jusqu'au trente, je crois.
+s	_course:s3.office	L'original ou une copie?
+s	_course:s3.office	La demande est à déposer avant le premier mars.
+s	_course:s3.office	La demande, vous la déposez quand?
+s	_course:s3.office	Les deux, s'il vous plaît.
+s	_course:s3.office	Ma carte d'identité est vieille, je voudrais la renouveler.
+s	_course:s3.office	Ma carte est périmée depuis avril.
+s	_course:s3.office	Merci, cette fois, j'ai compris.
+s	_course:s3.office	Merci. Il me faut aussi un justificatif de domicile.
+s	_course:s3.office	Merci. Vous savez si c'est ouvert à midi ?
+s	_course:s3.office	Mon passeport.
+s	_course:s3.office	Mon permis de conduire est périmé.
+s	_course:s3.office	Mon permis est périmé.
+s	_course:s3.office	Mon visa est expiré.
+s	_course:s3.office	Mon visa est périmé.
+s	_course:s3.office	Non, c'est gratuit pour les habitants.
+s	_course:s3.office	Non, c'est obligatoire?
+s	_course:s3.office	Non, elle est périmée.
+s	_course:s3.office	Non, il est périmé depuis janvier.
+s	_course:s3.office	Non, périmé depuis janvier.
+s	_course:s3.office	Non, seulement la première.
+s	_course:s3.office	Non, votre dossier est complet. Vous recevrez un message.
+s	_course:s3.office	Non, vous pouvez parler plus lentement, s'il vous plaît?
+s	_course:s3.office	Non, vous pouvez parler plus lentement?
+s	_course:s3.office	Non, ça ferme entre midi et deux.
+s	_course:s3.office	Normalement, oui, en une semaine.
+s	_course:s3.office	Nous venons pour le passeport de notre fils.
+s	_course:s3.office	Oh là là, j'y vais tout de suite.
+s	_course:s3.office	Oui, et je l'ai signé.
+s	_course:s3.office	Oui, j'ai rendez-vous à trois heures.
+s	_course:s3.office	Oui, j'ai une facture d'électricité.
+s	_course:s3.office	Oui, je l'ai rempli et je l'ai signé.
+s	_course:s3.office	Oui, je l'ai rempli et signé.
+s	_course:s3.office	Oui, le voilà. Et voici deux photos.
+s	_course:s3.office	Oui, mais il est périmé.
+s	_course:s3.office	Oui, si elle a moins de trois mois.
+s	_course:s3.office	Oui, une facture d'électricité.
+s	_course:s3.office	Oui, une photocopie.
+s	_course:s3.office	Oui, voici mon passeport.
+s	_course:s3.office	Oui, vous désirez?
+s	_course:s3.office	Oui, vous pourriez me dire où est le guichet deux?
+s	_course:s3.office	Oui, vous pouvez le faire en ligne.
+s	_course:s3.office	Oui, à neuf heures et demie. Je viens pour renouveler mon titre de séjour.
+s	_course:s3.office	Oui, à onze heures.
+s	_course:s3.office	Oui, à quinze heures.
+s	_course:s3.office	Oui, à trois heures.
+s	_course:s3.office	Oui. C'est payant?
+s	_course:s3.office	Où est-ce que je signe?
+s	_course:s3.office	Parce qu'il manquait une photo.
+s	_course:s3.office	Pardon, je n'ai pas compris. Vous pouvez répéter plus lentement ?
+s	_course:s3.office	Pardon, je n'ai pas entendu, vous pouvez répéter?
+s	_course:s3.office	Pardon, vous pouvez répéter?
+s	_course:s3.office	Pardon, ça veut dire quoi?
+s	_course:s3.office	Parfait. Remplissez ce formulaire et signez en bas, s'il vous plaît.
+s	_course:s3.office	Pour une carte de bibliothèque.
+s	_course:s3.office	Pourquoi est-ce que vous revenez?
+s	_course:s3.office	Pourriez-vous me dire combien de temps ça prend?
+s	_course:s3.office	Pourriez-vous me dire où est le guichet deux?
+s	_course:s3.office	Pourriez-vous me dire où je dois signer?
+s	_course:s3.office	Qu'est-ce qu'il faut apporter?
+s	_course:s3.office	Qu'est-ce que vous avez comme pièce d'identité?
+s	_course:s3.office	Qu'est-ce que ça veut dire?
+s	_course:s3.office	Quels documents est-ce qu'il faut apporter?
+s	_course:s3.office	Quels documents faut-il apporter?
+s	_course:s3.office	Quels documents il faut apporter?
+s	_course:s3.office	Remplissez d'abord cette étiquette.
+s	_course:s3.office	Remplissez la première page.
+s	_course:s3.office	Répondez sous dix jours, s'il vous plaît.
+s	_course:s3.office	Savez-vous si c'est ouvert demain?
+s	_course:s3.office	Très bien, je le fais ce soir.
+s	_course:s3.office	Très bien. Vous avez votre passeport ?
+s	_course:s3.office	Tu dois demander ta carte de séjour dans les deux mois. Prends rendez-vous en ligne et remplis bien le formulaire!
+s	_course:s3.office	Un récépissé, ça veut dire quoi?
+s	_course:s3.office	Une facture d'électricité, ça va ?
+s	_course:s3.office	Une facture de téléphone, c'est un justificatif de domicile?
+s	_course:s3.office	Voilà mon passeport.
+s	_course:s3.office	Voilà. Il manque quelque chose ?
+s	_course:s3.office	Votre carte est encore valable?
+s	_course:s3.office	Votre dossier est à rendre sous quinze jours, avec un RIB.
+s	_course:s3.office	Votre passeport et une photo récente.
+s	_course:s3.office	Votre permis est encore valable?
+s	_course:s3.office	Vous aurez une réponse dans trois semaines.
+s	_course:s3.office	Vous aurez une réponse sous trois semaines.
+s	_course:s3.office	Vous avez besoin d'une copie de mon passeport?
+s	_course:s3.office	Vous avez besoin d'une photocopie de mon passeport?
+s	_course:s3.office	Vous avez jusqu'à quand pour payer?
+s	_course:s3.office	Vous avez pris rendez-vous?
+s	_course:s3.office	Vous avez rempli le formulaire?
+s	_course:s3.office	Vous avez rendez-vous avec qui?
+s	_course:s3.office	Vous avez rendez-vous?
+s	_course:s3.office	Vous avez un justificatif de domicile?
+s	_course:s3.office	Vous avez une pièce d'identité?
+s	_course:s3.office	Vous devez remplir les deux pages.
+s	_course:s3.office	Vous pourriez m'indiquer la sortie?
+s	_course:s3.office	Vous pourriez me dire combien de temps ça dure?
+s	_course:s3.office	Vous pourriez me dire combien de temps ça prend?
+s	_course:s3.office	Vous pourriez me dire combien ça coûte ?
+s	_course:s3.office	Vous pourriez me dire combien ça coûte? Vous savez si je peux payer par chèque? Et je dois revenir quand?
+s	_course:s3.office	Vous pourriez me dire comment ça marche?
+s	_course:s3.office	Vous pourriez me dire où est le guichet deux?
+s	_course:s3.office	Vous pourriez me dire où je dois payer?
+s	_course:s3.office	Vous pourriez me dire où je dois signer?
+s	_course:s3.office	Vous pourriez me dire où sont les photocopieuses?
+s	_course:s3.office	Vous pouvez l'envoyer par mail.
+s	_course:s3.office	Vous pouvez parler plus doucement?
+s	_course:s3.office	Vous pouvez répéter, s'il vous plaît? Je n'ai pas entendu.
+s	_course:s3.office	Vous savez si c'est gratuit?
+s	_course:s3.office	Vous savez si c'est ouvert demain?
+s	_course:s3.office	Vous savez si je peux payer par carte?
+s	_course:s3.office	Vous savez si le bureau est ouvert demain?
+s	_course:s3.office	Vous savez si ça arrive avant Noël?
+s	_course:s3.office	Ça veut dire quoi?
 s	_course:s3.opinion	Ah bon ? Pourtant, l'air est mauvais et il y a du bruit partout.
 s	_course:s3.opinion	Ah bon? Pourquoi?
 s	_course:s3.opinion	Alors, la ville ou la campagne?
@@ -12655,6 +13250,202 @@ s	_course:s3.way	À quelle station est-ce que je descends?
 s	_course:s3.way	À seize heures vingt.
 s	_course:s3.way	À sept heures du soir.
 s	_course:s3.way	À sept heures.
+s	_course:s3.work	Alors, parlez-moi un peu de vous.
+s	_course:s3.work	Aujourd'hui, je n'aurai pas le temps. Demain matin, ça te va ?
+s	_course:s3.work	Bonjour ! Pardon, je suis en retard, il y avait une grève de métro.
+s	_course:s3.work	Bonjour madame, je voudrais prendre un jour de congé le 20 juin parce que ma sœur se marie. Merci d'avance pour votre réponse.
+s	_course:s3.work	Bonjour à tous, mon train est bloqué. J'aurai environ une demi-heure de retard. Commencez sans moi!
+s	_course:s3.work	Bonjour, je ne peux pas venir aujourd'hui.
+s	_course:s3.work	Bonjour, madame Vega. Vous avez le poste!
+s	_course:s3.work	Bonjour, madame. Merci de me recevoir.
+s	_course:s3.work	Bonjour, monsieur Ortiz. Asseyez-vous, je vous en prie.
+s	_course:s3.work	C'est pour quand?
+s	_course:s3.work	C'est un CDD à temps partiel.
+s	_course:s3.work	C'est un CDI à plein temps. Vous commencez à cinq heures du matin, ça vous va ?
+s	_course:s3.work	C'est un CDI?
+s	_course:s3.work	C'est un emploi à plein temps.
+s	_course:s3.work	C'est un emploi à plein temps?
+s	_course:s3.work	C'est un emploi à temps complet.
+s	_course:s3.work	C'est un emploi à temps plein.
+s	_course:s3.work	C'est un poste à temps partiel, le matin.
+s	_course:s3.work	C'est un travail à plein temps?
+s	_course:s3.work	C'est vrai? Je suis très contente!
+s	_course:s3.work	C'est à temps partiel?
+s	_course:s3.work	Ce n'est pas grave, la réunion commence dans cinq minutes.
+s	_course:s3.work	Ce poste m'intéresse beaucoup.
+s	_course:s3.work	Ce soir, je n'aurai pas le temps.
+s	_course:s3.work	Ce travail m'intéresse.
+s	_course:s3.work	Cinq ans.
+s	_course:s3.work	Combien de temps est-ce que vous êtes restée dans cette entreprise?
+s	_course:s3.work	D'accord, je te remplace.
+s	_course:s3.work	Dans le bus, j'aurai dix minutes de retard.
+s	_course:s3.work	Dans une pharmacie.
+s	_course:s3.work	De neuf heures à dix-sept heures.
+s	_course:s3.work	De quoi est-ce que vous vous occupez?
+s	_course:s3.work	Demain matin, alors?
+s	_course:s3.work	Demain, j'ai un entretien pour un poste de serveur.
+s	_course:s3.work	Demain, j'ai un entretien.
+s	_course:s3.work	Des commandes.
+s	_course:s3.work	Deux mille euros brut. Vous pourriez commencer quand ?
+s	_course:s3.work	Désolé, je n'aurai pas le temps.
+s	_course:s3.work	Désolé, je suis en retard à cause du bus.
+s	_course:s3.work	Désolée, je n'aurai pas le temps.
+s	_course:s3.work	Désolée, je suis en retard à cause du bus.
+s	_course:s3.work	Désolée, je suis en retard.
+s	_course:s3.work	Elle a pris un jour de congé.
+s	_course:s3.work	Elle a travaillé dix ans comme secrétaire.
+s	_course:s3.work	Elle veut prendre deux jours de congé.
+s	_course:s3.work	En ce moment, je travaille dans une pharmacie.
+s	_course:s3.work	Envoyez-moi le contrat d'ici jeudi.
+s	_course:s3.work	Est-ce que c'est un travail à plein temps?
+s	_course:s3.work	Et pourquoi est-ce que ce poste vous intéresse ?
+s	_course:s3.work	Et qu'est-ce que vous cherchez chez nous?
+s	_course:s3.work	Et vous avez une formation?
+s	_course:s3.work	Hier, j'ai postulé pour un poste à la mairie.
+s	_course:s3.work	Hier, j'ai postulé à un poste à la mairie.
+s	_course:s3.work	Il a posé sa journée.
+s	_course:s3.work	Il cherche du boulot dans la région.
+s	_course:s3.work	Il cherche du travail dans la région.
+s	_course:s3.work	Il me faut ces chiffres pour ce soir.
+s	_course:s3.work	Il me faut ta réponse avant jeudi.
+s	_course:s3.work	Il me faut votre réponse avant jeudi.
+s	_course:s3.work	Il me faut votre réponse d'ici jeudi.
+s	_course:s3.work	Il me faut votre réponse pour jeudi.
+s	_course:s3.work	Il me le faut pour mardi.
+s	_course:s3.work	J'ai de l'expérience avec les ordinateurs.
+s	_course:s3.work	J'ai de l'expérience avec les personnes âgées.
+s	_course:s3.work	J'ai de la fièvre, je suis en arrêt maladie.
+s	_course:s3.work	J'ai fait une formation de mécanicien.
+s	_course:s3.work	J'ai pris un jour de congé pour le mariage.
+s	_course:s3.work	J'ai pris un jour de congés pour le mariage.
+s	_course:s3.work	J'ai travaillé deux étés dans un hôtel à la plage. Je m'occupais de la réception et je parlais beaucoup anglais.
+s	_course:s3.work	J'ai travaillé pendant trois ans comme serveuse.
+s	_course:s3.work	J'ai travaillé pendant trois ans dans une banque.
+s	_course:s3.work	J'ai travaillé trois ans comme serveuse.
+s	_course:s3.work	J'ai travaillé trois ans dans une banque.
+s	_course:s3.work	J'ai travaillé un an comme réceptionniste.
+s	_course:s3.work	J'ai travaillé un an comme vendeur.
+s	_course:s3.work	J'ai un entretien demain.
+s	_course:s3.work	J'ai été serveuse pendant trois ans.
+s	_course:s3.work	J'aimerais apprendre quelque chose de nouveau.
+s	_course:s3.work	J'aimerais bien apprendre quelque chose de nouveau.
+s	_course:s3.work	J'aurai un quart d'heure de retard.
+s	_course:s3.work	J'en ai besoin d'ici mardi.
+s	_course:s3.work	J'en ai besoin pour mardi.
+s	_course:s3.work	J'y suis restée cinq ans.
+s	_course:s3.work	Je cherche un emploi à plein temps.
+s	_course:s3.work	Je m'intéresse à ce travail.
+s	_course:s3.work	Je m'occupe des clients étrangers.
+s	_course:s3.work	Je m'occupe des clients.
+s	_course:s3.work	Je m'occupe des commandes.
+s	_course:s3.work	Je m'occupe des enfants l'après-midi.
+s	_course:s3.work	Je n'aurai pas le temps.
+s	_course:s3.work	Je peux commencer lundi prochain.
+s	_course:s3.work	Je pourrais commencer lundi prochain.
+s	_course:s3.work	Je serais un bon guide parce que je connais bien l'histoire et que j'aime parler avec les gens.
+s	_course:s3.work	Je suis comptable dans une petite boîte.
+s	_course:s3.work	Je suis comptable dans une petite entreprise.
+s	_course:s3.work	Je suis comptable.
+s	_course:s3.work	Je suis cuisinier depuis dix ans.
+s	_course:s3.work	Je suis désolé, mais je n'aurai pas le temps aujourd'hui parce que je prépare la réunion. Est-ce que demain matin, ça vous irait?
+s	_course:s3.work	Je suis infirmière dans une clinique.
+s	_course:s3.work	Je suis mexicain, je vis à Nantes depuis trois ans et je travaille dans un restaurant.
+s	_course:s3.work	Je suis organisée.
+s	_course:s3.work	Je suis restée cinq ans.
+s	_course:s3.work	Je suis serveuse.
+s	_course:s3.work	Je suis très organisée.
+s	_course:s3.work	Je suis très ponctuel: j'arrive toujours à l'heure.
+s	_course:s3.work	Je travaille aussi le samedi?
+s	_course:s3.work	Je travaille dans une pharmacie.
+s	_course:s3.work	Je vais avoir un quart d'heure de retard.
+s	_course:s3.work	Je voudrais apprendre quelque chose de nouveau.
+s	_course:s3.work	Je voudrais poser un jour.
+s	_course:s3.work	Je voudrais prendre un jour de congé.
+s	_course:s3.work	Jeudi? Je crois que oui. Pourquoi?
+s	_course:s3.work	Justement, vendredi, je voudrais poser ma journée.
+s	_course:s3.work	La réunion a commencé! Tu es où?
+s	_course:s3.work	Le dossier, c'est pour quand?
+s	_course:s3.work	Le premier mars. Je dois d'abord prévenir mon patron.
+s	_course:s3.work	Le salaire est de combien?
+s	_course:s3.work	Le salaire est de mille neuf cents euros.
+s	_course:s3.work	Lundi prochain.
+s	_course:s3.work	Mon frère est professeur dans un lycée.
+s	_course:s3.work	Non, c'est un CDD de six mois.
+s	_course:s3.work	Non, désolé, je suis débordé.
+s	_course:s3.work	Non, j'ai posé ma journée.
+s	_course:s3.work	Non, j'ai posé un jour.
+s	_course:s3.work	Non, j'ai pris un jour de congé.
+s	_course:s3.work	Non, je cherche un travail à plein temps.
+s	_course:s3.work	Non, je n'aurai pas le temps.
+s	_course:s3.work	Non, à plein temps.
+s	_course:s3.work	Non, à temps plein.
+s	_course:s3.work	Nous aurons une heure de retard.
+s	_course:s3.work	Oui, bien sûr. C'est pour quand ?
+s	_course:s3.work	Oui, elle est d'accord.
+s	_course:s3.work	Oui, il veut les chiffres d'ici vendredi.
+s	_course:s3.work	Oui, j'ai fait une formation d'infirmière.
+s	_course:s3.work	Oui, j'ai travaillé deux ans comme pâtissier à Mexico.
+s	_course:s3.work	Oui, j'ai travaillé un an comme réceptionniste.
+s	_course:s3.work	Oui, j'ai une formation d'infirmière.
+s	_course:s3.work	Oui, j'ai été animatrice pendant deux étés.
+s	_course:s3.work	Oui, je l'ai finie l'année dernière.
+s	_course:s3.work	Oui, je suis du matin ! Et le salaire est de combien ?
+s	_course:s3.work	Oui, je voudrais poser un jour.
+s	_course:s3.work	Oui, je voudrais prendre un jour de congé.
+s	_course:s3.work	Oui, je voudrais un jour de congé.
+s	_course:s3.work	Oui, le salaire est de combien?
+s	_course:s3.work	Oui, mais les nuits sont longues.
+s	_course:s3.work	Oui, quel est le salaire?
+s	_course:s3.work	Oui, trois ans, à Puebla.
+s	_course:s3.work	Oui, une formation d'infirmière.
+s	_course:s3.work	Oui, vingt-cinq heures par semaine.
+s	_course:s3.work	Oui, à neuf heures, sans faute.
+s	_course:s3.work	Où est Paul?
+s	_course:s3.work	Parce que j'aime beaucoup les livres.
+s	_course:s3.work	Parce que j'aime le contact avec les clients.
+s	_course:s3.work	Parce que j'aime les livres.
+s	_course:s3.work	Parce que j'aime votre maison et que je voudrais apprendre la pâtisserie française.
+s	_course:s3.work	Parce que je n'apprends plus rien.
+s	_course:s3.work	Pardon, je suis en retard à cause du bus.
+s	_course:s3.work	Pardon, je suis en retard, le bus n'est pas passé.
+s	_course:s3.work	Pardon, je suis en retard.
+s	_course:s3.work	Parfait. Et le client de Lille, tu l'as rappelé ?
+s	_course:s3.work	Pas de souci, je m'en occupe. Tu as prévenu la chef ?
+s	_course:s3.work	Pour demain midi. Désolée, je suis débordée.
+s	_course:s3.work	Pour mercredi.
+s	_course:s3.work	Pour quand?
+s	_course:s3.work	Pourquoi est-ce que ce travail vous intéresse?
+s	_course:s3.work	Pourquoi est-ce que vous voulez travailler ici?
+s	_course:s3.work	Pourquoi voulez-vous quitter votre travail?
+s	_course:s3.work	Qu'est-ce que vous avez?
+s	_course:s3.work	Quel est le salaire?
+s	_course:s3.work	Quelle est votre principale qualité?
+s	_course:s3.work	Quels sont les horaires?
+s	_course:s3.work	Quels sont les horaires? Est-ce que c'est un CDI? Je travaillerais avec combien de personnes?
+s	_course:s3.work	Reposez-vous bien, à lundi.
+s	_course:s3.work	Salut Inès! Tu pourrais relire mon rapport avant demain soir? Il fait seulement deux pages. Merci beaucoup!
+s	_course:s3.work	Salut, Diego. Tu pourrais m'aider avec cette présentation ?
+s	_course:s3.work	Tu fais quoi, comme travail?
+s	_course:s3.work	Tu peux me rendre un service ce matin?
+s	_course:s3.work	Tu pourrais finir avant midi?
+s	_course:s3.work	Tu pourrais finir ça ce soir?
+s	_course:s3.work	Tu pourrais me remplacer jeudi?
+s	_course:s3.work	Tu pourrais relire mon mail ?
+s	_course:s3.work	Tu viens au bureau vendredi?
+s	_course:s3.work	Un poste avec plus de responsabilités.
+s	_course:s3.work	Un samedi sur deux.
+s	_course:s3.work	Votre entreprise m'intéresse beaucoup.
+s	_course:s3.work	Vous avez de l'expérience en pâtisserie ?
+s	_course:s3.work	Vous avez déjà travaillé avec des enfants?
+s	_course:s3.work	Vous avez déjà travaillé dans un bureau?
+s	_course:s3.work	Vous avez une formation?
+s	_course:s3.work	Vous cherchez un travail à temps partiel?
+s	_course:s3.work	Vous pourriez commencer lundi?
+s	_course:s3.work	Vous pourriez commencer quand?
+s	_course:s3.work	Vous pourriez m'envoyer la liste?
+s	_course:s3.work	Vous pourriez me prêter votre stylo?
+s	_course:s3.work	Vous travaillez où, en ce moment?
+s	_course:s3.work	Ça te plaît?
 s	_course:s4.fa	Appelle-moi quand tu auras fini.
 s	_course:s4.fa	C'est promis: elle sera rentrée avant minuit.
 s	_course:s4.fa	D'ici ce soir, j'aurai écrit la lettre.
@@ -13208,7 +13999,6 @@ s	_course:s4.pvx	Elle s'est vu refuser le visa.
 s	_course:s4.pvx	Elle s'est vu refuser son visa.
 s	_course:s4.pvx	Fermez les yeux et laissez-vous guider.
 s	_course:s4.pvx	Il faut prendre ces médicaments le matin.
-s	_course:s4.pvx	Il faut remplir ce formulaire.
 s	_course:s4.pvx	Il s'est laissé convaincre.
 s	_course:s4.pvx	Il s'est laissé influencer par ses amis.
 s	_course:s4.pvx	Il s'est laissé voler par un inconnu.
@@ -13685,7 +14475,7 @@ s	_sheet:cxf.coi1	Je donne le livre à Ana.
 s	_sheet:cxf.coi1	Je lui écris.
 s	_sheet:cxf.coi1	Marie? Je lui parle souvent.
 s	_sheet:cxf.coi1	Mes amis? Je leur écris.
-s	_sheet:cxf.coi1	leur
+w	_sheet:cxf.coi1	leur
 s	_sheet:cxf.coi2	Il ne m'a pas répondu.
 s	_sheet:cxf.coi2	Il nous parle.
 s	_sheet:cxf.coi2	Vous me comprenez? Oui, je vous comprends.
@@ -13761,6 +14551,14 @@ s	_sheet:cxf.hlth2	Il faut une ordonnance?
 s	_sheet:cxf.hlth2	Un comprimé trois fois par jour.
 s	_sheet:cxf.hlth2	Vous avez quelque chose contre le mal de tête?
 s	_sheet:cxf.hlth2	un comprimé avant les repas.
+s	_sheet:cxf.home1	Il est libre à partir du premier juillet.
+s	_sheet:cxf.home1	il est à quel étage?
+s	_sheet:cxf.home1	louer un appartement
+s	_sheet:cxf.home2	Elle ne marche plus.
+s	_sheet:cxf.home2	Excusez-moi de vous déranger.
+s	_sheet:cxf.home2	Il est en panne.
+s	_sheet:cxf.home2	Il y a une fuite d'eau dans la cuisine!
+s	_sheet:cxf.home2	vous pouvez baisser la musique?
 s	_sheet:cxf.idf1	Il y a d'autres questions?
 s	_sheet:cxf.idf1	Il y a quelqu'un à la porte.
 s	_sheet:cxf.idf1	J'ai perdu mes lunettes quelque part.
@@ -13831,6 +14629,16 @@ s	_sheet:cxf.ngt1	On ne voit personne.
 s	_sheet:cxf.nom1	Le concert est annulé en raison de la pluie.
 s	_sheet:cxf.nom1	la fermeture des écoles
 s	_sheet:cxf.nom1	le changement du quartier
+s	_sheet:cxf.off1	Il faut un justificatif de domicile.
+s	_sheet:cxf.off1	Il manque deux photos.
+s	_sheet:cxf.off1	Je dépose ma demande.
+s	_sheet:cxf.off1	Je viens pour mon passeport.
+s	_sheet:cxf.off1	remplissez ce formulaire s'il vous plaît.
+s	_sheet:cxf.off2	Guichet, ça veut dire quoi?
+s	_sheet:cxf.off2	Mon passeport n'est plus valable. Il est périmé.
+s	_sheet:cxf.off2	Répondez sous quinze jours.
+s	_sheet:cxf.off2	Vous savez si la mairie est ouverte?
+s	_sheet:cxf.off2	vous pouvez parler plus lentement?
 s	_sheet:cxf.onn1	Au Mexique, on mange beaucoup de maïs.
 s	_sheet:cxf.onn1	Ce vin se boit frais.
 s	_sheet:cxf.onn1	Elle s'est fait voler sa voiture.
@@ -14073,6 +14881,15 @@ s	_sheet:cxf.way2	Un billet pour Bordeaux, s'il vous plaît.
 s	_sheet:cxf.way2	Un billet pour Paris, s'il vous plaît.
 s	_sheet:cxf.way2	Vous prenez la ligne 4 et vous changez à Châtelet.
 s	_sheet:cxf.way2	à quelle heure part le train?
+s	_sheet:cxf.work1	Ce travail m'intéresse beaucoup.
+s	_sheet:cxf.work1	J'ai un entretien.
+s	_sheet:cxf.work1	Je suis électricien.
+s	_sheet:cxf.work1	j'ai de l'expérience dans la vente.
+s	_sheet:cxf.work2	Je suis débordé.
+s	_sheet:cxf.work2	Je voudrais poser mon lundi.
+s	_sheet:cxf.work2	Le rapport, c'est pour quand?
+s	_sheet:cxf.work2	Vous pourriez m'expliquer?
+s	_sheet:cxf.work2	j'aurai dix minutes de retard.
 s	_sheet:cxf.wqs1	Combien d'enfants avez-vous?
 s	_sheet:cxf.wqs1	Comment arrive-t-il ?
 s	_sheet:cxf.wqs1	Comment est-ce qu'il arrive ?

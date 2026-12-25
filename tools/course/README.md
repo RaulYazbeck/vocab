@@ -367,6 +367,15 @@ right (`de.keys`, `fr.keys-1`, `fr.keys-2` in check-all). `--part 1/2`: half of 
 Every screen, sheet and lesson, and drills of each kind, at 360 px: no overflow,
 no text cut (`de.t-width`, `fr.t-width`).
 
+## The texts and the sound pairs — `tools/course/texts.mjs`, `t-read.mjs`
+
+    node tools/course/texts.mjs [--lang fr]                 # the data (also part of the validator)
+    node tools/course/t-read.mjs [--lang fr] [--shots DIR]  # 📖 Read and listen in the real app
+
+A text (`cxTexts`, format at the top of `js/course-read.js`): the right option first; whatever a *why*
+quotes in «…» must stand in the text word for word; `mock: true` (id `rd.m.…` / `ls.m.…`) keeps it for the mocks.
+`t-read` also checks that nothing outside `S.course.rd` moves.
+
 ## Everything at once — `tools/check-all.mjs`
 
 One command runs every check of both apps and sums them up (pass / FAILED,
