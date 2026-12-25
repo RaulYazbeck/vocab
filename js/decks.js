@@ -132,6 +132,7 @@ async function resetAll() {
   delete S.ach; S.achLevels = {};
   S.loginDates = []; S.totalCorrect = 0; S.lastLoginDate = "";
   S.resetAllAt = Date.now(); // see resetDeck
+  if (S.placement) { S.placement.un = S.placement.n; S.placement.ask = []; if (typeof placeSweep === "function") placeSweep(); }
   saveState();
   renderExpBar();
   renderGroups();

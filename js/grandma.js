@@ -421,6 +421,7 @@ function gmSettingsHtml() {
     ${gmVoicesHtml()}
     ${setSwitchHtml("🗣️", "Say it, don't type it", "Say the answer out loud, then see if you were right", speakOn(), "toggleSpeakMode()")}
     ${setNavHtml("☁️", account ? "Your account" : "Sign in", account ? `Signed in as ${escapeHtml(account)}. Tap to sign out.` : "Keeps your progress safe", "handleAuth()")}
+    ${typeof placeSettingsHtml === "function" ? placeSettingsHtml() : ""}
     <div class="gm-foot">${setSwitchHtml("👵", "Grandma mode", "The simple version of the app", true, "gmLeave()")}</div>`;
 }
 function gmSettingsLive() { return grandmaOn() && navMainOpen() && !!document.getElementById("gm-settings"); }

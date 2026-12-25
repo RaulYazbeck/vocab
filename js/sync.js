@@ -570,6 +570,7 @@ function runCloudLoad(uid) {
       syncedDocCache = {};
       if (S.savedAt) commitAfterLoad = true;
       setStatus("☁️ Synced", 3000);
+      if (typeof placeIsNew === "function" && placeIsNew()) renderHome(); // (an account with nothing in it yet: the welcome)
       return;
     }
     if ((meta._p || 0) > SYNC_PROTOCOL) { syncOnOutdated(); return; }

@@ -176,8 +176,16 @@ function tierBadgeHtml(ws) {
 // callers (Path end screen, quests, games) can report what happened.
 // Never touches ws.correct/wrong — applyCorrect/applyWrong do that.
 function srsReview(ws, ok, kind = "recall", now = Date.now(), opts = {}) {
+  // A rule the placement test took as known, answered for the first time: it's
+  // mine now. Right when due: past the first steps at once (placement.js).
+  if (ws.pl && kind === "recall") {
+    if (ok === true && ws.st === STAGE_KNOWN - 2 && ws.dueAt && (ws.dueAt <= now || isEarlyOk(ws, now))) { ws.st = STAGE_KNOWN - 1; ws.dueAt = Math.min(ws.dueAt, now); }
+    delete ws.pl;
+  }
   const from = stageOf(ws);
   const res = { from, to: from, promoted: false, demoted: false, repaired: false, events: [], pkBefore: ws.pk || 0 };
+  // A word the placement test took as known: this answer decides (placement.js).
+  if (ws.pc && from && typeof placeCheck === "function") return placeCheck(ws, ok, kind, now, res);
   if (ok === "near") { if (from && kind === "recall") nudgeEase(ws, -EASE.NEAR); return res; }
   const recall = kind === "recall";
   if (ok === true && ws.sk) delete ws.sk; // a skipped word answered right: really known now

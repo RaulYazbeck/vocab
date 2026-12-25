@@ -36,6 +36,10 @@
 //   short run never reaches a new stage: PLAN-FR.md §10, Session 5 audit)
 //   --save state.json: a real saved state (the "gv5_de" value of a backup) instead of the test profile, with the
 //   real course packs only — the file stays private, never in git; the run changes nothing in it.
+//   --place 1.5: a new learner put in place by the placement test (js/placement.js) — words up to 1.5 levels, grammar
+//   to the same height (--grammar 0.4: another, 0…1) — with the real course packs. Of the words taken as known --know 0.9
+//   really are; of the new ones asked first --ask 0.4. --deadline 300: a finish date that many days away. Checked every
+//   day: no more checks than its share, no pile of reviews, nobody taught a word they typed right.
 //   --len long: the length of the sessions played (regular)
 //   (serve the repo root on :8765; npm install once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
@@ -45,11 +49,12 @@ const _li = process.argv.indexOf("--lang"), APP = _li > 0 && process.argv[_li + 
 
 const _mi = process.argv.indexOf("--must"), MUST = _mi > 0 ? process.argv[_mi + 1].split(",").filter(Boolean) : [];
 const word = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
+const PLACE = arg("place", -1), GRAM = arg("grammar", -1), KNOW = arg("know", 0.9), ASK = arg("ask", 0.4), DEADLINE = arg("deadline", 0);
 const SAVE = word("save", ""), LEN = word("len", "regular");
 
-const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, app: APP, ...(SAVE ? { state: SAVE } : {}) });
+const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844, app: APP, ...(SAVE ? { state: SAVE } : PLACE >= 0 ? { profile: false } : {}) });
 page.setDefaultTimeout(0);
-const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAVE, LEN]) => {
+const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAVE, LEN, PLACE, GRAM, KNOW, ASK, DEADLINE]) => {
   const FR = APP === "fr";
   // ── the fake clock, quiet effects, a seeded dice ──
   const real = Date.now.bind(Date), RD = Date; let off = 0;
@@ -63,6 +68,19 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   const to8pm = () => { const d = new RD(Date.now()); d.setHours(20, 0, 0, 0); off += d.getTime() - Date.now(); };
   to8pm();
 
+  // ── a new learner, placed ──
+  const _st = window.setTimeout.bind(window);
+  if (PLACE >= 0) window.setTimeout = (f, t, ...a) => _st(f, Math.min(t || 0, 1), ...a);
+  const plStat = { asked: 0, known: 0, checks: 0, missed: 0, days: [], maxDue: 0 };
+  if (PLACE === 0) plStat.res = { at: 0, words: 0, per: 0, known: 0, of: 0, unsure: 0 }; // (a beginner: nothing to place)
+  if (PLACE >= 0 && DEADLINE) { S.path.deadline = addDays(studyToday(), DEADLINE); invalidatePathScan(); }
+  if (PLACE > 0) {
+    const T = { w: [], g: [] }, G = vocabGroups(), sk = plSkills(), at = GRAM >= 0 ? GRAM : PLACE / G.length;
+    for (;;) { const W = plWordState(T.w, G.length); if (W.next < 0) break; const q = plWordPick(T.w, W.next, rnd), f = PLACE - q.g, i = T.w.filter(a => a.g === q.g).length; T.w.push({ g: q.g, d: q.d, i: q.i, r: f >= 1 || f > 0 && ((i + 1) * f) % 1 < f ? 1 : -1 }); }
+    for (;;) { const s = plGramNext(sk, T.g, plAt(plWordState(T.w, G.length).pos)); if (s < 0) break; const e = plGramPick(sk[s], T.g, rnd); T.g.push({ s, q: e.set + "#" + e.i, r: s < at * sk.length ? 1 : -1 }); }
+    const R = plResult(T); plStat.res = { at: R.at, ...placeApply(R), known: R.skills.filter(s => s.st === "known").length, unsure: R.skills.filter(s => s.st === "unsure").length, of: sk.length };
+    Object.keys(S.words).forEach(k => { if (S.words[k].st) plStat["w" + (S.words[k].pc ? "pc" : "")] = 1; });
+  }
   MUST.forEach(id => { if (!(CX.byId[id] || {}).built) throw new Error("--must " + id + ": not a built lesson"); });
   // ── the whole course: synthetic packs shaped like the pilot ──
   const pilot = CX.byId["s0.neg"], ps = CX.sheets[pilot.sheets[0]];
@@ -158,7 +176,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     pathNext();
   };
   const isQ = it => it && !["learn", "bonus", "sheet", "repairOffer", "cx"].includes(it.t);
-  const playSession = (allRight) => {
+  const playSession = async (allRight) => {
     startPathSession(LEN, MIX ? {} : { noBonus: true });
     const s = pathSession;
     if (!s) return false;
@@ -171,16 +189,23 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
       mixStats.bonusChecked++;
     }
     stats.sessions++;
-    let total = null, guard = 0, prev = "";
+    let total = null, guard = 0, prev = "", tested = false; // (tested: a test-out in this session — passed, its sheet and drill go)
     while (pathSession === s && s.cur && guard++ < 900) {
       const it = s.cur;
       const desc = it.t + (it.part ? ":" + it.part + (it.qn !== undefined ? "(qn " + it.qn + ")" : "") : "");
       const mm = ((document.getElementById("p-count") || {}).textContent || "").match(/(\d+)\/(\d+)/);
-      if (mm && !s.repairPhase) { if (total === null) total = +mm[2]; else if (+mm[2] > total || +mm[2] < total && !/^cx:testout/.test(prev)) { fail(`${studyToday()}: the count changed ${total} → ${mm[2]} at ${desc}, after ${prev} (item ${s.i}/${s.items.length})`); total = +mm[2]; }
+      if (mm && !s.repairPhase) { if (total === null) total = +mm[2]; else if (+mm[2] > total || +mm[2] < total && !tested) { fail(`${studyToday()}: the count changed ${total} → ${mm[2]} at ${desc}, after ${prev} (item ${s.i}/${s.items.length})`); total = +mm[2]; }
         else if (+mm[2] < total) { stats.shrunk++; total = +mm[2]; } }
-      prev = desc;
+      prev = desc; if (/^cx:testout/.test(desc)) tested = true;
       if (it.t === "repairOffer") { pathRepair(true); continue; }
       if (it.t === "bonus") { if (it.minion) pathMinion(false); else { mixStats.bonusSeen++; pathBonus(false); } continue; }
+      if (it.asking) { // (a new word asked before it's taught — placement-ui.js)
+        plStat.asked++; const k = wordKey(it.w);
+        if (rnd() < ASK) { plStat.known++; document.getElementById("p-input").value = it.w[WORD_KEY]; pathCheckTyped(); if (!S.words[k] || S.words[k].st !== 6) fail(`${studyToday()}: ${k} was known, not kept so`);
+          for (let w = 0; w < 200 && s.cur === it && !document.getElementById("p-actions").innerHTML; w++) await new Promise(r => _st(r, 1)); }
+        else pathAskNo();
+        continue;
+      }
       if (it.t === "learn") { pathNext(); continue; }
       if (it.t === "sheet" || it.t === "cx" && it.part === "sheet") {
         if (!_gs || _gs.mode !== "path") { fail(`${studyToday()}: a sheet card without its viewer`); pathNext(); continue; }
@@ -192,13 +217,15 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
         if (!_cx) { pathNext(); continue; } // a part that had nothing left skips itself
         playRunner(); continue;
       }
+      if (it.check && (S.words[wordKey(it.w)] || {}).pc) { plStat.checks++; const ok = allRight || rnd() < KNOW; if (!ok) plStat.missed++; playWord(it, ok); continue; }
       playWord(it, allRight || right());
     }
     if (pathSession) { fail(`${studyToday()}: a session didn't end (${s.cur && s.cur.t})`); endPathSession(true); }
     return true;
   };
   // ── the lengths and the card (29 Nov 2026) ──
-  const qOfL = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
+  // (a verb sheet's own questions are inside the length too: pathGrammarFit)
+  const qOfL = x => x.t === "cx" ? x.qn || 1 : x.t === "sheet" ? gqSheetSize(vxSheet(x.sheet)) : x.t !== "learn" && x.t !== "bonus" && !x.warm ? 1 : 0;
   const lenOf = len => {
     const keep = [JSON.stringify(S.path), JSON.stringify(S.quests), seed];
     const q = buildPathQueue(len);
@@ -209,7 +236,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   const checkLengths = tag => {
     const L = { quick: lenOf("quick"), regular: lenOf("regular"), long: lenOf("long") };
     lenStats.checked++;
-    Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k]) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]})`); });
+    Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k]) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]}): ${v.desc.join(" ")}`); });
     // (what Long adds must not have fit Regular's spare room: a lesson comes
     // whole or waits for the next session — pathGrammarFit — so a lesson
     // bigger than the room left waits, and Long, with room, brings it)
@@ -247,6 +274,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   };
 
   // ── the days ──
+  let ruleDue = 0, ruleWait = 0; // the most grammar rules due in one morning · the longest one waited past its date (days)
   const days = [], day0 = studyToday();
   for (let day = 0; day < DAYS; day++) {
     if (day > 0) { off += 864e5; to8pm(); }
@@ -255,6 +283,14 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     pathRollDay(); pathMarkActive(); trace = [];
     const plan = pathEnsurePlan(pathScan(true));
     const target = plan ? plan.target : 0;
+    ruleDue = Math.max(ruleDue, Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= Date.now()).length);
+    Object.keys(S.words).forEach(k => { const w = S.words[k]; if (/^cx_/.test(k) && w.st && w.dueAt) ruleWait = Math.max(ruleWait, Math.floor((Date.now() - w.dueAt) / 864e5)); });
+    if (PLACE > 0) {
+      const now = Date.now(), c = placeCheckKeys().filter(k => S.words[k].dueAt <= now).length, all = pathScan(true).due, rd = Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= now).length;
+      plStat.maxDue = Math.max(plStat.maxDue, all); plStat.days.push([c, all, rd]);
+      if (c > (S.placement.per || 15) + 1) fail(`${today}: ${c} words of the placement test to check in one day (${S.placement.per} a day)`);
+      if (rd > 60) { const by = {}; Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= now).forEach(k => { const w = S.words[k], x = (w.pl ? "P" : "") + w.st; by[x] = (by[x] || 0) + 1; }); fail(`${today}: ${rd} grammar rules due in one day (by stage, P: from the test: ${JSON.stringify(by)})`); }
+    }
     const P = cxPlanner(), parts0 = cxTodayParts();
     const sizes0 = parts0.map(p => p.part + (p.sec ? ":" + p.sec.slice(3) : "") + "=" + cxPartSize(p)).join(" ");
     const freshSecs = new Set(parts0.filter(p => ["testout", "sheet", "checkpoint"].includes(p.part) && !cxSecState(p.sec)).map(p => p.sec));
@@ -279,7 +315,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     }
     let n = 0;
     while (n++ < 10) {
-      if (!playSession(allRight)) break;
+      if (!await playSession(allRight)) break;
       off += 20 * 60000; invalidatePathScan();
       checkLengths(`${today} after session ${n}`);
       // (the learner does the day: until the plan's count is reached and Today has nothing left)
@@ -318,7 +354,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);
   }
-  roundTrips("the end"); log.push(sizes);
+  roundTrips("the end"); log.push(sizes); log.push(`grammar rules due in one morning: ${ruleDue} at most · the longest wait past the date: ${ruleWait} days`);
 
   const scan1 = pathScan(true);
   log.push(`cards by stage 0-7: ${stages0} → ${stagesNow()} · met/known ${level0} → ${scan1.met}/${scan1.known}`);
@@ -352,6 +388,11 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     });
     log.push("lessons this run must reach:\n  " + rows.join("\n  "));
   }
+  if (PLACE >= 0) {
+    const av = k => (plStat.days.reduce((a, d) => a + d[k], 0) / plStat.days.length).toFixed(1), left = PLACE ? placeChecksLeft() : 0, late = !PLACE ? 0 : placeCheckKeys().filter(k => S.words[k].dueAt < studyDayStart(0)).length;
+    log.push(`placed at ${plStat.res.at}: ${plStat.res.words} words, ${plStat.res.per} a day · ${plStat.res.known} of ${plStat.res.of} grammar skills done, ${plStat.res.unsure} unsure · checks answered ${plStat.checks} (${plStat.missed} missed), left ${left}, late ${late} · due a day: checks ${av(0)}, words ${av(1)} (at most ${plStat.maxDue}), rules ${av(2)} (at most ${Math.max(...plStat.days.map(d => d[2]))}) · new words asked first ${plStat.asked}, known ${plStat.known}`);
+    if (DAYS >= 20 && plStat.res.words > 100 && plStat.checks < Math.min(plStat.res.words, plStat.res.per * DAYS * 0.8) * (1 - SKIP)) fail(`only ${plStat.checks} of the placement's words checked in ${DAYS} days`);
+  }
   if (MIX) {
     const made = mixEv.new, sorted = mixEv.sorted;
     const open = Object.values(S.words).reduce((n, ws) => n + (ws && ws.mix ? Object.keys(ws.mix).length : 0), 0) / 2;
@@ -370,7 +411,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     log.push(`mix-ups: typed ${mixStats.typed} · pairs made ${made} · again ${mixEv.again} · sorted ${sorted} · open ${open} · partners asked ${mixStats.partners} · verb cards in a sentence ${mixStats.sentence} (${mixStats.sentenceOk} take their form) · sessions' bonus checked ${mixStats.bonusChecked}`);
   }
   return { fails, log, stats, days };
-}, [DAYS, ACC, SEED, SKIP, MIX, APP, MUST, !!SAVE, LEN]);
+}, [DAYS, ACC, SEED, SKIP, MIX, APP, MUST, !!SAVE || PLACE >= 0, LEN, PLACE, GRAM, KNOW, ASK, DEADLINE]);
 
 console.table(process.argv.includes("--all") ? r.days : r.days.filter((_, i) => i % 3 === 0 || i === r.days.length - 1));
 r.log.forEach(l => console.log(l));

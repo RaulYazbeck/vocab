@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/course-read.js", "js/screens.js", "js/grammar-ui.js"];
+export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/course-read.js", "js/screens.js", "js/grammar-ui.js", "js/placement-ui.js", "js/mode-path.js"];
 
 // The first argument of every cxT( … ) in a source text.
 function firstArgs(src, fn = "cxT") {
@@ -49,6 +49,8 @@ export function cxtKeys(files = CXT_FILES) {
   const keys = new Map();
   for (const f of files) {
     const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+    // (the placement test's own short name for cxT)
+    if (/placement/.test(f)) for (const a of firstArgs(src, "plT")) for (const k of literals(a)) if (!keys.has(k)) keys.set(k, f);
     for (const a of firstArgs(src)) for (const k of literals(a)) if (!keys.has(k)) keys.set(k, f);
     // the runner's placeholders: input("…") → cxT(ph); its default
     if (f === "js/course-ui.js") {

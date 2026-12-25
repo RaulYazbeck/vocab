@@ -735,7 +735,6 @@ function settingsModesHtml() {
 function settingsPlanHtml() {
   const goal = getDailyGoal();
   const plan = pathEnsurePlan();
-  const sk = skipLevelInfo();
   return `
     ${deadlineSettingsHtml()}
     ${setChoiceHtml("🌱", "New words a day", "How many new words Start brings in each day. Off = reviews only.",
@@ -746,9 +745,7 @@ function settingsPlanHtml() {
       plan ? `Auto · ${plan.goal} today — set by your finish date` : "")}
 
     ${typeof cxSettingsHtml === "function" ? cxSettingsHtml() : ""}
-    <div class="set-group-title">Can't be undone</div>
-    ${sk ? setNavHtml("⏭️", `Skip ${escapeHtml(sk.name)}`, `Already know ${escapeHtml(sk.name)}? Its ${sk.lift} word${sk.lift === 1 ? "" : "s"} below ⭐ Strong become Strong and you move straight on to ${escapeHtml(sk.next || "the next level")}.`, "confirmSkipLevel()")
-      : setNavHtml("⏭️", "Skip a level", "Nothing left to skip — every level is ⭐ Strong or better.", "")}`;
+    ${typeof placeSettingsHtml === "function" ? `<div class="set-group-title">Your level</div>${placeSettingsHtml()}` : ""}`;
 }
 // One short line for the main page: what is actually on right now.
 function soundSummary() {
@@ -891,6 +888,7 @@ function renderHome() {
   if (!home) return;
   if (document.getElementById("main-screen").style.display === "block") return;
   questEnsureToday();
+  if (typeof placeIsNew === "function" && placeIsNew()) { home.innerHTML = placeWelcomeHtml(); return; } // (placement-ui.js)
   if (grandmaOn()) { renderGrandmaHome(home); return; }
   const t = pathTodaySummary();
   const Q = S.quests;
@@ -945,6 +943,7 @@ function renderHome() {
         <button class="tc-quiet ${quiet ? "on" : ""}" onclick="toggleQuiet()" aria-pressed="${quiet}" aria-label="${quiet ? "Muted until tomorrow — tap to unmute" : "Mute until tomorrow"}" title="${quiet ? "Muted until tomorrow — tap to unmute" : "Mute everything until tomorrow"}">${quiet ? "🔇" : "🔈"}</button>
       </div>
       ${note}
+      ${typeof placeTodayHtml === "function" ? placeTodayHtml() : ""}
       ${typeof vxTodayHtml === "function" ? vxTodayHtml() : ""}
       ${typeof cxTodayHtml === "function" ? cxTodayHtml() : ""}
       ${typeof cxMockTodayHtml === "function" ? cxMockTodayHtml() : ""}
@@ -982,22 +981,6 @@ function toggleClassic() {
   renderSettingsPanel();
   renderGroups();
   renderExpBar();
-  renderHome();
-}
-async function confirmSkipLevel() {
-  const sk = skipLevelInfo();
-  if (!sk) return;
-  const ok = await appConfirm({
-    title: `Skip ${sk.name}?`,
-    body: `All ${sk.lift} ${sk.name} word${sk.lift === 1 ? "" : "s"} below ⭐ Strong become Strong (between 🌳 Known and 💎 Locked in) — including any you learnt today. `
-      + `They won't come up in your sessions any more, and Start moves on to new ${sk.next || "words"} right away. `
-      + `Games still use them, and you can practise them on purpose in the Library. Today's quests, goal, streak and achievements don't change. This can't be undone.`,
-    ok: `Skip ${sk.name}`, cancel: "Cancel", danger: true,
-  });
-  if (!ok) return;
-  const n = skipLevel(sk.id);
-  showCelebrateToast("⏭️", `${sk.name} skipped`, `${n} word${n === 1 ? " is" : "s are"} now ⭐ Strong`);
-  renderSettingsPanel();
   renderHome();
 }
 function toggleSpeakMode() {

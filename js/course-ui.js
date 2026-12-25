@@ -30,6 +30,7 @@ function cxModeFor(e) {
   if (k !== "transform" && k !== "compose") return "typed";
   // a word to put into a given sentence: placed, never the sentence written again
   if (k === "transform" && cxPlace(e.item, set)) return "place";
+  if (e.place) return "tiles"; // (the placement test: built, quicker on a phone)
   if (e.testout || e.mock) return "typed";
   if (e.review) { const ws = cxRuleWS(e.rule); return ws && ws.st >= 3 ? "typed" : "tiles"; }
   const ds = S.course.ds[set.id];
@@ -73,7 +74,8 @@ function cxRender() {
   const o = r.opts;
   // (the part's name only on its result: during the questions the pill
   // and the instruction say enough)
-  const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">${o.kind === "mock" ? "🎓" : "📖"}</span>${escapeHtml(o.title || cxT("Course"))} · ${escapeHtml(cxT(CX_PART_LABEL[o.kind] || ""))}</span>
+  // (quiet: the placement test asks one question at a time and grades nothing on screen)
+  const head = o.quiet ? "" : `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">${o.kind === "mock" ? "🎓" : "📖"}</span>${escapeHtml(o.title || cxT("Course"))} · ${escapeHtml(cxT(CX_PART_LABEL[o.kind] || ""))}</span>
     ${o.sub && r.done && !grandmaOn() ? `<h2 class="gs-title">${escapeHtml(o.sub)}</h2>` : ""}</div>`;
   if (r.list[r.i] && !r.list[r.i].shownAt) r.list[r.i].shownAt = Date.now();
   if (r.done) { r.host.innerHTML = `<div class="gs-viewer cx-run" style="${o.sec ? cxSecStyle(o.sec) : cxStyle(0)}" id="cx-run">${head}${cxResultHtml()}</div>`; cxBindResult(); return; }
@@ -84,7 +86,7 @@ function cxRender() {
   const toSec = o.kind === "testout" && o.sec ? cxSection(o.sec) : null;
   const toMiss = toSec && toSec.testout && toSec.testout.miss !== undefined ? toSec.testout.miss : CX_TESTOUT.miss;
   const toNote = toSec ? `<div class="gs-qpos cx-tonote">${cxT("Do you know it already? {0} of {1} right and you skip this lesson — otherwise its sheet comes next.", Math.max(1, r.n - toMiss), r.n)}</div>` : "";
-  const pos = `<div class="gs-qpos">${cur.first ? `${r.i + 1 - r.list.slice(0, r.i).filter(e => !e.first).length} / ${r.n}` : cxT("Once more")}${src ? ` · <span class="cx-src">${escapeHtml(src)}</span>` : ""}</div>${toNote}`;
+  const pos = o.quiet ? "" : `<div class="gs-qpos">${cur.first ? `${r.i + 1 - r.list.slice(0, r.i).filter(e => !e.first).length} / ${r.n}` : cxT("Once more")}${src ? ` · <span class="cx-src">${escapeHtml(src)}</span>` : ""}</div>${toNote}`;
   // What to do: the set's name in bold, how in a line under it.
   const how = `<div class="cx-task">${set.title ? `<b>${escapeHtml(set.title)}</b>` : ""}${set.how ? `<span>${gsMd(set.how)}</span>` : ""}</div>`;
   let body = "";
@@ -133,10 +135,10 @@ function cxRender() {
     body = `<div class="gs-qtext">${cxQHtml(item)}</div>${input(ph)}`;
   }
   const check = k !== "pick" && k !== "respond";
-  const actLabel = cxT(k === "write" || k === "open" ? "Save" : "Check");
+  const actLabel = cxT(r.opts.quiet ? "Next →" : k === "write" || k === "open" ? "Save" : "Check");
   r.host.innerHTML = `<div class="gs-viewer cx-run" style="${cxSecStyle(set.sec)}" id="cx-run">${head}
     <div class="gs-step fwd" id="cx-step"><div class="gs-quiz">${pos}${how}${body}<div class="gs-qfb" id="cx-fb" aria-live="polite"></div>
-      <div class="gs-qact" id="cx-act">${check ? `<button class="g-big-btn" id="cx-check" onclick="cxCheckCur()">${actLabel}</button>` : ""}${cur.mode === "tiles" || cur.mode === "place" ? `<button class="tc-link cx-typeit" onclick="cxTypeInstead()">⌨️ ${cxT("type it instead")}</button>` : ""}</div></div></div></div>`;
+      <div class="gs-qact" id="cx-act">${check ? `<button class="g-big-btn" id="cx-check" onclick="cxCheckCur()">${actLabel}</button>` : ""}${cur.mode === "tiles" || cur.mode === "place" ? `<button class="tc-link cx-typeit" onclick="cxTypeInstead()">⌨️ ${cxT("type it instead")}</button>` : ""}${o.foot || ""}</div></div></div></div>`;
   cxBind();
   if (k === "pick" && item.ear && !cur.eared) { cur.eared = true; setTimeout(() => { if (_cx === r && !r.answered && r.list[r.i] === cur) cxEarPlay(); }, 250); }
 }
@@ -332,6 +334,7 @@ function cxPick(oi) {
   if (!r || r.answered) return;
   const cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, opts = item.o || set.o || [];
   const ok = opts[oi] === item.a[0];
+  if (r.opts.quiet) return cxAnswered(ok, opts[oi], null, false);
   document.querySelectorAll("#cx-run .gs-opt").forEach(b => {
     const o = +b.dataset.o; b.disabled = true;
     if (opts[o] === item.a[0]) b.classList.add("right"); else if (o === oi) b.classList.add("wrong");
@@ -400,6 +403,7 @@ function cxCheckCur() {
     document.getElementById("cx-fb").innerHTML = `<div class="p-near">${cxT("≈ Almost — check the spelling and try again")}</div>`;
     return;
   }
+  if (r.opts.quiet) return cxAnswered(res.ok, val, res, !built0);
   const inp = document.getElementById("cx-input");
   if (inp) { inp.disabled = true; inp.classList.add(res.ok ? "correct" : "wrong"); }
   const built = document.getElementById("cx-built") || document.getElementById("cx-place");
@@ -422,6 +426,7 @@ function cxWriteSave() {
 function cxAnswered(ok, given, res, typed, self = false) {
   const r = _cx, o = r.opts, cur = r.list[r.i];
   r.answered = true;
+  if (o.quiet) { o.quiet(ok, given, res); return; }
   cur.ok = ok; cur.given = given; cur.res = res;
   if (typeof audioExpectSay === "function") {
     const set = cxSet(cur.set);
@@ -1004,7 +1009,7 @@ function cxSecStatus(s) {
   if (!cxLearnable(s)) return { k: "coming", txt: cxT("Coming soon") };
   const st = cxSecState(s.id) || {};
   if (s.checkpoint) return st.st >= 3 ? { k: "done", txt: cxT("Passed · {0}%", st.cp) } : cxCheckpointReady(s) ? { k: "now", txt: cxT("Ready · {0}% moves you on", Math.round(s.checkpoint.pass * 100)) + (st.cp ? cxT(" · best {0}%", st.cp) : "") } : { k: "later", txt: cxT("After this part's lessons") };
-  if (st.st >= 3) return { k: "done", txt: cxT(st.to >= 0 && !(st.sh > 0) ? "Done · tested out 🎓" : "Done") };
+  if (st.st >= 3) return { k: "done", txt: cxT(st.pl && !st.at ? "Done · placement test 🎯" : st.to >= 0 && !(st.sh > 0) ? "Done · tested out 🎓" : "Done") };
   if (st.st === 2) return { k: "now", txt: cxT("Sheet passed · its drill next") };
   if (cxNextSections(1)[0] !== s) return { k: "now", txt: cxLessonReady(s) ? cxT("Ready") : cxWaitsFor(s) };
   const on = cxNextLessonDay();
@@ -1155,7 +1160,7 @@ function renderCourseSection(id) {
     const units = [...new Set(s.verb.map(v => (vxSheet(v) || {}).unit).filter(u => u && VX_UNIT[u]))];
     body = `<div class="gr-unote">${cxT("Taught in your verb track — its sheets come into Today one a day when the course reaches this lesson.")}</div>
       <div class="gr-sheets">${s.verb.map((v, i) => { const sh = vxSheet(v), p = vxSheetPassed(v);
-        return `<button class="gr-sheet ${p ? "done" : ""}" onclick="window._cxSec='${id}';renderGrammarSheet('${v}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(sh ? sh.title : v)}</span>${p ? `<span class="gr-sc">${S.verb.sh[v]}%</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
+        return `<button class="gr-sheet ${p ? "done" : ""}" onclick="window._cxSec='${id}';renderGrammarSheet('${v}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(sh ? sh.title : v)}</span>${p ? `<span class="gr-sc">${S.verb.sh[v] === 1 ? "🎯" : S.verb.sh[v] + "%"}</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
       ${s.sets.some(sid => !cxSet(sid).gen) ? `<button class="gr-mastery" onclick="renderCourseDrill('${id}')"><span class="gr-m-ico">🧩</span><span class="gr-m-t"><b>${cxT("Practise")}</b><small>${cxT(CX_FR ? "The exercises for these sheets, 12 at a time · any time" : "The book's exercises for these sheets, 12 at a time · any time")}${cxSecDone(id) ? cxT(" · also in your mixed days") : ""}</small></span><span class="set-chev">›</span></button>` : ""}
       ${units.map(u => `<button class="gr-mastery" style="${vxUnitStyle(u)}" onclick="window._cxSec='${id}';renderGrammarUnit('${u}')"><span class="gr-m-ico">${escapeHtml(VX_UNIT[u].sign)}</span><span class="gr-m-t"><b>${escapeHtml(VX_UNIT[u].name)}</b><small>${cxT("The whole tense in your verb track: its rules, mastery, verbs")}</small></span><span class="set-chev">›</span></button>`).join("")}`;
   } else if (s.checkpoint) {
@@ -1165,11 +1170,11 @@ function renderCourseSection(id) {
   } else if (!cxLearnable(s)) {
     body = `<div class="set-note">⏳ ${cxT("Coming with a later update — already counted in your plan.")}</div>`;
   } else {
-    const started = s.rules.some(r => (cxRuleWS(r) || {}).st), to = s.stage === 0 && s.testout !== false && st.to === undefined && !(st.st >= 2);
+    const started = s.rules.some(r => (cxRuleWS(r) || {}).st), to = cxTestoutOffered(s, st);
     const tn = (s.testout && s.testout.n) || CX_TESTOUT.n, tm = s.testout && s.testout.miss !== undefined ? s.testout.miss : CX_TESTOUT.miss;
     body = `${ss.k !== "done" ? `<div class="gr-unote">${to ? cxT("A short test first: {0} of {1} right and the lesson is done. Otherwise {2}.", tn - tm, tn, s.sheets.length > 1 ? cxT("its {0} sheets, one a day, each with its drill", s.sheets.length) : cxT("the sheet, then its drill")) : cxT(cxDrillOwed(id) ? "Sheet passed — its drill is next: here, or in Today." : "The sheet, then its drill — they come in Today.")}</div>` : ""}
       <div class="gr-sheets">${s.sheets.map((sid, i) => { const sh = cxSheet(sid), p = cxSheetPassed(sid);
-        return `<button class="gr-sheet ${p ? "done" : ""}" onclick="renderCourseSheet('${sid}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(s.sheets.length > 1 ? sh.title : cxT("The sheet"))}<small>${cxT(p ? "passed" : "read it, then 3 questions")}</small></span>${p ? `<span class="gr-sc">${(st.ok && st.ok[sid]) || st.sh || 100}%</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
+        return `<button class="gr-sheet ${p ? "done" : ""}" onclick="renderCourseSheet('${sid}')"><span class="gr-sn">${p ? "✓" : i + 1}</span><span class="gr-stt">${escapeHtml(s.sheets.length > 1 ? sh.title : cxT("The sheet"))}<small>${cxT(p ? "passed" : "read it, then 3 questions")}</small></span>${p ? `<span class="gr-sc">${st.pl && !st.at ? "🎯" : ((st.ok && st.ok[sid]) || st.sh || 100) + "%"}</span>` : `<span class="set-chev">›</span>`}</button>`; }).join("")}</div>
       ${cxDrillOwed(id) ? `<button class="gr-mastery" onclick="renderLessonDrill('${id}')"><span class="gr-m-ico">✅</span><span class="gr-m-t"><b>${cxT("Its drill")}</b><small>${cxT("The one Today gives — done here, the lesson is done")}</small></span><span class="set-chev">›</span></button>` : ""}
       <button class="gr-mastery" onclick="renderCourseDrill('${id}')"><span class="gr-m-ico">🧩</span><span class="gr-m-t"><b>${cxT("Practise")}</b><small>${cxT("12 questions, from picking to writing · any time")}</small></span><span class="set-chev">›</span></button>
       <div class="gr-h">${cxT("In your reviews")}</div>

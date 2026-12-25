@@ -149,7 +149,8 @@ function bindPathKeys() {
     }
     if (e.key === "Enter") {
       e.preventDefault();
-      if (it.t === "learn") pathNext();
+      if (it.asking) { if (speakOn()) { const b = document.querySelector("#p-actions .p-main"); if (b) b.click(); } else pathCheckTyped(); }
+      else if (it.t === "learn") { if (document.getElementById("p-go")) pathNext(); }
       else if (it.t === "bonus") { if (it.minion) pathMinion(true); else pathBonus(true); }
       // "Same meaning?" is your call — Enter never answers it for you.
       else if (pathSession.pendingReverse !== null) shakeEl(document.getElementById("p-fb"));
@@ -250,6 +251,8 @@ function pathWordHeader(w, ws, extra = "") {
 // Learn card: the word is met the moment it's shown.
 function renderPathLearn(it) {
   const s = pathSession, w = it.w;
+  // (a level the placement test found half known: asked first, taught if need be — placement-ui.js)
+  if (!it.asked && typeof placeAsks === "function" && placeAsks(w)) { it.asking = true; return renderPathAsk(it); }
   if (pathMeetWord(w)) { s.met.push(w); addExp(2); }
   pathShowTyped(false);
   document.getElementById("p-card").innerHTML = `
@@ -356,6 +359,7 @@ function pathKickerHtml(it, ws) {
   if (it.plural) return it.watch && !it.repair ? `<div class="p-kicker flag">🔢 Its plural — you've missed it before (${ws.plw || 1} more to go)</div>`
     : `<div class="p-kicker ${it.repair || ws.rp ? "repair" : "flag"}">🔢 ${it.repair ? "Repair round — " : ""}its plural: you missed it${(ws.plm || 0) >= 2 ? " again" : " in a game"}</div>`;
   if (it.repair) return `<div class="p-kicker repair">🩹 Repair round — one more try</div>`;
+  if (it.check && ws.pc) return `<div class="p-kicker">🎯 ${cxT("Taken as known from your test. Is it?")}</div>`;
   return it.t === "spot" ? (it.maint ? `<div class="p-kicker spot">💎 Check-in — a locked-in word, ${(ws.mt || 0) ? "a year" : "4 months"} later</div>` : `<div class="p-kicker spot">🔍 Spot check — a 💎 word</div>`)
     : ws.rp ? `<div class="p-kicker repair">🩹 Repair — get it right to keep its badge</div>`
     : it.second ? `<div class="p-kicker">🌱 Once more, from memory</div>`
@@ -590,6 +594,7 @@ function pathCheckTyped() {
   const val = input ? input.value : "";
   if (!val.trim()) { shakeEl(input); if (input) input.focus({ preventScroll: true }); return; }
   const it = s.cur, w = it.w;
+  if (it.asking) return pathAskTyped(val); // (a new word asked before it is taught — placement-ui.js)
   if (w && w.vx) return pathCheckVerb();
   if (it.t === "cloze") {
     const ans = it.cloze.answer;
@@ -791,6 +796,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
   } else if (ok === "near") {
     s.stats.near++;
     ws.lastAnsweredAt = Date.now(); ws.near = (ws.near || 0) + 1;
+    if (ws.pc && typeof placeCheck === "function") res = srsReview(ws, "near", "recall"); // (a slip of the pen: it was known)
     pathMissed(w); // a slip is a mistake too: it gets its try in the repair round
     s.nearRev = s.nearRev || new Set(); // (asked the way it slipped)
     if (it.t === "reverse") s.nearRev.add(wordKey(w)); else s.nearRev.delete(wordKey(w));
@@ -838,6 +844,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     : evs.includes("repaired") ? `<span class="p-chip ok">🩹 Repaired</span>`
     : evs.includes("unflagged") ? `<span class="p-chip ok">⚠️ Flag cleared — back on track</span>`
     : evs.includes("repair") ? `<span class="p-chip warn">🩹 Badge kept — repair it next time</span>`
+    : evs.includes("tolearn") ? `<span class="p-chip">🌱 ${cxT("New to you, then. It joins your words to learn")}</span>`
     : evs.includes("dropped") ? `<span class="p-chip warn">↓ ${tierOfStage(res.to).icon} back to ${tierOfStage(res.to).name}</span>${pathShieldBtnHtml()}`
     : res && res.promoted ? `<span class="p-chip ok">↑ ${tierOfStage(res.to).icon} ${tierOfStage(res.to).name}</span>`
     : evs.includes("confirm") ? `<span class="p-chip">✓ Good — one more check before it moves up</span>`

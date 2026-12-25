@@ -95,6 +95,9 @@ const CHECKS = [
   // 👵 Grandma mode, every tab of it (js/grandma.js)
   C("day.t-grandma", "de", "tools/day/t-grandma.mjs", [], { browser: true }),
   C("day.t-grandma-fr", "fr", "tools/day/t-grandma.mjs", [], { browser: true, env: { APP: "fr" } }),
+  // 🎯 the placement test (js/placement.js): where it puts simulated learners, its screens, the weeks after it
+  ...["t-place", "t-place-ui"].flatMap(n => [C("place." + n, "de", `tools/placement/${n}.mjs`, [], { browser: true }), C(`place.${n}-fr`, "fr", `tools/placement/${n}.mjs`, [], { browser: true, env: { APP: "fr" } })]),
+  ...["0", "0.5", "1.5", "2.5"].flatMap(x => [["de", []], ["fr", ["--lang", "fr"]]].map(([a, L]) => C(`place.sim-${x}${a === "fr" ? "-fr" : ""}`, a, "tools/course/sim-app.mjs", [...L, "--place", x, "--days", "60"], { browser: true, slow: true }))),
   C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
   // quests
   C("quests.t-cosmetics", "de", "tools/quests/t-cosmetics.mjs", [], { browser: true }),

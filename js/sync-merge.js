@@ -11,7 +11,8 @@
 //     right/wrong/near counts add both devices' answers since their last
 //     common sync (the higher of the two when that isn't known), mistake
 //     stats take the higher, "mastered" and the peak stage never go down.
-//     A word only one device has is simply kept.
+//     A word only one device has is simply kept. A word only assumed known
+//     (the placement test, a skipped level) loses to one really studied.
 //   • Counters that add up (XP, total correct, game plays, gold) — the
 //     gains of both devices since their last common sync are added
 //     (base + mine + theirs). Without a known common base, the higher.
@@ -169,6 +170,24 @@ function syncWordCounts(state) {
   });
   return out;
 }
+// Taken as known, never answered: a word or rule of the placement test
+// (placement.js: pc, pl), a word of a skipped level never met (sk 2).
+function syncAssumed(ws) { return !!(ws.pc || ws.pl || (ws.sk === 2 && !ws.lastAnsweredAt)); }
+// Two devices' placements (placement.js): the later test's; the ones taken
+// back on either side stay taken back.
+function syncMergePlacement(a, b) {
+  if (!syncIsObj(a) || !syncIsObj(b)) return syncClone(syncIsObj(a) ? a : b);
+  const an = syncNum(a.n), bn = syncNum(b.n);
+  const [p, q] = bn > an || (bn === an && syncNum(b.at) > syncNum(a.at)) ? [b, a] : [a, b];
+  const out = syncClone(p);
+  out.un = Math.max(syncNum(p.un), syncNum(q.un));
+  if (an === bn) {
+    ["sh", "ul"].forEach(k => { out[k] = [...new Set([...(p[k] || []), ...(q[k] || [])])]; });
+    if (syncNum((q.aq || [])[0]) > syncNum((p.aq || [])[0])) out.aq = syncClone(q.aq);
+  }
+  if (out.un >= syncNum(out.n)) out.ask = [];
+  return out;
+}
 // One word on both sides: the last-studied record whole, counts added
 // over `bc` (the counts both started from) or else the higher, stats at
 // their highest, sticky flags kept.
@@ -176,6 +195,11 @@ function syncMergeWord(a, b, preferA, bc) {
   if (!syncIsObj(a)) return syncClone(b);
   if (!syncIsObj(b)) return syncClone(a);
   if (JSON.stringify(a) === JSON.stringify(b)) return syncClone(a);
+  // A word one side only assumes known (the placement test, or a level skipped
+  // without ever meeting it) never replaces one the other side has studied —
+  // however much later it was placed there.
+  const sa = syncAssumed(a), sb = syncAssumed(b);
+  if (sa !== sb) { const real = sa ? b : a; if (syncNum(real.st) > 0 || syncWordEvidence(real) > 0) return syncClone(real); }
   const ta = syncWordActivity(a), tb = syncWordActivity(b);
   const ea = syncWordEvidence(a), eb = syncWordEvidence(b);
   const aFirst = ta !== tb ? ta > tb : ea !== eb ? ea > eb : preferA;
@@ -247,7 +271,7 @@ function syncMergeWords(lw, cw, preferLocal, cutFor, bw) {
 // top-level field, and each key of these objects on its own. The rest has
 // its own rules above.
 const SYNC_SPLIT = ["games", "path", "prefs", "quests"];
-const SYNC_NO_3WAY = new Set(["words", "usageArchive", "learn", "writing", "voiceLog", "usage", "verb", "course", "savedAt", "resets", "resetAllAt"]);
+const SYNC_NO_3WAY = new Set(["words", "usageArchive", "learn", "writing", "voiceLog", "usage", "verb", "course", "placement", "savedAt", "resets", "resetAllAt"]);
 // Quest fields that belong to the day (see syncLocalDay).
 const SYNC_QUEST_DAY_KEYS = ["day", "list", "m", "dayDone", "flash", "weekend", "dbl", "missedYesterday", "prevOk", "history"];
 function syncPiecesOf(state) {
@@ -686,6 +710,8 @@ function mergeStates(local, cloud, opts = {}) {
     else { const src = ld > cd ? lc : cc; K.day = src.day || ""; ["dd", "dq"].forEach(k => { K[k] = syncIsObj(src[k]) ? syncClone(src[k]) : {}; }); }
     out.course = K;
   }
+  // Where the placement test put me (placement.js).
+  if (syncIsObj(local.placement) || syncIsObj(cloud.placement)) out.placement = syncMergePlacement(local.placement, cloud.placement);
   // The voice log: both sides' entries, minus what is dealt with on either side.
   if (syncIsObj(local.voiceLog) || syncIsObj(cloud.voiceLog)) out.voiceLog = syncMergeVoiceLog(local.voiceLog, cloud.voiceLog);
   out.savedAt = Math.max(syncNum(local.savedAt), syncNum(cloud.savedAt));

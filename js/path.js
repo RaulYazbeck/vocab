@@ -49,6 +49,7 @@ function pathScan(force = false) {
   const now = Date.now();
   if (!force && _scanCache && now - _scanAt < 1500) return _scanCache;
   const today = studyToday();
+  if (typeof placeTick === "function") placeTick(); // (the placement's checks: days missed never pile up)
   const dayStart = studyDayStart(0, now);
   const res = {
     tiers: {}, total: 0, met: 0, known: 0, locked: 0,
@@ -833,6 +834,7 @@ function pluralRight(ws) {
 }
 function pathItemFor(w, ws, rng = Math.random) {
   const st = ws ? ws.st || 0 : 0;
+  if (ws && ws.pc) return { t: "typed", w, check: true }; // taken as known by the placement test: typed, once
   if (ws && (ws.rp || ws.lrn || ws.fl)) return pathFixItem(w, ws);
   // A watched plural: this review asks it (not twice the same day).
   if (ws && ws.plw > 0 && ws.plDay !== studyToday() && pathHasPlural(w)) return { t: "typed", w, ask: "pl", watch: true };
@@ -1369,7 +1371,9 @@ function buildPathQueue(lenKey, opts = {}) {
       if (getDeck(dId) && isMet(dId, idx) && !slipWaits(S.words[wk]) && !reviews.some(r => r.w && r.w.deckId === dId && r.w.idx === idx)) {
         const used = reviews.filter(r => !["learn", "sheet", "cx"].includes(r.t)).length + nNew0 * 3 + grammarQ + spots.length;
         let drop = -1;
-        if (used >= budget) for (let i = reviews.length - 1; i >= 0 && drop < 0; i--) { const r = reviews[i]; if (r.t !== "learn" && r.t !== "sheet" && r.t !== "cx" && !r.fresh && !r.fix) drop = i; }
+        // (quest words beyond the length are cut below anyway: they leave it no room)
+        const full = used - reviews.filter(r => r.nudge).length >= budget;
+        if (used >= budget) for (let i = reviews.length - 1; i >= 0 && drop < 0; i--) { const r = reviews[i]; if (full && r.nudge) continue; if (r.t !== "learn" && r.t !== "sheet" && r.t !== "cx" && !r.fresh && !r.fix) drop = i; }
         if (used < budget || drop >= 0) {
           if (drop >= 0) reviews.splice(drop, 1);
           reviews.splice(Math.floor(reviews.length * 0.4), 0, { t: "typed", w: pathWord(dId, idx), wotd: true });
@@ -1607,55 +1611,17 @@ function pathSpace(items, start = 0) {
   return items;
 }
 
-// ── SKIP A LEVEL (⚙️ › 🍪 Cookie) ──────────────
-// "I already know A1": every word of the level becomes ⭐ Strong — past
-// 🌳 Known, short of 💎 Locked in — and Start moves straight on to new
-// words of the next level. It can be used again on a level skipped
-// before (then Known → Strong). Skipped words (ws.sk) stay out of the
-// way of your sessions:
+// ── WORDS OF A SKIPPED LEVEL ──────────────────
+// ⏭️ Skip a level made every word of a level ⭐ Strong. The placement test
+// (placement.js) took its place: it asks first, and checks every word it
+// takes as known. Levels skipped before stay as they are — their words (ws.sk):
 //   • no scheduled reviews (dueAt null) — they never fill a session;
 //   • left out of extra practice, focus sessions and quest sizing
-//     (focusWords, questContext) — but games use them, so games that
-//     need a level's words (Conjugation Slots…) work after a skip;
-//   • words learnt today are lifted too and stop counting toward
-//     today's new-word quota, so Start brings new words of the next
-//     level right away; quests keep their own counters untouched;
+//     (focusWords, questContext) — but games use them;
 //   • no XP, goal, streak, saga or achievement credit (srs.js clears
 //     sk only when a skipped word is later answered right, e.g. in a
 //     game or on purpose in the Library).
 const SKIP_STAGE = STAGE_STRONG;
-function skipLevelInfo() {
-  const groups = vocabGroups();
-  for (let gi = 0; gi < groups.length; gi++) {
-    const g = groups[gi];
-    let lift = 0;
-    g.decks.forEach(d => d.words.forEach((w, i) => {
-      const ws = S.words[d.id + "_" + i];
-      if (!ws || (ws.st || 0) < SKIP_STAGE) lift++;
-    }));
-    if (lift) return { id: g.id, name: g.name, lift, next: (groups[gi + 1] || {}).name || "" };
-  }
-  return null;
-}
-function skipLevel(groupId) {
-  const g = vocabGroups().find(x => x.id === groupId);
-  if (!g) return 0;
-  const today = studyToday(), now = Date.now();
-  let n = 0;
-  g.decks.forEach(d => {
-    d.words.forEach((w, i) => {
-      const prev = S.words[d.id + "_" + i];
-      if (prev && (prev.st || 0) >= SKIP_STAGE) return;
-      skipLiftWord(getWS(d.id, i), now, today);
-      n++;
-    });
-    S.unlocked[d.id] = d.words.length;
-  });
-  invalidatePathScan();
-  logEvent("skip_level", { g: groupId, n, to: SKIP_STAGE });
-  saveState();
-  return n;
-}
 // sk: 1 = met but below Known, 2 = never met, 3 = already Known (it
 // keeps counting as Known for achievements) — see srs.js.
 function skipLiftWord(ws, now = Date.now(), today = studyToday()) {

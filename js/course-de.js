@@ -1820,12 +1820,15 @@ function cxBudget(scan, lesson = true) {
 // 👵 Grandma mode: lessons and their practice only — no test before a lesson,
 // no texts to write.
 function cxSimple() { return typeof grandmaOn === "function" && grandmaOn(); }
+// A lesson opens with its short test: every one of Stage 0, and any the
+// placement test wasn't sure about (sec.q — placement.js).
+function cxTestoutOffered(sec, st) { return !cxIsVerb(sec) && (sec.stage === 0 || !!st.q) && sec.testout !== false && st.to === undefined && !(st.st >= 2); }
 function cxLessonParts(sec, sheets, dd, add) {
   if (dd["sec:" + sec.id] || cxSecDone(sec.id)) return; // today's part of it, finished
   if (sec.checkpoint) { add({ part: "checkpoint", sec: sec.id }); return; }
   const st = cxSecState(sec.id) || { st: 0 };
   const sheetDone = (dd["sheet:" + sec.id] || 0) > 0;
-  if (!cxSimple() && sec.stage === 0 && sec.testout !== false && st.to === undefined && !(st.st >= 2) && !sheetDone && !(st.ok && Object.keys(st.ok).length)) add({ part: "testout", sec: sec.id });
+  if (!cxSimple() && cxTestoutOffered(sec, st) && !sheetDone && !(st.ok && Object.keys(st.ok).length)) add({ part: "testout", sec: sec.id });
   // One sheet a day (two when behind); a sheet missed twice today waits
   // for tomorrow (new questions then) — and its drill with it.
   if (!(st.st >= 2) && sheets > 0) {
@@ -2131,7 +2134,8 @@ function cxTestoutResult(secId, right, n) {
   if (!S.course.since) S.course.since = studyToday();
   const cur = S.course.sec[secId] || (S.course.sec[secId] = { st: 0 });
   cur.to = Math.max(cur.to || 0, pct);
-  if (pass) { cxSecSet(secId, { st: 3 }); cur.at = studyToday(); S.course.last = studyToday(); cxIntroduceRules(secId, 3); cxPlanTrim(secId); }
+  // (one the placement test was unsure about: no days off after it — the next lesson comes at once)
+  if (pass) { cxSecSet(secId, { st: 3 }); cur.at = studyToday(); if (!cur.q) S.course.last = studyToday(); cxIntroduceRules(secId, 3); cxPlanTrim(secId); }
   else cxSecSet(secId, { st: 1 });
   if (typeof logEvent === "function") logEvent("cx_testout", { sec: secId, right, n, ok: pass });
   saveState();
@@ -2178,6 +2182,11 @@ function cxRecordAnswer(e, ok, res, opts = {}) {
   }
   const rules = (item.r || []).filter(r => cxRule(r));
   const out = { rule: null, from: 0, to: 0, events: [] };
+  // (a lesson the placement test took as known: its rules' first answers tell)
+  if (typeof placeRuleAnswered === "function") {
+    const missed = !ok && res && res.rule && cxRule(res.rule) ? res.rule : null;
+    (ok ? rules : [missed || rules[0]].filter(Boolean)).forEach(r => placeRuleAnswered(r, ok));
+  }
   if (ok) {
     rules.forEach(r => {
       const ws = cxRuleWS(r);
@@ -2370,7 +2379,8 @@ function cxMockState(today = studyToday()) {
   if (!o) {
     const before = Object.keys(hist).length > 0 || Object.keys(open).length > 0;
     // the very first: today, with its week still ahead — else the next one
-    if (!before && (today > by || daysBetween(today, by) + 1 < CX_MOCK.minLeft)) return { st: "wait", ...base };
+    // (nor the one that was open the day the placement test put me past the first lessons)
+    if (!before && (today > by || daysBetween(today, by) + 1 < CX_MOCK.minLeft || (S.placement && S.placement.mk === m && S.placement.n > (S.placement.un || 0)))) return { st: "wait", ...base };
     o = before ? base.opens : today;
   }
   const left = daysBetween(today, by);
