@@ -43,8 +43,22 @@ function placeStartNew() {
 // Today: what is still assumed (never in Grandma mode: she has one number a screen).
 function placeTodayHtml() {
   const n = placeChecksLeft();
-  return n ? `<div class="tc-note pl-note">🎯 ${plT("{0} words taken as known from your test are still to check, about {1} a day. They come with your reviews.", n.toLocaleString(), S.placement.per || PL.PER_DAY)}</div>` : "";
+  return !n ? placeHintHtml() : `<div class="tc-note pl-note">🎯 ${plT("{0} words taken as known from your test are still to check, about {1} a day. They come with your reviews.", n.toLocaleString(), S.placement.per || PL.PER_DAY)}</div>`;
 }
+// Tried the app a little without the welcome (or before there was a test): the
+// test is offered on Today too, until 30 words, a test, "I'm new" or ✕.
+function placeHintOn() {
+  if (!placeOn() || !S.path || S.path.welcomed || placeData() || placeIsNew()) return false;
+  if (typeof currentUser !== "undefined" && currentUser && !cloudLoadedOnce) return false; // (signed in: its progress may be on its way)
+  let n = 0;
+  for (const k in S.words) { const ws = S.words[k]; if (ws && !ws.vx && !/^[cv]x_/.test(k) && (ws.st || (ws.anki && ws.anki.reps)) && ++n >= PL.HINT_WORDS) return false; }
+  return true;
+}
+function placeHintHtml() {
+  if (!placeHintOn()) return "";
+  return `<div class="pl-hint"><button class="pl-hint-go" onclick="renderPlacement()"><span aria-hidden="true">🎯</span><span><b>${plT("Already know some {0}?", plLang())}</b><small>${plDraft() ? plT("Continue the placement test where you left off") : plT("Find your level in 5 to 10 minutes")}</small></span><span class="set-chev" aria-hidden="true">›</span></button><button class="pl-hint-x" onclick="placeHintClose()" aria-label="${plT("Close")}" title="${plT("Close")}">✕</button></div>`;
+}
+function placeHintClose() { S.path.welcomed = true; saveState(); renderHome(); }
 function placeSettingsHtml() {
   if (!placeOn()) return "";
   const D = placeData(), d = plDraft(), live = D && D.n > (D.un || 0);

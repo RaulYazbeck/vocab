@@ -76,6 +76,7 @@ function renderGrandmaHome(home) {
       ${top}
       <button class="tc-start gm-start ${done ? "calm" : ""}" onclick="gmStart()">${done ? "Practise more ▶" : got ? "Keep going ▶" : "Start ▶"}</button>
       <div class="gm-under">about ${GM_LEN[gmLen()].min} minutes</div>
+      ${typeof placeHintHtml === "function" ? placeHintHtml() : ""}
       ${first ? "" : gmWeekHtml()}
     </div>`;
 }

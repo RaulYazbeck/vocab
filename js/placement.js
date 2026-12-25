@@ -49,7 +49,7 @@ const PL = {
   KNOWN: 0.85, UNSURE: 0.35, SURER: 0.96, // how sure a skill is known: taken as known · its short test first · for "a bit earlier"
   PER_DAY: 15, PER_MAX: 40, SPREAD: 120, // words checked a day: usual, at most; the days a big pile may take
   RULES_A_DAY: 4, RULE_DAYS: 28, RULE_ST: 3, // first dates of the rules taken as known: 4 a day, over four weeks at least
-  UNDO_DAYS: 7, ASK_MIN: 0.2,
+  UNDO_DAYS: 7, HINT_WORDS: 30, ASK_MIN: 0.2,
 };
 const PL_DRAFT = (typeof STORAGE_KEY !== "undefined" ? STORAGE_KEY : "gv5") + "_placement";
 const plT = (s, ...a) => cxT(s, ...a);

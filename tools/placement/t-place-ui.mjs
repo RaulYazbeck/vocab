@@ -4,7 +4,7 @@
 //   • the result, "a bit earlier", accepted; Today and Settings after it
 //   • new words asked first: known → skipped and replaced, unknown → taught
 //   • a check in a session; taken back; 👵 Grandma mode; 🗣️ say it, don't type it
-//   • a learner with progress never sees the welcome
+//   • a learner with progress never sees the welcome; one with a few words gets a card on Today
 // SHOTS=dir: screenshots. Serve the repo (node tools/day/run-suite.mjs tools/placement/t-place-ui.mjs).
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.env.APP || "de", fr = app === "fr", shots = process.env.SHOTS || "";
@@ -16,7 +16,7 @@ const pause = ms => page.waitForTimeout(ms);
 const shot = async n => { if (shots) await page.screenshot({ path: `${shots}/${app}-${n}.png`, fullPage: true }); };
 const text = sel => page.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : ""; }, sel);
 const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-await page.evaluate(() => { window.speak = () => {}; localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })); document.querySelectorAll("body > .modal-overlay").forEach(m => m.click()); });
+await page.evaluate(() => { window.speak = () => {}; audioPrefs().asked = true; audioSavePrefs(); document.querySelectorAll("body > .modal-overlay").forEach(m => m.click()); });
 
 // ── first open ──
 await pause(200);
@@ -162,6 +162,33 @@ const ex = await page.evaluate(() => {
 });
 ok(ex.k && ex.b > 500 && /nothing|nada/i.test(ex.a) && ex.still, "with progress: what was studied stays; a bad second try changes nothing", ex);
 ok(!errors.length, "no page errors", errors.slice(0, 3));
+
+// ── used a little, never asked: the card on Today ──
+{
+  const b2 = await openApp({ course: true, profile: false, width: 360, height: 700 }), p = b2.page;
+  await p.evaluate(() => { window.speak = () => {}; audioPrefs().asked = true; audioSavePrefs(); document.querySelectorAll("body > .modal-overlay").forEach(m => m.click()); });
+  const has = () => p.evaluate(() => { renderHome(); return document.querySelectorAll(".pl-hint").length; });
+  const meet = n => p.evaluate(n => { let k = 0; for (const d of vocabGroups()[0].decks) for (let i = 0; i < d.words.length; i++) { if (k++ >= n) { saveState(); return; } if (!getWS(d.id, i).st) introduceWord(getWS(d.id, i)); } }, n);
+  const none = await has(); await meet(1); const one = await has(), txt = await p.evaluate(() => document.querySelector(".pl-hint").innerText);
+  ok(none === 0 && one === 1 && await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, "one word learned: the test offered on Today; a new learner has the welcome instead", { none, one });
+  ok(fr ? /¿Ya sabes algo/.test(txt) && !/\b(the|your|find)\b/i.test(txt) : /Already know some/.test(txt), "…in the app's language", txt);
+  if (shots) await p.screenshot({ path: `${shots}/${app}-13-hint.png`, fullPage: true });
+  const gm = await p.evaluate(() => { S.prefs.grandma = true; applyPrefClasses(); renderHome(); return document.querySelectorAll(".pl-hint").length; });
+  if (shots) await p.screenshot({ path: `${shots}/${app}-14-hint-grandma.png`, fullPage: true });
+  await p.evaluate(() => { S.prefs.grandma = false; applyPrefClasses(); });
+  const load = await p.evaluate(() => { currentUser = { uid: "x" }; cloudLoadedOnce = false; const a = placeHintOn(); cloudLoadedOnce = true; const b = placeHintOn(); currentUser = null; return [a, b]; });
+  ok(gm === 1 && !load[0] && load[1], "in Grandma mode too; signed in: only once the progress is here", { gm, load });
+  await meet(29); const at29 = await has(); await meet(30); const at30 = await has();
+  ok(at29 === 1 && at30 === 0, "until 30 words", { at29, at30 });
+  await p.evaluate(() => { Object.keys(S.words).slice(5).forEach(k => delete S.words[k]); invalidatePathScan(); renderHome(); });
+  await p.click(".pl-hint-go"); await p.waitForTimeout(80); const opened = await p.locator("#pl-go").count();
+  await p.click(".screen-top .back-btn"); await p.waitForTimeout(80);
+  const before = await p.evaluate(() => JSON.stringify(S.words)); await p.click(".pl-hint-x"); await p.waitForTimeout(80); const gone = await has();
+  await p.reload(); await p.waitForFunction(() => document.readyState === "complete" && typeof renderHome === "function" && typeof placeSettingsHtml === "function" && typeof S !== "undefined" && !!S.words); await p.waitForTimeout(300);
+  ok(opened === 1 && gone === 0 && await has() === 0 && await p.evaluate(() => /placement|nivel/i.test(placeSettingsHtml())) && before.length > 50, "a tap opens the test; ✕ closes it for good (still in Settings)", { opened, gone });
+  errors.push(...b2.errors); await b2.browser.close();
+  const b3 = await openApp({ course: true }); ok(await b3.page.evaluate(() => { renderHome(); return !document.querySelector(".pl-hint, .pl-welcome"); }), "someone who has used the app for a while: neither card nor welcome"); await b3.browser.close();
+}
 console.log(`\n${fail ? "FAILED" : "ok"}: ${pass} passed, ${fail} failed (${app})`);
 await browser.close();
 process.exit(fail ? 1 : 0);

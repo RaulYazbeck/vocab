@@ -632,6 +632,7 @@ const CXF_ES = {
   // the placement test (placement-ui.js)
   "French": "francés", "German": "alemán", "Welcome!": "¡Bienvenido!", "Where do you want to start?": "¿Dónde quieres empezar?",
   "I'm new to {0}": "Soy nuevo en {0}", "Start from the very first words": "Empieza desde las primeras palabras",
+  "Already know some {0}?": "¿Ya sabes algo de {0}?", "Find your level in 5 to 10 minutes": "Encuentra tu nivel en 5 a 10 minutos", "Close": "Cerrar",
   "I already know some {0}": "Ya sé algo de {0}", "A 5 to 10 minute test finds your place, even in the middle of a level": "Una prueba de 5 a 10 minutos encuentra tu lugar, incluso a la mitad de un nivel",
   "Continue the placement test where you left off": "Sigue la prueba de nivel donde la dejaste",
   "I already have an account": "Ya tengo una cuenta", "Sign in and get your progress back": "Inicia sesión y recupera tu progreso",
