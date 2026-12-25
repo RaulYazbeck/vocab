@@ -205,5 +205,23 @@ G.VX_RULES.forEach(r => ok(ids.has(r.sheet), `rule ${r.id} sheet ${r.sheet}`));
     ok(x && (x.v.refs || []).some(r => r.deckId === "b1_praeteritum"), `${inf}: still covers its Präteritum card`);
   });
 }
+// -ig verbs keep the -e in a du command (entschuldige!); the short form still counts.
+[["entschuldigen", "entschuldige"], ["bestätigen", "bestätige"], ["zeigen", "zeig"], ["steigen", "steig"]].forEach(([inf, du]) =>
+  ok(G.verbForms(inf).im.du === du, `${inf}: du command is ${du}`, G.verbForms(inf).im.du));
+ok(G.verbForms("entschuldigen").imAlt.du.includes("entschuldig"), "entschuldigen: the short form is still accepted");
+// The word-order rule shown after a sentence game (wordOrderRuleHtml).
+[
+  ["Weil ich krank bin, bleibe ich zu Hause.", /After weil/], ["Er hatte schon gegessen, als wir ankamen.", /After als/],
+  ["Warte, bis ich komme.", /After bis/], ["Ich spreche langsam, damit du mich verstehst.", /After damit/],
+  ["Als Kind durfte ich nicht fernsehen.", /modal verb sits/], ["Seit drei Stunden warten wir.", /Main clause/],
+  ["Seit der Operation kann ich mein Knie nicht mehr bewegen.", /modal verb sits/], ["Damit bin ich fertig.", /Main clause/],
+  ["Ich bin größer als du!", /Main clause/], ["Ich gehe zu Fuß nach Hause.", /Main clause/], ["Mein Bruder ist zu dünn.", /Main clause/],
+  ["Ich habe viel zu tun.", /zu \+ infinitive/], ["Ich habe vergeblich versucht, dich anzurufen.", /zu \+ infinitive/],
+  ["Kannst du mir helfen?", /question: the modal/], ["Ich möchte einen Kaffee.", /Main clause/],
+  ["Hast du gut geschlafen?", /haben\/sein comes first/], ["Ich habe gut geschlafen.", /haben\/sein in position 2/],
+  ["Kommst du mit?", /Yes\/no question: the verb/], ["In welcher Straße wohnen Sie?", /W-question/],
+  ["Öffne bitte das Fenster.", /A command/], ["Gehen Sie immer geradeaus.", /A command/], ["Mein neues Handy ist sehr praktisch.", /Main clause/],
+  ["Einen Kaffee, bitte!", /^$/], ["Bis morgen!", /^$/],
+].forEach(([de, re]) => { const r = G.wordOrderRuleHtml(de).replace(/<[^>]+>/g, ""); ok(re.test(r), `word-order rule: ${de}`, r); });
 console.log(`content: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

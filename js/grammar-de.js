@@ -286,20 +286,108 @@ function pluralRuleHtml(singularFull, plural) {
 }
 
 // ── WORD ORDER (for the "why" after a Sentence Builder miss) ──
-const SUBORD = ["weil", "dass", "ob", "wenn", "als", "obwohl", "damit", "bevor", "nachdem", "während", "seit", "seitdem", "bis", "sodass", "falls", "indem", "ohne dass"];
-const MODALS_ALL = /^(kann|kannst|können|könnt|muss|musst|müssen|müsst|will|willst|wollen|wollt|darf|darfst|dürfen|dürft|soll|sollst|sollen|sollt|möchte|möchtest|möchten|möchtet|konnte|musste|wollte|durfte|sollte)$/i;
+// Always conjunctions, wherever they stand — and those that are just as
+// often a preposition, an adverb or a comparison (seit drei Stunden, bis
+// morgen, größer als ich, damit bin ich fertig): a conjunction only at the
+// head of a clause that goes on like one (see subordOf).
+const SUBORD = ["weil", "dass", "ob", "wenn", "obwohl", "bevor", "nachdem", "sodass", "falls", "indem"];
+const SUBORD_MAYBE = ["als", "damit", "während", "seit", "seitdem", "bis"];
+const CLAUSE_SUBJ = /^(ich|du|er|sie|es|wir|ihr|man|der|die|das|ein|eine|kein|keine|mein|meine|dein|deine|sein|seine|ihre|unser|unsere|dieser|diese|dieses|alle|alles|jemand|niemand|mich|dich|sich|mir|dir|uns|euch|ihm|ihn|ihnen)$/;
+const MODALS_ALL = /^(kann|kannst|können|könnt|muss|musst|müssen|müsst|will|willst|wollen|wollt|darf|darfst|dürfen|dürft|soll|sollst|sollen|sollt|möchte|möchtest|möchten|möchtet|konnte|konntest|konnten|musste|musstest|mussten|wollte|wolltest|wollten|durfte|durftest|durften|sollte|solltest|sollten|könnte|könntest|könnten|müsste|müssten|dürfte|dürften)$/;
+const PERFEKT_AUX = /^(habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)$/;
+// "zu" + one of these is no infinitive (zu Ihnen, zu selten, zu allen).
+const ZU_NOT_INF = /^(ihnen|allen|beiden|vielen|meinen|deinen|seinen|ihren|unseren|euren|den|einen|selten|trocken|offen|bescheiden|zweien|dreien|oben|unten|hinten|morgen|gestern|wenigen|anderen|gen|innen|außen|jeden|diesen|welchen|keinen|einigen)$/;
+// Every finite form the engine knows, for "is there a verb at all?".
+let _finiteForms = null, _imForms = null;
+function finiteForms() {
+  if (_finiteForms) return _finiteForms;
+  const out = new Set(), add = o => o && Object.values(o).forEach(f => { if (f) out.add(f); });
+  ["sein", "haben", "werden", ...verbBank().verbs.map(v => v.inf)].forEach(inf => {
+    const known = verbBank().byInf.get(inf), F = known ? known.F : verbForms(inf);
+    if (F) { add(F.pr); add(F.pt); add(F.k2); add(F.k2own); add(F.im); add(F.imAlt && { du: (F.imAlt.du || [])[0] }); }
+  });
+  return (_finiteForms = out);
+}
+// The commands to one or more friends (komm, wartet) — less the words that
+// are mostly something else at the head of a sentence (mein, danke, tut).
+function imForms() {
+  if (_imForms) return _imForms;
+  _imForms = new Set();
+  verbBank().verbs.forEach(({ F }) => [F.im && F.im.du, F.im && F.im.ihr, ...((F.imAlt && F.imAlt.du) || [])].forEach(f => { if (f) _imForms.add(String(f).split(" ")[0]); }));
+  ["mein", "meine", "danke", "bitte", "tut", "ruhe", "dank", "liebe", "wolle", "mal"].forEach(w => _imForms.delete(w));
+  ["sei", "seid"].forEach(w => _imForms.add(w));
+  return _imForms;
+}
+// The conjunction a clause (its words, lower case) starts with, or "".
+function subordOf(c) {
+  const low = c.low;
+  const at = low.findIndex((t, i) => SUBORD.includes(t) && low.length > i + 2);
+  if (at >= 0) return low[at];
+  const i = /^(und|oder|aber|denn|erst)$/.test(low[0] || "") ? 1 : 0, w = low[i];
+  if (!SUBORD_MAYBE.includes(w) || !CLAUSE_SUBJ.test(low[i + 1] || "")) return "";
+  if (c.head && !c.comma) return ""; // Seit der Operation kann ich … : one clause, no conjunction
+  const last = low[low.length - 1];
+  return low.length > i + 2 && (finiteForms().has(last) || SEP.some(p => last.startsWith(p) && finiteForms().has(last.slice(p.length)))) ? w : "";
+}
+// The rule a sentence shows — "" when it has no verb to talk about
+// (Einen Kaffee, bitte!): no rule is better than a wrong one.
 function wordOrderRuleHtml(sentence) {
   if (!GR_DE) return typeof frWordOrderRuleHtml === "function" ? frWordOrderRuleHtml(sentence) : "";
-  const toks = String(sentence || "").replace(/[.,!?;:„“"]/g, " ").split(/\s+/).filter(Boolean);
-  const low = toks.map(t => t.toLowerCase());
-  const sub = low.find(t => SUBORD.includes(t));
-  if (sub) return `📏 After <strong>${escapeHtml(sub)}</strong> the conjugated verb goes to the <strong>end</strong> of that clause.`;
-  if (low.includes("zu") && /en$/.test(low[low.length - 1])) return "📏 With <strong>zu + infinitive</strong>, the infinitive goes last.";
-  if (toks.some(t => MODALS_ALL.test(t))) return "📏 A modal verb sits in position 2; the other verb goes to the <strong>end</strong> as an infinitive.";
-  if (low.some(t => /^(habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)$/.test(t)) && /^ge\p{L}+(t|en)$/u.test(low[low.length - 1])) return "📏 Perfekt: <strong>haben/sein</strong> in position 2, the participle at the <strong>end</strong>.";
-  if (/[?]\s*$/.test(sentence) && /^w/i.test(toks[0] || "")) return "📏 W-question: question word first, verb second.";
-  if (/[?]\s*$/.test(sentence)) return "📏 Yes/no question: the verb comes <strong>first</strong>.";
-  return "📏 Main clause: the conjugated verb is always in <strong>position 2</strong> — whatever comes first.";
+  // Its clauses: { w: words, low: lower case, q / cmd: its sentence ends in ? / !,
+  // comma: ends in one, head: begins a sentence, start: so, or after one word (Ja, ich komme) }.
+  const clauses = [];
+  let start = true, head = true;
+  (String(sentence || "").replace(/\b(z|d|u)\.\s?(B|h|a)\./g, "$1$2").match(/[^,;:.!?–—]+[,;:.!?–—]*/g) || []).forEach(c => {
+    const w = c.replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/).filter(t => /[\p{L}\p{N}]/u.test(t));
+    if (w.length) { clauses.push({ w, low: w.map(t => t.toLowerCase()), comma: /,/.test(c), start, head }); start = start && w.length === 1; head = false; }
+    if (/[.!?:]/.test(c)) {
+      for (let k = clauses.length - 1; k >= 0 && clauses[k].q === undefined; k--) { clauses[k].q = /\?/.test(c); clauses[k].cmd = /!/.test(c); }
+      start = head = true;
+    }
+  });
+  for (const c of clauses) {
+    const sub = subordOf(c);
+    if (sub) return `📏 After <strong>${escapeHtml(sub)}</strong> the conjugated verb goes to the <strong>end</strong> of that clause.`;
+  }
+  for (const c of clauses) {
+    const i = c.w.lastIndexOf("zu"), last = c.w[c.w.length - 1];
+    if ((i >= 0 && i === c.w.length - 2 && /^(\p{Ll}+(en|ern|eln)|\p{Ll}*tun|\p{Ll}*sein)$/u.test(last) && !ZU_NOT_INF.test(last))
+      || SEP.some(p => new RegExp("^" + p + "zu\\p{Ll}{2,}n$", "u").test(last) && verbInfKnown(last.replace(p + "zu", p))))
+      return "📏 With <strong>zu + infinitive</strong>, the infinitive goes last.";
+  }
+  const isFin = t => finiteForms().has(t);
+  for (const c of clauses) {
+    const last = c.w[c.w.length - 1], first = c.low[0], i = c.w.findIndex((t, k) => (k ? MODALS_ALL.test(t) : MODALS_ALL.test(c.low[0])));
+    // A yes/no question: the verb opens it.
+    const open = i === 0;
+    if (i >= 0 && c.w.length > i + 1 && /^\p{Ll}+n$/u.test(last) && !isNotInf(last))
+      return open ? "📏 Yes/no question: the modal verb comes <strong>first</strong>; the other verb goes to the <strong>end</strong> as an infinitive." : "📏 A modal verb sits in position 2; the other verb goes to the <strong>end</strong> as an infinitive.";
+    const a = c.low.findIndex(t => PERFEKT_AUX.test(t));
+    if (a >= 0 && c.w.length > a + 1 && /^\p{Ll}+(t|en)$/u.test(last) && isP2(last))
+      return a === 0 ? "📏 Yes/no question: <strong>haben/sein</strong> comes <strong>first</strong>, the participle goes to the <strong>end</strong>." : "📏 <strong>haben/sein</strong> in position 2, the participle at the <strong>end</strong>.";
+    if (!c.start || (c.w.length === 1 && c.comma)) continue;
+    const k = /^(bitte|also|na|ja|nein|und|aber|oder|denn)$/.test(first) && c.w.length > 1 ? 1 : 0, v = c.low[k], next = c.w[k + 1] || "";
+    const W = /^(wer|wen|wem|wessen|was|wann|wo|woher|wohin|warum|wieso|weshalb|wie|welche[rsmn]?|wo(r|v|m|f|g|z|b|d|h|n)\p{Ll}+)$/u;
+    // The verb of the clause: not a noun, nor an infinitive that ends a
+    // verbless line (Bitte nicht mit dem Fahrer sprechen).
+    const verbAt = c.w.findIndex((t, j) => j > k && /^\p{Ll}/u.test(t) && t !== "bitte" && isFin(t) && !(j === c.w.length - 1 && j > k + 1 && /en$/.test(t)));
+    if (c.q && verbAt > 0 && (W.test(v) || (!isFin(v) && W.test(c.low[k + 1] || "")))) return "📏 W-question: question word first, verb second.";
+    if (c.q && isFin(v) && !W.test(v)) return "📏 Yes/no question: the verb comes <strong>first</strong>.";
+    if (next && ((next === "Sie" && isFin(v)) || (imForms().has(v) && !/^(ich|du|er|sie|es|wir|ihr|man)$/.test(next)))) return "📏 A command: the verb comes <strong>first</strong>.";
+    // (a verb the engine doesn't list still shows: Die Sonne strahlt heute, Er deckte den Tisch)
+    const plain = !c.q && (/^(ich|du|er|sie|es|wir|ihr)$/.test(first) || (/^(der|die|das|ein|eine|mein|meine|sein|seine|unser|unsere)$/.test(first)
+      && c.w.some((t, j) => j > 1 && /^\p{Lu}/u.test(c.w[j - 1]) && /^\p{Ll}{2,}(t|te|ten)$/u.test(t) && !/^(mit|seit|nicht|heute|bitte|jetzt|statt|selbst|gut)$/.test(t))));
+    if (verbAt > 0 || (plain && c.w.length > 2)) return "📏 Main clause: the conjugated verb is always in <strong>position 2</strong> — whatever comes first.";
+  }
+  return "";
+}
+function verbInfKnown(inf) { return verbBank().byInf.has(inf) || verbBank().byInf.has("sich " + inf); }
+// A last word in -n that is no infinitive after a modal (Ich möchte zwei von ihnen).
+function isNotInf(t) { return ZU_NOT_INF.test(t) || /^(von|in|an|ein|hin|schon|nun|dann|denn|gern|zehn|sieben|zusammen|draußen|drinnen|daneben|dagegen|kennen gelernt)$/.test(t); }
+let _p2Forms = null;
+function isP2(t) {
+  if (!_p2Forms) _p2Forms = new Set(verbBank().verbs.map(v => v.F.p2).filter(Boolean));
+  return _p2Forms.has(t) || (/^(\p{Ll}+)?ge\p{Ll}{2,}(t|en)$/u.test(t) && !/^(gern|gegen|gestern|gut|genug|gesund|bekannt|geehrt)$/.test(t));
 }
 
 // ── 2. VERB FORMS ─────────────────────────────
@@ -540,6 +628,9 @@ function verbForms(inf, data = {}) {
   else if (eToI) du = pre + p3core.replace(/t$/, "");
   else if (eln) du = stem.replace(/el$/, "le");
   else if (ern || needsE(stem)) du = stem + "e";
+  // entschuldige!, bestätige!, beruhige dich!: -ig verbs keep the -e.
+  // (Not zeig!, steig!, schweig! — and "entschuldig" still counts.)
+  else if (/[^e]ig$/.test(stem)) { du = stem + "e"; duAlt = [stem]; }
   else { du = stem; duAlt = [stem + "e"]; }
   if (base === "tun") { du = pre + "tu"; duAlt = [pre + "tue"]; }
   F.impersonal = IMPERSONAL.test(P.inf);
@@ -664,7 +755,7 @@ function verbRuleHtml(F, tense, person) {
   if (tense === "im") {
     if (person === "Sie") return "📏 Sie-imperative: infinitive + Sie — prefix at the end.";
     if (person === "ihr") return "📏 ihr-imperative = the ihr form, without ihr.";
-    return F.eToI ? "📏 e → i/ie verbs keep the change in the du-imperative, with no ending: nimm, lies, gib." : "📏 du-imperative = the stem (no du, no -st); add -e after -t/-d: warte!";
+    return F.eToI ? "📏 e → i/ie verbs keep the change in the du-imperative, with no ending: nimm, lies, gib." : "📏 du-imperative = the stem (no du, no -st); add -e after -t/-d and -ig: warte!, entschuldige!";
   }
   return "";
 }
