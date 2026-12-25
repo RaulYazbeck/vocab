@@ -52,6 +52,7 @@ const course = lang => {
     C(p + "t-width", lang, "tools/course/t-width.mjs", L, { browser: true, needs }),
     C(p + "t-read", lang, "tools/course/t-read.mjs", L, { browser: true, needs }),
     C(p + "t-stuck", lang, "tools/course/t-stuck.mjs", [], { browser: true, needs, env: lang === "fr" ? { APP: "fr" } : {} }),
+    C(p + "t-sides", lang, "tools/course/t-sides.mjs", [], { browser: true, needs, env: lang === "fr" ? { APP: "fr" } : {} }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
       C(p + "t-edge", lang, "tools/course/t-edge.mjs", [], { browser: true }),

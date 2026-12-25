@@ -500,10 +500,51 @@ function cxfClauseLast(a) {
   if (!m || m[2].trim().split(/\s+/).length < 2 || !/\s/.test(m[3].trim())) return [];
   return [cxfCap(m[3].trim()) + " " + m[1].toLowerCase() + m[2].trim() + m[4]];
 }
-function cxfOrders(ans) {
+// The other joining words turn too, both ways: «Je reste ici parce qu'il
+// pleut» ↔ «Parce qu'il pleut, je reste ici», «Avant de sortir, éteins la
+// lumière» ↔ «Éteins la lumière avant de sortir». Not comme (always first),
+// sauf si, comme si, si seulement, a reported question (je ne sais pas si /
+// quand …), «si beau», «Pour conclure, …».
+const CXF_SIDE_SUBJ = "(?:je |j'|tu |il |ils |elle |elles |on |nous |vous |ce |c'|ça |le |la |l'|les |un |une |mon |ma |mes |ton |ta |tes |son |sa |ses |notre |nos |votre |vos |leur |leurs |tout |papa |maman |mamie |papi |[A-ZÉ][a-zéèëï]+ )";
+const CXF_SIDE = `(?:(?:si |s'|quand |lorsqu(?:e |')|dès qu(?:e |')|parce qu(?:e |')|pendant qu(?:e |')|depuis qu(?:e |')|bien qu(?:e |')|même (?:si |s')|avant qu(?:e |')|après qu(?:e |')|pour qu(?:e |')|jusqu'à ce qu(?:e |'))${CXF_SIDE_SUBJ}|après (?:avoir|être|s'être|m'être|t'être|nous être|vous être) |(?:avant d(?:e |')|pour |sans |au lieu d(?:e |'))(?:(?:ne pas |me |te |se |nous |vous |le |la |les |lui |leur |y |en )?(?:[mtsl]')?)?[a-zàâçéèêëîïôûœ]+(?:er|ir|re)(?![a-zéèêàçûîô])|en (?:me |te |se |nous |vous )?[a-zàâçéèêëîïôûœ']+ant(?![a-zéè]))`;
+const CXF_SIDE_NOUN = /^(?:pour|sans|avant de|avant d'|au lieu de) ?(?:le |la |les |l')?(?:avenir|mémoire|petit-déjeuner|voiture|première|dernière|sucre|histoire|affaire|heure|centre|théâtre|semestre|lettre|mer|père|mère|frère|bière|hiver|soir|loisir|plaisir|espoir|métier|quartier|papier|dossier|escalier|février|janvier|cuisinière|rivière|litre|titre|livre|chambre|fenêtre|montre|octobre|septembre|novembre|décembre|cancer|désir|verre|terre|guerre|nature|culture|lecture|facture|peinture|ceinture|température|manière|matière|infirmière|lumière|carrière|arrière|colère|colocataire|propriétaire|salaire|anniversaire|dictionnaire|commissaire)(?![a-zà-ÿ])|^(?:pour|avant) le (?:dîner|déjeuner|goûter)|^en avant/i;
+const CXF_SIDE_1 = new RegExp(`^((?:Oui|Non|Si), )?(${CXF_SIDE}[^,.;:!?—]*), ([^,.;:!?—]+?)( ?[.!?]+)$`);
+const CXF_SIDE_9 = new RegExp(`^((?:Oui|Non|Si), )?([^,.;:!?—]+?) (${CXF_SIDE}[^,.;:!?—]*?)( ?[.!?]+)$`);
+// (its first word small, for the pattern: «Quand il pleut, …», «Oui, si …»)
+const cxfSideSmall = a => a.replace(/^((?:Oui|Non|Si), )?(\p{Lu})/u, (x, l, c) => (l || "") + c.toLowerCase());
+function cxfSideFlips(ans) {
+  const a = String(ans || "").trim().replace(CXF_APOS, "'"), out = [];
+  // (Pour conclure, … · s'il vous plaît has its own rule · une table pour quatre · j'aimerais bien que …)
+  if (/^((oui|non|si), )?(si seulement|pour (conclure|finir|terminer|résumer|commencer))|s'il (te|vous) pla|pour (quatre|notre|votre|autre|hier)\b|\b(aim|voudr|préfér)\S+ bien qu/i.test(a)) return out;
+  const low = s => { const w = s.trim().split(" "); if (cxfSmallStart(w[0])) w[0] = w[0].charAt(0).toLowerCase() + w[0].slice(1); return w.join(" "); };
+  const say = (lead, t, end) => { out.push((lead ? lead + low(t) : cxfCap(t)) + end); };
+  let m = CXF_SIDE_1.exec(cxfSideSmall(a));
+  if (m) {
+    // (Quand papa arrive, il mange → «Il mange quand papa arrive»: someone else)
+    const c = /^(?:si |s'|quand |lorsqu(?:e |')|même (?:si |s')|jusqu'à ce qu(?:e |')|\S+ qu(?:e |'))(.*)$/i.exec(m[2]);
+    const noun = !!c && !/^(je |j'|tu |ils? |elles? |on |nous |vous |ce |c'|ça |tout )/i.test(c[1]);
+    if (!(noun && /^(ils?|elles?)\b/i.test(m[3]))) say(m[1], low(m[3]) + " " + low(m[2]), m[4]);
+    return out;
+  }
+  m = CXF_SIDE_9.exec(a);
+  if (!m || /^(que|qu'|qui|où|comment|pourquoi)\b/i.test(m[2]) && !/^(si|s'|quand|lorsqu|dès)/i.test(m[3])) return out;
+  const main = m[2], side = m[3];
+  if (/(^| )(sauf|comme|même|surtout|seulement|juste|et|mais|ou|assez|trop|jamais|aussi|à)$/i.test(main) || /(^| )(que|qu'\S+)( |$)/i.test(main.replace(/^(qu')?est-ce qu(e |')/i, "").replace(/ est-ce qu(e |')/gi, " "))) return out;
+  if (/^(si|s'|quand)/i.test(side) && /(^|[ '-])(sa(is|it|v\S+|ur\S+)|dema\S+|dis|dit|dire|ignor\S+|voir|regard(e|er|ez))(?=$| |-)/i.test(main)) return out;
+  // (pour l'avenir, sans sucre, en avant: a noun, no verb · la date pour s'inscrire est …: it belongs to the noun)
+  if (CXF_SIDE_NOUN.test(side) || /^(pour|sans|avant d|au lieu) ?.* (est|sont|était|a|ont)( |$)/i.test(side) && !/^(pour|avant) qu/i.test(side)) return out;
+  // (On signe quand le bail ?)
+  if (/^quand (le|la|les|un|une) \S+$|^quand l'\S+$/i.test(side)) return out;
+  if (/^(pour|sans) (?!que|qu')/i.test(side) && /(^| )(viens|vient|venu(e|s|es)?|c'est|il faut|assez|trop)( |$)/i.test(main)) return out;
+  say(m[1], side + ", " + low(main), m[4]);
+  return out;
+}
+// The side sentence is the first part of the answer.
+const cxfSideFirst = a => /^((oui|non|si), )?[^,]+, /i.test(a) && CXF_SIDE_1.test(cxfSideSmall(String(a).trim().replace(CXF_APOS, "'")));
+function cxfOrders(ans, flip = true) {
   const a = String(ans || "").trim();
   if (!a) return [];
-  return [...cxfQuestionForms(a), ...cxfTimeForms(a), ...cxfClauseLast(a)];
+  return [...cxfQuestionForms(a), ...cxfTimeForms(a), ...cxfClauseLast(a), ...(flip ? cxfSideFlips(a) : [])];
 }
 
 // ── POLITE WORDS (the 💬 units) ────────────────
@@ -629,6 +670,10 @@ function cxfElision(T, A) {
 // English as course-de.js and course-ui.js write it → Spanish. {0} {1}: the
 // values. The verb track's VXF_ES is asked too (the words both share).
 const CXF_ES = {
+  "The sentence is right, but here start with the other part: **{0}** …": "La oración está bien, pero aquí empieza con la otra parte: **{0}** …",
+  "The sentence is right, but here this part goes last.": "La oración está bien, pero aquí esa parte va al final.",
+  "With the side sentence in front, the main verb comes right after the comma: …, **{0}** …": "Con la oración secundaria delante, el verbo principal va justo después de la coma: …, **{0}** …",
+  "≈ Same answer — change its order first": "≈ La misma respuesta — primero cambia el orden",
   // the placement test (placement-ui.js)
   "French": "francés", "German": "alemán", "Welcome!": "¡Bienvenido!", "Where do you want to start?": "¿Dónde quieres empezar?",
   "I'm new to {0}": "Soy nuevo en {0}", "Start from the very first words": "Empieza desde las primeras palabras",
@@ -1285,7 +1330,7 @@ const CXF = {
   lang: "fr", langName: "French", locale: "es-MX", let: CXF_LET, up: CXF_UP, deckKey: "fr",
   strict: cxfStrict, loose: cxfLoose, toks: cxfToks, words: cxfWords, soft: cxfSoft, spokenNe: cxfSpokenNe, spokenTu: cxfSpokenTu, payPaie: cxfPayPaie, femSelf: cxfFemSelf, extraAccent: cxfExtraAccent, choice: cxfChoice,
   grammarTok: CXF_GRAMMAR_TOK, endingSlip: cxfEndingSlip, elision: cxfElision, contract: cxfContract, genderMiss: cxfGenderMiss, nearness: cxfNearness, digits: cxfDigits, digitsBest: cxfDigitsBest,
-  polite: cxfPolite, orders: cxfOrders, wrongOrder: cxfWrongOrder, subj: CXF_SUBJ, smallStart: cxfSmallStart,
+  polite: cxfPolite, orders: cxfOrders, flips: cxfSideFlips, sideFirst: cxfSideFirst, wrongOrder: cxfWrongOrder, subj: CXF_SUBJ, smallStart: cxfSmallStart,
   placeGiven: /^(pas|jamais|plus|aussi|déjà|encore|toujours|souvent|bien|très|vraiment|beaucoup|vite|ici|là)$/i,
   foreign: cxfForeign, frenchish: cxfFrenchish, sayLabel: CXF_SAY_LABEL, tensePart: CXF_TENSE_PART, quizNotSaid: cxfQuizNotSaid,
   genPersons: cxfGenPersons, genQ: cxfGenQ, genForm: cxfGenForm, genSay: cxfGenSay, stem: cxfStem, noteVerbs: cxfNoteVerbs,

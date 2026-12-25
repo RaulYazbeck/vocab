@@ -86,7 +86,7 @@ cxPack({
           { q: "Wir fangen jetzt an. (sollen)", a: ["Wir sollen jetzt anfangen.", "Jetzt sollen wir anfangen."], r: ["gs:pr6.r3"], vf: [["sollen", "pr", "wir"]] },
         ] },
         // ── our own: after weil and dass the verb is whole, at the end ──
-        { id: "dsep.w", t: "transform", fixed: true, title: "…, weil ich früh aufstehe", how: "Join them with the word in brackets. The verb goes to the end in one piece.", items: [
+        { id: "dsep.w", t: "transform", fixed: true, flip: true, title: "…, weil ich früh aufstehe", how: "Join them with the word in brackets. The verb goes to the end in one piece.", items: [
           { q: "Ich bin müde. Ich stehe jeden Tag um fünf auf. (weil)", a: ["Ich bin müde, weil ich jeden Tag um fünf aufstehe."], r: ["gs:pr6.trap"] },
           { q: "Ich weiß es. Der Zug kommt um acht an. (dass)", a: ["Ich weiß, dass der Zug um acht ankommt."], r: ["gs:pr6.trap"] },
           { q: "Wir warten noch. Lea ruft gleich an. (weil)", a: ["Wir warten noch, weil Lea gleich anruft."], r: ["gs:pr6.trap"] },

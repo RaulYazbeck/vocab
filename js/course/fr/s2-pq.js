@@ -103,7 +103,7 @@ cxPack({
         ] },
         { id: "fx.pq.5", t: "translate", end: true, title: "Dilo en francés: ya había…", how: "Traduce. Lo que pasó **antes** va en plus-que-parfait.", items: [
           { q: "Había olvidado mi pasaporte.", a: ["J'avais oublié mon passeport."], r: ["gs:pq1.r1"], vf: [["oublier", "pq", "je"]] },
-          { q: "Ella ya se había ido cuando llamé.", a: ["Elle était déjà partie quand j'ai appelé.", "Elle était déjà partie quand j'ai téléphoné."], also: ["Quand j'ai appelé, elle était déjà partie.", "Elle était déjà partie lorsque j'ai appelé."], r: ["gs:pq1.r2", "gs:pq2.r1"], vf: [["partir", "pq", "elle"]] },
+          { q: "Ella ya se había ido cuando llamé.", a: ["Elle était déjà partie quand j'ai appelé.", "Elle était déjà partie quand j'ai téléphoné."], also: ["Elle était déjà partie lorsque j'ai appelé."], r: ["gs:pq1.r2", "gs:pq2.r1"], vf: [["partir", "pq", "elle"]] },
           { q: "Tenía hambre porque no había desayunado. (yo)", a: ["J'avais faim parce que je n'avais pas pris de petit-déjeuner.", "J'avais faim parce que je n'avais pas pris mon petit-déjeuner."], also: ["J'avais faim parce que je n'avais pas petit-déjeuné.", "J'avais faim car je n'avais pas pris de petit-déjeuner.", "J'avais faim parce que je n'avais pas pris le petit-déjeuner."], r: ["gs:pq2.r3"], vf: [["prendre", "pq", "je"]] },
           { q: "Nunca habíamos comido eso.", a: ["Nous n'avions jamais mangé ça.", "On n'avait jamais mangé ça."], also: ["Nous n'avions jamais mangé cela.", "On n'avait encore jamais mangé ça."], r: ["gs:pq2.r2"] },
           { q: "El banco ya había cerrado.", a: ["La banque avait déjà fermé.", "La banque était déjà fermée."], r: ["gs:pq2.r2", "gs:pq1.r1"] },

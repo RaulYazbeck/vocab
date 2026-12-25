@@ -100,7 +100,7 @@ cxPack({
           { q: "Se gana dinero trabajando.", a: ["On gagne de l'argent en travaillant."], also: ["C'est en travaillant qu'on gagne de l'argent."], r: ["gs:ge2.r2", "gs:ge1.r1"], vf: [["travailler", "ge", "il"]] },
           { q: "¿Qué estás haciendo?", a: ["Qu'est-ce que tu fais ?", "Qu'est-ce que tu es en train de faire ?", "Tu fais quoi ?", "Tu es en train de faire quoi ?", "Que fais-tu ?", "Qu'est-ce que vous faites ?", "Que faites-vous ?"], also: ["Tu fais quoi, là ?", "Qu'es-tu en train de faire ?", "Qu'est-ce que tu fais là ?"], r: ["gs:ge2.r1"] },
           { q: "Al salir, cierra la puerta. (tú)", a: ["En sortant, ferme la porte.", "En partant, ferme la porte.", "Ferme la porte en sortant.", "Ferme la porte en partant."], r: ["gs:ge2.r3"] },
-          { q: "Sabiendo la verdad, no puedo callarme.", a: ["En sachant la vérité, je ne peux pas me taire.", "Sachant la vérité, je ne peux pas me taire."], also: ["Je ne peux pas me taire en sachant la vérité.", "Connaissant la vérité, je ne peux pas me taire."], r: ["gs:ge1.r3"], vf: [["savoir", "ge", "je"]] },
+          { q: "Sabiendo la verdad, no puedo callarme.", a: ["En sachant la vérité, je ne peux pas me taire.", "Sachant la vérité, je ne peux pas me taire."], also: ["Connaissant la vérité, je ne peux pas me taire."], r: ["gs:ge1.r3"], vf: [["savoir", "ge", "je"]] },
         ] },
         { id: "fx.ge.5", t: "compose", end: true, title: "Constrúyela tú", how: "El segundo verbo va con **en** + *-ant*. El primero, en presente.", items: [
           { w: ["il", "travailler", "écouter", "de la musique"], a: ["Il travaille en écoutant de la musique."], r: ["gs:ge2.r1"], vf: [["écouter", "ge", "il"]] },

@@ -999,6 +999,11 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
   // the clause with si / quand may come last — only this way round
   ok(chk("Si tu veux, je t'aide.", "Je t'aide si tu veux.").ok && chk("Dès qu'il arrive, on mange.", "On mange dès qu'il arrive.").ok, "Si A, B = B si A");
   ok(!chk("Si tu veux, je t'aide.", "Je t'aide si tu veux.", { fixed: true }).ok && !C.CXF.orders("Je ne sais pas si tu viens.").length, "…not when the order is fixed, nor for a reported question");
+  // the side sentence in front or last, both ways, with the other joining words
+  for (const [a, t] of [["Je reste ici parce qu'il pleut.", "Parce qu'il pleut, je reste ici."], ["Je dormais quand tu as appelé.", "Quand tu as appelé, je dormais."], ["Bien qu'il soit tard, je lis.", "Je lis bien qu'il soit tard."], ["Elle éteint la télé avant de sortir.", "Avant de sortir, elle éteint la télé."], ["En sortant, ferme la porte.", "Ferme la porte en sortant."], ["Appelle-moi si tu as un problème.", "Si tu as un problème, appelle-moi."], ["Qu'est-ce que tu feras quand tu seras grand ?", "Quand tu seras grand, qu'est-ce que tu feras ?"]]) ok(chk(a, t).ok, `both ways: «${t}»`, J(chk(a, t)));
+  for (const a of ["Je ne sais pas quand il vient.", "Vous savez si c'est ouvert demain ?", "Il parle comme s'il était le chef.", "On sort, sauf s'il pleut.", "Comme il pleut, je reste ici.", "Je suis si fatigué que je dors.", "Une table pour quatre.", "Pour conclure, je suis contre.", "J'aimerais bien que tu m'écrives.", "Elle s'est levée tôt.", "Le yaourt nature est sans sucre.", "Quand papa arrive, il mange."].filter(x => x)) ok(!C.CXF.flips(a).length, `one way only: «${a}»`, J(C.CXF.flips(a)));
+  { const st = C.CX.sets["f16.9"], it = st.items[0], r = C.cxCheck(it, "Tu aurais compris si tu avais été là, écouté.", C.cxSection(st.sec)); ok(!r.ok, "a wrong one stays wrong"); }
+  { const st = C.CX.sets["f11.20"], it = st.items.find(x => /^Puisque/.test(x.a[0])); ok(C.cxFlipOff(it), "an exercise with a fixed order doesn't turn"); }
   // messages that weren't true of the sentence
   ok(!/que\*\* \(/.test(run("f9.45", 0, "J'étais fatigué car j'avais mal dormi.").msg || ""), "car: not «falta que»");
   ok(!/Falta \*\*été/.test(run("f18.3", 0, "Cette église fut construite en 1850.").msg || ""), "fut: it says it's literary");
@@ -1072,7 +1077,7 @@ for (const sec of C.CX.sections.filter(s => s.stage === 1 && s.built)) for (cons
     n++;
     const sec = C.cxSection(st.sec), r = C.cxCheck(it, a, sec);
     if (!r.ok || !(it.a || []).includes(r.right) && !r.soft.length) ok(false, `${id}: «${a}» is right and answers with a taught line`, J(r));
-    if (C.cxCheck({ ...it, also: null }, a, sec).ok) ok(false, `${id}: «${a}» needs no \`also\`: the checker takes it by itself`);
+    if (C.cxCheck({ ...it, also: null, noflip: C.cxFlipOff(it) }, a, sec).ok) ok(false, `${id}: «${a}» needs no \`also\`: the checker takes it by itself`);
     if (/\d/.test(a) && !/\d/.test(it.a.join("") + it.q) || /[^\s] ?[?!]$/.test(a) && !/ [?!]$/.test(a) || /\s{2}/.test(a)) ok(false, `${id}: «${a}» is written as French is`);
     if (C.cxSayAll(it, st).includes(a)) ok(false, `${id}: «${a}» is never asked to be recorded`);
   }

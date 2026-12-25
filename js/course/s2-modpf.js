@@ -148,7 +148,7 @@ cxPack({
           { q: "Ich habe ihn noch nie gemocht.", a: ["Ich mochte ihn noch nie.", "Ich mochte ihn nie."], r: ["mpf.prat"] },
         ] },
         // ── our own: in a side sentence ──
-        { id: "dmpf.sub", t: "transform", fixed: true, title: "…, weil ich habe arbeiten müssen", how: "Join with weil or dass, in the Perfekt: haben goes before the two infinitives.", items: [
+        { id: "dmpf.sub", t: "transform", fixed: true, flip: true, title: "…, weil ich habe arbeiten müssen", how: "Join with weil or dass, in the Perfekt: haben goes before the two infinitives.", items: [
           { q: "Ich bin zu spät gekommen. (weil) Ich habe den Bus nehmen müssen.", a: ["Ich bin zu spät gekommen, weil ich den Bus habe nehmen müssen."], r: ["mpf.sub"] },
           { q: "Er ist nicht gekommen. (weil) Er hat arbeiten müssen.", a: ["Er ist nicht gekommen, weil er hat arbeiten müssen."], r: ["mpf.sub"] },
           { q: "Es tut mir leid. (dass) Ich habe nicht anrufen können.", a: ["Es tut mir leid, dass ich nicht habe anrufen können."], r: ["mpf.sub"] },

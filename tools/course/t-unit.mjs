@@ -1462,6 +1462,21 @@ for (const [a, t, says] of [
   const ms = at.map(([x, sc]) => C.cxCheck(x, t, sc)).filter(x => !x.ok).map(x => x.msg || "");
   ok(ms.length && (says[0] === "!" ? ms.every(m => !m.includes(says.slice(1))) : ms.some(m => m.includes(says))), `why it's wrong: «${t}» ${says[0] === "!" ? "does not say" : "says"} «${says.replace(/^!/, "")}»`, ms);
 }
+// ── the side sentence in front or last: both right, where the exercise doesn't say which ──
+{
+  const at = (id, a) => { const st = C.CX.sets[id], it = st.items.find(x => x.a[0] === a); if (!it) throw new Error(`${id}: «${a}» is gone`); return [it, C.cxSection(st.sec)]; };
+  const chk = (id, a, t) => { const [it, sec] = at(id, a); return C.cxCheck(it, t, sec); };
+  const J1 = "Ich gehe heute nicht joggen, weil es regnet.";
+  for (const t of ["Weil es regnet, gehe ich heute nicht joggen.", "weil es regnet gehe ich heute nicht joggen", "Heute gehe ich nicht joggen, weil es regnet.", "Ich gehe nicht joggen, weil es heute regnet.", "Weil es heute regnet, gehe ich nicht joggen."]) ok(chk("dp.sub", J1, t).ok, `weil: «${t}»`, J(chk("dp.sub", J1, t)));
+  for (const t of ["Weil es regnet, ich gehe heute nicht joggen.", "Weil es regnet ich gehe nicht heute joggen"]) { const r = chk("dp.sub", J1, t); ok(!r.ok && /right after the comma: …, \*\*gehe ich\*\*/.test(r.msg || ""), `verb after the comma, said so: «${t}»`, J(r)); }
+  ok(!chk("dp.sub", J1, "Weil regnet es, gehe ich heute nicht joggen.").ok && !chk("dp.sub", J1, "Gehe ich heute nicht joggen, weil es regnet.").ok, "weil: the verb last in its part, the main one second");
+  for (const [id, a, t] of [["dp.sub", "Wenn ich Zeit habe, komme ich mit.", "Ich komme mit, wenn ich Zeit habe."], ["dp.sub", "Wenn ich Zeit habe, komme ich mit.", "Wenn ich Zeit habe, dann komme ich mit."], ["dp.cj", "Warte hier, bis ich zurückkomme.", "Bis ich zurückkomme, warte hier."], ["d14.9", "Mein Onkel wohnt in Lugano, weil es dort warm ist.", "Weil es dort warm ist, wohnt mein Onkel in Lugano."], ["dzu.um", "Wir sparen, um ein Auto zu kaufen.", "Um ein Auto zu kaufen, sparen wir."], ["d26.27", "Wenn ich Zeit hätte, würde ich meine Oma besuchen.", "Ich würde meine Oma besuchen, wenn ich Zeit hätte."]]) ok(chk(id, a, t).ok, `both ways: «${t}»`, J(chk(id, a, t)));
+  // the exercise says which part comes first: not a miss at once — said so, one more try
+  for (const [id, a, t] of [["dsub.f", "Wenn ich Zeit habe, komme ich mit.", "Ich komme mit, wenn ich Zeit habe."], ["dcj.nach", "Nachdem ich gefrühstückt habe, gehe ich zur Arbeit.", "Ich gehe zur Arbeit, nachdem ich gefrühstückt habe."]]) { const r = chk(id, a, t); ok(!r.ok && r.near && r.order && /start with the other part/.test(r.msg), `${id}: the other way round is right German, not what's asked`, J(r)); }
+  for (const a of ["Ich weiß, dass du kommst.", "Ich weiß nicht, ob er kommt.", "Du siehst aus, als ob du müde wärst.", "Du siehst aus, als wärst du müde.", "Er ist größer, als ich dachte.", "Es ist schwierig, um fünf Uhr aufzustehen.", "Können Sie mir sagen, um wie viel Uhr der Zug ankommt?", "Ja, damit bin ich einverstanden.", "Das kann ich nicht entscheiden, da muss ich erst fragen.", "Bis zur Ampel geradeaus, dann links.", "Das ist der Mann, der hier wohnt."]) ok(!C.cxSideFlips(a).length, `one way only: «${a}»`, J(C.cxSideFlips(a)));
+  ok(C.cxSideFlips("Wenn Peter Zeit hat, kommt er.").length === 0, "«Er kommt, wenn Peter …» would be someone else");
+  ok(C.cxSideFlips("Sie bleibt im Bett, weil sie Fieber hat.")[0] === "Weil sie Fieber hat, bleibt sie im Bett." && C.cxSideFlips("Wenn Sie Zeit haben, kommen Sie doch vorbei!")[0] === "Kommen Sie doch vorbei, wenn Sie Zeit haben!", "sie and Sie are written as they should be");
+}
 // ── answers tried by hand (natural.txt): + right, - wrong; `also` and the everyday synonyms ──
 {
   let n = 0;
@@ -1478,7 +1493,7 @@ for (const [a, t, says] of [
     for (const a of it.also || []) {
       k++; const r = C.cxCheck(it, a, sec);
       if (!r.ok || !it.a.includes(r.right) && !r.soft.length) bad.push(`${st.id}: «${a}» answers with a taught line`);
-      if (C.cxCheck({ ...it, also: null }, a, sec).ok) bad.push(`${st.id}: «${a}» needs no \`also\``);
+      if (C.cxCheck({ ...it, also: null, noflip: C.cxFlipOff(it) }, a, sec).ok) bad.push(`${st.id}: «${a}» needs no \`also\``);
       if (C.cxSayAll(it, st).includes(a)) bad.push(`${st.id}: «${a}» is never asked to be recorded`);
     }
     for (const a of C.cxSwaps(it)) { w++; if (!C.cxCheck(it, a, sec).ok) bad.push(`${st.id}: the synonym «${a}» is refused`); }

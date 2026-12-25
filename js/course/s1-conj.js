@@ -359,7 +359,7 @@ cxPack({
         ] },
         // ── Production: build it, say it ──
         { id: "dp.sub", t: "compose", end: true, title: "Build it yourself", how: "Make a sentence. After weil, dass and wenn, the verb goes last.", items: [
-          { w: ["ich", "gehen", "heute", "nicht", "joggen", "weil", "es", "regnen"], a: ["Ich gehe heute nicht joggen, weil es regnet."], r: ["sub.end"] },
+          { w: ["ich", "gehen", "heute", "nicht", "joggen", "weil", "es", "regnen"], a: ["Ich gehe heute nicht joggen, weil es regnet."], also: ["Ich gehe nicht joggen, weil es heute regnet."], r: ["sub.end"] },
           { w: ["ich", "wissen", "dass", "du", "viel", "Arbeit", "haben"], a: ["Ich weiß, dass du viel Arbeit hast."], r: ["sub.dass"] },
           { w: ["er", "sagen", "dass", "der Zug", "Verspätung", "haben"], a: ["Er sagt, dass der Zug Verspätung hat."], r: ["sub.dass"] },
           { w: ["wir", "kaufen", "ein Auto", "weil", "wir", "auf dem Land", "wohnen"], a: ["Wir kaufen ein Auto, weil wir auf dem Land wohnen."], r: ["sub.end"] },
@@ -369,7 +369,7 @@ cxPack({
           { k: "translate", q: "If it's nice tomorrow, we'll go hiking.", a: ["Wenn es morgen schön ist, gehen wir wandern.", "Wenn das Wetter morgen schön ist, gehen wir wandern.", "Wenn es morgen schön ist, wandern wir.", "Wir gehen wandern, wenn es morgen schön ist.", "Wir gehen morgen wandern, wenn es schön ist."], r: ["sub.first", "sub.wenn"] },
           { k: "translate", q: "She says that she can't come today.", a: ["Sie sagt, dass sie heute nicht kommen kann."], r: ["sub.two", "sub.mid"] },
           { k: "translate", q: "Call me when you're at home. (du)", a: ["Ruf mich an, wenn du zu Hause bist."], also: ["Rufe mich an, wenn du zu Hause bist."], r: ["sub.wenn"] },
-          { k: "translate", q: "Because the lift is broken, we're taking the stairs.", a: ["Weil der Lift kaputt ist, nehmen wir die Treppe.", "Weil der Aufzug kaputt ist, nehmen wir die Treppe."], also: ["Wir nehmen die Treppe, weil der Lift kaputt ist.", "Wir nehmen die Treppe, weil der Aufzug kaputt ist."], r: ["sub.first"] },
+          { k: "translate", q: "Because the lift is broken, we're taking the stairs.", a: ["Weil der Lift kaputt ist, nehmen wir die Treppe.", "Weil der Aufzug kaputt ist, nehmen wir die Treppe."], r: ["sub.first"] },
         ] },
         { id: "dw.sub", t: "write", end: true, title: "Write your own", how: "Write in your own words. It is saved for Claude to correct.", items: [
           { q: "Why do you live where you live? Give three reasons with weil.", model: ["Ich wohne in Winterthur, weil die Mieten nicht so hoch sind, weil ich in Zürich arbeite und weil es hier viele Parks gibt."], r: ["sub.end"] },

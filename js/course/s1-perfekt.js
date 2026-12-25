@@ -291,7 +291,7 @@ cxPack({
         ] },
         // ── our own: after weil and dass the auxiliary goes last ──
         // (the engine checks the participle here: the auxiliary follows it)
-        { id: "dpf.sub", t: "transform", fixed: true, title: "…, weil ich krank gewesen bin", how: "Join them with the word in brackets. The auxiliary goes to the very end.", items: [
+        { id: "dpf.sub", t: "transform", fixed: true, flip: true, title: "…, weil ich krank gewesen bin", how: "Join them with the word in brackets. The auxiliary goes to the very end.", items: [
           { q: "Ich bin müde. Ich habe schlecht geschlafen. (weil)", a: ["Ich bin müde, weil ich schlecht geschlafen habe."], r: ["gs:pf6.r2"], vf: [["schlafen", "p2only", "er"]] },
           { q: "Sie ist froh. Sie hat die Prüfung bestanden. (weil)", a: ["Sie ist froh, weil sie die Prüfung bestanden hat."], r: ["gs:pf6.r2"], vf: [["bestehen", "p2only", "er"]] },
           { q: "Ich weiß es. Er ist umgezogen. (dass)", a: ["Ich weiß, dass er umgezogen ist."], r: ["gs:pf6.r2"], vf: [["umziehen", "p2only", "er"]] },

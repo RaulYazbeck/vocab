@@ -149,7 +149,7 @@ cxPack({
           { q: "Ich habe ein Velo. Ich fahre damit zur Arbeit.", a: ["Wenn ich ein Velo hätte, würde ich damit zur Arbeit fahren."], r: ["cond.unreal"] },
         ].map(it => ({ ...it, diag: [{ t: "order", rule: "cond.order", msg: "In the wenn-part the verb goes to the very end (kochen **könnte**); after the comma comes the main verb (**würde** ich …)." }] })) },
         // ── Übung 26•27: from real to not real ──
-        { id: "d26.27", ex: "26.27", t: "transform", fixed: true, title: "Real → not real", how: "Say it as something only imagined: the Konjunktiv II in both parts.", items: [
+        { id: "d26.27", ex: "26.27", t: "transform", fixed: true, flip: true, title: "Real → not real", how: "Say it as something only imagined: the Konjunktiv II in both parts.", items: [
           { q: "Wenn ich Zeit habe, besuche ich meine Oma.", a: ["Wenn ich Zeit hätte, würde ich meine Oma besuchen."], r: ["cond.unreal"] },
           { q: "Wenn es warm ist, schwimmen wir im See.", a: ["Wenn es warm wäre, würden wir im See schwimmen."], r: ["cond.unreal"] },
           { q: "Wenn du mitkommst, ist es lustiger.", a: ["Wenn du mitkommen würdest, wäre es lustiger.", "Wenn du mitkämest, wäre es lustiger.", "Wenn du mitkämst, wäre es lustiger."], r: ["cond.forms"] },

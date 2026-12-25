@@ -283,7 +283,7 @@ cxPack({
           { w: ["da", "der Lift", "kaputt", "sein", "nehmen", "wir", "die Treppe"], a: ["Da der Lift kaputt ist, nehmen wir die Treppe."], r: ["cj.falls", "cj.first"] },
         ] },
         // ── Production ──
-        { id: "dp.cj", t: "translate", end: true, title: "Say it in German", how: "Translate. The joining word's verb goes last; after a side sentence in front, the verb comes next.", items: [
+        { id: "dp.cj", t: "translate", flip: true, end: true, title: "Say it in German", how: "Translate. The joining word's verb goes last; after a side sentence in front, the verb comes next.", items: [
           { q: "Before I go to work, I drink a coffee.", a: ["Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.", "Ich trinke einen Kaffee, bevor ich zur Arbeit gehe.", "Bevor ich arbeiten gehe, trinke ich einen Kaffee."], r: ["cj.time", "cj.first"] },
           { q: "Wait here until I come back. (du)", a: ["Warte hier, bis ich zurückkomme.", "Warte hier, bis ich zurückkomme!", "Warte hier, bis ich wiederkomme."], r: ["cj.time"] },
           { q: "While the children are sleeping, I read.", a: ["Während die Kinder schlafen, lese ich.", "Ich lese, während die Kinder schlafen."], r: ["cj.time", "cj.first"] },

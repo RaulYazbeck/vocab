@@ -113,6 +113,7 @@ function cxPack(pack) {
       once(CX.sets, d.id, "drill set");
       Object.assign(d, { sec: id });
       // fixed: the order is the point (a fronting drill) — no other order counts.
+      // (flip: true beside it — a side sentence may still go in front or last)
       if (d.fixed) (d.items || []).forEach(it => { it.fixed = true; });
       CX.sets[d.id] = d; sec.sets.push(d.id);
     });
@@ -328,7 +329,8 @@ function cxSmallStart(w) { return CX_FR ? CXF.smallStart(w) : CX_SMALL_START.tes
 function cxTimeLen(w, i) {
   const a = (w[i] || "").toLowerCase(), b = (w[i + 1] || "").toLowerCase();
   // (um acht Uhr: the Uhr moves with it)
-  if (CX_TIME2A.test(a) && CX_TIME2B.test(b)) return /^uhr$/i.test(w[i + 2] || "") ? 3 : 2;
+  // (um zehn Minuten is no time of day)
+  if (CX_TIME2A.test(a) && CX_TIME2B.test(b)) return /^uhr$/i.test(w[i + 2] || "") ? 3 : a === "um" && /^[A-ZÄÖÜ]/.test(w[i + 2] || "") ? 0 : 2;
   return CX_TIME1.test(a) ? 1 : 0;
 }
 // es gibt / es gab with a place or a time: «In der Stadt gibt es einen Zoo»,
@@ -378,13 +380,103 @@ function cxGibtOrders(w) {
   if (at > 0) { const place = R.slice(at), rest = R.slice(0, at); front(place, rest); out.push(["es", verb, ...place, ...rest]); }
   return out;
 }
+// ── The side sentence in front, or last ──
+// «Ich gehe nicht joggen, weil es regnet» = «Weil es regnet, gehe ich nicht
+// joggen»: from one the other, by the rule the course teaches — in front, the
+// side sentence is place 1, so the main verb comes right after the comma.
+// Only the joining words that can go both ways (never dass, ob, als ob, a
+// relative clause), one comma, and a main sentence whose subject is a pronoun
+// or a plain noun phrase. Not where the exercise says which part comes first
+// (cxFlipOff). A question or a command keeps its own order behind it.
+const CX_SIDE = /^(weil|wenn|obwohl|damit|bevor|nachdem|während|da|falls|sobald|solange|seit|seitdem|bis|als|um|ohne|anstatt|statt)$/i;
+const CX_NP_DET = /^(der|die|das|ein|eine|(?:mein|dein|sein|ihr|unser|kein)e?|eure?|euer|diese[rs]?|jede[rs]?|alle|viele)$/i;
+const CX_NOT_VERB = /^(hier|dort|da|noch|bitte|doch|mal|kurz|draußen|zuerst|den|dem|des|einen|einem|einer|eines|in|im|ins|an|am|auf|aus|bei|beim|mit|nach|von|vom|zu|zum|zur|für|ohne|um|über|unter|vor|hinter|neben|zwischen|seit|und|oder|aber|auch|nicht|sehr|so|zu|sich|mich|dich|uns|euch|ihn|ihm|ihr|mir|dir)$/i;
+// A noun phrase that can be the subject, at w[i]: its length (0: none).
+function cxSubjLen(w, i) {
+  const up = x => /^[A-ZÄÖÜ]/.test(x || "");
+  if (CX_PRON_SUBJ.test((w[i] || "").toLowerCase()) || /^(das|es|alles|jemand|niemand)$/i.test(w[i] || "") && !up(w[i + 1])) return 1;
+  if (CX_NP_DET.test(w[i] || "")) { for (let j = i + 1; j < Math.min(w.length, i + 4); j++) { if (up(w[j])) return j - i + 1; if (!/e[nr]?s?$/.test(w[j])) return 0; } return 0; }
+  if (/^(Herr|Frau)$/.test(w[i] || "") && up(w[i + 1])) return 2;
+  return up(w[i]) && !CX_TIME1.test(w[i].toLowerCase()) && !CX_TIME2A.test(w[i].toLowerCase()) && !CX_GIBT_PREP.test(w[i].toLowerCase()) && !CX_SIDE.test(w[i]) ? 1 : 0;
+}
+// One answer → { lead, side, main, end, first } (the words of its two parts;
+// first: the side sentence is in front), or null.
+function cxSideSplit(ans) {
+  const m = /^((?:nein|ja|doch)(?:, danke)?, )?([^,.!?;:–—…]+), ([^,.!?;:–—…]+)([.!?]*)$/i.exec(String(ans || "").trim());
+  if (!m) return null;
+  const A = m[2].trim().split(/\s+/), B = m[3].trim().split(/\s+/);
+  // (um, ohne, statt: only with zu + infinitive · bis zur Ampel, damit bin ich …, als wärst du …, als ob: no side sentence)
+  const zu = w => w[w.length - 2] === "zu" || /^[a-zäöü]+zu[a-zäöüß]+n$/.test(w[w.length - 1]);
+  const side = w => CX_SIDE.test(w[0]) && w.length >= 3 && (/^(um|ohne|anstatt|statt)$/i.test(w[0]) ? zu(w) : !(/^als$/i.test(w[0]) && /^(ob|dass|wenn|wär\S*|hätt\S*|würd\S*|könnt\S*)$/i.test(w[1])) && (!/^(da|damit|bis|seit|während)$/i.test(w[0]) || cxSubjLen(w, 1) > 0 || w.length > 3 && !CX_NOT_VERB.test(w[1]) && !/^(bin|bist|ist|sind|seid|war\S*|hab\S*|hat\S*|kann\S*|könn\S*|muss\S*|müss\S*|will\S*|woll\S*|soll\S*|darf\S*|dürf\S*|wird|werd\S*|geh\S*|mach\S*|komm\S*)$/.test(w[1])));
+  if (A.length < 2 || B.length < 2) return null;
+  // (Es ist schwierig, um fünf aufzustehen · alt genug, um … · zu müde, um …: the zu-part belongs to that word)
+  if (!side(A) && /^(um|ohne|statt|anstatt)$/i.test(B[0]) && (/^es (ist|war|wäre|macht)$/i.test(A.slice(0, 2).join(" ")) || A.some(x => /^(genug|zu)$/i.test(x)) && /^um$/i.test(B[0]))) return null;
+  if (side(A) && !side(B)) return { lead: m[1] || "", side: A, main: B, end: m[4], first: true };
+  // (größer, als ich dachte · nur, wenn … · so, als … · es dauert, bis …: the word before the comma belongs to it)
+  if (side(B) && !side(A) && !/^(nur|immer|erst|auch|besonders|so|außer|jedes Mal|dann|deshalb|kaum|anders|mehr|weniger|lieber|besser)$/i.test(A[A.length - 1]) && !(/^als$/i.test(B[0]) && A.some(x => /^(zu|so|nichts|anders|lieber|besser|mehr)$|..er$/.test(x) && !CX_PRON_SUBJ.test(x) && !CX_NP_DET.test(x) && !/^(aber|immer|wieder|oder|über|unter|hinter|leider)$/.test(x)))) return { lead: m[1] || "", side: B, main: A, end: m[4], first: false };
+  return null;
+}
+function cxSideFlips(ans) {
+  const x = cxSideSplit(ans), out = [];
+  if (!x) return out;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1), low = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const { side, main: M } = x, S = side.map((w, i) => i ? w : low(w));
+  const say = (a, b) => { const t = a.join(" ") + ", " + b.join(" "); out.push(x.lead + (x.lead ? t : cap(t)) + x.end); };
+  // (a word that opens the sentence is written small behind the comma — a noun, a name and Sie keep their capital)
+  const inner = w => /^(ich|du|er|es|wir|ihr|man|das|jemand|niemand|alles)$/i.test(w) || CX_NP_DET.test(w) || !/^[A-ZÄÖÜ]/.test(w) ? low(w) : w;
+  if (x.first) {
+    // Weil …, gehe ich … → Ich gehe …, weil …
+    const dann = /^(dann|so)$/i.test(M[0]) ? 1 : 0, m = M.slice(dann);
+    if (/[?]/.test(x.end) || /!/.test(x.end) && (cxSubjLen(m, 1) !== 1 || m[1] === "Sie") || m[1] === "Sie" && m.includes("bitte")) { say(m, S); return out; }
+    let k = 1; const n0 = cxSubjLen(m, 1);
+    if (!n0) while (k < m.length && CX_PRON_OBJ.test(m[k])) k++; // (freut sich der Chef)
+    const n = n0 || cxSubjLen(m, k);
+    // (Wenn Peter Zeit hat, kommt er → «Er kommt, wenn Peter …» would be someone else; so would «Wir nehmen sie, obwohl die Wohnung …»)
+    const noun = cxSubjLen(side, 1) && !CX_PRON_SUBJ.test(side[1].toLowerCase());
+    if (!n || noun && m.some(w => /^(er|sie|es|ihn|ihm|ihnen)$/.test(w))) return out;
+    say([...m.slice(k, k + n), m[0], ...m.slice(1, k), ...m.slice(k + n)], S);
+    return out;
+  }
+  // Ich gehe …, weil … → Weil …, gehe ich …
+  const W = M.slice(), verb = i => W[i] && !/^[A-ZÄÖÜ]/.test(W[i]) && !CX_NOT_VERB.test(W[i]) && !CX_NP_DET.test(W[i]), n0 = cxSubjLen(W, 0), n = verb(n0) && !/^(ich|du|er|wir|man)$/.test(W[n0 + 1] || "") ? n0 : 0;
+  // (Sie bleibt, she — or they; Sie only where the side sentence says Sie too, or it's a question)
+  if (/^Sie$/.test(W[0]) && !(/en$|^sind$/.test(W[1]) && S.some(w => /^(Sie|Ihnen|Ihre?[nmrs]?)$/.test(w)))) W[0] = "sie";
+  // (a question, a command: its verb is first already — it stays as it is)
+  // (Das kann ich nicht …, weil …: something else in front already — left alone)
+  if (!n && verb(n0) && n0) return out;
+  if (/\?/.test(x.end) || /^bitte$/i.test(W[0]) || !n && !cxTimeLen(W, 0) && !CX_NOT_VERB.test(W[0]) && !CX_NP_DET.test(W[0]) && !/^leider$/i.test(W[0])) { if (!/^(wer|wen|wem|was|wann|wo|wohin|woher|warum|wie|wieso|welche[rsnm]?)$/i.test(W[0]) || /^wenn$/i.test(S[0])) say(S, W.map((w, i) => i ? w : low(w))); return out; }
+  if (n) say(S, [W[n], ...W.slice(0, n).map((w, i) => i || w === "sie" ? w : inner(w)), ...W.slice(n + 1)]);
+  return out;
+}
+// The exercise says which part comes first («Start with the side sentence»,
+// «Begin with …», «Finish …»), or its word order is its point: no other order
+// of the two parts. (An item outside the packs: none is ruled out.)
+const CX_SAYS_ORDER = CX_FR ? /empie(za|ce)|mismo orden|orden no cambia|va primero/i : /\b(start|starts|starting|begin|begins|finish|first|front)\b/i;
+let _cxFlips = null; // item → may its two parts turn?
+function cxFlipOff(item) {
+  if (item.noflip !== undefined) return !!item.noflip;
+  if (item.k === "order") return true;
+  if (!_cxFlips) {
+    _cxFlips = new WeakMap();
+    Object.values(CX.sets).forEach(set => { const on = !!set.flip || !set.fixed && !CX_SAYS_ORDER.test((set.title || "") + " " + (set.how || "")); (set.items || []).forEach(it => _cxFlips.set(it, on)); });
+  }
+  return _cxFlips.has(item) ? !_cxFlips.get(item) : !!item.fixed;
+}
 const _cxOrders = new WeakMap();
 function cxOrders(item) {
   if (_cxOrders.has(item)) return _cxOrders.get(item);
+  const own = cxAnswers(item), flip = !cxFlipOff(item);
+  // (fixed: the place of the words is the point — only its two parts may turn, where the set allows it)
+  const out = item.fixed ? [] : CX_FR ? own.flatMap(a => CXF.orders(a, flip)) : cxMainOrders(own);
+  // (the side sentence in front or last; then the time phrase of the turned one moves too)
+  if (!CX_FR && flip) { const f = [...own, ...out].flatMap(cxSideFlips); out.push(...f, ...(item.fixed ? [] : cxMainOrders(f))); }
+  const res = [...new Set(out)].filter(v => !own.some(a => cxStrict(a) === cxStrict(v)));
+  _cxOrders.set(item, res);
+  return res;
+}
+function cxMainOrders(answers) {
   const out = [];
-  // French: a time phrase first or last, a question's three forms (course-fr.js)
-  if (CX_FR) cxAnswers(item).forEach(ans => out.push(...CXF.orders(ans)));
-  else cxAnswers(item).forEach(ans => {
+  answers.forEach(ans => {
     if (/\bsondern\b/i.test(ans)) return;
     // (two sentences — «Jetzt schon? Wir müssen noch viel einkaufen.» — nothing moves from one into the other)
     if (/[.!?…]\s+\S/.test(ans)) return;
@@ -425,9 +517,7 @@ function cxOrders(item) {
     // (c) es gibt / es gab: the place or time can go anywhere around it (see cxGibtOrders)
     if (!/[.!?]\s/.test(head)) cxGibtOrders(w).forEach(v => out.push(join(v)));
   });
-  const res = [...new Set(out)].filter(v => !cxAnswers(item).some(a => cxStrict(a) === cxStrict(v)));
-  _cxOrders.set(item, res);
-  return res;
+  return out;
 }
 
 // ── CHECKING AN ANSWER ────────────────────────
@@ -746,7 +836,7 @@ function cxLeadless(item, typed) {
   }
   if (!_cxAskItems.has(item) || !(item.a || []).some(a => CX_LEAD.test(a))) return null;
   const full = new Map(), bare = l => [...new Set((l || []).map(x => { let y = x.replace(CX_LEAD, "").replace(/^./, c => c.toUpperCase()); if (cxToks(y).length < 2) y = x; if (!full.has(y)) full.set(y, x); return y; }))];
-  return { item: Object.assign({}, item, { a: bare(item.a) }, item.also ? { also: bare(item.also) } : {}), full: x => full.get(x) || x };
+  return { item: Object.assign({}, item, { noflip: cxFlipOff(item), a: bare(item.a) }, item.also ? { also: bare(item.also) } : {}), full: x => full.get(x) || x };
 }
 // «Also right»: at most three, the ones that say it most differently — an item
 // may accept eighty (every word order), and a wall of them teaches nothing.
@@ -810,11 +900,11 @@ function cxSwaps(item) {
 function cxCheck(item, typed, sec) {
   const ll = cxLeadless(item, typed);
   if (ll) { const r = cxCheck(ll.item, typed, sec), right = ll.full(r.right); return Object.assign(r, { right, lead: (right.match(CX_LEAD) || [""])[0] }); }
-  const fills = cxGapFills(item), answers = [...cxAnswers(item), ...fills, ...(item.k === "order" || item.fixed ? [] : cxOrders(item))];
+  const fills = cxGapFills(item), answers = [...cxAnswers(item), ...fills, ...(item.k === "order" ? [] : cxOrders(item))];
   let t = String(typed || "").trim(), inner = null;
   if (t && !answers.some(a => cxLoose(a) === cxLoose(t))) { inner = cxGapInner(item, t); if (inner) t = inner.text; }
   // (the whole sentence typed: the answer shown is the whole sentence too, so a miss marks only the slip)
-  if (inner) { const r = cxCheck(Object.assign({}, item, { q: "" }), t, sec); return Object.assign(r, { right: inner.whole(r.right) }); }
+  if (inner) { const r = cxCheck(Object.assign({}, item, { q: "", noflip: cxFlipOff(item) }), t, sec); return Object.assign(r, { right: inner.whole(r.right) }); }
   if (!t) return { ok: false, empty: true, soft: [], right: answers[0] || "" };
   for (const a of answers) {
     if (cxStrict(a) === cxStrict(t)) {
@@ -845,6 +935,11 @@ function cxCheck(item, typed, sec) {
       return { ok: true, soft: plain(a) !== plain(t) ? [] : [/ß/.test(a) && !/ß/.test(t) ? "ss" : "umlaut"], right: a };
     }
   }
+  // (Wenn ich Zeit habe, dann komme ich mit: the dann is free)
+  if (!CX_FR && /\bdann\b/i.test(t)) for (const a of answers) {
+    const x = cxSideSplit(a);
+    if (x && x.first && /^(wenn|falls)$/i.test(x.side[0]) && !/[?]/.test(x.end) && !/^dann$/i.test(x.main[0]) && cxSame(x.lead + x.side.join(" ") + ", dann " + x.main.join(" ") + x.end) === cxSame(t) && !cxExtraUmlaut(a, t)) return { ok: true, soft: [], right: a };
+  }
   // (French: «t'as faim» for tu as — right too, with its note)
   if (CX_FR && !item.ne) for (const a of answers) if (CXF.spokenTu(a, t)) return { ok: true, soft: ["spokenTu"], right: a };
   // («je suis fatiguée» where the answers only say fatigué: right too, with its note)
@@ -854,7 +949,7 @@ function cxCheck(item, typed, sec) {
   const more = CX_FR ? item.also : _cxAlsoItem.has(item) ? 1 : [...(item.also || []), ...cxSwaps(item)];
   if (more && (more === 1 || more.length)) {
     let it = _cxAlsoItem.get(item);
-    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: more, also: null }));
+    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: more, also: null, noflip: cxFlipOff(item) }));
     const r = cxCheck(it, t, sec);
     if (r.ok) return Object.assign(r, r.soft.length ? {} : { right: answers[0] });
   }
@@ -865,6 +960,11 @@ function cxCheck(item, typed, sec) {
     const q = CXF.polite(item, t, answers, sec, true), r = q && q.t && (!p || q.t !== p.t) ? cxCheck(item, q.t, sec) : null;
     if (r && r.ok) return r;
     if (p) return cxCheck(item, p.t, sec);
+  }
+  // (right German, but the exercise says which part comes first: said so, and one more try)
+  if (!extraUml && item.k !== "order" && cxFlipOff(item)) for (const a of answers) {
+    const f = (CX_FR ? CXF.flips(a) : cxSideFlips(a)).find(x => cxSame(x) === cxSame(t) && !(CX_FR ? CXF.extraAccent(x, t) : cxExtraUmlaut(x, t)));
+    if (f) return { ok: false, near: true, order: true, soft: [], right: a, rule: (item.r || [])[0] || null, msg: (CX_FR ? CXF.sideFirst(a) : (cxSideSplit(a) || {}).first) ? cxT("The sentence is right, but here start with the other part: **{0}** …", a.split(/\s+/)[0]) : cxT("The sentence is right, but here this part goes last.") };
   }
   if (extraUml) return { ok: false, soft: [], right: extraUml.a, rule: (item.r || [])[0] || null, msg: cxT("No umlaut here: **{0}** (not {1}).", extraUml.right, extraUml.typed) };
   // The closest accepted answer, for the feedback and the diagnosis.
@@ -1098,6 +1198,15 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
   if (CX_FR) { T = CXF.keepLa(T, wrote); A = CXF.keepLa(A, W0); }
   const raw = CX_FR ? null : String(best || "").trim().split(/\s+/).filter(w => /[\p{L}\d]/u.test(w));
   const at = (d, k) => CX_FR || cxDiagWhere(d, A, k, raw);
+  // Weil es regnet, ich gehe … — with the side sentence in front the main verb comes next (whatever the lesson)
+  if (!CX_FR) {
+    const x = cxSideSplit(best);
+    if (x && x.first && !/[?]/.test(x.end)) {
+      const c = cxToks(x.lead + x.side.join(" ")).length, n = Math.max(1, cxSubjLen(x.main, 1)), M = A.slice(c);
+      if (T.slice(0, c).join(" ") === A.slice(0, c).join(" ") && cxSubjLen(x.main, 1) && T.slice(c, c + n).join(" ") === M.slice(1, n + 1).join(" ") && T[c + n] === M[0])
+        return { rule: ((item.diag || []).find(d => d.t === "order") || {}).rule || ["sub.first", "cj.first", "cond.order", "zu.front"].find(id => sec && (sec.rules || []).includes(id)) || (item.r || [])[0], msg: cxT("With the side sentence in front, the main verb comes right after the comma: …, **{0}** …", x.main.slice(0, n + 1).join(" ")), hard: true };
+    }
+  }
   // (German: which of two «die» was missed — the one you wrote something else for)
   const where = w => { const k = CX_FR || T.length !== A.length ? -1 : A.findIndex((x, i) => x === w && T[i] !== w); return k < 0 ? A.indexOf(w) : k; };
   const isVerb = CX_FR ? null : x => cxVerbWords().has(x);

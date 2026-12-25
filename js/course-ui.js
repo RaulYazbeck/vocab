@@ -373,7 +373,7 @@ function cxCheckCur() {
   }
   const fb = document.getElementById("cx-fb");
   // After "Almost": the same answer again is a stray Enter, never a miss.
-  if (nearSameAgain(cur, val, document.getElementById("cx-input") || document.getElementById("cx-built") || document.getElementById("cx-place"), fb, `<div class="p-near">${cxT("≈ Same answer — change it first: check the spelling")}</div>`)) return;
+  if (nearSameAgain(cur, val, document.getElementById("cx-input") || document.getElementById("cx-built") || document.getElementById("cx-place"), fb, `<div class="p-near">${cur.order ? cxT("≈ Same answer — change its order first") : cxT("≈ Same answer — change it first: check the spelling")}</div>`)) return;
   if (typeof vxUmlautAsking === "function" && vxUmlautAsking(fb)) return;
   let res = cxCheck(item, val, sec);
   // (the start written in, then deleted and only the rest typed: that counts too)
@@ -397,10 +397,10 @@ function cxCheckCur() {
     return;
   }
   if (!res.ok && res.near && !cur.near) {
-    nearMark(cur, val);
+    nearMark(cur, val); cur.order = !!res.order;
     const inp = document.getElementById("cx-input");
     if (inp) { inp.classList.add("near"); setTimeout(() => { inp.classList.remove("near"); inp.select(); }, 600); }
-    document.getElementById("cx-fb").innerHTML = `<div class="p-near">${cxT("≈ Almost — check the spelling and try again")}</div>`;
+    document.getElementById("cx-fb").innerHTML = `<div class="p-near">${res.order ? "≈ " + gsMd(res.msg) : cxT("≈ Almost — check the spelling and try again")}</div>`;
     return;
   }
   if (r.opts.quiet) return cxAnswered(res.ok, val, res, !built0);
@@ -464,8 +464,8 @@ function cxShowAnswered() {
   const fb = document.getElementById("cx-fb");
   const self = k === "write" || k === "open";
   // (a conversation put in order has one answer: its lines, shown under ✓ Right)
-  // (an accepted line that isn't a taught one — the taught one is already shown, to hear)
-  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, ok && (item.also || []).includes(res.right) ? item.a[0] : res.right);
+  // (an accepted line that isn't a taught one, another order too — the taught one is already shown, to hear)
+  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, ok && item.a && !item.a.includes(res.right) ? item.a[0] : res.right);
   // A miss: your answer with the fix marked (it holds the right answer),
   // why in one line, and the rule's name — a tap opens its sheet.
   // (no message for this mistake: the rule's first sentence — it says the rule on its own; the link opens the whole sheet)

@@ -26,6 +26,15 @@ function sentenceTiles(sentence) {
   if (pending && out.length) out[out.length - 1] += pending;
   return out;
 }
+// Another right order of the sentence's two parts: «Ich gehe nicht, weil es
+// regnet» = «Weil es regnet, gehe ich nicht» — the course's own rule
+// (course-de.js cxSideFlips, French course-fr.js). Capitals and commas sit on
+// the tiles as the sentence has them, so they don't count.
+function builderOtherOrder(sentence, guess) {
+  if (typeof cxSideFlips !== "function") return "";
+  const plain = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{N}']+/gu, " ").trim(), g = plain(guess.join(" "));
+  return (IS_FRENCH_APP ? CXF.flips(sentence) : cxSideFlips(sentence)).find(x => plain(x) === g) || "";
+}
 const BUILDER_BASE = [3, 9];
 const _builderCache = new Map();
 _gameCacheClearers.push(() => _builderCache.clear());
@@ -185,7 +194,8 @@ registerGame({
       const guess = line.map(i => bank[i].text);
       const lineEl = document.getElementById("sb-line");
       const firstBad = guess.findIndex((t, i) => t !== cur.it.tiles[i]);
-      if (firstBad < 0) {
+      const other = firstBad < 0 ? "" : builderOtherOrder(cur.it.ex[WORD_KEY], guess);
+      if (firstBad < 0 || other) {
         ctx.busy = true;
         correct++; combo++; maxCombo = Math.max(maxCombo, combo);
         if (tries === 0) firstTry++;
@@ -196,10 +206,12 @@ registerGame({
         lineEl.querySelectorAll(".sb-tile").forEach(t => t.disabled = true);
         floatScore(lineEl, "+" + pts, ctx.isGolden(cur.w) ? "gold" : "");
         speak(cur.it.ex[WORD_KEY]);
+        // (its own spelling, capitals and comma in place)
+        if (other) ctx.teach(`<div class="g-teach-main">${escapeHtml(other)}</div>`);
         if (combo >= 3) playCombo(combo); else playSuccess();
         haptic("correct");
-        ctx.say("Perfect!");
-        gTimeout(round, 1700);
+        ctx.say(other ? "Right — it goes both ways!" : "Perfect!");
+        gTimeout(round, other ? 2600 : 1700);
         return;
       }
       tries++;
