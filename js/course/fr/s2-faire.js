@@ -1,5 +1,5 @@
 // ── COURSE PACK (FRANÇAIS) · Stage 2 · Faire réparer, laisser parler ──
-// Spanish: mandé arreglar el coche, me hace reír, déjame hablar. French keeps
+// Spanish: mandé arreglar el carro, me hace reír, déjame hablar. French keeps
 // faire + infinitive glued together (je fais réparer ma voiture, never je
 // fais ma voiture réparer), and the
 // pronoun goes before faire (je la fais réparer).
@@ -17,10 +17,10 @@ cxPack({
       sheets: [
         { id: "cxf.fai1", title: "Je fais réparer ma voiture · Laisse-moi parler", qn: 3,
           struct: [["Je", "who"], ["fais", "verb"], ["réparer", "inf"], ["ma voiture", "obj"], ["·", "mid"], ["Je", "who"], ["la", "obj"], ["fais", "verb"], ["réparer", "inf"]],
-          why: "*Mando arreglar el coche, me hace reír*: cuando otro hace la acción, el francés usa **faire + infinitivo**. Los dos verbos van **pegados**, sin nada en medio.",
+          why: "*Mando arreglar el carro, me hace reír*: cuando otro hace la acción, el francés usa **faire + infinitivo**. Los dos verbos van **pegados**, sin nada en medio.",
           rid: ["fai.inf", "fai.pron", "fai.se", "fai.laisser"],
           rules: [
-            "**faire** + infinitivo, y la cosa o la persona **después**: Je **fais réparer** ma voiture (*mando arreglar mi coche*) · Il **fait rire** les enfants.",
+            "**faire** + infinitivo, y la cosa o la persona **después**: Je **fais réparer** ma voiture (*mando arreglar mi carro*) · Il **fait rire** les enfants.",
             "El pronombre va **antes de faire**, no en medio: Je **la fais réparer** · Il **me fait rire** · Je **l'ai fait réparer** (*fait* no cambia).",
             "Para uno mismo → **se faire** + infinitivo, y en pasado con **être**: Je **me fais couper** les cheveux · Je **me suis fait couper** les cheveux.",
             "*Dejar* → **laisser** + infinitivo: **Laisse-moi parler** · Je **laisse** les enfants **jouer** (o *je laisse jouer les enfants*).",
@@ -42,13 +42,13 @@ cxPack({
           quiz: [
             { at: "r1", k: "pick", q: "Mandé pintar la cocina.", o: ["J'ai fait peindre la cuisine.", "J'ai fait la cuisine peindre.", "J'ai fait peinte la cuisine."], a: 0, why: "**fait peindre**, pegados." },
             { at: "r1", k: "order", q: "Arma: Esa historia hace reír a los niños.", a: ["Cette histoire", "fait", "rire", "les enfants"], why: "**fait rire** + la persona, sin *à*." },
-            { at: "r2", k: "pick", q: "¿El coche? Lo mando reparar mañana.", o: ["La voiture ? Je la fais réparer demain.", "La voiture ? Je fais la réparer demain.", "La voiture ? Je fais réparer la demain."], a: 0, why: "El pronombre, antes de **faire**." },
+            { at: "r2", k: "pick", q: "¿El carro? Lo mando reparar mañana.", o: ["La voiture ? Je la fais réparer demain.", "La voiture ? Je fais la réparer demain.", "La voiture ? Je fais réparer la demain."], a: 0, why: "El pronombre, antes de **faire**." },
             { at: "r2", k: "type", cx: true, q: "Mon frère est drôle : il ___ fait rire. (a mí)", a: ["me"], r: ["fai.pron"], why: "Antes de *faire*: il **me** fait rire." },
             { at: "r3", k: "pick", q: "Me hice un vestido. (me lo hizo una costurera)", o: ["Je me suis fait faire une robe.", "J'ai me fait faire une robe.", "Je me suis faite faite une robe."], a: 0, why: "**se faire faire**: je me suis **fait faire**." },
             { at: "r4", k: "pick", q: "Déjame ver.", o: ["Laisse-moi voir.", "Laisse-me voir.", "Laisse-moi à voir."], a: 0, why: "**laisse-moi** + infinitivo." },
             { at: "r4", k: "type", cx: true, q: "Je laisse le chat ___ sur le lit. (dormir)", a: ["dormir"], r: ["fai.laisser"], why: "laisser + **infinitivo**." },
             { at: "table", k: "pick", q: "no los dejes salir", o: ["ne les laisse pas sortir", "ne laisse les pas sortir", "ne laisse pas les sortir"], a: 0, why: "En negativo, el pronombre va antes del verbo." },
-            { at: "trap", k: "pick", q: "Mando reparar mi coche.", o: ["Je fais réparer ma voiture.", "Je fais ma voiture réparer.", "Je fais réparer à ma voiture."], a: 0, why: "**faire + infinitivo**, juntos, y luego la cosa." },
+            { at: "trap", k: "pick", q: "Mando reparar mi carro.", o: ["Je fais réparer ma voiture.", "Je fais ma voiture réparer.", "Je fais réparer à ma voiture."], a: 0, why: "**faire + infinitivo**, juntos, y luego la cosa." },
           ] },
       ],
       diag: [
@@ -136,7 +136,7 @@ cxPack({
           { q: "Tengo que mandar arreglar mi bicicleta.", a: ["Je dois faire réparer mon vélo.", "Il faut que je fasse réparer mon vélo.", "Je dois faire réparer ma bicyclette.", "Il faut que je fasse réparer ma bicyclette.", "J'ai besoin de faire réparer mon vélo."], also: ["Faut que je fasse réparer mon vélo."], r: ["fai.inf"] },
           { q: "Déjame hablar.", a: ["Laisse-moi parler.", "Laissez-moi parler."], r: ["fai.laisser"] },
           { q: "Me corté el pelo ayer. (en el salón)", a: ["Je me suis fait couper les cheveux hier.", "Je me suis fait couper les cheveux hier au salon.", "Je me suis fait couper les cheveux hier chez le coiffeur."], also: ["Je suis allé me faire couper les cheveux hier.", "Je suis allée me faire couper les cheveux hier.", "Je me suis fait couper les cheveux au salon hier."], r: ["fai.se"] },
-          { q: "¿El coche? Lo mandé lavar.", a: ["La voiture ? Je l'ai fait laver.", "Je l'ai fait laver."], also: ["Ma voiture ? Je l'ai fait laver."], r: ["fai.pron"] },
+          { q: "¿El carro? Lo mandé lavar.", a: ["La voiture ? Je l'ai fait laver.", "Je l'ai fait laver."], also: ["Ma voiture ? Je l'ai fait laver."], r: ["fai.pron"] },
           { q: "No lo dejes salir. (al perro)", a: ["Ne le laisse pas sortir.", "Ne le laissez pas sortir."], r: ["fai.laisser"] },
           { q: "La lluvia hace crecer las plantas.", a: ["La pluie fait pousser les plantes.", "La pluie fait grandir les plantes."], also: ["La pluie, ça fait pousser les plantes."], r: ["fai.inf"], vf: [["faire", "pr", "il"]] },
           { q: "Se hizo construir una casa en la playa. (él)", a: ["Il s'est fait construire une maison à la plage.", "Il s'est fait construire une maison sur la plage.", "Il s'est fait construire une maison près de la plage.", "Il s'est fait construire une maison au bord de la mer.", "Il s'est fait construire une maison à la mer.", "Il a fait construire une maison à la plage.", "Il a fait construire une maison sur la plage.", "Il a fait construire une maison près de la plage.", "Il a fait construire une maison au bord de la mer.", "Il a fait construire une maison à la mer."], also: ["Il s'est fait construire une maison en bord de mer.", "Il s'est fait bâtir une maison au bord de la mer."], r: ["fai.se"] },

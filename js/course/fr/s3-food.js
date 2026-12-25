@@ -203,7 +203,7 @@ cxPack({
           { q: "Una jarra de agua, por favor.", a: ["Une carafe d'eau, s'il vous plaît.", "On peut avoir une carafe d'eau, s'il vous plaît ?", "Je voudrais une carafe d'eau, s'il vous plaît.", "Je peux avoir une carafe d'eau, s'il vous plaît ?"], r: ["food.how"], diag: [{ t: "seq", seq: ["de", "l'"], rule: "food.how", msg: "Recipiente + **de / d'**, sin artículo: une carafe **d'**eau." }] },
           { q: "Dos cafés con leche, por favor.", a: ["Deux crèmes, s'il vous plaît.", "Deux cafés crème, s'il vous plaît.", "Deux cafés au lait, s'il vous plaît."], r: ["food.cafe"] },
           { q: "¡La cuenta, por favor!", a: ["L'addition, s'il vous plaît !", "On peut avoir l'addition, s'il vous plaît ?", "Je peux avoir l'addition, s'il vous plaît ?", "Je voudrais l'addition, s'il vous plaît."], also: ["Vous pouvez m'apporter l'addition, s'il vous plaît ?", "Vous pourriez m'apporter l'addition, s'il vous plaît ?", "On pourrait avoir l'addition, s'il vous plaît ?", "Je pourrais avoir l'addition, s'il vous plaît ?"], r: ["food.bill"] },
-          { q: "Estuvo delicioso, pero ya no tengo hambre.", a: ["C'était délicieux, mais je n'ai plus faim.", "C'était très bon, mais je n'ai plus faim."], r: ["food.bill"] },
+          { q: "Estuvo delicioso, pero ya no tengo hambre.", a: ["C'était délicieux, mais je n'ai plus faim.", "C'était très bon, mais je n'ai plus faim."], also: ["C'était excellent, mais je n'ai plus faim."], r: ["food.bill"] },
           { q: "¿Cuál es el platillo del día?", a: ["Quel est le plat du jour ?", "C'est quoi, le plat du jour ?", "Qu'est-ce que c'est, le plat du jour ?", "Le plat du jour, c'est quoi ?"], r: ["food.menu"] },
         ] },
         // ── 19.25: production — your own lines ──

@@ -6,7 +6,7 @@
   },
   "a1_numeros": {
    "n": 49,
-   "fp": "e2142bc182f3"
+   "fp": "0e96e40b963e"
   },
   "a1_tiempo": {
    "n": 54,
@@ -14,7 +14,7 @@
   },
   "a1_familia": {
    "n": 41,
-   "fp": "c89f00ccfe2c"
+   "fp": "1e5be788cdcc"
   },
   "a1_casa": {
    "n": 39,
@@ -38,7 +38,7 @@
   },
   "a1_salud": {
    "n": 21,
-   "fp": "211080466f1b"
+   "fp": "0c96b73d3e9e"
   },
   "a1_trabajo": {
    "n": 32,
@@ -58,11 +58,11 @@
   },
   "a1_verbos": {
    "n": 70,
-   "fp": "ecb229858def"
+   "fp": "b3aadab70c56"
   },
   "a1_funcion": {
    "n": 47,
-   "fp": "22ba0e2f16d9"
+   "fp": "5a7b47174877"
   },
   "a1_naturaleza": {
    "n": 27,
@@ -82,7 +82,7 @@
   },
   "a2_profesiones": {
    "n": 24,
-   "fp": "12501ebc8932"
+   "fp": "c22af1a4e333"
   },
   "a2_trabajo": {
    "n": 19,
@@ -94,7 +94,7 @@
   },
   "a2_casa": {
    "n": 23,
-   "fp": "bef74857c749"
+   "fp": "f088e8865c53"
   },
   "a2_comida": {
    "n": 20,
@@ -110,7 +110,7 @@
   },
   "a2_viajes": {
    "n": 24,
-   "fp": "40e7b86c5d78"
+   "fp": "0a035607e4e7"
   },
   "a2_ciudad": {
    "n": 16,
@@ -122,7 +122,7 @@
   },
   "a2_salud": {
    "n": 22,
-   "fp": "5222878b215a"
+   "fp": "e76c0f40c730"
   },
   "a2_medios": {
    "n": 23,
@@ -154,7 +154,7 @@
   },
   "a2_verbos": {
    "n": 104,
-   "fp": "17fcd3e633d4"
+   "fp": "9f93aaf9f379"
   },
   "a2_participios": {
    "n": 75,
@@ -262,7 +262,7 @@
   },
   "b1_verbos_regulares": {
    "n": 108,
-   "fp": "f24802a2eff3"
+   "fp": "59ede8b547fa"
   },
   "b1_verbos_irregulares": {
    "n": 63,
@@ -278,15 +278,15 @@
   },
   "b1_adjetivos_cosas": {
    "n": 110,
-   "fp": "570e6eb18e26"
+   "fp": "6e8738643607"
   },
   "b1_funcion": {
    "n": 73,
-   "fp": "87ab97a35c8f"
+   "fp": "1a97cebde0d1"
   },
   "b1_siglas": {
    "n": 35,
-   "fp": "eabda18daeed"
+   "fp": "c82a6380f913"
   },
   "b1_examen": {
    "n": 21,

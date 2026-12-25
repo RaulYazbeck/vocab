@@ -152,7 +152,7 @@ function articleReason(it) {
   if (it.kind === "a") return a === "au" ? `${b("au")} = à + le (nunca «à le»), como «al» en español: ${n} es masculino singular.` : a === "aux" ? `${b("aux")} = à + les: plural.` : a === "à l'" ? `${b("à l'")}: ante vocal o h muda (${n}).` : `${b("à la")}: ${n} es femenino singular — à la no cambia.`;
   // (the case the sentence has, not both: «pas de» or «beaucoup de»)
   const elide = a === "d'" ? ` (${b("d'")} ante vocal)` : "";
-  if (it.neg) return `${b(a)}: después de una negación, du / de la / des / un / une se vuelven ${b("de")}${elide} — <em>no tengo coche</em> → <em>je n'ai pas de voiture</em>.`;
+  if (it.neg) return `${b(a)}: después de una negación, du / de la / des / un / une se vuelven ${b("de")}${elide} — <em>no tengo carro</em> → <em>je n'ai pas de voiture</em>.`;
   return `${b(a)}: después de una cantidad (<em>beaucoup, peu, un verre, un kilo</em>) va solo ${b("de")}${elide}, sin artículo — <em>mucho trabajo</em> → <em>beaucoup de travail</em>.`;
 }
 function articleWords(pool) { return dedupeWords(pool.filter(w => articleItem(w))); }

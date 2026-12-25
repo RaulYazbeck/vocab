@@ -197,7 +197,7 @@ cxPack({
           { w: ["ils", "avoir", "deux enfants"], a: ["Ils ont deux enfants."], r: ["prn.ils"] },
           { w: ["on", "être", "contents"], a: ["On est contents.", "On est contentes.", "On est content."], r: ["prn.on"] },
           { w: ["elles", "travailler", "ici"], a: ["Elles travaillent ici."], r: ["prn.ils"] },
-          { w: ["nous", "manger", "à huit heures"], a: ["Nous mangeons à huit heures."], r: ["prn.always"] },
+          { w: ["nous", "manger", "à huit heures"], a: ["Nous mangeons à huit heures."], also: ["À huit heures, nous mangeons."], r: ["prn.always"] },
           { w: ["il", "être", "tard"], a: ["Il est tard."], r: ["prn.always"] },
         ] },
         // ── 3.6: production — from Spanish ──

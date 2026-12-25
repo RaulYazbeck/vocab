@@ -2476,3 +2476,8 @@ What doesn't fit waits for the next month.
 - 24 Dec 2026 — **Plan closed.** What remains is dated or needs a person: January's voice, a native reader, a listener.
 - 24 Dec 2026 (Session 12 audit) — The learner allowed voice past the scripts' usual 900,000 this month, strictly below 950,000: January's voice is made.
 - 24 Dec 2026 — No copy on the phone (or an unreadable one) means a new device: its sync record goes too, and the cloud comes first.
+- 25 Dec 2026 — Full check of the French content (cards, verb track, course, games, idioms) and its fixes. No card, lesson, question or id
+  added, removed or moved. The hints of revoir / refaire / relire never say «verbo»: that would add them to the verb track.
+- 25 Dec 2026 — *carro*, not *coche*, and *la radio*, in the whole course. Idiom cards explain themselves in Spanish.
+- 25 Dec 2026 — «Elle est chaude / bonne» is crude of a person: 🔢 Concordancia asks those two with a thing (`AGREE_THINGS`).
+- 25 Dec 2026 — Voice: 41 clips, 59,207 / 59,207. December 924,429, under the 950,000 the learner allowed.

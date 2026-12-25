@@ -85,7 +85,7 @@ cxPack({
         ] },
         // ── 15.3: production — from Spanish ──
         { id: "f15.3", ex: "15.3", t: "translate", end: true, title: "Dilo en francés", how: "Traduce con **que** + subjonctif. *Tienes que…* aquí es **il faut que**.", items: [
-          { q: "Tienes que estar aquí a las ocho.", a: ["Il faut que tu sois ici à huit heures.", "Il faut que tu sois là à huit heures."], also: ["Il faut que tu sois là à vingt heures.", "Il faut que tu sois ici à vingt heures."], r: ["gs:sj2.r1", "gs:sj3.r1"], vf: [["être", "sj", "tu"]] },
+          { q: "Tienes que estar aquí a las ocho.", a: ["Il faut que tu sois ici à huit heures.", "Il faut que tu sois là à huit heures."], also: ["À huit heures, il faut que tu sois ici.", "À huit heures, il faut que tu sois là.", "Il faut que tu sois là à vingt heures.", "Il faut que tu sois ici à vingt heures."], r: ["gs:sj2.r1", "gs:sj3.r1"], vf: [["être", "sj", "tu"]] },
           { q: "Quiero que vengas conmigo.", a: ["Je veux que tu viennes avec moi."], also: ["J'aimerais que tu viennes avec moi.", "J'ai envie que tu viennes avec moi."], r: ["gs:sj1.r4", "gs:sj3.r1"], vf: [["venir", "sj", "tu"]] },
           { q: "Tengo que irme.", a: ["Il faut que je parte.", "Il faut que je m'en aille.", "Il faut que j'y aille."], also: ["Il faut que je parte maintenant."], r: ["gs:sj1.r1", "gs:sj3.r1"] },
           { q: "Tenemos que hacer la limpieza.", a: ["Il faut que nous fassions le ménage.", "Il faut qu'on fasse le ménage."], also: ["Il faut que l'on fasse le ménage.", "Il faut que nous nettoyions la maison.", "Il faut qu'on nettoie la maison."], r: ["gs:sj2.r2", "gs:sj3.r1"] },
@@ -235,7 +235,7 @@ cxPack({
           { q: "Il conduit la nuit. (je n'aime pas que)", a: ["Je n'aime pas qu'il conduise la nuit."], r: ["sju.want"], vf: [["conduire", "sj", "il"]] },
           { q: "Ils ont assez d'argent. (je doute que)", a: ["Je doute qu'ils aient assez d'argent."], r: ["sju.doubt"], vf: [["avoir", "sj", "ils"]] },
           { q: "Tu fais la cuisine. (je préfère que)", a: ["Je préfère que tu fasses la cuisine."], r: ["sju.want"], vf: [["faire", "sj", "tu"]] },
-          { q: "Elle perd son travail. (elle a peur que son mari)", a: ["Elle a peur que son mari perde son travail."], r: ["sju.emo"], vf: [["perdre", "sj", "il"]] },
+          { q: "Son mari perd son travail. (elle a peur que)", a: ["Elle a peur que son mari perde son travail."], r: ["sju.emo"], vf: [["perdre", "sj", "il"]] },
           { q: "Il y a de la neige. (il est possible que)", a: ["Il est possible qu'il y ait de la neige."], r: ["sju.doubt"], vf: [["avoir", "sj", "il"]] },
           { q: "On ne peut pas entrer. (c'est dommage que)", a: ["C'est dommage qu'on ne puisse pas entrer.", "C'est dommage que l'on ne puisse pas entrer."], r: ["sju.emo"], vf: [["pouvoir", "sj", "il"]] },
           { q: "Nous attendons un peu. (il vaut mieux que)", a: ["Il vaut mieux que nous attendions un peu."], r: ["sju.need"], vf: [["attendre", "sj", "nous"]] },
@@ -305,7 +305,7 @@ cxPack({
           { q: "Más vale que salgamos temprano.", a: ["Il vaut mieux que nous partions tôt.", "Il vaut mieux qu'on parte tôt.", "Il vaut mieux que nous sortions tôt.", "Il vaut mieux qu'on sorte tôt.", "Il vaudrait mieux que nous partions tôt.", "Il vaudrait mieux qu'on parte tôt.", "Il vaudrait mieux que nous sortions tôt.", "Il vaudrait mieux qu'on sorte tôt.", "Il vaut mieux que nous partions de bonne heure.", "Il vaut mieux qu'on parte de bonne heure."], also: ["Mieux vaut qu'on parte tôt.", "Mieux vaut que nous partions tôt."], r: ["sju.need"] },
           { q: "Es probable que lleguen tarde. (ellos)", diag: [{ t: "swap", from: "^(soient|aient)$", to: "^(arriveront|arrivent|seront)$", rule: "sju.hope", msg: "Con **il est probable que** lo normal es el **indicativo** (el subjonctif se ve a veces, pero no es lo que se espera): **{right}**.", hard: true }], a: ["Il est probable qu'ils arriveront en retard.", "Il est probable qu'ils arrivent en retard.", "Il est probable qu'ils seront en retard.", "Ils vont probablement arriver en retard."], r: ["sju.hope"] },
           { q: "¡Qué lástima que no puedas venir!", a: ["C'est dommage que tu ne puisses pas venir !", "Quel dommage que tu ne puisses pas venir !", "Dommage que tu ne puisses pas venir !"], also: ["C'est vraiment dommage que tu ne puisses pas venir !"], r: ["sju.emo"], vf: [["pouvoir", "sj", "tu"]] },
-          { q: "Dudo que este restaurante sea bueno.", a: ["Je doute que ce restaurant soit bon."], also: ["Je ne suis pas sûr que ce restaurant soit bon.", "Je ne suis pas sûre que ce restaurant soit bon."], r: ["sju.doubt"], vf: [["être", "sj", "il"]] },
+          { q: "Dudo que este restaurante sea bueno.", a: ["Je doute que ce restaurant soit bon."], also: ["Je doute que ce soit un bon restaurant.", "Je doute que ce restaurant soit un bon restaurant.", "Je ne suis pas sûr que ce restaurant soit bon.", "Je ne suis pas sûre que ce restaurant soit bon."], r: ["sju.doubt"], vf: [["être", "sj", "il"]] },
         ] },
         // ── 15.11: production — write your own ──
         { id: "f15.11", ex: "15.11", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

@@ -22,7 +22,7 @@ cxPack({
       sheets: [
         { id: "cxf.mdl1", title: "pouvoir, vouloir, devoir · il faut", qn: 3,
           struct: [["Je", "who"], ["dois / peux / veux", "aux"], ["partir", "inf"]],
-          why: "*Tengo **que** salir, debo **de** salir*: el español mete una palabrita. El francés no: el modal y luego el infinitivo, **directo**.",
+          why: "*Tengo **que** salir, trato **de** salir*: el español mete una palabrita. El francés no: el modal y luego el infinitivo, **directo**.",
           rid: ["mdl.inf", "mdl.forms", "mdl.must", "mdl.faut"],
           rules: [
             "Solo se conjuga el modal; el otro verbo va en **infinitivo**, sin nada en medio: Je **peux venir** · Elle **veut dormir** · On **doit partir**.",
@@ -185,7 +185,7 @@ cxPack({
           { q: "Ils veulent parler à la directrice ? (oui)", a: ["Oui, ils veulent lui parler.", "Oui, ils veulent parler à la directrice."], r: ["mdl.pron", "mdl.forms"], vf: [["vouloir", "pr", "ils"]] },
           { q: "On peut fumer ici ? (non)", a: ["Non, on ne peut pas fumer ici.", "Non, on ne peut pas.", "Non, vous ne pouvez pas fumer ici."], also: ["Non, il ne faut pas fumer ici.", "Non, tu ne peux pas fumer ici."], r: ["mdl.neg"] },
           { q: "Qu'est-ce qu'il faut acheter ? (du lait)", a: ["Il faut acheter du lait."], also: ["On doit acheter du lait."], r: ["mdl.faut"], vf: [["falloir", "pr", "il"]] },
-          { q: "À quelle heure est-ce que tu dois te lever ? (6 h)", a: ["Je dois me lever à six heures."], also: ["Il faut que je me lève à six heures.", "Je dois me lever à six heures du matin."], r: ["mdl.must", "mdl.pron"], vf: [["devoir", "pr", "je"]] },
+          { q: "À quelle heure est-ce que tu dois te lever ? (6 h)", a: ["Je dois me lever à six heures."], also: ["À six heures, je dois me lever.", "Il faut que je me lève à six heures.", "Je dois me lever à six heures du matin."], r: ["mdl.must", "mdl.pron"], vf: [["devoir", "pr", "je"]] },
         ] },
         // ── 9.13: production — build ──
         { id: "f9.13", ex: "9.13", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga el modal; el otro verbo se queda en infinitivo.", d: ["de", "à"], items: [

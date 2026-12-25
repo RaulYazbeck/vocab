@@ -37,6 +37,11 @@ function frPluralItem(word) {
 }
 // An adjective's item: the three forms the frames ask (the masculine
 // singular is the card itself), each with its sentence.
+// (some say something else of a person — «elle est chaude», «elle est bonne»
+// are crude — so those agree with a thing: AGREE_THINGS)
+const AGREE_THINGS = { fs: ["La soupe est"], mp: ["Les plats sont"], fp: ["Les soupes sont"] };
+const AGREE_NOT_PEOPLE = new Set(["chaud", "bon"]);
+function agreeFrame(F, slot) { return (AGREE_NOT_PEOPLE.has(F.ms) ? AGREE_THINGS : AGREE_FRAMES)[slot][0]; }
 const AGREE_FRAMES = { fs: ["Elle est", "ella"], mp: ["Ils sont", "ellos"], fp: ["Elles sont", "ellas"] };
 const _agreeCache = new Map();
 _gameCacheClearers.push(() => _agreeCache.clear());
@@ -56,7 +61,7 @@ function frAgreeItem(word) {
 }
 // What a frame says once answered (the voice pack records these:
 // tools/audio/runtime.mjs, source "agree").
-function agreeSentence(F, slot) { return `${AGREE_FRAMES[slot][0]} ${F[slot]}.`; }
+function agreeSentence(F, slot) { return `${agreeFrame(F, slot)} ${F[slot]}.`; }
 function agreeSayAll(word) {
   const it = frAgreeItem(word);
   return it ? it.slots.map(s => agreeSentence(it.F, s)) : [];
@@ -99,7 +104,7 @@ if (IS_FRENCH_APP) registerGame({
         others = ai.forms.filter(x => x !== answer);
         say = agreeSentence(ai.F, slot);
         label = `Agree it${ctx.tag(w)}`;
-        head = `<div class="g-q-word target">${escapeHtml(AGREE_FRAMES[slot][0])} <span class="hint-redacted"></span>.</div>
+        head = `<div class="g-q-word target">${escapeHtml(agreeFrame(ai.F, slot))} <span class="hint-redacted"></span>.</div>
           <div class="g-q-sub">${escapeHtml(ai.F.ms)} = ${escapeHtml(gamePrompt(w))}</div>`;
         q = { w, kind: "adj", slot, F: ai.F, answer, say };
       } else {
@@ -170,7 +175,7 @@ if (IS_FRENCH_APP) registerGame({
       const input = document.getElementById("g-typed");
       // (the plural with or without les; an adjective alone or with its frame: «Elles sont heureuses»)
       const bare = q.kind === "noun" ? String(v || "").replace(/^\s*les\s+/i, "")
-        : String(v || "").trim().replace(new RegExp("^" + AGREE_FRAMES[q.slot][0] + "\\s+", "i"), "").replace(/[.!]\s*$/, "");
+        : String(v || "").trim().replace(new RegExp("^" + agreeFrame(q.F, q.slot) + "\\s+", "i"), "").replace(/[.!]\s*$/, "");
       // (the ending is the point: only an accent slip is "almost" — «chevals» is a miss)
       const res = frFormOk(bare, q.answer) ? true : normalize(bare) === normalize(q.answer) ? "near" : false;
       speak(q.say);
