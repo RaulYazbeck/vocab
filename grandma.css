@@ -98,6 +98,9 @@ body.grandma .screen-top .back-btn { font-size:16px; min-height:46px; padding:6p
 
 /* ── Today ── */
 .gm-card { padding:22px 18px; }
+/* (in the middle of the screen, between the header and the tabs) */
+body.grandma .app:has(> #home:not([style*="none"])) { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+body.grandma #home { margin-top:auto; margin-bottom:auto; }
 .gm-under { text-align:center; font-size:16px; color:var(--text-2); margin-top:12px; }
 .gm-week { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
 .gm-week-t { font-size:15.5px; font-weight:700; color:var(--text-2); text-align:center; margin-bottom:12px; }

@@ -1,3 +1,9 @@
+// 👵 Right after an update a phone can still hold the page from before it (its
+// cache keeps it ~10 minutes) with the new scripts: a page that doesn't know
+// grandma.js yet, and Grandma mode opened blank. It's fetched here then — it
+// runs before app.js draws anything.
+if (typeof GM_TABS === "undefined") document.write('<link rel="stylesheet" href="../grandma.css"><script src="../js/grandma.js"><\/script>');
+
 // ── RENDER GROUPS ─────────────────────────────
 // Cards only animate in when their dropdown is opened; re-renders
 // caused by selecting decks must not replay the entrance animation.

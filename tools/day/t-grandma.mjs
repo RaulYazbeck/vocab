@@ -157,5 +157,20 @@ await browser.close();
   ok(/Welcome/.test(r.h) && /Start/.test(r.h) && /First, a few words/.test(r.g) && r.s && !errors.length, "a new account: welcome, Start; games say what to do first", J([r, errors.slice(0, 2)]));
   await browser.close();
 }
+// ── the page from before an update, with the new scripts ──
+{
+  const { browser, page, errors } = await openApp({ course: true });
+  await page.evaluate(() => { S.prefs.grandma = true; localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(S)); });
+  const old = (await (await fetch(`${process.env.BASE || "http://localhost:8765"}/${app}/index.html`)).text()).replace(/.*js\/grandma\.js.*\n|.*grandma\.css.*\n/g, "");
+  const p2 = await (await browser.newContext({ serviceWorkers: "block", storageState: await page.context().storageState(), viewport: { width: 390, height: 844 } })).newPage();
+  p2.on("pageerror", e => errors.push(String(e)));
+  await p2.route(/gstatic\.com|googleapis\.com|firebaseio|google\.com/, r => r.abort());
+  await p2.route("**/index.html", r => r.fulfill({ body: old, contentType: "text/html" }));
+  await p2.goto(page.url()); await p2.waitForTimeout(700);
+  const r = await p2.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), c = b("#today-card"), h = b(".header"), t = b(".tabs-bottom"); return { g: grandmaOn(), linked: !!document.querySelector('link[href*="grandma.css"]'), tabs: document.querySelectorAll(".tabs-bottom .tab").length, start: !!document.querySelector("#home .gm-start"), above: Math.round(c.top - h.bottom), below: Math.round(t.top - c.bottom) }; });
+  ok(!/grandma/.test(old) && r.g && r.linked && r.tabs === 5 && r.start && !errors.length, "an old page with the new scripts still opens Grandma mode", J([r, errors.slice(0, 2)]));
+  ok(r.above > 40 && Math.abs(r.above - r.below) <= 24, "Today sits in the middle, between the header and the tabs", J(r));
+  await browser.close();
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
