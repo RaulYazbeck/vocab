@@ -2204,7 +2204,10 @@ saved progress: every word, rule, verb sheet and finished lesson identical.
 - **The mock follows the DELF's papers:** after the 20 questions, a recording (5 kept for them), a text to read (6) and the text to
   write it had. Each has its own score; a mock already done asks for nothing new.
 - **The sheet budget:** 140 → **146** (145 used), so the break at the start is 0.76 study day instead of 0.9 (§7, §11).
-- **Voice:** nothing recorded; 1,330 texts wait for January: 817 of these (40,052 characters) and the 513 of the section above.
+- **Voice:** 1,244 texts (55,499 characters) wait for January; `s0.pron` and `s0.etre` were recorded on 25 Dec (86 clips, 2,201 characters), and
+  the sentence files re-split to about 2 MB (48): that update is 102 MB once, later ones a fraction.
+- **25 Dec 2026, audit** (PLAN.md, *Session 10 audit*): 57 cards take 81 everyday alternatives (*je vous en prie, que se passe-t-il ?, déposer
+  plainte*) through `also: […]`; the learning log lists the texts and sounds done; both checked by `t-also.mjs` (APP=fr) and `t-read.mjs --lang fr`.
 - **The matrix** with the new sheets: 42/54, as before (half the days skipped, a 45-day break in spring and very late starts miss the date).
 
 ### Voice: what's left (French)

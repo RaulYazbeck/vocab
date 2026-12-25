@@ -17,6 +17,7 @@
 //   runtime the phrases the app makes while it runs (verb forms, grammar
 //           sheets…): state/<lang>/runtime.tsv is exactly what the app says
 //           now, and the published pack has a recording for every text
+//           (but those of the lessons in state/waiting.json, left for a month with room)
 //   update  adding decks later, on a fresh copy with no work folder: the update
 //           routine (run_all.py full) records only what is new, then a phone
 //           that has the current pack updates by itself, fetches only the
@@ -102,9 +103,9 @@ try {
     let ok = true;
     for (const lang of ["de", "fr"]) {
       const c = await run("node", [path.join(ROOT, "tools/audio/runtime.mjs"), "--lang", lang, "--check"], { echo: false });
-      const st = await run("node", [path.join(ROOT, "tools/audio/status.mjs"), "--lang", lang, "--strict"], { echo: false });
+      const st = await run("node", [path.join(ROOT, "tools/audio/status.mjs"), "--lang", lang, "--waiting"], { echo: false });
       console.log(`  ${c.code === 0 ? "✓" : "✗ FAIL:"} ${lang}: runtime.tsv ${c.code === 0 ? "matches what the app says" : "is out of date — run tools/audio/runtime.mjs --lang " + lang}`);
-      console.log(`  ${st.code === 0 ? "✓" : "✗ FAIL:"} ${lang}: ${(st.out.split("\n")[0] || "").replace(/^\w+: /, "")}`);
+      console.log(`  ${st.code === 0 ? "✓" : "✗ FAIL:"} ${lang}: ${(st.out.split("\n")[0] || "").replace(/^\w+: /, "")}; the rest is what state/waiting.json leaves for a later month${(st.out.match(/^  (not on|recorded:).*/gm) || []).join("")}`);
       ok = ok && c.code === 0 && st.code === 0;
     }
     results.push(["runtime", ok]);
@@ -117,7 +118,22 @@ try {
     fs.cpSync(ROOT, SIM, { recursive: true, filter: s => !/[\\/](\.git|node_modules|__pycache__)$/.test(s) && !s.startsWith(path.join(ROOT, "tools", "audio", "work")) });
     // the fake Google costs nothing: the real month's count (maybe near the cap) must not stop it
     fs.rmSync(path.join(SIM, "tools", "audio", "state", "usage.json"), { force: true });
-    // 2. deck edits: a new German deck, one card removed, one sentence edited, a new French conjugation card
+    // (…and has no 200-a-minute limit to respect)
+    const sy = path.join(SIM, "tools", "audio", "synth.py");
+    fs.writeFileSync(sy, fs.readFileSync(sy, "utf8").replace('"--per-minute", type=int, default=180', '"--per-minute", type=int, default=60000'));
+    const gport = await freePort();
+    fake = spawn("python3", [path.join(HERE, "fake_google.py"), String(gport), "injected-key"], { stdio: "ignore" });
+    await new Promise(r => setTimeout(r, 800));
+    const genv = { ...process.env, GOOGLE_TTS_ENDPOINT: `http://127.0.0.1:${gport}/v1/text:synthesize` };
+    delete genv.AUDIO_WORK; delete genv.GOOGLE_TTS_API_KEY;
+    // 2. texts still waiting for a month with room (up to a whole session's) are made first: the phone
+    //    of this test has a complete pack, and the update is the deck edit alone
+    const WAIT = path.join(TMP, "before"), full = () => run("python3", [path.join(SIM, "tools", "audio", "run_all.py"), "full"], { cwd: SIM, env: genv, echo: false });
+    const w = await full();
+    if (w.code !== 0) console.log("  ✗ FAIL: recording what was waiting (exit " + w.code + ")\n" + w.out.slice(-600));
+    for (const d of ["de", "fr", "audio"]) fs.cpSync(path.join(SIM, d), path.join(WAIT, d), { recursive: true });
+    fs.rmSync(path.join(SIM, "tools", "audio", "work"), { recursive: true, force: true });
+    // 3. deck edits: a new German deck, one card removed, one sentence edited, a new French conjugation card
     const deF = path.join(SIM, "de", "jm_deck_sammy.js");
     let de = fs.readFileSync(deF, "utf8");
     const end = de.lastIndexOf("  ]\n};");
@@ -142,21 +158,16 @@ try {
     const at = fr.findIndex(l => / — ils", fr:"/.test(l));
     if (at >= 0) fr.splice(at + 1, 0, `        { en:"courir — ils", fr:"courent", hint:"correr", examples:[{fr:"Ils courent dans le parc.",en:"Ellos corren en el parque."}] },`);
     fs.writeFileSync(frF, fr.join("\n"));
-    // 3. the documented routine, against the fake Google
-    const gport = await freePort();
-    fake = spawn("python3", [path.join(HERE, "fake_google.py"), String(gport), "injected-key"], { stdio: "ignore" });
-    await new Promise(r => setTimeout(r, 800));
-    const genv = { ...process.env, GOOGLE_TTS_ENDPOINT: `http://127.0.0.1:${gport}/v1/text:synthesize` };
-    delete genv.AUDIO_WORK; delete genv.GOOGLE_TTS_API_KEY;
-    const r = await run("python3", [path.join(SIM, "tools", "audio", "run_all.py"), "full"], { cwd: SIM, env: genv, echo: false });
+    // 4. the documented routine again
+    const r = await full();
     for (const l of r.out.split("\n")) if (/to record|clips to make|reusing|shards changed|have a recording|⚠|STOPPED|Error/.test(l)) console.log("  " + l.trim());
     const routineOk = r.code === 0 && /de: \d+\/\d+ texts have a recording \(100\.0%\)/.test(r.out) && /fr: \d+\/\d+ texts have a recording \(100\.0%\)/.test(r.out);
     console.log(routineOk ? "  ✓ the update routine recorded only what was new, 100% coverage" : "  ✗ FAIL: the update routine (exit " + r.code + ")");
-    // 4. a phone with the current pack sees the new decks and pack published
+    // 5. a phone with the current pack sees the new decks and pack published
     const SITE = siteFrom(ROOT, path.join(TMP, "site3"), ["de", "fr", "audio"]);
     fs.mkdirSync(path.join(SITE, "audio"));
     const s3 = await serve(SITE); servers.push(s3.srv);
-    const u = await run("node", [path.join(HERE, "test_update.mjs")], { env: { ...process.env, OLD: ROOT, NEW: SIM, SITE, BASE: s3.base } });
+    const u = await run("node", [path.join(HERE, "test_update.mjs")], { env: { ...process.env, OLD: WAIT, NEW: SIM, SITE, BASE: s3.base } });
     results.push(["update", routineOk && u.code === 0]);
   }
 } finally {

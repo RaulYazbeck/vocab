@@ -89,7 +89,7 @@ cxPack({
           quiz: [
             { at: "r1", k: "pick", q: "You need a colleague's help:", o: ["Könntest du mir kurz helfen?", "Könntest du mich kurz helfen?", "Kannst du ich kurz helfen?"], a: 0, why: "Friendly: **Könntest du**; and helfen takes the dative, **mir**." },
             { at: "r1", k: "type", cx: true, q: "Ich brauche die Zahlen ___ Donnerstag. (by)", a: ["bis"], r: ["work.ask"], why: "A deadline: **bis**." },
-            { at: "r1", k: "pick", q: "There's too much to do: Ich ___ das heute nicht.", o: ["schaffe", "mache fertig", "kann"], a: 0, why: "Managing something in time is **schaffen**." },
+            { at: "r1", k: "pick", q: "There's too much to do: Ich ___ das heute nicht.", o: ["schaffe", "mache fertig", "klappe"], a: 0, why: "Managing something in time is **schaffen**." },
             { at: "r2", k: "pick", q: "Ich möchte am Dienstag ___.", o: ["freinehmen", "Freiheit nehmen", "frei machen lassen"], a: 0, why: "A day off: **freinehmen**." },
             { at: "r2", k: "pick", q: "Wäre es möglich, früher ___?", o: ["zu gehen", "gehen", "gegangen"], a: 0, why: "After Wäre es möglich comes **zu** + infinitive." },
             { at: "lines", k: "pick", q: "In the dialogue, when does Tim get his day off?", o: ["Am Montag.", "Am Freitag.", "Morgen Mittag."], a: 0, why: "«Ja, **Montag** passt auch.»" },

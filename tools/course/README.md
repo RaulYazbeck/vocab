@@ -346,6 +346,8 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
     node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
                                       # (--matrix: 42/54 at Session 12, 24 Dec 2026 — PLAN-FR.md §7, §10)
+    node sim-app.mjs --save state.json --len long --days 40 --mix 0.4   # a real save (a backup's "gv5_de" value; TZID=its time zone)
+                                      # played forward: private, never in git
     node sim-app.mjs --lang fr --days 45
     node sim-app.mjs --lang fr --days 105 --must s1.order,s1.pc   # these lessons met, done and in review by the
                                       # end (check-all: fr.sim-app-long, 245 days, every lesson)

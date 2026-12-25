@@ -1253,7 +1253,26 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   18 lessons done. The course's last lesson moves from 25 March to **9 April 2027** (target 6 July).
 - **Checks:** `tools/course/texts.mjs` (every answer quoted in a *why* stands in its text word for word; the right option isn't
   given away by its length), `t-read.mjs` (both apps), the typical mistakes of the new lessons in the validator.
-- **Voice:** nothing recorded; 1,620 texts (70,942 characters) are listed for January.
+- **Voice:** see *Voice: what's left*.
+
+### Session 10 audit — 25 Dec 2026 · everything of #150–#153 on the learner's backup of that morning
+
+- **Safe.** Old app against new on the whole backup: 0 differences in the saved progress. Two devices, one on the old app, one on
+  the new, 285 changed cards, merged both ways: nothing lost, no count lower. The new app's save opens in the old one.
+- **Right answers were refused.** Re-grading the learner's own misses showed it: *die Bushaltestelle* for "the bus stop", *daheim*
+  for *zu Hause*. Now: `also: […]` on a deck card (49 alternatives on 30 German cards, 81 on 57 French ones) — right everywhere a card is
+  typed, and the feedback names the word the card teaches; `also` on course items works in German too; `CX_SWAPS`
+  (`js/course-de.js`) swaps everyday pairs (*warum / wieso*, *offen / geöffnet*, *Lift / Aufzug*…) in a lesson's translations, except where the
+  prompt names one of them. `tools/course/natural.txt` keeps 177 answers tried by hand, right and wrong: **add to it every answer
+  the learner says was refused**, then fix the item. An alternative that is another card's own word is never added.
+- **Logs.** The learning log's "words met" left out the cards the verb track took over (now 2,053, as in the Journey) and wrote "die die
+  Tische"; both fixed. It lists the texts and sounds done, as the usage report did. The new screens are counted in the usage report.
+- **Buttons.** Every kind of button pressed on the real save, both apps, phone and desktop width: no error, nothing dead.
+- **The days ahead** (`sim-app.mjs --save … --len long`, the learner's save played forward): RESULT240
+- **Size.** The saved state is 1.9 MB of text, but the phone keeps it packed (0.3 million characters of the 5 it may use).
+- **For next sessions:** `sim-app.mjs --save state.json` is the test for "does this disturb my progress": run it on a fresh backup
+  before anything that touches Today, and never commit the file. The two voice tests left red are looked at too: `logs` read
+  the history by year (a stale check; it now runs in `check-all`), `update` — UPDATERESULT
 
 ### Definition of done (every session)
 
@@ -1472,7 +1491,16 @@ What's left of it:
 
 ## Voice: what's left
 
-**For January 2027:** 1,620 texts (70,942 characters) of Session 10; until then the phone's own voice says them. December stopped at 923,170, past the scripts' 900,000: nothing more this month.
+**For January 2027:** 1,290 texts (50,284 characters) of Session 10: `s2.conj4` and the six 💬 units, none of which the learner reaches
+before spring; until then the phone's own voice says them.
+
+**25 Dec 2026 — what the learner reaches first, recorded** (asked for by the learner: up to 950,000, not past it). Every text of 📖 Read and
+listen, the sound pairs, `s1.times` whole, and the four card texts that had none (*beteilige dich, einige dich, erkundige dich, So weit*):
+334 clips; and 86 for the French `s0.pron` and `s0.etre`. 0 refused, none cut off, none silent. German **70,980 / 72,270**, French 59,293 / 60,537.
+**Characters this month (December 2026): 948,431. Nothing more in December.** The lessons that wait are named in `tools/audio/state/waiting.json`
+(so the voice tests still fail for any other gap): empty it in January.
+**The re-split is done:** 53 German and 48 French sentence files of about 2 MB (they had grown to 7–9). Every earlier recording is byte for byte the
+same. This one update is 153 MB for a phone that has the German pack (111 without the re-split; the banner asks, Wi-Fi); later ones are a fraction.
 
 *(kept up to date by the voice sessions; the pipeline is in `tools/audio/README.md`)*
 

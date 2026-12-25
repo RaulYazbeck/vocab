@@ -48,7 +48,7 @@ cxPack({
             ["Das Schlafzimmer ist ruhig, aber **zu dunkel**.", "The bedroom is quiet but too dark."],
             ["Wir haben den **Mietvertrag** gestern **unterschrieben**.", "We signed the lease yesterday."],
           ],
-          trap: "*To rent* has two verbs: as a tenant you **mieten**, as the owner you **vermieten**. Ich möchte eine Wohnung **mieten**, not ~~vermieten~~. And a Swiss flat with 3,5 Zimmer has two bedrooms: the half is the open living space.",
+          trap: "*To rent* has two verbs: as a tenant you **mieten**, as the owner you **vermieten**. Ich möchte eine Wohnung **mieten**, not ~~vermieten~~. And a Swiss flat with 3,5 Zimmer has two bedrooms and a living room: the half is an open kitchen or a dining corner.",
           quiz: [
             { at: "r1", k: "pick", q: "How do you ask what the rent is?", o: ["Wie hoch ist die Miete?", "Wie groß ist die Miete?", "Wie teuer kostet die Miete?"], a: 0, why: "A rent, a price, a bill is **hoch**." },
             { at: "r1", k: "pick", q: "Heating and water are called ___.", o: ["Nebenkosten", "Nebenzimmer", "Nebenstraßen"], a: 0, why: "The costs on top of the rent: **Nebenkosten**." },

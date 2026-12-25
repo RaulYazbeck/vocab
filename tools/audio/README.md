@@ -218,6 +218,11 @@ file like `--levels`). The word clips are split over 80 shards (German) and 60 (
 sized for the full lists, so later levels need no re-split (`pack.mjs` keeps
 the count from the published manifest).
 
+**When not everything fits in the month:** record what the learner reaches first (keep those entries of
+`work/<lang>/texts.json`, run `synth.py --max-chars-month N`, put the whole file back with `extract.mjs`, then
+`run_all.py pack`), and name the lessons that wait in `state/waiting.json`. The `runtime` test then fails only for
+a missing recording nobody meant to leave, or a lesson still on the list once it is recorded.
+
 A long run inside a Claude session can hit its 2-hour limit for one
 command: `synth.py` simply carries on where it stopped when run again.
 
