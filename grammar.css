@@ -541,7 +541,7 @@
 .cx-seg button small { font-size:11.5px; color:var(--text-3); }
 .cx-seg button.on, .cx-theme.on { border-color:hsl(var(--th) 70% 60% / 0.7); background:hsl(var(--th) 70% 50% / 0.16); }
 .cx-themes { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-.cx-theme { display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:18px; border:1px solid var(--border); background:rgba(255,255,255,0.04); color:var(--text); font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
+.cx-theme { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:7px 12px; border-radius:20px; border:1px solid var(--border); background:rgba(255,255,255,0.04); color:var(--text); font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; }
 .cx-theme:hover, .cx-seg button:hover { background:rgba(255,255,255,0.08); }
 .cx-jnext { font-size:13.5px; color:var(--text-2); line-height:1.45; text-align:center; padding:0 8px; margin:4px 0 12px; }
 .cx-jnext b { display:block; color:var(--text); font-size:15.5px; margin-bottom:2px; }

@@ -971,7 +971,7 @@ function questFocusCtaHtml() {
   const open = questFocusOpen().slice(0, 2);
   if (!open.length) return "";
   return `<div class="g-missed p-moves"><div class="examples-title">Still open — a short round finishes ${open.length > 1 ? "them" : "it"}</div>${open.map(([q, i]) => `
-    <div class="p-move"><span class="p-move-w">${questIcon(q)} ${escapeHtml(questTitle(q, true))}<small>${q.prog} / ${q.target}</small></span>
+    <div class="p-move"><span class="p-move-w txt">${questIcon(q)} ${escapeHtml(questTitle(q, true))}<small>${q.prog} / ${q.target}</small></span>
     <button class="g-sec-btn" onclick="questGo(${i})">▶ Go</button></div>`).join("")}</div>`;
 }
 // Recompute every quest; pay out newly finished ones.
@@ -2067,7 +2067,7 @@ function renderCollection() {
   const owned = COSMETICS.filter(c => !c.free && cosmeticOwned(c.id)).length;
   const total = COSMETICS.filter(c => !c.free).length;
   const Q = S.quests;
-  document.getElementById("main-screen").innerHTML = `<div class="screen">
+  document.getElementById("main-screen").innerHTML = `<div class="screen" data-nav="">
     <div class="screen-top"><div class="screen-label">🎨 Collection · ${owned}/${total}</div>${backBtnHtml()}</div>
     <div class="coll-stats">
       <span class="p-chip" title="Covers a missed day automatically">🧊 ${Q.freezes}/${FREEZE_CAP} freezes</span>
@@ -2080,13 +2080,13 @@ function renderCollection() {
       ${Q.pending.length ? `<button class="p-chip gold" onclick="openPendingChest()">🎁 ${Q.pending.length} to open</button>` : ""}
     </div>
     ${kinds.map(([k, label]) => `<div class="stats-section-title" style="margin-top:14px">${label}</div>
-      <div class="coll-grid">${COSMETICS.filter(c => c.kind === k).map(c => {
-        const own = cosmeticOwned(c.id), on = (Q.cos.on[k] || (c.free ? c.id : "")) === c.id;
-        return `<button class="coll-item ${own ? "own" : "locked"} ${on ? "on" : ""} r-${c.rar}" ${own ? `onclick="equipCosmetic('${c.id}')"` : "disabled"}
-          style="${c.kind === "theme" && own ? `--sw:${c.v[0]}` : ""}">
-          <span class="coll-icon">${own ? c.icon : "🔒"}</span><span class="coll-name">${own ? escapeHtml(c.name) : "???"}</span>
+      <div class="coll-grid">${COSMETICS.filter(c => c.kind === k && cosmeticOwned(c.id)).map(c => {
+        const on = (Q.cos.on[k] || (c.free ? c.id : "")) === c.id;
+        return `<button class="coll-item own ${on ? "on" : ""} r-${c.rar}" onclick="equipCosmetic('${c.id}')"
+          style="${c.kind === "theme" ? `--sw:${c.v[0]}` : ""}">
+          <span class="coll-icon">${c.icon}</span><span class="coll-name">${escapeHtml(c.name)}</span>
           <span class="coll-rar">${RARITY_INFO[c.rar].name}${on ? " · on" : ""}</span></button>`;
-      }).join("")}</div>`).join("")}
+      }).join("")}${(n => n ? `<div class="coll-more">🔒 ${n} more<br>to win</div>` : "")(COSMETICS.filter(c => c.kind === k && !cosmeticOwned(c.id)).length)}</div>`).join("")}
     ${typeof collectionsSummaryHtml === "function" ? collectionsSummaryHtml() : ""}
     ${typeof idiomSectionHtml === "function" ? idiomSectionHtml() : ""}
     <div class="p-sub" style="margin-top:14px">Epic and Legendary chests hold a new idiom card or cosmetic. Weekly sagas always give a cosmetic.</div>

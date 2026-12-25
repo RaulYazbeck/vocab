@@ -69,6 +69,7 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
     node run-suite.mjs t-sounds.mjs   # every game's answers have a sound a phone plays; the sound wakes after an iOS interruption
     node run-suite.mjs t-scroll.mjs   # the page springs at its ends (overscroll contain), sheets inside themselves
+    node run-suite.mjs t-nav.mjs      # the tabs, the phone's back, the resets' question (js/nav.js); APP=fr for the French app
     node run-suite.mjs t-dayend.mjs   # a slip missed again in its repair round waits for the next day (no count, session,
                                       # practice or partner today; first after the repairs tomorrow); the card's 📚 is today's
                                       # share; a session over its length loses padding, then plain reviews — nothing else

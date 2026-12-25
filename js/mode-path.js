@@ -341,7 +341,7 @@ function pathAnswerChoice(i) {
   // (the word plays again on a tap: sayTapAttrs)
   const tapW = `<span${sayTapAttrs(gameForm(w))}>${colorArticleHtml(gameForm(w))}</span>`;
   if (fb) fb.innerHTML = ok ? `<div class="p-ok">✓ ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`
-    : `<div class="p-bad">✗ ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`;
+    : `<div class="p-bad">✗ Answer: ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`;
   pathSetActions(`<button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
   if (!ok) holdAfterMistake("p-go");
   // Never auto-skip: you always move on yourself (Enter or Next).

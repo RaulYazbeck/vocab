@@ -28,7 +28,7 @@ function renderDrillStart(unit) {
   showGameScreen();
   _vd = null;
   const sizes = VX_DRILL_ROUNDS.map(n => `<button class="g-opt vd-size" onclick="vdBegin('${unit}', ${n})"><span class="g-opt-text"><b>${n || "∞"}</b> ${n ? vxT("forms") : vxT("until you stop")}</span></button>`).join("");
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar" style="${vxUnitStyle(unit)}">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar" data-nav="course" style="${vxUnitStyle(unit)}">
     <div class="screen-top"><div class="screen-label">${vxT("📐 Grammar · 🎯 Drill")}</div><button class="back-btn" onclick="renderGrammarUnit('${unit}')">← ${escapeHtml(u.name)}</button></div>
     <h2 class="vd-h">${u.sign} ${escapeHtml(u.name)}</h2>
     <div class="g-options vd-sizes">${sizes}</div>

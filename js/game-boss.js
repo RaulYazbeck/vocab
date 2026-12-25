@@ -232,7 +232,7 @@ function renderBestiary(from) {
     return `<details class="bst-level" ${open ? "open" : ""}><summary><span>${g.icon} ${escapeHtml(g.name)}</span><small>${won} / ${decks.length} beaten</small></summary><div class="bst-grid">${tiles}</div></details>`;
   }).join("");
   const back = _bestiaryFrom === "games" ? "openGamesHub(null)" : _bestiaryFrom === "journey" ? "renderJourney()" : "";
-  document.getElementById("main-screen").innerHTML = `<div class="screen">
+  document.getElementById("main-screen").innerHTML = `<div class="screen" data-nav="games">
     <div class="screen-top"><div class="screen-label">⚔️ Bosses · ${beaten}/${total}</div>${back ? `<button class="back-btn" onclick="${back}">← Back</button>` : backBtnHtml()}</div>
     <button class="boss-world ${W.defeated ? "done" : ""}" onclick="startWorldBoss()" ${W.defeated ? "disabled" : ""}>
       <span class="boss-world-icon">${W.icon}</span>

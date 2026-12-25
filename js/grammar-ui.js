@@ -707,7 +707,7 @@ function renderGrammar() {
   const pend = vxPendingSheets();
   const next = pend.length ? vxSheet(pend[0]) : null;
   const units = VX_UNITS.map(u => gsUnitRowHtml(u, scan)).join("");
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar" data-nav="course">
     <div class="screen-top"><div class="screen-label">${vxT("📐 Grammar · Verbs")}</div>${window._cxFrom ? `<button class="back-btn" onclick="renderCourse()">← Course</button>` : backBtnHtml()}</div>
     <div class="gr-sum">
       <div><b>${on ? open : "—"}</b><span>${vxT("/ {0} tenses open", VX_UNITS.length)}</span></div>
@@ -761,7 +761,7 @@ function renderGrammarUnit(id) {
   const items = vxOn() ? vxCatalog().filter(it => it.unit === id) : [];
   const known = items.filter(it => { const ws = S.words[vxKey(it.id)]; return ws && ws.st >= STAGE_KNOWN; }).length;
   const met = items.filter(it => { const ws = S.words[vxKey(it.id)]; return ws && ws.st; }).length;
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar" style="${vxUnitStyle(id)}">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar" data-nav="course" style="${vxUnitStyle(id)}">
     <div class="screen-top"><div class="screen-label">${vxT("📐 Grammar")}</div>${from ? `<button class="back-btn" onclick="renderCourseSection('${from}')">← Lesson</button>` : `<button class="back-btn" onclick="renderGrammar()">${vxT("← Tenses")}</button>`}</div>
     <div class="gr-uhead"><span class="gr-sign big">${u.sign}</span><div><h2>${escapeHtml(u.name)}</h2><p>${escapeHtml(u.sub)}</p></div></div>
     ${st === 0 && vxOn() ? `<div class="set-note">${vxT("🔒 This tense opens {0}{1}. You can read its sheets now; passing every quiz opens it early.",
@@ -844,7 +844,7 @@ function renderGrammarVerbs(level) {
       <span class="gr-vcells">${VX_CORE.map(t => cell(r, t)).join("")}</span>
       <span class="gr-vitems">${r.items.map(i => `<b class="k-${i.kind}" title="${escapeHtml(i.id)}">${tierOfStage(i.st).icon}</b>`).join("")}</span>
     </div>`; }).join("");
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar">
+  document.getElementById("main-screen").innerHTML = `<div class="screen grammar" data-nav="course">
     <div class="screen-top"><div class="screen-label">${vxT("📒 {0} verbs", level.toUpperCase())}</div><button class="back-btn" onclick="renderGrammar()">${vxT("← Grammar")}</button></div>
     <div class="gr-vlegend"><span>${vxT("meaning")}</span><span>${VX_CORE_LABEL}</span><span>${vxT("own items")}</span></div>
     <div class="gr-verbs">${rows}</div>

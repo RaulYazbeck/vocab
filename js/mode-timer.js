@@ -49,7 +49,7 @@ function renderTimerScreen() {
       onkeydown="handleTimerKey(event)"/>
     ${say ? "" : accentBarHtml("timer-input")}
     <div class="action-row" id="timer-actions">
-      ${say ? `<button class="check-btn say-primary" onclick="timerSayReveal()">Show ▶</button>` : `<button class="check-btn"    onclick="checkTimer()">Check</button>`}
+      ${say ? `<button class="check-btn say-primary" onclick="timerSayReveal()">Show ▶</button>` : `<button class="check-btn say-primary" onclick="checkTimer()">Check</button>`}
       <button class="dontknow-btn" onclick="skipTimer()">Skip</button>
     </div>
     <div id="timer-say"></div>

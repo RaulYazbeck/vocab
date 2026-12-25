@@ -88,6 +88,9 @@ const CHECKS = [
   C("day.t-trips", "de", "tools/day/t-trips.mjs", [], { slow: true }),
   C("day.t-freeze-sync", "de", "tools/day/t-freeze-sync.mjs", [], { browser: true }),
   C("day.t-dayend", "de", "tools/day/t-dayend.mjs", [], { browser: true }),
+  // the tabs, the phone's back, the resets' question (js/nav.js)
+  C("day.t-nav", "de", "tools/day/t-nav.mjs", [], { browser: true }),
+  C("day.t-nav-fr", "fr", "tools/day/t-nav.mjs", [], { browser: true, env: { APP: "fr" } }),
   C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
   // quests
   C("quests.t-quests", "de", "tools/quests/t-quests.mjs", [], { browser: true, slow: true }),

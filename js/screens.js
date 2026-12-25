@@ -229,11 +229,8 @@ function agoLabel(ts) {
   return days <= 0 ? "today" : days === 1 ? "yesterday" : `${days}d ago`;
 }
 function renderStatsScreen() {
-  let html = `<div class="screen">
-    <div class="screen-top"><div class="screen-label">Progress</div><button class="back-btn" onclick="renderStatsChoice()">← Back</button></div>
-    <div style="text-align:right;margin-bottom:1rem;">
-      <button class="danger-outline-btn" onclick="resetAll()">Reset all progress</button>
-    </div>`;
+  let html = `<div class="screen" data-nav="">
+    <div class="screen-top"><div class="screen-label">📖 Words by deck</div><button class="back-btn" onclick="renderStatsChoice()">← Stats</button></div>`;
   ALL_GROUPS.forEach(group => {
     if (isAnkiGroup(group)) return; // Anki decks live in the forecast screen
     html += `<div class="stats-section"><div class="stats-section-title">${group.icon} ${group.name}</div>`;
@@ -264,7 +261,6 @@ function renderStatsScreen() {
               </div>
             </div>
             <div class="stats-deck-actions">
-              <button class="mini-btn" onclick="event.stopPropagation();resetDeck('${deck.id}')">Reset</button>
               <span id="chevron-${deck.id}" class="stats-chevron"${_openStatsDecks.has(deck.id) ? ` style="transform:rotate(90deg)"` : ""}>▶</span>
             </div>
           </div>
@@ -277,7 +273,8 @@ function renderStatsScreen() {
         const st = stageOf(ws) ? `${tierBadgeHtml(ws)} ${pipsHtml(ws)}` : `<span style="color:#bbb">new</span>`;
         html += `<tr><td>${w.en}</td><td style="color:var(--text-2)">${w[WORD_KEY]}</td><td style="color:var(--text-3)">${w.pl||"—"}</td><td>${ws.correct}</td><td>${ws.wrong}</td><td>${st}</td><td><button class="edit-word-btn" onclick="openWordEditor('${deck.id}',${i},renderStatsScreen)" title="Edit word texts">✏️</button></td></tr>`;
       });
-      html += `</tbody></table></div></div></div>`;
+      html += `</tbody></table></div>
+            <div class="stats-deck-foot"><button class="mini-btn" onclick="resetDeck('${deck.id}')">Reset this deck…</button></div></div></div>`;
     });
     html += `</div>`;
   });
@@ -340,14 +337,15 @@ function strugglingListHtml() {
   items.sort((a, b) => a.score - b.score);
   const shown = _showAllStruggling ? items : items.slice(0, 15);
   const rows = shown.map(it => `<div class="struggle-row">
-      <div><span class="struggle-word">${it.w.en}</span> <span class="struggle-target">${it.w[WORD_KEY]}</span></div>
+      <div><span class="struggle-word">${it.w.en}</span> <span class="struggle-target"${sayTapAttrs(it.w[WORD_KEY])}>${it.w[WORD_KEY]}</span></div>
       <div class="struggle-score">✓${it.ws.correct} ✗${it.ws.wrong}</div>
     </div>`).join("");
   const moreBtn = items.length > 15
     ? `<button class="show-more-btn" onclick="toggleStruggling()">${_showAllStruggling ? "Show top 15 only" : `Show all ${items.length}`}</button>`
     : "";
   return `<div class="struggle-wrap">
-    <div class="stats-section-title">🎯 Struggling words (${items.length})</div>
+    <div class="struggle-head"><div class="stats-section-title">🎯 Struggling words (${items.length})</div>
+      <button class="goal-pick active" onclick="startPathSession('quick', { focus: 'hard' })">Practise these ▶</button></div>
     <div class="struggle-list">${rows}</div>
     ${moreBtn}
   </div>`;
@@ -360,9 +358,9 @@ function renderStatsChoice() {
   const level      = currentLevel();
   const daysActive = S.loginDates.length;
   document.getElementById("main-screen").innerHTML = `
-    <div class="screen">
+    <div class="screen" data-nav="">
       <div class="screen-top">
-        <div class="screen-label">Statistics</div>
+        <div class="screen-label">📊 Stats</div>
         ${backBtnHtml()}
       </div>
       <div class="gen-stats-grid">
@@ -402,8 +400,8 @@ function renderStatsChoice() {
       <div class="stats-choice-row">
         <button class="stats-choice-btn" onclick="renderStatsScreen()">
           <div class="stats-choice-icon">📖</div>
-          <div class="stats-choice-label">Classic Stats</div>
-          <div class="stats-choice-sub">Mastery · streaks · correct/wrong</div>
+          <div class="stats-choice-label">Words by deck</div>
+          <div class="stats-choice-sub">Every word, its stage and score · ✏️ edit</div>
         </button>
         ${allAnkiDeckIds().length ? `
         <button class="stats-choice-btn" onclick="renderAnkiForecast()">
@@ -498,7 +496,7 @@ function renderAnkiForecast() {
   }));
 
   document.getElementById("main-screen").innerHTML = `
-    <div class="screen">
+    <div class="screen" data-nav="">
       <div class="screen-top">
         <div class="screen-label">📅 Anki Forecast</div>
         ${backBtnHtml()}
@@ -529,12 +527,12 @@ function renderAnkiForecast() {
         <tbody>${wordRows}</tbody>
       </table></div>` : `<div style="text-align:center;color:#aaa;margin-top:2rem;font-size:13px;">No cards studied yet — clear your first day to populate the forecast.</div>`}
       <div style="text-align:right;margin-top:1.5rem;">
-        <button onclick="resetAnkiProgress()" style="font-size:12px;padding:5px 12px;border:1px solid #7C5CBF;border-radius:6px;background:transparent;color:#7C5CBF;cursor:pointer;">Reset Anki progress</button>
+        <button class="danger-outline-btn" onclick="resetAnkiProgress()">Reset Anki progress…</button>
       </div>
     </div>`;
 }
-function resetAnkiProgress() {
-  if (!confirm("Reset all Anki progress? Intervals, phases and the daily quota history will be cleared.")) return;
+async function resetAnkiProgress() {
+  if (!await appConfirm({ title: "Reset all Anki progress?", body: "Intervals, phases and the daily quota history will be cleared. This can't be undone.", ok: "Reset", danger: true, focus: "cancel" })) return;
   Object.keys(S.words).forEach(key => { S.words[key].anki = freshAnki(); });
   saveState();
   renderAnkiForecast();
@@ -549,11 +547,11 @@ function resetAnkiProgress() {
 let settingsPage = "main";
 const SETTINGS_PAGES = {
   menu: "Menu", main: "Settings", plan: "🎯 Study plan", sound: "🔊 Sound & voice",
-  modes: "✨ Modes", games: "🎮 Games", anki: "🃏 Anki", account: "☁️ Account & data",
+  modes: "✨ Modes & games", anki: "🃏 Anki", account: "☁️ Account & data",
   sheet: "",
 };
 // Where ‹ Back goes from each page (the Menu and one-off sheets have none).
-const SETTINGS_PARENT = { main: "menu", plan: "main", sound: "main", modes: "main", games: "main", anki: "main", account: "main" };
+const SETTINGS_PARENT = { main: "menu", plan: "main", sound: "main", modes: "main", anki: "main", account: "main" };
 let _sheet = null;        // page "sheet": { title, html, back }
 let _sheetAnim = "";      // "fwd" | "back": slides the next render only
 let _sheetCloseT = 0;
@@ -613,7 +611,6 @@ function renderSettingsPanel() {
     : page === "plan" ? settingsPlanHtml()
     : page === "sound" ? settingsSoundHtml()
     : page === "modes" ? settingsModesHtml()
-    : page === "games" ? settingsGamesHtml()
     : page === "anki" ? settingsAnkiHtml()
     : page === "account" ? settingsAccountHtml()
     : settingsMainHtml();
@@ -666,7 +663,8 @@ function settingsAccountName() {
   return (typeof currentUser !== "undefined" && currentUser)
     ? (currentUser.displayName || currentUser.email || "Signed in") : "";
 }
-// ☰ The Menu: you, where to go, Settings (Classic mode lives in ⚙️ › Modes).
+// ☰ The Menu: you, what the tabs (js/nav.js) don't show, Settings (Classic mode
+// lives in ⚙️ › Modes & games). ⚔️ Bosses are a row of 🎮 Games.
 // 👵 Grandma mode: one short page — games, sound, new words, the modes
 // (Grandma, Speak don't spell) and the account. No sub-pages.
 function grandmaMenuHtml() {
@@ -692,10 +690,7 @@ function settingsMenuHtml() {
   const lv = currentLevel(), cur = S.exp - expForLevel(lv), need = expForLevel(lv + 1) - expForLevel(lv);
   const t = typeof activeTitle === "function" ? activeTitle() : null;
   const Q = S.quests || {};
-  const scan = pathScan();
   const chests = Q.pending ? Q.pending.length : 0;
-  const decks = typeof bossDeckCount === "function" ? bossDeckCount() : vocabGroups().reduce((s, g) => s + g.decks.length, 0);
-  const beaten = Object.values((S.games && S.games.bestiary) || {}).filter(r => r && r.wins).length;
   const account = settingsAccountName();
   const name = account ? escapeHtml(account.split(" ")[0]) : "";
   return `
@@ -707,12 +702,7 @@ function settingsMenuHtml() {
       <span class="mp-xp">${cur.toLocaleString()} / ${need.toLocaleString()} XP</span>
     </button>
     <div class="menu-list">
-      ${menuRowHtml("🎮", "Games", "", "menuGo('games')")}
-      ${menuRowHtml("🗺️", "Journey", `${scan.known.toLocaleString()} / ${scan.total.toLocaleString()} known`, "menuGo('journey')")}
-      ${typeof cxOn === "function" && cxOn() ? menuRowHtml("📖", cxT("Course"), (() => { const d = cxDueRules(), n = d.fix.length + d.due.length; return n ? `${cxT("Grammar")} · <span class="accent">${cxT(n > 1 ? "{0} rules due" : "{0} rule due", n)}</span>` : `${cxT("Grammar")} · ${cxT("{0} / {1} lessons", CX.sections.filter(s => cxSecStatus(s).k === "done").length, CX.sections.length)}`; })(), "menuGo('course')")
-        : typeof vxAvailable === "function" && vxAvailable() ? menuRowHtml("📐", "Grammar", vxOn() ? `${VX_UNITS.filter(u => vxUnitOpen(u.id)).length} / ${VX_UNITS.length} tenses` : "", "menuGo('grammar')") : ""}
       ${typeof cxOn === "function" && cxOn() && typeof cxExamMenuSub === "function" && cxExamShown() ? menuRowHtml("🎓", cxT("Exam"), cxExamMenuSub(), "menuGo('exam')") : ""}
-      ${menuRowHtml("⚔️", "Bosses", `${beaten} / ${decks} beaten`, "menuGo('bosses')")}
       ${menuRowHtml("🎨", "Collection", chests ? `<span class="accent">🎁 ${chests} to open</span>` : "", "menuGo('collection')")}
       ${menuRowHtml("📊", "Stats", "", "menuGo('stats')")}
       ${menuRowHtml("🏆", "Achievements", "", "menuGo('badges')")}
@@ -738,17 +728,21 @@ function settingsMainHtml() {
   return `
     ${setNavHtml("🎯", "Study plan", planSub, "openSettingsPage('plan')")}
     ${setNavHtml("🔊", "Sound & voice", soundSummary(), "openSettingsPage('sound')")}
-    ${setNavHtml("✨", "Modes", modes.length ? `<span class='accent'>On: ${modes.join(" · ")}</span>` : "Classic, Grandma, Speak don't spell", "openSettingsPage('modes')")}
-    ${setNavHtml("🎮", "Games", "Surprise rounds and random twists", "openSettingsPage('games')")}
+    ${setNavHtml("✨", "Modes & games", modes.length ? `<span class='accent'>On: ${modes.join(" · ")}</span>` : "Classic, Grandma, Speak don't spell · game twists", "openSettingsPage('modes')")}
+
     ${allAnkiDeckIds().length ? setNavHtml("🃏", "Anki", `${ankiNewPerDay()} new cards a day${S.ankiNewPaused ? " · new cards paused" : ""}`, "openSettingsPage('anki')") : ""}
     ${setNavHtml("☁️", "Account & data", account ? `Signed in as ${escapeHtml(account)}` : "Not signed in — progress is saved on this device only", "openSettingsPage('account')")}`;
 }
-// ✨ The ways of using the app that change it the most.
+// ✨ The ways of using the app that change it the most, and the games' options.
+// (Surprise rounds only happen in the Library: shown with Classic mode.)
 function settingsModesHtml() {
   return `
-    ${setSwitchHtml("📚", "Classic mode", "The Library under Today: pick decks yourself and use Learn, Drill, Timer or Games on them.", classicOn(), "toggleClassic()")}
+    ${setSwitchHtml("📚", "Classic mode", "The Library under Today: pick decks yourself for Learn, Drill, Timer or Games.", classicOn(), "toggleClassic()")}
+    ${classicOn() ? setSwitchHtml("🎁", "Surprise rounds in Drill", `A bonus game every ${SURPRISE_EVERY} right answers in the Library's Drill.`, !(S.games && S.games.surprise === false), "toggleSurpriseRounds()") : ""}
     ${setSwitchHtml("👵", "Grandma mode", "Big buttons, no fuss: just Start, your quests and games. Your grandchildren will be proud.", grandmaOn(), "toggleGrandma()")}
-    ${setSwitchHtml("🗣️", "Speak, don't spell", "For speaking, not writing: say each answer out loud, tap Show, hear it and grade yourself. Words still climb all the way to 💎. Spelling games and quests are left out.", speakOn(), "toggleSpeakMode()")}`;
+    ${setSwitchHtml("🗣️", "Speak, don't spell", "Say each answer out loud, tap Show, hear it and grade yourself. Words still climb to 💎; spelling games and quests are left out.", speakOn(), "toggleSpeakMode()")}
+    <div class="set-group-title">Games</div>
+    ${setSwitchHtml("🌀", "Random game twists", "Games sometimes start with a twist (golden words, sudden death…). You can always decline one.", !(S.games && S.games.twists === false), "toggleRandomTwists()")}`;
 }
 function settingsPlanHtml() {
   const goal = getDailyGoal();
@@ -762,7 +756,7 @@ function settingsPlanHtml() {
     ${setChoiceHtml("🎯", "Daily goal", `Right answers a day — your 4 quests add up to it, and ${Math.round(KEEP_GOAL_SHARE * 100)}% of it keeps your 🔥 streak.`,
       GOAL_OPTIONS.map(n => ({ label: n, on: goal === n, onclick: `setDailyGoal(${n})` })),
       plan ? `Auto · ${plan.goal} today — set by your finish date` : "")}
-    ${typeof vxAvailable === "function" && vxAvailable() ? setNavHtml("📐", "Verbs & tenses", "The verb track: tenses in order, sheets, the ledger", "closeSettings();showScreen('grammar')") : ""}
+
     ${typeof cxSettingsHtml === "function" ? cxSettingsHtml() : ""}
     <div class="set-group-title">Can't be undone</div>
     ${sk ? setNavHtml("⏭️", `Skip ${escapeHtml(sk.name)}`, `Already know ${escapeHtml(sk.name)}? Its ${sk.lift} word${sk.lift === 1 ? "" : "s"} below ⭐ Strong become Strong and you move straight on to ${escapeHtml(sk.next || "the next level")}.`, "confirmSkipLevel()")
@@ -781,23 +775,18 @@ function settingsSoundHtml() {
   return `
     ${quiet ? `<div class="set-note">🔇 <strong>Muted until tomorrow.</strong> Everything below stays silent until the day rolls over (4 AM), whatever the switches say. <button class="goal-pick" onclick="toggleQuiet();renderSettingsPanel()">Unmute now</button></div>` : ""}
     <div class="set-group-title">Always on this device</div>
-    ${setSwitchHtml("🔊", "Sound", "Words and example sentences read aloud, plus the chime for a right or wrong answer and the sounds in games. Off also hides listening exercises — there would be nothing to hear.", SOUND.tts, "toggleSoundPref('sound')")}
+    ${setSwitchHtml("🔊", "Sound", "Words and sentences read aloud, chimes and game sounds. Off also hides listening exercises.", SOUND.tts, "toggleSoundPref('sound')")}
     ${hasVibration() ? setSwitchHtml("📳", "Vibration", "A short buzz on answers and in games.", SOUND.vibe, "toggleSoundPref('vibe')") : ""}
     ${typeof audioSettingsHtml === "function" ? audioSettingsHtml() : ""}
     <div class="set-group-title">Just for today</div>
-    ${setSwitchHtml("🔇", "Mute until tomorrow", "Silences everything above — plus the mic and listening exercises — until tomorrow, then switches itself off. Your switches above are not changed. Same as the button on the Today card.", quiet, "toggleQuiet();renderSettingsPanel()")}
+    ${setSwitchHtml("🔇", "Mute until tomorrow", "Silences everything, the mic and listening exercises too, then switches itself off. Same as 🔈 on Today.", quiet, "toggleQuiet();renderSettingsPanel()")}
     <div class="set-group-title">Microphone (optional)</div>
-    ${setSwitchHtml("🎙️", "Answer with the mic", "In Today sessions, say your answer instead of typing it. You can always type. Also the 🎙️ button during a session.", !!S.path.voiceInput, "pathToggleVoice();renderSettingsPanel()")}
-    ${setChoiceHtml("🎧", "Speech recognition", "What listens to the mic. <strong>System</strong>: the browser's own — fast, needs internet. <strong>Whisper</strong>: more accurate, works offline, downloads 40 MB once.",
+    ${setSwitchHtml("🎙️", "Answer with the mic", "Say your answer instead of typing it (you can always type). Same as 🎙️ in a session.", !!S.path.voiceInput, "pathToggleVoice();renderSettingsPanel()")}
+    ${!S.path.voiceInput && !classicOn() ? "" : setChoiceHtml("🎧", "Speech recognition", "What listens to the mic. <strong>System</strong>: the browser's own — fast, needs internet. <strong>Whisper</strong>: more accurate, works offline, downloads 40 MB once.",
       [{ label: "System", on: voiceEngineChoice === "system", onclick: "setVoiceEngine('system');renderSettingsPanel()" },
        { label: "Whisper", on: voiceEngineChoice === "whisper", onclick: "setVoiceEngine('whisper');renderSettingsPanel()" }])}`;
 }
 function toggleSoundPref(k) { setSoundPref(k, !(k === "vibe" ? SOUND.vibe : SOUND.tts)); renderSettingsPanel(); }
-function settingsGamesHtml() {
-  return `
-    ${setSwitchHtml("🎁", "Surprise rounds in Drill", `A bonus game every ${SURPRISE_EVERY} correct answers in Library Drill.`, !(S.games && S.games.surprise === false), "toggleSurpriseRounds()")}
-    ${setSwitchHtml("🌀", "Random game twists", "Games sometimes start with a twist (golden words, sudden death…). You can always decline one.", !(S.games && S.games.twists === false), "toggleRandomTwists()")}`;
-}
 function settingsAnkiHtml() {
   return `
     ${setChoiceHtml("🃏", "New cards a day", "Across all your Anki decks.",
@@ -817,7 +806,9 @@ function settingsAccountHtml() {
       ${setNavHtml("📋", "Copy usage report", "Paste it to Claude for the next improvements", "copyUsageReport()")}
       ${typeof audioClaudeRowHtml === "function" ? audioClaudeRowHtml() : ""}
       ${typeof backupRowHtml === "function" ? backupRowHtml() : ""}
-    </details>`;
+    </details>
+    <div class="set-group-title">Can't be undone</div>
+    ${setNavHtml("🗑️", "Reset all progress", "Every word, level and achievement starts again from zero", "resetAll()")}`;
 }
 // Optional finish date: off by default. When set, new words/day and
 // the daily goal are worked out each morning and the Core quest becomes
@@ -1110,7 +1101,7 @@ function renderJourney() {
   const fcHtml = forecastHtml();
   const vxLeftOver = (scan.ret || 0) - (scan.retMet || 0); // see "What's left" above
   const lean = typeof cxOn === "function" && cxOn(); // German: the short header (fewer words)
-  document.getElementById("main-screen").innerHTML = `<div class="screen journey">
+  document.getElementById("main-screen").innerHTML = `<div class="screen journey" data-nav="journey" data-root>
     <div class="screen-top"><div class="screen-label">🗺️ Journey</div>${backBtnHtml()}</div>
     <div class="jh">
       <div class="jh-big"><b>${scan.known.toLocaleString()}</b> / ${scan.total.toLocaleString()} words Known ✓ <span>${pct(scan.known, scan.total)}%</span></div>
@@ -1127,13 +1118,6 @@ function renderJourney() {
     ${fcHtml}
     ${levels}
     ${stageGuideHtml()}
-    <div class="journey-links">
-      ${typeof cxOn === "function" && cxOn() ? `<button class="g-sec-btn" onclick="showScreen('course')">📖 ${cxT("Course")}</button>`
-        : typeof vxAvailable === "function" && vxAvailable() ? `<button class="g-sec-btn" onclick="showScreen('grammar')">📐 Grammar</button>` : ""}
-      <button class="g-sec-btn" onclick="renderCollection()">🎨 Collection</button>
-      <button class="g-sec-btn" onclick="renderBestiary('journey')">⚔️ Bosses</button>
-      <button class="g-sec-btn" onclick="showScreen('badges')">🏆 Achievements</button>
-    </div>
   </div>`;
 }
 // "Coming up": the honest estimate from pathForecast — stacked bars
@@ -1217,7 +1201,7 @@ function renderDeckWords(deckId) {
   // A deck the verb track took over whole: no boss (its cards never come)
   // unless already beaten, and its practice is the track's.
   const taken = typeof vxDeckRetired === "function" && vxDeckRetired(deckId);
-  document.getElementById("main-screen").innerHTML = `<div class="screen">
+  document.getElementById("main-screen").innerHTML = `<div class="screen" data-nav="journey">
     <div class="screen-top"><div class="screen-label">${d.icon} ${escapeHtml(d.name)}</div><button class="back-btn" onclick="renderJourney()">← Journey</button></div>
     ${ds ? tierBarHtml(ds.tiers, ds.total, "big") : ""}
     <div class="jh-sub" style="margin:8px 0 12px">${ds ? `${ds.known}/${ds.total} known · ${ds.locked} 💎 · ${ds.total - ds.met - ((ds.ret || 0) - (ds.retMet || 0))} not met${(ds.ret || 0) ? ` · 📐 ${ds.ret} in the verb track` : ""}` : ""}</div>
