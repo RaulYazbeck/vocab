@@ -185,7 +185,7 @@ function checkTimer() {
   if (!input) return;
   const val = input.value;
   if (!val.trim()) { skipTimer(); return; }
-  if (isCorrect(val, currentWord[WORD_KEY])) {
+  if (isCorrect(val, currentWord[WORD_KEY]) || cardAlso(val, currentWord)) {
     timerCorrectAnswer(false);
   } else {
     input.value = "";

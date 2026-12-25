@@ -166,12 +166,12 @@ cxPack({
         ] },
         // ── Production: say it ──
         { id: "dp.neg2", t: "translate", end: true, title: "Say it in German", how: "Translate. One negative word is enough.", items: [
-          { q: "Nobody is at home.", a: ["Niemand ist zu Hause.", "Keiner ist zu Hause.", "Es ist niemand zu Hause.", "Niemand ist daheim.", "Es ist niemand daheim."], r: ["neg2.who"] },
+          { q: "Nobody is at home.", a: ["Niemand ist zu Hause.", "Keiner ist zu Hause.", "Es ist niemand zu Hause.", "Niemand ist daheim.", "Es ist niemand daheim."], also: ["Es ist keiner zu Hause."], r: ["neg2.who"] },
           { q: "I didn't buy anything.", a: ["Ich habe nichts gekauft."], r: ["neg2.who", "neg2.one"] },
           { q: "She never drinks coffee.", a: ["Sie trinkt nie Kaffee.", "Sie trinkt niemals Kaffee."], r: ["neg2.nie"] },
           { q: "I've never been to Geneva.", a: ["Ich war noch nie in Genf.", "Ich bin noch nie in Genf gewesen."], r: ["neg2.nie"] },
-          { q: "That's not expensive at all.", a: ["Das ist gar nicht teuer.", "Das ist überhaupt nicht teuer."], r: ["neg2.gar"] },
-          { q: "The bus hasn't come yet.", a: ["Der Bus ist noch nicht gekommen.", "Der Bus kommt noch nicht.", "Der Bus ist noch nicht da."], r: ["neg2.noch"] },
+          { q: "That's not expensive at all.", a: ["Das ist gar nicht teuer.", "Das ist überhaupt nicht teuer."], also: ["Es ist gar nicht teuer."], r: ["neg2.gar"] },
+          { q: "The bus hasn't come yet.", a: ["Der Bus ist noch nicht gekommen.", "Der Bus kommt noch nicht.", "Der Bus ist noch nicht da."], also: ["Der Bus ist noch nicht angekommen."], r: ["neg2.noch"] },
           { q: "I don't live in Bern any more.", a: ["Ich wohne nicht mehr in Bern."], r: ["neg2.mehr"] },
           { q: "We don't have any more bread.", a: ["Wir haben kein Brot mehr."], r: ["neg2.mehr"] },
           { q: "Nobody knows that.", a: ["Niemand weiß das.", "Das weiß niemand.", "Keiner weiß das."], r: ["neg2.one"] },

@@ -108,7 +108,7 @@ const CHECKS = [
   C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
   // the rest of the browser and sync tests, one name a script — here so none
   // goes stale unseen (three had, 22 Dec 2026)
-  ...["t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  ...["t-also", "t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["test-hub", "test-hub-marks", "test-usage-archive", "test-voice-log"].map(n => C("sync." + n, "de", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-adopt", "t-alwayson", "t-drill", "t-drillsweep", "t-flows", "t-forms", "t-gamesweep", "t-gameverbs", "t-logs", "t-plan", "t-plural", "t-quiz", "t-review", "t-sentences", "t-session", "t-sheetday", "t-slots-edge", "t-slots-tense", "t-strays", "t-switch", "t-tense", "t-typing", "t-umlaut", "test-sync"].map(n => C("vt." + n, "de", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),

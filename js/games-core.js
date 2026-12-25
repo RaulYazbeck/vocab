@@ -106,7 +106,13 @@ function sharesPromptAlt(a, b) { const s = new Set(promptAlts(a)); return prompt
 // (er wäscht nicht, wasche wäschst wäscht).
 function typedCorrect(input, word) {
   if (word && word.vx && typeof vxGrade === "function") return vxGrade(input, word.vx) === true;
-  return isCorrect(input, word[WORD_KEY]) || isCorrect(input, gameForm(word));
+  return isCorrect(input, word[WORD_KEY]) || isCorrect(input, gameForm(word)) || !!cardAlso(input, word);
+}
+// Another answer that fits the card's prompt just as well (a card's
+// `also`: die Bushaltestelle for "the bus stop"): right, and the feedback
+// still shows the card's own word. Returns the one typed, or "".
+function cardAlso(input, word) {
+  return (word && Array.isArray(word.also) && word.also.find(a => isCorrect(String(input || ""), a))) || "";
 }
 // Untimed games ask an umlaut off on a verb where it changes the form
 // (fahrt / fährt): 1 or 2, as in Today. Timed games forgive it.

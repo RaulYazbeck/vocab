@@ -252,7 +252,7 @@ function checkDrill() {
   if (!input || !currentWord) return;
   if (!input.value.trim()) { dontKnow(); return; }
   answered = true;
-  const correct = isCorrect(input.value, currentWord[WORD_KEY]);
+  const correct = isCorrect(input.value, currentWord[WORD_KEY]) || !!cardAlso(input.value, currentWord);
   const ws      = getWS(currentWord.deckId, currentWord.idx);
   lastDrillTyped = input.value;
   // A wrong (or "≈ Almost") typed answer can be turned around ("my typo",

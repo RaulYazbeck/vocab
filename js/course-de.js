@@ -765,6 +765,48 @@ function cxAlso(item, right) {
   return { list: all.filter(a => list.includes(a)), more: all.length - list.length };
 }
 const _cxAlsoItem = new WeakMap();
+// ── EVERYDAY SYNONYMS (German) ──
+// A translation asks for the meaning, not for one word of two that mean the
+// same: Meine Eltern leben in Zürich is as right as wohnen. Each group's
+// words swap freely in a "translate" item's answers — unless its prompt
+// names one of them («(gehören)», «Say it with daheim»). Only accepted: what
+// is shown, recorded and compared with a miss stays the taught line.
+const CX_SWAPS = [
+  [/\bzu Hause\b/, ["zuhause", "daheim"], /\b(zu ?hause|daheim)\b/i],
+  [/\bwohn(?=(e|st|t|en|te|test|ten|tet)\b)/, ["leb"], /\b(wohn|leb)en\b/i],
+  [/\bWohn(?=(e|st|t|en)\b)/, ["Leb"], /\b(wohn|leb)en\b/i],
+  [/\bgewohnt\b/, ["gelebt"], /\b(wohn|leb)en\b/i],
+  [/\bWarum\b/, ["Wieso", "Weshalb"], /\b(warum|wieso|weshalb)\b/i],
+  [/\bwarum\b/, ["wieso", "weshalb"], /\b(warum|wieso|weshalb)\b/i],
+  [/\bdeshalb\b/, ["darum", "deswegen", "daher", "also"], /\b(deshalb|darum|deswegen|daher|also)\b/],
+  [/\boffen(?=[ ,.?!]|$)/, ["geöffnet"], /\b(offen|geöffnet)\b/i],
+  [/\bschon\b/, ["bereits"], /\b(schon|bereits)\b/i, /\b(already|yet)\b/i],
+  [/\b(Müll)\b/, ["Abfall"], /\b(Müll|Abfall)\b/i],
+  [/\b(Abfall)\b/, ["Müll"], /\b(Müll|Abfall)\b/i],
+  [/\bSchirm\b/, ["Regenschirm"], /schirm/i],
+  [/\bLift\b/, ["Aufzug"], /\b(Lift|Aufzug)\b/],
+  [/\bFahrrad\b/, ["Velo"], /\b(Fahrrad|Velo)\b/],
+  [/\bVelo\b/, ["Fahrrad"], /\b(Fahrrad|Velo)\b/],
+  [/\bSpital\b/, ["Krankenhaus"], /\b(Spital|Krankenhaus)\b/],
+  [/\bTicket(?=s?\b)/, ["Billett"], /\b(Ticket|Billett)\b/],
+];
+const CX_SWAP_MAX = 60;
+let _cxTransItems = null;
+function cxSwaps(item) {
+  if (CX_FR || item.fixed || item.o || item.k === "order") return [];
+  if (!_cxTransItems) {
+    _cxTransItems = new WeakSet();
+    Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (cxItemKind(set, it) === "translate" && !/spelling/i.test(set.how || "")) _cxTransItems.add(it); }));
+  }
+  if (!_cxTransItems.has(item)) return [];
+  const own = [...(item.a || []), ...(item.also || [])], q = String(item.q || ""), all = new Set(own);
+  for (const [re, to, named, only] of CX_SWAPS) {
+    if (named && (q.match(/\([^)]*\)|\*[^*]+\*/g) || []).some(x => named.test(x)) || only && !only.test(q)) continue;
+    [...all].forEach(a => { if (re.test(a)) to.forEach(x => { if (all.size < own.length + CX_SWAP_MAX) all.add(a.replace(re, x)); }); });
+  }
+  own.forEach(a => all.delete(a));
+  return [...all];
+}
 function cxCheck(item, typed, sec) {
   const ll = cxLeadless(item, typed);
   if (ll) { const r = cxCheck(ll.item, typed, sec), right = ll.full(r.right); return Object.assign(r, { right, lead: (right.match(CX_LEAD) || [""])[0] }); }
@@ -808,9 +850,11 @@ function cxCheck(item, typed, sec) {
   // («je suis fatiguée» where the answers only say fatigué: right too, with its note)
   if (CX_FR) for (const a of answers) if (CXF.femSelf(item, a, t)) return { ok: true, soft: ["fem"], right: a };
   // (`also`: other lines as right as the answers, only accepted — never shown, recorded or taken as the closest one)
-  if (CX_FR && item.also) {
+  // (German: and a translation with its everyday synonyms — leben for wohnen, daheim for zu Hause: see cxSwaps)
+  const more = CX_FR ? item.also : _cxAlsoItem.has(item) ? 1 : [...(item.also || []), ...cxSwaps(item)];
+  if (more && (more === 1 || more.length)) {
     let it = _cxAlsoItem.get(item);
-    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: item.also, also: null }));
+    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: more, also: null }));
     const r = cxCheck(it, t, sec);
     if (r.ok) return Object.assign(r, r.soft.length ? {} : { right: answers[0] });
   }

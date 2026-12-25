@@ -214,7 +214,7 @@ cxPack({
           { k: "translate", q: "Brush your teeth! (du)", a: ["Putz dir die Zähne!", "Putze dir die Zähne!"], r: ["refl.body"] },
           { k: "translate", q: "May I introduce myself? I'm Ana.", a: ["Darf ich mich vorstellen? Ich bin Ana.", "Darf ich mich vorstellen? Ich heiße Ana."], r: ["refl.verbs"] },
           { k: "translate", q: "She's buying herself a coat.", a: ["Sie kauft sich einen Mantel."], r: ["refl.dat"] },
-          { k: "translate", q: "We're looking forward to the holidays.", a: ["Wir freuen uns auf die Ferien."], r: ["refl.verbs"] },
+          { k: "translate", q: "We're looking forward to the holidays.", a: ["Wir freuen uns auf die Ferien."], also: ["Wir freuen uns auf den Urlaub."], r: ["refl.verbs"] },
         ] },
         // ── Übung 23•9: the other way round — a noun for the reflexive ──
         { id: "d23.9", ex: "23.9", t: "write", end: true, title: "For someone else", how: "Make it about someone else, with a noun instead of the reflexive. Saved for Claude to correct.", items: [

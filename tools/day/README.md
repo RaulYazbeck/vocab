@@ -67,6 +67,7 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node run-suite.mjs t-leave.mjs    # leaving a Today session: asked, Keep going by default
     node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
+    node run-suite.mjs t-also.mjs     # a card's other right answers (`also`), and the learning log's counts
     node run-suite.mjs t-sounds.mjs   # every game's answers have a sound a phone plays; the sound wakes after an iOS interruption
     node run-suite.mjs t-scroll.mjs   # the page springs at its ends (overscroll contain), sheets inside themselves
     node run-suite.mjs t-nav.mjs      # the tabs, the phone's back, the resets' question (js/nav.js); APP=fr for the French app

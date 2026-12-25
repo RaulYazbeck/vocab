@@ -160,7 +160,7 @@ cxPack({
         // ── our own: the object first ──
         { id: "dacc.f", t: "transform", fixed: true, low: true, title: "The object first", how: "Start with the highlighted object. The verb stays second.", items: [
           { q: "Ich habe den Schlüssel gefunden.", hl: "den Schlüssel", a: ["Den Schlüssel habe ich gefunden."], r: ["acc.front"] },
-          { q: "Wir nehmen den Zug um acht.", hl: "den Zug um acht", a: ["Den Zug um acht nehmen wir."], r: ["acc.front"] },
+          { q: "Wir nehmen den Zug um acht.", hl: "den Zug um acht", a: ["Den Zug um acht nehmen wir."], also: ["Den Zug nehmen wir um acht."], r: ["acc.front"] },
           { q: "Ich trinke den Kaffee schwarz.", hl: "den Kaffee", a: ["Den Kaffee trinke ich schwarz."], r: ["acc.front"] },
           { q: "Er besucht seinen Vater jeden Sonntag.", hl: "seinen Vater", a: ["Seinen Vater besucht er jeden Sonntag."], r: ["acc.front", "acc.words"] },
           { q: "Ich habe den Brief noch nicht gelesen.", hl: "den Brief", a: ["Den Brief habe ich noch nicht gelesen."], r: ["acc.front"] },
@@ -177,10 +177,10 @@ cxPack({
           { w: ["hier", "es gibt", "kein", "Supermarkt"], a: ["Hier gibt es keinen Supermarkt.", "Es gibt hier keinen Supermarkt."], r: ["acc.gibt"] },
           { w: ["du", "kennen", "mein", "Bruder", "?"], a: ["Kennst du meinen Bruder?"], r: ["acc.words"] },
           { w: ["Lea", "suchen", "die", "Haltestelle"], a: ["Lea sucht die Haltestelle."], r: ["acc.same"], cap: true },
-          { k: "translate", q: "I'm taking the train at seven.", a: ["Ich nehme den Zug um sieben.", "Ich nehme den Zug um sieben Uhr."], r: ["acc.den"] },
+          { k: "translate", q: "I'm taking the train at seven.", a: ["Ich nehme den Zug um sieben.", "Ich nehme den Zug um sieben Uhr."], also: ["Ich nehme um sieben den Zug."], r: ["acc.den"] },
           { k: "translate", q: "Do you have an umbrella? (du)", a: ["Hast du einen Schirm?", "Hast du einen Regenschirm?"], r: ["acc.den"] },
           { k: "translate", q: "Which film do you want to see? (du)", a: ["Welchen Film willst du sehen?", "Welchen Film möchtest du sehen?"], r: ["acc.words"] },
-          { k: "translate", q: "There's a park here.", a: ["Hier gibt es einen Park.", "Es gibt hier einen Park."], r: ["acc.gibt"] },
+          { k: "translate", q: "There's a park here.", a: ["Hier gibt es einen Park.", "Es gibt hier einen Park."], also: ["Hier ist ein Park."], r: ["acc.gibt"] },
           { k: "translate", q: "We're visiting our son.", a: ["Wir besuchen unseren Sohn."], r: ["acc.words"] },
         ] },
         // ── Production: your own ──
@@ -371,8 +371,8 @@ cxPack({
         ] },
         // ── Production: say it ──
         { id: "dp.accp", t: "translate", end: true, title: "Say it in German", how: "Translate. Watch the object pronouns and man.", items: [
-          { q: "Can you hear me? (du)", a: ["Hörst du mich?"], r: ["accp.forms"] },
-          { q: "I'll call you tomorrow. (du)", a: ["Ich rufe dich morgen an.", "Morgen rufe ich dich an."], r: ["accp.forms"] },
+          { q: "Can you hear me? (du)", a: ["Hörst du mich?"], also: ["Kannst du mich hören?"], r: ["accp.forms"] },
+          { q: "I'll call you tomorrow. (du)", a: ["Ich rufe dich morgen an.", "Morgen rufe ich dich an."], also: ["Ich werde dich morgen anrufen."], r: ["accp.forms"] },
           { q: "The coffee? I drink it black.", a: ["Der Kaffee? Ich trinke ihn schwarz."], r: ["accp.gender"] },
           { q: "We're visiting you (ihr) on Saturday.", a: ["Wir besuchen euch am Samstag.", "Am Samstag besuchen wir euch."], r: ["accp.forms"] },
           { q: "Who are you looking for? (Sie)", a: ["Wen suchen Sie?"], r: ["accp.wen"] },
@@ -380,7 +380,7 @@ cxPack({
           { q: "Do you know us? (Sie)", a: ["Kennen Sie uns?"], r: ["accp.forms"] },
           { q: "You can't park here.", a: ["Hier kann man nicht parken.", "Man kann hier nicht parken.", "Hier darf man nicht parken.", "Man darf hier nicht parken.", "Hier kann man nicht parkieren.", "Man kann hier nicht parkieren.", "Hier darf man nicht parkieren.", "Man darf hier nicht parkieren."], r: ["man.rule"] },
           { q: "How do you say that in French?", a: ["Wie sagt man das auf Französisch?"], r: ["man.verb"] },
-          { q: "In Switzerland people separate the rubbish.", a: ["In der Schweiz trennt man den Abfall."], r: ["man.verb"] },
+          { q: "In Switzerland people separate the rubbish.", a: ["In der Schweiz trennt man den Abfall."], also: ["Man trennt in der Schweiz den Abfall."], r: ["man.verb"] },
         ] },
         // ── Übung 7•12: a noun for the pronoun — your own ──
         { id: "d7.12", ex: "7.12", t: "write", end: true, title: "Write your own", how: "Replace the pronoun with a noun that fits. It's saved for Claude to correct.", items: [

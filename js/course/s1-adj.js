@@ -269,7 +269,7 @@ cxPack({
           { q: "The old town hall is beautiful.", a: ["Das alte Rathaus ist schön."], r: ["adj.e", "adj.pred"] },
           { q: "Do you know the young man over there? (du)", a: ["Kennst du den jungen Mann dort?", "Kennst du den jungen Mann da drüben?", "Kennst du den jungen Mann dort drüben?"], r: ["adj.en"] },
           { q: "The children are playing in the big garden.", a: ["Die Kinder spielen im großen Garten.", "Die Kinder spielen in dem großen Garten."], r: ["adj.en"] },
-          { q: "The weather is nice today.", a: ["Das Wetter ist heute schön.", "Heute ist das Wetter schön."], r: ["adj.pred"] },
+          { q: "The weather is nice today.", a: ["Das Wetter ist heute schön.", "Heute ist das Wetter schön."], also: ["Das Wetter ist heute gut.", "Das Wetter ist schön heute."], r: ["adj.pred"] },
           { q: "I have an old bike.", a: ["Ich habe ein altes Velo.", "Ich habe ein altes Fahrrad."], r: ["adj.ein"] },
           { q: "He is a good friend.", a: ["Er ist ein guter Freund."], r: ["adj.ein"] },
           { q: "We live in a small village.", a: ["Wir wohnen in einem kleinen Dorf."], r: ["adj.eine"] },

@@ -452,7 +452,7 @@ const DECKS_B1 = {
         { en:"the spice", de:"das Gewürz", pl:"die Gewürze", hint:"neuter noun", examples:[{de:"Von den scharfen Gewürzen bekommt man Durst.",en:"The hot spices make you thirsty."}] },
         { en:"the margarine", de:"die Margarine", hint:"feminine noun — no plural", examples:[{de:"Meine Frau isst nur Margarine und keine Butter.",en:"My wife eats only margarine and no butter."}] },
         { en:"the honey", de:"der Honig", hint:"masculine noun — no plural", examples:[{de:"Ich esse gern Brötchen mit Honig und Butter zum Frühstück.",en:"I like eating rolls with honey and butter for breakfast."}] },
-        { en:"the sauce / the gravy", de:"die Soße", pl:"die Soßen", hint:"feminine noun — also spelt Sauce", examples:[{de:"Gibst du mir bitte mal die Soße?",en:"Would you pass me the sauce, please?"}] },
+        { en:"the sauce / the gravy", de:"die Soße", pl:"die Soßen", also:["die Sauce"], hint:"feminine noun — also spelt Sauce", examples:[{de:"Gibst du mir bitte mal die Soße?",en:"Would you pass me the sauce, please?"}] },
         { en:"the ingredients", de:"die Zutaten", hint:"plural noun only", examples:[{de:"Welche Zutaten braucht man für diesen Kuchen?",en:"Which ingredients do you need for this cake?"}] },
         { en:"the liquid", de:"die Flüssigkeit", pl:"die Flüssigkeiten", hint:"feminine noun", examples:[{de:"Dieses Medikament mit viel Flüssigkeit einnehmen.",en:"Take this medicine with plenty of liquid."}] },
         { en:"the foodstuff", de:"das Nahrungsmittel", pl:"die Nahrungsmittel", hint:"neuter noun — plural unchanged", examples:[{de:"In diesen Ländern fehlen vor allem Nahrungsmittel.",en:"In these countries foodstuffs above all are lacking."}] },
@@ -564,7 +564,7 @@ const DECKS_B1 = {
         { en:"the cash", de:"das Bargeld", hint:"neuter noun — no plural", examples:[{de:"Ich habe kein Bargeld mehr.",en:"I have no cash left."}] },
         { en:"the coin", de:"die Münze", pl:"die Münzen", hint:"feminine noun", examples:[{de:"Der Automat nimmt nur Münzen.",en:"The machine only takes coins."}] },
         { en:"the note (paper money)", de:"der Schein", pl:"die Scheine", hint:"masculine noun", examples:[{de:"Kannst du einen Schein in Kleingeld wechseln?",en:"Can you change a note into small coins?"}] },
-        { en:"the purse (small, for coins)", de:"das Portemonnaie", pl:"die Portemonnaies", hint:"neuter noun — French loanword", examples:[{de:"Ich habe nur Kleingeld in meinem Portemonnaie.",en:"I only have small change in my purse."}] },
+        { en:"the purse (small, for coins)", de:"das Portemonnaie", pl:"die Portemonnaies", also:["das Portmonee"], hint:"neuter noun — French loanword", examples:[{de:"Ich habe nur Kleingeld in meinem Portemonnaie.",en:"I only have small change in my purse."}] },
         { en:"the wallet (flat, for notes and cards)", de:"die Brieftasche", pl:"die Brieftaschen", hint:"feminine noun", examples:[{de:"Meine Kreditkarten sind in der Brieftasche.",en:"My credit cards are in my wallet."}] },
 
         // Cards and accounts
@@ -963,7 +963,7 @@ const DECKS_B1 = {
 
         // Vehicles
         { en:"the vehicle (any means of transport)", de:"das Fahrzeug", pl:"die Fahrzeuge", hint:"neuter noun — the general word", examples:[{de:"Wem gehört das Fahrzeug?",en:"Who does the vehicle belong to?"}] },
-        { en:"the motor vehicle (the official term)", de:"das Kraftfahrzeug", pl:"die Kraftfahrzeuge", hint:"neuter noun — engine-driven, abbreviated Kfz", examples:[{de:"Auf dieser Straße sind Kraftfahrzeuge nicht erlaubt.",en:"Motor vehicles are not allowed on this road."}] },
+        { en:"the motor vehicle (the official term)", de:"das Kraftfahrzeug", pl:"die Kraftfahrzeuge", also:["das Motorfahrzeug"], hint:"neuter noun — engine-driven, abbreviated Kfz", examples:[{de:"Auf dieser Straße sind Kraftfahrzeuge nicht erlaubt.",en:"Motor vehicles are not allowed on this road."}] },
         { en:"the lorry (colloquial)", de:"der Laster", pl:"die Laster", hint:"masculine noun — short for Lastwagen", examples:[{de:"Auf der Autobahn waren so viele Laster. Deshalb hat es so lange gedauert.",en:"There were so many lorries on the motorway. That is why it took so long."}] },
         { en:"the motorbike", de:"das Motorrad", pl:"die Motorräder", hint:"neuter noun — umlaut plural", examples:[{de:"Oskar fährt jeden Tag mit dem Motorrad zur Arbeit.",en:"Oskar rides his motorbike to work every day."}] },
         { en:"the wheel", de:"das Rad", pl:"die Räder", hint:"neuter noun — umlaut plural, also short for Fahrrad", examples:[{de:"Ich bin durch Glas gefahren und jetzt ist mein Rad kaputt.",en:"I drove through glass and now my wheel is broken."}] },

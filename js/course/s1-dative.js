@@ -192,7 +192,7 @@ cxPack({
           { k: "translate", q: "I'm giving my brother a book.", a: ["Ich gebe meinem Bruder ein Buch.", "Ich schenke meinem Bruder ein Buch."], r: ["dat.verbs", "dat.art"] },
           { k: "translate", q: "She shows the guests the garden.", a: ["Sie zeigt den Gästen den Garten."], r: ["dat.verbs", "dat.pl"] },
           { k: "translate", q: "We're buying the children an ice cream.", a: ["Wir kaufen den Kindern ein Eis.", "Wir kaufen den Kindern Eis."], r: ["dat.verbs", "dat.pl"] },
-          { k: "translate", q: "Can you explain the way to the woman? (du)", a: ["Kannst du der Frau den Weg erklären?"], r: ["dat.verbs", "dat.art"] },
+          { k: "translate", q: "Can you explain the way to the woman? (du)", a: ["Kannst du der Frau den Weg erklären?"], also: ["Erklärst du der Frau den Weg?"], r: ["dat.verbs", "dat.art"] },
           { k: "translate", q: "I'm writing my colleague (f) a message.", a: ["Ich schreibe meiner Kollegin eine Nachricht."], r: ["dat.verbs", "dat.art"] },
         ] },
         { id: "dw.dat", t: "write", end: true, title: "Write your own", how: "In your own words — saved for Claude to correct.", items: [
@@ -370,10 +370,10 @@ cxPack({
         // ── Production: say it ──
         { id: "dp.datp", t: "translate", end: true, title: "Say it in German", how: "Translate. Pronouns come early; with two, the accusative goes first.", items: [
           { q: "Can you give me the salt? (du)", a: ["Kannst du mir das Salz geben?", "Gibst du mir das Salz?"], r: ["datp.forms", "ord.pron"] },
-          { q: "I'll show you the flat. (du)", a: ["Ich zeige dir die Wohnung."], r: ["datp.forms"] },
+          { q: "I'll show you the flat. (du)", a: ["Ich zeige dir die Wohnung."], also: ["Ich zeig dir die Wohnung."], r: ["datp.forms"] },
           { q: "What are we giving her?", a: ["Was schenken wir ihr?", "Was geben wir ihr?"], r: ["datp.3"] },
           { q: "I'm writing to them tomorrow.", a: ["Ich schreibe ihnen morgen.", "Morgen schreibe ich ihnen."], r: ["datp.3"] },
-          { q: "May I bring you a coffee? (Sie)", a: ["Darf ich Ihnen einen Kaffee bringen?", "Kann ich Ihnen einen Kaffee bringen?"], r: ["datp.3"] },
+          { q: "May I bring you a coffee? (Sie)", a: ["Darf ich Ihnen einen Kaffee bringen?", "Kann ich Ihnen einen Kaffee bringen?"], also: ["Soll ich Ihnen einen Kaffee bringen?"], r: ["datp.3"] },
           { q: "The book? I'll give it to you tomorrow. (du)", a: ["Das Buch? Ich gebe es dir morgen.", "Das Buch? Morgen gebe ich es dir."], r: ["ord.both"] },
           { q: "He explained it to us.", a: ["Er hat es uns erklärt.", "Er erklärte es uns."], r: ["ord.both"] },
           { q: "We're lending them our car.", a: ["Wir leihen ihnen unser Auto."], r: ["datp.3", "ord.pron"] },
@@ -501,9 +501,9 @@ cxPack({
         ] },
         // ── Production: say it ──
         { id: "dp.dv", t: "translate", end: true, title: "Say it in German", how: "Translate. Watch for the dative.", items: [
-          { q: "Can I help you? (Sie)", a: ["Kann ich Ihnen helfen?"], r: ["dv.verbs"] },
+          { q: "Can I help you? (Sie)", a: ["Kann ich Ihnen helfen?"], also: ["Darf ich Ihnen helfen?"], r: ["dv.verbs"] },
           { q: "I like the flat. (gefallen)", a: ["Die Wohnung gefällt mir.", "Mir gefällt die Wohnung."], r: ["dv.gef"] },
-          { q: "Whose bike is that? (gehören)", a: ["Wem gehört das Velo?", "Wem gehört das Fahrrad?"], r: ["dv.gef"] },
+          { q: "Whose bike is that? (gehören)", a: ["Wem gehört das Velo?", "Wem gehört das Fahrrad?"], also: ["Wem gehört dieses Velo?", "Wem gehört dieses Fahrrad?"], r: ["dv.gef"] },
           { q: "We thank you for the invitation. (Sie)", a: ["Wir danken Ihnen für die Einladung."], r: ["dv.verbs"] },
           { q: "I'm cold.", a: ["Mir ist kalt.", "Es ist mir kalt."], r: ["dv.phr"] },
           { q: "Do you like the soup? (schmecken · du)", a: ["Schmeckt dir die Suppe?"], r: ["dv.gef"] },

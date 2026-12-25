@@ -121,7 +121,7 @@ cxPack({
         { id: "dp.ti", t: "translate", end: true, title: "Say it in German", how: "Translate it. First ask: still going on, over, or still to come?", items: [
           { q: "I've been living in Zurich for three years.", a: ["Ich wohne seit drei Jahren in Zürich.", "Ich lebe seit drei Jahren in Zürich."], r: ["ti.seit"] },
           { q: "I came to Switzerland two years ago.", a: ["Ich bin vor zwei Jahren in die Schweiz gekommen.", "Ich kam vor zwei Jahren in die Schweiz."], r: ["ti.vor"] },
-          { q: "We're moving in a month.", a: ["Wir ziehen in einem Monat um.", "In einem Monat ziehen wir um."], r: ["ti.in"] },
+          { q: "We're moving in a month.", a: ["Wir ziehen in einem Monat um.", "In einem Monat ziehen wir um."], also: ["Wir zügeln in einem Monat."], r: ["ti.in"] },
           { q: "I waited for two hours.", a: ["Ich habe zwei Stunden gewartet.", "Ich habe zwei Stunden lang gewartet."], r: ["ti.dur"] },
           { q: "How long have you known Tom? (du)", a: ["Wie lange kennst du Tom schon?", "Wie lange kennst du Tom?", "Seit wann kennst du Tom?", "Wie lange kennst du schon Tom?"], r: ["ti.seit"] },
           { q: "The train left ten minutes ago.", a: ["Der Zug ist vor zehn Minuten abgefahren.", "Der Zug fuhr vor zehn Minuten ab."], r: ["ti.vor"] },

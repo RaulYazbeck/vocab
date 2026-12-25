@@ -1462,5 +1462,28 @@ for (const [a, t, says] of [
   const ms = at.map(([x, sc]) => C.cxCheck(x, t, sc)).filter(x => !x.ok).map(x => x.msg || "");
   ok(ms.length && (says[0] === "!" ? ms.every(m => !m.includes(says.slice(1))) : ms.some(m => m.includes(says))), `why it's wrong: «${t}» ${says[0] === "!" ? "does not say" : "says"} «${says.replace(/^!/, "")}»`, ms);
 }
+// ── answers tried by hand (natural.txt): + right, - wrong; `also` and the everyday synonyms ──
+{
+  let n = 0;
+  for (const L of fs.readFileSync(new URL("./natural.txt", import.meta.url), "utf8").split("\n")) {
+    if (!/^[+-] \|/.test(L)) continue;
+    const [sign, sid, q, ...answers] = L.split(" | "), set = C.CX.sets[sid], it = set && set.items.find(x => x.q === q);
+    if (!it) { ok(false, `natural.txt: ${sid} «${q}» is gone`); continue; }
+    for (const t of answers) { n++; const r = C.cxCheck(it, t, C.cxSection(set.sec)); if (r.ok !== (sign === "+")) ok(false, `natural.txt: ${sid} «${t}» must be ${sign === "+" ? "right" : "wrong"}`, J(r)); }
+  }
+  ok(n > 170, `${n} answers tried by hand are judged as they should be`);
+  const bad = []; let k = 0, w = 0;
+  for (const st of Object.values(C.CX.sets)) for (const it of st.items || []) {
+    const sec = C.cxSection(st.sec);
+    for (const a of it.also || []) {
+      k++; const r = C.cxCheck(it, a, sec);
+      if (!r.ok || !it.a.includes(r.right) && !r.soft.length) bad.push(`${st.id}: «${a}» answers with a taught line`);
+      if (C.cxCheck({ ...it, also: null }, a, sec).ok) bad.push(`${st.id}: «${a}» needs no \`also\``);
+      if (C.cxSayAll(it, st).includes(a)) bad.push(`${st.id}: «${a}» is never asked to be recorded`);
+    }
+    for (const a of C.cxSwaps(it)) { w++; if (!C.cxCheck(it, a, sec).ok) bad.push(`${st.id}: the synonym «${a}» is refused`); }
+  }
+  ok(k > 60 && w > 100 && !bad.length, `${k} lines only accepted, each needed; ${w} with a synonym`, bad.slice(0, 4).join(" · "));
+}
 console.log(`course unit: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

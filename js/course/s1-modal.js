@@ -201,9 +201,9 @@ cxPack({
           { q: "Do you have to go already? (du)", a: ["Musst du schon gehen?", "Musst du schon?"], r: ["mod.alone"] },
           { q: "I want to go home.", a: ["Ich will nach Hause.", "Ich will nach Hause gehen.", "Ich möchte nach Hause.", "Ich möchte nach Hause gehen."], r: ["mod.alone"] },
           { q: "He can't do that.", a: ["Er kann das nicht.", "Das kann er nicht."], r: ["mod.alone"] },
-          { q: "Would you like some more? (Sie)", a: ["Möchten Sie noch etwas?", "Möchten Sie noch mehr?", "Möchten Sie mehr?"], r: ["mod.alone"] },
+          { q: "Would you like some more? (Sie)", a: ["Möchten Sie noch etwas?", "Möchten Sie noch mehr?", "Möchten Sie mehr?"], also: ["Wollen Sie noch etwas?"], r: ["mod.alone"] },
           { q: "We like it. (mögen)", a: ["Wir mögen das.", "Wir mögen es.", "Das mögen wir."], r: ["mod.alone"] },
-          { q: "You don't have to. (du)", a: ["Du musst nicht."], r: ["mod.alone", "mod.neg"] },
+          { q: "You don't have to. (du)", a: ["Du musst nicht."], also: ["Du musst das nicht."], r: ["mod.alone", "mod.neg"] },
         ] },
         // ── Übung 17•15: moving day — build it ──
         { id: "d17.15", ex: "17.15", t: "compose", end: true, title: "Moving day", how: "Make a sentence from the words: the modal second, the infinitive at the end.", items: [

@@ -1,0 +1,45 @@
+// A card's other right answers (`also` in the decks — 25 Dec 2026): die
+// Bushaltestelle for "the bus stop" is right, everywhere a card is typed,
+// and the feedback names the word the card teaches; the wrong ones stay
+// wrong; nothing is noted as a mistake. And the learning log's profile counts
+// what the Journey counts. Serve the repo (node run-suite.mjs t-also.mjs).
+import { openApp } from "../verb-track/browser.mjs";
+const { browser, page, errors } = await openApp();
+let pass = 0, fail = 0;
+const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
+
+const r = await page.evaluate(() => {
+  const out = { bad: [], n: 0, cards: 0 };
+  const all = ALL_GROUPS.flatMap(g => g.decks.flatMap(d => d.words.map((w, i) => pathWord(d.id, i)))).filter(Boolean);
+  for (const w of all) if (w.also) {
+    out.cards++;
+    if (!Array.isArray(w.also) || new Set(w.also).size !== w.also.length) out.bad.push("list: " + w[WORD_KEY]);
+    for (const a of w.also) { out.n++; if (!pathTypedOk(a, w) || !typedCorrect(a, w) || pathOwnOk(a, w)) out.bad.push(a + " for " + w[WORD_KEY]); }
+  }
+  const f = t => all.find(w => w[WORD_KEY] === t), H = f("die Haltestelle"), B = f("das Bad");
+  out.wrong = [["das Haltestelle", H], ["der Bushaltestelle", H], ["die Badezimmer", B], ["", H], ["die Halte", H]].filter(([t, w]) => pathTypedOk(t, w)).map(x => x[0]);
+  startPathSession("regular");
+  const s = pathSession, ask = (w, val, t = "typed", x = {}) => { s.cur = { t, w, ...x }; s.answered = false; s.shownAt = Date.now() - 4000; const c = document.getElementById("p-card"); if (!document.getElementById("p-fb")) c.insertAdjacentHTML("beforeend", `<div id="p-fb"></div>`); pathGradeTyped(val, pathTypedOk(val, w)); return document.getElementById("p-fb").innerText.replace(/\s+/g, " "); };
+  const k = wordKey(H), before = (getWS(H.deckId, H.idx).correct || 0), mx = JSON.stringify((S.words[k] || {}).mx || {});
+  out.fb = ask(H, "die Bushaltestelle");
+  out.counted = (S.words[k].correct || 0) - before; out.mx = JSON.stringify(S.words[k].mx || {}) === mx; out.mix = !!S.words[k].mix;
+  out.own = ask(H, "die Haltestelle");
+  out.miss = ask(H, "der Bahnhof");
+  if (typeof invalidatePathScan === "function") invalidatePathScan();
+  const scan = pathScan(true), rep = buildLearningReport();
+  out.log = (rep.match(/Words met: (\d+) of (\d+).*known or better (\d+)/) || []).slice(1).map(Number); out.scan = [scan.met, scan.total, scan.known];
+  out.die = (rep.match(/→ die die /g) || []).length;
+  return out;
+});
+ok(r.cards >= 30 && r.n >= 45 && !r.bad.length, `${r.n} other answers on ${r.cards} cards, each right and each needed`, r.bad.join(" · "));
+ok(!r.wrong.length, "the wrong article, a piece of the word, nothing: still wrong", r.wrong.join(" · "));
+ok(/^✓ Also right! This card teaches die Haltestelle/.test(r.fb), "the feedback: also right, and the word the card teaches", r.fb);
+ok(r.counted === 1 && r.mx && !r.mix, "it counts as right: no mistake noted, no mix-up pair", JSON.stringify([r.counted, r.mx, r.mix]));
+ok(/^✓ Correct!/.test(r.own), "the card's own word is simply correct", r.own);
+ok(!/✓/.test(r.miss.slice(0, 3)), "another word is a miss", r.miss);
+ok(JSON.stringify(r.log) === JSON.stringify(r.scan), "the learning log counts the words as the Journey does", JSON.stringify([r.log, r.scan]));
+ok(!r.die, "a plural is written with one article");
+ok(!errors.length, "no page errors", errors.join("\n"));
+await browser.close();
+console.log(`\nalso: ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
