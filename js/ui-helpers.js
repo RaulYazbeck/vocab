@@ -234,11 +234,12 @@ function isTransposition(a, b) {
     && a.slice(i + 2) === b.slice(i + 2) && !/\s/.test(a[i] + a[i + 1]);
 }
 function isNearMiss(input, answers) {
-  const b = normalize(String(input || ""));
+  const plain = s => unpunctuated(normalize(s))[0]; // punctuation is never the slip (isCorrect)
+  const b = plain(String(input || ""));
   if (!b) return false;
   const alts = answers.flatMap(x => String(x || "").split("/")).map(x => x.trim()).filter(Boolean);
   return alts.some(ansRaw => {
-    const a = normalize(ansRaw);
+    const a = plain(ansRaw);
     if (a.length < 6 || Math.abs(a.length - b.length) > 1) return false;
     // Two neighbouring letters swapped (Anrufbeatnworter) is a typo,
     // not a spelling error — anywhere but inside an article.

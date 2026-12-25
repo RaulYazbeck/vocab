@@ -146,12 +146,12 @@ cxPack({
         ] },
         // ── Production: say it ──
         { id: "dp.co", t: "translate", end: true, title: "Say it in German", how: "Translate. After und, aber, oder, denn and sondern, the word order doesn't change.", items: [
-          { q: "I'm taking the train because it's faster. (denn)", a: ["Ich nehme den Zug, denn er ist schneller."], r: ["co.denn"] },
+          { q: "I'm taking the train because it's faster. (denn)", a: ["Ich nehme den Zug, denn er ist schneller."], also: ["Ich nehme den Zug, denn der ist schneller.", "Ich nehme den Zug, denn das ist schneller.", "Ich nehme den Zug, denn es ist schneller."], r: ["co.denn"] },
           { q: "The flat is small but bright.", a: ["Die Wohnung ist klein, aber hell.", "Die Wohnung ist klein, aber sie ist hell."], r: ["co.zero"] },
           { q: "Are you coming with us, or are you staying here? (du)", a: ["Kommst du mit, oder bleibst du hier?", "Kommst du mit uns, oder bleibst du hier?"], r: ["co.zero"] },
           { q: "That's not my umbrella but Tom's.", a: ["Das ist nicht mein Schirm, sondern der von Tom.", "Das ist nicht mein Schirm, sondern Toms Schirm.", "Das ist nicht mein Schirm, sondern Toms."], r: ["co.sondern"] },
           { q: "I don't drink coffee, but tea.", a: ["Ich trinke keinen Kaffee, sondern Tee."], r: ["co.sondern"] },
-          { q: "We'll eat first and then go to the cinema.", a: ["Wir essen zuerst und gehen dann ins Kino.", "Wir essen zuerst, und dann gehen wir ins Kino.", "Zuerst essen wir, und dann gehen wir ins Kino."], r: ["co.drop"] },
+          { q: "We'll eat first and then go to the cinema.", a: ["Wir essen zuerst und gehen dann ins Kino.", "Wir essen zuerst, und dann gehen wir ins Kino.", "Zuerst essen wir, und dann gehen wir ins Kino."], also: ["Erst essen wir, dann gehen wir ins Kino."], r: ["co.drop"] },
           { q: "She speaks German, but she doesn't write it.", a: ["Sie spricht Deutsch, aber sie schreibt es nicht.", "Sie spricht Deutsch, aber schreibt es nicht."], r: ["co.zero"] },
           { q: "Are you paying cash or by card? (Sie)", a: ["Zahlen Sie bar oder mit Karte?", "Bezahlen Sie bar oder mit Karte?"], r: ["co.zero"] },
           { q: "I'm learning German because I want to work here. (denn)", a: ["Ich lerne Deutsch, denn ich will hier arbeiten.", "Ich lerne Deutsch, denn ich möchte hier arbeiten."], r: ["co.denn"] },
@@ -368,8 +368,8 @@ cxPack({
           { k: "translate", q: "I hope that you're coming. (du)", a: ["Ich hoffe, dass du kommst."], r: ["sub.dass"] },
           { k: "translate", q: "If it's nice tomorrow, we'll go hiking.", a: ["Wenn es morgen schön ist, gehen wir wandern.", "Wenn das Wetter morgen schön ist, gehen wir wandern.", "Wenn es morgen schön ist, wandern wir.", "Wir gehen wandern, wenn es morgen schön ist.", "Wir gehen morgen wandern, wenn es schön ist."], r: ["sub.first", "sub.wenn"] },
           { k: "translate", q: "She says that she can't come today.", a: ["Sie sagt, dass sie heute nicht kommen kann."], r: ["sub.two", "sub.mid"] },
-          { k: "translate", q: "Call me when you're at home. (du)", a: ["Ruf mich an, wenn du zu Hause bist."], r: ["sub.wenn"] },
-          { k: "translate", q: "Because the lift is broken, we're taking the stairs.", a: ["Weil der Lift kaputt ist, nehmen wir die Treppe.", "Weil der Aufzug kaputt ist, nehmen wir die Treppe."], r: ["sub.first"] },
+          { k: "translate", q: "Call me when you're at home. (du)", a: ["Ruf mich an, wenn du zu Hause bist."], also: ["Rufe mich an, wenn du zu Hause bist."], r: ["sub.wenn"] },
+          { k: "translate", q: "Because the lift is broken, we're taking the stairs.", a: ["Weil der Lift kaputt ist, nehmen wir die Treppe.", "Weil der Aufzug kaputt ist, nehmen wir die Treppe."], also: ["Wir nehmen die Treppe, weil der Lift kaputt ist.", "Wir nehmen die Treppe, weil der Aufzug kaputt ist."], r: ["sub.first"] },
         ] },
         { id: "dw.sub", t: "write", end: true, title: "Write your own", how: "Write in your own words. It is saved for Claude to correct.", items: [
           { q: "Why do you live where you live? Give three reasons with weil.", model: ["Ich wohne in Winterthur, weil die Mieten nicht so hoch sind, weil ich in Zürich arbeite und weil es hier viele Parks gibt."], r: ["sub.end"] },

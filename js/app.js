@@ -25,6 +25,7 @@ function showScreen(name, from) {
   // Leaving a Today session through the header or Settings ends it
   // properly (answers are already saved) instead of orphaning it.
   if (typeof pathSession !== "undefined" && pathSession) endPathSession(true);
+  if (typeof cxrStop === "function") cxrStop(); // (a recording under way stops with its page)
   showGameScreen();
   scrollPageTop();
   const island = document.getElementById('floating-island');
@@ -41,6 +42,7 @@ function showScreen(name, from) {
   else if (name === "grammar" && typeof renderGrammar === "function") renderGrammar();
   else if (name === "course") { if (typeof renderCourse === "function") renderCourse(); else if (typeof renderGrammar === "function") renderGrammar(); }
   else if (name === "drills" && typeof renderDrills === "function") renderDrills();
+  else if (name === "reading" && typeof renderReading === "function") renderReading();
   else if (name === "writing" && typeof renderJournal === "function") renderJournal();
   else if (name === "exam") { if (typeof renderExam === "function" && typeof cxOn === "function" && cxOn() && cxExamShown()) renderExam(); else backToMenu(); }
 }

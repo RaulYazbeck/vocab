@@ -5,7 +5,10 @@
 // The course drill, the sheet quiz, the games' lesson card, Today; the
 // principal-part hints shortened while a card asks; the French app the same
 // (its Spanish never said).
+import fs from "node:fs";
+import path from "node:path";
 import { launch, BASE, OUT } from "./common.mjs";
+import { collectTexts, loadAudioKey, ROOT } from "../lib.mjs";
 const B = BASE;
 let pass = 0, fail = 0;
 const ok = (c, msg, extra = "") => { if (c) { pass++; console.log("  ✓", msg); } else { fail++; console.log("  ✗ FAIL:", msg, extra); } };
@@ -101,7 +104,12 @@ const gaps = await page.evaluate(() => {
   Object.values(CX.sets).forEach(set => cxSayItems(set).forEach(it => cxSayAll(it, set).forEach(chk)));
   return [...out];
 });
-ok(gaps.length === 0, `nothing said without a recording (${gaps.length})`, gaps.slice(0, 8).join(" | "));
+// The lessons state/waiting.json leaves for a later month may miss theirs; anything else is a gap.
+const waits = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "audio", "state", "waiting.json"), "utf8")).de || [];
+const audioKey = loadAudioKey();
+const later = new Set(collectTexts("de").filter(t => waits.includes(t.deck)).map(t => t.key));
+const holes = gaps.filter(t => !later.has(audioKey(t)));
+ok(holes.length === 0, `nothing said without a recording (${holes.length}), but for the lessons left for a later month (${gaps.length - holes.length})`, holes.slice(0, 8).join(" | "));
 
 console.log("4. a sheet: examples, table sentences, a selection");
 await clear();

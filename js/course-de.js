@@ -176,6 +176,8 @@ function cxRollDay() {
   if (!Array.isArray(C.seen)) C.seen = [];
   if (!C.seen.includes(today)) { C.seen.push(today); C.seen = C.seen.filter(d => typeof d === "string").sort().slice(-60); }
   C.day = today; C.dd = {}; C.dq = {};
+  // (the French app's: a rule added to a lesson already done goes into review)
+  if (typeof cxfNewRules === "function") cxfNewRules();
 }
 function cxSecState(id) { return (S.course && S.course.sec && S.course.sec[id]) || null; }
 // A section linked to the verb track is done when its verb sheets are.
@@ -763,6 +765,48 @@ function cxAlso(item, right) {
   return { list: all.filter(a => list.includes(a)), more: all.length - list.length };
 }
 const _cxAlsoItem = new WeakMap();
+// ── EVERYDAY SYNONYMS (German) ──
+// A translation asks for the meaning, not for one word of two that mean the
+// same: Meine Eltern leben in Zürich is as right as wohnen. Each group's
+// words swap freely in a "translate" item's answers — unless its prompt
+// names one of them («(gehören)», «Say it with daheim»). Only accepted: what
+// is shown, recorded and compared with a miss stays the taught line.
+const CX_SWAPS = [
+  [/\bzu Hause\b/, ["zuhause", "daheim"], /\b(zu ?hause|daheim)\b/i],
+  [/\bwohn(?=(e|st|t|en|te|test|ten|tet)\b)/, ["leb"], /\b(wohn|leb)en\b/i],
+  [/\bWohn(?=(e|st|t|en)\b)/, ["Leb"], /\b(wohn|leb)en\b/i],
+  [/\bgewohnt\b/, ["gelebt"], /\b(wohn|leb)en\b/i],
+  [/\bWarum\b/, ["Wieso", "Weshalb"], /\b(warum|wieso|weshalb)\b/i],
+  [/\bwarum\b/, ["wieso", "weshalb"], /\b(warum|wieso|weshalb)\b/i],
+  [/\bdeshalb\b/, ["darum", "deswegen", "daher", "also"], /\b(deshalb|darum|deswegen|daher|also)\b/],
+  [/\boffen(?=[ ,.?!]|$)/, ["geöffnet"], /\b(offen|geöffnet)\b/i],
+  [/\bschon\b/, ["bereits"], /\b(schon|bereits)\b/i, /\b(already|yet)\b/i],
+  [/\b(Müll)\b/, ["Abfall"], /\b(Müll|Abfall)\b/i],
+  [/\b(Abfall)\b/, ["Müll"], /\b(Müll|Abfall)\b/i],
+  [/\bSchirm\b/, ["Regenschirm"], /schirm/i],
+  [/\bLift\b/, ["Aufzug"], /\b(Lift|Aufzug)\b/],
+  [/\bFahrrad\b/, ["Velo"], /\b(Fahrrad|Velo)\b/],
+  [/\bVelo\b/, ["Fahrrad"], /\b(Fahrrad|Velo)\b/],
+  [/\bSpital\b/, ["Krankenhaus"], /\b(Spital|Krankenhaus)\b/],
+  [/\bTicket(?=s?\b)/, ["Billett"], /\b(Ticket|Billett)\b/],
+];
+const CX_SWAP_MAX = 60;
+let _cxTransItems = null;
+function cxSwaps(item) {
+  if (CX_FR || item.fixed || item.o || item.k === "order") return [];
+  if (!_cxTransItems) {
+    _cxTransItems = new WeakSet();
+    Object.values(CX.sets).forEach(set => (set.items || []).forEach(it => { if (cxItemKind(set, it) === "translate" && !/spelling/i.test(set.how || "")) _cxTransItems.add(it); }));
+  }
+  if (!_cxTransItems.has(item)) return [];
+  const own = [...(item.a || []), ...(item.also || [])], q = String(item.q || ""), all = new Set(own);
+  for (const [re, to, named, only] of CX_SWAPS) {
+    if (named && (q.match(/\([^)]*\)|\*[^*]+\*/g) || []).some(x => named.test(x)) || only && !only.test(q)) continue;
+    [...all].forEach(a => { if (re.test(a)) to.forEach(x => { if (all.size < own.length + CX_SWAP_MAX) all.add(a.replace(re, x)); }); });
+  }
+  own.forEach(a => all.delete(a));
+  return [...all];
+}
 function cxCheck(item, typed, sec) {
   const ll = cxLeadless(item, typed);
   if (ll) { const r = cxCheck(ll.item, typed, sec), right = ll.full(r.right); return Object.assign(r, { right, lead: (right.match(CX_LEAD) || [""])[0] }); }
@@ -806,9 +850,11 @@ function cxCheck(item, typed, sec) {
   // («je suis fatiguée» where the answers only say fatigué: right too, with its note)
   if (CX_FR) for (const a of answers) if (CXF.femSelf(item, a, t)) return { ok: true, soft: ["fem"], right: a };
   // (`also`: other lines as right as the answers, only accepted — never shown, recorded or taken as the closest one)
-  if (CX_FR && item.also) {
+  // (German: and a translation with its everyday synonyms — leben for wohnen, daheim for zu Hause: see cxSwaps)
+  const more = CX_FR ? item.also : _cxAlsoItem.has(item) ? 1 : [...(item.also || []), ...cxSwaps(item)];
+  if (more && (more === 1 || more.length)) {
     let it = _cxAlsoItem.get(item);
-    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: item.also, also: null }));
+    if (!it) _cxAlsoItem.set(item, it = Object.assign({}, item, { a: more, also: null }));
     const r = cxCheck(it, t, sec);
     if (r.ok) return Object.assign(r, r.soft.length ? {} : { right: answers[0] });
   }
@@ -1108,13 +1154,13 @@ function cxDiagnose(item, T, A, sec, orig = null, best = "", wrote = null) {
       }
       // (whole: not when the word is there, misspelt — «mic» for mich is a slip, not a missing word)
       else if (A.some(x => re.test(x)) && !T.some(x => re.test(x)) && at(d, A.findIndex(x => re.test(x))) && !(CX_FR && !d.lone && CXF.replaced(T, A, re)) && cxMinus(A, T).filter(x => !re.test(x)).length <= 1
-        && !(d.whole && cxMinus(A, T).filter(x => re.test(x)).some(x => cxMinus(T, A).some(y => cxLev(x, y) <= (x.length <= 4 ? 1 : 2) && y.length >= 2 && y[0] === x[0])))) o = {};
+        && !(d.whole && cxMinus(A, T).filter(x => re.test(x)).some(x => cxMinus(T, A).some(y => cxLev(x, y) <= (x.length <= 4 ? 1 : 2) && y.length >= 2 && y[0] === x[0])))) o = { right: spell(A.find(x => re.test(x))) };
     } else if (d.t === "extra") {
       const re = cxRx(d.tok);
       // (count: exactly that word too many — «Wessen die Jacke ist das?» — even when
       // the answer has another word of its kind)
       if (d.count) { const more = cxMinus(T, A); if (more.length === 1 && re.test(more[0]) && !cxMinus(A, T).length) o = { typed: more[0] }; }
-      else if (T.some(x => re.test(x)) && !A.some(x => re.test(x)) && cxMinus(T, A).filter(x => !re.test(x)).length <= 1) o = {};
+      else if (T.some(x => re.test(x)) && !A.some(x => re.test(x)) && cxMinus(T, A).filter(x => !re.test(x)).length <= 1) o = { typed: T.find(x => re.test(x)) };
     } else if (d.t === "grow") {
       // grow { add }: the right word is the one you wrote plus an ending
       // (des Auto → des Autos · des Mann → des Mannes) — add: a regex of endings;
@@ -2407,6 +2453,8 @@ function cxMockResult(entries, opts = {}) {
   const rec = { d: today, r: right, n: first.length, by: st.by || today, st: by, pr: [prod.filter(e => e.ok).length, prod.length], miss };
   if (st.st === "late") rec.late = 1;
   if (opts.min) rec.min = opts.min;
+  // (this mock has a text after it — course-read.js; the ones done before never do)
+  if (typeof CXR !== "undefined" && CXR.texts.length) rec.t = 1;
   const practice = !!opts.practice || !["open", "soon", "late"].includes(st.st);
   if (typeof logEvent === "function") logEvent("cx_mock", { right, n: first.length, practice, late: !!rec.late, m: st.m || "" });
   if (practice) return { ...rec, practice: true, m: st.m };
@@ -2731,7 +2779,8 @@ function cxReportLines() {
   const sets = Object.values(S.course.ds || {}).reduce((a, d) => [a[0] + (d[0] || 0), a[1] + (d[1] || 0)], [0, 0]);
   return [`Course: ${done.length} section(s) done${done.length ? " (" + done.join(", ") + ")" : ""} · rules ${learned} learned / ${started} started / ${Object.keys(CX.rules).length}${started ? " (" + Object.entries(tiers).map(([t, n]) => t + n).join(" ") + ")" : ""}`,
     (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""}${cxMockHasText() && m.st === "done" ? (cxMockText(m.m) ? " · its text written" : " · its text to write") : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
-    `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.dueAll} rule(s) due${T.fixAll ? ` (${T.fixAll} to fix)` : ""}${T.dueAll > T.due ? ` — ${T.due} of them in today's parts` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`];
+    `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.dueAll} rule(s) due${T.fixAll ? ` (${T.fixAll} to fix)` : ""}${T.dueAll > T.due ? ` — ${T.due} of them in today's parts` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`,
+    ...(typeof cxrReportLine === "function" && cxrReportLine() ? [cxrReportLine()] : [])];
 }
 // My writing not corrected yet, oldest first, for the tutor to correct.
 function cxJournalLines() {

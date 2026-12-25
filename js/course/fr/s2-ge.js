@@ -102,6 +102,16 @@ cxPack({
           { q: "Al salir, cierra la puerta. (tú)", a: ["En sortant, ferme la porte.", "En partant, ferme la porte.", "Ferme la porte en sortant.", "Ferme la porte en partant."], r: ["gs:ge2.r3"] },
           { q: "Sabiendo la verdad, no puedo callarme.", a: ["En sachant la vérité, je ne peux pas me taire.", "Sachant la vérité, je ne peux pas me taire."], also: ["Je ne peux pas me taire en sachant la vérité.", "Connaissant la vérité, je ne peux pas me taire."], r: ["gs:ge1.r3"], vf: [["savoir", "ge", "je"]] },
         ] },
+        { id: "fx.ge.5", t: "compose", end: true, title: "Constrúyela tú", how: "El segundo verbo va con **en** + *-ant*. El primero, en presente.", items: [
+          { w: ["il", "travailler", "écouter", "de la musique"], a: ["Il travaille en écoutant de la musique."], r: ["gs:ge2.r1"], vf: [["écouter", "ge", "il"]] },
+          { w: ["on", "apprendre", "faire", "des erreurs"], a: ["On apprend en faisant des erreurs."], r: ["gs:ge2.r2", "gs:ge1.r1"], vf: [["faire", "ge", "il"]] },
+          { w: ["elle", "téléphoner", "conduire"], a: ["Elle téléphone en conduisant."], r: ["gs:ge2.r1"], vf: [["conduire", "ge", "elle"]] },
+          { w: ["nous", "perdre", "du temps", "chercher", "les clés"], a: ["Nous perdons du temps en cherchant les clés."], r: ["gs:ge2.r2"], vf: [["chercher", "ge", "nous"]] },
+          { w: ["je", "prendre", "un café", "arriver", "au bureau"], a: ["Je prends un café en arrivant au bureau."], r: ["gs:ge2.r3"], vf: [["arriver", "ge", "je"]] },
+          { w: ["les enfants", "faire", "du bruit", "manger"], a: ["Les enfants font du bruit en mangeant."], r: ["gs:ge1.r2", "gs:ge2.r1"], vf: [["manger", "ge", "ils"]] },
+          { w: ["tu", "maigrir", "faire", "du sport"], a: ["Tu maigris en faisant du sport."], r: ["gs:ge2.r2"], vf: [["faire", "ge", "tu"]] },
+          { w: ["il", "réussir", "avoir", "de la patience"], a: ["Il réussit en ayant de la patience."], r: ["gs:ge1.r3"], vf: [["avoir", "ge", "il"]] },
+        ] },
         // ── 9.51: production — write your own ──
         { id: "f9.51", ex: "9.51", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
           { q: "¿Cómo aprendes mejor un idioma? Da tres maneras.", model: ["J'apprends en lisant, en écoutant la radio et en parlant avec mes collègues."], check: ["en + -ant, tres veces"], r: ["gs:ge2.r2"] },

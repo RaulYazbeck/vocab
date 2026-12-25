@@ -660,6 +660,8 @@ function mergeStates(local, cloud, opts = {}) {
     const lc = syncIsObj(local.course) ? local.course : {}, cc = syncIsObj(cloud.course) ? cloud.course : {};
     const K = syncClone(localWins ? lc : cc);
     ["sec", "ds", "qm"].forEach(k => { K[k] = syncDeepMax(syncIsObj(lc[k]) ? lc[k] : {}, syncIsObj(cc[k]) ? cc[k] : {}); });
+    // (📖 Read and listen — course-read.js: the best of both sides; no key where nobody opened it)
+    if (syncIsObj(lc.rd) || syncIsObj(cc.rd)) K.rd = syncDeepMax(syncIsObj(lc.rd) ? lc.rd : {}, syncIsObj(cc.rd) ? cc.rd : {});
     const since = [lc.since, cc.since].filter(Boolean).sort()[0];
     if (since) K.since = since;
     // The days I studied (the last 60): both sides'. The last sheet and

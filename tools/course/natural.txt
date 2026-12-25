@@ -1,0 +1,118 @@
+# Right answers a learner would really type — each must be accepted (+), or must stay wrong (-).
+# One line: sign | set | the question | answers…  (t-unit.mjs runs them all; the French ones: tools/course-fr/natural.txt)
+# 25 Dec 2026 · the learner's own answers that had been refused
++ | dp.accp | Can you hear me? (du) | Kannst du mich hören?
++ | dacc.f | Wir nehmen den Zug um acht. | Den Zug nehmen wir um acht.
++ | dp.pron | It's cold today. | Es ist kalt heute.
++ | dp.num | That costs twelve francs fifty. | Es kostet zwölf Franken fünfzig.
++ | dp.gen | The front door is open. | Die Haustür ist geöffnet.
+# …and the ones that were wrong
+- | dp.pron | The bus? It's late. | Der Bus? Sie ist zu spät.
+- | dp.wq | How much is a coffee? | Wie viel ist einen Kaffee?
+- | dp.gen | The doctor (a woman) is from Bern. | Die Ärztin ist von Bern.
+- | dp.art | Her brother is a cook. | Ihr Bruder ist ein Koch.
+- | dp.pron | Kids, are you hungry? | Kinder, haben Sie Hunger?
+- | dp.accp | The coffee? I drink it black. | Der Kaffee? Ich trinke er schwarz.
+# the everyday synonyms (cxSwaps)
++ | dp.art | My parents live in Zürich. | Meine Eltern leben in Zürich.
++ | dp.pron | Good morning, Mrs Graf. | Guten Morgen Frau Graf
++ | dp.pl | My sisters live in Geneva. | Meine Schwestern leben in Genf.
++ | dp.num | I've lived here since 2019. | Ich lebe seit zweitausendneunzehn hier. | Ich wohne hier seit zweitausendneunzehn.
++ | dp.neg | We're not at home today. | Wir sind heute nicht daheim.
++ | dp.wq | Why are you laughing? (du) | Warum lachst du? | Wieso lachst du? | Weshalb lachst du?
++ | dp.wq | Which bus goes to the hospital? | Welcher Bus fährt zum Krankenhaus? | Welcher Bus geht zum Spital?
++ | dp.art | This train goes to Basel. | Dieser Zug geht nach Basel.
++ | dp.art | Which bus goes to the station? | Welcher Bus geht zum Bahnhof?
++ | dp.gen | The museum is closed. | Das Museum ist zu.
++ | dp.gen | The teacher (a woman) is ill. | Die Lehrerin ist krank.
++ | d6.10 | Is the post office open? | Ist die Post geöffnet? | Hat die Post geöffnet?
++ | d6.10 | Do you live in Bern? (Sie) | Leben Sie in Bern?
++ | d6.10 | Are you coming along tonight? (du) | Kommst du heute Abend mit?
++ | d28.12 | Have you eaten yet? (du) | Hast du schon gegessen? | Hast du bereits gegessen?
++ | d28.12 | May I sit here? | Kann ich hier sitzen? | Darf ich mich hierher setzen? | Darf ich mich hier hinsetzen?
++ | d28.12 | Did you (ihr) see the film? | Habt ihr den Film gesehen? | Habt ihr den Film geschaut?
++ | dp.v2q | My parents live in Spain. | Meine Eltern leben in Spanien.
++ | dp.wq | Where do you live? (Sie) | Wo leben Sie?
++ | dp.wq | When does the next train leave? | Wann fährt der nächste Zug ab? | Um wie viel Uhr fährt der nächste Zug?
++ | dp.wq | Where are you going? (ihr) | Wohin geht ihr? | Wo fahrt ihr hin?
++ | dp.wq | Who is that woman? | Wer ist die Frau? | Wer ist diese Frau?
++ | dp.num | The train leaves at half past eight. | Der Zug fährt um halb neun ab. | Um halb neun fährt der Zug ab.
++ | dp.num | We'll meet on Friday at quarter past six. | Wir treffen uns Freitag um Viertel nach sechs.
++ | dp.acc | There's a park here. | Hier ist ein Park. | Es gibt einen Park hier.
++ | dp.acc | I'm taking the train at seven. | Ich nehme um sieben den Zug.
++ | dp.accp | I'll call you tomorrow. (du) | Ich rufe dich morgen an. | Ich werde dich morgen anrufen.
++ | dp.accp | How do you say that in French? | Wie sagt man das auf Französisch?
++ | dp.accp | In Switzerland people separate the rubbish. | In der Schweiz trennt man den Müll. | Man trennt in der Schweiz den Abfall.
++ | d6.13 | Where do you live? (du) | Wo lebst du?
++ | d6.13 | We're not working on Monday. | Wir arbeiten am Montag nicht. | Montag arbeiten wir nicht.
++ | d6.13 | The course is starting. | Der Kurs fängt an.
++ | dp.front | It's raining, so I'm taking the bus. | Es regnet, also nehme ich den Bus. | Es regnet, darum nehme ich den Bus. | Es regnet, deswegen nehme ich den Bus.
++ | dp.front | She walks to work every day. | Sie geht jeden Tag zu Fuß zur Arbeit. | Sie läuft jeden Tag zur Arbeit.
++ | dp.front | Yesterday I went home by bus. | Gestern fuhr ich mit dem Bus nach Hause.
++ | dp.neg2 | We don't have any more bread. | Wir haben kein Brot mehr.
++ | dp.neg2 | Nobody is at home. | Es ist keiner zu Hause. | Niemand ist zuhause.
++ | dp.neg2 | I don't live in Bern any more. | Ich lebe nicht mehr in Bern.
++ | dp.neg2 | That's not expensive at all. | Es ist gar nicht teuer. | Das ist überhaupt nicht teuer.
++ | dp.neg2 | The bus hasn't come yet. | Der Bus ist noch nicht da. | Der Bus ist noch nicht angekommen.
++ | dp.resp | I'm sorry, I can't come. | Es tut mir leid, ich kann nicht kommen. | Entschuldigung, ich kann nicht kommen. | Sorry, ich kann nicht kommen.
++ | dp.resp | Nice to meet you! | Freut mich! | Schön, Sie kennenzulernen! | Es freut mich!
++ | dp.dat | Can you explain the way to the woman? (du) | Kannst du der Frau den Weg erklären? | Erklärst du der Frau den Weg?
++ | dp.dat | I'm writing my colleague (f) a message. | Ich schreibe meiner Kollegin eine Nachricht.
++ | dp.datp | I'll show you the flat. (du) | Ich zeige dir die Wohnung. | Ich zeig dir die Wohnung.
++ | dp.datp | We're lending them our car. | Wir leihen ihnen unser Auto.
++ | dp.datp | May I bring you a coffee? (Sie) | Darf ich Ihnen einen Kaffee bringen? | Soll ich Ihnen einen Kaffee bringen?
++ | dp.dv | Can I help you? (Sie) | Kann ich Ihnen helfen? | Darf ich Ihnen helfen?
++ | dp.dv | Whose bike is that? (gehören) | Wem gehört dieses Velo? | Wem gehört dieses Fahrrad?
++ | dp.dv | Happy birthday! (Ich gratuliere … · du) | Ich gratuliere dir zum Geburtstag.
++ | dp.ad | I'm asking you, and you're answering me. (du) | Ich frage dich und du antwortest mir.
++ | dp.wer | Whose phone is that? | Wem gehört dieses Handy? | Wessen Handy ist das?
++ | dp.wer | Who's coming tonight? | Wer kommt heute Abend?
++ | dp.wer | What kind of car do you have? (du) | Was für ein Auto hast du? | Was für einen Wagen hast du?
++ | dp.pf | We moved house last year. | Wir sind letztes Jahr umgezogen. | Wir sind im letzten Jahr umgezogen. | Letztes Jahr sind wir gezügelt.
++ | dp.sep | The train arrives at ten. | Der Zug kommt um zehn an. | Um zehn kommt der Zug an.
++ | dp.sep | I'm not coming along. | Ich komme nicht mit.
++ | dp.sep | Can you pick me up? (du) | Kannst du mich abholen? | Holst du mich ab?
++ | dp.sep | She's inviting us. | Sie lädt uns ein.
++ | dp.ap | Is that for me? | Ist das für mich?
++ | dp.dpr | We're at my parents' place. | Wir sind bei meinen Eltern. | Wir sind bei meinen Eltern zu Hause.
++ | dp.dpr | Opposite us there's a bakery. | Uns gegenüber ist eine Bäckerei. | Gegenüber von uns ist eine Bäckerei. | Gegenüber von uns gibt es eine Bäckerei.
++ | dp.tw | I'm going to the office. | Ich gehe ins Büro.
++ | dp.tw | On Sunday we're driving to the lake. | Am Sonntag fahren wir zum See. | Wir fahren am Sonntag zum See.
++ | dp.tw | Put the bag under the table, please. (du) | Bitte stell die Tasche unter den Tisch. | Leg die Tasche unter den Tisch, bitte. | Stell die Tasche unter den Tisch, bitte.
++ | dp.ww | Where are you going? — Into town. | Wohin gehst du? — In die Stadt. | Wohin gehen Sie? — In die Stadt. | Wohin fährst du? — In die Stadt.
++ | dp.ww | The book is lying on the table. | Das Buch liegt auf dem Tisch.
++ | dp.ti | We're moving in a month. | Wir ziehen in einem Monat um. | Wir zügeln in einem Monat.
++ | dp.co | I'm taking the train because it's faster. (denn) | Ich nehme den Zug, denn der ist schneller. | Ich nehme den Zug, denn das ist schneller. | Ich nehme den Zug, denn es ist schneller.
++ | dp.co | We'll eat first and then go to the cinema. | Wir essen zuerst und dann gehen wir ins Kino. | Zuerst essen wir und dann gehen wir ins Kino. | Erst essen wir, dann gehen wir ins Kino.
++ | dp.sub | I hope that you're coming. (du) | Ich hoffe, dass du kommst.
++ | dp.sub | She says that she can't come today. | Sie sagt, dass sie heute nicht kommen kann.
++ | dp.sub | Call me when you're at home. (du) | Ruf mich an, wenn du daheim bist. | Ruf mich an, wenn du zuhause bist. | Rufe mich an, wenn du zu Hause bist.
++ | dp.sub | Because the lift is broken, we're taking the stairs. | Wir nehmen die Treppe, weil der Lift kaputt ist. | Wir nehmen die Treppe, weil der Aufzug kaputt ist.
++ | d17.14 | Would you like some more? (Sie) | Möchten Sie noch mehr? | Wollen Sie noch etwas?
++ | d17.14 | You don't have to. (du) | Du musst nicht. | Du musst das nicht.
++ | d18.3 | Do you know where the station is? (du) | Weißt du, wo der Bahnhof ist?
++ | d18.3 | We know the town well. | Wir kennen die Stadt gut.
++ | d18.3 | I know a good doctor. | Ich kenne einen guten Arzt.
++ | dp.refl | We're looking forward to the holidays. | Wir freuen uns auf die Ferien. | Wir freuen uns auf den Urlaub.
++ | dp.refl | I've caught a cold. | Ich habe mich erkältet.
++ | dp.pt21 | We lived in Basel back then. | Wir lebten damals in Basel. | Damals lebten wir in Basel.
++ | dp.pt21 | The children laughed a lot. | Die Kinder lachten viel.
++ | dp.fu | It will rain tomorrow. | Es wird morgen regnen. | Morgen wird es regnen.
++ | dp.fu | We'll have to wait. | Wir werden warten müssen.
++ | dp.poss | Tom is going to the cinema with his sister. | Tom geht mit seiner Schwester ins Kino.
++ | dp.poss | We live with our parents. | Wir leben bei unseren Eltern. | Wir wohnen mit unseren Eltern. | Wir wohnen mit unseren Eltern zusammen.
++ | dp.poss | Is this your key? — Yes, it's mine. (du) | Ist das dein Schlüssel? — Ja, es ist meiner. | Ist das dein Schlüssel? — Ja, er gehört mir.
++ | dp.comp | My sister is as tall as me. | Meine Schwester ist genau so groß wie ich. | Meine Schwester ist gleich groß wie ich.
++ | dp.comp | The flat isn't as expensive as the house. | Die Wohnung ist nicht so teuer wie das Haus.
++ | dp.comp | In Ticino it's warmer than in Bern. | Es ist im Tessin wärmer als in Bern. | Im Tessin ist es wärmer als in Bern.
++ | dp.adj | The weather is nice today. | Das Wetter ist heute gut. | Das Wetter ist schön heute.
++ | dp.adj | We live in a small village. | Wir leben in einem kleinen Dorf.
++ | dp.adj | My old friends live in Geneva. | Meine alten Freunde leben in Genf.
+- | dp.front | Yesterday I went home by bus. | Gestern bin ich mit dem Bus nach Hause gegangen.
+- | dp.neg2 | We don't have any more bread. | Wir haben nicht mehr Brot.
+# the same words must not hide a slip
+- | dp.art | My parents live in Zürich. | Meine Eltern lebt in Zürich.
+- | d6.13 | Where do you live? (du) | Wo lebt du?
+- | dp.sub | Call me when you're at home. (du) | Ruf mich an, wenn du bist daheim.
+- | dp.wq | Why are you laughing? (du) | Wieso du lachst?
+- | dp.front | It's raining, so I'm taking the bus. | Es regnet, darum ich nehme den Bus.

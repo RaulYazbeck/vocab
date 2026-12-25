@@ -395,7 +395,7 @@ cxPack({
           { q: "Yes, Ben and Mia are coming.", a: ["Ja, Ben und Mia kommen."], r: ["gs:pr1.r3"] },
           { q: "What are you (ihr) cooking?", a: ["Was kocht ihr?"], r: ["gs:pr1.r2"] },
           { q: "I'm learning German.", a: ["Ich lerne Deutsch."], r: ["gs:pr1.trap"] },
-          { q: "We're not working on Monday.", a: ["Wir arbeiten am Montag nicht.", "Am Montag arbeiten wir nicht."], r: ["gs:pr2.r1"] },
+          { q: "We're not working on Monday.", a: ["Wir arbeiten am Montag nicht.", "Am Montag arbeiten wir nicht."], also: ["Montag arbeiten wir nicht."], r: ["gs:pr2.r1"] },
           { q: "She's reading the newspaper.", a: ["Sie liest die Zeitung."], r: ["gs:pr4.r3"] },
           { q: "Where do you live? (du)", a: ["Wo wohnst du?"], r: ["gs:pr1.r2"] },
           { q: "He's taking the bus.", a: ["Er nimmt den Bus."], r: ["gs:pr4.r2"] },

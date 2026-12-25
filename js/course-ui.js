@@ -459,8 +459,8 @@ function cxShowAnswered() {
   const fb = document.getElementById("cx-fb");
   const self = k === "write" || k === "open";
   // (a conversation put in order has one answer: its lines, shown under ✓ Right)
-  // (French: an accepted line that isn't a taught one — the taught one is already shown, to hear)
-  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, CX_FR && ok && (item.also || []).includes(res.right) ? item.a[0] : res.right);
+  // (an accepted line that isn't a taught one — the taught one is already shown, to hear)
+  const also = k === "order" ? { list: [], more: 0 } : cxAlso(item, ok && (item.also || []).includes(res.right) ? item.a[0] : res.right);
   // A miss: your answer with the fix marked (it holds the right answer),
   // why in one line, and the rule's name — a tap opens its sheet.
   // (no message for this mistake: the rule's first sentence — it says the rule on its own; the link opens the whole sheet)
@@ -1257,7 +1257,7 @@ function renderCourseDrill(secId, setId, kind = "practice") {
   cxRun(document.getElementById("cx-host"), list, { mode: "menu", kind: kind === "checkpoint" ? "checkpoint" : "practice", sec: secId || "", title, sub, again: kind === "checkpoint" ? "" : again, onDone: () => { cxClose(); if (chap) renderCourseChapter(chap); else if (sec) renderCourseSection(secId); else renderDrills(); } });
   scrollPageTop();
 }
-// 📖 Course › 🧩 Practise: three rows that never grow — ✅ today's dues
+// 📖 Course › 🧩 Practise: four rows that never grow — ✅ today's dues
 // (closed at 0), 📏 weak spots, 🔀 mixed. One lesson or one Übung: its
 // chapter (📚 By chapter) or its lesson page.
 function renderDrills() {
@@ -1279,6 +1279,7 @@ function renderDrills() {
         : row("✅", cxT("Due today"), cxT("✓ Done for today"), "", false)}
       ${row("📏", cxT("Weak spots"), nWeak ? cxT(nWeak > 1 ? "{0} rules you keep missing" : "{0} rule you keep missing", nWeak) : cxT("none right now"), "renderCourseDrill(null,null,'weak')", nWeak)}
       ${row("🔀", cxT("Mixed"), cxT(anyDone ? "all you've learned" : "after your first lesson"), "renderCourseDrill(null,null,'mixed')", anyDone)}
+      ${typeof renderReading === "function" && CXR.texts.length ? row("📖", cxT("Read and listen"), cxT("texts, recordings, similar sounds"), "renderReading()", true) : ""}
     </div>
     <button class="tc-link cx-plink" onclick="renderCourseBook()">📚 ${cxT("One lesson or Übung → By chapter")}</button>
   </div>`;
@@ -1418,6 +1419,9 @@ function cxMockTodayHtml() {
   if (typeof cxOn !== "function" || !cxOn() || !cxExamShown()) return "";
   const s = cxMockTouch();
   // (French: the mock done, its text not written yet)
+  // (the mock done, its text to read — or to listen to — still to do)
+  const rd = !s && typeof cxrMockDue === "function" && cxrMockDue();
+  if (rd) return `<button class="tc-vx tc-mock" style="${CX_EXAM_STYLE}" onclick="showScreen('exam')">🎓 ${cxT(rd.k === "listen" ? "<b>Your mock's listening</b> is still to do" : "<b>Your mock's reading</b> is still to do")}</button>`;
   if (!s) return cxMockTextDue() ? `<button class="tc-vx tc-mock" style="${CX_EXAM_STYLE}" onclick="showScreen('exam')">🎓 ${cxT("<b>Your mock's text</b> is still to write")}</button>` : "";
   return `<button class="tc-vx tc-mock ${s.st}" style="${CX_EXAM_STYLE}" onclick="showScreen('exam')">🎓 <b>${escapeHtml(cxT("{0} mock", cxMockName(s.m)))}</b> — <span class="tc-mock-due">${escapeHtml(cxMockWhen(s))}</span></button>`;
 }
@@ -1447,7 +1451,7 @@ function cxMockResultHtml(r) {
   const note = m.practice ? cxT("A practice mock — not kept. Every answer still counts for its rule.")
     : cxT(m.late ? "Your {0} mock, done late — kept on your 🎓 Exam page.{1} The rules you missed come first in your reviews." : "Your {0} mock — kept on your 🎓 Exam page.{1} The rules you missed come first in your reviews.", escapeHtml(cxMockName(m.m) || ""), weak && ws ? cxT(" The weakest part: <b>{0}</b>.", `${escapeHtml(ws.sign)} · ${escapeHtml(ws.name)}`) : "");
   // (French: the mock's second half — the text, on the Exam page)
-  const text = !m.practice && cxMockTextDue();
+  const rd = !m.practice && typeof cxrMockDue === "function" && cxrMockDue(), text = !m.practice && !rd && cxMockTextDue();
   const prod = m.pr && m.pr[1] ? `<div class="ex-res-line">✍️ ${cxT("Building and translating:")} <b>${m.pr[0]}/${m.pr[1]}</b>${m.min ? ` · ⏱ ${m.min} min` : ""}</div>` : m.min ? `<div class="ex-res-line">⏱ ${m.min} min</div>` : "";
   const missed = r.missed.length ? `<div class="gs-missed"><b>${cxT("To look at again")}</b>${r.missed.map(x => { const ru = cxRuleView((x.res && x.res.rule) || (x.item.r || [])[0]);
     return `<button class="gs-miss" ${ru ? `onclick="gsPeek('${ru.sheet}')"` : ""}><span>${cxQHtml(x.item.q ? x.item : { q: (x.item.w || []).join(" / ") })}</span><small>${ru ? escapeHtml(ru.title) + " ›" : ""}</small></button>`; }).join("")}</div>` : "";
@@ -1455,7 +1459,7 @@ function cxMockResultHtml(r) {
     <div class="ex-res-pct">${pct}<small>%</small></div><div class="gs-result-title">${escapeHtml(word)}</div><div class="ex-res-line">${cxT("{0} of {1} right first time", m.r, m.n)}</div>
     <div class="ex-bars">${cxMockBarsHtml(m)}</div>${prod}
     <div class="gs-result-note">${note}</div>${missed}
-    <div class="gs-result-act">${text ? `<button class="g-big-btn" id="cx-mtext" onclick="cxFinish();renderMockText()">${cxT("Now the text ✍️")}</button><button class="g-sec-btn" id="cx-done" onclick="cxFinish()">${cxT("Later")}</button>` : `<button class="g-big-btn" id="cx-done" onclick="cxFinish()">${cxT("Done ✓")}</button>`}</div></div>`;
+    <div class="gs-result-act">${rd ? `<button class="g-big-btn" id="cx-mtext" onclick="cxFinish();renderMockRead()">${cxT(rd.k === "listen" ? "Now the listening 🎧" : "Now the reading text 📖")}</button><button class="g-sec-btn" id="cx-done" onclick="cxFinish()">${cxT("Later")}</button>` : text ? `<button class="g-big-btn" id="cx-mtext" onclick="cxFinish();renderMockText()">${cxT("Now the text ✍️")}</button><button class="g-sec-btn" id="cx-done" onclick="cxFinish()">${cxT("Later")}</button>` : `<button class="g-big-btn" id="cx-done" onclick="cxFinish()">${cxT("Done ✓")}</button>`}</div></div>`;
 }
 // Run a mock: the one due (kept), or a practice one (not kept).
 function renderMock(practice = false) {
@@ -1548,11 +1552,11 @@ function renderExam() {
   const pill = { open: [cxT("Open"), "open"], soon: [cxT(s.left === 0 ? "Due today" : "Due tomorrow"), "soon"], late: [cxT("Late"), "late"], done: [cxT("Done ✓"), "done"], wait: [cxT("Coming"), "wait"], off: [cxT("Not yet"), "wait"] }[s.st] || ["", ""];
   const mName = cxMockName(s.m), nextKey = cxMockNextKey(s.m), nName = cxMockName(nextKey);
   let mockBody = "";
-  if (due) mockBody = `<p class="ex-mock-txt">${cxT("{0} questions from everything you've learned, A1 to B1 — about 15 minutes, in one go. No sheet to peek at: what you miss goes back into your reviews.", CX_MOCK.n)}${cxMockHasText() ? " " + cxT("Then a text to write, as in the DELF: today or another day.") : ""}</p>
+  if (due) mockBody = `<p class="ex-mock-txt">${cxT("{0} questions from everything you've learned, A1 to B1 — about 15 minutes, in one go. No sheet to peek at: what you miss goes back into your reviews.", CX_MOCK.n)}${cxMockHasText() ? " " + cxT("Then something to listen to, something to read and a text to write, as in the DELF: today or another day.") : typeof CXR !== "undefined" && CXR.texts.length ? " " + cxT("Then a short text to read, with questions: today or another day.") : ""}</p>
       <div class="ex-due ${s.st}">⏳ ${escapeHtml(s.st === "late" ? cxMockWhen(s) : s.left <= 1 ? cxT(s.left === 0 ? "Due today" : "Due tomorrow") : cxT("Due {0} — {1} days left", cxDayName(s.by), s.left))}</div>
       <button class="g-big-btn ex-go" onclick="renderMock(false)">${escapeHtml(cxT("Start the {0} mock ▶", mName))}</button>`;
   else if (s.st === "done") mockBody = `<div class="ex-done"><span class="ex-done-pct">${cxMockPct(s.res)}<small>%</small></span><span class="ex-done-t"><b>${cxT("{0}/{1} right first time", s.res.r, s.res.n)}</b><small>${escapeHtml(cxDayName(s.res.d))}${s.res.late ? cxT(" · a few days late") : ""}${s.res.min ? ` · ${s.res.min} min` : ""}</small></span></div>
-      <div class="ex-bars">${cxMockBarsHtml(s.res)}</div>${cxMockTextHtml(s.m)}
+      <div class="ex-bars">${cxMockBarsHtml(s.res)}</div>${typeof cxrMockHtml === "function" ? cxrMockHtml(s.m) : ""}${cxMockTextHtml(s.m)}
       <div class="ex-next">${cxT("Next: the {0} mock — opens <b>{1}</b>, due <b>{2}</b>.", escapeHtml(nName), escapeHtml(cxDayName(s.next)), escapeHtml(cxDayName(cxMockBy(nextKey))))}</div>
       <button class="g-sec-btn ex-practice" onclick="renderMock(true)">🔁 ${cxT("A practice mock — not kept")}</button>`;
   else if (s.st === "wait") mockBody = `<p class="ex-mock-txt">${cxT("Your first mock, the {0} one, opens <b>{1}</b> — due <b>{2}</b>. It will show up on your Today card.", escapeHtml(nName), escapeHtml(cxDayName(s.next)), escapeHtml(cxDayName(cxMockBy(nextKey))))}</p>${cxMockReady() ? `<button class="g-sec-btn ex-practice" onclick="renderMock(true)">🔁 ${cxT("A practice mock — not kept")}</button>` : ""}`;
@@ -1581,8 +1585,8 @@ function renderExam() {
     ${CX_FR ? CXF.exam.about : `<details class="gr-how ex-about"><summary>ℹ️ What the fide test asks</summary>
       <p><b>Speaking and understanding</b> — your goal: <b>B1</b>. Talking about yourself and your life here, everyday scenes in Switzerland (the doctor, the Gemeinde, a neighbour, the shop, work), describing a picture, a short role play, and understanding what you hear.</p>
       <p><b>Reading and writing</b> — your goal: <b>A1–A2</b>. Short everyday texts, a form, and a short message or email.</p>
-      <p><b>In the app:</b> 💬 the conversation units for the scenes, ✍️ Writing for the messages, and a mock twice a month to see where you stand. <b>Outside it:</b> speaking with a native, about three hours a week — that's what the oral test rewards most.</p>
-      <p><b>The mocks:</b> two a month, each with a week to do it. The Mid-month mock opens on the 8th, due the 15th; the End-of-month mock opens a week before the month's last day, due on it. It shows on your Today card until it's done. Missed the deadline? Do it anyway — it's marked late — until the next one opens. Only your first try of each mock is kept.</p>
+      <p><b>In the app:</b> 💬 the conversation units for the scenes, ✍️ Writing for the messages, 🧩 Practise › Read and listen for the texts, and a mock twice a month to see where you stand. <b>Outside it:</b> speaking with a native, about three hours a week — that's what the oral test rewards most.</p>
+      <p><b>The mocks:</b> two a month, each with a week to do it. The Mid-month mock opens on the 8th, due the 15th; the End-of-month mock opens a week before the month's last day, due on it. It shows on your Today card until it's done. After its 20 questions comes a short text to read, with a score of its own. Missed the deadline? Do it anyway — it's marked late — until the next one opens. Only your first try of each mock is kept.</p>
     </details>`}
   </div>`;
   scrollPageTop();

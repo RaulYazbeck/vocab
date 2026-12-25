@@ -50,6 +50,7 @@ const course = lang => {
     ...(lang === "fr" ? ["1/2", "2/2"].map(n => C(p + "keys-" + n[0], lang, "tools/course/keys.mjs", [...L, "--part", n], { needs })) : [C(p + "keys", lang, "tools/course/keys.mjs", L, { needs })]),
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
     C(p + "t-width", lang, "tools/course/t-width.mjs", L, { browser: true, needs }),
+    C(p + "t-read", lang, "tools/course/t-read.mjs", L, { browser: true, needs }),
     ...(lang === "de" ? [
       C(p + "t-ux", lang, "tools/course/t-ux.mjs", [], { browser: true }),
       C(p + "t-edge", lang, "tools/course/t-edge.mjs", [], { browser: true }),
@@ -65,7 +66,7 @@ const course = lang => {
     C(p + "sim", lang, "tools/course/sim.mjs", lang === "fr" ? ["--app", "fr", "--on"] : [], { slow: true, needs }),
     C(p + "sim-app", lang, "tools/course/sim-app.mjs", [...L, "--days", "45"], { browser: true, slow: true, needs }),
     // (45 days end at the first Stage 1 lessons: a longer run, to the finish date, plays every lesson and the bonus)
-    ...(lang === "fr" ? [C(p + "sim-app-long", lang, "tools/course/sim-app.mjs", [...L, "--days", "245", "--must", "s1.order,s1.neg2,s1.resp,s1.pc,s1.cod,s1.coi,s1.verbcod,s1.codcoi,s1.yen,s1.quel,s1.prep,s1.time,s1.conj,s1.modal,s1.savoir,s1.refl,s1.im,s1.pcim,s1.verbprep,s1.fu,s1.comp,s1.adv,s1.adj,s1.inf,s1.co,s1.tout,s1.impron,s1.recap,s2.rel,s2.relprep,s2.yen,s2.dpron,s2.sj,s2.sjuse,s2.conj,s2.quand,s2.indq,s2.disc,s2.pq,s2.cond,s2.cp,s2.ge,s2.pv,s2.on,s2.faire,s2.modpf,s2.connect,s2.oral,s2.relief,s2.neg3,s2.indef,s2.recap,s3.greet,s3.way,s3.shop,s3.food,s3.health,s3.travel,s3.opinion,s4.ps,s4.sjp,s4.fa,s4.ppacc,s4.nom,s4.pvx,s4.ne"], { browser: true, slow: true, needs })] : []),
+    ...(lang === "fr" ? [C(p + "sim-app-long", lang, "tools/course/sim-app.mjs", [...L, "--days", "245", "--must", "s0.etre,s1.order,s1.neg2,s1.resp,s1.pc,s1.cod,s1.coi,s1.verbcod,s1.codcoi,s1.yen,s1.quel,s1.prep,s1.time,s1.conj,s1.modal,s1.savoir,s1.refl,s1.im,s1.pcim,s1.verbprep,s1.fu,s1.comp,s1.adv,s1.adj,s1.inf,s1.co,s1.tout,s1.impron,s1.recap,s2.rel,s2.relprep,s2.yen,s2.dpron,s2.sj,s2.sjuse,s2.conj,s2.quand,s2.indq,s2.disc,s2.pq,s2.cond,s2.cp,s2.ge,s2.pv,s2.on,s2.faire,s2.modpf,s2.connect,s2.oral,s2.relief,s2.neg3,s2.indef,s2.recap,s3.greet,s3.way,s3.shop,s3.food,s3.health,s3.travel,s3.opinion,s4.ps,s4.sjp,s4.fa,s4.ppacc,s4.nom,s4.pvx,s4.ne"], { browser: true, slow: true, needs })] : []),
   ];
 };
 // (a script that serves its own copy gets a port of its own)
@@ -107,7 +108,8 @@ const CHECKS = [
   C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
   // the rest of the browser and sync tests, one name a script — here so none
   // goes stale unseen (three had, 22 Dec 2026)
-  ...["t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  C("day.t-also-fr", "fr", "tools/day/t-also.mjs", [], { browser: true, slow: true, env: { PORT: xport(), APP: "fr" } }),
+  ...["t-also", "t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["test-hub", "test-hub-marks", "test-usage-archive", "test-voice-log"].map(n => C("sync." + n, "de", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-adopt", "t-alwayson", "t-drill", "t-drillsweep", "t-flows", "t-forms", "t-gamesweep", "t-gameverbs", "t-logs", "t-plan", "t-plural", "t-quiz", "t-review", "t-sentences", "t-session", "t-sheetday", "t-slots-edge", "t-slots-tense", "t-strays", "t-switch", "t-tense", "t-typing", "t-umlaut", "test-sync"].map(n => C("vt." + n, "de", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
@@ -131,7 +133,8 @@ const CHECKS = [
   // both apps side by side: every screen has the same parts, and none speaks of the other's language
   C("parity.screens", "both", "tools/fr-parity/t-screens-parity.mjs", [], { browser: true }),
   // voice (both apps)
-  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "runtime"], { slow: true }),
+  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "logs", "runtime"], { slow: true }),
+  C("audio.update", "both", "tools/audio/tests/run.mjs", ["update"], { slow: true }),
 ];
 
 let checks = CHECKS.filter(c => (!only || c.app === only || c.app === "both") && (!fast || !c.slow) && (!named.length || named.includes(c.name)));

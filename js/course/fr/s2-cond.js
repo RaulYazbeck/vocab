@@ -313,6 +313,16 @@ cxPack({
           { q: "Si no hubiera llovido, habríamos ido a la playa.", a: ["S'il n'avait pas plu, nous serions allés à la plage.", "S'il n'avait pas plu, nous serions allées à la plage.", "S'il n'avait pas plu, on serait allés à la plage.", "S'il n'avait pas plu, on serait allé à la plage.", "S'il n'avait pas plu, on serait allées à la plage.", "Nous serions allés à la plage s'il n'avait pas plu.", "Nous serions allées à la plage s'il n'avait pas plu.", "On serait allés à la plage s'il n'avait pas plu."], r: ["gs:cp2.r2", "gs:cp1.r2"], vf: [["pleuvoir", "pq", "il"]] },
           { q: "Ella se habría quedado más tiempo.", a: ["Elle serait restée plus longtemps.", "Elle serait restée plus de temps."], also: ["Elle, elle serait restée plus longtemps."], r: ["gs:cp1.r2"], vf: [["rester", "cp", "elle"]] },
         ] },
+        { id: "fx.cp.4", t: "translate", end: true, title: "Dilo en francés: si hubiera…", how: "Traduce. **Si** + *avais, étais* + participio; la otra parte, *aurais, serais* + participio.", items: [
+          { q: "Si hubiera sabido, me habría quedado. (yo)", a: ["Si j'avais su, je serais resté.", "Si j'avais su, je serais restée."], r: ["gs:cp2.r1", "gs:cp1.r2"], vf: [["rester", "cp", "je"]] },
+          { q: "Debí haber llamado.", a: ["J'aurais dû appeler.", "J'aurais dû téléphoner."], r: ["gs:cp1.r3"], vf: [["devoir", "cp", "je"]] },
+          { q: "Si hubieras estudiado, habrías aprobado.", a: ["Si tu avais étudié, tu aurais réussi.", "Si tu avais travaillé, tu aurais réussi."], also: ["Si tu avais révisé, tu aurais réussi.", "Si vous aviez étudié, vous auriez réussi."], r: ["gs:cp2.r1"], vf: [["réussir", "cp", "tu"]] },
+          { q: "Nos habría gustado ir.", a: ["Nous aurions aimé y aller.", "On aurait aimé y aller."], also: ["Nous aurions voulu y aller.", "On aurait voulu y aller.", "On aurait bien aimé y aller.", "Nous aurions bien aimé y aller.", "Nous aurions aimé venir.", "On aurait aimé venir."], r: ["gs:cp1.r1"] },
+          { q: "Ella no habría aceptado.", a: ["Elle n'aurait pas accepté."], r: ["gs:cp1.r1"] },
+          { q: "Podrías haber esperado. (tú)", a: ["Tu aurais pu attendre."], also: ["Vous auriez pu attendre."], r: ["gs:cp1.r3"], vf: [["pouvoir", "cp", "tu"]] },
+          { q: "Si hubieras venido, habríamos comido juntos.", a: ["Si tu étais venu, on aurait mangé ensemble.", "Si tu étais venu, nous aurions mangé ensemble."], also: ["Si vous étiez venus, on aurait mangé ensemble."], r: ["gs:cp2.r2", "gs:cp1.r1"] },
+          { q: "Sin ti, me habría perdido.", a: ["Sans toi, je me serais perdu.", "Sans toi, je me serais perdue."], also: ["Je me serais perdu sans toi.", "Je me serais perdue sans toi.", "Sans vous, je me serais perdu."], r: ["gs:cp1.r2"] },
+        ] },
         // ── 16.11: production — write your own ──
         { id: "f16.11", ex: "16.11", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
           { q: "Algo de lo que te arrepientes: ¿qué debiste haber hecho?", model: ["J'aurais dû apprendre le français plus jeune, quand j'avais plus de temps."], check: ["j'aurais dû + infinitivo"], r: ["gs:cp1.r3"] },

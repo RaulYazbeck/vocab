@@ -58,7 +58,7 @@ function simBuild(maxSes, grow) {
   });
 }`;
 // arrive: the day (from the start) each build session's lessons arrive.
-const SES_DAY = FR ? { 4: 4, 5: 18, 6: 32, 7: 46, 8: 60, 9: 74, 10: 88, 11: 102 } : { 2: 4, 3: 18, 4: 32, 5: 46, 6: 60, 7: 74, 8: 88, 9: 102 };
+const SES_DAY = FR ? { 4: 4, 5: 18, 6: 32, 7: 46, 8: 60, 9: 74, 10: 88, 11: 102 } : { 2: 4, 3: 18, 4: 32, 5: 46, 6: 60, 7: 74, 8: 88, 9: 102, 10: 116 };
 const LAST_SES = FR ? 11 : 9;
 
 function run(o) {

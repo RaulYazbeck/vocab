@@ -222,12 +222,12 @@ cxPack({
         // ── Production ──
         { id: "dp.comp", t: "translate", end: true, title: "Say it in German", how: "Translate: -er + als, so … wie, am …sten, and the irregular besser, mehr, lieber.", items: [
           { q: "Bern is smaller than Zürich.", a: ["Bern ist kleiner als Zürich."], r: ["comp.er"] },
-          { q: "My sister is as tall as me.", a: ["Meine Schwester ist so groß wie ich.", "Meine Schwester ist genauso groß wie ich."], r: ["comp.wie"] },
+          { q: "My sister is as tall as me.", a: ["Meine Schwester ist so groß wie ich.", "Meine Schwester ist genauso groß wie ich."], also: ["Meine Schwester ist genau so groß wie ich.", "Meine Schwester ist gleich groß wie ich."], r: ["comp.wie"] },
           { q: "The train is faster than the car.", a: ["Der Zug ist schneller als das Auto."], r: ["comp.er"] },
           { q: "I'd rather drink tea.", a: ["Ich trinke lieber Tee."], r: ["comp.gern"] },
           { q: "Who runs the fastest?", a: ["Wer läuft am schnellsten?", "Wer rennt am schnellsten?"], r: ["comp.am"] },
           { q: "Your German is getting better and better. (du)", a: ["Dein Deutsch wird immer besser."], r: ["comp.irr"] },
-          { q: "In Ticino it's warmer than in Bern.", a: ["Im Tessin ist es wärmer als in Bern."], r: ["comp.uml"] },
+          { q: "In Ticino it's warmer than in Bern.", a: ["Im Tessin ist es wärmer als in Bern."], also: ["Es ist im Tessin wärmer als in Bern."], r: ["comp.uml"] },
           { q: "The flat isn't as expensive as the house.", a: ["Die Wohnung ist nicht so teuer wie das Haus."], r: ["comp.wie"] },
           { q: "What do you like doing most? (du)", a: ["Was machst du am liebsten?"], r: ["comp.gern"] },
           { q: "We need more time.", a: ["Wir brauchen mehr Zeit."], r: ["comp.irr"] },

@@ -171,7 +171,7 @@ cxPack({
           { q: "The soup? It's too hot.", a: ["Die Suppe? Sie ist zu heiß."], r: ["pron.3"] },
           { q: "The children? They're at school.", a: ["Die Kinder? Sie sind in der Schule."], r: ["pron.pl"] },
           { q: "It's raining.", a: ["Es regnet."], r: ["pron.es"] },
-          { q: "It's cold today.", a: ["Es ist heute kalt.", "Heute ist es kalt."], r: ["pron.es"] },
+          { q: "It's cold today.", a: ["Es ist heute kalt.", "Heute ist es kalt."], also: ["Es ist kalt heute."], r: ["pron.es"] },
           { q: "Mr Weber, are you coming too?", a: ["Herr Weber, kommen Sie auch?", "Herr Weber, kommen Sie mit?", "Herr Weber, kommen Sie auch mit?"], r: ["pron.sie", "pron.title"] },
           { q: "Anna, are you coming too?", a: ["Anna, kommst du auch?", "Anna, kommst du mit?", "Anna, kommst du auch mit?"], r: ["pron.du"] },
           { q: "Kids, are you hungry?", a: ["Kinder, habt ihr Hunger?", "Kinder, seid ihr hungrig?"], r: ["pron.du"] },

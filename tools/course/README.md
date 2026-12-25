@@ -346,6 +346,8 @@ Every course tool takes `--lang fr` (or `--app fr`); without it, nothing changes
     node en.mjs --lang fr [--merge in.tsv]  # the Spanish glosses (js/course/fr/es.js)
     node sim.mjs --app fr --on        # the whole French skeleton to the French finish date
                                       # (--matrix: 42/54 at Session 12, 24 Dec 2026 — PLAN-FR.md §7, §10)
+    node sim-app.mjs --save state.json --len long --days 40 --mix 0.4   # a real save (a backup's "gv5_de" value; TZID=its time zone)
+                                      # played forward: private, never in git
     node sim-app.mjs --lang fr --days 45
     node sim-app.mjs --lang fr --days 105 --must s1.order,s1.pc   # these lessons met, done and in review by the
                                       # end (check-all: fr.sim-app-long, 245 days, every lesson)
@@ -366,6 +368,15 @@ right (`de.keys`, `fr.keys-1`, `fr.keys-2` in check-all). `--part 1/2`: half of 
 
 Every screen, sheet and lesson, and drills of each kind, at 360 px: no overflow,
 no text cut (`de.t-width`, `fr.t-width`).
+
+## The texts and the sound pairs — `tools/course/texts.mjs`, `t-read.mjs`
+
+    node tools/course/texts.mjs [--lang fr]                 # the data (also part of the validator)
+    node tools/course/t-read.mjs [--lang fr] [--shots DIR]  # 📖 Read and listen in the real app
+
+A text (`cxTexts`, format at the top of `js/course-read.js`): the right option first; whatever a *why*
+quotes in «…» must stand in the text word for word; `mock: true` (id `rd.m.…` / `ls.m.…`) keeps it for the mocks.
+`t-read` also checks that nothing outside `S.course.rd` moves.
 
 ## Everything at once — `tools/check-all.mjs`
 

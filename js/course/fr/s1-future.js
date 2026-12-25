@@ -108,6 +108,16 @@ cxPack({
           { q: "Habrá que esperar.", a: ["Il faudra attendre.", "Il faudra patienter.", "On devra attendre."], also: ["Nous devrons attendre.", "Il faudra qu'on attende."], r: ["gs:fu2.r4"] },
           { q: "¿Qué harás en las vacaciones?", a: ["Qu'est-ce que tu feras pendant les vacances ?", "Qu'est-ce que tu feras pendant tes vacances ?", "Qu'est-ce que tu feras en vacances ?", "Que feras-tu pendant les vacances ?", "Que feras-tu pendant tes vacances ?", "Que feras-tu en vacances ?", "Tu feras quoi pendant les vacances ?", "Tu feras quoi pendant tes vacances ?", "Tu feras quoi en vacances ?"], also: ["Pendant les vacances, qu'est-ce que tu feras ?", "Pendant les vacances, tu feras quoi ?"], r: ["gs:fu2.r1"], vf: [["faire", "fu", "tu"]] },
         ] },
+        { id: "fx.fu.5", t: "compose", end: true, title: "Constrúyela tú: el año que viene", how: "Arma la oración con los verbos en **futur simple**.", items: [
+          { w: ["un jour", ",", "nous", "acheter", "une maison"], a: ["Un jour, nous achèterons une maison."], r: ["gs:fu3.r1"], vf: [["acheter", "fu", "nous"]] },
+          { w: ["demain", ",", "il", "faire", "beau"], a: ["Demain, il fera beau."], r: ["gs:fu2.r1"], vf: [["faire", "fu", "il"]] },
+          { w: ["je", "te", "appeler", "ce soir"], a: ["Je t'appellerai ce soir."], r: ["gs:fu3.r1"], vf: [["appeler", "fu", "je"]] },
+          { w: ["mes parents", "venir", "en avril"], a: ["Mes parents viendront en avril."], r: ["gs:fu2.r3"], vf: [["venir", "fu", "ils"]] },
+          { w: ["tu", "avoir", "un nouveau travail"], a: ["Tu auras un nouveau travail."], r: ["gs:fu2.r1"], vf: [["avoir", "fu", "tu"]] },
+          { w: ["vous", "prendre", "la première rue", "à droite"], a: ["Vous prendrez la première rue à droite."], r: ["gs:fu1.r2"], vf: [["prendre", "fu", "vous"]] },
+          { w: ["on", "ne pas", "pouvoir", "sortir", "samedi"], a: ["On ne pourra pas sortir samedi."], r: ["gs:fu2.r2"], vf: [["pouvoir", "fu", "il"]] },
+          { w: ["elle", "être", "médecin", "dans deux ans"], a: ["Elle sera médecin dans deux ans."], r: ["gs:fu2.r1"], vf: [["être", "fu", "elle"]] },
+        ] },
         // ── 9.39: production — write your own ──
         { id: "f9.39", ex: "9.39", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras, en futur simple. Se guarda para que Claude lo corrija.", items: [
           { q: "¿Dónde estarás dentro de diez años?", model: ["Dans dix ans, j'habiterai au bord de la mer et j'aurai deux chiens."], check: ["dans dix ans: futur", "j'aurai, je serai: raíz irregular"], r: ["gs:fu2.r1", "gs:fu1.r1"] },
@@ -225,6 +235,16 @@ cxPack({
           { q: "¡Sería genial!", a: ["Ce serait génial !", "Ce serait super !", "Ce serait formidable !", "Ce serait top !", "Ça serait génial !", "Ça serait super !", "Ça serait formidable !", "Ça serait top !"], also: ["Ce serait trop bien !", "Ce serait cool !", "Ce serait chouette !"], r: ["gs:co1.r2"], vf: [["être", "co", "il"]] },
           { q: "¿Qué harías tú?", a: ["Qu'est-ce que tu ferais ?", "Qu'est-ce que tu ferais, toi ?", "Que ferais-tu ?", "Que ferais-tu, toi ?", "Tu ferais quoi ?", "Tu ferais quoi, toi ?", "Et toi, qu'est-ce que tu ferais ?", "Et toi, tu ferais quoi ?", "Et toi, que ferais-tu ?", "Toi, qu'est-ce que tu ferais ?", "Toi, tu ferais quoi ?", "Toi, que ferais-tu ?"], r: ["gs:co1.r2"], vf: [["faire", "co", "tu"]] },
           { q: "Si viviera en París, hablaría mejor francés.", a: ["Si j'habitais à Paris, je parlerais mieux français.", "Si j'habitais à Paris, je parlerais mieux le français.", "Si je vivais à Paris, je parlerais mieux français.", "Si je vivais à Paris, je parlerais mieux le français.", "Je parlerais mieux français si j'habitais à Paris.", "Je parlerais mieux français si je vivais à Paris.", "Je parlerais mieux le français si j'habitais à Paris.", "Je parlerais mieux le français si je vivais à Paris."], also: ["Si j'habitais Paris, je parlerais mieux français."], r: ["gs:co3.r1", "gs:co3.r3"], vf: [["parler", "co", "je"]] },
+        ] },
+        { id: "fx.co.6", t: "compose", end: true, title: "Constrúyela tú: pedir, aconsejar, soñar", how: "Arma la oración con el verbo en **conditionnel**.", items: [
+          { w: ["je", "vouloir", "un thé", ",", "s'il vous plaît"], a: ["Je voudrais un thé, s'il vous plaît."], r: ["gs:co2.r1"], vf: [["vouloir", "co", "je"]] },
+          { w: ["tu", "devoir", "voir", "un médecin"], a: ["Tu devrais voir un médecin."], r: ["gs:co2.r2"], vf: [["devoir", "co", "tu"]] },
+          { w: ["nous", "pouvoir", "manger", "dehors"], a: ["Nous pourrions manger dehors."], r: ["gs:co2.r3"], vf: [["pouvoir", "co", "nous"]] },
+          { w: ["à ta place", ",", "je", "prendre", "le train"], a: ["À ta place, je prendrais le train."], also: ["Je prendrais le train à ta place."], r: ["gs:co1.r1"], vf: [["prendre", "co", "je"]] },
+          { w: ["elle", "aimer", "apprendre", "à nager"], a: ["Elle aimerait apprendre à nager."], r: ["gs:co1.r1"], vf: [["aimer", "co", "elle"]] },
+          { w: ["vous", "avoir", "une minute", "?"], a: ["Vous auriez une minute ?"], r: ["gs:co2.r1", "gs:co1.r2"], vf: [["avoir", "co", "vous"]] },
+          { w: ["les enfants", "être", "contents", "ici"], a: ["Les enfants seraient contents ici."], r: ["gs:co1.r2"], vf: [["être", "co", "ils"]] },
+          { w: ["tu", "ne pas", "devoir", "fumer"], a: ["Tu ne devrais pas fumer."], r: ["gs:co2.r2"], vf: [["devoir", "co", "tu"]] },
         ] },
         // ── 9.43: production — write your own ──
         { id: "f9.43", ex: "9.43", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

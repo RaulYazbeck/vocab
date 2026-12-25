@@ -187,6 +187,7 @@ review only; miss → the sheet is scheduled.
 | N | Fronting; time – manner – place | 14, 28 |
 | N | niemand, nichts, nie, gar nicht | 5, 28 |
 | N | Set responses and greetings (early: they feed the speaking sessions) | 29, 30 |
+| N | weil, dass, wenn — the verb goes last *(right before the Perfekt drills since 24 Dec 2026: from there on the drills use it; before the modals since Session 4)* | 14, 29 |
 | ◐ | pf2–pf6 — Perfekt complete | 10 |
 | ◐ | pr6 — separable vs inseparable | 12 |
 | N | Dative: articles and the indirect object | 15 |
@@ -199,7 +200,6 @@ review only; miss → the sheet is scheduled.
 | N | Two-way prepositions | 19 |
 | N | Contrast: wo? vs wohin? | 19 |
 | N | und, aber, oder, denn, sondern | 14, 29 |
-| N | weil, dass, wenn — the verb goes last *(before the modals since Session 4: the modal lesson puts the modal at the end of a weil clause)* | 14, 29 |
 | N | Modals: position, and in subordinate clauses (pr5, pt12 ✓) | 17 |
 | ◐ | pt21 — regular Präteritum | 14 |
 | N | wissen vs kennen | 18 |
@@ -382,7 +382,7 @@ The course runs **lesson, consolidate, lesson, consolidate**. The verb
 lessons are lessons of the course like any other (they follow the same clock;
 their sheets still live in the verb track).
 
-- **Lesson:** one of the 73 in `js/course/plan.js` (course lessons, verb
+- **Lesson:** one of the 81 in `js/course/plan.js` (course lessons, verb
   lessons, checkpoints, the post-B1 bonus). *nᵢ* = its sheets (a checkpoint
   counts 1).
 - **Study day:** a day I open the app.
@@ -454,7 +454,7 @@ order moves on. If nothing built is ready, the break simply continues
   spots · 🔀 mixed. One lesson: its page; one Übung or a chapter's Übungen
   mixed: 📚 By chapter.
 - **🗺️ Journey (German):** few words — the goal date, the tiers as icons and
-  numbers, "📖 Grammar · 0/73 · 🟢" and the next 7 days with the lesson days
+  numbers, "📖 Grammar · 0/81 · 🟢" and the next 7 days with the lesson days
   lit, then "Coming up" (the graph, a short legend).
 - **✍️ Writing:** a level (A1 · A2 · B1), a theme (13, one line per level,
   or 🎲) and one Write button; my texts below, kept forever, copied for Claude.
@@ -1235,6 +1235,64 @@ no longer asks the post-B1 bonus, and the conversation units — the oral test's
 they're done (by their share of the rules they had 2). A late mock says until when it's still open. Voice: 85 changed
 sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
 
+### Session 10 — 24–25 Dec 2026 · what the comparison with French found missing (asked for by the learner)
+
+The learner's first condition: **no progress disturbed**. So every new thing is a lesson of its own, placed after the
+learner's current one, or optional; no lesson, sheet, rule, word or drill that exists changed its id, and none is asked again.
+
+- **Eight lessons (73 → 81):** `s1.times` (seit · vor · für · in, side by side), `s2.conj4` (entweder … oder, weder … noch,
+  sowohl … als auch, nicht nur … sondern auch, je … desto, sodass, indem), and six 💬 units: `s3.food`, `s3.health`, `s3.home`,
+  `s3.work`, `s3.office`, `s3.opinion`. Each comes right after the grammar it needs, like the units of Session 8.
+- **📖 Read and listen** (`js/course-read.js`; data `js/course/reading.js`, `listening.js`, `soundpairs.js`), a row in 🧩 Practise:
+  10 texts to read, 9 to listen to (the text hidden until answered), 18 groups of words that sound alike. A text opens after the
+  lesson it needs. Optional: it never touches lessons, reviews, quests or the pace.
+- **A text after each new mock:** 7 kept for them, 4–5 questions, with its own score. The mock's result carries a mark
+  (`t: 1`) from now on; a mock done before has none and never asks one.
+- **What's saved:** one new key, `S.course.rd` (synced: the best of both devices). It doesn't exist until something is finished.
+- **Checked on the learner's own backup**, old app against new: 0 differences in 2,352 words, every rule, verb sheet and the
+  18 lessons done. The course's last lesson moves from 25 March to **9 April 2027** (target 6 July).
+- **Checks:** `tools/course/texts.mjs` (every answer quoted in a *why* stands in its text word for word; the right option isn't
+  given away by its length), `t-read.mjs` (both apps), the typical mistakes of the new lessons in the validator.
+- **Voice:** see *Voice: what's left*.
+
+### Session 10 audit — 25 Dec 2026 · everything of #150–#153 on the learner's backup of that morning
+
+- **Safe.** Old app against new on the whole backup: 0 differences in the saved progress. Two devices, one on the old app, one on
+  the new, 285 changed cards, merged both ways: nothing lost, no count lower. The new app's save opens in the old one.
+- **Right answers were refused.** Re-grading the learner's own misses showed it: *die Bushaltestelle* for "the bus stop", *daheim*
+  for *zu Hause*. Now: `also: […]` on a deck card (see *Every other right answer*, below) — right everywhere a card is
+  typed, and the feedback names the word the card teaches; `also` on course items works in German too; `CX_SWAPS`
+  (`js/course-de.js`) swaps everyday pairs (*warum / wieso*, *offen / geöffnet*, *Lift / Aufzug*…) in a lesson's translations, except where the
+  prompt names one of them. `tools/course/natural.txt` keeps 177 answers tried by hand, right and wrong: **add to it every answer
+  the learner says was refused**, then fix the item.
+- **Logs.** The learning log's "words met" left out the cards the verb track took over (now 2,053, as in the Journey) and wrote "die die
+  Tische"; both fixed. It lists the texts and sounds done, as the usage report did. The new screens are counted in the usage report.
+- **Buttons.** Every kind of button pressed on the real save, both apps, phone and desktop width: no error, nothing dead.
+- **The days ahead** (`sim-app.mjs --save … --len long`, the learner's save played forward): 240 days to 21 Aug 2027, one
+  answer in eight wrong: the plan met every day, nothing owed any evening, 35,947 answers, every card known, the reports agree. The last
+  core lessons land in the first days of July, right at the target (amber, then red for a few days): five weeks before the exam.
+- **Size.** The saved state is 1.9 MB of text, but the phone keeps it packed (0.3 million characters of the 5 it may use).
+- **For next sessions:** `sim-app.mjs --save state.json` is the test for "does this disturb my progress": run it on a fresh backup
+  before anything that touches Today, and never commit the file. The two voice tests left red are looked at too: `logs` read
+  the history by year (a stale check; it now runs in `check-all`), `update` — an update of
+  a few words is small again since the re-split, so it arrives without a tap; the test now fills the waiting recordings first.
+
+### Every other right answer — 25 Dec 2026 · both vocabularies read card by card
+
+- All 5,122 German and 3,772 French cards read: 3,296 alternatives on 1,859 German cards, 1,691 on 1,159 French ones (`also: […]`). Nothing else on any card
+  changed. Of the learner's own 767 logged misses
+  (gender, plural and case slips aside), 61 are right now.
+- **What goes in:** a word that fits the *whole* prompt. Swiss everyday words count (*das Velo, das Natel, parkieren*); the feminine counts where the
+  prompt names no gender. "a / b" with two different meanings: it must fit both. A remark in brackets that tells two cards apart
+  (*over a loudspeaker*, *with numbers*) is respected: the other card's word stays wrong there.
+- **Another card's own word may be an alternative** when nothing on the card tells the two apart (*oft / häufig*). The feedback still names the word the
+  card teaches, and no mix-up is noted. The games never offer such a word as a wrong choice or on the same Match board
+  (`answersOverlap`, `js/games-core.js`).
+- **Punctuation is never asked for** (`unpunctuated`, `js/config.js`): *wie bitte* without "?", *Es schmeckt gut* without the card's „ “, *zwar aber*, *zB*. They were
+  refused before.
+- Left out: the conjugation and participle decks (one right form each), a reflexive verb without *sich*, a noun without its article.
+- `t-also.mjs` checks each alternative is right and needed, the punctuation, and the wrong choices.
+
 ### Definition of done (every session)
 
 - Every built section has its sheet(s), rules, mirrored drills and at least
@@ -1405,6 +1463,10 @@ sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
   and a unicorn). What you own stays owned. All of it lives in `js/cosmetics.js` and `cosmetics.css`; `t-cosmetics.mjs`
   measures that no two look alike and that every colour reads.
 
+- 24 Dec 2026 — **A learner's progress comes first:** a new point goes in a new lesson after the current one, never in a lesson
+  already done; anything else new is optional practice. Every step is run on a real backup, old app against new, before it goes out.
+- 25 Dec 2026 — The mock's reading text has its own score and never enters the mock's: the results before and after stay comparable.
+
 ## 15. Parked — for later
 
 ### Post-B1: what the course leaves for after the exam (Session 9)
@@ -1447,6 +1509,17 @@ What's left of it:
 ---
 
 ## Voice: what's left
+
+**For January 2027:** 1,290 texts (50,284 characters) of Session 10: `s2.conj4` and the six 💬 units, none of which the learner reaches
+before February; until then the phone's own voice says them.
+
+**25 Dec 2026 — what the learner reaches first, recorded** (asked for by the learner: up to 950,000, not past it). Every text of 📖 Read and
+listen, the sound pairs, `s1.times` whole, and the four card texts that had none (*beteilige dich, einige dich, erkundige dich, So weit*):
+334 clips; and 86 for the French `s0.pron` and `s0.etre`. 0 refused, none cut off, none silent. German **70,980 / 72,270**, French 59,293 / 60,537.
+**Characters this month (December 2026): 948,431. Nothing more in December.** The lessons that wait are named in `tools/audio/state/waiting.json`
+(so the voice tests still fail for any other gap): empty it in January.
+**The re-split is done:** 53 German and 48 French sentence files of about 2 MB (they had grown to 7–9). Every earlier recording is byte for byte the
+same. This one update is 153 MB for a phone that has the German pack (111 without the re-split; the banner asks, Wi-Fi); later ones are a fraction.
 
 *(kept up to date by the voice sessions; the pipeline is in `tools/audio/README.md`)*
 

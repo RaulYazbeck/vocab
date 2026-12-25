@@ -101,6 +101,16 @@ cxPack({
           { q: "Todavía no habíamos terminado.", a: ["Nous n'avions pas encore fini.", "Nous n'avions pas encore terminé.", "On n'avait pas encore fini.", "On n'avait pas encore terminé."], also: ["On n'avait toujours pas fini.", "Nous n'avions toujours pas terminé.", "Nous n'avions toujours pas fini.", "On n'avait toujours pas terminé."], r: ["gs:pq2.r2", "gs:pq1.r1"] },
           { q: "Ella se había equivocado de tren.", a: ["Elle s'était trompée de train.", "Elle avait pris le mauvais train."], also: ["Elle, elle s'était trompée de train."], r: ["gs:pq1.r3"] },
         ] },
+        { id: "fx.pq.5", t: "translate", end: true, title: "Dilo en francés: ya había…", how: "Traduce. Lo que pasó **antes** va en plus-que-parfait.", items: [
+          { q: "Había olvidado mi pasaporte.", a: ["J'avais oublié mon passeport."], r: ["gs:pq1.r1"], vf: [["oublier", "pq", "je"]] },
+          { q: "Ella ya se había ido cuando llamé.", a: ["Elle était déjà partie quand j'ai appelé.", "Elle était déjà partie quand j'ai téléphoné."], also: ["Quand j'ai appelé, elle était déjà partie.", "Elle était déjà partie lorsque j'ai appelé."], r: ["gs:pq1.r2", "gs:pq2.r1"], vf: [["partir", "pq", "elle"]] },
+          { q: "Tenía hambre porque no había desayunado. (yo)", a: ["J'avais faim parce que je n'avais pas pris de petit-déjeuner.", "J'avais faim parce que je n'avais pas pris mon petit-déjeuner."], also: ["J'avais faim parce que je n'avais pas petit-déjeuné.", "J'avais faim car je n'avais pas pris de petit-déjeuner.", "J'avais faim parce que je n'avais pas pris le petit-déjeuner."], r: ["gs:pq2.r3"], vf: [["prendre", "pq", "je"]] },
+          { q: "Nunca habíamos comido eso.", a: ["Nous n'avions jamais mangé ça.", "On n'avait jamais mangé ça."], also: ["Nous n'avions jamais mangé cela.", "On n'avait encore jamais mangé ça."], r: ["gs:pq2.r2"] },
+          { q: "El banco ya había cerrado.", a: ["La banque avait déjà fermé.", "La banque était déjà fermée."], r: ["gs:pq2.r2", "gs:pq1.r1"] },
+          { q: "¿Habías leído el libro antes de ver la película?", a: ["Tu avais lu le livre avant de voir le film ?"], also: ["Tu avais lu le livre avant de regarder le film ?", "Vous aviez lu le livre avant de voir le film ?"], r: ["gs:pq2.r1"], vf: [["lire", "pq", "tu"]] },
+          { q: "Mis amigos se habían perdido.", a: ["Mes amis s'étaient perdus.", "Mes copains s'étaient perdus."], r: ["gs:pq1.r3"] },
+          { q: "La calle estaba mojada: había llovido.", a: ["La rue était mouillée : il avait plu."], also: ["La route était mouillée : il avait plu."], r: ["gs:pq2.r3"] },
+        ] },
         // ── 9.47: production — write your own ──
         { id: "f9.47", ex: "9.47", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
           { q: "Un día que llegaste tarde: ¿qué había pasado antes?", model: ["Je suis arrivée en retard au bureau. Mon réveil n'avait pas sonné et j'avais raté le bus."], check: ["avais + participio", "étais + participio, si va con être"], r: ["gs:pq2.r1"] },

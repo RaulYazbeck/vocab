@@ -19,7 +19,7 @@ const measure = name => page.evaluate(name => {
 }, name);
 const shot = async n => { if (dir) await page.screenshot({ path: `${dir}/${app}-${n}.png`, fullPage: true }); };
 let n = 0;
-for (const s of ["stats", "journey", "collection", "badges", "edits", "forecast", "games", "bosses", "grammar", "course", "drills", "writing", "exam"]) {
+for (const s of ["stats", "journey", "collection", "badges", "edits", "forecast", "games", "bosses", "grammar", "course", "drills", "reading", "writing", "exam"]) {
   await page.evaluate(s => showScreen(s), s); await page.waitForTimeout(120); n++;
   bad.push(...await measure(s)); await shot(s);
 }

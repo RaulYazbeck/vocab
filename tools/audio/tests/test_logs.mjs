@@ -64,7 +64,7 @@ c.ok(/2026-09-27 · 41 ·/.test(r.rep) && /2026-10-01 · 104 ·/.test(r.rep), "o
 r = await page.evaluate(async () => {
   const out = {};
   const old = addDays(todayISO(), -200), localOnly = addDays(todayISO(), -2);
-  S.usageArchive = { [old.slice(0, 4)]: { [old]: { min: 5, ans: {}, lat: [0, 0], hr: [], q: [0, 0, 0, 0], ev: {}, gp: {}, ses: {}, drag: [0, 0], bonus: [0, 0], twist: [0, 0] } } };
+  S.usageArchive = { [old.slice(0, 7)]: { [old]: { min: 5, ans: {}, lat: [0, 0], hr: [], q: [0, 0, 0, 0], ev: {}, gp: {}, ses: {}, drag: [0, 0], bonus: [0, 0], twist: [0, 0] } } };
   S.usage.days[localOnly] = { min: 7, ans: {}, lat: [0, 0], hr: [], q: [0, 0, 0, 0], ev: {}, gp: {}, ses: {}, drag: [0, 0], bonus: [0, 0], twist: [0, 0] };
   migrateLearn(); S.learn.verbs.gehen = { t: { pr: [1, 1] }, pe: {}, mx: {}, mh: [] };
   const docs = buildSyncDocs();
@@ -84,7 +84,7 @@ r = await page.evaluate(async () => {
   try { currentUser = window.currentUser; } catch (e) {}
   window.confirm = () => true;
   await loadFromCloud();
-  out.keptArchive = !!(S.usageArchive[old.slice(0, 4)] || {})[old];
+  out.keptArchive = !!((S.usageArchive || {})[old.slice(0, 7)] || {})[old];
   out.keptLocalDay = !!S.usage.days[localOnly];
   out.keptLearn = !!(S.learn && S.learn.verbs && S.learn.verbs.gehen);
   return out;

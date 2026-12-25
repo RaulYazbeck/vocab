@@ -503,7 +503,8 @@ function shuffle(arr) {
 // hyphens and apostrophes = a space (e mail, l eau) — the curly ’ and
 // its look-alikes (the iPhone's default) like the straight one — and
 // extra spaces. Umlauts may also be spelt ae / oe / ue (Maedchen):
-// see umlautSpellings().
+// see umlautSpellings(). Punctuation is never asked for: wie bitte for
+// "wie bitte?", zwar aber for "zwar … aber", zB for "z.B.".
 function stripAccents(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g,""); }
 function normalizeChars(s) { return s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/['’‘`´ʼ\-]/g, " ").replace(/\s+/g, " ").trim(); }
 function normalize(s) { return normalizeChars(stripAccents(s.trim().toLowerCase())); }
@@ -522,13 +523,21 @@ function umlautSpellings(s) {
   }
   return out;
 }
+// Without punctuation. A full stop inside an abbreviation may be typed,
+// left out or followed by a space (z.B., zB, z. B.): hence both readings.
+function unpunctuated(s) {
+  const bare = x => x.replace(/[.,;:!?¿¡…„“”‚"«»]/g, " ").replace(/\s+/g, " ").trim();
+  const a = bare(s), b = bare(s.replace(/\.(?=[a-z])/g, ""));
+  return a === b ? [a] : [a, b];
+}
 function isCorrect(input, answer) {
-  if (!input.trim()) return false;
-  const ni = normalize(input);
-  return answer.split("/").flatMap(p => umlautSpellings(p.trim())).map(p => normalize(p)).some(p => {
+  const typed = unpunctuated(normalize(input));
+  if (!typed[0]) return false;
+  return answer.split("/").flatMap(p => umlautSpellings(p.trim())).flatMap(p => unpunctuated(normalize(p))).some(p => {
     if (!p.length) return false;
     const escaped = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp("(?<![a-zäöüß])" + escaped + "(?![a-zäöüß])", "i").test(ni);
+    const re = new RegExp("(?<![a-zäöüß])" + escaped + "(?![a-zäöüß])", "i");
+    return typed.some(t => re.test(t));
   });
 }
 

@@ -323,7 +323,7 @@ cxPack({
           { w: ["du", "schon", "den Brief", "schreiben", "?"], a: ["Hast du den Brief schon geschrieben?", "Hast du schon den Brief geschrieben?"], r: ["gs:pf3.r2"], vf: [["schreiben", "pf", "du"]] },
           { w: ["die Kinder", "um sieben", "aufstehen"], a: ["Die Kinder sind um sieben aufgestanden.", "Um sieben sind die Kinder aufgestanden."], r: ["gs:pf4.r1"], vf: [["aufstehen", "pf", "sie"]] },
           { k: "translate", q: "I forgot my umbrella.", a: ["Ich habe meinen Schirm vergessen.", "Ich habe meinen Regenschirm vergessen."], r: ["gs:pf4.r2"], vf: [["vergessen", "pf", "ich"]] },
-          { k: "translate", q: "We moved house last year.", a: ["Wir sind letztes Jahr umgezogen.", "Letztes Jahr sind wir umgezogen."], r: ["gs:pf4.r1"], vf: [["umziehen", "pf", "wir"]] },
+          { k: "translate", q: "We moved house last year.", a: ["Wir sind letztes Jahr umgezogen.", "Letztes Jahr sind wir umgezogen."], also: ["Wir sind im letzten Jahr umgezogen.", "Letztes Jahr sind wir gezügelt."], r: ["gs:pf4.r1"], vf: [["umziehen", "pf", "wir"]] },
           { k: "translate", q: "Did you understand that? (du)", a: ["Hast du das verstanden?"], r: ["gs:pf4.r2"], vf: [["verstehen", "pf", "du"]] },
           { k: "translate", q: "She studied in Basel.", a: ["Sie hat in Basel studiert."], r: ["gs:pf4.r3"], vf: [["studieren", "pf", "er"]] },
           { k: "translate", q: "I didn't come because I was ill. (weil)", a: ["Ich bin nicht gekommen, weil ich krank war.", "Ich bin nicht gekommen, weil ich krank gewesen bin."], r: ["gs:pf6.r2"], vf: [["kommen", "pf", "ich"]] },

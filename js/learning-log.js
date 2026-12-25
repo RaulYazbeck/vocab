@@ -271,18 +271,13 @@ function buildLearningReport() {
   // Profile
   L(``, `## PROFILE`);
   const met = words.filter(x => x.ws.st > 0);
-  const tiers = {};
-  met.forEach(x => { const t = tierOf(x.ws.st).name; tiers[t] = (tiers[t] || 0) + 1; });
-  const total = ALL_GROUPS.filter(g => g.type !== "anki").reduce((a, g) => a + g.decks.reduce((b, d) => b + d.words.length, 0), 0);
+  // Counted by card, as in the Journey and the usage report: a card the verb
+  // track took over (rt) keeps its stage there, so it counts as met here too.
+  const scan = pathScan(true);
   const firstMet = met.map(x => x.ws.metOn).filter(Boolean).sort()[0];
-  L(`Words met: ${met.length} of ${total}${firstMet ? ` (since ${firstMet})` : ""} · ` + TIERS.filter(t => t.id !== "new").map(t => `${t.icon} ${t.name} ${tiers[t.name] || 0}`).join(" · "));
+  L(`Words met: ${scan.met} of ${scan.total}${firstMet ? ` (since ${firstMet})` : ""} · known or better ${scan.known} · ` + TIERS.filter(t => t.id !== "new").map(t => `${t.icon} ${t.name} ${scan.tiers[t.id] || 0}`).join(" · "));
   L(`Stages: 🌱 Learning = just met · 🌿 Familiar = recognised · 🌳 Known = recalled over a week+ · ⭐ Strong = a month · 💎 Locked in = for good.`);
-  ALL_GROUPS.filter(g => g.type !== "anki").forEach(g => {
-    const ids = new Set(g.decks.map(d => d.id));
-    const gw = met.filter(x => ids.has(x.w.deckId));
-    const n = g.decks.reduce((a, d) => a + d.words.length, 0);
-    L(`  ${g.name}: met ${gw.length}/${n} · known or better ${gw.filter(x => x.ws.st >= STAGE_KNOWN).length}`);
-  });
+  scan.groups.forEach(g => L(`  ${g.name}: met ${g.met}/${g.total} · known or better ${g.known}`));
   const usage = typeof usageAllDays === "function" ? usageAllDays() : [];
   const acc = (from, to) => {
     let n = 0, ok = 0;
@@ -290,6 +285,8 @@ function buildLearningReport() {
     return n ? `${Math.round(ok / n * 100)}% of ${n}` : "—";
   };
   L(`Typed accuracy: last 14 days ${acc(recentFrom, today)} · the 14 days before ${acc(addDays(today, -27), addDays(today, -14))}`);
+  const texts = typeof cxrLearnLine === "function" && typeof cxOn === "function" && cxOn() ? cxrLearnLine() : "";
+  if (texts) L(texts);
 
   // Mistake types
   const typeAll = {}, typeRecent = {}, softAll = {};
@@ -406,7 +403,7 @@ function buildLearningReport() {
   const caseW = words.filter(x => (x.ws.mx || {}).case);
   if (caseW.length) L(`Words I put in the wrong case: ` + caseW.map(x => `${form(x.w)} (${wrote(x.ws, ["case"]) || "—"})`).join(" · "));
   const plW = words.filter(x => (x.ws.mx || {}).plural);
-  const plOf = w => { if (!IS_FRENCH_APP) return `die ${w.pl || "?"}`; const it = typeof pluralItem === "function" ? pluralItem(w) : null; return `les ${it ? it.pl : w.pl || "?"}`; };
+  const plOf = w => { if (!IS_FRENCH_APP) return w.pl ? (/^die\s/.test(w.pl) ? w.pl : `die ${w.pl}`) : "?"; const it = typeof pluralItem === "function" ? pluralItem(w) : null; return `les ${it ? it.pl : w.pl || "?"}`; };
   if (plW.length) L(`Plurals I get wrong: ` + plW.map(x => `${form(x.w)} → ${plOf(x.w)} (${x.ws.mx.plural}×)`).join(" · "));
   const agW = words.filter(x => (x.ws.mx || {}).agreement);
   if (agW.length) L(`Adjective agreement I get wrong (word · what I wrote): ` + agW.map(x => `${form(x.w)} (${wrote(x.ws, ["agreement"]) || "—"}, ${x.ws.mx.agreement}×)`).join(" · "));

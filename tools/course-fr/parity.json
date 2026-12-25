@@ -37,6 +37,7 @@
   "s1.cod"
  ],
  "s0.verbs": [
+  "s0.etre",
   "s0.verbs"
  ],
  "s0.recap": [
@@ -253,5 +254,32 @@
  },
  "s4.k2p": [
   "s2.cp"
+ ],
+ "s1.times": [
+  "s1.time"
+ ],
+ "s3.food": [
+  "s3.food"
+ ],
+ "s3.health": [
+  "s3.health"
+ ],
+ "s3.home": [
+  "s3.home"
+ ],
+ "s3.work": [
+  "s3.work"
+ ],
+ "s3.office": [
+  "s3.office"
+ ],
+ "s2.conj4": [
+  "s2.conj",
+  "s2.neg3",
+  "s2.ge",
+  "s1.comp"
+ ],
+ "s3.opinion": [
+  "s3.opinion"
  ]
 }

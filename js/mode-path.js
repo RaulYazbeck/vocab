@@ -530,7 +530,8 @@ function pathDontKnow() {
 }
 // Accepts the stored answer or its display form ("die Katze" for
 // "die Katze, -n").
-function pathTypedOk(val, w) { return isCorrect(val, w[WORD_KEY]) || isCorrect(val, gameForm(w)); }
+function pathTypedOk(val, w) { return pathOwnOk(val, w) || !!cardAlso(val, w); }
+function pathOwnOk(val, w) { return isCorrect(val, w[WORD_KEY]) || isCorrect(val, gameForm(w)); }
 function reverseAlternatives(w) {
   return String(w.en || "").split(/\s+\/\s+|\//).map(a => normalize(a.replace(/\(.*?\)/g, " ").replace(/\b(to|the|a|an)\s+/gi, " ")).trim()).filter(Boolean);
 }
@@ -716,9 +717,11 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     wasMissed: s.missed.some(x => sameWord(x, w)) }; };
   const spoken = !!it.spoken;
   pathLogAnswer(it, ok === true, { st: from, typed: true, near: ok === "near", hint: !!it.usedHint, voice: spoken, say: !!it.said, fast: !!it.fast });
+  // (right with the card's other answer: its own word is shown as such)
+  const also = ok === true && ["typed", "spot"].includes(it.t) && !it.plural && !it.agree && !pathOwnOk(val, w) ? cardAlso(val, w) : "";
   let missType = null, mixSorted = [];
   if (typeof learnNoteMiss === "function" && !it.said && !spoken) {
-    if (ok === true) { if (!fromReverse && it.t !== "reverse" && it.t !== "cloze" && !it.plural && !it.agree) learnNoteSoft(w, val); }
+    if (ok === true) { if (!fromReverse && it.t !== "reverse" && it.t !== "cloze" && !it.plural && !it.agree && !also) learnNoteSoft(w, val); }
     else if (it.t === "reverse") learnNoteMiss(w, { src: "path:reverse", type: String(val).trim() ? "meaning" : "blank", given: val });
     else if (it.t === "cloze") missType = learnNoteMiss(w, { src: "path:cloze", given: val, expected: it.cloze.answer, alsoOk: [w[WORD_KEY], gameForm(w)], noNoun: true,
       type: ok === "near" ? "spelling" : undefined });
@@ -826,7 +829,8 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     : mixSorted.length ? `<span class="p-chip ok">🔀 Sorted — ${mixSorted.map(o => `${escapeHtml(gameForm(o))} / ${escapeHtml(gameForm(w))}`).join(", ")}: told apart on ${MIX_WATCH} days</span>` : "";
   // (French: a le / la slip on a noun — the gender clue, grammar-fr.js)
   const frGMiss = ok !== true && it.t !== "reverse" && it.t !== "cloze" && typeof frGenderMissHtml === "function" ? frGenderMissHtml(w, val) : "";
-  const head = ok === true ? `<div class="p-ok">✓ Correct! <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
+  const head = also ? `<div class="p-ok">✓ Also right! This card teaches <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
+    : ok === true ? `<div class="p-ok">✓ Correct! <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
     : ok === "near" && it.said ? `<div class="p-near">≈ Close — say it once more: <strong>${colorArticleHtml(answerText)}</strong></div><div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
     : ok === "near" ? `<div class="p-near">${nearOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">≈</span>` : "≈"} Almost — check the spelling</div><div class="p-diff">${diffHtml(val, answerText)}</div>${note ? `<div class="p-sub">${note}</div>` : ""}<div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
     : `<div class="p-bad">${typoOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">✗</span> Answer:` : val.trim() ? "✗ Answer:" : "Answer:"} <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>${val.trim() ? `<div class="p-diff">${diffHtml(val, answerText)}</div>` : ""}${note ? `<div class="p-sub">${note}</div>` : ""}${frGMiss ? `<div class="p-sub">${frGMiss}</div>` : ""}`;

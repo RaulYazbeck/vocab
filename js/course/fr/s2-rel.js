@@ -3,12 +3,14 @@
 // (qui) or somebody who acts (que). Then où, for a place and for a moment (le
 // jour où), and the two agreements a relative brings: the verb after qui, the
 // participle after que (light: the whole rule is the bonus lesson s4.ppacc).
-// The inventory's 14.1–14.7.
+// The third sheet: celui, celle, ceux, celles and le mien, la tienne — *el de*,
+// *la que*, *el mío*: Spanish keeps the article alone, French cannot.
+// The inventory's 14.1–14.7 and 3.25–3.30.
 cxPack({
   id: "fr-s2-rel",
   sections: {
     "s2.rel": {
-      testout: { n: 7, miss: 1 },
+      testout: { n: 11, miss: 2 },
       rules: {
         "rel.qui": "qui + verbo: la fille qui chante",
         "rel.que": "que + alguien que actúa: le film que je regarde",
@@ -17,6 +19,10 @@ cxPack({
         "rel.temps": "où, también para un momento: le jour où",
         "rel.acc": "después de qui, el verbo concuerda: les gens qui habitent",
         "rel.pp": "les photos que j'ai prises: el participio concuerda",
+        "clu.forms": "celui, celle, ceux, celles + de / qui / que",
+        "clu.ci": "celui-ci, celui-là: este, ese",
+        "clu.mien": "le mien, la tienne, les leurs",
+        "clu.contr": "au mien, du tien · c'est à moi",
       },
       sheets: [
         { id: "cxf.rel1", title: "¿qui o que?", qn: 3,
@@ -85,9 +91,54 @@ cxPack({
             { at: "table", k: "pick", q: "el día que llegaste", o: ["le jour où tu es arrivé", "le jour quand tu es arrivé", "le jour que tu es arrivé"], a: 0, why: "le jour **où**." },
             { at: "trap", k: "order", q: "Arma: el día que nací", a: ["le jour", "où", "je suis", "né"], why: "Un momento: **où**." },
           ] },
+        { id: "cxf.clu1", title: "Celui de Paul, le mien", qn: 3,
+          struct: [["ce sac", "thing"], ["→", "mid"], ["celui", "aux"], ["de Paul", "who"], ["·", "mid"], ["mon sac", "thing"], ["→", "mid"], ["le mien", "aux"]],
+          why: "*El de Paul, la que quiero, el mío*: el español quita el sustantivo y deja el artículo. El francés no puede dejar *le* solo: pone **celui**, que concuerda con lo que falta.",
+          rid: ["clu.forms", "clu.ci", "clu.mien", "clu.contr"],
+          rules: [
+            "*El de, la que* → **celui** (masc.), **celle** (fem.), **ceux, celles** (plural) + **de**, **qui**, **que** u **où**: mon vélo et **celui de** Paul · **celle que** je veux.",
+            "*Este, ese* sin sustantivo → **celui-ci** (*este*), **celui-là** (*ese*): Quelle veste ? — **Celle-ci**. Celui nunca va solo: lleva **-ci, -là, de, qui** o **que**.",
+            "*El mío, la tuya* → **le mien, la mienne, les miens, les miennes**; igual **tien, sien**. Luego **le nôtre, le vôtre, le leur**, plural **les nôtres, les leurs**.",
+            "Con *à* y *de*, el artículo se junta: **au** mien, **du** tien, **aux** leurs. Y para *es mío* se dice más **c'est à moi, c'est à toi**: Ce stylo **est à moi**.",
+          ],
+          table: { head: ["Español", "Francés"], rows: [
+            ["**el de** Paul", "**celui de** Paul"],
+            ["**la que** quiero", "**celle que** je veux"],
+            ["**los que** trabajan", "**ceux qui** travaillent"],
+            ["**esta**, no **esa**", "**celle-ci**, pas **celle-là**"],
+            ["**el mío** y **el tuyo**", "**le mien** et **le tien**"],
+            ["**la suya** (de ellos)", "**la leur**"],
+            ["**es mío**", "**c'est à moi**"],
+          ] },
+          ex: [
+            ["Ma voiture est en panne. Je prends **celle de** ma sœur.", "Mi carro está descompuesto. Me llevo el de mi hermana."],
+            ["**Ceux qui** arrivent en retard restent debout.", "Los que llegan tarde se quedan de pie."],
+            ["Ton téléphone est plus récent que **le mien**.", "Tu teléfono es más nuevo que el mío."],
+          ],
+          trap: "*El de Paul* → ~~le de Paul~~ → **celui de** Paul. *La que quiero* → ~~la que je veux~~ → **celle que** je veux. Y *le sien* no dice de quién es: *el suyo*, de él o de ella.",
+          quiz: [
+            { at: "r1", k: "pick", q: "mi carro y el de Ana", o: ["ma voiture et celle d'Ana", "ma voiture et la d'Ana", "ma voiture et celui d'Ana"], a: 0, why: "*Voiture* es femenino: **celle d'**Ana." },
+            { at: "r1", k: "type", cx: true, q: "Quel gâteau ? — ___ que tu préfères.", a: ["Celui"], r: ["clu.forms"], why: "*Le gâteau*: **celui** que." },
+            { at: "r1", k: "pick", q: "los que trabajan aquí", o: ["ceux qui travaillent ici", "les qui travaillent ici", "ceux que travaillent ici"], a: 0, why: "**ceux** + **qui**, porque sigue el verbo." },
+            { at: "r2", k: "pick", q: "¿Qué camisa quieres? — Esta.", o: ["Celle-ci.", "Cette.", "Celle."], a: 0, why: "Sin sustantivo: **celle-ci**. *Cette* necesita uno, y *celle* no va sola." },
+            { at: "r3", k: "pick", q: "Mi casa es más chica que la tuya.", o: ["Ma maison est plus petite que la tienne.", "Ma maison est plus petite que ta.", "Ma maison est plus petite que le tien."], a: 0, why: "*La maison*: **la tienne**." },
+            { at: "r3", k: "type", cx: true, q: "J'ai mes clés. Tu as les ___ ? (tuyas)", a: ["tiennes"], r: ["clu.mien"], why: "*Les clés*, femenino plural: **les tiennes**." },
+            { at: "r4", k: "pick", q: "Hablo de mi jefe y tú, del tuyo.", o: ["Je parle de mon chef et toi, du tien.", "Je parle de mon chef et toi, de le tien."], a: 0, why: "de + le tien → **du tien**." },
+            { at: "r4", k: "type", cx: true, q: "Ce manteau est ___ moi. (es mío)", a: ["à"], r: ["clu.contr"], why: "*Es mío*: il est **à moi**." },
+            { at: "table", k: "pick", q: "la que quiero (la chaise)", o: ["celle que je veux", "la que je veux", "celle qui je veux"], a: 0, why: "**celle** + **que** + je." },
+            { at: "trap", k: "pick", q: "el de Paul (le vélo)", o: ["celui de Paul", "le de Paul", "ce de Paul"], a: 0, why: "En francés el artículo no va solo: **celui de**." },
+          ] },
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
+        { t: "swap", from: "^(le|la|les|l'|ce|cet|cette|ces)$", to: "^(celui|celle|ceux|celles)$", rule: "clu.forms", msg: "Sin sustantivo, el artículo no va solo: **{right}** (*el de, la que*).", hard: true },
+        { t: "swap", from: "^(celui|celle|ceux|celles)$", to: "^(celui|celle|ceux|celles)$", rule: "clu.forms", msg: "Concuerda con lo que falta: aquí, **{right}**.", hard: true },
+        { t: "swap", from: "^(le|la|les|ce|cet|cette|ces|celui|celle|ceux|celles)(ci|la)?$", to: "^(celui|celle|ceux|celles)(ci|la)$", rule: "clu.ci", msg: "*Este, ese* sin sustantivo → **celui-ci, celle-ci, ceux-ci, celles-ci** (o **-là**).", hard: true },
+        { t: "swap", from: "^(mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos)$", to: "^(mien|tien|sien)(ne|s|nes)?$|^(notres?|votres?)$", rule: "clu.mien", msg: "Sin sustantivo, el posesivo cambia: *le mien, la tienne, les siens*. Aquí, **{right}**.", hard: true },
+        { t: "swap", from: "^(mien|tien|sien)(ne|s|nes)?$", to: "^(mien|tien|sien)(ne|s|nes)?$", rule: "clu.mien", msg: "Concuerda con la **cosa** que falta, no con el dueño: aquí, **{right}**.", hard: true },
+        { t: "seq", seq: ["(a|de)", "le", "(mien|tien|sien|notre|votre|leur)"], rule: "clu.contr", msg: "El artículo se junta: **au** mien, **du** tien." },
+        { t: "seq", seq: ["est", "(mien|tien|sien)(ne|s|nes)?"], rule: "clu.mien", msg: "Falta el artículo: c'est **le mien**, c'est **la tienne**. O *es mío*: c'est **à moi**." },
+        { t: "seq", seq: ["est", "(de|a)", "(mi|je|tu)"], rule: "clu.contr", msg: "*Es mío* → c'est **à moi**, c'est **à toi**." },
         { t: "swap", from: "^qu'$", to: "^qui$", rule: "rel.elis", msg: "**qui** no se apostrofa nunca: aquí sigue el verbo, va **qui** entero.", hard: true },
         { t: "swap", from: "^que$", to: "^qui$", rule: "rel.qui", msg: "Sigue el **verbo**: lo de antes hace la acción → **qui**.", hard: true },
         { t: "swap", from: "^qui$", to: "^qu'$", rule: "rel.elis", msg: "Sigue alguien que hace la acción: es **que**, y ante vocal **qu'**.", hard: true },
@@ -237,10 +288,112 @@ cxPack({
           { q: "La ciudad donde creciste: ¿qué hay ahí que extrañas?", model: ["La ville où j'ai grandi est petite. Les tacos qu'on y mange me manquent beaucoup."], check: ["où", "que o qu'"], r: ["rel.ou", "rel.elis"] },
           { q: "En tu casa: ¿quién hace qué? Empieza con «C'est moi qui…».", model: ["C'est moi qui fais la cuisine et c'est ma femme qui conduit."], check: ["c'est moi qui + verbo con je"], r: ["rel.acc"] },
         ] },
+        // ── the third sheet: celui, le mien ──
+        // ── 3.25: celui, celle, ceux, celles ──
+        { id: "f3.25", ex: "3.25", t: "type", title: "celui, celle, ceux, celles", how: "Mira qué cosa falta: ¿masculino o femenino?, ¿una o varias?", items: [
+          { q: "Ce n'est pas mon sac, c'est ___ de Léa.", a: ["celui"], r: ["clu.forms"] },
+          { q: "Ma chambre est plus grande que ___ de mon frère.", a: ["celle"], r: ["clu.forms"] },
+          { q: "Je n'aime pas ces chaussures, je préfère ___ qui sont dans la vitrine.", a: ["celles"], r: ["clu.forms"] },
+          { q: "___ qui ont un billet peuvent entrer.", a: ["Ceux", "Celles"], r: ["clu.forms"] },
+          { q: "Quel train ? — ___ de huit heures.", a: ["Celui"], r: ["clu.forms"] },
+          { q: "Tes photos sont bien, mais ___ que Paul a prises sont floues.", a: ["celles"], r: ["clu.forms", "rel.pp"] },
+          { q: "De tous les gâteaux, c'est ___ que je préfère. (este)", a: ["celui-ci", "celui-là"], r: ["clu.ci"] },
+          { q: "Je voudrais deux tartes : ___-ci et une autre au citron.", a: ["celle"], r: ["clu.ci"] },
+          { q: "Ces livres-ci sont à moi, ___-là sont à la bibliothèque.", a: ["ceux"], r: ["clu.ci", "clu.contr"] },
+          { q: "La rue où j'habite est calme, mais ___ où tu travailles est bruyante.", a: ["celle"], r: ["clu.forms", "rel.ou"] },
+          { q: "Mes voisins sont sympas, ___ d'en haut surtout.", a: ["ceux"], r: ["clu.forms"] },
+          { q: "Quelle clé ouvre la cave ? — ___-là, la petite.", a: ["Celle"], r: ["clu.ci"] },
+        ] },
+        { id: "fx.clu.1", t: "pick", title: "¿Cuál está bien?", how: "Solo una de estas es posible.", items: [
+          { q: "Mi teléfono es viejo, el de Ana es nuevo.", o: ["Mon téléphone est vieux, celui d'Ana est neuf.", "Mon téléphone est vieux, le d'Ana est neuf.", "Mon téléphone est vieux, ce d'Ana est neuf."], a: ["Mon téléphone est vieux, celui d'Ana est neuf."], r: ["clu.forms"] },
+          { q: "¿Qué mesa prefieres? — Esa.", o: ["Celle-là.", "Cette.", "Celle."], a: ["Celle-là."], r: ["clu.ci"] },
+          { q: "Tu casa es más grande que la mía.", o: ["Ta maison est plus grande que la mienne.", "Ta maison est plus grande que ma.", "Ta maison est plus grande que le mien."], a: ["Ta maison est plus grande que la mienne."], r: ["clu.mien"] },
+          { q: "Esta bolsa es mía.", o: ["Ce sac est à moi.", "Ce sac est de moi.", "Ce sac est mon."], a: ["Ce sac est à moi."], r: ["clu.contr"] },
+          { q: "La que habla es mi hermana.", o: ["Celle qui parle est ma sœur.", "La qui parle est ma sœur.", "Celle que parle est ma sœur."], a: ["Celle qui parle est ma sœur."], r: ["clu.forms", "rel.qui"] },
+          { q: "Piensa en tu futuro, yo pienso en el mío.", o: ["Pense à ton avenir, moi, je pense au mien.", "Pense à ton avenir, moi, je pense à le mien.", "Pense à ton avenir, moi, je pense à mien."], a: ["Pense à ton avenir, moi, je pense au mien."], r: ["clu.contr", "clu.mien"] },
+          { q: "Mis hijos y los de ellos van a la misma escuela.", o: ["Mes enfants et les leurs vont à la même école.", "Mes enfants et leurs vont à la même école.", "Mes enfants et les siens de eux vont à la même école."], a: ["Mes enfants et les leurs vont à la même école."], r: ["clu.mien"] },
+          { q: "Los que quieren pueden venir.", o: ["Ceux qui veulent peuvent venir.", "Les qui veulent peuvent venir.", "Ceux qui veut peuvent venir."], a: ["Ceux qui veulent peuvent venir."], r: ["clu.forms", "rel.acc"] },
+          { q: "No es mi culpa, es la tuya.", o: ["Ce n'est pas ma faute, c'est la tienne.", "Ce n'est pas ma faute, c'est ta.", "Ce n'est pas ma faute, c'est la tien."], a: ["Ce n'est pas ma faute, c'est la tienne."], r: ["clu.mien"] },
+        ] },
+        // ── 3.26: don't say it twice ──
+        { id: "f3.26", ex: "3.26", t: "transform", title: "No lo repitas", how: "Cambia lo marcado por **celui**… o por **le mien**…: el sustantivo ya se dijo.", place: false, items: [
+          { q: "Mon vélo est rouge et le vélo de Paul est bleu.", hl: "le vélo de Paul", a: ["Mon vélo est rouge et celui de Paul est bleu."], r: ["clu.forms"] },
+          { q: "Ta valise est lourde, mais ma valise est légère.", hl: "ma valise", a: ["Ta valise est lourde, mais la mienne est légère."], r: ["clu.mien"] },
+          { q: "Mes parents habitent à Lyon et tes parents habitent à Lille.", hl: "tes parents", a: ["Mes parents habitent à Lyon et les tiens habitent à Lille."], r: ["clu.mien"] },
+          { q: "Les pommes du marché sont meilleures que les pommes du supermarché.", hl: "les pommes du supermarché", a: ["Les pommes du marché sont meilleures que celles du supermarché."], r: ["clu.forms"] },
+          { q: "Je connais ce restaurant, mais pas le restaurant où tu vas.", hl: "le restaurant où tu vas", a: ["Je connais ce restaurant, mais pas celui où tu vas."], r: ["clu.forms", "rel.ou"] },
+          { q: "Notre jardin est petit, votre jardin est immense.", hl: "votre jardin", a: ["Notre jardin est petit, le vôtre est immense."], r: ["clu.mien"] },
+          { q: "J'ai parlé à mon chef et elle a parlé à son chef.", hl: "à son chef", a: ["J'ai parlé à mon chef et elle a parlé au sien."], r: ["clu.contr", "clu.mien"] },
+          { q: "Nous avons nos billets, mais ils ont perdu leurs billets.", hl: "leurs billets", a: ["Nous avons nos billets, mais ils ont perdu les leurs."], r: ["clu.mien"] },
+          { q: "Cette robe-ci est jolie, mais cette robe-là est moins chère.", hl: "cette robe-là", a: ["Cette robe-ci est jolie, mais celle-là est moins chère."], r: ["clu.ci"] },
+          { q: "Les gens qui fument doivent sortir.", hl: "Les gens qui fument", a: ["Ceux qui fument doivent sortir."], r: ["clu.forms", "rel.acc"] },
+        ] },
+        // ── correct the mistake ──
+        { id: "fx.clu.2", t: "transform", title: "Corrige el error", how: "Escribe la oración bien: hay un calco del español.", place: false, fix: true, items: [
+          { q: "Je préfère le de Marie. (le plat)", a: ["Je préfère celui de Marie."], r: ["clu.forms"] },
+          { q: "La que je veux est trop chère. (la veste)", a: ["Celle que je veux est trop chère."], r: ["clu.forms"] },
+          { q: "Mon frère est plus grand que le tu.", a: ["Mon frère est plus grand que le tien."], also: ["Mon frère est plus grand que ton frère."], r: ["clu.mien"], diag: [{ t: "swap", from: "^tu$", to: "^tien$", rule: "clu.mien", msg: "*El tuyo* es **le tien**.", hard: true }] },
+          { q: "Ce livre est mien.", a: ["Ce livre est à moi.", "Ce livre est le mien."], also: ["C'est mon livre."], r: ["clu.contr"], diag: [{ t: "swap", from: "^mien$", to: "^moi$", rule: "clu.contr", msg: "*Es mío* → **est à moi**. *Mien* solo no se usa.", hard: true }] },
+          { q: "Je m'occupe de mes enfants et elle, de les siens.", a: ["Je m'occupe de mes enfants et elle, des siens."], r: ["clu.contr"], diag: [{ t: "seq", seq: ["de", "les"], rule: "clu.contr", msg: "de + les → **des** siens." }] },
+          { q: "Quelle table ? — Cette.", a: ["Quelle table ? — Celle-ci.", "Quelle table ? — Celle-là."], also: ["Quelle table ? — Cette table."], r: ["clu.ci"], diag: [{ t: "swap", from: "^cette$", to: "^celle$", rule: "clu.ci", msg: "*Esta* sin sustantivo: **celle-ci**. *Cette* necesita uno detrás.", hard: true }] },
+          { q: "Ceux que travaillent la nuit dorment le jour.", a: ["Ceux qui travaillent la nuit dorment le jour."], r: ["clu.forms", "rel.qui"] },
+          { q: "Ta mère est plus jeune que le mien.", a: ["Ta mère est plus jeune que la mienne."], also: ["Ta mère est plus jeune que ma mère."], r: ["clu.mien"], diag: [{ t: "swap", from: "^le$", to: "^la$", rule: "clu.mien", msg: "Concuerda con lo que falta, *la mère*: **la mienne**.", hard: true }] },
+        ] },
+        // ── 3.27: production — answer ──
+        { id: "f3.27", ex: "3.27", t: "answer", end: true, title: "¿Cuál? ¿De quién?", how: "Contesta sin repetir el sustantivo, con lo del paréntesis.", items: [
+          { q: "Tu veux quelle glace ? (esta)", a: ["Je veux celle-ci.", "Celle-ci."], also: ["Je veux celle-là.", "Celle-là.", "Je voudrais celle-ci.", "Je prends celle-ci.", "Celle-ci, s'il te plaît."], r: ["clu.ci"] },
+          { q: "C'est ta voiture ? (non, la de mi hermana)", a: ["Non, c'est celle de ma sœur."], also: ["Non, c'est la voiture de ma sœur.", "Non, elle est à ma sœur."], r: ["clu.forms"] },
+          { q: "Ces lunettes sont à toi ? (oui)", a: ["Oui, elles sont à moi.", "Oui, ce sont les miennes."], also: ["Oui, ce sont mes lunettes.", "Oui, c'est les miennes.", "Oui, c'est à moi."], r: ["clu.contr", "clu.mien"] },
+          { q: "Tu prends quel bus ? (el que pasa a las ocho)", a: ["Je prends celui qui passe à huit heures.", "Celui qui passe à huit heures."], also: ["Je prends celui de huit heures.", "Celui de huit heures."], r: ["clu.forms", "rel.qui"] },
+          { q: "Mon ordinateur est lent. Et le tien ? (rápido)", a: ["Le mien est rapide."], also: ["Le mien est très rapide.", "Il est rapide.", "Mon ordinateur est rapide."], r: ["clu.mien"] },
+          { q: "Quels gants sont à Hugo ? (los que están en la mesa)", a: ["Ceux qui sont sur la table."], also: ["Ce sont ceux qui sont sur la table.", "Ceux de la table.", "C'est ceux qui sont sur la table."], r: ["clu.forms", "rel.acc"] },
+          { q: "À qui est ce stylo ? (mío)", a: ["Il est à moi.", "C'est à moi.", "C'est le mien."], also: ["Ce stylo est à moi.", "C'est mon stylo.", "À moi."], r: ["clu.contr"] },
+          { q: "Tu penses à tes vacances ? (no, a las tuyas)", a: ["Non, je pense aux tiennes."], also: ["Non, je pense aux vôtres.", "Non, je pense à tes vacances."], r: ["clu.contr", "clu.mien"] },
+          { q: "Quelle est la meilleure pizza ? (la que hace mi papá)", a: ["C'est celle que fait mon père.", "C'est celle que mon père fait."], also: ["Celle de mon père.", "C'est celle de mon père.", "Celle que fait mon père.", "Celle que mon père fait.", "La meilleure est celle de mon père."], r: ["clu.forms", "rel.que"] },
+          { q: "Les enfants de tes voisins sont calmes ? (no, los míos también hacen ruido)", a: ["Non, et les miens font aussi du bruit.", "Non, et les miens aussi font du bruit."], also: ["Non, les miens aussi font du bruit.", "Non, les miens font aussi du bruit.", "Non, les miens font du bruit aussi.", "Non, et les miens font du bruit aussi."], r: ["clu.mien"] },
+        ] },
+        // ── 3.28: production — build ──
+        { id: "f3.28", ex: "3.28", t: "compose", end: true, title: "Constrúyela tú", how: "Arma la oración en presente. No repitas el sustantivo: **celui**… o **le mien**…", items: [
+          { w: ["ce", "ne pas", "être", "mon manteau", ",", "ce", "être", "celui", "de", "Hugo"], a: ["Ce n'est pas mon manteau, c'est celui de Hugo.", "Ce n'est pas mon manteau, c'est celui d'Hugo."], r: ["clu.forms"] },
+          { w: ["ton café", "être", "chaud", ",", "le mien", "être", "froid"], a: ["Ton café est chaud, le mien est froid."], r: ["clu.mien"] },
+          { w: ["celui", "(pluriel)", "qui", "attendre", "dehors", "avoir", "froid"], a: ["Ceux qui attendent dehors ont froid."], also: ["Celles qui attendent dehors ont froid."], r: ["clu.forms", "rel.acc"] },
+          { w: ["ma ville", "être", "plus", "calme", "que", "le tien"], a: ["Ma ville est plus calme que la tienne."], r: ["clu.mien"] },
+          { w: ["je", "préférer", "celui", "-ci", "(la chemise)"], a: ["Je préfère celle-ci."], r: ["clu.ci"] },
+          { w: ["ces clés", "être", "à", "nous"], a: ["Ces clés sont à nous."], r: ["clu.contr"] },
+          { w: ["les photos", "de Léa", "être", "plus", "beau", "que", "le nôtre"], a: ["Les photos de Léa sont plus belles que les nôtres."], r: ["clu.mien"] },
+          { w: ["la chaise", "que", "tu", "vouloir", ",", "ce", "être", "celui", "qui", "être", "cassé", "?"], a: ["La chaise que tu veux, c'est celle qui est cassée ?"], r: ["clu.forms", "rel.qui"] },
+        ] },
+        // ── 3.29: production — from Spanish ──
+        { id: "f3.29", ex: "3.29", t: "translate", end: true, title: "Dilo en francés: el mío, el de Ana", how: "Traduce. *El de, la que, el mío*: el artículo solo no basta.", items: [
+          { q: "Mi departamento es más chico que el de Ana.", a: ["Mon appartement est plus petit que celui d'Ana."], also: ["Mon appart est plus petit que celui d'Ana."], r: ["clu.forms"] },
+          { q: "Es el mío. (el paraguas)", a: ["C'est le mien.", "Il est à moi."], also: ["C'est à moi."], r: ["clu.mien"] },
+          { q: "Los que llegan temprano comen primero.", a: ["Ceux qui arrivent tôt mangent en premier.", "Ceux qui arrivent tôt mangent d'abord."], also: ["Ceux qui arrivent en avance mangent en premier.", "Ceux qui arrivent tôt mangent les premiers."], r: ["clu.forms", "rel.acc"] },
+          { q: "¿Cuál quieres, este o ese? (el pastel)", a: ["Lequel tu veux, celui-ci ou celui-là ?", "Tu veux lequel, celui-ci ou celui-là ?"], also: ["Lequel veux-tu, celui-ci ou celui-là ?", "Lequel est-ce que tu veux, celui-ci ou celui-là ?", "Lequel voulez-vous, celui-ci ou celui-là ?", "Vous voulez lequel, celui-ci ou celui-là ?"], r: ["clu.ci"] },
+          { q: "Mi hermana es más alta que la tuya.", a: ["Ma sœur est plus grande que la tienne."], also: ["Ma sœur est plus grande que la vôtre."], r: ["clu.mien"] },
+          { q: "¿Es tuyo este suéter?", a: ["Ce pull est à toi ?", "C'est à toi, ce pull ?"], also: ["Il est à toi, ce pull ?", "Ce pull est à vous ?", "C'est ton pull ?", "C'est le tien, ce pull ?"], r: ["clu.contr"] },
+          { q: "La película que vimos ayer es mejor que la de hoy.", a: ["Le film qu'on a vu hier est meilleur que celui d'aujourd'hui.", "Le film que nous avons vu hier est meilleur que celui d'aujourd'hui."], also: ["Le film qu'on a regardé hier est meilleur que celui d'aujourd'hui.", "Le film que nous avons regardé hier est meilleur que celui d'aujourd'hui.", "Le film qu'on a vu hier est mieux que celui d'aujourd'hui."], r: ["clu.forms", "rel.que"] },
+          { q: "Tus zapatos y los míos son iguales.", a: ["Tes chaussures et les miennes sont pareilles.", "Tes chaussures et les miennes sont identiques.", "Tes chaussures et les miennes sont les mêmes."], also: ["Vos chaussures et les miennes sont pareilles."], r: ["clu.mien"] },
+          { q: "Es la que trabaja conmigo. (una mujer)", a: ["C'est celle qui travaille avec moi."], also: ["C'est celle qui bosse avec moi."], r: ["clu.forms", "rel.qui"] },
+          { q: "Nuestra casa está lejos, la de ellos está cerca.", a: ["Notre maison est loin, la leur est près d'ici.", "Notre maison est loin, la leur est à côté.", "Notre maison est loin, la leur est tout près."], also: ["Notre maison est loin, la leur est proche.", "Notre maison est loin, la leur est près."], r: ["clu.mien"] },
+          { q: "No me hables de tus problemas, ya tengo los míos.", a: ["Ne me parle pas de tes problèmes, j'ai déjà les miens."], also: ["Ne me parlez pas de vos problèmes, j'ai déjà les miens.", "Ne me parle pas de tes problèmes, moi, j'ai les miens."], r: ["clu.mien"] },
+          { q: "¿Te gustan esas flores? — Prefiero estas.", a: ["Tu aimes ces fleurs ? — Je préfère celles-ci.", "Ces fleurs te plaisent ? — Je préfère celles-ci."], also: ["Tu aimes ces fleurs-là ? — Je préfère celles-ci.", "Est-ce que tu aimes ces fleurs ? — Je préfère celles-ci.", "Vous aimez ces fleurs ? — Je préfère celles-ci.", "Tu aimes ces fleurs ? — Je préfère celles-là."], r: ["clu.ci"] },
+        ] },
+        // ── 3.30: production — write your own ──
+        { id: "f3.30", ex: "3.30", t: "write", end: true, title: "Escribe la tuya: el mío y el de los demás", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [
+          { q: "Compara tu casa con la de un amigo.", model: ["Ma maison est petite, mais celle de Paul est encore plus petite. La mienne a un jardin."], check: ["celle de + la persona", "la mienne"], r: ["clu.forms", "clu.mien"] },
+          { q: "Estás en una tienda: dos camisas. Di cuál quieres y por qué.", model: ["Je préfère celle-ci : elle est moins chère que celle-là."], check: ["celle-ci, celle-là"], r: ["clu.ci"] },
+          { q: "¿Qué piensas de los que manejan rápido?", model: ["Ceux qui conduisent trop vite sont dangereux."], check: ["ceux qui + verbo en plural"], r: ["clu.forms"] },
+          { q: "Tres cosas en tu mesa: ¿de quién son?", model: ["Le livre est à moi, le stylo est à ma sœur et les lunettes sont à mon père."], check: ["être à + persona"], r: ["clu.contr"] },
+          { q: "Compara tu trabajo con el de alguien de tu familia.", model: ["Mon travail est moins fatigant que celui de ma mère, mais le sien est mieux payé."], check: ["celui de", "le sien"], r: ["clu.forms", "clu.mien"] },
+          { q: "La comida de tu país y la de Francia.", model: ["La cuisine mexicaine est plus épicée que celle d'ici. Je préfère la nôtre !"], check: ["celle de", "la nôtre"], r: ["clu.forms", "clu.mien"] },
+          { q: "¿Qué tipo de libros o películas te gustan? Usa **ceux** o **celles**.", model: ["J'aime les films, surtout ceux qui racontent une histoire vraie."], check: ["ceux qui, celles que"], r: ["clu.forms"] },
+          { q: "Alguien toma tu abrigo por error. ¿Qué le dices?", model: ["Excusez-moi, je crois que c'est le mien. Le vôtre est là-bas."], check: ["le mien, le vôtre", "o c'est à moi"], r: ["clu.mien", "clu.contr"] },
+        ] },
       ],
     },
   },
 });
 
 // What each exercise of the inventory became (tools/course-fr/inventory.json).
-cxCover({ "14.1": "f14.1", "14.2": "f14.2", "14.3": "f14.3", "14.4": "f14.4", "14.5": "f14.5", "14.6": "f14.6", "14.7": "f14.7" });
+cxCover({ "14.1": "f14.1", "14.2": "f14.2", "14.3": "f14.3", "14.4": "f14.4", "14.5": "f14.5", "14.6": "f14.6", "14.7": "f14.7",
+  "3.25": "f3.25", "3.26": "f3.26", "3.27": "f3.27", "3.28": "f3.28", "3.29": "f3.29", "3.30": "f3.30" });

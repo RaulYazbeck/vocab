@@ -11,7 +11,7 @@ cxPack({
   id: "fr-s2-conj",
   sections: {
     "s2.conj": {
-      testout: { n: 7, miss: 1 },
+      testout: { n: 8, miss: 1 },
       rules: {
         "cjs.but": "pour que, afin que + subjonctif",
         "cjs.bien": "bien que + subjonctif, siempre (même si + indicativo)",
@@ -19,6 +19,7 @@ cxPack({
         "cjs.cond": "à condition que, sans que + subjonctif",
         "cjs.ind": "parce que, pendant que, depuis que + indicativo",
         "cjs.apres": "après que, dès que + indicativo",
+        "cjs.cas": "au cas où + conditionnel: por si…",
         "cjs.same": "mismo sujeto → pour, avant de, sans + infinitivo",
       },
       sheets: [
@@ -60,11 +61,12 @@ cxPack({
         { id: "cxf.cjs2", title: "Parce que, après que · pour + infinitivo", qn: 3,
           struct: [["après que", "aux"], ["tu", "who"], ["es parti", "verb"], ["·", "mid"], ["avant de", "aux"], ["partir", "inf"]],
           why: "*Avant que* mira algo que todavía no pasa; **après que** mira algo que ya pasó, y por eso lleva **indicativo**: después de que te **fuiste** → après que tu **es parti**.",
-          rid: ["cjs.ind", "cjs.apres", "cjs.same"],
+          rid: ["cjs.ind", "cjs.apres", "cjs.same", "cjs.cas"],
           rules: [
             "**parce que** (porque), **pendant que** (mientras), **depuis que** (desde que), **alors que** (mientras que) + **indicativo**: Je lis **pendant que** tu **dors**.",
             "**après que** (después de que) y **dès que** (en cuanto) + **indicativo**: **après qu'**il **est** parti · **dès que** tu **arriveras** (*en cuanto llegues*).",
             "Si las dos partes tienen el **mismo sujeto**, sin *que*: **pour, sans, avant de, à condition de** + **infinitivo**. Je mange **avant de partir** · Il est sorti **sans parler**.",
+            "*Por si, en caso de que* → **au cas où** + **conditionnel**, nunca subjonctif: Prends un parapluie **au cas où** il **pleuvrait** (*por si llueve*).",
           ],
           table: { head: ["Español", "Francés"], rows: [
             ["mientras **cocinas**", "**pendant que** tu **cuisines**"],
@@ -72,6 +74,7 @@ cxPack({
             ["en cuanto **termines**", "**dès que** tu **finiras**"],
             ["después de que **salió**", "**après qu'**il **est sorti**"],
             ["antes de **salir**", "**avant de sortir**"],
+            ["por si **llueve**", "**au cas où** il **pleuvrait**"],
           ] },
           ex: [
             ["Depuis que je **fais** du sport, je dors mieux.", "Desde que hago ejercicio, duermo mejor."],
@@ -86,12 +89,16 @@ cxPack({
             { at: "r2", k: "type", cx: true, q: "Je t'appelle dès que je ___ le résultat. (savoir)", a: ["saurai", "sais"], r: ["cjs.apres"], why: "dès que + indicativo; para el futuro, **saurai**." },
             { at: "r3", k: "pick", q: "Me lavo las manos antes de comer.", o: ["Je me lave les mains avant de manger.", "Je me lave les mains avant que je mange."], a: 0, why: "Mismo sujeto: **avant de** + infinitivo." },
             { at: "r3", k: "order", q: "Arma: Salió sin decir adiós.", a: ["Il est parti", "sans", "dire", "au revoir"], why: "Mismo sujeto: **sans** + infinitivo." },
+            { at: "r4", k: "pick", q: "Llévate un suéter por si hace frío.", o: ["Prends un pull au cas où il ferait froid.", "Prends un pull au cas où il fasse froid.", "Prends un pull pour si il fait froid."], a: 0, why: "au cas où + **conditionnel**." },
+            { at: "r4", k: "type", cx: true, q: "Voici mon numéro, au cas où tu ___ un problème. (avoir)", a: ["aurais"], r: ["cjs.cas"], why: "au cas où + conditionnel: **aurais**." },
             { at: "table", k: "pick", q: "desde que vive aquí", o: ["depuis qu'elle habite ici", "depuis qu'elle habitera ici", "dès qu'elle habite ici"], a: 0, why: "*Desde que* es **depuis que**." },
             { at: "trap", k: "pick", q: "En cuanto llegues, me llamas.", o: ["Dès que tu arriveras, tu m'appelleras.", "Dès que tu arriverais, tu m'appelleras."], a: 0, why: "Los dos en futur." },
           ] },
       ],
       // What a wrong answer gives away — the first that fits names the rule.
       diag: [
+        { t: "seq", seq: ["cas", "(que|qu')"], rule: "cjs.cas", msg: "*En caso de que, por si* → **au cas où**, con *où*." },
+        { t: "swap", if: "^cas$", from: "^(?!\\w+r(ais|ait|ions|iez|aient)$)\\w+$", to: "^\\w+r(ais|ait|ions|iez|aient)$", rule: "cjs.cas", msg: "Después de **au cas où** va el conditionnel: **{right}**.", hard: true },
         { t: "seq", seq: ["a", "(que|qu')"], rule: "cjs.time", msg: "*Hasta que* es **jusqu'à ce que**, con *ce*." },
         { t: "seq", seq: ["jusqu'", "(que|qu')"], rule: "cjs.time", msg: "*Hasta que* es **jusqu'à ce que**." },
         { t: "swap", from: "^de$", to: "^des$", rule: "", msg: "*En cuanto* es **dès que**, con acento y con **-s**." },
@@ -176,6 +183,17 @@ cxPack({
           { q: "Depuis qu'il fasse du yoga, il est plus calme.", a: ["Depuis qu'il fait du yoga, il est plus calme."], r: ["cjs.ind"], vf: [["faire", "pr", "il"]] },
           { q: "Dès que tu saches la réponse, dis-la-moi.", a: ["Dès que tu sauras la réponse, dis-la-moi.", "Dès que tu sais la réponse, dis-la-moi."], r: ["cjs.apres"] },
         ] },
+        // ── au cas où ──
+        { id: "fx.cjs.4", t: "type", title: "Por si acaso: au cas où", how: "Escribe el verbo del paréntesis: **au cas où** + conditionnel.", items: [
+          { q: "Je prends de l'eau au cas où tu ___ soif. (avoir)", a: ["aurais"], r: ["cjs.cas"], vf: [["avoir", "co", "tu"]] },
+          { q: "Laisse la lumière au cas où il ___ tard. (rentrer)", a: ["rentrerait"], r: ["cjs.cas"] },
+          { q: "J'ai réservé, au cas où il y ___ du monde. (avoir)", a: ["aurait"], r: ["cjs.cas"], vf: [["avoir", "co", "il"]] },
+          { q: "Note l'adresse au cas où ton téléphone ne ___ plus. (marcher)", a: ["marcherait"], r: ["cjs.cas"], vf: [["marcher", "co", "il"]] },
+          { q: "On part tôt au cas où le train ___ en retard. (être)", a: ["serait"], r: ["cjs.cas"], vf: [["être", "co", "il"]] },
+          { q: "Je vous donne mon numéro au cas où vous ___ me parler. (vouloir)", a: ["voudriez"], r: ["cjs.cas"], vf: [["vouloir", "co", "vous"]] },
+          { q: "Fais un gâteau de plus au cas où les voisins ___. (venir)", a: ["viendraient"], r: ["cjs.cas"], vf: [["venir", "co", "ils"]] },
+          { q: "Je garde le ticket au cas où la veste ne m'___ pas. (aller)", a: ["irait"], r: ["cjs.cas"], vf: [["aller", "co", "il"]] },
+        ] },
         // ── 11.11: production — answer ──
         { id: "f11.11", ex: "11.11", t: "answer", end: true, title: "Contesta con lo del paréntesis", how: "Una oración completa, con esa conjunción.", items: [
           { q: "Pourquoi tu parles si fort ? (pour que / mon grand-père / entendre)", a: ["Je parle fort pour que mon grand-père entende.", "Je parle fort pour que mon grand-père m'entende.", "Pour que mon grand-père m'entende."], also: ["Je parle si fort pour que mon grand-père entende.", "Pour que mon grand-père entende.", "Pour que mon grand-père puisse m'entendre.", "Je parle fort pour que mon grand-père puisse m'entendre."], r: ["cjs.but"], vf: [["entendre", "sj", "il"]] },
@@ -210,6 +228,17 @@ cxPack({
           { q: "Espera aquí hasta que regrese yo.", a: ["Attends ici jusqu'à ce que je revienne.", "Attends ici jusqu'à ce que je rentre.", "Attends ici jusqu'à ce que je sois de retour.", "Attendez ici jusqu'à ce que je revienne.", "Attendez ici jusqu'à ce que je rentre.", "Attendez ici jusqu'à ce que je sois de retour.", "Attends-moi ici jusqu'à ce que je revienne."], also: ["Attends là jusqu'à ce que je revienne.", "Attends-moi là jusqu'à ce que je revienne.", "Reste ici jusqu'à ce que je revienne."], r: ["cjs.time"] },
           { q: "Voy con tal de que me acompañes.", a: ["J'y vais à condition que tu m'accompagnes.", "J'y vais à condition que tu viennes avec moi.", "Je viens à condition que tu m'accompagnes.", "Je viens à condition que tu viennes avec moi.", "J'irai à condition que tu m'accompagnes.", "J'irai à condition que tu viennes avec moi.", "J'y irai à condition que tu m'accompagnes.", "J'y irai à condition que tu viennes avec moi."], also: ["Je vais y aller à condition que tu m'accompagnes.", "J'y vais pourvu que tu m'accompagnes."], r: ["cjs.cond"] },
           { q: "Se fue después de que llegaste. (ella)", a: ["Elle est partie après que tu es arrivé.", "Elle est partie après que tu es arrivée.", "Elle est partie après que tu étais arrivé.", "Elle est partie après que tu étais arrivée.", "Elle est partie après que tu es venu.", "Elle est partie après que tu es venue."], r: ["cjs.apres"] },
+        ] },
+        // ── production: au cas où ──
+        { id: "fx.cjs.5", t: "translate", end: true, title: "Dilo en francés: por si…", how: "Traduce con **au cas où** + conditionnel.", items: [
+          { q: "Toma un paraguas por si llueve.", a: ["Prends un parapluie au cas où il pleuvrait."], also: ["Prenez un parapluie au cas où il pleuvrait.", "Prends ton parapluie au cas où il pleuvrait."], r: ["cjs.cas"] },
+          { q: "Te dejo la llave por si llegas antes que yo.", a: ["Je te laisse la clé au cas où tu arriverais avant moi."], also: ["Je te laisse les clés au cas où tu arriverais avant moi.", "Je vous laisse la clé au cas où vous arriveriez avant moi."], r: ["cjs.cas"] },
+          { q: "Tengo dinero por si no aceptan la tarjeta. (ellos)", a: ["J'ai de l'argent au cas où ils n'accepteraient pas la carte."], also: ["J'ai du liquide au cas où ils n'accepteraient pas la carte.", "J'ai des espèces au cas où ils n'accepteraient pas la carte.", "J'ai de l'argent au cas où ils ne prendraient pas la carte."], r: ["cjs.cas"] },
+          { q: "Llámame en caso de que tengas un problema.", a: ["Appelle-moi au cas où tu aurais un problème."], also: ["Appelez-moi au cas où vous auriez un problème.", "Appelle-moi si tu as un problème."], r: ["cjs.cas"] },
+          { q: "Compré más pan por si vienen tus amigos.", a: ["J'ai acheté plus de pain au cas où tes amis viendraient."], also: ["J'ai acheté du pain en plus au cas où tes amis viendraient.", "J'ai acheté plus de pain au cas où vos amis viendraient."], r: ["cjs.cas"] },
+          { q: "Me quedo en la casa por si llama el doctor.", a: ["Je reste à la maison au cas où le médecin appellerait."], also: ["Je reste chez moi au cas où le médecin appellerait.", "Je reste à la maison au cas où le docteur appellerait.", "Je reste à la maison au cas où le médecin téléphonerait."], r: ["cjs.cas"] },
+          { q: "Salgamos temprano por si hay tráfico.", a: ["Partons tôt au cas où il y aurait des embouteillages."], also: ["Partons tôt au cas où il y aurait du trafic.", "On part tôt au cas où il y aurait des embouteillages.", "Partons tôt au cas où il y aurait des bouchons.", "Partons de bonne heure au cas où il y aurait des embouteillages."], r: ["cjs.cas"] },
+          { q: "Llévate un suéter por si acaso.", a: ["Prends un pull au cas où."], also: ["Prenez un pull au cas où.", "Emporte un pull au cas où."], r: ["cjs.cas"] },
         ] },
         // ── 11.14: production — write your own ──
         { id: "f11.14", ex: "11.14", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

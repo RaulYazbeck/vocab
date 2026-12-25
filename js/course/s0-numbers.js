@@ -159,15 +159,15 @@ cxPack({
         ] },
         // ── Production: say it ──
         { id: "dp.num", t: "translate", end: true, title: "Say it in German", how: "Translate. Write the numbers in words.", items: [
-          { q: "The train leaves at half past eight.", a: ["Der Zug fährt um halb neun.", "Um halb neun fährt der Zug.", "Der Zug fährt um acht Uhr dreißig."], r: ["num.uhr"] },
+          { q: "The train leaves at half past eight.", a: ["Der Zug fährt um halb neun.", "Um halb neun fährt der Zug.", "Der Zug fährt um acht Uhr dreißig."], also: ["Der Zug fährt um halb neun ab.", "Um halb neun fährt der Zug ab."], r: ["num.uhr"] },
           { q: "My birthday is on the third of May.", a: ["Mein Geburtstag ist am dritten Mai.", "Ich habe am dritten Mai Geburtstag."], r: ["num.ord"] },
-          { q: "That costs twelve francs fifty.", a: ["Das kostet zwölf Franken fünfzig.", "Das macht zwölf Franken fünfzig."], r: ["num.big"] },
+          { q: "That costs twelve francs fifty.", a: ["Das kostet zwölf Franken fünfzig.", "Das macht zwölf Franken fünfzig."], also: ["Es kostet zwölf Franken fünfzig."], r: ["num.big"] },
           { q: "I'm thirty-four.", a: ["Ich bin vierunddreißig.", "Ich bin vierunddreißig Jahre alt."], r: ["num.und"] },
-          { q: "We'll meet on Friday at quarter past six.", a: ["Wir treffen uns am Freitag um Viertel nach sechs.", "Am Freitag treffen wir uns um Viertel nach sechs."], r: ["num.uhr", "num.am"] },
+          { q: "We'll meet on Friday at quarter past six.", a: ["Wir treffen uns am Freitag um Viertel nach sechs.", "Am Freitag treffen wir uns um Viertel nach sechs."], also: ["Wir treffen uns Freitag um Viertel nach sechs."], r: ["num.uhr", "num.am"] },
           { q: "In July we're going to Spain.", a: ["Im Juli fahren wir nach Spanien.", "Wir fahren im Juli nach Spanien."], r: ["num.am"] },
           { q: "Today is the first of August.", a: ["Heute ist der erste August."], r: ["num.ord"] },
           { q: "Bus number twenty-one goes to the station.", a: ["Der Bus Nummer einundzwanzig fährt zum Bahnhof.", "Die Nummer einundzwanzig fährt zum Bahnhof."], r: ["num.und"] },
-          { q: "I've lived here since 2019.", a: ["Ich wohne seit zweitausendneunzehn hier.", "Seit zweitausendneunzehn wohne ich hier."], r: ["num.big"] },
+          { q: "I've lived here since 2019.", a: ["Ich wohne seit zweitausendneunzehn hier.", "Seit zweitausendneunzehn wohne ich hier."], also: ["Ich wohne hier seit zweitausendneunzehn."], r: ["num.big"] },
           { q: "One coffee and two teas, please.", a: ["Ein Kaffee und zwei Tee, bitte.", "Einen Kaffee und zwei Tee, bitte.", "Ein Kaffee und zwei Tees, bitte.", "Einen Kaffee und zwei Tees, bitte."], r: ["num.eins"] },
         ] },
         // ── Production: your own ──

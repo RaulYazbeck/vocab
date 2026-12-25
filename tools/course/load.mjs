@@ -35,7 +35,7 @@ export function loadCourse({ state = null, real = false, extra = "", lang = LANG
     function addDays(d,n){ const x=new Date(String(d).slice(0,10)+"T00:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10) }
     function daysBetween(a,b){ return Math.round((Date.parse(String(b).slice(0,10))-Date.parse(String(a).slice(0,10)))/864e5) }`;
   src += files.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n") + "\n;\n" + extra;
-  src = src.replace(/\bconst (DECKS_\w+|VX_\w+|GS_\w+|GQ_\w+|VL_\w+|CX_\w+|CX|STAGE_\w+|EASE|TIERS|ANKI|PATH|PERSONS|REFL|AUX_PR|AUX_PT|TENSES|MODAL_BASES|EN_\w+|DE_\w+|K2_AUX)\b/g, "var $1");
+  src = src.replace(/\bconst (DECKS_\w+|VX_\w+|GS_\w+|GQ_\w+|VL_\w+|CX_\w+|CXR|CXR_\w+|CX|STAGE_\w+|EASE|TIERS|ANKI|PATH|PERSONS|REFL|AUX_PR|AUX_PT|TENSES|MODAL_BASES|EN_\w+|DE_\w+|K2_AUX)\b/g, "var $1");
   src += real ? `\n;ALL_GROUPS.push(DECKS_A1, DECKS_A2, DECKS_B1);` : `\n;var ALL_GROUPS = [DECKS_A1, DECKS_A2, DECKS_B1];`;
   const ctx = { console, module: undefined };
   vm.createContext(ctx);
@@ -61,7 +61,7 @@ function loadCourseFr({ state = null, real = false, extra = "" } = {}) {
     function addDays(d,n){ const x=new Date(String(d).slice(0,10)+"T00:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10) }
     function daysBetween(a,b){ return Math.round((Date.parse(String(b).slice(0,10))-Date.parse(String(a).slice(0,10)))/864e5) }`;
   src += files.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n") + "\n;\n" + extra;
-  src = src.replace(/\bconst (DECKS_\w+|VX_\w+|VXF\w*|CXF\w*|GS_\w+|GQ_\w+|VL_\w+|CX_\w+|CX|FR_\w+|ES_\w+|GR_\w+|STAGE_\w+|EASE|TIERS|ANKI|PATH|PERSONS|REFL|AUX_PR|AUX_PT|TENSES|MODAL_BASES|EN_\w+|DE_\w+|K2_AUX)\b/g, "var $1");
+  src = src.replace(/\bconst (DECKS_\w+|VX_\w+|VXF\w*|CXF\w*|GS_\w+|GQ_\w+|VL_\w+|CX_\w+|CXR|CXR_\w+|CX|FR_\w+|ES_\w+|GR_\w+|STAGE_\w+|EASE|TIERS|ANKI|PATH|PERSONS|REFL|AUX_PR|AUX_PT|TENSES|MODAL_BASES|EN_\w+|DE_\w+|K2_AUX)\b/g, "var $1");
   src += real ? `\n;ALL_GROUPS.push(DECKS_A1, DECKS_A2, DECKS_B1);` : `\n;var ALL_GROUPS = [DECKS_A1, DECKS_A2, DECKS_B1];`;
   const ctx = { console, module: undefined };
   vm.createContext(ctx);

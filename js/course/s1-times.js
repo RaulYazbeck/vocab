@@ -1,0 +1,148 @@
+// ── COURSE PACK · Stage 1 · Contrast: seit, vor, für or in? ──
+// Added after the nine sessions (24 Dec 2026). The accusative, dative and
+// two-way prepositions each teach their own time word (für, seit, vor, in);
+// here the four stand side by side, with ab, bis and lang — the mistake
+// every English speaker makes (I've been here for two years).
+//   s1.times — one contrast sheet, our own drills. No book chapter.
+cxPack({
+  id: "s1-times",
+  sections: {
+    "s1.times": {
+      testout: { n: 7, miss: 1 },
+      rules: {
+        "ti.seit": "seit + dative + present: it started and still goes on",
+        "ti.vor": "vor + dative: … ago",
+        "ti.in": "in + dative: a point in the future",
+        "ti.dur": "How long: für (planned), or just zwei Stunden (lang)",
+      },
+      sheets: [
+        { id: "cx.ti1", title: "seit, vor, für or in?", qn: 3,
+          struct: [["Ich wohne", "verb"], ["seit", "pre"], ["zwei Jahren", "thing"], ["hier", "end"]],
+          why: "English *for* and *in* hide four German words. Ask yourself one question: is it **still going on**, is it **over**, is it **still to come**, or do you only say **how long** it takes?",
+          rid: ["ti.seit", "ti.vor", "ti.in", "ti.dur"],
+          rules: [
+            "It started in the past and **still goes on**: **seit** + dative, with the verb in the **present**. Ich **wohne seit** zwei Jahren hier. · Seit **wann lernst** du Deutsch? — Seit **einem Jahr**.",
+            "It is **over**; you count back from now: **vor** + dative = *ago*. The verb is in the past. Ich bin **vor** einem Jahr in die Schweiz **gekommen**. · **Vor** drei Tagen war ich krank.",
+            "It is **still to come**; you count forward from now: **in** + dative. Der Kurs beginnt **in** einer Woche. · **In** zwei Monaten ziehen wir um.",
+            "Only **how long** it takes: the time alone, often with **lang**: Ich habe **zwei Stunden (lang)** gewartet. For a time you plan ahead: **für** + accusative: Wir fahren **für einen Monat** nach Portugal.",
+          ],
+          table: { head: ["", "means", "example"], rows: [
+            ["seit", "since, for", "**seit** einem Jahr"],
+            ["vor", "ago", "**vor** einem Jahr"],
+            ["in", "from now", "**in** einem Jahr"],
+            ["für", "planned", "**für** ein Jahr"],
+            ["(lang)", "how long", "ein Jahr **lang**"],
+          ] },
+          ex: [
+            ["Wir **sind seit** zehn Jahren verheiratet.", "We've been married for ten years."],
+            ["Der Bus ist **vor** fünf Minuten abgefahren.", "The bus left five minutes ago."],
+            ["**In** einer Stunde bin ich zu Hause.", "I'll be home in an hour."],
+            ["Sie hat **drei Jahre lang** in Genf studiert.", "She studied in Geneva for three years."],
+          ],
+          trap: "*I've been living here for two years* is the present with **seit**: Ich **wohne seit** zwei Jahren hier, not ~~Ich habe für zwei Jahre hier gewohnt~~. In the past form you'd be saying that you no longer live here.",
+          quiz: [
+            { at: "r1", k: "pick", q: "Ich arbeite ___ drei Jahren bei der Post. (and I still do)", o: ["seit", "für", "vor"], a: 0, why: "It still goes on: **seit** + dative." },
+            { at: "r1", k: "pick", q: "Wir ___ uns seit der Schule.", o: ["kennen", "haben gekannt", "kannten"], a: 0, why: "With seit, what still goes on is in the **present**: kennen." },
+            { at: "r2", k: "pick", q: "Der Unfall ist ___ einer Stunde passiert.", o: ["vor", "seit", "für"], a: 0, why: "An hour *ago*: **vor**." },
+            { at: "r2", k: "type", cx: true, q: "Ich habe ihn ___ zwei Wochen gesehen. (two weeks ago)", a: ["vor"], r: ["ti.vor"], why: "*ago* is **vor**, before the time." },
+            { at: "r3", k: "pick", q: "Die Ferien beginnen ___ drei Tagen.", o: ["in", "nach", "seit"], a: 0, why: "Three days from now: **in**." },
+            { at: "r4", k: "pick", q: "Gestern habe ich ___ telefoniert.", o: ["eine Stunde lang", "seit einer Stunde", "vor einer Stunde lang"], a: 0, why: "Only how long it took: **eine Stunde (lang)**." },
+            { at: "r4", k: "pick", q: "Er fährt im Juli ___ zwei Wochen nach Kanada.", o: ["für", "seit", "vor"], a: 0, why: "A time you plan ahead: **für**." },
+            { at: "table", k: "pick", q: "Which one is *a month ago*?", o: ["vor einem Monat", "seit einem Monat", "in einem Monat"], a: 0, why: "*ago* is **vor**." },
+            { at: "trap", k: "pick", q: "*I've been learning German for a year:*", o: ["Ich lerne seit einem Jahr Deutsch.", "Ich habe für ein Jahr Deutsch gelernt.", "Ich lerne für ein Jahr Deutsch."], a: 0, why: "It still goes on: the present with **seit**." },
+          ] },
+      ],
+      diag: [
+        { t: "swap", from: "^(fur|vor|in|ab|von|wahrend)$", to: "^seit$", rule: "ti.seit", hard: true, msg: "It started in the past and still goes on: **seit**." },
+        { t: "swap", from: "^(seit|fur|in|nach|bevor)$", to: "^vor$", rule: "ti.vor", hard: true, msg: "It's over, and you count back from now (*ago*): **vor**." },
+        { t: "swap", from: "^(nach|vor|seit|fur|zu)$", to: "^in$", rule: "ti.in", hard: true, msg: "It's still to come, counted from now: **in**." },
+        { t: "swap", from: "^(seit|vor|in|wahrend)$", to: "^fur$", rule: "ti.dur", hard: true, msg: "A time you plan ahead: **für** + accusative." },
+        { t: "extra", tok: "^(fur|seit|vor)$", rule: "ti.dur", msg: "Only how long it took: leave out **{typed}**, the time is enough." },
+        { t: "swap", from: "^(jahre|monate|tage)$", to: "^(jahren|monaten|tagen)$", rule: "", hard: true, msg: "seit, vor and in take the dative here, and the dative plural ends in **-n**: **{right}**." },
+        { t: "swap", from: "^(ein|einen|eine)$", to: "^(einem|einer)$", rule: "", hard: true, msg: "seit, vor and in take the dative here: **{right}**." },
+        { t: "swap", from: "^(einem|einer)$", to: "^(einen|eine|ein)$", rule: "ti.dur", hard: true, msg: "How long, with or without für, is the accusative: **{right}**." },
+      ],
+      drills: [
+        { id: "dti.p", t: "pick", title: "Which time word?", how: "Still going on? seit. Over? vor. Still to come? in. Planned ahead? für.", items: [
+          { q: "Meine Eltern wohnen ___ vierzig Jahren im gleichen Haus.", o: ["seit", "vor", "für", "in"], a: ["seit"], r: ["ti.seit"] },
+          { q: "___ vierzig Jahren haben sie das Haus gekauft.", o: ["Vor", "Seit", "Für", "In"], a: ["Vor"], r: ["ti.vor"] },
+          { q: "Warte bitte, ich bin ___ zehn Minuten fertig.", o: ["in", "vor", "seit", "nach"], a: ["in"], r: ["ti.in"] },
+          { q: "Der Kurs läuft schon ___ einem Monat.", o: ["seit", "für", "in", "vor"], a: ["seit"], r: ["ti.seit"] },
+          { q: "Ich habe die Wohnung nur ___ ein Jahr gemietet.", o: ["für", "seit", "vor", "in"], a: ["für"], r: ["ti.dur"] },
+          { q: "Unser Flug geht ___ zwei Stunden, wir müssen los!", o: ["in", "vor", "seit", "für"], a: ["in"], r: ["ti.in"] },
+          { q: "Mein Großvater ist ___ fünf Jahren gestorben.", o: ["vor", "seit", "in", "für"], a: ["vor"], r: ["ti.vor"] },
+          { q: "Ich habe ___ drei Tagen Kopfschmerzen und nehme Tabletten.", o: ["seit", "vor", "in", "für"], a: ["seit"], r: ["ti.seit"] },
+          { q: "Sie geht im Herbst ___ sechs Monate nach England.", o: ["für", "seit", "vor", "in"], a: ["für"], r: ["ti.dur"] },
+          { q: "Wir haben uns ___ einer Woche kennengelernt.", o: ["vor", "in", "seit", "für"], a: ["vor"], r: ["ti.vor"] },
+        ] },
+        { id: "dti.t", t: "type", title: "The time word", how: "Write the missing word: seit, vor, in, für or lang.", items: [
+          { q: "Ich lerne ___ einem halben Jahr Deutsch. (I still do)", a: ["seit"], r: ["ti.seit"] },
+          { q: "Das Paket ist ___ einer Stunde gekommen. (ago)", a: ["vor"], r: ["ti.vor"] },
+          { q: "Der Zug fährt ___ fünf Minuten ab. (from now)", a: ["in"], r: ["ti.in"] },
+          { q: "Wir haben zwei Stunden ___ auf den Arzt gewartet. (how long)", a: ["lang", "lange"], r: ["ti.dur"] },
+          { q: "Ich brauche das Auto nur ___ einen Tag. (planned)", a: ["für"], r: ["ti.dur"] },
+          { q: "___ wann wohnst du in Winterthur?", a: ["Seit"], r: ["ti.seit"] },
+          { q: "___ hundert Jahren gab es hier noch keine Autos.", a: ["Vor"], r: ["ti.vor"] },
+          { q: "Sie hat ___ drei Wochen Geburtstag. (still to come)", a: ["in"], r: ["ti.in"] },
+          { q: "Er ist ___ gestern krank. (he still is)", a: ["seit"], r: ["ti.seit"] },
+          { q: "Meine Schwester war zehn Jahre ___ Krankenschwester. (how long)", a: ["lang", "lange"], r: ["ti.dur"] },
+        ] },
+        { id: "dti.f", t: "type", title: "The time in its form", how: "Write the time in brackets in the right case.", items: [
+          { q: "Ich bin seit ___ hier. (ein Monat)", a: ["einem Monat"], r: ["ti.seit"] },
+          { q: "Der Film hat vor ___ angefangen. (eine halbe Stunde)", a: ["einer halben Stunde"], r: ["ti.vor"] },
+          { q: "In ___ ziehen wir um. (zwei Monate)", a: ["zwei Monaten"], r: ["ti.in"] },
+          { q: "Wir fahren für ___ ans Meer. (ein Monat)", a: ["einen Monat"], r: ["ti.dur"] },
+          { q: "Vor ___ war ich noch in Mexiko. (drei Jahre)", a: ["drei Jahren"], r: ["ti.vor"] },
+          { q: "Sie arbeitet seit ___ nicht mehr. (die Geburt)", a: ["der Geburt"], r: ["ti.seit"] },
+          { q: "Ich habe ___ lang nichts gegessen. (ein ganzer Tag)", a: ["einen ganzen Tag"], r: ["ti.dur"] },
+          { q: "In ___ ist Weihnachten! (eine Woche)", a: ["einer Woche"], r: ["ti.in"] },
+          { q: "Seit ___ mache ich jeden Morgen Yoga. (der Sommer)", a: ["dem Sommer"], r: ["ti.seit"] },
+        ] },
+        { id: "dti.a", t: "answer", title: "How long? Since when? When?", how: "Answer with the time in brackets. A short answer is fine.", items: [
+          { q: "«Seit wann wohnen Sie hier?» (two years)", a: ["Seit zwei Jahren.", "Ich wohne seit zwei Jahren hier.", "Ich wohne hier seit zwei Jahren.", "Ich lebe seit zwei Jahren hier."], r: ["ti.seit"] },
+          { q: "«Wann bist du in die Schweiz gekommen?» (three years ago)", a: ["Vor drei Jahren.", "Ich bin vor drei Jahren in die Schweiz gekommen.", "Ich bin vor drei Jahren gekommen."], r: ["ti.vor"] },
+          { q: "«Wann kommt der nächste Bus?» (in ten minutes)", a: ["In zehn Minuten.", "Der nächste Bus kommt in zehn Minuten.", "Er kommt in zehn Minuten."], r: ["ti.in"] },
+          { q: "«Wie lange haben Sie dort gearbeitet?» (five years, not any more)", a: ["Fünf Jahre.", "Fünf Jahre lang.", "Ich habe fünf Jahre dort gearbeitet.", "Ich habe dort fünf Jahre gearbeitet.", "Ich habe fünf Jahre lang dort gearbeitet.", "Ich habe dort fünf Jahre lang gearbeitet."], r: ["ti.dur"] },
+          { q: "«Wie lange lernst du schon Deutsch?» (a year)", a: ["Seit einem Jahr.", "Schon seit einem Jahr.", "Ich lerne seit einem Jahr Deutsch.", "Ich lerne schon seit einem Jahr Deutsch.", "Ein Jahr.", "Schon ein Jahr."], r: ["ti.seit"] },
+          { q: "«Wann hast du Lea zum letzten Mal gesehen?» (a month ago)", a: ["Vor einem Monat.", "Ich habe Lea vor einem Monat gesehen.", "Ich habe sie vor einem Monat gesehen.", "Ich habe sie vor einem Monat zum letzten Mal gesehen."], r: ["ti.vor"] },
+          { q: "«Wann bekomme ich die Antwort?» (in a week)", a: ["In einer Woche.", "Sie bekommen die Antwort in einer Woche.", "Du bekommst die Antwort in einer Woche."], r: ["ti.in"] },
+          { q: "«Für wie lange brauchen Sie das Zimmer?» (three nights)", a: ["Für drei Nächte.", "Drei Nächte.", "Ich brauche es für drei Nächte.", "Ich brauche das Zimmer für drei Nächte."], r: ["ti.dur"] },
+        ] },
+        { id: "dti.c", t: "compose", low: true, end: true, title: "Build the sentence", how: "Build the sentence. Put each word in its form; the brackets say the tense where it isn't the present.", items: [
+          { w: ["ich", "arbeiten", "seit", "ein Jahr", "in Bern"], a: ["Ich arbeite seit einem Jahr in Bern."], r: ["ti.seit"] },
+          { w: ["wir", "heiraten", "vor", "zehn Jahre", "(Perfekt)"], a: ["Wir haben vor zehn Jahren geheiratet."], r: ["ti.vor"] },
+          { w: ["der Film", "beginnen", "in", "eine Stunde"], a: ["Der Film beginnt in einer Stunde."], r: ["ti.in"], cap: true },
+          { w: ["sie", "(she)", "fahren", "für", "ein Monat", "nach Italien"], a: ["Sie fährt für einen Monat nach Italien."], r: ["ti.dur"] },
+          { w: ["seit", "wann", "du", "haben", "Fieber"], a: ["Seit wann hast du Fieber?"], r: ["ti.seit"] },
+          { w: ["ich", "warten", "eine Stunde", "lang", "(Perfekt)"], a: ["Ich habe eine Stunde lang gewartet."], r: ["ti.dur"] },
+          { w: ["in", "drei Wochen", "wir", "haben", "Ferien"], a: ["In drei Wochen haben wir Ferien.", "Wir haben in drei Wochen Ferien."], r: ["ti.in"] },
+          { w: ["vor", "ein Monat", "ich", "sein", "in Paris", "(Präteritum)"], a: ["Vor einem Monat war ich in Paris.", "Ich war vor einem Monat in Paris."], r: ["ti.vor"] },
+        ] },
+        { id: "dp.ti", t: "translate", end: true, title: "Say it in German", how: "Translate it. First ask: still going on, over, or still to come?", items: [
+          { q: "I've been living in Zurich for three years.", a: ["Ich wohne seit drei Jahren in Zürich.", "Ich lebe seit drei Jahren in Zürich."], r: ["ti.seit"] },
+          { q: "I came to Switzerland two years ago.", a: ["Ich bin vor zwei Jahren in die Schweiz gekommen.", "Ich kam vor zwei Jahren in die Schweiz."], r: ["ti.vor"] },
+          { q: "We're moving in a month.", a: ["Wir ziehen in einem Monat um.", "In einem Monat ziehen wir um."], also: ["Wir zügeln in einem Monat."], r: ["ti.in"] },
+          { q: "I waited for two hours.", a: ["Ich habe zwei Stunden gewartet.", "Ich habe zwei Stunden lang gewartet."], r: ["ti.dur"] },
+          { q: "How long have you known Tom? (du)", a: ["Wie lange kennst du Tom schon?", "Wie lange kennst du Tom?", "Seit wann kennst du Tom?", "Wie lange kennst du schon Tom?"], r: ["ti.seit"] },
+          { q: "The train left ten minutes ago.", a: ["Der Zug ist vor zehn Minuten abgefahren.", "Der Zug fuhr vor zehn Minuten ab."], r: ["ti.vor"] },
+          { q: "My appointment is in half an hour.", a: ["Mein Termin ist in einer halben Stunde.", "In einer halben Stunde ist mein Termin."], r: ["ti.in"] },
+          { q: "He's going to Spain for a week.", a: ["Er fährt für eine Woche nach Spanien.", "Er geht für eine Woche nach Spanien.", "Er fliegt für eine Woche nach Spanien.", "Er reist für eine Woche nach Spanien.", "Er fährt eine Woche nach Spanien.", "Er geht eine Woche nach Spanien."], r: ["ti.dur"] },
+        ] },
+        { id: "dw.ti", t: "write", end: true, title: "Your own times", how: "Write what is true for you. Saved for Claude to correct.", items: [
+          { q: "Since when have you lived where you live now?", model: ["Ich wohne seit vier Jahren in Luzern."], r: ["ti.seit"] },
+          { q: "Since when have you been learning German, and how?", model: ["Ich lerne seit einem Jahr Deutsch, jeden Tag eine Stunde."], r: ["ti.seit"] },
+          { q: "When did you come to Switzerland, or to your town?", model: ["Ich bin vor sechs Jahren in die Schweiz gekommen."], r: ["ti.vor"] },
+          { q: "Something you did a week ago.", model: ["Vor einer Woche habe ich meine Tante besucht."], r: ["ti.vor"] },
+          { q: "What are you doing in a month?", model: ["In einem Monat fahre ich mit Freunden ins Tessin."], r: ["ti.in"] },
+          { q: "What starts in a few minutes or hours?", model: ["In zwei Stunden beginnt mein Training."], r: ["ti.in"] },
+          { q: "How long did you live or work somewhere before?", model: ["Ich habe drei Jahre lang in einem Restaurant gearbeitet."], r: ["ti.dur"] },
+          { q: "A trip you're planning: where to and for how long?", model: ["Im August fahre ich für zwei Wochen nach Mexiko."], r: ["ti.dur"] },
+        ] },
+      ],
+    },
+  },
+});
+
+cxJournal([
+  { id: "w.mytimeline", th: "me", lv: "A2", de: "Mein Leben in Zahlen", t: "Your life so far in five or six sentences: what you did years ago and for how long, what you have been doing for a while, and what comes in a few months.", help: ["Vor … Jahren …", "Seit … wohne ich …", "… Jahre lang …", "In … Monaten …"], sec: "s1.times" },
+]);

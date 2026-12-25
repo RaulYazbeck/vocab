@@ -34,6 +34,8 @@ const HELP = () => {
     S.course.since = addDays(studyToday(), -2); S.course.last = addDays(studyToday(), -2);
     ["pr1", "pr2", "pr3", "pr4", "pr5", "im1", "im2", "im3", "pf1", "pt11", "pt12", "pt13"].forEach(id => { S.verb.sh[id] = 100; });
     delete S.verb.sh.pr7; S.verb.su = {}; S.verb.ns = 0;
+    // (81 lessons: a learner this early needs a date some 10 months away to have breaks)
+    S.path.deadline = addDays(studyToday(), 330);
     S.path.plan = null; invalidatePathScan();
     ok(cxCurrentLesson() && cxCurrentLesson().id === "s0.verbs", `the lesson under way: the Präsens lesson (${(cxCurrentLesson() || {}).id})`);
     ok(JSON.stringify(vxSheetsToday()) === JSON.stringify(["pr7"]), `today's sheet: the one left, pr7 (${vxSheetsToday()})`);

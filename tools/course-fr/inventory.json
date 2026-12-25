@@ -328,7 +328,8 @@
    "C'est, il est, il y a",
    "Posesivos: mon, ma, mes · son, sa, leur",
    "Demostrativos y de: le vélo de Paul",
-   "Énfasis y respuestas cortas"
+   "Énfasis y respuestas cortas",
+   "Celui, celle · le mien, la tienne"
   ],
   "exercises": [
    {
@@ -474,6 +475,42 @@
     "section": "Énfasis y respuestas cortas",
     "type": "write-own",
     "items": 6
+   },
+   {
+    "id": "3.25",
+    "section": "Celui, celle · le mien, la tienne",
+    "type": "fill",
+    "items": 12
+   },
+   {
+    "id": "3.26",
+    "section": "Celui, celle · le mien, la tienne",
+    "type": "transform",
+    "items": 10
+   },
+   {
+    "id": "3.27",
+    "section": "Celui, celle · le mien, la tienne",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "3.28",
+    "section": "Celui, celle · le mien, la tienne",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "3.29",
+    "section": "Celui, celle · le mien, la tienne",
+    "type": "translate",
+    "items": 12
+   },
+   {
+    "id": "3.30",
+    "section": "Celui, celle · le mien, la tienne",
+    "type": "write-own",
+    "items": 8
    }
   ]
  },
@@ -1173,7 +1210,8 @@
    "Modales en pasado y condicional",
    "Passé simple",
    "Futur antérieur",
-   "El participio con avoir"
+   "El participio con avoir",
+   "Être, avoir y los verbos de todos los días"
   ],
   "exercises": [
    {
@@ -1583,6 +1621,36 @@
     "section": "El participio con avoir",
     "type": "write-own",
     "items": 6
+   },
+   {
+    "id": "9.69",
+    "section": "Être, avoir y los verbos de todos los días",
+    "type": "fill",
+    "items": 14
+   },
+   {
+    "id": "9.70",
+    "section": "Être, avoir y los verbos de todos los días",
+    "type": "transform",
+    "items": 12
+   },
+   {
+    "id": "9.71",
+    "section": "Être, avoir y los verbos de todos los días",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "9.72",
+    "section": "Être, avoir y los verbos de todos los días",
+    "type": "translate",
+    "items": 12
+   },
+   {
+    "id": "9.73",
+    "section": "Être, avoir y los verbos de todos los días",
+    "type": "write-own",
+    "items": 8
    }
   ]
  },
@@ -2510,7 +2578,10 @@
    "Pedir en el café y el restaurante",
    "En el médico y la farmacia",
    "Reservar y reclamar",
-   "Dar y defender una opinión"
+   "Dar y defender una opinión",
+   "Rentar y vivir en un departamento",
+   "El trabajo: la entrevista y la oficina",
+   "Trámites: el guichet, los documentos"
   ],
   "exercises": [
    {
@@ -2750,6 +2821,96 @@
    {
     "id": "19.40",
     "section": "Dar y defender una opinión",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.41",
+    "section": "Rentar y vivir en un departamento",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.42",
+    "section": "Rentar y vivir en un departamento",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.43",
+    "section": "Rentar y vivir en un departamento",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.44",
+    "section": "Rentar y vivir en un departamento",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.45",
+    "section": "Rentar y vivir en un departamento",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.46",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.47",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.48",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.49",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.50",
+    "section": "El trabajo: la entrevista y la oficina",
+    "type": "write-own",
+    "items": 6
+   },
+   {
+    "id": "19.51",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "order",
+    "items": 8
+   },
+   {
+    "id": "19.52",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "answer",
+    "items": 10
+   },
+   {
+    "id": "19.53",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "compose",
+    "items": 8
+   },
+   {
+    "id": "19.54",
+    "section": "Trámites: el guichet, los documentos",
+    "type": "translate",
+    "items": 8
+   },
+   {
+    "id": "19.55",
+    "section": "Trámites: el guichet, los documentos",
     "type": "write-own",
     "items": 6
    }

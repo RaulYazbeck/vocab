@@ -69,6 +69,16 @@ cxPack({
           { q: "Vous sommiez contents ?", a: ["Vous étiez contents ?"], r: ["gs:im1.r3"], vf: [["être", "im", "vous"]] },
           { q: "Tu avait raison.", a: ["Tu avais raison."], r: ["gs:im1.r2"], vf: [["avoir", "im", "tu"]] },
         ] },
+        { id: "fx.im.3", t: "answer", end: true, title: "¿Cómo era antes?", how: "Oración completa en imparfait, con lo del paréntesis.", items: [
+          { q: "Tu habitais où quand tu étais petit ? (à Puebla)", a: ["J'habitais à Puebla.", "Quand j'étais petit, j'habitais à Puebla."], also: ["Je vivais à Puebla."], r: ["gs:im1.r2", "gs:im2.r1"] },
+          { q: "Il faisait quel temps ? (froid)", a: ["Il faisait froid."], also: ["Il faisait très froid."], r: ["gs:im2.r1"], vf: [["faire", "im", "il"]] },
+          { q: "Vous mangiez à quelle heure ? (à deux heures, nous)", a: ["Nous mangions à deux heures.", "On mangeait à deux heures."], r: ["gs:im3.r1"] },
+          { q: "Elle travaillait où avant ? (dans une banque)", a: ["Elle travaillait dans une banque.", "Avant, elle travaillait dans une banque."], r: ["gs:im1.r2"], vf: [["travailler", "im", "elle"]] },
+          { q: "Tes grands-parents avaient des animaux ? (oui, des poules)", a: ["Oui, ils avaient des poules."], also: ["Oui, mes grands-parents avaient des poules."], r: ["gs:im1.r2"], vf: [["avoir", "im", "ils"]] },
+          { q: "Tu étais content ? (non, triste)", a: ["Non, j'étais triste."], r: ["gs:im1.r3"], vf: [["être", "im", "je"]] },
+          { q: "Vous alliez à l'école à pied ? (oui, nous)", a: ["Oui, nous allions à l'école à pied.", "Oui, on allait à l'école à pied."], also: ["Oui, nous y allions à pied.", "Oui, on y allait à pied."], r: ["gs:im1.r1", "gs:im2.r1"] },
+          { q: "Qu'est-ce que tu faisais le dimanche ? (jouer au foot)", a: ["Je jouais au foot.", "Le dimanche, je jouais au foot."], r: ["gs:im2.r1"], vf: [["jouer", "im", "je"]] },
+        ] },
         // ── 9.30: production — from Spanish ──
         { id: "f9.30", ex: "9.30", t: "translate", end: true, title: "Dilo en francés", how: "Traduce. Copretérito → imparfait.", items: [
           { q: "Antes vivía en México.", a: ["Avant, j'habitais au Mexique.", "Avant, je vivais au Mexique.", "Avant, j'habitais à Mexico.", "Avant, je vivais à Mexico.", "J'habitais au Mexique avant.", "Je vivais au Mexique avant.", "J'habitais à Mexico avant.", "Je vivais à Mexico avant."], also: ["Auparavant, j'habitais au Mexique."], r: ["gs:im2.r1", "gs:im1.r2"] },
@@ -81,6 +91,18 @@ cxPack({
           { q: "Yo quería ser maestra.", a: ["Je voulais être professeur.", "Je voulais être professeure.", "Je voulais être prof.", "Je voulais être maîtresse.", "Je voulais être institutrice.", "Je voulais devenir professeur.", "Je voulais être enseignante.", "Je voulais devenir professeure.", "Je voulais devenir prof."], also: ["Je voulais devenir institutrice.", "Je voulais devenir enseignante."], r: ["gs:im1.r1"], vf: [["vouloir", "im", "je"]] },
           { q: "Mi papá trabajaba mucho.", a: ["Mon père travaillait beaucoup.", "Mon papa travaillait beaucoup."], r: ["gs:im1.r2", "gs:im2.r1"], vf: [["travailler", "im", "il"]] },
           { q: "La tienda cerraba a las ocho.", a: ["Le magasin fermait à huit heures.", "Le magasin fermait à vingt heures."], also: ["À huit heures, le magasin fermait.", "À vingt heures, le magasin fermait.", "La boutique fermait à huit heures.", "La boutique fermait à vingt heures."], r: ["gs:im1.r2", "gs:im2.r1"], vf: [["fermer", "im", "il"]] },
+        ] },
+        { id: "fx.im.4", t: "translate", end: true, title: "Dilo en francés: antes", how: "Traduce. *Era, tenía, íbamos*: imparfait.", items: [
+          { q: "Mi abuela cocinaba muy bien.", a: ["Ma grand-mère cuisinait très bien.", "Ma grand-mère faisait très bien la cuisine."], also: ["Ma grand-mère cuisinait vraiment bien."], r: ["gs:im1.r2", "gs:im2.r1"] },
+          { q: "Teníamos un carro rojo.", a: ["Nous avions une voiture rouge.", "On avait une voiture rouge."], r: ["gs:im1.r1"] },
+          { q: "Era tarde y llovía.", a: ["Il était tard et il pleuvait."], r: ["gs:im2.r1", "gs:im1.r3"] },
+          { q: "Ellos iban al mercado cada sábado.", a: ["Ils allaient au marché tous les samedis.", "Ils allaient au marché chaque samedi.", "Ils allaient au marché le samedi."], r: ["gs:im2.r1"], vf: [["aller", "im", "ils"]] },
+          { q: "¿Qué comías en la mañana?", a: ["Qu'est-ce que tu mangeais le matin ?", "Tu mangeais quoi le matin ?"], also: ["Que mangeais-tu le matin ?", "Qu'est-ce que vous mangiez le matin ?", "Le matin, tu mangeais quoi ?", "Le matin, qu'est-ce que tu mangeais ?"], r: ["gs:im3.r1"] },
+          { q: "Yo dormía cuando llamaste.", a: ["Je dormais quand tu as appelé.", "Je dormais quand tu as téléphoné.", "Je dormais quand tu m'as appelé."], also: ["Quand tu as appelé, je dormais.", "Je dormais quand tu m'as téléphoné.", "Je dormais quand vous avez appelé.", "Je dormais lorsque tu as appelé."], r: ["gs:im2.r3"] },
+          { q: "No había internet.", a: ["Il n'y avait pas Internet.", "Il n'y avait pas d'Internet."], also: ["On n'avait pas Internet."], r: ["gs:im1.r2"], vf: [["avoir", "im", "il"]] },
+          { q: "Mis hermanos estudiaban mucho.", a: ["Mes frères étudiaient beaucoup."], also: ["Mes frères travaillaient beaucoup.", "Mes frères et sœurs étudiaient beaucoup."], r: ["gs:im1.r2"] },
+          { q: "Queríamos vivir en Francia.", a: ["Nous voulions vivre en France.", "On voulait vivre en France."], also: ["Nous voulions habiter en France.", "On voulait habiter en France."], r: ["gs:im1.r1"] },
+          { q: "Ella siempre llegaba a tiempo.", a: ["Elle arrivait toujours à l'heure."], also: ["Elle arrivait toujours à temps."], r: ["gs:im2.r1"], vf: [["arriver", "im", "elle"]] },
         ] },
         // ── 9.31: production — write your own ──
         { id: "f9.31", ex: "9.31", t: "write", end: true, title: "Escribe la tuya", how: "Escríbelo con tus palabras. Se guarda para que Claude lo corrija.", items: [

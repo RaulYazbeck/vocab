@@ -202,8 +202,8 @@ cxPack({
         ] },
         // ── Production: say it ──
         { id: "dp.art", t: "translate", end: true, title: "Say it in German", how: "Translate. Watch the article and its ending.", items: [
-          { q: "This train goes to Basel.", a: ["Dieser Zug fährt nach Basel."], r: ["art.dies"] },
-          { q: "Which bus goes to the station?", a: ["Welcher Bus fährt zum Bahnhof?"], r: ["art.welch"] },
+          { q: "This train goes to Basel.", a: ["Dieser Zug fährt nach Basel."], also: ["Dieser Zug geht nach Basel."], r: ["art.dies"] },
+          { q: "Which bus goes to the station?", a: ["Welcher Bus fährt zum Bahnhof?"], also: ["Welcher Bus geht zum Bahnhof?"], r: ["art.welch"] },
           { q: "My parents live in Zürich.", a: ["Meine Eltern wohnen in Zürich."], r: ["art.poss"] },
           { q: "Is that your bag, Mrs Keller?", a: ["Ist das Ihre Tasche, Frau Keller?", "Frau Keller, ist das Ihre Tasche?"], r: ["art.ihr"] },
           { q: "Every day is different.", a: ["Jeder Tag ist anders."], r: ["art.dies"] },

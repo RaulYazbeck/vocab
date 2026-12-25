@@ -1,6 +1,6 @@
 // ── COURSE PACK (FRANÇAIS) · Stage 0 · los verbos del A1 ──
-// No sheets here: the lesson's sheets live in the verb track (pr1–pr7, fp1, fp2,
-// ip1, ip2, pc1). These are its drills: the tables made by the verb engine
+// No sheets here: the lesson's sheets live in the verb track (pr5, pr6, fp1, fp2,
+// ip1, ip2, pc1 — être, avoir, -er, aller… are s0.etre's, the second lesson). These are its drills: the tables made by the verb engine
 // (gen), then our own sentences, their forms checked by the engine (vf). Their
 // rules are the verb sheets' points ("gs:pr1.r2"): a miss names the sheet's
 // rule; the verb track keeps its own reviews. The inventory's 9.1–9.4.
@@ -16,13 +16,8 @@ cxPack({
       ],
       drills: [
         // ── the tables, made by the verb engine ──
-        { id: "fv.er", t: "type", title: "Verbos en -er", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["parler", "habiter", "travailler", "aimer", "chercher", "regarder", "écouter", "demander", "donner", "étudier"], tense: "pr" }, r: ["gs:pr1.r2"], n: 10 },
-        { id: "fv.orth", t: "type", title: "-er con cambio: mangeons, achète", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["manger", "commencer", "acheter", "appeler", "préférer", "espérer", "payer", "nettoyer"], tense: "pr" }, r: ["gs:pr2.r1", "gs:pr2.r2"], n: 10 },
-        { id: "fv.etre", t: "type", title: "être y avoir", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["être", "avoir"], tense: "pr" }, r: ["gs:pr3.r1", "gs:pr3.r2"], n: 12 },
-        { id: "fv.aller", t: "type", title: "aller, faire, venir, prendre", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["aller", "faire", "venir", "prendre", "apprendre", "comprendre"], tense: "pr" }, r: ["gs:pr4.r1", "gs:pr4.r2", "gs:pr4.r3"], n: 10 },
         { id: "fv.ir", t: "type", title: "Verbos en -ir", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["finir", "choisir", "partir", "dormir", "sortir", "ouvrir"], tense: "pr" }, r: ["gs:pr5.r1", "gs:pr5.r2"], n: 10 },
         { id: "fv.re", t: "type", title: "Verbos en -re", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["vendre", "attendre", "répondre", "entendre", "perdre", "descendre"], tense: "pr" }, r: ["gs:pr6.r2"], n: 10 },
-        { id: "fv.mod", t: "type", title: "pouvoir, vouloir, devoir, savoir", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["pouvoir", "vouloir", "devoir", "savoir"], tense: "pr" }, r: ["gs:pr7.r1", "gs:pr7.r2"], n: 12 },
         { id: "fv.ip", t: "type", title: "Órdenes: tu, nous, vous", how: "Escribe la orden, sin pronombre.", gen: { kind: "conj", verbs: ["parler", "regarder", "écouter", "finir", "attendre", "prendre", "venir", "faire", "aller"], tense: "ip" }, r: ["gs:ip1.r1", "gs:ip1.r2"], n: 10 },
         { id: "fv.pc", t: "type", title: "avoir + participio", how: "Escribe la forma del verbo.", gen: { kind: "conj", verbs: ["parler", "manger", "travailler", "finir", "choisir", "vendre", "attendre"], tense: "pc" }, r: ["gs:pc1.r1", "gs:pc1.r2"], n: 10 },
         // ── 9.1: the present in a sentence ──
@@ -39,19 +34,6 @@ cxPack({
           { q: "J'___ le bus. (attendre)", a: ["attends"], r: ["gs:pr6.r2"], vf: [["attendre", "pr", "je"]] },
           { q: "Tu ___ venir ce soir ? (pouvoir)", a: ["peux"], r: ["gs:pr7.r1"], vf: [["pouvoir", "pr", "tu"]] },
           { q: "Les enfants ___ jouer. (vouloir)", a: ["veulent"], r: ["gs:pr7.r2"], vf: [["vouloir", "pr", "ils"]] },
-        ] },
-        // ── être or avoir ──
-        { id: "fx.vb.1", t: "pick", title: "¿être o avoir?", how: "Cuidado con la edad, el hambre y el frío.", items: [
-          { q: "J'___ vingt ans.", o: ["ai", "suis", "est"], a: ["ai"], r: ["gs:pr3.r3"] },
-          { q: "Elle ___ mexicaine.", o: ["est", "a"], a: ["est"], r: ["gs:pr3.r1"] },
-          { q: "Tu ___ faim ?", o: ["as", "es"], a: ["as"], r: ["gs:pr3.r3"] },
-          { q: "Nous ___ fatigués.", o: ["sommes", "avons"], a: ["sommes"], r: ["gs:pr3.r1"] },
-          { q: "Il ___ froid : il met un pull.", o: ["a", "est"], a: ["a"], r: ["gs:pr3.r3"] },
-          { q: "Vous ___ soif ?", o: ["avez", "êtes"], a: ["avez"], r: ["gs:pr3.r3"] },
-          { q: "Ils ___ deux enfants.", o: ["ont", "sont"], a: ["ont"], r: ["gs:pr3.r2"] },
-          { q: "Ma grand-mère ___ quatre-vingts ans.", o: ["a", "est"], a: ["a"], r: ["gs:pr3.r3"] },
-          { q: "Les magasins ___ fermés.", o: ["sont", "ont"], a: ["sont"], r: ["gs:pr3.r1"] },
-          { q: "J'___ peur des chiens.", o: ["ai", "suis", "a"], a: ["ai"], r: ["gs:pr3.r3"] },
         ] },
         // ── 9.2: present → near future ──
         { id: "f9.2", ex: "9.2", t: "transform", title: "Del presente al futuro", how: "Ponlo en futur proche: **aller** + infinitivo.", place: false, items: [

@@ -568,7 +568,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   });
   await page.evaluate(() => { navDrawTabs(); const tabs = document.querySelector(".tabs-bottom").textContent; ok(/Course/.test(tabs) && !/Drills/.test(tabs), "the tabs have 📖 Course (Drills live inside it — one place, not two)");
     openSettingsPage("plan"); ok(/Grammar course/.test(document.getElementById("settings-panel").innerText) && /Grammar course[\s\S]*set by your finish date/.test(document.getElementById("settings-panel").innerText) && !/Minutes a day/.test(document.getElementById("settings-panel").innerText), "⚙️ Study plan: the grammar pace, set by the finish date (no minutes to pick)"); closeSettings(); });
-  // 🧩 Practise: three rows · ✅ Due today: today's share, listed, drilled alone
+  // 🧩 Practise: four rows · ✅ Due today: today's share, listed, drilled alone
   await page.evaluate(() => {
     const rs = Object.keys(CX.rules).slice(0, 2);
     Object.keys(CX.rules).forEach(r => { delete S.words["cx_" + r]; });
@@ -578,8 +578,8 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     const D = pathDues();
     renderDrills();
     const rows = [...document.querySelectorAll("#main-screen .gr-sheets > *")].map(b => b.innerText.replace(/\n/g, " "));
-    ok(rows.length === 3 && /Due today · \d+/.test(rows[0]) && /Weak spots/.test(rows[1]) && /Mixed/.test(rows[2]) && D.rules.fix.length === 1 && D.rules.due.length === 1,
-      `🧩 Practise: three rows, no lesson list (${rows.join(" | ")})`);
+    ok(rows.length === 4 && /Due today · \d+/.test(rows[0]) && /Weak spots/.test(rows[1]) && /Mixed/.test(rows[2]) && /Read and listen/.test(rows[3]) && D.rules.fix.length === 1 && D.rules.due.length === 1,
+      `🧩 Practise: four rows, no lesson list (${rows.join(" | ")})`);
     // the backlog your plan spreads over the next days isn't today's
     const plan = pathEnsurePlan(), all = pathReviewCandidates(), allN = all.fix.length + all.due.length;
     ok(!plan || D.words.fix.length + D.words.due.length === Math.max(0, allN - (plan.leave || 0)), `today's words only: ${D.words.fix.length + D.words.due.length} of ${allN} due (${plan ? plan.leave : 0} wait for later days)`);
@@ -622,7 +622,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     S.words["cx_" + rs[2]] = { st: 3, dueAt: studyDayStart(3) + 3600e3, correct: 2 };
     renderJourney();
     const m = document.getElementById("main-screen"), t = m.innerText;
-    ok(/Grammar/.test(t) && /\d+\/73/.test(t) && /on track|tight|behind/.test(t), "Journey: 📖 Grammar · lessons done · the pace, in a few words");
+    ok(/Grammar/.test(t) && /\d+\/81/.test(t) && /on track|tight|behind/.test(t), "Journey: 📖 Grammar · lessons done · the pace, in a few words");
     const days = m.querySelectorAll(".cx-wday");
     ok(days.length === 7 && days[0].classList.contains("on") && /📖/.test(days[0].textContent) && !m.querySelector(".jf-cx") && !/Today: \d+ reviews/.test(t), `the next 7 days, today's lesson lit; nothing under the bars, no long note (${[...days].map(d => d.textContent).join(" ")})`);
     ok(/🎯/.test(t) && !/Quests are sized/.test(t) && !/via the verb track/.test(t) && !!m.querySelector(".jl-cx") && !/📐 Grammar/.test(t), "the header: the goal date only, no long lines; the link opens the Course");
