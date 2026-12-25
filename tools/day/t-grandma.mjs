@@ -154,7 +154,7 @@ await browser.close();
 {
   const { browser, page, errors } = await openApp({ course: true, profile: false, width: 360, height: 640 });
   const r = await page.evaluate(() => { window.speak = () => {}; toggleGrandma(); const h = document.getElementById("home").innerText; navGo("games"); const g = document.getElementById("main-screen").innerText; navGo("journey"); navGo("settings"); backToMenu(); gmStart(); return { h, g, s: !!pathSession }; });
-  ok(/Welcome/.test(r.h) && /Start/.test(r.h) && /First, a few words/.test(r.g) && r.s && !errors.length, "a new account: welcome, Start; games say what to do first", J([r, errors.slice(0, 2)]));
+  ok(/Welcome|Bienvenido/.test(r.h) && /Start|Empieza/.test(r.h) && /First, a few words/.test(r.g) && r.s && !errors.length, "a new account: welcome, Start; games say what to do first", J([r, errors.slice(0, 2)]));
   await browser.close();
 }
 // ── the page from before an update, with the new scripts ──

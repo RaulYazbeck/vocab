@@ -212,7 +212,7 @@ for (const sc of SCENARIOS) {
     reference = await snap(s.phone.page); // (today's plan, made an hour before the other scenarios': the same one must come back)
     for (const how of ["cut", "gone", "packed"]) {
       await s.phone.page.close(); s.phone.page = null;
-      const pg = await s.phone.ctx.newPage(); await pg.goto(BASE + "/404");
+      const pg = await s.phone.ctx.newPage(); await pg.goto(BASE + "/sw.js");
       await pg.evaluate(([k, how]) => { const v = localStorage.getItem(k); if (how === "gone") localStorage.removeItem(k); else localStorage.setItem(k, how === "cut" ? v.slice(0, v.length >> 1) : "~Z1:900:123:abc"); }, [KEY, how]);
       await pg.close();
       await open(s.phone, today10 + 60e3); await study(s.phone.page, 3); await settle(s.phone.page);

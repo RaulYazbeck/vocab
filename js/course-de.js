@@ -1376,6 +1376,10 @@ function cxRulePool(rule) {
   Object.values(CX.sets).forEach(s => { if (s.gen) return; (s.items || []).forEach((item, i) => { if ((item.r || []).includes(rule)) out.push({ set: s.id, i, item }); }); });
   return out;
 }
+// A question answered by typing or building — not a choice, not my own text.
+function cxTypedEntry(e) { return !["pick", "respond", "open", "write"].includes(cxItemKind(cxSet(e.set), e.item)); }
+// A rule with nothing but choices: a right choice is all it can be asked.
+function cxChoiceOnly(rule) { const p = cxRulePool(rule); return p.length > 0 && !p.some(cxTypedEntry); }
 function cxReviewFor(rule, avoid = new Set()) {
   const ws = cxRuleWS(rule), st = (ws && ws.st) || 1;
   const pool = cxRulePool(rule).filter(e => !avoid.has(e.set + "#" + e.i));
@@ -1384,7 +1388,13 @@ function cxReviewFor(rule, avoid = new Set()) {
   // Stage 1–2: recognise or supply · 3–4: build or transform · 5+: produce.
   const want = st <= 2 ? [0, 1, 2] : st <= 4 ? [1, 2, 3] : [3, 4, 2];
   const fit = pool.filter(e => want.includes(lv(e)) && !["open", "write"].includes(cxItemKind(cxSet(e.set), e.item)));
-  const list = fit.length ? fit : pool;
+  let list = fit.length ? fit : pool;
+  // (a miss is only cleared by a typed answer: a rule whose easy questions are
+  // all choices gets the easiest of its others — it was asked for ever, stuck)
+  if (ws && (ws.lrn || ws.fl || ws.rp) && !list.some(cxTypedEntry)) {
+    const typed = pool.filter(cxTypedEntry), low = Math.min(...typed.map(lv));
+    if (typed.length) list = typed.filter(e => lv(e) === low);
+  }
   const C = S.course, k = C.rot[rule] || 0;
   C.rot[rule] = k + 1;
   return Object.assign({ rule, review: true }, list[k % list.length]);
@@ -2194,7 +2204,7 @@ function cxRecordAnswer(e, ok, res, opts = {}) {
       const from = ws.st;
       // (practice, or your own writing — not checked here: no step up)
       const free = opts.practice || opts.self;
-      const rr = free ? null : applyCorrect(ws, { quiet: true, kind: opts.kind || "recall" });
+      const rr = free ? null : applyCorrect(ws, { quiet: true, kind: opts.kind === "recognition" && !cxChoiceOnly(r) ? "recognition" : "recall" });
       if (free) { ws.lastAnsweredAt = Date.now(); ws.correct++; }
       if (r === e.rule || !out.rule) { out.rule = r; out.from = from; out.to = ws.st; out.events = rr ? rr.events : []; }
     });

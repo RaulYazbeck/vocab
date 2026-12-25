@@ -274,7 +274,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   };
 
   // ── the days ──
-  let ruleDue = 0, ruleWait = 0; // the most grammar rules due in one morning · the longest one waited past its date (days)
+  let ruleDue = 0, ruleWait = 0, ruleWho = ""; // the most grammar rules due in one morning · the longest one waited past its date (days)
   const days = [], day0 = studyToday();
   for (let day = 0; day < DAYS; day++) {
     if (day > 0) { off += 864e5; to8pm(); }
@@ -284,7 +284,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     const plan = pathEnsurePlan(pathScan(true));
     const target = plan ? plan.target : 0;
     ruleDue = Math.max(ruleDue, Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= Date.now()).length);
-    Object.keys(S.words).forEach(k => { const w = S.words[k]; if (/^cx_/.test(k) && w.st && w.dueAt) ruleWait = Math.max(ruleWait, Math.floor((Date.now() - w.dueAt) / 864e5)); });
+    Object.keys(S.words).forEach(k => { const w = S.words[k], d = /^cx_/.test(k) && w.st && w.dueAt ? Math.floor((Date.now() - w.dueAt) / 864e5) : 0; if (d > ruleWait) { ruleWait = d; ruleWho = `(${k.slice(3)}, ${today})`; } });
     if (PLACE > 0) {
       const now = Date.now(), c = placeCheckKeys().filter(k => S.words[k].dueAt <= now).length, all = pathScan(true).due, rd = Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= now).length;
       plStat.maxDue = Math.max(plStat.maxDue, all); plStat.days.push([c, all, rd]);
@@ -354,7 +354,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);
   }
-  roundTrips("the end"); log.push(sizes); log.push(`grammar rules due in one morning: ${ruleDue} at most · the longest wait past the date: ${ruleWait} days`);
+  roundTrips("the end"); log.push(sizes); log.push(`grammar rules due in one morning: ${ruleDue} at most · the longest wait past the date: ${ruleWait} days ${ruleWho}`);
 
   const scan1 = pathScan(true);
   log.push(`cards by stage 0-7: ${stages0} → ${stagesNow()} · met/known ${level0} → ${scan1.met}/${scan1.known}`);
