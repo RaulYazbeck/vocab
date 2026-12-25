@@ -1396,6 +1396,14 @@ sentences recorded (4,089 characters, 0 refused); 70,536 / 70,536 texts.
   each asked in the app's own dialog with Cancel in focus. (They were one tap from every deck's row.)
 - 24 Dec 2026 — ⚙️ has five pages, not six: Games joined Modes. An option shows only where it does something (speech
   recognition with the mic on, surprise rounds with Classic on).
+- 25 Dec 2026 (🎨 the Collection, both apps) — **What you win is shown, and changes something you see.** A theme now
+  colours the whole app (sky, Today card, glows: `--accent-rgb`, `--sky-1…3`), not just the buttons; every card pattern
+  is a drawing of its own; a boss skin has an aura and a line. A chest shows the prize itself with "Use it now"; the
+  Collection's tiles show the thing, not an emoji, and the ones to win can be looked at.
+- 25 Dec 2026 — **Ids never change, looks may:** looks that were twins were redrawn or renamed (Rose/Cherry/Coral,
+  Violet/Lavender, Hearts/Dots; the scorpion, octopus and T-rex skins, faces of ordinary bosses, are now a bee, a parrot
+  and a unicorn). What you own stays owned. All of it lives in `js/cosmetics.js` and `cosmetics.css`; `t-cosmetics.mjs`
+  measures that no two look alike and that every colour reads.
 
 ## 15. Parked — for later
 

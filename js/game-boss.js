@@ -290,7 +290,7 @@ registerGame({
     const skin = typeof activeBossSkin === "function" ? activeBossSkin() : null;
     const boss = mode === "deck" ? deckBoss(ctx.opts.deck) : mode === "minion" ? { icon: deckBoss(ctx.opts.deck).icon, name: deckBoss(ctx.opts.deck).name + " minion" }
       : mode === "world" ? { icon: world.icon, name: world.name }
-      : skin ? { icon: skin.icon, name: skin.name } : BOSSES[Math.floor((S.games.bossesDefeated || 0) / 3) % BOSSES.length];
+      : skin ? skin : BOSSES[Math.floor((S.games.bossesDefeated || 0) / 3) % BOSSES.length];
     // 👑 Deck boss: flawless — unless you brought ❤️ boss hearts, one
     // forgiven mistake each (spent as you make them). Minion: 3 lives.
     // A 💀 Sudden death twist added on the start card leaves them home.
@@ -307,8 +307,9 @@ registerGame({
 
     ctx.stage.innerHTML = `
       <div class="bb-arena" id="bb-arena">
-        <div class="bb-stage"><div class="bb-boss" id="bb-boss">${boss.icon}</div><div class="bb-shadow" aria-hidden="true"></div><div class="bb-slash" id="bb-slash" aria-hidden="true"></div></div>
+        <div class="bb-stage ${boss.q ? "skin" : ""}" ${boss.q ? `style="--aura:${boss.v}"` : ""}><div class="bb-boss" id="bb-boss">${boss.icon}</div><div class="bb-shadow" aria-hidden="true"></div><div class="bb-slash" id="bb-slash" aria-hidden="true"></div></div>
         <div class="bb-name">${mode === "deck" ? "👑 " : ""}${escapeHtml(boss.name)}${mode === "world" ? " · 🌋 world boss" : mode === "deck" || mode === "minion" ? ` · ${escapeHtml(getDeck(ctx.opts.deck).name)}` : ""}</div>
+        ${boss.q ? `<div class="bb-quote">“${escapeHtml(boss.q)}”</div>` : ""}
         ${mode === "deck" ? `<div class="bb-rule">${bring ? `The whole deck — ❤️ ×${bring} brought, one per mistake` : "The whole deck — one mistake and it escapes"}</div>` : mode === "minion" ? `<div class="bb-rule">${MINION_WORDS} words · 3 lives</div>` : ""}
         <div class="bb-hp"><div class="bb-hp-trail" id="bb-hp-trail"></div><div class="bb-hp-fill" id="bb-hp"></div></div>
         <div class="bb-hp-label" id="bb-hp-label"></div>

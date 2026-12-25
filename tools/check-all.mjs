@@ -93,6 +93,8 @@ const CHECKS = [
   C("day.t-nav-fr", "fr", "tools/day/t-nav.mjs", [], { browser: true, env: { APP: "fr" } }),
   C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
   // quests
+  C("quests.t-cosmetics", "de", "tools/quests/t-cosmetics.mjs", [], { browser: true }),
+  C("quests.t-cosmetics-fr", "fr", "tools/quests/t-cosmetics.mjs", [], { browser: true, env: { APP: "fr" } }),
   C("quests.t-quests", "de", "tools/quests/t-quests.mjs", [], { browser: true, slow: true }),
   C("quests.t-quests-fr", "fr", "tools/quests/t-quests.mjs", [], { browser: true, slow: true, env: { APP: "fr" } }),
   // sync

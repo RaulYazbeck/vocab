@@ -21,6 +21,8 @@
   --shadow-sm:   0 4px 16px rgba(0,0,0,0.35);
   --accent:      #F5A623;
   --accent-hi:   #FFD166;
+  --accent-rgb:  245,166,35;
+  --sky-1: 0,201,177; --sky-2: 245,166,35; --sky-3: 155,127,232; --sky-a: 1; /* the sky's colours: a theme brings its own (js/cosmetics.js) */
   --accent-dim:  rgba(245,166,35,0.13);
   --accent-glow: rgba(245,166,35,0.35);
   --teal:        #00C9B1;
@@ -68,10 +70,10 @@ body {
 .sky > .sky-orbs { inset:-6%; }
 .sky-orbs {
   background:
-    radial-gradient(ellipse 70% 55% at 10%  5%,  rgba(0,201,177,0.20)   0%, transparent 60%),
-    radial-gradient(ellipse 55% 45% at 90%  15%, rgba(245,166,35,0.16)  0%, transparent 55%),
-    radial-gradient(ellipse 65% 55% at 55%  90%, rgba(155,127,232,0.14) 0%, transparent 60%),
-    radial-gradient(ellipse 45% 40% at 85%  85%, rgba(0,201,177,0.09)   0%, transparent 50%);
+    radial-gradient(ellipse 70% 55% at 10%  5%,  rgba(var(--sky-1),calc(0.20 * var(--sky-a))) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 90%  15%, rgba(var(--sky-2),calc(0.16 * var(--sky-a))) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 55% at 55%  90%, rgba(var(--sky-3),calc(0.14 * var(--sky-a))) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 40% at 85%  85%, rgba(var(--sky-1),calc(0.09 * var(--sky-a))) 0%, transparent 50%);
   transform-origin:50% 50%;
   will-change:transform;
 }
@@ -251,22 +253,22 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
   opacity:0.85; pointer-events:none; transition:opacity 0.25s var(--ease);
 }
 .folder-card:nth-child(3n+2)::before {
-  background:radial-gradient(130% 90% at 85% -10%, rgba(245,166,35,0.12), transparent 60%);
+  background:radial-gradient(130% 90% at 85% -10%, rgba(var(--accent-rgb),0.12), transparent 60%);
 }
 .folder-card:nth-child(3n)::before {
   background:radial-gradient(130% 90% at 85% -10%, rgba(155,127,232,0.13), transparent 60%);
 }
 .folder-card:hover::before { opacity:1; }
 .folder-card.selected::before {
-  background:radial-gradient(130% 90% at 85% -10%, rgba(245,166,35,0.22), transparent 65%);
+  background:radial-gradient(130% 90% at 85% -10%, rgba(var(--accent-rgb),0.22), transparent 65%);
 }
 .folder-card:hover {
   background:var(--glass-hover); border-color:var(--border-hi);
   transform:translateY(-3px); box-shadow:0 14px 44px rgba(0,0,0,0.55);
 }
 .folder-card.selected {
-  background:var(--accent-dim); border:1.5px solid rgba(245,166,35,0.50);
-  box-shadow:0 0 0 1px rgba(245,166,35,0.2), 0 8px 28px rgba(245,166,35,0.10), var(--shadow-sm);
+  background:var(--accent-dim); border:1.5px solid rgba(var(--accent-rgb),0.50);
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.2), 0 8px 28px rgba(var(--accent-rgb),0.10), var(--shadow-sm);
 }
 .folder-check {
   position:absolute; top:10px; right:10px; width:19px; height:19px; border-radius:50%;
@@ -318,7 +320,7 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
 .fi-pill:hover { background:rgba(255,255,255,0.12); color:var(--text); }
 .fi-pill.active {
   border-color:var(--accent); background:var(--accent-dim); color:var(--accent);
-  font-weight:700; box-shadow:0 0 12px rgba(245,166,35,0.2);
+  font-weight:700; box-shadow:0 0 12px rgba(var(--accent-rgb),0.2);
 }
 .fi-start {
   width:100%; height:48px;
@@ -329,8 +331,8 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
   animation:startGlow 3s ease-in-out infinite;
 }
 @keyframes startGlow {
-  0%,100% { box-shadow:0 4px 18px rgba(245,166,35,0.35); }
-  50%     { box-shadow:0 4px 28px rgba(245,166,35,0.55); }
+  0%,100% { box-shadow:0 4px 18px rgba(var(--accent-rgb),0.35); }
+  50%     { box-shadow:0 4px 28px rgba(var(--accent-rgb),0.55); }
 }
 .fi-start:hover { transform:translateY(-1px); }
 
@@ -376,7 +378,7 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
 /* ── INLINE BADGES ─────────────── */
 .streak-badge     { display:inline-block; font-size:11px; padding:2px 8px; border-radius:6px; background:var(--teal-dim);   color:var(--teal);   font-weight:600; border:1px solid rgba(0,201,177,0.25); }
 .mastered-badge   { display:inline-block; font-size:11px; padding:2px 8px; border-radius:6px; background:var(--purple-dim); color:var(--purple); font-weight:600; border:1px solid rgba(155,127,232,0.25); }
-.masteryplus-badge{ display:inline-block; font-size:11px; padding:2px 8px; border-radius:6px; background:var(--accent-dim); color:var(--accent); font-weight:600; border:1px solid rgba(245,166,35,0.35); }
+.masteryplus-badge{ display:inline-block; font-size:11px; padding:2px 8px; border-radius:6px; background:var(--accent-dim); color:var(--accent); font-weight:600; border:1px solid rgba(var(--accent-rgb),0.35); }
 
 /* ── MILESTONE FLASH (used inline by JS) ── */
 @keyframes milestoneIn  { from{opacity:0;transform:translateX(-50%) translateY(-10px);} to{opacity:1;transform:translateX(-50%) translateY(0);} }
@@ -391,7 +393,7 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
   outline:none; margin-bottom:10px; transition:all 0.2s var(--ease); caret-color:var(--accent);
 }
 .german-input::placeholder { color:var(--text-3); font-family:'DM Sans',sans-serif; font-size:14px; }
-.german-input:focus  { border-color:var(--accent);  background:rgba(245,166,35,0.06);  box-shadow:0 0 0 3px rgba(245,166,35,0.14); }
+.german-input:focus  { border-color:var(--accent);  background:rgba(var(--accent-rgb),0.06);  box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.14); }
 .german-input.correct{ border-color:var(--success); background:var(--success-dim);     box-shadow:0 0 0 3px rgba(0,216,150,0.12); animation:correctPulse 0.5s ease; }
 .german-input.wrong  { border-color:var(--error);   background:var(--error-dim);       box-shadow:0 0 0 3px rgba(255,99,99,0.12); animation:shakeX 0.35s ease; }
 @keyframes shakeX {
@@ -424,14 +426,14 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
 /* ── HINT ──────────────────────── */
 .hint-btn {
   height:44px; padding:0 14px; font-size:13px; font-weight:700;
-  border:1px solid rgba(245,166,35,0.35); border-radius:var(--r-sm);
+  border:1px solid rgba(var(--accent-rgb),0.35); border-radius:var(--r-sm);
   background:var(--accent-dim); color:var(--accent); cursor:pointer;
   white-space:nowrap; transition:all 0.18s var(--ease);
 }
-.hint-btn:hover { background:rgba(245,166,35,0.22); }
+.hint-btn:hover { background:rgba(var(--accent-rgb),0.22); }
 .hint-btn:disabled { opacity:0.4; cursor:default; }
 .hint-wrap {
-  background:rgba(245,166,35,0.06); border:1.5px solid rgba(245,166,35,0.25);
+  background:rgba(var(--accent-rgb),0.06); border:1.5px solid rgba(var(--accent-rgb),0.25);
   border-radius:var(--r); padding:12px 14px; margin-bottom:0.75rem;
   animation:popIn 0.25s var(--ease);
 }
@@ -445,7 +447,7 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
   display:inline-block; width:58px; height:1em;
   vertical-align:text-bottom; border-radius:4px;
   background:repeating-linear-gradient(45deg,
-    rgba(245,166,35,0.35) 0 6px, rgba(245,166,35,0.15) 6px 12px);
+    rgba(var(--accent-rgb),0.35) 0 6px, rgba(var(--accent-rgb),0.15) 6px 12px);
   filter:blur(1.5px);
 }
 
@@ -592,7 +594,7 @@ h1 { font-family:'DM Sans',sans-serif; font-size:18px; font-weight:900; color:va
   margin-top:1.5rem; padding:11px 28px;
   background:linear-gradient(135deg,var(--accent),var(--accent-hi)); color:#0B0E16;
   border:none; border-radius:var(--r-sm); font-size:14px; font-weight:800; cursor:pointer;
-  box-shadow:0 4px 16px rgba(245,166,35,0.4); transition:all 0.18s var(--ease);
+  box-shadow:0 4px 16px rgba(var(--accent-rgb),0.4); transition:all 0.18s var(--ease);
 }
 .result-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
 
@@ -697,7 +699,7 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .anki-phase-row { text-align:center; margin-bottom:0.5rem; }
 .anki-badge { display:inline-block; font-size:11px; font-weight:600; padding:2px 10px; border-radius:10px; }
 .anki-badge.new      { background:rgba(255,255,255,0.08); color:var(--text-2); }
-.anki-badge.learning { background:rgba(245,166,35,0.15);  color:var(--accent); }
+.anki-badge.learning { background:rgba(245,166,35,0.15);  color:#F5A623; }
 .anki-badge.review   { background:var(--teal-dim);         color:var(--teal); }
 .anki-reveal-btn {
   display:block; width:100%; height:50px; margin:1.5rem 0 1rem;
@@ -720,7 +722,7 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .anki-rate-btn .anki-rate-interval{ font-size:11px; opacity:0.75; }
 .anki-rate-btn.again { background:rgba(255,99,99,0.15);    color:var(--error);  }
 .anki-rate-btn.again:hover { background:rgba(255,99,99,0.25); }
-.anki-rate-btn.hard  { background:rgba(245,166,35,0.15);   color:var(--accent); }
+.anki-rate-btn.hard  { background:rgba(245,166,35,0.15);   color:#F5A623; }
 .anki-rate-btn.hard:hover  { background:rgba(245,166,35,0.25); }
 .anki-rate-btn.good  { background:var(--teal-dim);          color:var(--teal);   }
 .anki-rate-btn.good:hover  { background:rgba(0,201,177,0.25); }
@@ -781,7 +783,7 @@ tr:hover td { background:rgba(255,255,255,0.03); }
   transition:transform 0.2s var(--ease);
 }
 .gen-stat-card:hover { transform:translateY(-2px); }
-.gen-stat-card.accent { background:var(--accent-dim); border-color:rgba(245,166,35,0.35); }
+.gen-stat-card.accent { background:var(--accent-dim); border-color:rgba(var(--accent-rgb),0.35); }
 .gen-stat-card.teal   { background:var(--teal-dim);   border-color:rgba(0,201,177,0.25); }
 .gen-stat-card.purple { background:var(--purple-dim); border-color:rgba(155,127,232,0.3); }
 .gen-stat-icon { font-size:20px; margin-bottom:4px; }
@@ -798,7 +800,7 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .anki-stats-summary { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:1.5rem; }
 .anki-stats-pill { font-size:12px; font-weight:600; padding:5px 12px; border-radius:20px; }
 .anki-stats-pill.new      { background:rgba(255,255,255,0.08); color:var(--text-2); }
-.anki-stats-pill.learning { background:rgba(245,166,35,0.15);  color:var(--accent); }
+.anki-stats-pill.learning { background:rgba(245,166,35,0.15);  color:#F5A623; }
 .anki-stats-pill.review   { background:var(--teal-dim);         color:var(--teal); }
 .anki-stats-pill.overdue  { background:rgba(255,99,99,0.15);   color:var(--error); }
 .anki-chart-title { font-size:12px; font-weight:600; color:var(--text-3); margin-bottom:8px; }
@@ -825,7 +827,7 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .anki-count { font-size:13px; font-weight:700; padding:2px 10px; border-radius:10px; }
 .anki-counts.small .anki-count { font-size:11px; padding:1px 8px; }
 .anki-count.new      { background:rgba(91,141,239,0.15); color:#5B8DEF; }
-.anki-count.learning { background:rgba(245,166,35,0.15); color:var(--accent); }
+.anki-count.learning { background:rgba(245,166,35,0.15); color:#F5A623; }
 .anki-count.review   { background:var(--teal-dim);        color:var(--teal); }
 .anki-badge.leech    { background:rgba(255,99,99,0.15);   color:var(--error); }
 

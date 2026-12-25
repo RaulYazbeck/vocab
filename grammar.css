@@ -39,7 +39,7 @@
 .gs-blk.k-aux   { color:var(--purple); background:var(--purple-dim); border-color:rgba(155,127,232,0.45); }
 .gs-blk.k-modal { color:var(--purple); background:var(--purple-dim); border-color:rgba(155,127,232,0.45); }
 .gs-blk.k-verb  { color:hsl(var(--th) 88% 72%); background:hsl(var(--th) 70% 50% / 0.16); border-color:hsl(var(--th) 70% 60% / 0.45); }
-.gs-blk.k-end   { color:var(--accent-hi); background:var(--accent-dim); border-color:rgba(245,166,35,0.42); }
+.gs-blk.k-end   { color:var(--accent-hi); background:var(--accent-dim); border-color:rgba(var(--accent-rgb),0.42); }
 .gs-blk.k-pre   { color:#FF9A3C; background:rgba(255,154,60,0.12); border-color:rgba(255,154,60,0.4); }
 .gs-blk.k-p2, .gs-blk.k-inf { color:hsl(var(--th) 88% 72%); background:hsl(var(--th) 70% 50% / 0.16); border-color:hsl(var(--th) 70% 60% / 0.45); border-style:dashed; }
 .gs-blk.k-refl  { color:var(--teal-hi); background:transparent; border-color:rgba(0,201,177,0.4); border-style:dashed; }
@@ -238,7 +238,7 @@
 
 /* ── Today card line ─────────── */
 .tc-vx { display:block; width:100%; text-align:left; font-size:13px; line-height:1.4; color:var(--accent-hi); background:var(--accent-dim);
-  border:1px solid rgba(245,166,35,0.35); border-radius:12px; padding:8px 11px; margin:0 0 10px; cursor:pointer; }
+  border:1px solid rgba(var(--accent-rgb),0.35); border-radius:12px; padding:8px 11px; margin:0 0 10px; cursor:pointer; }
 .tc-vx.lesson { --th:38; color:hsl(var(--th) 88% 76%); background:hsl(var(--th) 70% 50% / 0.13); border-color:hsl(var(--th) 70% 60% / 0.4); }
 .tc-vx b { font-weight:800; }
 
@@ -371,16 +371,16 @@
 /* Not blended in: a faint amber edge and halo (the app's accent), which
    breathes twice when the choice appears, then stays still. */
 .vx-uml-opts .g-opt:not(.right):not(.wrong) {
-  border-color:rgba(245,166,35,0.45); background:linear-gradient(var(--accent-dim), var(--accent-dim)), var(--glass, rgba(255,255,255,0.04));
-  box-shadow:0 0 0 1px rgba(245,166,35,0.10), 0 0 14px rgba(245,166,35,0.14);
+  border-color:rgba(var(--accent-rgb),0.45); background:linear-gradient(var(--accent-dim), var(--accent-dim)), var(--glass, rgba(255,255,255,0.04));
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.10), 0 0 14px rgba(var(--accent-rgb),0.14);
   animation:vxUmlIn 1.1s var(--ease, ease) 2 both;
 }
 .vx-uml-opts .g-opt:not(.right):not(.wrong) .g-key { color:var(--accent); }
 .vx-uml-opts .g-opt:hover:not(:disabled) { border-color:var(--accent); }
 @keyframes vxUmlIn {
-  0%   { box-shadow:0 0 0 1px rgba(245,166,35,0.10), 0 0 6px rgba(245,166,35,0.06); }
-  50%  { box-shadow:0 0 0 1px rgba(245,166,35,0.30), 0 0 22px rgba(245,166,35,0.26); }
-  100% { box-shadow:0 0 0 1px rgba(245,166,35,0.10), 0 0 14px rgba(245,166,35,0.14); }
+  0%   { box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.10), 0 0 6px rgba(var(--accent-rgb),0.06); }
+  50%  { box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.30), 0 0 22px rgba(var(--accent-rgb),0.26); }
+  100% { box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.10), 0 0 14px rgba(var(--accent-rgb),0.14); }
 }
 @media (prefers-reduced-motion: reduce) { .vx-uml-opts .g-opt { animation:none !important; } }
 .vx-uml-hint { min-height:18px; margin-top:6px; font-size:13px; color:var(--warning, var(--text-2)); }

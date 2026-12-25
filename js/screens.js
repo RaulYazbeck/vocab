@@ -695,7 +695,7 @@ function settingsMenuHtml() {
   const name = account ? escapeHtml(account.split(" ")[0]) : "";
   return `
     <button class="menu-profile" onclick="menuGo('collection')" aria-label="Your title and level — open Collection">
-      <span class="mp-title">${t ? `${t.icon} ${escapeHtml(t.name)}` : `<span class="mp-none">No title yet — chests give them</span>`}</span>
+      <span class="mp-title ${t ? "r-" + t.rar : ""}">${t ? `${t.icon} <span class="mp-name">${escapeHtml(t.name)}</span>` : `<span class="mp-none">No title yet — chests give them</span>`}</span>
       <span class="mp-streak">🔥 ${getDailyStreak()} · 🧊 ${Q.freezes || 0}</span>
       <span class="mp-lv">Lv ${lv}</span>
       <span class="mp-bar"><i style="width:${Math.min(100, Math.round(cur / need * 100))}%"></i></span>
@@ -703,7 +703,7 @@ function settingsMenuHtml() {
     </button>
     <div class="menu-list">
       ${typeof cxOn === "function" && cxOn() && typeof cxExamMenuSub === "function" && cxExamShown() ? menuRowHtml("🎓", cxT("Exam"), cxExamMenuSub(), "menuGo('exam')") : ""}
-      ${menuRowHtml("🎨", "Collection", chests ? `<span class="accent">🎁 ${chests} to open</span>` : "", "menuGo('collection')")}
+      ${menuRowHtml("🎨", "Collection", chests ? `<span class="accent">🎁 ${chests} to open</span>` : cosmeticNew().length ? `<span class="accent">${cosmeticNew().length} new</span>` : "", "menuGo('collection')")}
       ${menuRowHtml("📊", "Stats", "", "menuGo('stats')")}
       ${menuRowHtml("🏆", "Achievements", "", "menuGo('badges')")}
     </div>
@@ -1228,7 +1228,8 @@ function collectionsSummaryHtml() {
     _nounTotals = { g, p };
   }
   const C = S.games.collect || {};
-  return `<div class="stats-section-title" style="margin-top:14px">📚 Word collections</div>
+  return `<div class="coll-sec"><div class="coll-head"><div class="stats-section-title">📚 Word collections</div></div>
+    <div class="coll-sub">A noun joins once it was right on three different days</div></div>
     <div class="coll-summary">
       <div class="coll-card"><b>${C.g || 0}</b><span>🎨 genders of ${_nounTotals.g} nouns</span></div>
       <div class="coll-card"><b>${C.p || 0}</b><span>🔢 ${IS_FRENCH_APP ? "plurals & agreements" : "plurals"} of ${_nounTotals.p}</span></div>
