@@ -153,7 +153,7 @@ ok(J(r.resolved.rv) === "[0,1]" && r.resolved.fx === "rv", "“I was wrong”: c
 if (!FR) ok(r.brackets === false, "schmecken = to taste (good/bad): “to taste” is right");
 ok(r.day.rev[0] > 100 && r.day.mk >= 3 && r.day.dirs.some(x => x[2][0] > 0 && x[1][0] > 0), "the day's log: both directions by tier", J(r.day));
 ok(/reversed/.test(r.report) && /Familiar \d+\/\d+% · \d+\/\d+%/.test(r.report), "the usage report compares them", r.report);
-ok(r.learn.head && r.learn.missed && r.learn.json > 0 && r.learn.label.includes(FR ? "French → Spanish" : "German → English"), "the learning log too", J(r.learn));
+ok(r.learn.head && r.learn.missed && r.learn.json > 0 && r.learn.label === "didn't know the meaning", "the learning log too", J(r.learn));
 if (!FR) {
   ok(r.hub.last && r.hub.last.some(x => x.gave === "the bell" && /bill/.test(x.right)) && r.hub.last.some(x => x.gave === "die Rechnung") && r.hub.last.every(x => x.gave !== "der Rechnung" || !("right" in x)), "Hub: a reversed miss carries the meaning as what was right", J(r.hub));
   ok(r.hub.ex && /bill/.test(r.hub.ex.w) && r.hub.ex.en === "die Rechnung" && r.hub.gender.w === "die Rechnung", "Hub: the mistake examples too", J(r.hub));

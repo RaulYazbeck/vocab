@@ -28,7 +28,7 @@ const MISTAKE_LABEL = {
   agree: "verb: participle agreement (-e / -s)",
   agreement: "adjective agreement (feminine / plural)",
   confused: "mixed up with another word", meaning: "didn't know the word", blank: "no answer / don't know",
-  reverse: `didn't know its meaning (${_LL_FR ? "French → Spanish" : "German → English"})`,
+  reverse: "didn't know the meaning", // (a reversed card)
   listening: "misheard (listening)", recognition: "picked the wrong meaning", context: "wrong word for the sentence",
   grammar: "grammar course: broke a rule (see the course section)",
 };
