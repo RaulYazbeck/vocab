@@ -55,7 +55,7 @@ async function reset(d, state) {
   await d.page.clock.setFixedTime(NOON(START));
   // (from a page without the app: leaving the app saves its copy on the way out)
   const keys = await d.ev(() => [APP_CONFIG.storageKey, AUDIO_PREF]);
-  await d.page.goto(BASE + "/no-app-here.html"); // (a 404 on the same site)
+  await d.page.goto(BASE + "/sw.js"); // (a plain file on the same site, without the app)
   await d.ev(([st, keys]) => { localStorage.clear(); localStorage.setItem(keys[0], st); localStorage.setItem(keys[1], JSON.stringify({ asked: true, want: [] })); }, [state, keys]);
   await d.page.goto(BASE + "/de/index.html");
   await d.page.waitForFunction(() => typeof S !== "undefined" && S.words && Object.keys(S.words).length > 500);
