@@ -950,6 +950,9 @@ function launchGame(id, opts = {}) {
   const el = document.getElementById("main-screen");
   el.style.paddingBottom = "";
   const runLabel = gameRun ? `${gameRun.title} · ${gameRun.i + 1}/${gameRun.ids.length}` : "";
+  // 👵 Grandma mode: first rank, no twist, and the calm games have no clock.
+  const gm = grandmaOn(), calm = gmCalm(def.id);
+  if (gm) opts = { ...opts, rank: 0, twist: null };
   el.innerHTML = `
     <div class="screen game-screen" id="game-screen" data-game="${def.id}">
       <div class="g-hud">
@@ -958,8 +961,8 @@ function launchGame(id, opts = {}) {
           <span class="g-hud-name">${def.icon} ${escapeHtml(gameName(def))}</span>
           ${runLabel ? `<span class="g-hud-run">${escapeHtml(runLabel)}</span>` : ""}
         </div>
-        <button class="g-hud-btn" onclick="showGameHelp()" aria-label="How to play">?</button>
-        ${def.timed && !def.noPause ? `<button class="g-hud-btn" id="g-pause-btn" onclick="toggleGamePause()" aria-label="Pause">⏸</button>` : ""}
+        ${gm ? "" : `<button class="g-hud-btn" onclick="showGameHelp()" aria-label="How to play">?</button>`}
+        ${def.timed && !def.noPause && !calm ? `<button class="g-hud-btn" id="g-pause-btn" onclick="toggleGamePause()" aria-label="Pause">⏸</button>` : ""}
       </div>
       <div class="g-stats">
         <span class="g-stat g-score" id="g-score">0</span>
@@ -969,6 +972,7 @@ function launchGame(id, opts = {}) {
         ${opts.size === "bonus" ? `<span class="g-stat g-bonus-goal" id="g-bonus-goal" title="Bonus target">🎯 0/${bonusGoal(def.id)}</span>` : ""}
       </div>
       <div class="g-bar"><div class="g-bar-fill" id="g-bar-fill"></div></div>
+      ${gm ? `<div class="gm-how">${escapeHtml(gmGameLine(def))}</div>` : ""}
       <div class="g-stage" id="g-stage"></div>
       <div class="g-teach" id="g-teach" aria-live="polite"></div>
       <div class="g-live" id="g-live" aria-live="polite"></div>
@@ -977,6 +981,7 @@ function launchGame(id, opts = {}) {
   window.scrollTo({ top: 0, behavior: "instant" });
 
   const ctx = makeCtx(def, pool, size, opts);
+  ctx.calm = calm;
   activeGame = { def, ctx };
   gamePreferKeys = opts.prefer && opts.prefer.size ? opts.prefer : null;
   const maxRank = gameRankOf(def.id);
@@ -1001,7 +1006,8 @@ function launchGame(id, opts = {}) {
   updateHudRun(ctx);
   ctx.launchDay = todayISO();
   logEvent("game_start", { id: def.id, size, rank: ctx.rank, twist: ctx.twist || "" });
-  if (!introSeen || opts.forceIntro) showGameIntro(ctx, go);
+  if (gm) { if (calm) beginGame(ctx); else showGmStart(ctx, () => def.timed ? runCountdown(ctx, () => beginGame(ctx)) : beginGame(ctx)); }
+  else if (!introSeen || opts.forceIntro) showGameIntro(ctx, go);
   else if (gameRun || size === "bonus") showRoundSplash(ctx, go);
   else if (maxRank > 0 || ctx.twist) showStartCard(ctx, go);
   else go();
@@ -1011,7 +1017,7 @@ function updateHudRun(ctx) {
   if (!el) return;
   let line = el.querySelector(".g-hud-run");
   const runLabel = gameRun ? `${gameRun.title} · ${gameRun.i + 1}/${gameRun.ids.length}` : "";
-  const parts = [runLabel, ctx.size === "full" && gameRankOf(ctx.def.id) > 0 ? rankLabel(ctx.rank) : "", ctx.twist ? `${TWISTS[ctx.twist].icon} ${TWISTS[ctx.twist].name}` : ""].filter(Boolean);
+  const parts = [runLabel, ctx.size === "full" && !grandmaOn() && gameRankOf(ctx.def.id) > 0 ? rankLabel(ctx.rank) : "", ctx.twist ? `${TWISTS[ctx.twist].icon} ${TWISTS[ctx.twist].name}` : ""].filter(Boolean);
   if (!parts.length) { if (line) line.remove(); return; }
   if (!line) { line = document.createElement("span"); line.className = "g-hud-run"; el.appendChild(line); }
   line.textContent = parts.join(" · ");
@@ -1070,7 +1076,10 @@ function startWithTwistLog(ctx, onGo) {
   if (ctx.twist) logEvent("twist", { id: ctx.twist, taken: true });
   onGo();
 }
-function gameName(def) { return typeof def.name === "function" ? def.name() : def.name; }
+function gameName(def) {
+  if (typeof GM_NAME !== "undefined" && GM_NAME[def.id] && grandmaOn()) return GM_NAME[def.id]; // 👵 says what you do
+  return typeof def.name === "function" ? def.name() : def.name;
+}
 
 // The hub asks every game's requirement several times per render (tiles,
 // Daily, Mix) over thousands of words — memoised per pool array.
@@ -1163,7 +1172,7 @@ function makeCtx(def, pool, size, opts) {
       if (ctx.isGolden(w)) { p *= 3; ctx.golden++; }
       return p;
     },
-    tag(w) { return (ctx.isGolden(w) ? `<span class="g-golden-tag">🌟×3</span>` : "") + rookieTagHtml(w); },
+    tag(w) { return grandmaOn() ? "" : (ctx.isGolden(w) ? `<span class="g-golden-tag">🌟×3</span>` : "") + rookieTagHtml(w); },
     rounds(full, short, bonus) { return size === "full" ? full : size === "short" ? short : (bonus ?? short); },
     setScore(n) { const e = $("g-score"); if (e) { e.textContent = n.toLocaleString(); popEl(e); } },
     setLives(n, max) {
@@ -1187,7 +1196,7 @@ function makeCtx(def, pool, size, opts) {
     },
     setClock(text, urgent = false) { const e = $("g-clock"); if (e) { e.textContent = text; e.classList.toggle("urgent", urgent); } },
     // Question counter — worded so it can't be read as a score ("5/5").
-    setRound(r, total) { ctx.setClock(`Q${r} of ${total}`); },
+    setRound(r, total) { ctx.setClock(grandmaOn() ? `${r} of ${total}` : `Q${r} of ${total}`); },
     say(text) { const e = $("g-live"); if (e) e.textContent = text; },
     // ── Teaching panel (under the stage): the why behind an answer.
     teach(html, cls = "") {
@@ -1209,7 +1218,7 @@ function makeCtx(def, pool, size, opts) {
       const scr = $("game-screen");
       if (scr && def.timed) scr.classList.add("g-held");
       const card = e.querySelector(".g-teach-card") || (ctx.teach(" "), e.querySelector(".g-teach-card"));
-      card.insertAdjacentHTML("beforeend", `${def.timed ? `<div class="g-held-note">⏸ Clock paused while you read</div>` : ""}<button class="g-big-btn g-continue" id="g-continue">${escapeHtml(label)} ⏎</button>`);
+      card.insertAdjacentHTML("beforeend", `${def.timed && !ctx.calm ? `<div class="g-held-note">⏸ Clock paused while you read</div>` : ""}<button class="g-big-btn g-continue" id="g-continue">${escapeHtml(label)}${grandmaOn() ? "" : " ⏎"}</button>`);
       const b = $("g-continue");
       b.onclick = () => ctx.continueNow();
       const tp = ctx.typoPend, hook = ctx.onTypoOk;
@@ -1561,7 +1570,9 @@ function finishGame(ctx, result) {
   result.missed = ctx.missedWords.slice();
   result.golden = ctx.golden || 0;
   const G = S.games;
-  const starred = size === "full" || (size === "bonus" && !result.minion && !ctx.noStars);
+  // 👵 Grandma mode: no stars, so no rank, no best either — the round itself counts as usual.
+  const gm = grandmaOn();
+  const starred = !gm && (size === "full" || (size === "bonus" && !result.minion && !ctx.noStars));
   const stars = size === "full" ? starsFor(def, result, ctx) : starred ? bonusStars(result) : 0;
   let xp = Math.max(0, def.xpFor ? def.xpFor(result, size, stars) : defaultGameXp(result, size, stars));
   if (twist) xp = Math.round(xp * 1.5);
@@ -1612,6 +1623,7 @@ function finishGame(ctx, result) {
     showCelebrateToast("🏅", "New best!", `${gameName(def)} · ${result.score.toLocaleString()}`);
   }
   if (gameRun) { gameRunRoundDone(summary); return; }
+  if (gm) { renderGmGameEnd(summary, ctx); return; }
   renderGameResults(summary, ctx);
 }
 
@@ -1951,11 +1963,11 @@ function poolLabel(ids, pool) {
   return ids.length === 1 ? `${getDeck(ids[0]).name} · ${pool.length} words` : `${ids.length} decks · ${pool.length} words`;
 }
 function renderGamesHub() {
+  if (grandmaOn()) { renderGmGames(); return; }
   const el = document.getElementById("main-screen");
   el.style.paddingBottom = "";
   const ids = currentPoolIds();
   const pool = buildGamePool(ids);
-  const gm = grandmaOn();
   const top = `<div class="screen-top">
       <div class="screen-label">🎮 Games</div>
       ${backBtnHtml()}
@@ -1964,7 +1976,7 @@ function renderGamesHub() {
   if (!pool.length) {
     const names = ids ? ids.map(id => getDeck(id).name).join(", ") : "";
     el.innerHTML = `<div class="screen game-screen" data-nav="games" data-root>${top}
-      ${gm ? "" : `<button class="g-pool-chip" onclick="openPoolPicker()">📚 ${escapeHtml(poolLabel(ids, pool))} <span class="g-pool-edit">change</span></button>`}
+      <button class="g-pool-chip" onclick="openPoolPicker()">📚 ${escapeHtml(poolLabel(ids, pool))} <span class="g-pool-edit">change</span></button>
       <div class="g-empty">
         <div class="g-empty-icon">🌱</div>
         <div class="g-empty-title">No words to play with yet</div>
@@ -1993,8 +2005,7 @@ function renderGamesHub() {
         ${dComplete ? "" : `<span class="set-chev" aria-hidden="true">›</span>`}
       </button>`;
 
-  // 👵 Grandma mode: just the games — no bosses, Arcade Mix or pool menu.
-  const cards = GAMES.filter(g => !gameHiddenNow(g) && !(gm && g.id === "boss")).map(g => {
+  const cards = GAMES.filter(g => !gameHiddenNow(g)).map(g => {
     const req = gameRequirement(g, pool, "full");
     const r = gameRankOf(g.id);
     const st = gameRankStars(g.id, r);
@@ -2002,10 +2013,8 @@ function renderGamesHub() {
     const fresh = !(S.games.plays[g.id] || 0) && best === undefined;
     const quietOff = !gameUsableNow(g);
     const off = !req.ok || quietOff;
-    // 👵 Grandma mode: only games that can be played now, no rank medals.
-    if (gm && off) return "";
     return `<button class="g-card-tile ${off ? "off" : ""}" onclick="gameTileTap('${g.id}')" ${req.ok ? "" : `aria-disabled="true"`} title="${escapeHtml(off ? (req.ok ? "Needs sound" : req.reason) : g.skill)}">
-      ${off ? `<span class="g-tile-rank">🔒</span>` : fresh || gm ? "" : `<span class="g-tile-rank" title="${GAME_RANKS[r].name}">${GAME_RANKS[r].icon}</span>`}
+      ${off ? `<span class="g-tile-rank">🔒</span>` : fresh ? "" : `<span class="g-tile-rank" title="${GAME_RANKS[r].name}">${GAME_RANKS[r].icon}</span>`}
       <span class="g-tile-icon">${g.icon}</span>
       <span class="g-tile-name">${escapeHtml(gameName(g))}</span>
       <span class="g-tile-stars">${off ? "" : fresh ? `<span class="g-tile-new">new</span>` : starsHtml(st)}</span>
@@ -2018,10 +2027,10 @@ function renderGamesHub() {
     ${pick ? `<button class="g-today-btn" onclick="playForToday()"><span class="g-today-main">▶ Play for today</span><span class="g-today-sub">${pick.icon} ${escapeHtml(gameName(pick))} with the words you need most</span></button>` : ""}
     <div class="g-rows">
       ${dailyHtml}
-      ${!gm && typeof bossSummaryRowHtml === "function" ? bossSummaryRowHtml() : ""}
-      ${gm ? "" : `<button class="g-row" onclick="startArcadeMix()" ${mixOk ? "" : "disabled"}><span class="g-row-icon">🕹️</span><span class="g-row-main"><b>Arcade Mix</b><small>4 quick rounds, back to back</small></span><span class="set-chev" aria-hidden="true">›</span></button>`}
+      ${typeof bossSummaryRowHtml === "function" ? bossSummaryRowHtml() : ""}
+      <button class="g-row" onclick="startArcadeMix()" ${mixOk ? "" : "disabled"}><span class="g-row-icon">🕹️</span><span class="g-row-main"><b>Arcade Mix</b><small>4 quick rounds, back to back</small></span><span class="set-chev" aria-hidden="true">›</span></button>
     </div>
-    <div class="g-grid-head"><span>All games</span>${gm ? "" : `<button class="g-pool-chip" onclick="openPoolPicker()">📚 ${escapeHtml(poolLabel(ids, pool))} <span class="g-pool-edit">change</span></button>`}</div>
+    <div class="g-grid-head"><span>All games</span><button class="g-pool-chip" onclick="openPoolPicker()">📚 ${escapeHtml(poolLabel(ids, pool))} <span class="g-pool-edit">change</span></button></div>
     <div class="g-grid">${cards}</div>
   </div>`;
 }

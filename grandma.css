@@ -1,0 +1,266 @@
+/* ═══════════════════════════════════════════════════════════════
+   👵 Grandma mode (js/grandma.js): big, few, plain. Loaded last; every
+   rule here is either a .gm-* class (used only by its screens) or under
+   body.grandma, so the normal app never sees it.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── The frame: five big tabs, no ☰, no header while you answer ── */
+body.grandma #menu-btn { display:none; }
+body.grandma:not(.has-tabs) .header { display:none; }
+body.grandma .tabs .tab { color:var(--text-2); }
+body.grandma .tabs .tab.on { color:var(--accent); }
+@media (max-width:699px) {
+  body.grandma.tabs-low .tabs-bottom { padding-top:6px; }
+  body.grandma .tabs-bottom .tab { min-height:62px; font-size:13px; gap:3px; border-radius:14px; }
+  body.grandma .tabs-bottom .tab-i { font-size:25px; opacity:0.9; }
+  body.grandma .tabs-bottom .tab.on { background:var(--accent-dim); }
+  body.grandma.tabs-low .app { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  body.grandma.tabs-low .audio-pill { bottom:calc(86px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:359px) { body.grandma .tabs-bottom .tab { font-size:11.5px; } }
+@media (min-width:700px) { body.grandma .tabs-top .tab { height:46px; font-size:16.5px; padding:0 13px; } }
+/* (the full app's own title says which app it is; the tabs say the rest) */
+body.grandma .screen[data-nav] > .screen-top .screen-label { font-size:22px; }
+body.grandma .screen-top .back-btn { font-size:16px; min-height:46px; padding:6px 18px; color:var(--text); }
+
+/* ── Shared pieces ── */
+.gm-screen { font-size:17px; }
+.gm-big { font-size:27px; font-weight:800; line-height:1.2; letter-spacing:-0.4px; color:var(--text); }
+.gm-big b { color:var(--accent); font-size:1.5em; font-variant-numeric:tabular-nums; }
+.gm-title { font-size:23px; font-weight:800; line-height:1.25; color:var(--text); margin:2px 2px 14px; text-wrap:balance; }
+.gm-h { font-size:16px; font-weight:700; color:var(--text-2); margin:26px 4px 10px; }
+.gm-say { font-size:17px; line-height:1.5; color:var(--text-2); margin:0 2px 16px; }
+.gm-say.ok { color:var(--success); font-weight:700; }
+.gm-start { min-height:66px; font-size:21px; }
+.gm-start.calm { font-size:18px; min-height:58px; }
+.gm-start:focus-visible, .gm-row:focus-visible { outline-offset:3px; }
+.gm-bar { height:10px; border-radius:5px; background:rgba(255,255,255,0.1); overflow:hidden; }
+.gm-bar.big { height:16px; border-radius:8px; }
+.gm-bar i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--accent),var(--accent-hi)); transition:width 0.4s var(--ease); }
+.gm-hello, .gm-goal { text-align:center; padding:8px 4px 22px; }
+.gm-hello p, .gm-goal p { font-size:18px; line-height:1.5; color:var(--text-2); margin-top:6px; text-wrap:balance; }
+.gm-hello p b, .gm-goal p b { color:var(--text); }
+.gm-goal .gm-bar, .gm-hello .gm-bar { margin-top:16px; }
+.gm-goal.small { padding:0 0 18px; }
+.gm-goal.small p { font-size:16.5px; }
+.gm-tick { width:72px; height:72px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%; font-size:38px; font-weight:900; background:var(--success-dim); color:var(--success); border:2px solid var(--success); }
+
+/* ── Rows to tap (games, levels, topics, parts) ── */
+.gm-rows { display:flex; flex-direction:column; gap:10px; }
+.gm-row {
+  width:100%; min-height:78px; display:flex; align-items:center; gap:14px; padding:13px 16px; cursor:pointer; text-align:left;
+  font:inherit; color:var(--text); background:var(--glass-tile); border:1px solid var(--border); border-radius:var(--r);
+  -webkit-tap-highlight-color:transparent; transition:background 0.15s var(--ease), transform 0.12s var(--ease);
+}
+.gm-row:active { transform:scale(0.985); background:var(--glass-hover); }
+@media (hover:hover) { .gm-row:not(:disabled):hover { background:var(--glass-hover); } }
+.gm-row-i { flex:none; width:42px; text-align:center; font-size:30px; line-height:1; }
+.gm-row-i.sign { font-size:18px; font-weight:800; color:var(--accent); }
+.gm-row-t { flex:1; min-width:0; }
+.gm-row-t b { display:block; font-size:18.5px; font-weight:700; line-height:1.3; }
+.gm-row-t small { display:block; font-size:15px; line-height:1.4; color:var(--text-2); margin-top:2px; }
+.gm-row-t em { font-style:normal; font-weight:700; color:var(--accent); }
+.gm-row-t .gm-bar { margin-top:9px; height:8px; }
+.gm-row .set-chev { flex:none; font-size:26px; transition:transform 0.18s var(--ease); }
+.gm-row .set-chev.open { transform:rotate(90deg); }
+.gm-row.here { border-color:var(--accent); background:var(--accent-dim); }
+.gm-more { display:block; width:100%; min-height:58px; margin:16px 0; border-radius:var(--r); cursor:pointer; font:inherit; font-size:17.5px; font-weight:700; color:var(--text); background:none; border:1px solid var(--border-hi); }
+.gm-more:active { background:var(--glass-hover); }
+
+/* ── Games: a picture each, two a row, all on one screen ── */
+.gm-tiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.gm-tile {
+  display:flex; flex-direction:column; align-items:stretch; padding:0 0 12px; overflow:hidden; cursor:pointer; text-align:center; font:inherit; color:var(--text);
+  background:hsl(var(--h) 45% 50% / 0.13); border:1.5px solid hsl(var(--h) 60% 62% / 0.45); border-radius:20px;
+  -webkit-tap-highlight-color:transparent; transition:transform 0.14s var(--ease), background 0.15s;
+}
+.gm-tile:active { transform:scale(0.96); background:hsl(var(--h) 50% 50% / 0.26); }
+@media (hover:hover) { .gm-tile:not(:disabled):hover { background:hsl(var(--h) 50% 50% / 0.2); } }
+.gm-pic { height:96px; margin-bottom:11px; padding:0 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; font-size:16px; line-height:1.2; white-space:nowrap; color:hsl(var(--h) 80% 86%); background:hsl(var(--h) 50% 45% / 0.24); }
+.gm-pic b { font-weight:700; }
+.gm-pic span { display:flex; align-items:center; gap:7px; }
+.gm-pic span.tight { gap:5px; font-size:15px; }
+.gm-pic i { font-style:normal; font-weight:700; padding:5px 10px; border-radius:9px; color:#0D1420; background:hsl(var(--h) 75% 80%); }
+.gm-pic .tight i { padding:5px 8px; }
+.gm-pic i.m { background:#8FB4FF; } .gm-pic i.f { background:#FF9DB2; } .gm-pic i.s { background:#7FE3AE; }
+.gm-pic i.y { background:var(--success); } .gm-pic i.n { background:#FF8D8D; }
+.gm-pic i.y, .gm-pic i.n { padding:4px 17px; }
+.gm-pic u { display:inline-block; width:36px; height:1em; text-decoration:none; border-bottom:3px solid currentColor; vertical-align:-0.1em; }
+.gm-pic em { font-style:normal; font-size:44px; line-height:1; }
+.gm-tile-n { font-size:18px; font-weight:800; line-height:1.25; padding:0 8px; }
+.gm-tile small { font-size:14px; line-height:1.3; color:var(--text-2); margin-top:3px; padding:0 8px; }
+.gm-tile:disabled { cursor:default; border-style:dashed; }
+.gm-tile:disabled .gm-pic { filter:grayscale(1); opacity:0.45; }
+.gm-tile:disabled .gm-tile-n { color:var(--text-2); }
+@media (min-width:700px) { .gm-tiles { grid-template-columns:repeat(3,1fr); } .gm-pic { height:120px; font-size:17px; } }
+
+@media (max-height:700px) and (max-width:699px) { .gm-pic { height:74px; gap:6px; margin-bottom:8px; } .gm-pic i { padding-top:3px; padding-bottom:3px; } .gm-pic em { font-size:36px; } .gm-tile { padding-bottom:9px; } }
+
+/* ── Today ── */
+.gm-card { padding:22px 18px; }
+.gm-under { text-align:center; font-size:16px; color:var(--text-2); margin-top:12px; }
+.gm-week { margin-top:26px; padding-top:18px; border-top:1px solid var(--border); }
+.gm-week-t { font-size:15.5px; font-weight:700; color:var(--text-2); text-align:center; margin-bottom:12px; }
+.gm-days { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; max-width:400px; margin:0 auto; }
+.gm-day { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.gm-day small { font-size:14px; font-weight:600; color:var(--text-3); }
+.gm-day i { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; font-style:normal; font-size:17px; font-weight:900; border:2px solid rgba(255,255,255,0.16); color:var(--success); }
+.gm-day.now small { color:var(--accent); }
+.gm-day.now i { border-color:var(--accent); }
+.gm-day.on i { background:var(--success); border-color:var(--success); color:#0B0E16; }
+.gm-empty { text-align:center; padding:28px 6px; }
+.gm-empty-i { font-size:56px; margin-bottom:10px; }
+.gm-empty p { font-size:18px; line-height:1.5; color:var(--text-2); margin:10px auto 24px; max-width:360px; }
+
+/* ── A session and a game: one question, big ── */
+body.grandma .path-screen { min-height:84vh; }
+body.grandma .g-options:not(.six):not(.vd-sizes) { grid-template-columns:1fr; }
+body.grandma .g-options:not(.six):not(.vd-sizes) .g-opt { min-height:62px; font-size:18px; }
+body.grandma .g-q-word { font-size:29px; }
+body.grandma .p-card .g-question { margin-top:4px; margin-bottom:20px; }
+body.grandma .p-count { font-size:16px; font-weight:700; color:var(--text-2); min-width:0; white-space:nowrap; }
+body.grandma .p-top .g-hud-btn, body.grandma .g-hud-btn { width:48px; height:48px; font-size:18px; }
+body.grandma .g-q-label { font-size:16px; font-weight:600; text-transform:none; letter-spacing:0; color:var(--text-2); margin-bottom:12px; line-height:1.4; }
+body.grandma .g-q-label span { display:block; font-size:15px; color:var(--text-3); }
+body.grandma .p-kicker { font-size:15px; }
+body.grandma .word-hint, body.grandma .p-learn-hint { font-size:15.5px; }
+body.grandma .p-actions .g-big-btn.p-main { min-height:58px; font-size:19px; }
+body.grandma .p-actions .dontknow-btn, body.grandma .g-typed-actions .dontknow-btn { height:58px; font-size:16.5px; font-weight:600; color:var(--text); padding:0 18px; }
+body.grandma .p-actions .g-sec-btn { min-height:58px; font-size:16.5px; }
+body.grandma .p-actions .audio-btn { width:52px; height:52px; font-size:21px; }
+body.grandma .p-sub { font-size:15px; }
+body.grandma .g-big-btn { min-height:58px; font-size:19px; }
+body.grandma .g-stat.g-score, body.grandma .g-stat.g-combo, body.grandma .g-float { display:none; }
+body.grandma .g-clock { font-family:inherit; font-size:16.5px; color:var(--text-2); }
+body.grandma .g-hud-name { font-size:18px; }
+.gm-how { text-align:center; font-size:17px; line-height:1.4; color:var(--text-2); margin:2px 0 14px; }
+body.grandma .p-bonus-title { font-size:23px; }
+body.grandma .p-bonus-sub { font-size:17px; line-height:1.5; }
+.tf-btns.gm .tf-btn { font-size:21px; min-height:74px; }
+
+body.grandma .g-link-btn { font-size:16px; min-height:46px; }
+/* (typing: the buttons sit right under the box, above the phone's keyboard) */
+body.grandma .p-fb:empty { min-height:0; margin:0; }
+body.grandma .path-screen:has(#p-typed:not([style*="none"])) .p-actions { margin-top:14px; }
+body.grandma .p-actions:has(.hint-btn):has(.dontknow-btn) { background:none; }
+/* (Check across, then Hint and I don't know side by side) */
+body.grandma .p-actions:has(.hint-btn):has(.dontknow-btn), body.grandma .g-typed-actions { flex-wrap:wrap; gap:10px; }
+body.grandma .p-actions:has(.hint-btn):has(.dontknow-btn) > *, body.grandma .g-typed-actions > * { flex:1; max-width:none; }
+body.grandma .p-actions:has(.hint-btn):has(.dontknow-btn) > .g-big-btn { order:-1; flex:1 0 100%; }
+body.grandma .p-fb { font-size:17px; }
+body.grandma .examples-title { font-size:14.5px; text-transform:none; letter-spacing:0; }
+body.grandma .example-de { font-size:16px; line-height:1.45; color:var(--text); }
+body.grandma .example-en { font-size:15.5px; line-height:1.45; color:var(--text-2); }
+body.grandma .german-input { font-size:19px; min-height:58px; }
+body.grandma .hint-btn { height:58px; font-size:16px; }
+.gm-start.calm { box-shadow:none; }
+.gm-start.calm::before { display:none; }
+
+/* (one line says what to do: the game's own label, where it says less, goes) */
+body.grandma .game-screen:is([data-game="builder"], [data-game="plural"], [data-game="scramble"], [data-game="blitz"], [data-game="timer"], [data-game="typerush"]) .g-stage .g-q-label,
+body.grandma .game-screen[data-game="cloze"] .gm-how,
+body.grandma :is(.tf-hint, .cz-steps, .cz-fits, .cz-line) { display:none; }
+body.grandma .m-board-label { font-size:15.5px; }
+body.grandma .m-tile { font-size:16.5px; min-height:62px; }
+body.grandma .m-tile.long { font-size:15px; }
+body.grandma .g-teach-main { font-size:18px; }
+body.grandma :is(.g-teach-sub, .g-teach-rule, .g-teach-ex, .g-teach-pl) { font-size:16px; }
+
+/* ── Verbs and lesson pages ── */
+.gm-tense { font-size:16px; color:var(--text-2); }
+body.grandma .vx-tt-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 12px; }
+body.grandma .vx-sent-en { font-size:16px; }
+body.grandma .vx-q { gap:12px; }
+body.grandma .vx-verb { font-size:21px; }
+body.grandma .vx-res { font-size:18px; }
+body.grandma .vx-why, body.grandma .vx-note { font-size:16px; }
+body.grandma .vx-row { font-size:15.5px; }
+body.grandma .vx-learn-chip, body.grandma .vx-learn-ex small { font-size:15px; }
+body.grandma .gs-step-label { font-size:15px; text-transform:none; letter-spacing:0; }
+body.grandma .gs-qpos { font-size:15.5px; }
+body.grandma .gs-qtext { font-size:21px; }
+body.grandma .gs-opts .g-opt { min-height:60px; font-size:18px; }
+body.grandma .gs-opts .g-key { display:none; }
+body.grandma .gs-tok { min-height:50px; font-size:17.5px; }
+body.grandma .cx-task b { font-size:17px; }
+body.grandma .cx-task span { font-size:16px; }
+body.grandma .gs-qfb { font-size:16.5px; }
+body.grandma .gs-result-title { font-size:27px; }
+body.grandma .gs-result-sub, body.grandma .gs-result-note { font-size:17.5px; }
+body.grandma .gs-result-note { color:var(--text-2); }
+body.grandma .gs-result-act { flex-direction:column; }
+body.grandma .gs-result-act > * { min-height:60px; flex:none; font-size:18.5px; }
+body.grandma .gs-missed b { font-size:16px; text-transform:none; letter-spacing:0; }
+body.grandma .gs-miss { font-size:17px; }
+body.grandma .gs-miss small { font-size:15px; }
+
+/* ── The end of a session or a game ── */
+.gm-end .g-missed { padding:14px 16px; }
+.gm-end .g-missed .examples-title { font-size:16px; color:var(--text-2); }
+.gm-end .g-missed-row { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; padding:10px 0; }
+.gm-end .g-missed-target { grid-area:1/1; font-family:inherit; font-size:18.5px; text-align:left; }
+.gm-end .g-missed-target::after { content:none; }
+.gm-end .g-missed-en { grid-area:2/1; font-size:16px; }
+.gm-end .g-missed-say { grid-area:1/2/3/3; width:48px; height:48px; align-self:center; }
+.gm-end .result-title { font-size:29px; }
+.gm-end-sub { font-size:19px; line-height:1.55; color:var(--text-2); margin:4px 0 20px; }
+.gm-acts { display:flex; flex-direction:column; gap:10px; }
+.gm-acts button { width:100%; max-width:none; min-height:60px; font-size:18.5px; }
+
+/* ── Lessons ── */
+.gm-next { padding:20px 18px; border:1px solid var(--accent); border-radius:var(--r); background:var(--accent-dim); }
+.gm-next-k { font-size:15.5px; font-weight:700; color:var(--accent); }
+.gm-next-t { font-size:22px; font-weight:800; line-height:1.3; margin:4px 0 18px; color:var(--text); }
+.gm-part { margin-bottom:10px; scroll-margin-top:12px; }
+.gm-lessons { display:flex; flex-direction:column; margin:4px 0 14px; }
+.gm-lesson { display:flex; align-items:center; gap:14px; width:100%; min-height:58px; padding:10px 14px; text-align:left; font:inherit; font-size:17px; line-height:1.35; color:var(--text); background:none; border:none; border-bottom:1px solid var(--border); cursor:pointer; }
+.gm-lesson:last-child { border-bottom:none; }
+.gm-lesson:active { background:var(--glass-hover); }
+.gm-lesson.next { font-weight:700; }
+.gm-num { flex:none; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; font-size:15px; font-weight:700; color:var(--text-2); border:2px solid rgba(255,255,255,0.18); font-variant-numeric:tabular-nums; }
+.next > .gm-num { border-color:var(--accent); color:var(--accent); }
+.done > .gm-num { background:var(--success-dim); border-color:var(--success); color:var(--success); }
+.gm-steps { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+.gm-step { display:flex; align-items:center; gap:14px; width:100%; min-height:70px; padding:12px 16px; text-align:left; font:inherit; color:var(--text); border:1px solid var(--border); border-radius:var(--r); background:var(--glass-tile); }
+button.gm-step { cursor:pointer; }
+.gm-step > span:nth-child(2) { flex:1; min-width:0; }
+.gm-step b { display:block; font-size:18px; font-weight:700; line-height:1.3; }
+.gm-step small { display:block; font-size:15px; color:var(--text-2); margin-top:2px; }
+body.grandma .gs-unit { display:none; }
+
+/* ── Words of a topic ── */
+.gm-words { display:flex; flex-direction:column; }
+.gm-word { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; padding:9px 4px; border-bottom:1px solid var(--border); }
+.gm-word > span { min-width:0; overflow-wrap:anywhere; }
+.gm-word b { display:block; font-size:19px; font-weight:700; }
+.gm-word small { display:block; font-size:16px; color:var(--text-2); }
+.gm-word .audio-btn { flex:none; width:48px; height:48px; }
+.gm-word.off b { font-weight:600; color:var(--text-2); }
+
+/* ── Settings ── */
+#gm-settings .settings-item { min-height:72px; }
+#gm-settings .settings-item, #gm-settings .set-choice { background:var(--glass-tile); border:1px solid var(--border); border-radius:var(--r); margin-bottom:10px; }
+#gm-settings .set-choice { padding:16px; }
+#gm-settings .set-label { font-size:18px; font-weight:600; }
+#gm-settings .settings-sub, #gm-settings .set-choice-sub { font-size:15px; line-height:1.4; color:var(--text-2); }
+#gm-settings .set-icon { font-size:20px; width:26px; }
+#gm-settings .set-seg-btn { min-height:58px; font-size:17px; }
+#gm-settings .set-seg-btn small { display:block; font-size:14px; font-weight:500; opacity:0.85; }
+.gm-foot { margin-top:26px; padding-top:20px; border-top:1px solid var(--border); }
+
+@media (max-width:360px) {
+  .gm-tiles { gap:10px; }
+  .gm-pic { font-size:15px; }
+  .gm-pic span.tight { font-size:14px; gap:4px; }
+  .gm-pic .tight i { padding:4px 6px; }
+  .gm-tile-n { font-size:16.5px; }
+  .gm-row { padding:12px; gap:11px; }
+  .gm-row-i { width:36px; font-size:26px; }
+  .gm-row-t b { font-size:17.5px; }
+  .gm-big { font-size:24px; }
+  body.grandma .p-actions .dontknow-btn { padding:0 12px; font-size:15.5px; }
+}
+
+/* (its questions, in the app's dialog) */
+body.grandma #app-confirm .modal-title { font-size:22px; }
+body.grandma #app-confirm :is(.modal-sub, .ac-body, p) { font-size:16.5px; line-height:1.5; color:var(--text-2); }

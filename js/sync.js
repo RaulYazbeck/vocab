@@ -164,7 +164,7 @@ function watchAuth() { auth.onAuthStateChanged(user => {
     stopBackgroundSync();
   }
   const sp = document.getElementById("settings-panel");
-  if (sp && sp.style.display === "block" && typeof renderSettingsPanel === "function") renderSettingsPanel();
+  if ((sp && sp.style.display === "block" || typeof gmSettingsLive === "function" && gmSettingsLive()) && typeof renderSettingsPanel === "function") renderSettingsPanel();
 }); }
 try { watchAuth(); } catch (e) { console.warn("[sync] Firebase unavailable — saving on this device only", e); }
 
@@ -1034,6 +1034,8 @@ window.addEventListener("online", () => resumeSync(false));
 function setStatus(msg, clearAfterMs = 0) {
   const el = document.getElementById("sync-status");
   if (!el) return;
+  // 👵 Grandma mode: only what needs something done (⚠️ a problem, ⬆️ reopen the app).
+  if (grandmaOn() && !/^(⚠️|⬆️)/.test(msg)) msg = "";
   el.textContent = msg;
   if (clearAfterMs > 0) {
     setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, clearAfterMs);

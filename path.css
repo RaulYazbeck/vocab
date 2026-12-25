@@ -568,26 +568,6 @@ body.sheet-open > .app { filter:blur(6px) saturate(1.08); } /* class set in ui-h
 /* ── 👵 GRANDMA MODE ───────────── */
 body.grandma #groups-container,
 body.grandma .library-head { display:none !important; }
-.gm-progress { margin:2px 2px 14px; }
-.gm-line { display:flex; align-items:baseline; gap:10px; font-size:17px; color:var(--text); margin-bottom:8px; }
-.gm-line b { font-weight:900; font-variant-numeric:tabular-nums; }
-.gm-streak { margin-left:auto; font-size:16px; font-weight:800; color:#FF9A3C; white-space:nowrap; }
-.gm-bar { position:relative; height:10px; border-radius:5px; background:rgba(255,255,255,0.08); overflow:hidden; }
-.gm-bar i { position:absolute; left:0; top:0; display:block; height:100%; border-radius:5px; background:linear-gradient(90deg, var(--teal), var(--success)); }
-.gm-bar i.gm-met { background:rgba(0,201,177,0.28); }
-.gm-sub { font-size:13px; color:var(--text-2); margin-top:6px; }
-body.grandma .tc-len-btn { font-size:16px; min-height:52px; }
-body.grandma .tc-len-btn small { font-size:12px; }
-.gm-start { font-size:24px !important; min-height:72px; }
-.gm-games {
-  display:block; width:100%; min-height:58px; margin-top:10px; border-radius:var(--r);
-  border:1px solid var(--border-hi); background:rgba(255,255,255,0.07); color:var(--text);
-  font-size:19px; font-weight:800; cursor:pointer;
-}
-.gm-games:hover { background:var(--glass-hover); }
-.gm-games:active { transform:scale(0.97); }
-body.grandma .quest { font-size:15px; }
-body.grandma .tc-saga { font-size:14.5px; margin-top:12px; }
 body.grandma .p-card { font-size:17px; }
 body.grandma .english-word, body.grandma .p-learn-prompt { font-size:1.25em; }
 .fr-gender { font-size:13.5px; color:var(--text-2); margin:4px 0 2px; }
@@ -830,7 +810,7 @@ button.gm-quest:active { transform:scale(0.985); }
   -webkit-user-select:none; user-select:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 
 /* ── 👵 GRANDMA: the new layout, bigger and simpler ── */
-body.grandma .hdr-xp { display:none; }
+body.grandma .hdr-xp { display:none !important; } /* (backToMenu shows it inline) */
 body.grandma .hdr-chip { height:40px; padding:0 14px; font-size:17px; }
 body.grandma h1 { font-size:20px; }
 body.grandma .settings-title { font-size:14px; }
@@ -841,27 +821,6 @@ body.grandma .settings-item { font-size:17px; padding:16px; }
 body.grandma .settings-sub { font-size:13.5px; }
 body.grandma .set-choice .set-label { font-size:17px; }
 body.grandma .set-seg-btn { min-height:48px; font-size:16px; }
-.gm-menu-streak { font-size:19px; color:var(--text-2); text-align:center; margin:2px 0 14px; }
-.gm-menu-streak b { font-size:28px; color:#FF9A3C; font-weight:900; }
-.gm-sk { font-size:18px; line-height:1.4; color:var(--text); margin:6px 2px 12px; }
-.gm-sk.ok { color:var(--teal); font-weight:800; }
-.gm-sk-bar { display:block; height:12px; border-radius:6px; margin:0 2px 16px; }
-.gm-sk-go { margin-top:4px; }
-body.grandma .sk-head { font-size:19px; }
-body.grandma .sk-head b { font-size:40px; }
-/* Games: two big tiles a row, a larger Daily challenge row */
-body.grandma .g-grid { grid-template-columns:1fr 1fr; gap:10px; }
-body.grandma .g-card-tile { padding:18px 8px 14px; }
-body.grandma .g-card-tile .g-tile-icon { font-size:40px; }
-body.grandma .g-card-tile .g-tile-name { font-size:16px; }
-body.grandma .g-card-tile .g-tile-stars { font-size:14px; }
-body.grandma .g-row { min-height:68px; }
-body.grandma .g-row-main b { font-size:17px; }
-body.grandma .g-row-main small { font-size:13.5px; }
-body.grandma .g-today-main { font-size:19px; }
-body.grandma .g-grid-head > span { font-size:16px; }
-/* Quest rows: the whole row plays it */
-body.grandma button.gm-quest { min-height:76px; }
 /* 🗺️ Journey: the grammar course, and its days under the forecast */
 .jl-cx { display:block; width:100%; text-align:left; background:none; border:none; border-top:1px solid rgba(255,255,255,0.08); color:inherit; font:inherit; cursor:pointer; padding-left:0; padding-right:0; padding-bottom:0; }
 .jl-bar { height:6px; border-radius:3px; background:rgba(255,255,255,0.07); overflow:hidden; }

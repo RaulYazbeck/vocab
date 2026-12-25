@@ -431,7 +431,7 @@ order moves on. If nothing built is ready, the break simply continues
 
 - **The tabs** (`js/nav.js`, both apps): Today · Course · Games · Journey, at
   the bottom of a phone, in the header of a wide screen. On Today and every
-  screen you browse; gone while you answer, and in Grandma mode. ☰ keeps the
+  screen you browse; gone while you answer (Grandma mode has its own five: js/grandma.js). ☰ keeps the
   rest: Exam, Collection, Stats, Achievements, Settings, account.
 - **The phone's back** goes one step back inside the app; only on Today does it leave it.
 - **Today** stays one button that runs the whole loop.

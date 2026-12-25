@@ -1007,21 +1007,21 @@ function questPay(q, i) {
   if (i === "F") {
     Q.flashes++;
     questQueueChest("flash", "common");
-    showCelebrateToast("⚡", "Flash quest done!", "A chest is waiting");
+    rewardToast("⚡", "Flash quest done!", "A chest is waiting");
     return;
   }
   if (i === "W") {
     questQueueChest("weekend", "rare");
     addExp(60);
-    showCelebrateToast("🎁", "Weekend bonus done!", "+60 XP · a Rare chest");
+    rewardToast("🎁", "Weekend bonus done!", "+60 XP · a Rare chest");
     return;
   }
   const base = (QUEST_SLOT_INFO[q.slot] || { xp: 40 }).xp;
   const dbl = Q.dbl === i;
   addExp(dbl ? base * 2 : base);
   if (dbl) questQueueChest("double", "common");
-  playAchievement();
-  showCelebrateToast(t.icon || "✅", "Quest complete!", `${questTitle(q, true)} · +${dbl ? base * 2 : base} XP${dbl ? " ✨" : ""}`);
+  if (!rewardsQuiet()) playAchievement();
+  rewardToast(t.icon || "✅", "Quest complete!", `${questTitle(q, true)} · +${dbl ? base * 2 : base} XP${dbl ? " ✨" : ""}`);
   questWeekBump("quests", 0);
 }
 function questDayComplete() {
@@ -1263,7 +1263,7 @@ function questMaybeFlash() {
   const k = FLASH_KINDS[Math.floor(rng() * FLASH_KINDS.length)];
   const n = k.n(getDailyGoal());
   Q.flash = { metric: k.metric, target: n, base: Q.m[k.metric] || 0, until: Date.now() + 30 * 60000, title: k.title(n), prog: 0, done: false };
-  setTimeout(() => showCelebrateToast("⚡", "Flash quest!", `${k.title(n)} in 30 minutes`), 1200);
+  setTimeout(() => rewardToast("⚡", "Flash quest!", `${k.title(n)} in 30 minutes`), 1200);
 }
 // 🍀 Lucky drop: luck follows the work, not the sessions (29 Nov 2026 —
 // a session left after two answers rolled like a whole one: enter, answer
@@ -1289,7 +1289,7 @@ function questMaybeLucky() {
     Q.luckySince = 0; Q.lucky++; Q.luckyToday++;
     questQueueChest("lucky", "common");
     logEvent("event", { kind: "lucky", taken: true });
-    setTimeout(() => showCelebrateToast("🍀", "Lucky drop!", "A bonus chest appeared"), 1500);
+    setTimeout(() => rewardToast("🍀", "Lucky drop!", "A bonus chest appeared"), 1500);
     break; // (one chest at a time)
   }
   // (today's chests all found: the rest of the day's work earns nothing to roll)
@@ -1356,10 +1356,10 @@ function questSagaCheck() {
     if (sg.idx >= 3) {
       sg.done = true; Q.sagas++;
       const c = grantCosmetic(null, "epic");
-      showCelebrateToast("📜", "Weekly saga complete!", c ? `${c.icon} ${c.name} unlocked — see 🎨 Collection` : "+200 XP");
+      rewardToast("📜", "Weekly saga complete!", c ? `${c.icon} ${c.name} unlocked — see 🎨 Collection` : "+200 XP");
     } else {
       sg.ch[sg.idx].base = sagaValue(sg.ch[sg.idx].id);
-      showCelebrateToast("📜", `Saga chapter ${sg.idx}/3`, `Next: ${sg.ch[sg.idx].title}`);
+      rewardToast("📜", `Saga chapter ${sg.idx}/3`, `Next: ${sg.ch[sg.idx].title}`);
     }
   }
 }
@@ -1678,9 +1678,7 @@ function questIcon(q) {
 }
 // Quest cards: icon, title, a clear progress bar with "3 / 10". The whole
 // row opens the quest's sheet (what it is, Play); the only button on the
-// row is the 🎲 reroll / 🔇 swap. simple (👵 Grandma mode) plays on tap
-// and leaves out everything else — rerolls, the 🔇 swap, ✨×2, weekend
-// and flash quests.
+// row is the 🎲 reroll / 🔇 swap.
 function questRowHtml({ icon, title, prog, target, done, num, note = "", open = "", acts = "", cls = "" }) {
   const pct = Math.round(Math.min(1, prog / Math.max(1, target)) * 100);
   const tag = open ? "button" : "div";
@@ -1702,30 +1700,29 @@ function questRowHtml({ icon, title, prog, target, done, num, note = "", open = 
 function questMiniBtn(onclick, label, title, text) {
   return `<span role="button" tabindex="0" class="gm-q-mini" onclick="event.stopPropagation();${onclick}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();${onclick}}" title="${title}" aria-label="${label}">${text}</span>`;
 }
-function questCardsHtml(opts = {}) {
+function questCardsHtml() {
   questEnsureToday();
   const Q = S.quests;
   const quiet = quietActive();
-  const simple = !!opts.simple;
   const rows = Q.list.map((q, i) => {
     const t = byId(q.tpl) || {};
     const mystery = q.tpl === "d_mystery" && !questAllOthersDone(q);
     const inner = q.tpl === "d_mystery" && !mystery ? q.hidden : q;
     const it = byId(inner.tpl) || t;
     const sound = !!it.audio;
-    const dbl = !simple && Q.dbl === i ? ` <span class="quest-dbl" title="Double reward">✨×2</span>` : "";
-    const acts = simple || q.done ? ""
+    const dbl = Q.dbl === i ? ` <span class="quest-dbl" title="Double reward">✨×2</span>` : "";
+    const acts = q.done ? ""
       : sound ? questMiniBtn(`questReroll(${i}, true)`, "Swap this sound quest", "Can't use sound now? Swap it (free)", "🔇")
       : q.tpl !== "d_mystery" && !t.fixed && Q.tokens > 0 ? questMiniBtn(`questReroll(${i})`, "Reroll this quest", `Reroll this quest (${Q.tokens} token${Q.tokens > 1 ? "s" : ""})`, "🎲") : "";
     return questRowHtml({ icon: questIcon(q), title: questTitle(q) + dbl, prog: mystery ? 0 : inner.prog, target: mystery ? 1 : inner.target,
-      done: q.done, num: mystery && !q.done ? "?" : null, open: simple ? (q.done ? "" : `questGo(${i})`) : `openQuestSheet(${i})`, acts, cls: sound && quiet ? "muted" : "" });
+      done: q.done, num: mystery && !q.done ? "?" : null, open: `openQuestSheet(${i})`, acts, cls: sound && quiet ? "muted" : "" });
   });
-  if (!simple && Q.flash && !Q.flash.done && !Q.flash.expired && Date.now() < Q.flash.until) {
+  if (Q.flash && !Q.flash.done && !Q.flash.expired && Date.now() < Q.flash.until) {
     const mins = Math.max(1, Math.ceil((Q.flash.until - Date.now()) / 60000));
     rows.push(questRowHtml({ icon: "⚡", title: `Flash quest: ${escapeHtml(Q.flash.title)} <span class="gm-q-tag">${mins} min left · 🎁</span>`,
       prog: Q.flash.prog, target: Q.flash.target, open: "openQuestSheet('flash')", cls: "flash" }));
   }
-  if (!simple && Q.weekend && !Q.weekend.done) {
+  if (Q.weekend && !Q.weekend.done) {
     const w = Q.weekend;
     rows.push(questRowHtml({ icon: questIcon(w), title: `${questTitle(w)} <span class="gm-q-tag">🎁 weekend bonus</span>`,
       prog: w.prog, target: w.target, open: "openQuestSheet('W')", cls: "weekend" }));
@@ -1918,7 +1915,7 @@ function dayCompletePending() {
 function questAfterActivity() {
   // Chests never pop up on their own mid-flow — they wait on the Today
   // card (and the Day complete screen) until you choose to open them.
-  if (dayCompletePending()) { questDayCompleteDay = ""; setTimeout(renderDayComplete, 600); return true; }
+  if (!grandmaOn() && dayCompletePending()) { questDayCompleteDay = ""; setTimeout(renderDayComplete, 600); return true; }
   return false;
 }
 function gameInPlaySafe() { return typeof gameInPlay === "function" && gameInPlay(); }
@@ -1926,7 +1923,7 @@ function gameInPlaySafe() { return typeof gameInPlay === "function" && gameInPla
 // offer the Day complete moment as their main button instead of being
 // replaced by it.
 function dayCompleteCtaHtml() {
-  return dayCompletePending() ? `<button class="g-big-btn day-cta" onclick="openDayComplete()">🏁 All 4 quests done — continue</button>` : "";
+  return !grandmaOn() && dayCompletePending() ? `<button class="g-big-btn day-cta" onclick="openDayComplete()">🏁 All 4 quests done — continue</button>` : "";
 }
 function openDayComplete() {
   // A button left on screen (the 4 AM rollover, a quest reopened by a

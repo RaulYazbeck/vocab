@@ -1,7 +1,8 @@
 // Getting around (js/nav.js), in both apps (APP=fr for the French one):
 //   • the tabs: at the bottom of a phone, in the header of a wide screen;
 //     on Today and the screens you browse, the right one lit; gone while you
-//     answer (a session, a game), in Grandma mode; under no floating panel
+//     answer (a session, a game); under no floating panel (Grandma mode's
+//     own five: t-grandma.mjs)
 //   • the phone's back: one step back inside the app — a dialog, a settings
 //     page, a sheet, a screen, a session (asked first) — and on Today with
 //     nothing open it leaves the app, however long you wandered
@@ -43,7 +44,7 @@ await page.evaluate(() => startPathSession("quick", { noBonus: true })); await p
 ok((await tabs()).n === 0, "a session: no tabs");
 await page.evaluate(() => backToMenu()); await pause(60);
 await page.evaluate(() => { toggleGrandma(); backToMenu(); }); await pause(60);
-ok((await tabs()).n === 0, "Grandma mode: no tabs");
+t = await tabs(); ok(t.n === 1 && t.labels.length === 5 && t.on === "Today", "Grandma mode: its own five tabs", J(t));
 await page.evaluate(() => { toggleGrandma(); backToMenu(); toggleClassic(); toggleDeck(ALL_GROUPS[0].decks[0].id); }); await pause(60);
 ok((await tabs()).n === 0 && await page.evaluate(() => !!document.getElementById("floating-island")), "decks picked in the Library: its panel has the bottom of the screen");
 await page.evaluate(() => { toggleDeck(ALL_GROUPS[0].decks[0].id); toggleClassic(); }); await pause(60);

@@ -2,7 +2,8 @@
 // 1. The tabs: Today · Course · Games · Journey, one tap away — a bar at the
 //    bottom of a phone (under the thumb), in the header on a wide screen.
 //    Shown on Today and on every screen you browse; never while you answer
-//    (a session, a sheet, a drill, a game, a text), nor in Grandma mode.
+//    (a session, a sheet, a drill, a game, a text). 👵 Grandma mode has its
+//    own five, bigger (GM_TABS, grandma.js): Settings is a tab, there is no ☰.
 //    A browse screen says so itself: data-nav="course" on its .screen (the
 //    tab it belongs to, "" for the ones reached from ☰); data-root marks a
 //    tab's own screen, which needs no back button.
@@ -17,13 +18,13 @@ const NAV_TABS = [
   { id: "games", icon: "🎮", label: () => "Games" },
   { id: "journey", icon: "🗺️", label: () => "Journey" },
 ];
+function navTabs() { return grandmaOn() ? GM_TABS.filter(t => !t.show || t.show()) : NAV_TABS; }
 function navCourse() { return typeof cxOn === "function" && cxOn(); }
 function navMainOpen() { return document.getElementById("main-screen").style.display === "block"; }
 function navScreen() { return navMainOpen() ? document.querySelector("#main-screen > .screen") : null; }
 
 // The tab you're on: "today", "course"…, "" (a ☰ screen), null: no tabs here.
 function navWhere() {
-  if (grandmaOn()) return null;
   if (!navMainOpen()) return "today";
   const s = navScreen();
   return s && s.dataset.nav !== undefined ? s.dataset.nav : null;
@@ -42,7 +43,7 @@ function navDrawTabs() {
   const show = on !== null, low = show && !document.getElementById("floating-island");
   document.body.classList.toggle("has-tabs", show);
   document.body.classList.toggle("tabs-low", low);
-  const html = !show ? "" : NAV_TABS.map(t => `<button class="tab ${t.id === on ? "on" : ""}" onclick="navGo('${t.id}')" ${t.id === on ? `aria-current="page"` : ""}><span class="tab-i" aria-hidden="true">${t.icon}</span><span class="tab-l">${escapeHtml(t.label())}</span></button>`).join("");
+  const html = !show ? "" : navTabs().map(t => `<button class="tab ${t.id === on ? "on" : ""}" onclick="navGo('${t.id}')" ${t.id === on ? `aria-current="page"` : ""}><span class="tab-i" aria-hidden="true">${t.icon}</span><span class="tab-l">${escapeHtml(t.label())}</span></button>`).join("");
   if (html === _navDrawn) return;
   _navDrawn = html;
   document.querySelectorAll(".tabs").forEach(el => { el.innerHTML = html; });

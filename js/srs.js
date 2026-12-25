@@ -284,7 +284,7 @@ function srsReview(ws, ok, kind = "recall", now = Date.now(), opts = {}) {
 function celebrateReview(res, quiet = false) {
   if (!res) return;
   const ev = res.events;
-  const toast = (i, t, s) => { if (!quiet) { confettiBurst(26); showCelebrateToast(i, t, s); } };
+  const toast = (i, t, s) => { if (!quiet) { rewardConfetti(26); rewardToast(i, t, s); } };
   if (ev.includes("known"))   { addExp(50);  toast("🌳", "Word Known!", "+50 XP"); }
   if (ev.includes("strong"))  { addExp(75);  toast("⭐", "Strong!", "+75 XP"); }
   if (ev.includes("locked"))  { addExp(150); toast("💎", "Locked in!", "+150 XP · done for good"); }

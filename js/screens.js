@@ -603,6 +603,8 @@ function menuRowHtml(icon, label, meta, onclick) {
 function renderSettingsPanel() {
   const panel = document.getElementById("settings-panel");
   if (!panel) return;
+  // 👵 Its Settings is a screen, not a sheet.
+  if (!sheetOpen() && gmSettingsLive()) { renderGmSettings(true); return; }
   let page = settingsPage in SETTINGS_PAGES ? settingsPage : "main";
   if (page === "sheet" && !_sheet) page = settingsPage = "menu";
   if (grandmaOn() && page !== "sheet" && page !== "menu") page = settingsPage = "menu";
@@ -665,28 +667,8 @@ function settingsAccountName() {
 }
 // ☰ The Menu: you, what the tabs (js/nav.js) don't show, Settings (Classic mode
 // lives in ⚙️ › Modes & games). ⚔️ Bosses are a row of 🎮 Games.
-// 👵 Grandma mode: one short page — games, sound, new words, the modes
-// (Grandma, Speak don't spell) and the account. No sub-pages.
-function grandmaMenuHtml() {
-  const account = settingsAccountName();
-  const plan = pathDeadlineOn();
-  return `
-    <div class="gm-menu-streak">🔥 <b>${getDailyStreak()}</b> day${getDailyStreak() === 1 ? "" : "s"} in a row</div>
-    <div class="menu-list">
-      ${menuRowHtml("🎮", "Games", "", "menuGo('games')")}
-    </div>
-    ${setSwitchHtml("🔊", "Sound", "Words read aloud", SOUND.tts, "toggleSoundPref('sound')")}
-    ${plan ? "" : setChoiceHtml("🌱", "New words a day", "",
-      PATH.NEW_PER_DAY_OPTIONS.filter(n => n <= 20).map(n => ({ label: n === 0 ? "Off" : n, on: S.path.newPerDay === n, onclick: `setPathNewPerDay(${n});renderSettingsPanel()` })))}
-    <div class="set-group-title">Modes</div>
-    ${setSwitchHtml("👵", "Grandma mode", "On: big buttons, just the essentials. Turn it off for everything else.", true, "toggleGrandma()")}
-    ${setSwitchHtml("🗣️", "Speak, don't spell", "Say each answer out loud, tap Show, hear it and grade yourself — no typing.", speakOn(), "toggleSpeakMode()")}
-    <div class="menu-list">
-      ${menuRowHtml("☁️", account ? escapeHtml(account.split(" ")[0]) : "Sign in", account ? "tap to sign out" : "keeps your progress safe", "handleAuth()")}
-    </div>`;
-}
 function settingsMenuHtml() {
-  if (grandmaOn()) return grandmaMenuHtml();
+  if (grandmaOn()) return gmSettingsHtml(); // (the sheet left open while the mode came on)
   const lv = currentLevel(), cur = S.exp - expForLevel(lv), need = expForLevel(lv + 1) - expForLevel(lv);
   const t = typeof activeTitle === "function" ? activeTitle() : null;
   const Q = S.quests || {};
@@ -739,7 +721,7 @@ function settingsModesHtml() {
   return `
     ${setSwitchHtml("📚", "Classic mode", "The Library under Today: pick decks yourself for Learn, Drill, Timer or Games.", classicOn(), "toggleClassic()")}
     ${classicOn() ? setSwitchHtml("🎁", "Surprise rounds in Drill", `A bonus game every ${SURPRISE_EVERY} right answers in the Library's Drill.`, !(S.games && S.games.surprise === false), "toggleSurpriseRounds()") : ""}
-    ${setSwitchHtml("👵", "Grandma mode", "Big buttons, no fuss: just Start, your quests and games. Your grandchildren will be proud.", grandmaOn(), "toggleGrandma()")}
+    ${setSwitchHtml("👵", "Grandma mode", "The simple version of the app: big buttons, one goal a day, calm games and lessons. No stars, quests or chests.", grandmaOn(), "toggleGrandma()")}
     ${setSwitchHtml("🗣️", "Speak, don't spell", "Say each answer out loud, tap Show, hear it and grade yourself. Words still climb to 💎; spelling games and quests are left out.", speakOn(), "toggleSpeakMode()")}
     <div class="set-group-title">Games</div>
     ${setSwitchHtml("🌀", "Random game twists", "Games sometimes start with a twist (golden words, sudden death…). You can always decline one.", !(S.games && S.games.twists === false), "toggleRandomTwists()")}`;
@@ -869,6 +851,7 @@ function setAnkiNewPerDay(n) {
   renderStartBar();
 }
 function openSettings(page = "main") {
+  if (grandmaOn() && page !== "sheet") { showScreen("settings"); return; }
   if (typeof pauseGame === "function") pauseGame("Paused while the menu was open.");
   const panel = document.getElementById("settings-panel");
   settingsPage = page in SETTINGS_PAGES ? page : "main";
@@ -970,49 +953,16 @@ function renderHome() {
     </div>
     ${classicOn() ? `<div class="library-head"><span class="lh-title">📚 Library</span><small>Pick decks yourself — Learn · Drill · Timer · Games</small></div>` : ""}`;
 }
-// 👵 Grandma mode: one progress line, Start (with its length), the
-// quests, the weekly saga and Games. Everything else waits in ⚙️.
-function renderGrandmaHome(home) {
-  const t = pathTodaySummary();
-  const vx = typeof vxTodayCounts === "function" ? vxTodayCounts() : { due: 0, fix: 0, fresh: 0 };
-  const cx = typeof cxTodayCounts === "function" ? cxTodayCounts() : { due: 0, fix: 0, parts: 0 };
-  const ow = typeof pathOwed === "function" ? pathOwed(true) : { words: t.due, cells: 0, sheets: 0, total: 0 };
-  t.due = ow.words + vx.due + cx.due; t.fix += vx.fix + cx.fix; // (new verb forms: not "new", as in renderHome)
-  const Q = S.quests;
-  const len = S.path.sessionLen || "regular";
-  const sg = sagaProgress();
-  const scan = t.scan;
-  const pct = scan.total ? Math.round(scan.known / scan.total * 100) : 0;
-  const nothing = ow.total === 0;
-  const banner = t.reason === "autopaused"
-    ? `<div class="tc-note">⏸ New words paused after a few days away — they come back by themselves. <button class="tc-link" onclick="pathResume();renderHome()">Resume now</button></div>` : "";
-  home.innerHTML = `
-    <div class="today-card gm-card" id="today-card">
-      <div class="gm-progress" role="img" aria-label="${scan.known} of ${scan.total} words known">
-        <div class="gm-line"><span>🌳 <b>${scan.known.toLocaleString()}</b> of ${scan.total.toLocaleString()} words known</span></div>
-        <div class="gm-bar"><i style="width:${Math.max(pct, scan.known ? 1 : 0)}%"></i></div>
-      </div>
-      ${banner}
-      <div class="tc-len" role="radiogroup" aria-label="Session length">
-        ${Object.entries(PATH.SESSION_LENGTHS).map(([k, n]) => `<button class="tc-len-btn ${k === len ? "on" : ""}" role="radio" aria-checked="${k === len}" onclick="setSessionLen('${k}')">${k[0].toUpperCase() + k.slice(1)} <small>${n}</small></button>`).join("")}
-      </div>
-      <button class="tc-start gm-start ${nothing ? "calm" : ""}" onclick="startPathSession('${len}'${nothing ? ", { practice: true }" : ""})">${nothing ? "✓ All done · practise more ▶" : "Start ▶"}</button>
-      <button class="gm-games" onclick="openGamesHub(null)">🎮 Games</button>
-      ${questCardsHtml({ simple: true })}
-      ${sg && !sg.done ? `<div class="tc-saga">📜 Weekly saga ${sg.idx + 1}/3 · ${escapeHtml(sg.title)} <span>${sg.prog}/${sg.target}</span></div>` : sg && sg.done ? `<div class="tc-saga done">📜 Weekly saga complete ✓</div>` : ""}
-    </div>`;
-}
+// 👵 (its screens: grandma.js) On or off, the app starts again from Today.
 function toggleGrandma() {
   S.prefs.grandma = !S.prefs.grandma;
   if (S.prefs.grandma) S.prefs.classic = false;
   saveState();
   logEvent("setting", { k: "grandma", v: S.prefs.grandma });
   applyPrefClasses();
-  if (S.prefs.grandma) { selectedIds.clear(); renderStartBar(); }
-  renderSettingsPanel();
-  renderGroups();
-  renderExpBar();
-  renderHome();
+  if (S.prefs.grandma) selectedIds.clear();
+  if (sheetOpen()) closeSettings();
+  backToMenu();
 }
 // 📚 Classic mode: the Library (deck folders + the mode picker island)
 // under the Today card. Off: decks are picked by Start, not by hand.
@@ -1064,6 +1014,7 @@ function tierBarHtml(tiers, total, cls = "") {
     (tiers[t.id] || 0) ? `<i class="tb-${t.id}" style="width:${(tiers[t.id] / total * 100).toFixed(2)}%"></i>` : "").join("")}</div>`;
 }
 function renderJourney() {
+  if (grandmaOn()) return renderGmJourney();
   showGameScreen();
   const scan = pathScan(true);
   const pct = (a, b) => b ? Math.floor(a / b * 100) : 0;

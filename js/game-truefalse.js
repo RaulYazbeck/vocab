@@ -27,6 +27,8 @@ registerGame({
   start(ctx) {
     const rp = ctx.rp;
     const limit = ctx.rounds(rp.limit, 30000, 20000) * ctx.timeScale;
+    // (👵 calm: a set number of pairs instead of the clock)
+    const calmN = ctx.calm ? GM_ROUND : 0;
     let words = sampleWords(ctx.pool, 60), qi = 0;
     let score = 0, combo = 0, maxCombo = 0, correct = 0, wrong = 0, lastSec = 99, q = null;
 
@@ -40,16 +42,20 @@ registerGame({
         </div>
         <div class="tf-hint">← false · swipe · true →</div>
       </div>
-      <div class="tf-btns">
+      ${calmN ? `<div class="tf-btns gm"><button class="tf-btn no" id="tf-no">✗ Wrong</button><button class="tf-btn yes" id="tf-yes">✓ Right</button></div>` : `<div class="tf-btns">
         <button class="tf-btn no" id="tf-no" aria-label="False">✗</button>
         <button class="tf-btn yes" id="tf-yes" aria-label="True">✓</button>
-      </div>`;
+      </div>`}`;
     const card = document.getElementById("tf-card");
     const top = document.getElementById("tf-top"), bot = document.getElementById("tf-bot"), stamp = document.getElementById("tf-stamp");
 
     const end = () => ctx.finish({ score, correct, wrong, maxCombo, cleared: ctx.size === "bonus" ? correct >= 8 : true });
     const next = () => {
       if (ctx.finished) return;
+      if (calmN) {
+        if (correct + wrong >= calmN) { end(); return; }
+        ctx.setRound(correct + wrong + 1, calmN); ctx.setBar((correct + wrong) / calmN, "progress");
+      }
       if (qi >= words.length) { words = sampleWords(ctx.pool, 60); qi = 0; }
       const w = words[qi++];
       const f = ctx.fmt(w);
@@ -139,7 +145,7 @@ registerGame({
         top.innerHTML = escapeHtml(gamePrompt(q.w));
         bot.innerHTML = q.truth ? shown
           : `<s class="tf-was">${shown}</s><div class="tf-fix">→ <span class="tf-target">${colorArticleHtml(gameForm(q.w))}</span></div>`;
-        card.insertAdjacentHTML("afterbegin", `<div class="tf-verdict">You said <b>${said ? "true" : "false"}</b> — this pair was <b>${q.truth ? "true" : "false"}</b></div>`);
+        card.insertAdjacentHTML("afterbegin", `<div class="tf-verdict">${calmN ? (q.truth ? "This one was right" : "This one was wrong") : `You said <b>${said ? "true" : "false"}</b> — this pair was <b>${q.truth ? "true" : "false"}</b>`}</div>`);
         card.className = "tf-card bad review g-enter";
         card.style.visibility = "";
         stamp.textContent = "";
@@ -180,7 +186,7 @@ registerGame({
       else if (e.key === "ArrowLeft" || e.key === "1") { e.preventDefault(); answer(false); }
     };
 
-    gInterval(() => {
+    if (!calmN) gInterval(() => {
       if (ctx.finished) return;
       const left = Math.max(0, limit - ctx.clock.elapsed());
       const sec = Math.ceil(left / 1000);

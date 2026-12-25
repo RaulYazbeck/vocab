@@ -293,7 +293,15 @@ function showCelebrateToast(icon, title, sub = "") {
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2700);
 }
+// A reward nobody asked for (a level, an achievement, a quest, a streak): its
+// toast and confetti. In 👵 Grandma mode nothing pops up by itself — the
+// reward is still recorded. Real messages (a failed sign-in, no storage)
+// keep calling showCelebrateToast.
+function rewardsQuiet() { return typeof grandmaOn === "function" && grandmaOn(); }
+function rewardToast(icon, title, sub = "") { if (!rewardsQuiet()) showCelebrateToast(icon, title, sub); }
+function rewardConfetti(n) { if (!rewardsQuiet()) confettiBurst(n); }
 function showComboFlash(n) {
+  if (rewardsQuiet()) return;
   const existing = document.getElementById("combo-flash");
   if (existing) existing.remove();
   const el = document.createElement("div");

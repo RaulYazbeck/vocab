@@ -45,6 +45,7 @@ registerGame({
     const limit = ctx.rounds(rp.limit, 30000, 20000) * ctx.timeScale;
     const sudden = ctx.sudden || (!!rp.sudden && ctx.size === "full");
     const bonusCount = 6;
+    const calmN = ctx.calm ? GM_ROUND : 0; // (👵 calm: a set number of nouns instead of the clock)
     const nouns = genderNouns(ctx.pool);
     let words = sampleWords(nouns, ctx.size === "bonus" ? bonusCount : 80), qi = 0;
     let score = 0, combo = 0, maxCombo = 0, correct = 0, wrong = 0, lastSec = 99, cur = null, collected = 0;
@@ -63,6 +64,10 @@ registerGame({
 
     const next = () => {
       if (ctx.finished) return;
+      if (calmN) {
+        if (correct + wrong >= calmN) { end(); return; }
+        ctx.setRound(correct + wrong + 1, calmN); ctx.setBar((correct + wrong) / calmN, "progress");
+      }
       if (qi >= words.length) {
         if (ctx.size === "bonus") { end(); return; }
         words = sampleWords(nouns, 80); qi = 0;
@@ -127,7 +132,7 @@ registerGame({
       drop: (el, t) => { answer(+t.dataset.i); return true; },
     });
 
-    gInterval(() => {
+    if (!calmN) gInterval(() => {
       if (ctx.finished) return;
       const left = Math.max(0, limit - ctx.clock.elapsed());
       const sec = Math.ceil(left / 1000);

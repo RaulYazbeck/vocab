@@ -591,7 +591,7 @@ function gsQuizSettle() {
   else if (g.mode !== "peek") q.result.passed = g.sh.cx ? cxSheetResult(g.sh.id, score, q.result.all, g.mode) : vxSheetResult(g.sh.id, score, q.result.all, g.mode);
   const step = document.getElementById("gs-step");
   if (step) step.innerHTML = gsQuizHtml();
-  if (q.result.passed && typeof confettiBurst === "function") confettiBurst(30);
+  if (q.result.passed) rewardConfetti(30);
 }
 // What you missed, each with the way back into its sheet.
 function gsMissedHtml(q) {
@@ -624,6 +624,7 @@ function gsQuizResultHtml() {
   const g = _gs, q = g.quiz, r = q.result || { score: 0, passed: false };
   if (g.mastery) return gsMasteryResultHtml();
   const pct = Math.round(r.score * 100);
+  if (grandmaOn()) return gmSheetResultHtml(q, r, g.sh.cx ? g.sh.sec : window._cxSec, g.mode);
   if (g.sh.cx) return gsCxResultHtml(r, pct);
   const unitDone = r.passed && vxUnitOpen(g.sh.unit) && vxUnitSheetsPassed(g.sh.unit);
   const next = gsNextSheetOf(g.sh);
@@ -815,7 +816,7 @@ function renderGrammarSheet(id) {
   const sec = window._cxSec && typeof renderCourseSection === "function" ? window._cxSec : null;
   const back = sec ? () => renderCourseSection(sec) : () => renderGrammarUnit(sh.unit);
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">${vxT("📐 Grammar")}</div><button class="back-btn" onclick="${sec ? `renderCourseSection('${sec}')` : `renderGrammarUnit('${sh.unit}')`}">← ${sec ? "Lesson" : escapeHtml(VX_UNIT[sh.unit].name)}</button></div>
+    <div class="screen-top"><div class="screen-label">${grandmaOn() ? "" : vxT("📐 Grammar")}</div><button class="back-btn" onclick="${sec ? `renderCourseSection('${sec}')` : `renderGrammarUnit('${sh.unit}')`}">← ${grandmaOn() ? cxT("Back") : sec ? "Lesson" : escapeHtml(VX_UNIT[sh.unit].name)}</button></div>
     <div id="gs-host"></div></div>`;
   gsOpen(document.getElementById("gs-host"), id, { mode: "menu", onDone: back });
   scrollPageTop();
@@ -933,7 +934,7 @@ function vxPromptHtml(ex) {
   // infinitive) is yours to find.
   const gloss = vxMeaningCue(ex.x);
   return `<div class="vx-q" style="${vxUnitStyle(u)}">
-    <div class="vx-tt-row" id="vx-tt">${vxTenseTitleHtml(t)}</div>
+    ${grandmaOn() ? `<div class="g-q-label">${gmAskLabel({ vx: 1 })}</div>` : ""}<div class="vx-tt-row" id="vx-tt">${vxTenseTitleHtml(t)}${gmTenseHtml(t)}</div>
     <div class="vx-line${ex.sent ? " sent" : ""}">${line}</div>
     ${ex.sent && ex.sent.en ? `<div class="vx-sent-en">${escapeHtml(ex.sent.en)}</div>` : ""}
     <div class="vx-verb">${escapeHtml(gloss)}${mod}</div>
@@ -964,7 +965,7 @@ function renderPathVerbLearn(it) {
     }
     body = `<div class="vx-learn-t">${escapeHtml(r.title)}</div><div class="vx-learn-chip">${escapeHtml(r.chip)}</div>
       <div class="vx-learn-ex">${exs.map(e => `<div>${vxFormHtml(e)} <small>(${escapeHtml(e.x.inf)})</small></div>`).join("")}</div>
-      <div class="p-sub">${vxT("One review, a different verb each time — your verbs, in order.")}</div>`;
+      ${grandmaOn() ? "" : `<div class="p-sub">${vxT("One review, a different verb each time — your verbs, in order.")}</div>`}`;
   } else {
     const k = ex.item.split(":")[0];
     // The intro shows whole forms too (riefen an, triffst dich) — in
@@ -978,13 +979,13 @@ function renderPathVerbLearn(it) {
       : k === "k2s" ? vxRowTableHtml(PERSONS.map(p => { const f = vxForm(ex.x, "k2s", p); return f && { pron: PERSON_LABEL[p].split("/")[0], form: f.ans, on: p === ex.p }; }).filter(Boolean))
         + `<div class="p-sub">${ex.p} ${whole("k2w", ex.p)} — right too</div>` : "";
     body = `<div class="vx-learn-t">${escapeHtml(ex.x.inf)} <small>· ${escapeHtml(vlGloss(ex.x.v))}</small></div>
-      <div class="vx-learn-chip">${escapeHtml(VX_ITEM_KINDS[k].title)}${vxT(" — not built by rule, so it has its own card")}</div>
+      <div class="vx-learn-chip">${escapeHtml(VX_ITEM_KINDS[k].title)}${grandmaOn() ? "" : vxT(" — not built by rule, so it has its own card")}</div>
       <div class="vx-learn-ex big"><div>${vxFormHtml(ex)}</div>${extra}</div>`;
   }
   document.getElementById("p-card").innerHTML = `
     <div class="p-learn vx-learn" style="${vxUnitStyle(VX_TENSE_UNIT[ex.tense] || "pr")}">
-      <div class="p-kicker">${vxT("🧩 New verb item")}</div>
-      <div class="vx-tt-row">${vxTenseTitleHtml(ex.tense, "md")}</div>
+      <div class="p-kicker">${grandmaOn() ? "🌱 New verb" : vxT("🧩 New verb item")}</div>
+      <div class="vx-tt-row">${vxTenseTitleHtml(ex.tense, "md")}${gmTenseHtml(ex.tense)}</div>
       ${body}
       ${ex.sheet ? `<button class="g-link-btn vx-sheet-btn" onclick="gsPeek('${ex.sheet}')">${vxT("📖 The sheet: {0}", escapeHtml(vxSheet(ex.sheet) ? vxSheet(ex.sheet).title : ""))}</button>` : ""}
     </div>`;
@@ -998,22 +999,22 @@ function renderPathVerb(it) {
   const ws = ex.item ? S.words[vxKey(ex.item)] : null;
   s.typedSeen++;
   const badge = ws && ws.st && !it.fresh ? `${tierBadgeHtml(ws)} ${pipsHtml(ws)}` : ex.cell ? `<span class="tier-badge tier-learning">${vxT("📒 new form")}</span>` : `<span class="tier-badge tier-learning">${vxT("🌱 New")}</span>`;
-  const kicker = it.repair ? `<div class="p-kicker repair">${vxT("🩹 Repair round — one more try")}</div>`
+  const kicker = grandmaOn() ? pathKickerHtml(it, ws) : it.repair ? `<div class="p-kicker repair">${vxT("🩹 Repair round — one more try")}</div>`
     : ws && ws.rp ? `<div class="p-kicker repair">${vxT("🩹 Repair — get it right to keep its badge")}</div>`
     : ws && ws.fl ? `<div class="p-kicker flag">${vxT("⚠️ Quick check")}</div>`
     : it.drillCheck ? `<div class="p-kicker flag">${vxT("🎯 Missed in a drill — a check")}</div>`
     : it.reask ? `<div class="p-kicker">${vxT("↻ Once more")}</div>` : "";
-  document.getElementById("p-card").innerHTML = `<div class="p-meta"><span class="p-deck">${escapeHtml(vxItemLabel(ex))}</span>${badge}</div>${kicker}${vxPromptHtml(ex)}<div id="p-hint"></div>`;
+  document.getElementById("p-card").innerHTML = `${grandmaOn() ? "" : `<div class="p-meta"><span class="p-deck">${escapeHtml(vxItemLabel(ex))}</span>${badge}</div>`}${kicker}${vxPromptHtml(ex)}<div id="p-hint"></div>`;
   if (speakOn()) {
     it.said = false; it.revealed = false;
     const t = document.getElementById("p-typed"); if (t) t.style.display = "none";
     pathSetActions(`<button class="g-big-btn p-main" id="p-show" onclick="pathVerbReveal()">${vxT("Show ▶")}</button>`);
     return;
   }
-  pathShowTyped(true, vxT("{0} — the full form…", VX_TENSE_LABEL[ex.tense] || ""));
+  pathShowTyped(true, grandmaOn() ? "type the verb…" : vxT("{0} — the full form…", VX_TENSE_LABEL[ex.tense] || ""));
   pathSetActions(`
     <button class="hint-btn" id="p-hint-btn" onclick="pathVerbHint()">${vxT("💡 Hint")}</button>
-    <button class="dontknow-btn" onclick="pathGradeVerb('', false)">${vxT("? Don't know")}</button>
+    <button class="dontknow-btn" onclick="pathGradeVerb('', false)">${grandmaOn() ? "I don't know" : vxT("? Don't know")}</button>
     <button class="g-big-btn p-main" id="p-check" onclick="pathCheckTyped()">${vxT("Check")}</button>`);
   pathPreventBlur();
 }
@@ -1156,7 +1157,7 @@ function pathGradeVerb(val, ok, said = false) {
     logEvent("answer", { m: ex.cell ? "path:cell" : "path:verb", ok: false, near: true, typed: true, ms: Date.now() - s.shownAt });
     document.getElementById("p-fb").innerHTML = `<div class="vx-fb"><div class="vx-res near">${mark("≈")} ${vxT("Almost")} — ${vxT("check the spelling")}</div>
       <div class="vx-answer">${vxFormHtml(ex)}</div><div class="p-diff">${vxDiffHtml(val, ex.form.ans)}</div>
-      <div class="vx-note">${vxT("No step up, no step down — one more try at the end of this session.")}</div></div>`;
+      <div class="vx-note">${grandmaOn() ? "You'll get one more try at the end." : vxT("No step up, no step down — one more try at the end of this session.")}</div></div>`;
     pathSetActions(`<button class="g-big-btn p-main" id="p-go" onclick="pathGo()">${vxT("Next →")}</button>`);
     holdAfterMistake("p-go");
     saveState();
@@ -1223,7 +1224,7 @@ function pathGradeVerb(val, ok, said = false) {
   document.getElementById("p-fb").innerHTML = `<div class="vx-fb">
     ${head}<div class="vx-answer"${typeof sayTapAttrs === "function" ? sayTapAttrs(vxSayText(ex)) : ""}>${vxFormHtml(ex)}</div>
     ${ok !== true && val.trim() ? `<div class="p-diff">${vxDiffHtml(val, ex.form.ans)}</div>` : ""}
-    ${chip ? `<div class="vx-chip">${chip}</div>` : ""}
+    ${chip && !grandmaOn() ? `<div class="vx-chip">${chip}</div>` : ""}
     ${why ? `<div class="vx-why">${why}</div>` : ""}${row}</div>`;
   pathSetActions(`
     ${ex.sheet ? `<button class="audio-btn" onclick="gsPeek('${ex.sheet}')" title="${vxT("Open the sheet")}">📖</button>` : ""}

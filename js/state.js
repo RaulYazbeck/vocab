@@ -241,7 +241,7 @@ function migrateCardMoves() {
 }
 
 // Ways of using the app, all off by default and synced:
-//   grandma — the home screen shrinks to Start, quests and games
+//   grandma — the simple app: five plain tabs, one goal a day (grandma.js)
 //   speak   — "Speak, don't spell": recall is said aloud and self-graded
 //   classic — the Library (pick decks yourself) under the Today card
 function migratePrefs() {

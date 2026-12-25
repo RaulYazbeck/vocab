@@ -197,7 +197,7 @@ registerGame({
         ctx.setClock(Math.ceil(left / 1000) + "s", left < 5000);
         if (left <= 0) finish(false);
       } else {
-        ctx.setClock((ms / 1000).toFixed(1) + "s");
+        if (!ctx.calm) ctx.setClock((ms / 1000).toFixed(1) + "s");
       }
     }, 100);
 

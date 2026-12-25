@@ -41,7 +41,7 @@ function startPathSession(lenKey, opts = {}) {
     locked: 0, flagged: 0, missed: [], reasks: {}, bonusShown: 0, lastBonus: "", answered: false,
     cur: null, shownAt: 0, pendingReverse: null, typedSeen: 0,
     focus: q.focus ? q.focus : "", focusParam: opts.param || "", practice: !!opts.practice,
-    ok5: 0, upCount: 0, wotdHit: false, golden: 0,
+    ok5: 0, upCount: 0, wotdHit: false, golden: 0, goalWas: goalProgress() >= getDailyGoal(),
   };
   pathMarkActive();
   logEvent("session_start", { kind: "path", len: lenKey, n: q.items.length, nw: q.newWords, focus: q.focus || "", mix: pathQueueMix(q.items), ...(q.shares ? { sh: q.shares } : {}), ...(q.pad ? { pad: q.pad } : {}) });
@@ -69,7 +69,8 @@ function pathQueueMix(items) {
 function renderPathShell() {
   const el = document.getElementById("main-screen");
   el.style.paddingBottom = "";
-  const voiceAvail = !quietActive() && typeof voiceEngineUsable === "function" && voiceEngineUsable();
+  // (👵 the 🎙️ only if it was switched on before)
+  const voiceAvail = (!grandmaOn() || S.path.voiceInput) && !quietActive() && typeof voiceEngineUsable === "function" && voiceEngineUsable();
   el.innerHTML = `
     <div class="screen path-screen" id="path-screen">
       <div class="p-top">
@@ -98,7 +99,7 @@ function renderPathShell() {
 }
 function pathFocusLabel() {
   const s = pathSession;
-  if (!s) return "";
+  if (!s || grandmaOn()) return "";
   if (s.practice) return "🧺 Extra practice — nothing is due, but words close to their next review can still move up";
   if (!s.focus) return "";
   const p = s.focusParam;
@@ -189,7 +190,7 @@ function pathProgress() {
   const f = document.getElementById("p-prog");
   if (f) { f.style.width = Math.round(done / Math.max(1, total) * 100) + "%"; f.classList.toggle("repair", rep); }
   const c = document.getElementById("p-count");
-  if (c) c.textContent = `${rep ? "🩹 " : ""}${Math.min(at, total)}/${total}`;
+  if (c) c.textContent = grandmaOn() ? `${Math.min(at, total)} of ${total}` : `${rep ? "🩹 " : ""}${Math.min(at, total)}/${total}`;
 }
 function pathSetActions(html) { const a = document.getElementById("p-actions"); if (a) a.innerHTML = html; }
 function pathShowTyped(show, placeholder = "type the answer…", accents = true) {
@@ -225,7 +226,7 @@ function pathNext() {
   s.cur = it; s.shownAt = Date.now();
   // (what the card says once answered — its word, a gap's sentence: read ahead)
   if (it.w && typeof audioWarm === "function") { const ex = it.w.examples && it.w.examples[0]; audioWarm([it.w[WORD_KEY], ex && ex[WORD_KEY]]); }
-  if (it.golden === undefined) it.golden = !["learn", "bonus"].includes(it.t) && Math.random() < goldenChance();
+  if (it.golden === undefined) it.golden = !["learn", "bonus"].includes(it.t) && !grandmaOn() && Math.random() < goldenChance();
   pathProgress();
   const card = document.getElementById("p-card");
   if (card) { card.classList.remove("p-swap"); void card.offsetWidth; card.classList.add("p-swap"); card.classList.toggle("golden", !!it.golden); }
@@ -241,6 +242,7 @@ function pathNext() {
 // Next after an answer — held for a moment after a mistake.
 function pathGo() { if (!mistakeHeld("p-fb")) pathNext(); }
 function pathWordHeader(w, ws, extra = "") {
+  if (grandmaOn()) return ""; // (👵 no deck, badge or steps: just the question)
   const badge = ws && stageOf(ws) ? `${tierBadgeHtml(ws)} ${pipsHtml(ws)}` : `<span class="tier-badge tier-learning">🌱 New</span>`;
   return `<div class="p-meta"><span class="p-deck">${escapeHtml(w.deckName)}</span>${badge}${extra}</div>`;
 }
@@ -257,7 +259,7 @@ function renderPathLearn(it) {
       <div class="p-learn-prompt">${escapeHtml(w.en)}</div>
       ${frGenderNoteHtml(w)}
       ${w.pl ? `<div class="p-learn-hint">plural: ${escapeHtml(w.pl)}</div>` : ""}
-      ${w.hint ? `<div class="p-learn-hint">${escapeHtml(w.hint)}</div>` : ""}
+      ${w.hint && !(grandmaOn() && !gmHintHtml(w)) ? `<div class="p-learn-hint">${escapeHtml(w.hint)}</div>` : ""}
       ${examplesHtml(w, "first")}
       ${audioOk() ? `<button class="audio-btn" ${speakBtnAttrs(w[WORD_KEY])}>🔊 Listen</button>` : ""}
     </div>`;
@@ -275,14 +277,14 @@ function renderPathChoice(it) {
   const listen = it.t === "listen" && audioOk();
   const rev = !listen && it.rev;
   const text = x => (listen || rev) ? gamePrompt(x) : gameForm(x);
-  const pool = pathSession.items.map(x => x.w).filter(Boolean);
+  const pool = pathSession.items.map(x => x.w).filter(x => x && !x.vx); // (never a verb card's line among a word's meanings)
   const opts = shuffle([{ text: text(w), correct: true },
     ...pickDistractors(w, pool, n - 1, gameForm, null, { ear: listen }).map(x => ({ text: text(x), correct: false }))]);
   it.opts = opts;
   document.getElementById("p-card").innerHTML = `
     ${pathWordHeader(w, it.fresh ? null : ws)}
     <div class="g-question">
-      <div class="g-q-label">${listen ? "What did you hear?" : rev ? "What does it mean?" : "Pick the translation"}</div>
+      <div class="g-q-label">${listen ? "What did you hear?" : rev ? "What does it mean?" : grandmaOn() ? `How do you say this in ${GM_LANG}?` : "Pick the translation"}</div>
       ${listen ? `<button class="l-play" id="p-listen" aria-label="Play again">🔊</button><div class="l-reveal" id="p-reveal"></div>`
         : `<div class="g-q-word ${rev ? "target" : ""}">${rev ? colorArticleHtml(gameForm(w)) : escapeHtml(gamePrompt(w))}</div>`}
     </div>
@@ -292,7 +294,7 @@ function renderPathChoice(it) {
     document.getElementById("p-listen").onclick = () => { speak(gameForm(w)); popEl(document.getElementById("p-listen")); };
     setTimeout(() => { if (pathSession && pathSession.cur === it) speak(gameForm(w)); }, 200);
   }
-  pathSetActions(`<button class="dontknow-btn p-wide" onclick="pathAnswerChoice(-1)">? Don't know</button>`);
+  pathSetActions(`<button class="dontknow-btn p-wide" onclick="pathAnswerChoice(-1)">${grandmaOn() ? "I don't know" : "? Don't know"}</button>`);
 }
 function pathAnswerChoice(i) {
   const s = pathSession;
@@ -349,6 +351,7 @@ function pathAnswerChoice(i) {
 }
 
 function pathKickerHtml(it, ws) {
+  if (grandmaOn()) return it.repair || it.second || it.reask ? `<div class="p-kicker">Once more</div>` : "";
   if (it.agree) return `<div class="p-kicker ${it.repair || ws.rp ? "repair" : "flag"}">🔢 ${it.repair ? "Repair round — " : ""}its agreement: you missed it in a game</div>`;
   if (it.plural) return it.watch && !it.repair ? `<div class="p-kicker flag">🔢 Its plural — you've missed it before (${ws.plw || 1} more to go)</div>`
     : `<div class="p-kicker ${it.repair || ws.rp ? "repair" : "flag"}">🔢 ${it.repair ? "Repair round — " : ""}its plural: you missed it${(ws.plm || 0) >= 2 ? " again" : " in a game"}</div>`;
@@ -384,15 +387,15 @@ function renderPathTyped(it) {
       <div class="cz-sentence p-cloze">${info.html}</div>
       <div class="cz-trans">${escapeHtml(info.example.en || "")}</div>
       <div class="p-cloze-meaning">(${escapeHtml(gamePrompt(w))})</div>`;
-    placeholder = "the word as it appears in the sentence…";
+    placeholder = grandmaOn() ? "type the missing word…" : "the word as it appears in the sentence…";
   } else if (it.agree) {
-    body = `<div class="g-q-label">Agree it</div>
+    body = `<div class="g-q-label">${grandmaOn() ? "Fill in the right form" : "Agree it"}</div>
       <div class="english-word p-target">${escapeHtml(agreeFrame(it.agree.F, it.agree.slot))} <span class="hint-redacted"></span>.</div>
       <div class="word-hint">${escapeHtml(it.agree.F.ms)} = ${escapeHtml(gamePrompt(w))}</div>`;
     placeholder = "the adjective…";
   } else if (it.plural) {
     const item = pluralItem(w);
-    body = `<div class="g-q-label">One → many</div>
+    body = `<div class="g-q-label">${grandmaOn() ? "One, and two or more?" : "One → many"}</div>
       <div class="english-word p-target"><span class="${genderClass(item.np.answer)}-text">${escapeHtml(item.np.full)}</span></div>
       <div class="word-hint">${escapeHtml(gamePrompt(w))} · ↓ the plural</div>`;
     placeholder = pluralArt() + " …";
@@ -401,8 +404,8 @@ function renderPathTyped(it) {
       <div class="english-word p-target">${colorArticleHtml(gameForm(w))}</div>`;
     placeholder = WORD_KEY === "fr" ? "type the meaning…" : "type the meaning in English…";
   } else {
-    body = `<div class="english-word">${escapeHtml(w.en)}</div>
-      <div class="word-hint">${askHintHtml(w)}</div>`;
+    body = `${grandmaOn() ? `<div class="g-q-label">${gmAskLabel(w)}</div>` : ""}<div class="english-word">${escapeHtml(w.en)}</div>
+      <div class="word-hint">${grandmaOn() ? gmHintHtml(w) : askHintHtml(w)}</div>`;
   }
   document.getElementById("p-card").innerHTML = `${pathWordHeader(w, it.fresh ? null : ws)}${kicker}<div class="word-display p-word">${body}</div><div id="p-hint"></div>`;
   pathShowTyped(true, placeholder, it.t !== "reverse");
@@ -413,7 +416,7 @@ function renderPathTyped(it) {
   it.hintHtml = hint; it.hintKind = "context";
   pathSetActions(`
     ${hint ? `<button class="hint-btn" id="p-hint-btn" onclick="pathShowHint()">💡 Hint</button>` : ""}
-    <button class="dontknow-btn" onclick="pathDontKnow()">? Don't know</button>
+    <button class="dontknow-btn" onclick="pathDontKnow()">${grandmaOn() ? "I don't know" : "? Don't know"}</button>
     <button class="g-big-btn p-main" id="p-check" onclick="pathCheckTyped()">Check</button>`);
   pathPreventBlur();
   pathMaybeVoice(it);
@@ -446,7 +449,7 @@ function renderPathSay(it) {
          ${sayStepsHtml("meaning", w)}`;
   } else {
     body = `<div class="english-word">${escapeHtml(w.en)}</div>
-      <div class="word-hint">${askHintHtml(w)}</div>
+      <div class="word-hint">${grandmaOn() ? gmHintHtml(w) : askHintHtml(w)}</div>
       ${sayStepsHtml("word", w)}`;
   }
   document.getElementById("p-card").innerHTML = `${pathWordHeader(w, it.fresh ? null : ws)}${pathKickerHtml(it, ws)}<div class="word-display p-word">${body}</div><div id="p-hint"></div>`;
@@ -845,30 +848,31 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
       : `<span class="p-chip ok">✓ Still remembered — schedule unchanged</span>`)
     : it.usedHint && ok === true ? `<span class="p-chip">💡 with hint — no step up</span>`
     : it.said && it.fast && ok === true ? `<span class="p-chip">⚡ Shown straight away — counts as a look, no step up</span>` : "";
-  const collectChip = genderCollected ? ` <span class="p-chip gold">🎨 Added to your Gender collection</span>` : "";
+  const gm = grandmaOn(); // 👵 right or wrong, and the answer: nothing about steps, badges or collections
+  const collectChip = genderCollected && !gm ? ` <span class="p-chip gold">🎨 Added to your Gender collection</span>` : "";
   // 🔀 Mix-ups: the two side by side — just mixed up, a partner asked for
   // its pair, a miss on a word with a pair open; a pair just sorted.
   const src = it.mix ? mixKeyWord(it.mix) : null, open = ok !== true && !mixed && !src ? mixPartners(w)[0] : null;
   const mixHtml = mixed ? `<div class="p-sub p-mix-lead">That's another word — tell them apart:</div>${mixPairHtml(w, mixed)}`
     : src ? `<div class="p-sub p-mix-lead">The pair you mixed up:</div>${mixPairHtml(w, src)}`
     : open ? `<div class="p-sub p-mix-lead">Don't mix it up with:</div>${mixPairHtml(w, open.w)}`
-    : mixSorted.length ? `<span class="p-chip ok">🔀 Sorted — ${mixSorted.map(o => `${escapeHtml(gameForm(o))} / ${escapeHtml(gameForm(w))}`).join(", ")}: told apart on ${MIX_WATCH} days</span>` : "";
+    : mixSorted.length && !gm ? `<span class="p-chip ok">🔀 Sorted — ${mixSorted.map(o => `${escapeHtml(gameForm(o))} / ${escapeHtml(gameForm(w))}`).join(", ")}: told apart on ${MIX_WATCH} days</span>` : "";
   // (French: a le / la slip on a noun — the gender clue, grammar-fr.js)
   const frGMiss = ok !== true && it.t !== "reverse" && it.t !== "cloze" && typeof frGenderMissHtml === "function" ? frGenderMissHtml(w, val) : "";
   const head = it.twin && ok === true ? `<div class="p-ok">✓ Also right! On this card it's <strong>${escapeHtml(answerText)}</strong></div>`
     : also ? `<div class="p-ok">✓ Also right! This card teaches <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
     : ok === true ? `<div class="p-ok">✓ Correct! <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>`
-    : ok === "near" && it.said ? `<div class="p-near">≈ Close — say it once more: <strong>${colorArticleHtml(answerText)}</strong></div><div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
-    : ok === "near" ? `<div class="p-near">${nearOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">≈</span>` : "≈"} Almost — check the spelling</div><div class="p-diff">${diffHtml(val, answerText)}</div>${note ? `<div class="p-sub">${note}</div>` : ""}<div class="p-sub">No step up, no step down — one more try at the end of this session.</div>`
+    : ok === "near" && it.said ? `<div class="p-near">≈ Close — say it once more: <strong>${colorArticleHtml(answerText)}</strong></div><div class="p-sub">${gm ? "You'll get one more try at the end." : "No step up, no step down — one more try at the end of this session."}</div>`
+    : ok === "near" ? `<div class="p-near">${nearOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">≈</span>` : "≈"} Almost — check the spelling</div><div class="p-diff">${diffHtml(val, answerText)}</div>${note ? `<div class="p-sub">${note}</div>` : ""}<div class="p-sub">${gm ? "You'll get one more try at the end." : "No step up, no step down — one more try at the end of this session."}</div>`
     : `<div class="p-bad">${typoOk ? `<span class="p-typo" onpointerdown="event.preventDefault();pathSecretTap()">✗</span> Answer:` : val.trim() ? "✗ Answer:" : "Answer:"} <strong${ansTap}>${colorArticleHtml(answerText)}</strong></div>${val.trim() ? `<div class="p-diff">${diffHtml(val, answerText)}</div>` : ""}${note ? `<div class="p-sub">${note}</div>` : ""}${frGMiss ? `<div class="p-sub">${frGMiss}</div>` : ""}`;
   const fb = document.getElementById("p-fb");
   if (fb) fb.innerHTML = `
-    <div class="p-fb-main">${head}${chip}${collectChip}${mixHtml}${it.said && it.t !== "reverse" ? frGenderNoteHtml(w) : ""}${w.pl && it.t !== "cloze" && it.t !== "reverse" && !it.plural ? `<div class="p-sub">plural: ${escapeHtml(w.pl)}</div>` : ""}</div>
+    <div class="p-fb-main">${head}${gm ? "" : chip}${collectChip}${mixHtml}${it.said && it.t !== "reverse" ? frGenderNoteHtml(w) : ""}${w.pl && it.t !== "cloze" && it.t !== "reverse" && !it.plural ? `<div class="p-sub">plural: ${escapeHtml(w.pl)}</div>` : ""}</div>
     ${it.t === "reverse" ? `<div class="p-sub">${colorArticleHtml(gameForm(w))} = ${escapeHtml(gamePrompt(w))}</div>` : ""}
     ${pathCaseNote(it)}${it.plural && typeof pluralRuleHtml === "function" && pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, "")) ? `<div class="p-sub">${pluralRuleHtml(pluralItem(w).np.full, it.plural.replace(/^die /, ""))}</div>` : ""}${it.plural && IS_FRENCH_APP && typeof frAgreeRuleHtml === "function" ? `<div class="p-sub">${frAgreeRuleHtml({ ms: pluralItem(w).np.noun, pl: pluralItem(w).pl }, "noun")}</div>` : ""}${it.agree && typeof frAgreeRuleHtml === "function" ? `<div class="p-sub">${frAgreeRuleHtml(it.agree.F, it.agree.slot)}</div>` : ""}
     ${examplesHtml(w, "first")}`;
   pathSetActions(`
-    <button class="audio-btn" onclick="pathEditWord()" title="Edit this word">✏️</button>
+    ${gm ? "" : `<button class="audio-btn" onclick="pathEditWord()" title="Edit this word">✏️</button>`}
     ${audioOk() ? `<button class="audio-btn" ${speakBtnAttrs(sayText)}>🔊</button>` : ""}
     <button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
   pathPreventBlur();
@@ -911,7 +915,7 @@ function pathUseShield() {
 // Sentence items: why the article in front of the noun has its form
 // (display only — grading is unchanged).
 function pathCaseNote(it) {
-  if (it.t !== "cloze" || typeof caseItem !== "function" || !it.cloze) return "";
+  if (grandmaOn() || it.t !== "cloze" || typeof caseItem !== "function" || !it.cloze) return "";
   const ci = caseItem(it.w);
   return ci && ci.ex === it.cloze.example ? `<div class="p-sub">🧭 ${ci.reason.html}</div>` : "";
 }
@@ -1027,7 +1031,8 @@ function renderPathRepairOffer(list) {
   const goal = getDailyGoal(), got = goalProgress();
   const f = document.getElementById("p-prog"); if (f) f.style.width = "100%";
   const c = document.getElementById("p-count"); if (c) c.textContent = "✓";
-  document.getElementById("p-card").innerHTML = `
+  if (grandmaOn()) renderGmRepairOffer(list);
+  else document.getElementById("p-card").innerHTML = `
     <div class="p-bonus p-repair">
       <div class="p-bonus-icon">🩹</div>
       <div class="p-bonus-title">Repair ${n} mistake${n > 1 ? "s" : ""}?</div>
@@ -1040,8 +1045,8 @@ function renderPathRepairOffer(list) {
       </ul>
     </div>`;
   pathSetActions(`
-    <button class="g-sec-btn" id="p-later">Later</button>
-    <button class="g-big-btn p-main" id="p-repair-go">Repair now ▶</button>`);
+    <button class="g-sec-btn" id="p-later">${grandmaOn() ? "Not now" : "Later"}</button>
+    <button class="g-big-btn p-main" id="p-repair-go">${grandmaOn() ? "Try again ▶" : "Repair now ▶"}</button>`);
   armOverlayButton(document.getElementById("p-repair-go"), () => pathRepair(true));
   // Same guard as Repair: a double tap on the last Next can't land here.
   document.getElementById("p-later").onclick = () => { if (Date.now() - s.shownAt > 400) pathRepair(false); };
@@ -1138,7 +1143,7 @@ function pathMaybeNudge() {
   const s = pathSession, el = document.getElementById("p-nudge");
   if (!el) return;
   el.innerHTML = "";
-  if (s.typedSeen !== 4 || S.path.voiceInput || quietActive() || speakOn() || S.path.voiceNudgeDay === todayISO()) return;
+  if (grandmaOn() || s.typedSeen !== 4 || S.path.voiceInput || quietActive() || speakOn() || S.path.voiceNudgeDay === todayISO()) return;
   if (typeof voiceEngineUsable !== "function" || !voiceEngineUsable()) return;
   el.innerHTML = `<div class="g-notice soft p-nudge">🎙️ Can you speak right now? Saying answers aloud counts the same — totally optional.
     <button class="g-notice-btn" onclick="pathNudge(true)">Try it</button><button class="g-sec-btn p-nudge-no" onclick="pathNudge(false)">Not now</button></div>`;
@@ -1253,6 +1258,7 @@ function pathHasWork(s = pathSession) { return !!s && (s.stats.answered > 0 || s
 // the games menu). "Keep going" is the default: an Enter meant for an
 // answer must not end the session.
 function pathConfirmLeave() {
+  if (grandmaOn()) return appConfirm({ title: "Stop here?", body: "Everything you've done is saved.", ok: "Stop", cancel: "Keep going", focus: "cancel" });
   return appConfirm({ title: "Leave the session?", body: "Everything you've answered so far is saved.", ok: "Leave", cancel: "Keep going", focus: "cancel" });
 }
 // Back to the answer box after "Keep going".
@@ -1345,6 +1351,7 @@ function renderPathSummary(abandoned, how) {
   const flawless = !abandoned && stats.answered >= 10 && stats.wrong === 0;
   if (cleanSlate || flawless) addExp(10);
   endPathSession(abandoned, how);
+  if (grandmaOn()) { renderGmSummary(s, abandoned); return; }
   const xp = Math.max(0, S.exp - s.startExp - (s.badgeXp || 0));
   if (!abandoned && s.stats.answered >= 5) { if (acc >= 90) confettiBurst(40); playAchievement(); }
   const upRow = m => `<div class="p-move">
@@ -1395,6 +1402,7 @@ function renderPathSummary(abandoned, how) {
   armOverlayButton(document.getElementById("p-again"), () => startPathSession(lenKey));
 }
 function renderPathCaughtUp() {
+  if (grandmaOn()) { renderGmNothing(); return; }
   const t = pathTodaySummary();
   const el = document.getElementById("main-screen");
   const done = !t.frontier;

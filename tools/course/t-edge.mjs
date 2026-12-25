@@ -151,7 +151,7 @@ const SETUP = () => {
     S.prefs.grandma = true; applyPrefClasses(); backToMenu(); renderHome();
     ok(/Start/.test(document.getElementById("home").innerText), "👵 Grandma home draws");
     startPathSession("long", { noBonus: true });
-    ok(toCx("testout") && !!document.getElementById("cx-run"), "👵 Grandma: the course card runs in Today");
+    ok(!pathSession.items.some(i => i.t === "cx" && (i.part === "testout" || i.part === "write")) && toCx("drill") && !!document.getElementById("cx-run"), "👵 Grandma: the lesson's practice runs in Today, no test-out or text");
     endPathSession(true); S.prefs.grandma = false; applyPrefClasses();
     S.prefs.speak = true;
     startPathSession("long", { noBonus: true });

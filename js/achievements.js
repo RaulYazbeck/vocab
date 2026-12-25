@@ -390,6 +390,7 @@ function checkAchievements(ev = {}) {
       ? [unlocked[0], unlocked[1], { icon: "🏅", name: `+${unlocked.length - 2} more achievements`, sub: "See them all in 🏆 Achievements" }]
       : unlocked;
     shown.forEach((u, i) => setTimeout(() => {
+      if (rewardsQuiet()) return;
       playAchievement();
       confettiBurst(u.sub.startsWith("MAX") ? 50 : 30);
       showCelebrateToast(u.icon, u.name, u.sub);

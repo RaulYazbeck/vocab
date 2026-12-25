@@ -33,6 +33,7 @@ function showScreen(name, from) {
   if (typeof logScreen === "function") logScreen(name);
   if (name === "stats")         renderStatsChoice();
   else if (name === "journey")  renderJourney();
+  else if (name === "settings") { if (grandmaOn()) renderGmSettings(); else { backToMenu(); openSettings("main"); } }
   else if (name === "collection") renderCollection();
   else if (name === "badges")   renderBadgesScreen();
   else if (name === "edits")    renderWordEditsScreen();

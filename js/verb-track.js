@@ -330,7 +330,7 @@ function vxSetUnit(id, st, quiet) {
   if (typeof logEvent === "function") logEvent("vx_unit", { u: id, st: VX_STATE[st] });
   if (st === 2) { _vxQueueCache = null; if (typeof invalidatePathScan === "function") invalidatePathScan(); }
   if (!quiet && st >= 2 && typeof showCelebrateToast === "function")
-    showCelebrateToast(VX_UNIT[id].sign, st === 2 ? vxT("{0} unlocked", VX_UNIT[id].name) : vxT("{0} solid", VX_UNIT[id].name),
+    rewardToast(VX_UNIT[id].sign, st === 2 ? vxT("{0} unlocked", VX_UNIT[id].name) : vxT("{0} solid", VX_UNIT[id].name),
       st === 2 ? vxT("It joins your reviews and the verb games") : vxT("Every rule of it 🌳 Known"));
   if (typeof checkAchievements === "function") checkAchievements({ type: "vx" });
 }

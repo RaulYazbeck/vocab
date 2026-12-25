@@ -1817,12 +1817,15 @@ function cxBudget(scan, lesson = true) {
 // A course lesson's pieces today: its checkpoint, or a test-out (Stage 0,
 // before its first sheet), today's sheet (`sheets` new ones allowed) and
 // its drill — none once today's part of it is finished.
+// 👵 Grandma mode: lessons and their practice only — no test before a lesson,
+// no texts to write.
+function cxSimple() { return typeof grandmaOn === "function" && grandmaOn(); }
 function cxLessonParts(sec, sheets, dd, add) {
   if (dd["sec:" + sec.id] || cxSecDone(sec.id)) return; // today's part of it, finished
   if (sec.checkpoint) { add({ part: "checkpoint", sec: sec.id }); return; }
   const st = cxSecState(sec.id) || { st: 0 };
   const sheetDone = (dd["sheet:" + sec.id] || 0) > 0;
-  if (sec.stage === 0 && sec.testout !== false && st.to === undefined && !(st.st >= 2) && !sheetDone && !(st.ok && Object.keys(st.ok).length)) add({ part: "testout", sec: sec.id });
+  if (!cxSimple() && sec.stage === 0 && sec.testout !== false && st.to === undefined && !(st.st >= 2) && !sheetDone && !(st.ok && Object.keys(st.ok).length)) add({ part: "testout", sec: sec.id });
   // One sheet a day (two when behind); a sheet missed twice today waits
   // for tomorrow (new questions then) — and its drill with it.
   if (!(st.st >= 2) && sheets > 0) {
@@ -1873,7 +1876,7 @@ function cxTodayParts(scan) {
   if (contrast && !dd.contrast) parts.push({ part: "review", rules: rev, contrast: true });
   else if (rev.length && !dd.review) parts.push({ part: "review", rules: rev });
   // Writing: three texts a week, never two days in a row (cxWriteDue).
-  if (!dd.write && cxWriteDue() && cxJournalPick()) parts.push({ part: "write" });
+  if (!cxSimple() && !dd.write && cxWriteDue() && cxJournalPick()) parts.push({ part: "write" });
   return parts;
 }
 // The course's next days for the Journey's forecast (≈, if I come every

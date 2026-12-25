@@ -202,7 +202,7 @@ async function audioMaybeAutoUpdate() {
     if (need > AUDIO_AUTO_UPDATE_BYTES) return audioUpdateBanner(kinds, need);
     const before = AUDIO.manifest.v;
     const out = await audioDownload(kinds);
-    if (out === "done" && typeof showCelebrateToast === "function") showCelebrateToast("🔊", "Voices updated", M.v === before ? "A missing file was restored" : "New words now have recordings");
+    if (out === "done" && typeof rewardToast === "function") rewardToast("🔊", "Voices updated", M.v === before ? "A missing file was restored" : "New words now have recordings");
   } catch (e) {}
 }
 
@@ -862,6 +862,7 @@ function audioFlagSheet(text) {
 function audioMaybeOffer() {
   const p = audioPrefs();
   if (p.asked || !AUDIO.remote || AUDIO.manifest || AUDIO.dl) return;
+  if (typeof grandmaOn === "function" && grandmaOn()) return; // (👵 no questions on opening: a row in its Settings)
   const tryOpen = (left) => {
     if (audioPrefs().asked || AUDIO.manifest || AUDIO.dl) return;
     const busy = document.querySelector("body > .modal-overlay") ||
@@ -1045,6 +1046,11 @@ function audioCopyForClaude() {
 // Keep the open Settings page in step with a running download: numbers
 // are painted in place (re-rendering would swallow a tap on "Stop").
 audioOnChange(kind => {
+  if (typeof gmSettingsLive === "function" && gmSettingsLive()) { // 👵 (its own Settings screen)
+    const bar = document.getElementById("audio-bar-fill");
+    if (kind === "progress" && AUDIO.dl && bar) bar.style.width = _audioPct(AUDIO.dl) + "%"; else renderSettingsPanel();
+    return;
+  }
   const sp = document.getElementById("settings-panel");
   if (!sp || sp.style.display !== "block" || typeof settingsPage === "undefined" || settingsPage !== "sound") return;
   if (kind === "progress" && AUDIO.dl) {

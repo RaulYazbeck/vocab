@@ -74,12 +74,12 @@ function cxRender() {
   // (the part's name only on its result: during the questions the pill
   // and the instruction say enough)
   const head = `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">${o.kind === "mock" ? "🎓" : "📖"}</span>${escapeHtml(o.title || cxT("Course"))} · ${escapeHtml(cxT(CX_PART_LABEL[o.kind] || ""))}</span>
-    ${o.sub && r.done ? `<h2 class="gs-title">${escapeHtml(o.sub)}</h2>` : ""}</div>`;
+    ${o.sub && r.done && !grandmaOn() ? `<h2 class="gs-title">${escapeHtml(o.sub)}</h2>` : ""}</div>`;
   if (r.list[r.i] && !r.list[r.i].shownAt) r.list[r.i].shownAt = Date.now();
   if (r.done) { r.host.innerHTML = `<div class="gs-viewer cx-run" style="${o.sec ? cxSecStyle(o.sec) : cxStyle(0)}" id="cx-run">${head}${cxResultHtml()}</div>`; cxBindResult(); return; }
   const cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
   // (the book's exercise number only outside Today — in a session it's noise)
-  const src = o.mode !== "path" && o.kind !== "mock" && set.ex ? (CX_FR ? cxT("Exercise {0}", set.ex) : "Übung " + set.ex) : "";
+  const src = !grandmaOn() && o.mode !== "path" && o.kind !== "mock" && set.ex ? (CX_FR ? cxT("Exercise {0}", set.ex) : "Übung " + set.ex) : "";
   // A test-out (Stage 0 only) says what it is: it comes before the lesson.
   const toSec = o.kind === "testout" && o.sec ? cxSection(o.sec) : null;
   const toMiss = toSec && toSec.testout && toSec.testout.miss !== undefined ? toSec.testout.miss : CX_TESTOUT.miss;
@@ -626,6 +626,7 @@ function cxSayAfter(cur) {
 }
 // A right review: where its rule stands now.
 function cxMoveHtml(cur) {
+  if (grandmaOn()) return "";
   const mv = cur.mv;
   if (!cur.first || !mv || !mv.rule) return "";
   const ws = cxRuleWS(mv.rule);
@@ -656,10 +657,11 @@ function cxSettle() {
   if (o.kind === "drill") cxDrillDone(o.sec, r.firstRight, r.n);
   if (o.kind === "mock") r.result.mock = cxMockResult(r.list, { practice: !!o.practice, m: o.m, by: o.by, min: Math.max(1, Math.round((Date.now() - r.t0) / 60000)) });
   if (typeof logEvent === "function") logEvent("cx_part", { k: o.kind, sec: o.sec || "", right: r.firstRight, n: r.n, where: o.mode });
-  if (r.result.passed && typeof confettiBurst === "function") confettiBurst(30);
+  if (r.result.passed) rewardConfetti(30);
 }
 function cxResultHtml() {
   const r = _cx, o = r.opts, res = r.result || { right: 0, n: 0 };
+  if (grandmaOn() && o.kind !== "mock") return gmDrillResultHtml(r);
   const pct = res.n ? Math.round(res.right / res.n * 100) : 0;
   let icon = pct >= 80 ? "✅" : "📖", title = cxT("{0}/{1} right first time", res.right, res.n), note = "";
   if (!res.n) { icon = "✓"; title = cxT("Nothing to do here right now"); }
@@ -1020,7 +1022,7 @@ function cxWaitsFor(s) {
 }
 const CX_SEC_SIGN = { done: "✓", verb: "📐" };
 // Going back: to the Course, a part, a lesson.
-function cxBackHtml(to = "renderCourse()", label = cxT("Course")) { return `<button class="back-btn" onclick="${to}">← ${escapeHtml(label)}</button>`; }
+function cxBackHtml(to = "renderCourse()", label = cxT("Course")) { return `<button class="back-btn" onclick="${to}">← ${escapeHtml(grandmaOn() ? cxT("Back") : label)}</button>`; }
 // One line: on track or not, and by when.
 // The lesson clock in words: a lesson's sheets on days in a row, then
 // about G days to practise it (PLAN.md §9).
@@ -1085,6 +1087,7 @@ function cxPartToggle(id) {
 }
 function renderCourse() {
   if (typeof cxOn !== "function" || !cxOn()) { if (typeof renderGrammar === "function") renderGrammar(); return; }
+  if (grandmaOn()) return renderGmLessons();
   showGameScreen();
   if (typeof gsClose === "function") gsClose();
   cxClose();
@@ -1139,6 +1142,7 @@ function cxBookLine(s) {
 function renderCourseSection(id) {
   const s = cxSection(id);
   if (!s) return renderCourse();
+  if (grandmaOn()) return renderGmLesson(id);
   showGameScreen();
   cxClose();
   migrateCourse();
@@ -1185,7 +1189,7 @@ function renderCourseSheet(id) {
   if (!sh) return renderCourse();
   showGameScreen();
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${cxBackHtml(`renderCourseSection('${sh.sec}')`, cxSection(sh.sec).title)}</div>
+    <div class="screen-top"><div class="screen-label">${grandmaOn() ? "" : `📖 ${cxT("Course")}`}</div>${cxBackHtml(`renderCourseSection('${sh.sec}')`, cxSection(sh.sec).title)}</div>
     <div id="gs-host"></div></div>`;
   gsOpen(document.getElementById("gs-host"), id, { mode: "menu", onDone: () => renderCourseSection(sh.sec) });
   scrollPageTop();
@@ -1207,7 +1211,7 @@ function renderLessonDrill(id) {
   cxPartBegin(p);
   const t = cxPartTitle(p);
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen">
-    <div class="screen-top"><div class="screen-label">📖 ${cxT("Course")}</div>${cxBackHtml(`renderCourseSection('${id}')`, cxSection(id).title)}</div>
+    <div class="screen-top"><div class="screen-label">${grandmaOn() ? "" : `📖 ${cxT("Course")}`}</div>${cxBackHtml(`renderCourseSection('${id}')`, cxSection(id).title)}</div>
     <div id="cx-host"></div></div>`;
   // (its answers count for today's plan as Today's drill would — one share)
   cxRun(document.getElementById("cx-host"), list, { mode: "menu", kind: "drill", sec: id, title: t.title, sub: t.sub, partKey: "drill:" + id,

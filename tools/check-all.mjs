@@ -92,6 +92,9 @@ const CHECKS = [
   // the tabs, the phone's back, the resets' question (js/nav.js)
   C("day.t-nav", "de", "tools/day/t-nav.mjs", [], { browser: true }),
   C("day.t-nav-fr", "fr", "tools/day/t-nav.mjs", [], { browser: true, env: { APP: "fr" } }),
+  // 👵 Grandma mode, every tab of it (js/grandma.js)
+  C("day.t-grandma", "de", "tools/day/t-grandma.mjs", [], { browser: true }),
+  C("day.t-grandma-fr", "fr", "tools/day/t-grandma.mjs", [], { browser: true, env: { APP: "fr" } }),
   C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
   // quests
   C("quests.t-cosmetics", "de", "tools/quests/t-cosmetics.mjs", [], { browser: true }),
