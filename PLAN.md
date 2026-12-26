@@ -1517,13 +1517,18 @@ What's left of it:
 
 ## Voice: what's left
 
-**For January 2027:** 1,290 texts (50,284 characters) of Session 10: `s2.conj4` and the six 💬 units, none of which the learner reaches
-before February; until then the phone's own voice says them.
+**For January 2027:** 348 German texts (15,534 characters): `s2.conj4` (its two sheets are recorded) and the 💬 unit `s3.opinion` with its two sheets;
+until then the phone's own voice says them. And 1,244 French texts (55,499 characters).
+
+**26 Dec 2026 — five 💬 units, recorded** (asked for by the learner: German first, up to 985,000 for this December only). `s3.food`, `s3.health`, `s3.home`,
+`s3.work`, `s3.office` whole with their sheets, and the two sheets of `s2.conj4`: 942 clips, 34,767 characters, 0 refused. German **71,922 / 72,270**.
+The scripts' ceiling was lifted for that one run and is back at 950,000. **Characters this month (December 2026): 983,198. Nothing more in December.**
+A phone that has the pack downloads 34 MB.
 
 **25 Dec 2026 — what the learner reaches first, recorded** (asked for by the learner: up to 950,000, not past it). Every text of 📖 Read and
 listen, the sound pairs, `s1.times` whole, and the four card texts that had none (*beteilige dich, einige dich, erkundige dich, So weit*):
 334 clips; and 86 for the French `s0.pron` and `s0.etre`. 0 refused, none cut off, none silent. German **70,980 / 72,270**, French 59,293 / 60,537.
-**Characters this month (December 2026): 948,431. Nothing more in December.** The lessons that wait are named in `tools/audio/state/waiting.json`
+Characters that month so far: 948,431. The lessons that wait are named in `tools/audio/state/waiting.json`
 (so the voice tests still fail for any other gap): empty it in January.
 **The re-split is done:** 53 German and 48 French sentence files of about 2 MB (they had grown to 7–9). Every earlier recording is byte for byte the
 same. This one update is 153 MB for a phone that has the German pack (111 without the re-split; the banner asks, Wi-Fi); later ones are a fraction.
