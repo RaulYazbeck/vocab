@@ -458,7 +458,7 @@ function vxQuizAnswer(Q, ok, given, first) {
   const cell = VX_KIND_TENSE[Q.t];
   if (ok && vxOn() && VX_COV.includes(cell) && !vxCovHas(x.inf, cell)) {
     vxCovSet(x.inf, cell);
-    if (typeof logEvent === "function") logEvent("vx_cell", { inf: x.inf, t: cell, from: "quiz" });
+    if (typeof logEvent === "function") logEvent("vx_cell", { inf: x.inf, tn: cell, from: "quiz" });
   }
 }
 // The sheet points missed most (first try), worst first.
@@ -1865,7 +1865,7 @@ function vxRecordAnswer(ex, ok, opts = {}) {
   if (typeof learnNoteVerb === "function" && (VX_FR ? VXF.logKinds : ["pr", "pt", "pf", "pq", "fu", "im"]).includes(noteT))
     learnNoteVerb(ex.x.F, noteT, ex.p, ok === true, opts.given || "", ex.form.ans);
   else if (ok === false && typeof _learnDay === "function") _learnDay("mk", vxMistakeType(opts.given, ex));
-  if (typeof logEvent === "function") logEvent("vx_ans", { k: ex.item ? ex.item.split(":")[0] : "cell", t: ex.tense, ok: ok === true });
+  if (typeof logEvent === "function") logEvent("vx_ans", { k: ex.item ? ex.item.split(":")[0] : "cell", tn: ex.tense, ok: ok === true });
   // A tense-drill miss waiting for Today: this was its check.
   if (ex.item && V.dm && V.dm[ex.item]) delete V.dm[ex.item];
   vxMirror();
@@ -2359,7 +2359,7 @@ function vxDrillAnswer(ex, ok, opts = {}) {
   const right = ok === true;
   if (typeof logEvent === "function") {
     logEvent("answer", { m: "grammar:drill", ok: right, near: ok === "near", typed: !opts.said, hint: !!opts.hint, ms: opts.ms || 0 });
-    logEvent("vx_drill", { u: VX_TENSE_UNIT[ex.tense] || "", t: ex.tense, ok: right, rev: opts.review ? 1 : 0 });
+    logEvent("vx_drill", { u: VX_TENSE_UNIT[ex.tense] || "", tn: ex.tense, ok: right, rev: opts.review ? 1 : 0 });
   }
   if (opts.review || ok === "near") return out;
   if (typeof learnNoteVerb === "function" && (VX_FR ? VXF.logKinds : ["pr", "pt", "pf", "pq", "fu", "im"]).includes(ex.kind === "sc" ? "pr" : ex.kind))

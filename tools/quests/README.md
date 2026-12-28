@@ -27,6 +27,17 @@ The rule: a quest is finished by your effort — the daily plus a little extra �
                               # reroll: any quest of the slot, some arrive done and pay at once, never one that
                               # can't be done, a token only for a drawn quest
 
+## Extra practice, and quests that could never be finished
+
+    node t-stuck.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-stuck.mjs)
+
+- **nothing owed**: every plain start is a whole session and the words take turns (28 Dec 2026: one card, the same
+  word every time — the lowest of a deck quest's deck, which could not move up that day);
+- **"up a stage" quests**: their target is never more than what can move today (`canStepUp`, srs.js), only such words
+  are brought for them, and one that can't be finished any more is swapped for free — never during a session;
+- **Blitz**: its points add up over the day, bonus rounds too, and the target and the stars fit the rank;
+- **the log**: an event's own time is never replaced by its data.
+
 ## Day complete and the shield
 
     node t-daycomplete-shield.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-daycomplete-shield.mjs)

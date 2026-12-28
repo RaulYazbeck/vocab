@@ -81,10 +81,10 @@ const A = await page.evaluate(() => {
   window.recentAccuracy = () => 0.99; const hi = tv.target(mk(2, 10, 4, 6));
   ok(lo < hi && hi <= 22, "lower accuracy → smaller target", `${lo} < ${hi} (of 22)`);
   window.recentAccuracy = () => 0.9;
-  const ctx0 = { scan: { due: 40, repair: 6, flagged: 4 }, st4due: 10, st5due: 10, vx: { cells: 8, fix: 0, due: 0, items: 0 }, G: 30 };
+  const ctx0 = { scan: { due: 40, repair: 6, flagged: 4 }, st4due: 10, st5due: 10, ups: { all: 30, st4: 8, st5: 8 }, vx: { cells: 8, fix: 0, due: 0, items: 0 }, G: 30 };
   ["b_known", "b_strong", "b_up", "b_heal", "b_flags", "b_ledger"].forEach(id => {
     const t = byId(id), tg = t.target(ctx0, {});
-    const sup = { b_known: 10, b_strong: 10, b_up: 40, b_heal: 6, b_flags: 4, b_ledger: 8 }[id];
+    const sup = { b_known: 8, b_strong: 8, b_up: 30, b_heal: 6, b_flags: 4, b_ledger: 8 }[id];
     ok(tg >= 1 && tg <= sup, `${id}: target ${tg} ≤ supply ${sup}`);
   });
   ok(byId("b_heal").title({ target: 1 }) === "Heal 1 🩹 word" && byId("b_flags").title({ target: 3 }) === "Clear 3 ⚠️ flags", "titles say how many, not 'every'");

@@ -24,7 +24,8 @@
 // each session's bonus rounds follow pathBonusSlots (sessions with them).
 // The day's end (29 Nov 2026), every session and day: no length's session
 // holds more than its length (Short 15 · Regular 30 · Long 60, mix-up
-// partners included); when a day's work fits in Regular, Long brings the
+// partners included — but one grammar part bigger than a Short session, a
+// checkpoint of 20, has a session to itself); when a day's work fits in Regular, Long brings the
 // same session; the learner plays until Today has nothing left to ask, and
 // then the card says 🩹 0 · 📚 0 (no backlog, no rules for later, no slip
 // missed again in its repair round — that one opens tomorrow's first
@@ -176,10 +177,15 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     pathNext();
   };
   const isQ = it => it && !["learn", "bonus", "sheet", "repairOffer", "cx"].includes(it.t);
+  let lastKeys = "";
   const playSession = async (allRight) => {
     startPathSession(LEN, MIX ? {} : { noBonus: true });
     const s = pathSession;
     if (!s) return false;
+    // (28 Dec 2026: a quest's one word, session after session)
+    const keys = s.items.filter(x => x.w).map(x => wordKey(x.w)).join(" ");
+    if (keys && keys === lastKeys && s.items.every(x => x.w)) fail(`${studyToday()}: the same session twice running: ${keys}`);
+    lastKeys = keys;
     if (MIX) {
       const qOf = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
       const q = s.items.reduce((n, x) => n + qOf(x), 0), b = s.items.filter(x => x.t === "bonus").length;
@@ -236,7 +242,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   const checkLengths = tag => {
     const L = { quick: lenOf("quick"), regular: lenOf("regular"), long: lenOf("long") };
     lenStats.checked++;
-    Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k]) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]}): ${v.desc.join(" ")}`); });
+    Object.entries(L).forEach(([k, v]) => { if (v.n > PATH.SESSION_LENGTHS[k] && !(v.desc.length === 1 && v.desc[0].startsWith("cx:"))) fail(`${tag}: a ${k} session of ${v.n} (its length ${PATH.SESSION_LENGTHS[k]}): ${v.desc.join(" ")}`); });
     // (what Long adds must not have fit Regular's spare room: a lesson comes
     // whole or waits for the next session — pathGrammarFit — so a lesson
     // bigger than the room left waits, and Long, with room, brings it)
@@ -314,7 +320,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
       if (missing.length && jumped.length) fail(`${today}: yesterday's slips missed again (${missing.join(", ")}) wait behind other fixes (${jumped.slice(0, 3).join(", ")})`);
     }
     let n = 0;
-    while (n++ < 10) {
+    while (n++ < (LEN === "quick" ? 20 : 10)) { // (a Quick session is half a Regular one)
       if (!await playSession(allRight)) break;
       off += 20 * 60000; invalidatePathScan();
       checkLengths(`${today} after session ${n}`);
@@ -350,6 +356,18 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
       if (met) stats.perfectMet++;
       else if (cxGot < cxPlan) fail(`${today}: every answer right, the plan not met (${S.quests.m.ok}/${targetNow}) — the course credited ${cxGot} of its ${cxPlan} (the morning's parts: ${(planNow.cx.parts || []).join(" ")}) — planned ${sizes0}${planNow.cx.cut ? " (cut " + JSON.stringify(planNow.cx.cut) + ")" : ""}; credited ${JSON.stringify(S.course.dq)} · ${trace.join(" · ")}`);
       else { stats.wordShort++; log.push(`${today}: every answer right, ${S.quests.m.ok}/${targetNow} — the course gave its ${cxGot}/${cxPlan}; the words side short after ${n - 1} sessions (${more} more cards in Today)`); }
+    }
+    // some days a few rounds more, with nothing owed: whole sessions, other words each time
+    if (day % 5 === 2 && c.owed === 0 && (S.quests.m.ok || 0) >= targetNow) {
+      const seen = new Set();
+      for (let k = 0; k < 2; k++) {
+        const w = buildPathQueue(LEN, { practice: true }).items.filter(x => x.w && !x.warm).map(x => wordKey(x.w));
+        if (w.length < PATH.SESSION_LENGTHS[LEN] && w.length < scan0.met / 4) fail(`${today}: extra practice of ${w.length} cards`);
+        if (!await playSession(allRight)) fail(`${today}: nothing owed, no extra practice`);
+        off += 20 * 60000; invalidatePathScan();
+        w.forEach(x => seen.add(x));
+      }
+      if (seen.size < PATH.SESSION_LENGTHS[LEN]) fail(`${today}: two extra rounds with ${seen.size} words between them`);
     }
     days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);

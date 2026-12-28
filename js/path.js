@@ -176,6 +176,10 @@ function planNewWords(max, rng = Math.random, onlyDeck = null) {
     const deckLeft = scan.decks[deck.id].avail !== undefined ? scan.decks[deck.id].avail : scan.decks[deck.id].total - scan.decks[deck.id].met;
     if (deckLeft - size > 0 && deckLeft - size < PATH.CLUSTER_MIN) size = deckLeft;
     else if (max - n - size > 0 && max - n - size < PATH.CLUSTER_MIN) size = max - n;
+    // (joined, never more than asked for when the deck has enough for two
+    // clusters: 6 or 7 new words came in a Quick session of 5 — 18 questions, not 15)
+    let part = false;
+    if (n + size > max && deckLeft >= PATH.CLUSTER_MIN * 2) { size = Math.min(max - n, deckLeft - PATH.CLUSTER_MIN); part = true; if (size < Math.min(PATH.CLUSTER_MIN, max - n)) break; }
     const idx = unmetIndices(deck, size + 8).filter(i => !taken.has(deck.id + "_" + i)).slice(0, size);
     if (!idx.length) continue;
     const cluster = idx.map(i => { taken.add(deck.id + "_" + i); return pathWord(deck.id, i); });
@@ -186,6 +190,7 @@ function planNewWords(max, rng = Math.random, onlyDeck = null) {
     if (scan.decks[deck.id].avail !== undefined) scan.decks[deck.id].avail -= idx.length;
     const g = scan.groups.find(x => x.id === scan.decks[deck.id].group);
     if (g) g.met += idx.length;
+    if (part && max - n < PATH.CLUSTER_MIN) break; // (the lone word or two left: next session)
   }
   return out; // array of clusters
 }
@@ -890,10 +895,15 @@ function focusWords(focus, param) {
       else if (focus === "cloze") keep = ws.st >= 3 && !!clozeTarget(pathWord(d.id, i));
       else if (focus === "spot") keep = ws.st >= STAGE_LOCKED;
       else if (focus === "rescue") keep = ws.st < (ws.pk || 0);
-      if (keep) out.push({ d, i, ws, due: isDue(ws, now) });
+      if (keep) out.push({ d, i, ws, due: isDue(ws, now), up: canStepUp(ws, now) });
     }
   }));
-  const byDue = (a, b) => (b.due - a.due) || (a.ws.st - b.ws.st);
+  // (after the due ones: the words an answer can move up, then those not
+  // answered yet today, the lowest stage first, the longest unseen before the
+  // rest. The last two make the words take turns: by stage alone, a deck with
+  // nothing due brought the same word every session, 28 Dec 2026)
+  const day0 = studyDayStart(0, now), seen = x => (x.ws.lastAnsweredAt || 0) >= day0;
+  const byDue = (a, b) => (b.due - a.due) || (b.up - a.up) || (seen(a) - seen(b)) || (a.ws.st - b.ws.st) || (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0);
   // (refresh: the words due first — the backlog the plan spreads over the
   // coming days: real reviews — then the least recently seen)
   if (focus === "stale") out.sort((a, b) => (b.due - a.due) || (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0));
@@ -1115,7 +1125,8 @@ function questNudges() {
     let go = ""; try { go = typeof t.go === "function" ? t.go(q) : t.go; } catch (e) { return; }
     const [k, a, b] = String(go).split(":");
     // (need: what the quest still asks — the most quest words a session brings for it)
-    if (k === "focus" && a !== "new") { out.focus.push({ focus: a, param: b, need: q.target > 0 ? Math.max(0, q.target - (q.prog || 0)) : 0 }); out.quests.push(q); }
+    // (up: it asks for words up a stage — only words that can move today help it)
+    if (k === "focus" && a !== "new") { out.focus.push({ focus: a, param: b, need: q.target > 0 ? Math.max(0, q.target - (q.prog || 0)) : 0, ...(t.up ? { up: ws => t.up(ws, q) } : {}) }); out.quests.push(q); }
     else if (k === "game" && PATH_BONUS_IDS.includes(a)) { out.games.push(a); out.quests.push(q); }
     else if (k === "path") out.quests.push(q);
   });
@@ -1130,10 +1141,15 @@ function questNudges() {
 // verb sheet), then the rule reviews and the writing prompt. A lesson that
 // doesn't fit whole waits for the next session (the length stays the
 // length); the warm-up and the reviews take what room there is (the rest
-// come next session). → { cards, sheets: [verb sheet ids], q }
-function pathGrammarFit(room, scan) {
+// come next session). A lesson bigger than the whole length (a sheet and its
+// 14-question drill, in a Quick session of 15) could wait for ever: its parts
+// come in order, as many as fit — the sheet now, its drill next session — and
+// a single part bigger than the length has a session to itself.
+// → { cards, sheets: [verb sheet ids], q,
+//   wait: a part of such a lesson still waits }
+function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long) {
   const cards = [], sheets = [];
-  let q = 0;
+  let q = 0, wait = false;
   const course = typeof cxOn === "function" && cxOn();
   const cxp = course ? cxTodayParts(scan).map(p => ({ t: "cx", ...p, qn: cxPartSize(p) })).filter(c => c.qn > 0) : [];
   const vxs = typeof vxOn === "function" && vxOn() ? vxSheetsToday() : [];
@@ -1153,14 +1169,19 @@ function pathGrammarFit(room, scan) {
   const lessonCards = cxp.filter(c => !warm.includes(c) && !late.includes(c));
   [...new Set(lessonCards.map(c => c.sec))].forEach(sec => {
     const mine = lessonCards.filter(c => c.sec === sec), n = mine.reduce((k, x) => k + x.qn, 0);
-    if (fits(n)) { cards.push(...mine); q += n; }
+    if (fits(n)) { cards.push(...mine); q += n; return; }
+    if (n <= len) return;
+    for (const c of mine) {
+      if (!fits(c.qn) && !(c.qn > len && !q && room >= len)) { wait = true; break; }
+      cards.push(c); q += c.qn;
+    }
   });
   // (without the course the verb sheets keep coming on
   // top of the length, as they always have)
   if (!course) sheets.push(...vxs);
   else for (const id of vxs) { const n = sheetQ(id); if (fits(n)) { sheets.push(id); q += n; } else break; }
   late.forEach(c => { if (c.part === "write") { if (fits(1)) { cards.push(c); q += 1; } } else slice(c); });
-  return { cards, sheets, q };
+  return { cards, sheets, q, wait };
 }
 
 // The word reviews owed today: every fix (a slip is always today's — or,
@@ -1265,12 +1286,18 @@ function buildPathQueue(lenKey, opts = {}) {
     const newCount = opts.extra ? Math.min(q.left, Math.max(PATH.EXTRA_NEW, Math.floor(newSlots / 3)), Math.floor(budget / 3))
       : Math.min(q.left, Math.floor(newSlots / 3));
     clusters = planNewWords(newCount, rng);
-    const nNew0 = clusters.reduce((s, c) => s + c.length, 0);
+    let nNew0 = clusters.reduce((s, c) => s + c.length, 0);
     // The grammar of the day — the course's cards (course-de.js) and the
     // verb track's sheets — counts inside the length you picked: its
     // questions take room from word reviews, never from new words. What
     // doesn't fit waits for the next session (pathGrammarFit).
-    const gfit = pathGrammarFit(Math.max(0, budget - nNew0 * 3), scan);
+    let gfit = pathGrammarFit(Math.max(0, budget - nNew0 * 3), scan, budget);
+    // (a drill that fills a Quick session by itself never fits beside new
+    // words: it comes first, they come in the next one)
+    if (gfit.wait && nNew0 && !opts.extra) {
+      const alone = pathGrammarFit(budget, scan, budget), lesson = g => g.cards.filter(c => c.sec).length;
+      if (lesson(alone) > lesson(gfit)) { gfit = alone; clusters = []; nNew0 = 0; }
+    }
     // Spot check (at most PATH.SPOT_PER_DAY a day, one a session): one question inside the length you
     // picked — it takes a review's place, never one more on top (none when
     // the new words and the grammar fill the session).
@@ -1345,15 +1372,15 @@ function buildPathQueue(lenKey, opts = {}) {
         : Math.min(Math.round(budget / 3), Math.max(Math.round(budget / 5), spare));
       const have = new Set([...reviews.filter(r => r.w).map(r => r.w.deckId + "_" + r.w.idx), ...spots.map(w => w.deckId + "_" + w.idx)]);
       const per = Math.ceil(room / nudges.focus.length), extra = [];
-      const bring = (f, param, n) => { const l = focusWords(f, param).filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, n); l.forEach(x => {
+      const bring = (f, param, n, up) => { const l = focusWords(f, param).filter(x => !have.has(x.d.id + "_" + x.i) && (!up || (x.up && up(x.ws)))).slice(0, n); l.forEach(x => {
         have.add(x.d.id + "_" + x.i); extra.push({ ...focusItem(x, f), nudge: true });
       }); return l.length; };
-      const got = nudges.focus.map(({ focus: f, param, need: qn }) => bring(f, param, pathDeadlineOn() && qn > 0 ? Math.min(per, qn) : per));
+      const got = nudges.focus.map(({ focus: f, param, need: qn, up }) => bring(f, param, pathDeadlineOn() && qn > 0 ? Math.min(per, qn) : per, up));
       // (a quest that asked for less than its share leaves the rest to the
       // others — else Regular brought 28 cards and Long 30 for the same day)
-      if (pathDeadlineOn()) nudges.focus.forEach(({ focus: f, param, need: qn }, i) => {
+      if (pathDeadlineOn()) nudges.focus.forEach(({ focus: f, param, need: qn, up }, i) => {
         const n = Math.min(room - extra.length, qn > 0 ? qn - got[i] : 0);
-        if (n > 0) bring(f, param, n);
+        if (n > 0) bring(f, param, n, up);
       });
       if (extra.length) {
         const step = Math.max(1, Math.floor((reviews.length + extra.length) / extra.length));
@@ -1455,14 +1482,22 @@ function buildPathQueue(lenKey, opts = {}) {
     let short = budget - counted() - grammarQ - vxEnd.length;
     const left = pathPlanLeft();
     // (with a finish date the padding is what today's plan still needs, whatever the length)
-    const planRoom = () => left === null ? Infinity : Math.max(0, left - counted() - grammarQ - vxEnd.length);
+    // (today's plan done and extra practice asked for: the length you picked —
+    // a session of one quest word, the same one each time, was all that came)
+    const planRoom = () => left === null || (opts.practice && left === 0) ? Infinity : Math.max(0, left - counted() - grammarQ - vxEnd.length);
     // Verb quests Today's quotas left short: verb forms come first (what
     // the quest still asks — the same in every length it fits in).
     const vxNeed = short > 0 && typeof questPracticeNeed === "function" && typeof vxPracticeItems === "function" ? questPracticeNeed() : 0;
     if (vxNeed > 0) vxPracticeItems(Math.min(vxNeed, short)).forEach(ex => { out.push({ t: "typed", w: vxWord(vxWithSentence(ex)), practice: !!ex.practice, questFill: true }); short--; });
     short = Math.min(short, planRoom());
-    if (short > 0) focusWords("stale").filter(x => !have.has(x.d.id + "_" + x.i)).slice(0, short)
-      .forEach(x => { out.push({ ...focusItem(x, "stale"), practice: true }); padN++; });
+    if (short > 0) {
+      const rest = focusWords("stale").filter(x => !have.has(x.d.id + "_" + x.i));
+      // (the open "words up a stage" quests first: words that can still move)
+      const ups = typeof questUpNeeds === "function" ? questUpNeeds() : [], first = [];
+      ups.forEach(({ need, up }) => rest.filter(x => x.up && up(x.ws) && !first.includes(x)).slice(0, need).forEach(x => first.push(x)));
+      [...first, ...rest.filter(x => !first.includes(x))].slice(0, short)
+        .forEach(x => { out.push({ ...focusItem(x, "stale"), practice: true }); padN++; });
+    }
   }
   // Verb items missed in a tense drill: checked at the very end.
   vxEnd.forEach(ex => out.push({ t: "typed", w: vxWord(ex), drillCheck: true }));

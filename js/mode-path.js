@@ -22,6 +22,10 @@ function startPathSession(lenKey, opts = {}) {
   // (✅ Due today sizes itself to what's due, a "+5" round brings its words:
   // the length you picked for Today stays)
   if (opts.focus !== "dues" && !opts.extra) S.path.sessionLen = lenKey;
+  // Nothing owed today: any plain start ("Another round" too) is extra
+  // practice, as the Today card's button is — a whole session, never the one
+  // word an open quest still asks for.
+  if (!opts.focus && !opts.extra && !opts.practice && pathOwed(true).total === 0) opts = { ...opts, practice: true };
   const q = buildPathQueue(lenKey, opts);
   const island = document.getElementById("floating-island");
   if (island) island.remove();

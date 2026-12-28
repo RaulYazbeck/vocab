@@ -566,7 +566,11 @@ between new sheets, on mixed days, and on light days.
 1. **The session length is the length:** the grammar cards' questions count
    inside Quick 15 / Regular 30 / Long 60 — they take room from word reviews,
    never from new words. A lesson that doesn't fit a session waits for the
-   next session (the session stays 15).
+   next session (the session stays 15). *(29 Dec 2026: a lesson bigger than
+   the whole session — a sheet and its drill are 17, a Quick session 15 — waited
+   for ever if Quick was all I played. Its parts now come in order, one session
+   after the other; a part that fits only without new words has the session, and
+   the new words come in the next one.)*
 2. **✍️ Writing:** tapping a starter types it into the text, at the cursor.
 3. The Journey's "x/73" counts lessons done (+1 for each full lesson; a verb
    lesson once all its verb sheets are passed) — unchanged.

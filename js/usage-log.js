@@ -83,10 +83,19 @@ function usageDateOf(t) {
   if (t >= dc.start) return c <= dc.day ? dc.day : c;
   return c >= dc.day ? addDays(dc.day, -1) : c;
 }
+// Events whose time was replaced by a verb's tense (before 29 Dec 2026):
+// the tense goes to tn, the time is that of the event before it (they are
+// kept in order) — the next one's when it is the first.
+function _usageFixTimes(list) {
+  if (!list.some(e => e && typeof e.t !== "number")) return;
+  let last = (list.find(e => e && typeof e.t === "number") || {}).t || 0;
+  list.forEach(e => { if (!e) return; if (typeof e.t === "number") last = e.t; else { if (e.t !== undefined && e.tn === undefined) e.tn = e.t; e.t = last; } });
+}
 function _usageLog() {
   if (_usageBuf) return _usageBuf;
   try { const raw = localStorage.getItem(USAGE_LOG_KEY); _usageStoredSig = _usageSig(raw); _usageBuf = JSON.parse(raw || "[]"); } catch (e) { _usageBuf = []; }
   if (!Array.isArray(_usageBuf)) _usageBuf = [];
+  _usageFixTimes(_usageBuf);
   return _usageBuf;
 }
 // The stored log as this page last read or wrote it (length and tail —
@@ -186,7 +195,9 @@ function logEvent(type, data = {}) {
     }
     if (USAGE_STUDY_EVENTS.has(type)) dayNoteStudy();
     const log = _usageLog();
-    log.push({ t: now, e: type, ...data });
+    // (t and e are the event's own: the verb answers' tense, once sent as
+    // "t", replaced the time — 28 Dec 2026)
+    log.push({ t: now, e: type, ...data, ...("t" in data ? { tn: data.t, t: now } : {}), ...("e" in data ? { e: type } : {}) });
     if (log.length > USAGE_LOG_MAX) log.splice(0, log.length - USAGE_LOG_MAX);
     _usagePersist();
     _usageAggregate(type, data, now);

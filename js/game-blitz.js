@@ -7,15 +7,17 @@
 //
 // Ranks: less time, more options on known words, bigger penalties; at
 // 💎 Diamond the prompt is spoken instead of shown (when sound is on).
+// The stars' points go down with the time and up-to-six options: 45 s at
+// 💎 hold about 15 answers, all of them right in a row ≈ 320 points.
 
 registerGame({
   id: "blitz", name: "Speed Blitz", icon: "⚡", skill: "Recognition · both ways", timed: true,
   ranks: [
     { limit: 60000, options: 4, pen: 2000 },
-    { limit: 55000, options: 5, pen: 2500 },
-    { limit: 50000, options: 5, pen: 3000 },
-    { limit: 45000, options: 6, pen: 3500 },
-    { limit: 45000, options: 6, pen: 4000, audio: true },
+    { limit: 55000, options: 5, pen: 2500, stars: [130, 260, 420] },
+    { limit: 50000, options: 5, pen: 3000, stars: [110, 220, 360] },
+    { limit: 45000, options: 6, pen: 3500, stars: [90, 180, 290] },
+    { limit: 45000, options: 6, pen: 4000, audio: true, stars: [80, 160, 260] },
   ],
   twists: ["mirror", "golden", "turbo", "sudden"], credit: "recognition",
   howTo: ["Pick the right translation before time runs out. Streaks score more."],

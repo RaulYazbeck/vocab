@@ -98,7 +98,8 @@ const HELP = () => {
       startPathSession(len, { noBonus: true });
       const c = (document.getElementById("p-count") || {}).textContent, cx = pathSession.items.filter(x => x.t === "cx").map(x => x.part + ":" + x.qn);
       ok(+c.split("/")[1] <= n, `${len}: ${c} (the grammar inside: ${cx.join(" ") || "none — it waits"})`);
-      if (len === "quick") ok(!cx.some(x => /^(testout|sheet|drill)/.test(x)), "quick: the lesson doesn't fit whole — none of it");
+      // (bigger than the whole session — it waited for ever, if Quick was all I played: its parts come in order, 29 Dec 2026)
+      if (len === "quick") ok(cx.some(x => /^(testout|sheet)/.test(x)) && !cx.some(x => /^drill/.test(x)), "quick: the lesson is bigger than the session — its first parts, the drill waits");
       pathSession = null; backToMenu();
     }
     // With a 💎 spot check (a Locked word unseen for two weeks): it takes a
@@ -110,8 +111,8 @@ const HELP = () => {
     for (const [len, n] of [["quick", 15], ["regular", 30], ["long", 60]]) {
       S.path.spotToday = 0;
       startPathSession(len, { noBonus: true });
-      const c = (document.getElementById("p-count") || {}).textContent, spot = pathSession.items.some(x => x.t === "spot");
-      ok(spot && +c.split("/")[1] <= n, `${len} with a spot check: ${c}${spot ? "" : " (no spot check came)"}`);
+      const c = (document.getElementById("p-count") || {}).textContent, spot = pathSession.items.some(x => x.t === "spot"), full = len === "quick" && pathSession.items.some(x => x.part === "sheet");
+      ok((spot || full) && +c.split("/")[1] <= n, `${len} with a spot check: ${c}${spot ? "" : " (the lesson fills it)"}`);
       pathSession = null; backToMenu();
     }
     return { log: __log, fails: __fails };

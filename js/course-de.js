@@ -1504,9 +1504,23 @@ function cxReviewFor(rule, avoid = new Set()) {
     const typed = pool.filter(cxTypedEntry), low = Math.min(...typed.map(lv));
     if (typed.length) list = typed.filter(e => lv(e) === low);
   }
-  const C = S.course, k = C.rot[rule] || 0;
+  // Never the question it asked last time, while the rule has another one that
+  // can move it on (the list changes with the stage: the turn alone brought
+  // one question three times running). ws.lq: the last one asked.
+  const key = e => e.set + "#" + e.i, last = (ws && ws.lq) || "";
+  if (last && list.every(e => key(e) === last)) {
+    const must = ws.lrn || ws.fl || ws.rp || st >= STAGE_RECOG_CAP;
+    const rest = pool.filter(e => key(e) !== last && !["open", "write"].includes(cxItemKind(cxSet(e.set), e.item)) && (!must || cxTypedEntry(e)));
+    const near = Math.min(...rest.map(e => Math.abs(lv(e) - want[0])));
+    if (rest.length) list = rest.filter(e => Math.abs(lv(e) - want[0]) === near);
+  }
+  const C = S.course;
+  let k = C.rot[rule] || 0;
+  if (list.length > 1 && key(list[k % list.length]) === last) k++;
   C.rot[rule] = k + 1;
-  return Object.assign({ rule, review: true }, list[k % list.length]);
+  const e = list[k % list.length];
+  if (ws) ws.lq = key(e);
+  return Object.assign({ rule, review: true }, e);
 }
 // A test-out: two questions per rule (typed where it can), mixed.
 function cxTestoutPlan(secId) {

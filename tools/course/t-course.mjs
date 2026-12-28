@@ -97,10 +97,10 @@ const HELP = () => {
     // the lesson the clock gives: the first built one in course order
     const L = cxClockLesson(), sh0 = L.sheets[0], esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     ok(L.id === CX.sections.find(x => x.built && x.sheets.length).id, `the first built lesson comes first (${L.id})`);
-    // (a Quick 15 can't hold the lesson — test-out 8 + sheet 3 + drill 14: it waits, the session stays 15)
+    // (a Quick 15 can't hold the lesson — test-out 8 + sheet 3 + drill 14: the drill waits, the session stays 15)
     startPathSession("quick", { noBonus: true });
-    ok(!pathSession.items.some(x => x.t === "cx" && ["testout", "sheet", "drill"].includes(x.part)) && +((document.getElementById("p-count") || {}).textContent || "").split("/")[1] === 15,
-      `Quick 15: the lesson doesn't fit — not in it, the count is 15 (${(document.getElementById("p-count") || {}).textContent}; ${pathSession.items.filter(x => x.t === "cx").map(x => x.part)})`);
+    ok(pathSession.items.filter(x => x.t === "cx" && ["testout", "sheet", "drill"].includes(x.part)).map(x => x.part).join() === "testout,sheet" && +((document.getElementById("p-count") || {}).textContent || "").split("/")[1] === 15,
+      `Quick 15: the lesson doesn't fit whole — its first parts, the count is 15 (${(document.getElementById("p-count") || {}).textContent}; ${pathSession.items.filter(x => x.t === "cx").map(x => x.part)})`);
     pathSession = null; backToMenu();
     startPathSession("long", { noBonus: true });
     const s = pathSession, cnt = () => (document.getElementById("p-count") || {}).textContent;

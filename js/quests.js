@@ -110,7 +110,7 @@ function questEnsureToday() {
   questFreezeSync();
   questFreezeGift();
   const Q = S.quests, today = todayISO();
-  if (Q.day === today && Q.list.length) { questSwapUnusedAnki(); questSwapForSpeak(); questSwapRetired(); questMarkKept(); return false; }
+  if (Q.day === today && Q.list.length) { questSwapUnusedAnki(); questSwapForSpeak(); questSwapRetired(); questEase(); questSwapStuck(); questMarkKept(); return false; }
   if (Q.day > today) {
     // The quests are on a later day than the clock (a time-zone change —
     // config.js, THE STUDY DAY). A day studied on is the day in progress:
@@ -323,6 +323,7 @@ function questContext() {
     G, hour, scan, quota, plan, quiet: quietActive(), audio: audioOk(),
     weekend: [0, 6].includes(now.getDay()), de: !IS_FRENCH_APP,
     struggling: 0, stale30: 0, st4due: 0, st5due: 0, belowPeak: 0, strong: 0, clozeable: 0,
+    ups: { all: 0, st4: 0, st5: 0, rescue: 0, deck: {}, group: {} }, // words an answer today can move up a stage (srs.js canStepUp)
     pos: { verb: 0, noun: 0, adj: 0 }, special: 0, metDecks: [], dueByDeck: {},
     missedYesterday: (S.quests.missedYesterday || []).length, prevOk: S.quests.prevOk || 0,
     frontierIdx: scan.groups.findIndex(g => g.met < g.total),
@@ -342,6 +343,12 @@ function questContext() {
         due++;
         if (ws.st === 4 && !ws.lrn && !ws.rp) ctx.st4due++;
         if (ws.st === 5 && !ws.lrn && !ws.rp) ctx.st5due++;
+      }
+      if (canStepUp(ws, nowMs)) {
+        const u = ctx.ups; u.all++;
+        if (ws.st === 4) u.st4++; else if (ws.st === 5) u.st5++;
+        if (ws.st < (ws.pk || 0)) u.rescue++;
+        u.deck[d.id] = (u.deck[d.id] || 0) + 1; u.group[g.id] = (u.group[g.id] || 0) + 1;
       }
       if (isStruggling(ws)) ctx.struggling++;
       if (ws.lastAnsweredAt && nowMs - ws.lastAnsweredAt > 30 * dayMs) ctx.stale30++;
@@ -387,6 +394,8 @@ function rankName(r) { return (typeof GAME_RANKS !== "undefined" && GAME_RANKS[r
 const QT = [];
 function qt(def) { QT.push(Object.assign({ w: 1, ok: () => true, params: () => ({}) }, def)); }
 const byId = id => QT.find(t => t.id === id);
+// By rank (Bronze → Diamond): a harder rank has less time and more options.
+const byRank = (id, a) => a[Math.min(a.length - 1, typeof gameRankOf === "function" ? gameRankOf(id) : 0)];
 
 // "typed" wording, or its Say-it equivalent with Speak, don't spell on.
 function sayOr(typed, said) { return speakOn() ? said : typed; }
@@ -499,6 +508,16 @@ qt({ id: "a_longhaul", slot: "A", fam: "sitting", icon: "🧗", w: 1, ok: c => c
   title: q => `Long haul: ${q.target} answers in one sitting`, prog: m => m.sittingMax, go: "path:long" });
 
 // B · GROWTH — moving words forward
+// up: the quest asks for words up a stage — which words count (of those an
+// answer can move today, canStepUp). Its target fits what today holds, only
+// such words are brought for it, and once too few are left it is swapped
+// (questSwapStuck).
+const upAny = () => true;
+// left: how many can still count today, for the quests whose words run out
+// otherwise. 🩹 and ⚠️: a word missed again in its repair round waits for
+// tomorrow (slipWaits) — but while today still owes anything, more may come.
+const fixLeft = f => pathOwed().total > 0 ? Infinity
+  : Object.values(S.words).filter(ws => ws && ws.st && ws[f] && !ws.rt && !slipWaits(ws)).length;
 qt({ id: "b_meet", slot: "B", fam: "meet", icon: "🌱", w: 3, ok: c => c.quota.left >= 3, target: c => c.quota.left,
   title: q => `Meet your ${q.target} new words`, prog: m => m.met, go: "path" });
 // The verb track (verb-track.js): a lesson waiting — its sheet in Today.
@@ -510,13 +529,15 @@ qt({ id: "b_vxforms", practice: true, slot: "B", fam: "verbs", icon: "🧩", w: 
   title: q => `${q.target} verb forms right in Today`, sub: () => "reviews, new verb items and ledger forms", prog: m => m.vxOk, go: "path" });
 qt({ id: "b_ledger", practice: true, slot: "B", fam: "verbs", icon: "📒", w: 2, ok: c => !!c.vx && c.vx.cells >= 4, target: c => c.vx ? scaled(c.vx.cells, 2) : 4,
   title: q => `Fill ${q.target} new form${q.target > 1 ? "s" : ""} in your verb ledger`, sub: () => "a verb in a tense you hadn't produced yet", prog: m => m.vxCells, go: "path" });
-qt({ id: "b_up", slot: "B", fam: "up", icon: "📈", w: 3, ok: c => c.scan.due >= 8, target: c => Math.min(scaled(c.scan.due, 5), sz(c, 0.13, 5, 25)),
+qt({ id: "b_up", slot: "B", fam: "up", icon: "📈", w: 3, up: upAny, ok: c => c.scan.due >= 8 && c.ups.all >= 8, target: c => Math.min(scaled(c.scan.due, 5), scaled(c.ups.all, 5), sz(c, 0.13, 5, 25)),
   title: q => `Move ${q.target} words up a stage`, prog: m => m.up, go: "path" });
-qt({ id: "b_heal", slot: "B", fam: "repair", icon: "🩹", w: 3, ok: c => c.scan.repair >= 1, target: c => scaled(c.scan.repair, 1),
+qt({ id: "b_heal", slot: "B", fam: "repair", icon: "🩹", w: 3, ok: c => c.scan.repair >= 1, left: () => fixLeft("rp"), target: c => scaled(c.scan.repair, 1),
   title: q => `Heal ${q.target} 🩹 word${q.target > 1 ? "s" : ""}`, prog: m => m.repaired, go: "path" });
-qt({ id: "b_known", slot: "B", fam: "known", icon: "🌳", w: 2, ok: c => c.st4due >= 3, target: c => Math.min(scaled(c.st4due, 2), 8),
+qt({ id: "b_known", slot: "B", fam: "known", icon: "🌳", w: 2, up: ws => ws.st === 4,
+  ok: c => c.st4due >= 3 && c.ups.st4 >= 3, target: c => Math.min(scaled(c.st4due, 2), scaled(c.ups.st4, 2), 8),
   title: q => `Push ${q.target} words to 🌳 Known`, prog: m => m.known, go: "path" });
-qt({ id: "b_strong", slot: "B", fam: "known", icon: "⭐", w: 1.5, ok: c => c.st5due >= 3, target: c => Math.min(scaled(c.st5due, 2), 6),
+qt({ id: "b_strong", slot: "B", fam: "known", icon: "⭐", w: 1.5, up: ws => ws.st === 5,
+  ok: c => c.st5due >= 3 && c.ups.st5 >= 3, target: c => Math.min(scaled(c.st5due, 2), scaled(c.ups.st5, 2), 6),
   title: q => `Push ${q.target} words to ⭐ Strong`, prog: m => m.strong, go: "path" });
 qt({ id: "b_spot", slot: "B", fam: "spot", icon: "🔍", w: 1.2, ok: c => c.scan.locked >= 5, target: () => 3,
   title: q => `Spot-check ${q.target} 💎 words`, prog: m => m.spot, go: "focus:spot" });
@@ -533,19 +554,24 @@ qt({ id: "b_finish", slot: "B", fam: "explore", icon: "🏁", w: 2,
   prog: (m, q) => m.metDeck[q.p.deck] || 0, go: q => `focus:new:${q.p.deck}` });
 qt({ id: "b_comeback", slot: "B", fam: "comeback", icon: "🥊", w: 2, ok: c => c.missedYesterday >= 5, target: c => Math.min(10, c.missedYesterday),
   title: q => `Comeback: get right ${q.target} words you missed yesterday`, prog: m => m.comeback, go: "focus:comeback" });
-qt({ id: "b_dust", slot: "B", fam: "stale", icon: "🪶", w: 1.5, ok: c => c.stale30 >= 10, target: c => Math.min(15, c.stale30),
+qt({ id: "b_dust", slot: "B", fam: "stale", icon: "🪶", w: 1.5, ok: c => c.stale30 >= 10, target: c => Math.min(15, scaled(c.stale30, 8)),
+  left: () => focusWords("stale30").length, // (each word counts once: a miss leaves one fewer)
   title: q => `Dust-off: review ${q.target} words you haven't seen for 30+ days`, prog: m => m.stale30, go: "focus:stale30" });
+const crownDeck = (c, d) => d.met === d.total && d.known < d.total && d.known / d.total >= 0.5 && (c.ups.deck[d.id] || 0) >= 4;
 qt({ id: "b_crown", slot: "B", fam: "crown", icon: "👑", w: 1.5,
-  ok: c => c.metDecks.some(d => d.met === d.total && d.known < d.total && d.known / d.total >= 0.5),
-  params: (c, rng) => ({ deck: pickFrom(c.metDecks.filter(d => d.met === d.total && d.known < d.total && d.known / d.total >= 0.5), rng).id }),
-  target: (c, q) => Math.min(10, Math.max(3, c.dueByDeck[q.p.deck] || 3)),
+  up: (ws, q, k) => !k || k.startsWith(q.p.deck + "_"),
+  ok: c => c.metDecks.some(d => crownDeck(c, d)),
+  params: (c, rng) => ({ deck: pickFrom(c.metDecks.filter(d => crownDeck(c, d)), rng).id }),
+  target: (c, q) => Math.min(10, Math.max(3, scaled(c.ups.deck[q.p.deck] || 0, 3))),
   title: q => `Crown hunt: ${q.target} words of ${deckName(q.p.deck)} up a stage`, prog: (m, q) => m.upDeck[q.p.deck] || 0, go: q => `focus:deck:${q.p.deck}` });
-qt({ id: "b_flags", slot: "B", fam: "repair", icon: "⚠️", w: 1.5, ok: c => c.scan.flagged >= 2, target: c => scaled(c.scan.flagged, 2),
+qt({ id: "b_flags", slot: "B", fam: "repair", icon: "⚠️", w: 1.5, ok: c => c.scan.flagged >= 2, left: () => fixLeft("fl"), target: c => scaled(c.scan.flagged, 2),
   title: q => `Clear ${q.target} ⚠️ flag${q.target > 1 ? "s" : ""}`, prog: m => m.unflagged, go: "path" });
-qt({ id: "b_level", slot: "B", fam: "up", icon: "🪜", w: 1.2, ok: c => c.frontierIdx >= 0 && c.scan.due >= 10,
-  params: c => ({ g: c.scan.groups[Math.max(0, c.frontierIdx)].id }), target: c => sz(c, 0.1, 5, 15),
+qt({ id: "b_level", slot: "B", fam: "up", icon: "🪜", w: 1.2, up: (ws, q, k) => !k || deckGroupId(k.slice(0, k.lastIndexOf("_"))) === q.p.g,
+  ok: c => c.frontierIdx >= 0 && c.scan.due >= 10 && (c.ups.group[c.scan.groups[c.frontierIdx].id] || 0) >= 7,
+  params: c => ({ g: c.scan.groups[Math.max(0, c.frontierIdx)].id }), target: (c, q) => Math.min(sz(c, 0.1, 5, 15), scaled(c.ups.group[q.p.g] || 0, 5)),
   title: q => `Level push: ${q.target} words of ${groupName(q.p.g)} up a stage`, prog: (m, q) => m.upLevel[q.p.g] || 0, go: q => `focus:level:${q.p.g}` });
-qt({ id: "b_rescue", slot: "B", fam: "rescue", icon: "🛟", w: 1.5, ok: c => c.belowPeak >= 3, target: c => Math.min(5, c.belowPeak),
+qt({ id: "b_rescue", slot: "B", fam: "rescue", icon: "🛟", w: 1.5, up: ws => ws.st < (ws.pk || 0),
+  ok: c => c.ups.rescue >= 4, target: c => Math.min(5, Math.max(3, scaled(c.ups.rescue, 3))),
   title: q => `Rescue: bring ${q.target} words back to their best stage`, prog: m => m.rescued, go: "focus:rescue" });
 qt({ id: "b_gender", slot: "B", fam: "collect", icon: "🎨", w: 1.2, ok: c => c.pos.noun >= 20 && c.games.includes("gender"), target: () => 5,
   title: q => `Collect ${q.target} new nouns for your gender collection`, sub: () => "3 right genders on different days collects a noun — in the game or typed in Today",
@@ -577,11 +603,13 @@ qt({ id: "c_games", slot: "C", fam: "games", icon: "🎮", w: 3, ok: c => c.game
 qt({ id: "c_stars", slot: "C", fam: "stars", icon: "⭐", w: 2.5, ok: c => c.games.length >= 1,
   params: (c, rng) => ({ g: pickFrom(c.games.filter(id => id !== "boss"), rng) || c.games[0] }), target: () => 2,
   title: q => `Get 2★ in ${gameLabel(q.p.g)} at your rank`, prog: (m, q) => ((m.games[q.p.g] || {}).stars || 0), go: q => `game:${q.p.g}` });
-qt({ id: "c_rankup", slot: "C", fam: "rank", icon: "🏅", w: 1.5, ok: c => c.games.length >= 3, target: () => 1,
+qt({ id: "c_rankup", slot: "C", fam: "rank", icon: "🏅", w: 1.5, ok: c => c.games.length >= 3 && c.games.some(id => gameRankOf(id) < GAME_RANKS.length - 1), target: () => 1,
   title: () => `Rank up any game`, sub: () => "3★ at your rank unlocks the next", prog: m => m.rankUps, go: "hub" });
+const starShort = id => typeof gameRankProgress === "function" && gameRankProgress(id).stars === 2 && gameRankOf(id) < GAME_RANKS.length - 1;
 qt({ id: "c_rankgame", slot: "C", fam: "rank", icon: "🥇", w: 1.2,
-  ok: c => c.games.some(id => typeof gameRankProgress === "function" && gameRankProgress(id).stars === 2),
-  params: (c, rng) => ({ g: pickFrom(c.games.filter(id => gameRankProgress(id).stars === 2), rng) }), target: () => 1,
+  // (never a game at 💎: there is no rank above it)
+  ok: c => c.games.some(starShort),
+  params: (c, rng) => ({ g: pickFrom(c.games.filter(starShort), rng) }), target: () => 1,
   title: q => `Rank up ${gameLabel(q.p.g)} — you're one star away`, prog: (m, q) => m.rankUpIds[q.p.g] ? 1 : 0, go: q => `game:${q.p.g}` });
 qt({ id: "c_combo", slot: "C", fam: "combo", icon: "🔥", w: 1.5, ok: c => c.games.some(id => ["blitz", "rain", "gender", "truefalse"].includes(id)), target: () => 10,
   title: () => `Reach a ×3 combo (10 in a row) in any game`, prog: m => m.maxCombo, go: "game:blitz" });
@@ -641,8 +669,11 @@ qt({ id: "c_bossclean", slot: "C", fam: "boss", icon: "🛡️", w: 1, ok: c => 
 // a skip leaves the day's next session to finish it.
 qt({ id: "c_bonus", slot: "C", fam: "bonus", icon: "🎁", w: 1, ok: c => c.G >= 50 && !grandmaOn(), target: () => 2,
   title: q => `Clear ${q.target} bonus rounds inside Today sessions`, prog: m => m.bonusCleared, go: "path:long" });
-qt({ id: "c_blitz", slot: "C", fam: "score", icon: "⚡", w: 1, ok: c => gameOk(c, "blitz"), target: () => 300,
-  title: q => `Blitz: ${q.target} points in one round`, prog: m => m.blitzPts, go: "game:blitz" });
+// (the day's rounds together, bonus rounds too: a bonus round ends at its 6th
+// right answer, about 80 points, and 45 s at 💎 hold about 15 answers — 300
+// points in one round could not be done, 28 Dec 2026)
+qt({ id: "c_blitz", slot: "C", fam: "score", icon: "⚡", w: 1, ok: c => gameOk(c, "blitz"), target: () => byRank("blitz", [300, 250, 250, 200, 200]), ease: true,
+  title: q => `Blitz: ${q.target} points in total today`, sub: () => "every round adds up — bonus rounds too", prog: m => m.blitzPts, go: "game:blitz" });
 qt({ id: "c_listen", slot: "C", fam: "ear", icon: "🎧", w: 1, audio: "ear", ok: c => gameOk(c, "listen"), target: () => 10,
   title: q => `Listen & Pick: ${q.target} without replaying`, altTitle: q => `or ${Math.round(q.target * 1.5)} correct in any game`,
   prog: m => m.listenNoReplay, alt: m => m.game, go: "game:listen" });
@@ -666,7 +697,7 @@ qt({ id: "d_perfect", slot: "D", fam: "accuracy", icon: "💎", w: 1, target: ()
   title: () => `A perfect Quick session (100%)`, prog: m => m.sessions.filter(s => s.len === "quick" && !s.ab && s.n >= 10 && s.acc === 100).length, go: "path:quick" });
 qt({ id: "d_run", slot: "D", fam: "run", icon: "🔗", w: 1.5, target: c => c.G >= 50 ? 15 : 8,
   title: q => `${q.target} ${sayOr("typed answers", "words recalled")} in a row without a miss`, prog: m => m.bestRun, go: "path" });
-qt({ id: "d_blitzfast", slot: "D", fam: "fast", icon: "💨", w: 1, ok: c => gameOk(c, "blitz"), target: () => 10,
+qt({ id: "d_blitzfast", slot: "D", fam: "fast", icon: "💨", w: 1, ok: c => gameOk(c, "blitz"), target: () => byRank("blitz", [10, 8, 8, 5, 5]), ease: true,
   title: q => `Blitz: ${q.target} answers under 2 seconds each`, prog: m => m.blitzFast, go: "game:blitz" });
 qt({ id: "d_spotrun", slot: "D", fam: "spot", icon: "🔍", w: 1, ok: c => c.scan.locked >= 8, target: () => 5,
   title: q => `${q.target} spot checks in a row, no slips`, prog: m => m.spotBest, go: "focus:spot" });
@@ -678,7 +709,9 @@ qt({ id: "d_chain", slot: "D", fam: "chain", icon: "⛓️", w: 1, target: () =>
     const a = t("A"), b = t("B"), c = t("C"); return (a ? 1 : 0) + (b ? 1 : 0) + (c ? 1 : 0); }, go: "path" });
 qt({ id: "d_speedrun", slot: "D", fam: "fast", icon: "🏎️", w: 1, target: () => 1,
   title: () => `Speed run: a Quick session in under 4 minutes`, prog: m => m.sessions.filter(s => s.len === "quick" && !s.ab && s.n >= 10 && s.ms < 240000).length, go: "path:quick" });
-qt({ id: "d_wotd", slot: "D", fam: "wotd", icon: "📌", w: 1.5, ok: c => c.scan.met >= 20,
+qt({ id: "d_wotd", slot: "D", fam: "wotd", icon: "📌", w: 1.5,
+  left: q => slipWaits(S.words[q.p.key]) ? 0 : Infinity, // (missed again in its repair round: it waits for tomorrow)
+  ok: c => c.scan.met >= 20,
   params: (c, rng) => { const cands = [];
     vocabGroups().forEach(g => g.decks.forEach(d => d.words.forEach((w, i) => { const ws = S.words[d.id + "_" + i]; if (ws && ws.st >= 2 && ws.st <= 4) cands.push(d.id + "_" + i); })));
     return { key: pickFrom(cands, rng) }; },
@@ -714,7 +747,7 @@ qt({ id: "d_fivedecks", slot: "D", fam: "deck", icon: "🖐️", w: 1.2, ok: c =
   title: () => `Five decks: correct answers from 5 different decks`, prog: m => Object.keys(m.decks).length, go: "path" });
 qt({ id: "d_earlygrowth", slot: "D", fam: "time", icon: "🌤️", w: 1, ok: c => c.hour < 10 && c.quota.left >= 3, target: c => c.quota.left,
   title: q => `Early growth: meet today's ${q.target} new words before noon`, prog: m => m.metBeforeNoon, go: "path" });
-qt({ id: "d_spree", slot: "D", fam: "up", icon: "🎉", w: 1.2, ok: c => c.scan.due >= 10, target: () => 5,
+qt({ id: "d_spree", slot: "D", fam: "up", icon: "🎉", w: 1.2, up: upAny, once: true, ok: c => c.scan.due >= 10 && c.ups.all >= 10, target: () => 5,
   title: q => `Level-up spree: ${q.target} words up a stage in one session`, prog: m => Math.max(0, ...m.sessions.map(s => s.up || 0)), go: "path" });
 qt({ id: "d_bigrun", slot: "D", fam: "run", icon: "🌊", w: 1, ok: c => c.G >= 100, target: () => 25,
   title: q => `Big streak: ${q.target} correct in a row`, prog: m => m.bestRun, go: "path" });
@@ -874,6 +907,59 @@ function questSwapRetired() {
   // A deck quest on a verb-form deck the verb track has taken over
   // entirely: nothing of it can be asked any more — another quest, free.
   if (typeof vxDeckRetired === "function") questSwapWhere((id, q) => !!(q && q.p && [q.p.deck, q.p.d1, q.p.d2].some(d => d && vxDeckRetired(d))), "vx_deck", true);
+}
+// The open quests that ask for words up a stage: [{ q, up, need }] — need
+// counts what is still missing (once: all of it, it's for one session).
+function questUpOpen() {
+  const Q = S.quests;
+  if (!Q || !Q.list) return [];
+  return Q.list.concat(Q.weekend ? [Q.weekend] : []).map(q => {
+    const t = q && !q.done && q.tpl !== "d_mystery" && byId(q.tpl);
+    return t && t.up ? { q, t, up: (ws, k) => t.up(ws, q, k), need: t.once ? q.target : Math.max(0, q.target - questProgOf(q)) } : null;
+  }).filter(x => x && x.need > 0);
+}
+// …those a plain Today session can fill (the deck and level ones have their
+// own words: questNudges).
+function questUpNeeds() { return questUpOpen().filter(x => x.t.go === "path"); }
+// Can this quest still be finished today? A right answer moves a word up only
+// when it is due or near its review, and once: with fewer of them left than
+// the quest still asks for, no amount of answering finishes it.
+function questStuck(q) {
+  const t = byId(q.tpl);
+  if (!t || q.done || q.prog >= q.target) return false;
+  const need = t.once ? q.target : q.target - questProgOf(q);
+  if (need <= 0) return false;
+  if (t.left) return t.left(q) < need;
+  if (!t.up) return false;
+  const now = Date.now();
+  let n = 0;
+  for (const g of vocabGroups()) for (const d of g.decks) for (let i = 0; i < d.words.length; i++) {
+    const k = d.id + "_" + i, ws = S.words[k];
+    if (ws && canStepUp(ws, now) && t.up(ws, q, k) && ++n >= need) return false;
+  }
+  return true;
+}
+// A quest that can't be finished any more today is swapped for free: "3 words
+// of a deck up a stage", 2 done, and none of the others near its review.
+// Never during a session or a game: the quest you're on stays.
+function questSwapStuck() {
+  if (typeof pathSession !== "undefined" && pathSession) return;
+  if (typeof activeGame !== "undefined" && activeGame) return;
+  const gone = [];
+  questSwapWhere((id, q) => { const bad = !!q && questStuck(q); if (bad) gone.push(S.quests.list.some(x => x.hidden === q) ? "Mystery quest" : questTitle(q, true)); return bad; }, "stuck", true);
+  if (gone.length) setTimeout(() => rewardToast("🔄", "Quest swapped for free", `${gone[0]}: not enough words left for it today`), 1200);
+}
+// An open quest drawn with a target since made smaller for your rank (Blitz).
+function questEase() {
+  const Q = S.quests;
+  let changed = false;
+  (Q.list || []).concat(Q.weekend ? [Q.weekend] : []).flatMap(q => q.hidden ? [q, q.hidden] : [q]).forEach(q => {
+    const t = byId(q.tpl);
+    if (!t || !t.ease || q.done) return;
+    const n = t.target(null, q);
+    if (n < q.target) { q.target = n; changed = true; }
+  });
+  if (changed) { questRecompute(true); saveLocalOnly(); }
 }
 // Replace one quest (reroll, or free 🔇 swap for sound quests).
 // A 🎲 reroll is a real draw: any quest of that slot can come — one you had
@@ -1085,7 +1171,8 @@ function questEvent(type, d = {}) {
       if (res.events.includes("locked")) { m.locked++; questWeekBump("locked", 1); }
       if (res.events.includes("repaired")) m.repaired++;
       if (res.events.includes("unflagged")) m.unflagged++;
-      if (res.events.includes("spotcheck")) { m.spot++; m.spotRun++; m.spotBest = Math.max(m.spotBest, m.spotRun); }
+      // (a 💎 word that was due counts as a check too: it is one)
+      if (res.events.includes("spotcheck") || res.events.includes("maintained")) { m.spot++; m.spotRun++; m.spotBest = Math.max(m.spotBest, m.spotRun); }
       if (res.events.includes("repair") && res.from >= STAGE_LOCKED) m.spotRun = 0;
       break;
     }
@@ -1230,7 +1317,7 @@ function questOnGame(m, d) {
   if (d.id === "truefalse") m.tfRun = Math.max(m.tfRun, r.maxCombo || 0);
   if (d.id === "cloze") m.clozeNoPeek += x.noPeek || 0;
   if (d.id === "listen") { m.listenNoReplay += x.noReplay || 0; m.ear += r.correct || 0; }
-  if (d.id === "blitz") { m.blitzFast += x.fast || 0; m.blitzPts = Math.max(m.blitzPts, r.score || 0); }
+  if (d.id === "blitz") { m.blitzFast += x.fast || 0; m.blitzPts = (m.blitzPts || 0) + (r.score || 0); }
   if (d.size === "bonus" && r.cleared) m.bonusCleared++;
   const now = Date.now();
   if (m.lastGameEnd && d.startedAt && d.startedAt - m.lastGameEnd < 120000) m.b2b++;
