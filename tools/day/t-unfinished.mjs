@@ -5,7 +5,7 @@
 // answered, in every length, a "+5" and an Explorer session too. Before
 // 29 Dec 2026 the checks were only in the open session's queue: a word left
 // after its choice was typed once, after its first typed check not at all.
-//   --part quick | regular | long | mess | rest | dues: one part of it (all, without).  APP=fr: the French app. Serve the repo (node run-suite.mjs t-unfinished.mjs does).
+//   --part quick | regular | long | mess | rest | dues | reload: one part of it (all, without).  APP=fr: the French app. Serve the repo (node run-suite.mjs t-unfinished.mjs does).
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 const _p = process.argv.indexOf("--part"), PART = _p > 0 ? process.argv[_p + 1] : "", part = p => !PART || PART === p;
@@ -13,7 +13,32 @@ page.setDefaultTimeout(0);
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
 
-await page.evaluate(() => {
+// ── the app's own save, the page really loaded again (nothing here is stubbed but the sound) ──
+if (part("reload")) {
+  const quiet = () => page.evaluate(() => {
+    speak = () => {}; audioOk = () => false; mistakeHeld = () => false; holdAfterMistake = () => {};
+    window.go = stop => { let n = 0; while (pathSession && n++ < 400 && !stop()) { const it = pathSession.cur;
+      if (it.t === "learn" || it.t === "sheet" || it.t === "cx") {} else if (it.t === "bonus") { it.minion ? pathMinion(false) : pathBonus(false); continue; }
+      else if (it.w.vx) { document.getElementById("p-input").value = it.w.vx.form.ans; pathCheckTyped(); }
+      else if (it.t === "choice" || it.t === "listen") pathAnswerChoice(it.opts.findIndex(o => o.correct));
+      else { if (!it.warm && pathSession.cur.w) window.typed[wordKey(it.w)] = (window.typed[wordKey(it.w)] || 0) + 1; pathGradeTyped("zz", true); }
+      pathNext(); } };
+    window.typed = {}; window.nws = () => Object.fromEntries(Object.entries(S.words).filter(([, w]) => w && w.nw).map(([k, w]) => [k, [...w.nw]]));
+  });
+  await quiet();
+  const a = await page.evaluate(() => { startPathSession("long"); go(() => Object.values(S.words).some(w => w.nw && w.nw[0] === 1) && Object.values(S.words).some(w => w.nw && w.nw[0] === 2));
+    saveState(); flushLocalSave(); const raw = localStorage.getItem(APP_CONFIG.storageKey); return { nw: nws(), typed, packed: raw.startsWith("~Z1:") }; });
+  await page.reload(); await page.waitForFunction(() => typeof S !== "undefined" && S.words && Object.keys(S.words).length > 100); await quiet();
+  const b = await page.evaluate(() => { const nw = nws(), owed = pathOwed(true).words, dues = pathDues().words.n; let g = 0;
+    while (Object.keys(nws()).length && g++ < 8) { if (!pathSession) startPathSession("long"); go(() => !Object.keys(nw).some(k => S.words[k].nw)); if (pathSession) endPathSession(true, "quit"); if (!Object.keys(nw).some(k => S.words[k].nw)) break; }
+    return { nw, owed, dues, typed, left: Object.keys(nw).filter(k => S.words[k].nw) }; });
+  const keys = Object.keys(a.nw), sum = k => (a.typed[k] || 0) + (b.typed[k] || 0);
+  ok(keys.length >= 2 && JSON.stringify(a.nw) === JSON.stringify(b.nw), `closed and opened again: what ${keys.length} new words still need is kept (${a.packed ? "packed" : "plain"} storage)`, JSON.stringify([a.nw, b.nw]));
+  ok(b.owed === b.dues, "Start and Due today count the same after it", JSON.stringify([b.owed, b.dues]));
+  ok(!b.left.length && keys.every(k => sum(k) === 2), "and each is typed twice in all, before and after", JSON.stringify([b.left, keys.map(sum)]));
+}
+
+if (PART !== "reload") await page.evaluate(() => {
   mistakeHeld = () => false; holdAfterMistake = () => {}; speak = () => {}; audioOk = () => false; saveState = () => {};
   confettiBurst = () => {}; rewardToast = () => {}; playSuccess = playFailure = () => {};
   const RealDate = Date; let off = 0;
