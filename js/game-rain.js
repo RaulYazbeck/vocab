@@ -46,7 +46,7 @@ registerGame({
     const eligible = rainWords(ctx.pool);
     let words = sampleWords(eligible, 60), qi = 0;
     const maxLives = ctx.sudden ? 1 : 3;
-    let lives = maxLives, lost = 0, score = 0, combo = 0, maxCombo = 0, correct = 0, wrong = 0;
+    let lives = maxLives, lost = 0, clean = 0, from = 0, score = 0, combo = 0, maxCombo = 0, correct = 0, wrong = 0;
     let drops = [], target = null, last = 0, lastSec = 99, slow = 1, reversed = false;
 
     ctx.stage.innerHTML = `
@@ -88,7 +88,7 @@ registerGame({
       drops.forEach(d => d.el.remove());
       drops = [];
       if (lives <= 0) playGameOver();
-      ctx.finish({ score, correct, wrong, maxCombo, cleared: lives > 0, stats: { lostHearts: lost } });
+      ctx.finish({ score, correct, wrong, maxCombo, cleared: lives > 0, stats: { lostHearts: lost, clean: Math.max(clean, correct - from) } }); // (clean: the most hits between two hearts lost)
     };
 
     const wave = () => {
@@ -131,6 +131,7 @@ registerGame({
     const loseLife = (drop, why) => {
       ctx.busy = true;
       const cost = ctx.sudden ? lives : ctx.cost(target);
+      clean = Math.max(clean, correct - from); from = correct;
       lives = Math.max(0, lives - cost); lost += cost; wrong++;
       combo = ctx.comboAfterMiss(combo, target);
       ctx.setLives(lives, maxLives); ctx.setCombo(combo);

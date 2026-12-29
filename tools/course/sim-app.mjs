@@ -367,7 +367,9 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
         off += 20 * 60000; invalidatePathScan();
         w.forEach(x => seen.add(x));
       }
-      if (seen.size < PATH.SESSION_LENGTHS[LEN]) fail(`${today}: two extra rounds with ${seen.size} words between them`);
+      // (the words that can be asked: no rule, no retired card, none that waits for tomorrow)
+      const askable = Object.keys(S.words).filter(k => { const ws = S.words[k], i = k.lastIndexOf("_"), dk = getDeck(k.slice(0, i)); return ws.st && !ws.rt && !ws.sk && !slipWaits(ws) && dk && dk.words[+k.slice(i + 1)]; }).length;
+      if (seen.size < Math.min(PATH.SESSION_LENGTHS[LEN], askable * 0.9)) fail(`${today}: two extra rounds with ${seen.size} words between them, of ${askable}`);
     }
     days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);

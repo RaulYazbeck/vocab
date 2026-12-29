@@ -65,7 +65,7 @@ registerGame({
     for (let i = boardSets.length - 1; i >= 0; i--) if (boardSets[i].length < 2) boardSets.splice(i, 1);
     const realTotal = boardSets.reduce((s, x) => s + x.length, 0);
 
-    let b = 0, pairs = 0, pts = 0, mistakes = 0, penalty = 0, combo = 0, maxCombo = 0, sel = null, byKey = new Map();
+    let b = 0, clean = 0, mist0 = 0, pairs = 0, pts = 0, mistakes = 0, penalty = 0, combo = 0, maxCombo = 0, sel = null, byKey = new Map();
     const live = () => Math.max(0, Math.round(pts - penalty));
     // Mirror twist: targets on the left.
     const leftSide = ctx.mirror ? "R" : "L";
@@ -104,7 +104,7 @@ registerGame({
       const timeBonus = limit ? 0 : Math.max(0, Math.round(par - secs)) * 10;
       const seconds = Math.round(secs * 10) / 10;
       ctx.finish({ score: live() + timeBonus, correct: pairs, wrong: mistakes, maxCombo, seconds, cleared, pairsTotal: realTotal,
-        stats: { memory },
+        stats: { memory, clean }, // (clean: boards without a mistake)
         note: limit ? "" : `⏱ ${seconds}s · ${mistakes} mistake${mistakes === 1 ? "" : "s"} · time bonus +${timeBonus}` });
     };
 
@@ -129,6 +129,8 @@ registerGame({
         if (!limit) ctx.setBar(pairs / realTotal);
         if (!ctx.stage.querySelector(".m-tile:not(.done)")) {
           ctx.busy = true;
+          if (mistakes === mist0) clean++;
+          mist0 = mistakes;
           gTimeout(() => {
             ctx.busy = false;
             if (++b >= boardSets.length) finish(true); else renderBoard();

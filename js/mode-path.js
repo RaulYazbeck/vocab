@@ -579,6 +579,10 @@ function sameEnglishForms(a, v) {
 function reverseOk(val, w) {
   const v = reverseNorm(val);
   if (!v) return false;
+  // (two of its meanings typed, or the whole line as the card shows it — "to
+  // try / attempt": right when each of them is)
+  const parts = String(val).replace(/\(.*?\)/g, " ").split("/").filter(x => reverseNorm(x));
+  if (parts.length > 1) return parts.every(p => reverseOk(p, w));
   return reverseAlternatives(w).some(a => a === v || (a.length >= 5 && levenshtein(a, v) <= 1) || (v.length >= 4 && a.split(/[,;]\s*/).includes(v)) || sameEnglishForms(a, v));
 }
 // Another card written just the same whose meaning this is ("the invoice"
@@ -1256,7 +1260,10 @@ function resumePathAfterBonus() {
   // Misses in a finished bonus round or minion fight join the repair round.
   if (run) run.summaries.forEach(sm => ((sm.result && sm.result.missed) || []).forEach(w => {
     const ws = S.words[wordKey(w)];
-    if (ws && ws.st) pathMissed(pathWord(w.deckId, w.idx));
+    // (a verb form is its own card, of no deck: asked for its deck's word it
+    // threw here, and "Back to your session" did nothing — 29 Dec 2026)
+    if (w.vx) { if (pathIsDrill(w) || (ws && ws.st)) pathMissed(w); }
+    else if (ws && ws.st && getDeck(w.deckId)) pathMissed(pathWord(w.deckId, w.idx));
   }));
   renderPathShell();
   pathNext();
