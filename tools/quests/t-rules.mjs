@@ -77,8 +77,8 @@ const out = await page.evaluate(() => {
     ok(at(h - 7 < 5 ? 5 : h - 7, () => !questStuck(q(id, 1))), "…not before");
   }
   ok(at(1, () => { fresh().sessions.push({ t: Date.now(), n: 15, acc: 90, len: "quick" }); return T("d_night").prog(Q.m) === 1 && T("d_early").prog(Q.m) === 0; }), "a session at 01:30 is a late one, not an early one");
-  let hid = 0, shown = 0;
-  { const L0 = Q.list, W0 = Q.weekend; at(7, () => { for (let i = 0; i < 80; i++) { questGenerate({ salt: i }); Q.list.filter(x => x.hidden).forEach(x => { shown++; const t = T(x.hidden.tpl); if (t.fam === "time" || t.late) hid++; }); } }); Q.list = L0; Q.weekend = W0; }
+  let hid = 0, shown = 0; // (80 draws, more on a date that has few ❓: the draw depends on the day)
+  { const L0 = Q.list, W0 = Q.weekend; at(7, () => { for (let i = 0; i < 80 || shown <= 3 && i < 800; i++) { questGenerate({ salt: i }); Q.list.filter(x => x.hidden).forEach(x => { shown++; const t = T(x.hidden.tpl); if (t.fam === "time" || t.late) hid++; }); } }); Q.list = L0; Q.weekend = W0; }
   ok(!hid && shown > 3, "❓ never hides a quest of an hour", shown + " drawn");
 
   // Start

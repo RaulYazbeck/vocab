@@ -53,7 +53,7 @@ function pathScan(force = false) {
   const dayStart = studyDayStart(0, now);
   const res = {
     tiers: {}, total: 0, met: 0, known: 0, locked: 0,
-    due: 0, overdue: 0, fix: 0, fresh: 0, repair: 0, flagged: 0, relearn: 0, metToday: 0,
+    due: 0, overdue: 0, fix: 0, fresh: 0, again: 0, repair: 0, flagged: 0, relearn: 0, metToday: 0,
     groups: [], decks: {}, dueByDay: new Array(8).fill(0),
   };
   TIERS.forEach(t => res.tiers[t.id] = 0);
@@ -86,6 +86,7 @@ function pathScan(force = false) {
           if (ws.fl) res.flagged++;
           if (ws.lrn && ws.metOn !== today) res.relearn++;
           if (ws.metOn === today) res.metToday++;
+          if (!retired) res.again += pathChecksOnTop(ws, today, now); // (today's new words left half-way: their typed checks)
           if (isDue(ws, now)) {
             ds.due++; res.due++;
             if (ws.rp || ws.fl || (ws.lrn && ws.metOn !== today)) res.fix++;
@@ -209,6 +210,7 @@ function pathMeetWord(w) {
   const ws = getWS(w.deckId, w.idx);
   const fresh = introduceWord(ws);
   if (fresh) {
+    ws.nw = [NEW_CHECKS, 0]; // its typed checks to come (srs.js)
     if ((S.unlocked[w.deckId] || 0) < w.idx + 1) S.unlocked[w.deckId] = w.idx + 1;
     S.path.lastDeck = w.deckId;
     invalidatePathScan();
@@ -672,6 +674,53 @@ function setPathDeadline(iso) {
 }
 function pathResume() { S.path.autoPaused = false; S.path.autoPausedOn = ""; if (!S.path.newPerDay) S.path.newPerDay = PATH.NEW_PER_DAY_DEFAULT; saveState(); }
 
+// ── NEW WORDS LEFT HALF-WAY ───────────────────
+// The typed checks a word met today still has to come (srs.js ws.nw) on top
+// of the one it is due for: a word not typed right yet is due already
+// (relearning) and counts once with the reviews; one typed right once is
+// set for tomorrow, and would not come back today.
+function pathChecksOnTop(ws, today = studyToday(), now = Date.now()) {
+  if (!ws || !ws.nw || ws.metOn !== today || slipWaits(ws, today)) return 0;
+  return Math.max(0, newChecksLeft(ws) - (isDue(ws, now) ? 1 : 0));
+}
+// The questions a word due or left half-way still brings today (one, for
+// any but a new word with both its typed checks to come).
+function pathAsksToday(ws, now = Date.now()) { return pathChecksOnTop(ws, studyToday(), now) + (isDue(ws, now) ? 1 : 0); }
+// Today's new words typed once already, a check still to come: [{ d, i, ws }].
+function pathUnfinishedNew(now = Date.now()) {
+  const out = [], today = studyToday(), vx = typeof vxOn === "function" && vxOn();
+  vocabGroups().forEach(g => g.decks.forEach(d => {
+    for (let i = 0; i < d.words.length; i++) {
+      const ws = S.words[d.id + "_" + i];
+      if (ws && ws.nw && !isDue(ws, now) && pathChecksOnTop(ws, today, now) > 0 && !(vx && vxRetired(d.id, i))) out.push({ d, i, ws });
+    }
+  }));
+  return out.sort((a, b) => (a.ws.lastAnsweredAt || 0) - (b.ws.lastAnsweredAt || 0));
+}
+// A session's word reviews, `n` questions at most: the words to fix, today's
+// unfinished new words, the due ones. A new word's further checks follow
+// CHECK_GAP cards after the one before (or as far as the list goes), as in
+// the session that taught it; one that doesn't fit stays owed today.
+const CHECK_GAP = 6;
+function pathReviewItems({ fix, half, due }, n, rng = Math.random) {
+  const now = Date.now(), today = studyToday(), out = [], more = [];
+  let left = n;
+  for (const x of [...fix, ...half, ...due]) {
+    if (left <= 0) break;
+    const w = pathWord(x.d.id, x.i), top = pathChecksOnTop(x.ws, today, now), isHalf = half.includes(x);
+    const it = pathItemFor(w, x.ws, rng);
+    out.push(isHalf ? { ...it, fresh: true, second: true } : x.ws.metOn === today && newChecksLeft(x.ws) ? { ...it, fresh: true } : it);
+    left--;
+    const k = Math.min(left, isHalf ? top - 1 : top);
+    if (k > 0) { more.push({ w, k }); left -= k; }
+  }
+  more.forEach(({ w, k }) => {
+    let at = out.findIndex(x => sameWord(x.w, w));
+    for (let j = 0; j < k; j++) { at = Math.min(out.length, at + CHECK_GAP + 1); out.splice(at, 0, { t: "typed", w, fresh: true, second: true }); }
+  });
+  return out;
+}
+
 // ── REVIEW CANDIDATES ─────────────────────────
 // Words that need attention now, most urgent first:
 //   fix (🩹 repair, ⚠️ flag, relearn from an earlier day) → due reviews
@@ -701,6 +750,9 @@ function pathReviewCandidates(now = Date.now()) {
 // (plan.leave) isn't today's: the words are cut to today's share, the
 // most urgent first (Today's own order), so it reaches 0 when today's
 // reviews are done.
+// (words.half: today's new words typed once, their second typed check still
+// to come; words.n: the questions they all bring — one not typed yet brings
+// two — Today's own count, pathOwed().words)
 function pathDues(now = Date.now()) {
   const words = pathReviewCandidates(now);
   const plan = typeof pathEnsurePlan === "function" ? pathEnsurePlan() : null;
@@ -709,8 +761,10 @@ function pathDues(now = Date.now()) {
   if (leave) words.due = words.due.slice(0, Math.max(0, words.due.length - leave));
   const verbs = typeof vxOn === "function" && vxOn() ? vxDueItems(now) : { fix: [], due: [] };
   const rules = typeof cxOn === "function" && cxOn() ? cxDueRules(now) : { fix: [], due: [] };
+  words.half = pathUnfinishedNew(now);
   const n = o => o.fix.length + o.due.length;
-  return { words, verbs, rules, n: n(words) + n(verbs) + n(rules) };
+  words.n = [...words.fix, ...words.half].reduce((t, x) => t + pathAsksToday(x.ws, now), words.due.length);
+  return { words, verbs, rules, n: words.n + n(verbs) + n(rules) };
 }
 // ── 💎 SPOT CHECKS: WHICH WORD ────────────────
 // Not a plain lottery: the words most likely to have slipped come up
@@ -843,6 +897,7 @@ function pathItemFor(w, ws, rng = Math.random) {
   if (ws && (ws.rp || ws.lrn || ws.fl)) return pathFixItem(w, ws);
   // A watched plural: this review asks it (not twice the same day).
   if (ws && ws.plw > 0 && ws.plDay !== studyToday() && pathHasPlural(w)) return { t: "typed", w, ask: "pl", watch: true };
+  if (newChecksLeft(ws)) return { t: "typed", w }; // a new word left before its typed checks: typed, not picked
   if (st >= STAGE_LOCKED) return { t: "spot", w, maint: true };
   if (st <= 1) {
     if (audioOk() && rng() < 0.25) return { t: "listen", w };
@@ -1190,7 +1245,8 @@ function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long) {
 // (plan.leave: it was cut from the plain reviews, never from the fixes).
 // (scan: pathScan's counts — its fixes and today's new words in relearning
 // are always today's, the rest of its due less the backlog)
-function pathWordsOwedScan(scan, plan) { return pathWordsOwed(scan.fix + (scan.fresh || 0), scan.due - scan.fix - (scan.fresh || 0), plan); }
+// (and the typed checks of today's new words left half-way: scan.again)
+function pathWordsOwedScan(scan, plan) { return pathWordsOwed(scan.fix + (scan.fresh || 0) + (scan.again || 0), scan.due - scan.fix - (scan.fresh || 0), plan); }
 function pathWordsOwed(fixN, dueN, plan) {
   const leave = plan ? Math.max(0, plan.leave || 0) : 0;
   return fixN + Math.max(0, dueN - leave);
@@ -1245,11 +1301,13 @@ function buildPathQueue(lenKey, opts = {}) {
     // verbs before the words (a few, never crowded out by a pile of words) — at
     // most a Long session's worth; the rest stay due for the next round.
     const D = pathDues(now), cap = PATH.SESSION_LENGTHS.long;
+    // (a new word left half-way brings each typed check it still has to come)
+    const each = x => Array.from({ length: pathAsksToday(x.ws, now) }, () => ["w", x]);
     const picks = [
-      ...D.rules.fix.map(r => ["r", r]), ...D.verbs.fix.map(x => ["v", x]), ...D.words.fix.map(x => ["w", x]),
+      ...D.rules.fix.map(r => ["r", r]), ...D.verbs.fix.map(x => ["v", x]), ...D.words.fix.flatMap(each), ...D.words.half.flatMap(each),
       ...D.rules.due.map(r => ["r", r]), ...D.verbs.due.map(x => ["v", x]), ...D.words.due.map(x => ["w", x]),
     ].slice(0, cap);
-    reviews = picks.filter(p => p[0] === "w").map(([, x]) => pathItemFor(pathWord(x.d.id, x.i), x.ws, rng));
+    reviews = pathReviewItems(D.words, picks.filter(p => p[0] === "w").length, rng);
     const verbs = [];
     let avoid = "";
     picks.filter(p => p[0] === "v").forEach(([, x]) => { const ex = vxMakeExercise(x.it, avoid); if (ex) { verbs.push({ t: "typed", w: vxWord(vxWithSentence(ex)) }); avoid = ex.x.inf; } });
@@ -1269,15 +1327,16 @@ function buildPathQueue(lenKey, opts = {}) {
     reviews = focusWords(focus, opts.param).slice(0, left > 0 ? Math.min(budget, left) : budget)
       .map(x => opts.practice && !x.due ? { ...focusItem(x, focus), practice: true } : focusItem(x, focus));
   } else {
-    const { fix, due } = pathReviewCandidates(now);
+    const { fix, due } = pathReviewCandidates(now), half = pathUnfinishedNew(now);
+    const again = [...fix, ...half].reduce((n, x) => n + pathChecksOnTop(x.ws, studyToday(), now), 0);
     // What's due and owed today — the words' (less the backlog the plan
     // leaves for the coming days, plan.leave) and the verbs' — leaves the
     // new words their room (at least 30% of the session).
     const vxOnNow = typeof vxOn === "function" && vxOn();
     const vxDueN = vxOnNow ? (d => d.fix.length + d.due.length)(vxDueItems(now)) : 0;
-    const wDueN = fix.length + due.length;
+    const wDueN = fix.length + again + due.length;
     const dayPlan = pathDeadlineOn() ? pathEnsurePlan(scan) : null;
-    const wOwed = pathWordsOwed(fix.length, due.length, dayPlan);
+    const wOwed = pathWordsOwed(fix.length + again, due.length, dayPlan);
     const reviewsAvail = wOwed + vxDueN;
     const newSlots = Math.max(Math.round(budget * 0.3), budget - Math.min(reviewsAvail, Math.round(budget * 0.7)));
     // Each new word costs ~3 counted items: a choice check and two
@@ -1339,7 +1398,7 @@ function buildPathQueue(lenKey, opts = {}) {
         + Math.min(PATH_NUDGE_MAX, (nq.focus || []).reduce((n, x) => n + (x.need > 0 ? x.need : PATH_NUDGE_MAX), 0));
       reviewBudget = Math.min(reviewBudget, wOwed + Math.max(0, room - vxpN - wOwed - qNeed));
     }
-    reviews = [...fix, ...due].slice(0, reviewBudget).map(x => pathItemFor(pathWord(x.d.id, x.i), x.ws, rng));
+    reviews = pathReviewItems({ fix, half, due }, reviewBudget, rng);
     // (Tense-drill misses wait for the end of the session: vxEnd.)
     if (vxp) { vxEnd = vxp.items.filter(ex => ex.end); vxp.items = vxp.items.filter(ex => !ex.end); }
     if (vxp && vxp.items.length) {
