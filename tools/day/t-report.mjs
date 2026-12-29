@@ -87,7 +87,9 @@ ok(r.auto.swaps === 0, "…and isn't counted among the 🔇 swaps", String(r.aut
 ok(r.weekend && r.weekend[0] === 1, "the weekend quest counts as offered", JSON.stringify(r.weekend));
 const qs = Object.fromEntries(r.questLine.replace(/^[^:]+\): /, "").split(" · ").map(s => { const [k, v] = s.split(" "); return [k, v.split("/").map(Number)]; }));
 ok(Object.values(qs).every(([o, d]) => o >= d), "no quest done more often than offered", r.questLine);
-ok(qs.c_stars && qs.c_stars[0] === 1, `an older day drawn three times counts once (c_stars ${qs.c_stars})`);
+// (today's own draw may hold it too)
+const starsToday = ((r.auto.qt.c_stars || [0])[0]) || 0;
+ok(qs.c_stars && qs.c_stars[0] === 1 + starsToday, `an older day drawn three times counts once (c_stars ${qs.c_stars})`);
 // (today's own random draw may offer d_clean too: one more)
 const cleanToday = r.auto.qt.d_clean ? 1 : 0;
 ok(qs.d_clean && qs.d_clean[0] === 1 + cleanToday && qs.d_clean[1] === 1, `an older day's quest from a reroll, done: offered once (d_clean ${qs.d_clean})`);

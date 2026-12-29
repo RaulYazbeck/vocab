@@ -886,6 +886,7 @@ function collectAttr(w, kind) {
   const c = ws[kind] || (ws[kind] = { n: 0, d: "" });
   if (c.done || c.d === today) return false;
   c.n++; c.d = today;
+  questEvent("collect", { kind, step: 1 });
   if (c.n >= 3) {
     c.done = 1;
     S.games.collect[kind] = (S.games.collect[kind] || 0) + 1;
@@ -2063,12 +2064,13 @@ function playForToday() {
 }
 
 // Locked tiles stay tappable so they can explain themselves.
-function gameTileTap(id) {
+// opts: launchGame's — a quest that needs a twist starts with it on.
+function gameTileTap(id, opts) {
   const g = getGame(id);
   if (!g) return;
   const req = gameRequirement(g, buildGamePool(currentPoolIds()), "full");
   if (req.ok && !gameUsableNow(g)) { showCelebrateToast("🔇", gameName(g), "Needs words read aloud — check ⚙️ Settings › Sound & voice"); return; }
-  if (req.ok) { S.games.lastGameId = id; launchGame(id); }
+  if (req.ok) { S.games.lastGameId = id; launchGame(id, opts); }
   else { buzz(30); showCelebrateToast(g.icon, gameName(g), req.reason); }
 }
 

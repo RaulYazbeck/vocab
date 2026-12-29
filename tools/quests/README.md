@@ -27,6 +27,31 @@ The rule: a quest is finished by your effort — the daily plus a little extra �
                               # reroll: any quest of the slot, some arrive done and pay at once, never one that
                               # can't be done, a token only for a drawn quest
 
+## Extra practice, and quests that could never be finished
+
+    node t-stuck.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-stuck.mjs)
+
+- **nothing owed**: every plain start is a whole session and the words take turns (28 Dec 2026: one card, the same
+  word every time — the lowest of a deck quest's deck, which could not move up that day);
+- **"up a stage" quests**: their target is never more than what can move today (`canStepUp`, srs.js), only such words
+  are brought for them, and one that can't be finished any more is swapped for free — never during a session;
+- **Blitz**: its points add up over the day, bonus rounds too, and the target and the stars fit the rank;
+- **the log**: an event's own time is never replaced by its data.
+
+## Every quest, played
+
+    node t-natural.mjs [--when morning|evening] [--only b_up,c_best] [--part 1/6] [--save state.json] [--v]   # APP=fr
+
+Each quest is drawn as the app draws it, its Start is tapped again and again and whatever opens is played at a
+person's pace with one answer in ten wrong (`natural-player.js`) until it pays. A quest that is offered must be
+finishable the same day — in the morning, and in the evening with the day's work done. `--save`: a real saved
+state (private: never in git).
+
+    node t-rules.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-rules.mjs)
+
+The rules behind the quests that failed it (29 Dec 2026): collections count a day's step; bests that can be beaten;
+the world boss's health; runs counted twice; hits on a deck boss add up; a quest whose hour has passed is swapped.
+
 ## Day complete and the shield
 
     node t-daycomplete-shield.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-daycomplete-shield.mjs)

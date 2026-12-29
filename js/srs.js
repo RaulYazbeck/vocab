@@ -149,6 +149,16 @@ function isEarlyOk(ws, now) {
   const span = ws.dueAt - ws.sAt;
   return span >= 3.5 * 864e5 && now - ws.sAt >= span * 0.5 && ws.dueAt - now <= EARLY_MAX_MS;
 }
+// Would one right typed answer now move the word up a stage? (srsReview's
+// own rules: not what is being fixed, not a 💎 word, only a word that is due
+// or near enough to its review, and a hard word not before its second check.)
+// What a quest that asks for words "up a stage" can count on today.
+function canStepUp(ws, now = Date.now()) {
+  const st = stageOf(ws);
+  if (!st || st >= STAGE_LOCKED || ws.sk || ws.rt || ws.pc || ws.lrn || ws.rp || ws.fl) return false;
+  if (!(ws.dueAt && ws.dueAt <= now) && !isEarlyOk(ws, now)) return false;
+  return !isHard(ws) || !!ws.cf || finalStretchDays() !== null;
+}
 // Pips for display: "●●●○○○○" (7 steps).
 function pipsHtml(ws, cls = "") {
   const st = stageOf(ws);

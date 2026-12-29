@@ -44,7 +44,7 @@ const r = await page.evaluate(() => {
   const ag = find(w => frAgreeItem(w) && frAgreeItem(w).F.ms === "heureux") || find(w => frAgreeItem(w));
   out.agree = ag ? [frAgreeItem(ag).F, agreeSayAll(ag)] : null;
   out.agreeRule = ag ? frAgreeRuleHtml(frAgreeItem(ag).F, "fp") : "";
-  out.quest = (() => { const q = QT.find(x => x.id === "b_plural"); return q ? !!q.ok({ de: false, games: GAMES.map(g => g.id) }) : null; })();
+  out.quest = (() => { const q = QT.find(x => x.id === "b_plural"); return q ? !!q.ok({ de: false, collect: { g: 50, p: 50 }, games: GAMES.map(g => g.id) }) : null; })();
   out.coll = collectionsSummaryHtml();
   // Today: a noun's plural check reads «les …»
   out.pathPl = cheval ? [pathHasPlural(cheval), pluralArt() + " " + pluralItem(cheval).pl] : null;

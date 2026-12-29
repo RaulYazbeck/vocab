@@ -386,7 +386,7 @@ registerGame({
       // Minions count for the "any boss" quests (and the weekly saga), not
       // for the 👑 deck-boss or weakest-words ones. Their answers already
       // count as Today-session answers (they happen inside one).
-      questEvent("boss", { won, perfect: won && wrong === 0, ms: Math.round(ctx.clock.elapsed()), deck: mode === "deck" ? ctx.opts.deck : null, world: mode === "world", minion: mode === "minion" });
+      questEvent("boss", { won, perfect: won && wrong === 0, ms: Math.round(ctx.clock.elapsed()), deck: mode === "deck" ? ctx.opts.deck : null, world: mode === "world", minion: mode === "minion", dealt });
       ctx.finish({ score, correct, wrong, maxCombo, won, hearts, world: mode === "world", deck: mode === "deck", minion: mode === "minion", dealt,
         note: mode === "world" ? (won ? "🌋 World boss defeated — a chest is waiting!" : hearts <= 0 ? "🌋 The world boss recovered — it's back to full HP." : `🌋 You dealt ${dealt} damage — the world boss has ${Math.max(0, hp)} HP left this week.`)
           : mode === "deck" ? (won ? `👑 ${boss.name} defeated — the whole deck${wrong ? ` (❤️ ×${wrong} used)` : ", flawless"}. ${(S.games.bestiary[ctx.opts.deck] || {}).wins > 1 ? "A rematch chest is waiting!" : "An Epic chest is waiting!"}`

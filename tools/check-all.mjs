@@ -102,6 +102,8 @@ const CHECKS = [
   ...["0", "0.5", "1.5", "2.5"].flatMap(x => [["de", []], ["fr", ["--lang", "fr"]]].map(([a, L]) => C(`place.sim-${x}${a === "fr" ? "-fr" : ""}`, a, "tools/course/sim-app.mjs", [...L, "--place", x, "--days", "60"], { browser: true, slow: true }))),
   C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
   // quests
+  // (every quest played to its end, morning and evening; in parts, so no one part is long)
+  ...["de", "fr"].flatMap(app => ["morning", "evening"].flatMap(w => [1, 2, 3, 4, 5, 6].map(i => C(`quests.t-natural-${w}-${i}${app === "fr" ? "-fr" : ""}`, app, "tools/quests/t-natural.mjs", ["--when", w, "--part", `${i}/6`], { browser: true, slow: true, env: app === "fr" ? { APP: "fr" } : {} })))),
   C("quests.t-cosmetics", "de", "tools/quests/t-cosmetics.mjs", [], { browser: true }),
   C("quests.t-cosmetics-fr", "fr", "tools/quests/t-cosmetics.mjs", [], { browser: true, env: { APP: "fr" } }),
   C("quests.t-quests", "de", "tools/quests/t-quests.mjs", [], { browser: true, slow: true }),
@@ -120,7 +122,7 @@ const CHECKS = [
   C("day.t-reverse", "de", "tools/day/t-reverse.mjs", [], { browser: true }),
   C("day.t-also-fr", "fr", "tools/day/t-also.mjs", [], { browser: true, slow: true, env: { PORT: xport(), APP: "fr" } }),
   ...["t-also", "t-bonus", "t-freeze-fuzz", "t-home-ab", "t-leave", "t-mixup", "t-scroll", "t-sounds"].map(n => C("day." + n, "de", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
-  ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
+  ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky", "t-stuck", "t-rules"].map(n => C("quests." + n, "de", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["test-hub", "test-hub-marks", "test-usage-archive", "test-voice-log"].map(n => C("sync." + n, "de", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-adopt", "t-alwayson", "t-drill", "t-drillsweep", "t-flows", "t-forms", "t-gamesweep", "t-gameverbs", "t-logs", "t-plan", "t-plural", "t-quiz", "t-review", "t-sentences", "t-session", "t-sheetday", "t-slots-edge", "t-slots-tense", "t-strays", "t-switch", "t-tense", "t-typing", "t-umlaut", "test-sync"].map(n => C("vt." + n, "de", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { PORT: xport() } })),
   ...["t-adopt", "t-alwayson", "t-drill", "t-drillsweep", "t-forms", "t-gameverbs", "t-plan", "t-session", "t-sheetday", "t-tense"].map(n => C(`vt.${n}-fr`, "fr", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr" } })),
@@ -135,7 +137,7 @@ const CHECKS = [
   ...["t-screens", "t-switch", "t-typing"].map(n => C(`vt.${n}-fr`, "fr", `tools/verb-track/${n}.mjs`, [], { browser: true, env: { APP: "fr" } })),
   ...["t-gamesweep", "t-slots-edge", "t-slots-tense"].map(n => C(`vt.${n}-fr`, "fr", `tools/verb-track/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr" } })),
   ...["t-bonus", "t-dayend", "t-leave", "t-report", "t-scroll"].map(n => C(`day.${n}-fr`, "fr", `tools/day/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
-  ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky"].map(n => C(`quests.${n}-fr`, "fr", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
+  ...["t-bonus-reroll", "t-daycomplete-shield", "t-lucky", "t-stuck", "t-rules"].map(n => C(`quests.${n}-fr`, "fr", `tools/quests/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
   ...["test-usage-archive", "test-voice-log"].map(n => C(`sync.${n}-fr`, "fr", `tools/sync/${n}.mjs`, [], { browser: true, slow: true, env: { APP: "fr", PORT: xport() } })),
   C("vt.t-gamematrix-menu-fr", "fr", "tools/verb-track/t-gamematrix.mjs", [], { browser: true, slow: true, env: { APP: "fr", PART: "menu,runs" } }),
   ...["match,blitz,rain", "gender,listen,plural", "cloze,scramble,builder", "cases,conj,timeline,boss", "thread,truefalse,typerush,timer"].map((g, i) =>

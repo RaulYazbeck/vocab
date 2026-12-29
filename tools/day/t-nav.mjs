@@ -67,7 +67,7 @@ await page.evaluate(() => { const s = CX.sections.find(x => x.built && x.sheets.
 await back(); ok(await page.evaluate(() => navScreen() && navScreen().dataset.root !== undefined && navScreen().dataset.nav === "course"), "back from a lesson: the Course", await title());
 await back(); ok(await title() === "today", "back from a tab: Today", await title());
 await page.evaluate(() => startPathSession("quick", { noBonus: true })); await pause(60);
-await page.evaluate(() => { const s = pathSession; let g = 0; while (s.cur && !s.stats.answered && g++ < 40) { const it = s.cur; if (it.t === "choice" || it.t === "listen") pathAnswerChoice(it.opts.findIndex(o => o.correct)); else if (it.t === "bonus") pathBonus(false); else if (it.t === "learn" || it.t === "sheet") pathNext(); else { document.getElementById("p-input").value = "x"; pathCheckTyped(); } } }); await pause(60);
+await page.evaluate(() => { const s = pathSession; let g = 0; while (s.cur && !s.stats.answered && g++ < 40) { const it = s.cur; if (it.t === "choice" || it.t === "listen") pathAnswerChoice(it.opts.findIndex(o => o.correct)); else if (it.t === "bonus") pathBonus(false); else if (it.t === "learn" || it.t === "sheet" || it.t === "cx") pathNext(); else { document.getElementById("p-input").value = "x"; pathCheckTyped(); } } }); await pause(60);
 await back(); ok(await page.evaluate(() => !!pathSession && !!document.getElementById("app-confirm")), "back in a session with answers: asked first");
 await back(); ok(await page.evaluate(() => !!pathSession && !document.getElementById("app-confirm")), "back again: the question closed, the session goes on");
 await back(); ok(await page.evaluate(() => !!document.getElementById("app-confirm")), "and it still asks after that");
