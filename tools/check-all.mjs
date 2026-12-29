@@ -101,6 +101,8 @@ const CHECKS = [
   ...["t-place", "t-place-ui"].flatMap(n => [C("place." + n, "de", `tools/placement/${n}.mjs`, [], { browser: true }), C(`place.${n}-fr`, "fr", `tools/placement/${n}.mjs`, [], { browser: true, env: { APP: "fr" } })]),
   ...["0", "0.5", "1.5", "2.5"].flatMap(x => [["de", []], ["fr", ["--lang", "fr"]]].map(([a, L]) => C(`place.sim-${x}${a === "fr" ? "-fr" : ""}`, a, "tools/course/sim-app.mjs", [...L, "--place", x, "--days", "60"], { browser: true, slow: true }))),
   C("day.t-report", "de", "tools/day/t-report.mjs", [], { browser: true }),
+  // a new word's typed checks survive leaving the session, at every card (in parts, so no one part is long)
+  ...["de", "fr"].flatMap(app => ["quick", "regular", "long", "mess", "rest"].map(p => C(`day.t-unfinished-${p}${app === "fr" ? "-fr" : ""}`, app, "tools/day/t-unfinished.mjs", ["--part", p], { browser: true, env: app === "fr" ? { APP: "fr" } : {} }))),
   // quests
   // (every quest played to its end, morning and evening; in parts, so no one part is long)
   ...["de", "fr"].flatMap(app => ["morning", "evening"].flatMap(w => [1, 2, 3, 4, 5, 6].map(i => C(`quests.t-natural-${w}-${i}${app === "fr" ? "-fr" : ""}`, app, "tools/quests/t-natural.mjs", ["--when", w, "--part", `${i}/6`], { browser: true, slow: true, env: app === "fr" ? { APP: "fr" } : {} })))),

@@ -65,6 +65,7 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node run-suite.mjs t-freeze-sync.mjs  # a 🧊 freeze a stale device spent on a day another device studied comes back, once; chests on two devices both count
     node t-freeze-fuzz.mjs            # 🧊 two devices at random (opens, study, offline days; EARN=1 chests too, LONG=1 ~5 months) vs one device that saw everything
     node run-suite.mjs t-leave.mjs    # leaving a Today session: asked, Keep going by default
+    node run-suite.mjs t-unfinished.mjs  # a session left at any card: its new words still get both typed checks that day (--part quick | regular | long | mess | rest)
     node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
     node run-suite.mjs t-also.mjs     # a card's other right answers (`also`), and the learning log's counts
@@ -93,6 +94,11 @@ Two more browser tests (served by `run-suite.mjs`, below):
   before leaving (they ended the session without a word); Enter = Keep going;
   an Esc that closes the accent picker isn't a Leave; the usage log and
   report say how each session was left
+- `t-unfinished` — a new word is typed twice the day it is met, whatever card
+  the session is left at (each one tried, in the three lengths), however it
+  ends (✕ or the app closed), with mistakes, almosts and hints, several
+  sessions left in a day, a "+5" and an Explorer session; past midnight its
+  reviews are typed, not picked; a session played to its end is unchanged
 
 `t-trips.mjs` — two devices (phone and laptop) on one fake cloud, Mexico
 City ↔ Frankfurt: `east` (plane session offline, the app reopened after

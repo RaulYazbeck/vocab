@@ -914,7 +914,7 @@ function renderHome() {
   // slip missed again in its repair round — tomorrow's), the verbs', and
   // the rules today's parts ask. 📚 counts the fixes too.
   const ow = typeof pathOwed === "function" ? pathOwed(true) : { words: t.due, cells: 0, sheets: 0, total: 0 };
-  const later = Math.max(0, t.due - ow.words);
+  const later = Math.max(0, t.due + (t.scan ? t.scan.again || 0 : 0) - ow.words);
   t.due = ow.words + vx.due + cx.due; t.fix += vx.fix + cx.fix;
   const CXON = typeof cxOn === "function" && cxOn();
   const extra = t.frontier && !t.newLeft && t.reason !== "autopaused";

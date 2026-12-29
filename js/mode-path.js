@@ -779,8 +779,9 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     sessionConsecutive++;
     // Extra practice follows the normal rules (a word near its review can
     // step up early); a repair-round word already back on track moves nothing.
-    if (it.practice && it.repair) { ws.lastAnsweredAt = Date.now(); ws.correct++; ws.streak++; ws.displayStreak++; S.totalCorrect++; }
+    if (it.practice && it.repair) { ws.lastAnsweredAt = Date.now(); ws.correct++; ws.streak++; ws.displayStreak++; S.totalCorrect++; newCheckDone(ws, true); }
     else res = applyCorrect(ws, { quiet: true, kind, w, ms: Date.now() - s.shownAt, rev: it.t === "reverse" });
+    if (kind !== "recall" && !(it.practice && it.repair)) newCheckDone(ws, true); // (with a hint: asked all the same — still to be put on schedule)
     if (it.plural) { delete ws.fx; if (it.watch) pluralRight(ws); } // its plural typed right: repaired
     if (it.agree) delete ws.fx; // its agreement typed right: repaired
     // Fixed = back on schedule (a hint-aided answer leaves it to fix later).
@@ -805,6 +806,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     s.stats.near++;
     ws.lastAnsweredAt = Date.now(); ws.near = (ws.near || 0) + 1;
     if (ws.pc && typeof placeCheck === "function") res = srsReview(ws, "near", "recall"); // (a slip of the pen: it was known)
+    newCheckDone(ws, "near");
     pathMissed(w); // a slip is a mistake too: it gets its try in the repair round
     s.nearRev = s.nearRev || new Set(); // (asked the way it slipped)
     if (it.t === "reverse") s.nearRev.add(wordKey(w)); else s.nearRev.delete(wordKey(w));
@@ -1033,7 +1035,7 @@ function pathOpenMistakes() {
   const s = pathSession;
   return s.missed.filter(w => {
     if (pathIsDrill(w)) return !vxCovHas(w.vx.x.inf, w.vx.tense);
-    const ws = S.words[wordKey(w)]; return ws && ws.st && (ws.lrn || ws.rp || ws.fl);
+    const ws = S.words[wordKey(w)]; return ws && ws.st && (ws.lrn || ws.rp || ws.fl || newChecksLeft(ws) > 0);
   });
 }
 function renderPathRepairOffer(list) {

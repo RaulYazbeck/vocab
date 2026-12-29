@@ -33,6 +33,9 @@ function wilsonLower(correct, total) {
 //   dr       reviews in a row asked the same way: > 0 reversed (the word →
 //            its meaning), < 0 the usual way (path.js pathNoteDirection)
 //   rv       [right, wrong] reversed answers; absent = never asked reversed
+//   nw       [n, m] a new word's typed checks still to come (n: NEW_CHECKS
+//            when it is met) — m: 1 once one of them was missed (its try in
+//            the repair round came on top). Gone when all are done: absent
 //   sk       ⏭️ lifted to ⭐ by Skip a level, not yet answered right (1 =
 //            met before, 2 = never met, 3 = already Known) — no reviews,
 //            left out of sessions and of achievements it didn't earn
@@ -66,6 +69,26 @@ function isDue(ws, now = Date.now()) {
 // (ws.tmw: the study day it was missed again on).
 function slipWaits(ws, today = studyToday()) {
   return !!ws && ws.tmw === today && !!(ws.lrn || ws.rp || ws.fl);
+}
+// ── A NEW WORD'S TYPED CHECKS ─────────────────
+// A word met in Today is typed twice that day, a few cards apart, after its
+// multiple choice. What is left of that is kept on the word (ws.nw), not
+// only in the open session's queue: a session left in the middle lost it —
+// a word left after its choice was typed once, one left after its first
+// typed check not at all (29 Dec 2026). The day's next session brings the
+// rest (path.js pathUnfinishedNew); after midnight its reviews are typed,
+// not picked, until they are done (pathItemFor).
+const NEW_CHECKS = 2;
+function newChecksLeft(ws) {
+  return ws && Array.isArray(ws.nw) && ws.st === 1 && !ws.rt && !ws.sk && !ws.pc ? Math.max(0, ws.nw[0] || 0) : 0;
+}
+// One typed answer given (ok: true / false / "near"): one check less. The
+// first miss adds its try in the repair round, as in a session played to
+// its end: the count stays.
+function newCheckDone(ws, ok) {
+  if (!ws || !Array.isArray(ws.nw)) return;
+  if (ok !== true && !ws.nw[1]) { ws.nw[1] = 1; return; }
+  if (--ws.nw[0] <= 0) delete ws.nw;
 }
 // ── REVIEW DATES AFTER A TIME-ZONE CHANGE ─────
 // A review is set for the start of a study day (studyDayStart: 4 AM on
@@ -289,6 +312,7 @@ function srsReview(ws, ok, kind = "recall", now = Date.now(), opts = {}) {
   const to = from + 1;
   const firstTime = to > (ws.pk || 0);
   ws.st = to; ws.pk = Math.max(ws.pk || 0, to);
+  delete ws.nw; // (past its first stage: no longer a new word)
   scheduleStage(ws, now);
   res.to = to; res.promoted = true; res.events.push("up");
   if (to === STAGE_LOCKED) { ws.mt = 0; scheduleStage(ws, now); }
@@ -330,6 +354,7 @@ function applyCorrect(ws, opts = {}) {
   // multiple choice, not the German→English card): the Hub's Review drops a
   // word once it has WORD_RECALL_DAYS of them since its last miss. Last few only.
   if (opts.w && (opts.kind || "recall") === "recall" && !opts.rev) noteRecallDay(ws);
+  if ((opts.kind || "recall") === "recall") newCheckDone(ws, true);
   // (a reversed card is the easier way round: a fast answer to it doesn't stretch the word's gaps)
   const res = srsReview(ws, true, opts.kind || "recall", Date.now(), { ms: opts.rev ? 0 : opts.ms });
   // (a slip that waited — slipWaits — is over once it's really put right:
@@ -356,6 +381,7 @@ function applyWrong(ws, opts = {}) {
   // A miss of the word itself: its repair asks the word, not its plural.
   if (!opts.keepFx) delete ws.fx;
   ws.wrong++; ws.streak = 0; ws.displayStreak = 0;
+  if ((opts.kind || "recall") === "recall") newCheckDone(ws, false);
   const res = srsReview(ws, false, opts.kind || "recall");
   res._w = opts.w || null;
   if (typeof questEvent === "function") questEvent("srs", res);

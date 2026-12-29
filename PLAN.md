@@ -1477,6 +1477,13 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   fast reversed answer doesn't stretch the gaps; verb forms, gaps and endings are never reversed. What was right and refused
   now counts (a "/" inside brackets, no Spanish article, the meaning of a card written the same).
 - 25 Dec 2026 — 💎 words wait: look at the two directions in the usage report around 8 Jan 2027, then maybe some spot checks reversed.
+- 29 Dec 2026 (both apps, my report) — **A new word gets both its typed checks the day it's met, wherever the session is left.**
+  They lived only in the open session's queue: a word left after its card or its multiple choice was typed once in the next
+  session, one left after its first typed check not at all that day (36 of the 47 places a Long session can be left lost some).
+  Now what's left is kept on the word (`ws.nw`, srs.js A NEW WORD'S TYPED CHECKS) and the day's next Today session brings it, a
+  few cards apart, inside the length; it counts in 📚 and holds the day open like any slip. Left before midnight: the next
+  reviews are typed, not picked, until it's done. A miss or an "≈ Almost" on a new word whose repair round was put off comes
+  back too, as the round's "Later" says. A session played to its end, the plan and the pace don't change. `t-unfinished.mjs`.
 
 ## 15. Parked — for later
 
