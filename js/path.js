@@ -683,6 +683,9 @@ function pathChecksOnTop(ws, today = studyToday(), now = Date.now()) {
   if (!ws || !ws.nw || ws.metOn !== today || slipWaits(ws, today)) return 0;
   return Math.max(0, newChecksLeft(ws) - (isDue(ws, now) ? 1 : 0));
 }
+// The questions a word due or left half-way still brings today (one, for
+// any but a new word with both its typed checks to come).
+function pathAsksToday(ws, now = Date.now()) { return pathChecksOnTop(ws, studyToday(), now) + (isDue(ws, now) ? 1 : 0); }
 // Today's new words typed once already, a check still to come: [{ d, i, ws }].
 function pathUnfinishedNew(now = Date.now()) {
   const out = [], today = studyToday(), vx = typeof vxOn === "function" && vxOn();
@@ -747,6 +750,9 @@ function pathReviewCandidates(now = Date.now()) {
 // (plan.leave) isn't today's: the words are cut to today's share, the
 // most urgent first (Today's own order), so it reaches 0 when today's
 // reviews are done.
+// (words.half: today's new words typed once, their second typed check still
+// to come; words.n: the questions they all bring — one not typed yet brings
+// two — Today's own count, pathOwed().words)
 function pathDues(now = Date.now()) {
   const words = pathReviewCandidates(now);
   const plan = typeof pathEnsurePlan === "function" ? pathEnsurePlan() : null;
@@ -755,8 +761,10 @@ function pathDues(now = Date.now()) {
   if (leave) words.due = words.due.slice(0, Math.max(0, words.due.length - leave));
   const verbs = typeof vxOn === "function" && vxOn() ? vxDueItems(now) : { fix: [], due: [] };
   const rules = typeof cxOn === "function" && cxOn() ? cxDueRules(now) : { fix: [], due: [] };
+  words.half = pathUnfinishedNew(now);
   const n = o => o.fix.length + o.due.length;
-  return { words, verbs, rules, n: n(words) + n(verbs) + n(rules) };
+  words.n = [...words.fix, ...words.half].reduce((t, x) => t + pathAsksToday(x.ws, now), words.due.length);
+  return { words, verbs, rules, n: words.n + n(verbs) + n(rules) };
 }
 // ── 💎 SPOT CHECKS: WHICH WORD ────────────────
 // Not a plain lottery: the words most likely to have slipped come up
@@ -1293,11 +1301,13 @@ function buildPathQueue(lenKey, opts = {}) {
     // verbs before the words (a few, never crowded out by a pile of words) — at
     // most a Long session's worth; the rest stay due for the next round.
     const D = pathDues(now), cap = PATH.SESSION_LENGTHS.long;
+    // (a new word left half-way brings each typed check it still has to come)
+    const each = x => Array.from({ length: pathAsksToday(x.ws, now) }, () => ["w", x]);
     const picks = [
-      ...D.rules.fix.map(r => ["r", r]), ...D.verbs.fix.map(x => ["v", x]), ...D.words.fix.map(x => ["w", x]),
+      ...D.rules.fix.map(r => ["r", r]), ...D.verbs.fix.map(x => ["v", x]), ...D.words.fix.flatMap(each), ...D.words.half.flatMap(each),
       ...D.rules.due.map(r => ["r", r]), ...D.verbs.due.map(x => ["v", x]), ...D.words.due.map(x => ["w", x]),
     ].slice(0, cap);
-    reviews = picks.filter(p => p[0] === "w").map(([, x]) => pathItemFor(pathWord(x.d.id, x.i), x.ws, rng));
+    reviews = pathReviewItems(D.words, picks.filter(p => p[0] === "w").length, rng);
     const verbs = [];
     let avoid = "";
     picks.filter(p => p[0] === "v").forEach(([, x]) => { const ex = vxMakeExercise(x.it, avoid); if (ex) { verbs.push({ t: "typed", w: vxWord(vxWithSentence(ex)) }); avoid = ex.x.inf; } });

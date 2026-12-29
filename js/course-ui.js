@@ -1278,7 +1278,7 @@ function renderDrills() {
   const { fix, due } = cxDueRules();
   const nWeak = new Set([...weak, ...fix, ...due]).size;
   const anyDone = CX.sections.some(s => s.built && s.sheets.length && (cxSecDone(s.id) || cxSheetPassed(s.sheets[0]))) || cxMixSections().length > 0;
-  const D = pathDues(), dn = k => D[k].fix.length + D[k].due.length;
+  const D = pathDues(), dn = k => k === "words" && D.words.n !== undefined ? D.words.n : D[k].fix.length + D[k].due.length;
   const parts = [["🌱", dn("words")], ["📐", dn("verbs")], ["📏", dn("rules")]].filter(x => x[1]).map(x => `${x[0]} ${x[1]}`).join("  ");
   const row = (ico, title, sub, go, on) => `<button class="gr-sheet cx-prow ${on ? "" : "off"}" ${on ? `onclick="${go}"` : "disabled"}><span class="gr-sn">${ico}</span><span class="gr-stt">${title}<small>${sub}</small></span>${on ? `<span class="set-chev">›</span>` : ""}</button>`;
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
@@ -1307,18 +1307,20 @@ function renderDues() {
   const D = pathDues(), cap = PATH.SESSION_LENGTHS.long;
   if (!D.n) return renderDrills();
   const wk = typeof WORD_KEY !== "undefined" ? WORD_KEY : "de"; // (the French decks: .fr)
-  const words = [...D.words.fix.map(x => [x.d.words[x.i][wk], 1]), ...D.words.due.map(x => [x.d.words[x.i][wk], 0])];
+  // (a new word left half-way: listed with the typed checks it still has to come today)
+  const times = x => { const k = pathAsksToday(x.ws); return k > 1 ? ` ×${k}` : ""; };
+  const words = [...D.words.fix.map(x => [x.d.words[x.i][wk] + times(x), 1]), ...D.words.half.map(x => [x.d.words[x.i][wk] + times(x), 0]), ...D.words.due.map(x => [x.d.words[x.i][wk], 0])];
   const vlabel = it => it.rule && typeof VX_RULE !== "undefined" && VX_RULE[it.rule] ? VX_RULE[it.rule].title
     : `${(it.x && it.x.inf) || ""} · ${(typeof VX_ITEM_KINDS !== "undefined" && VX_ITEM_KINDS[it.kind] && VX_ITEM_KINDS[it.kind].title) || it.kind}`;
   const verbs = [...D.verbs.fix.map(x => [vlabel(x.it), 1]), ...D.verbs.due.map(x => [vlabel(x.it), 0])];
   const rules = [...D.rules.fix.map(r => [cxRule(r).title, 1]), ...D.rules.due.map(r => [cxRule(r).title, 0])];
-  const group = (ico, list) => list.length ? `<div class="gr-h">${ico} ${list.length}</div><div class="cx-dues">${cxDueChips(list)}</div>` : "";
+  const group = (ico, list, n = list.length) => list.length ? `<div class="gr-h">${ico} ${n}</div><div class="cx-dues">${cxDueChips(list)}</div>` : "";
   const n = Math.min(D.n, cap), len = n <= PATH.SESSION_LENGTHS.quick ? "quick" : n <= PATH.SESSION_LENGTHS.regular ? "regular" : "long";
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar course" data-nav="course">
     <div class="screen-top"><div class="screen-label">✅ ${cxT("Due today")}</div>${cxBackHtml("renderDrills()", cxT("Practise"))}</div>
     <div class="cx-dnum">${D.n}</div>
     <button class="g-big-btn cx-jgo" onclick="startPathSession('${len}', { focus: 'dues' })">${D.n > cap ? cxT("Drill {0} ▶", cap) : cxT("Drill them ▶")}</button>
-    ${group("🌱", words)}${group("📐", verbs)}${group("📏", rules)}
+    ${group("🌱", words, D.words.n)}${group("📐", verbs)}${group("📏", rules)}
   </div>`;
   scrollPageTop();
   if (typeof logScreen === "function") logScreen("dues");

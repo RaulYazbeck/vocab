@@ -1484,6 +1484,8 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   few cards apart, inside the length; it counts in 📚 and holds the day open like any slip. Left before midnight: the next
   reviews are typed, not picked, until it's done. A miss or an "≈ Almost" on a new word whose repair round was put off comes
   back too, as the round's "Later" says. A session played to its end, the plan and the pace don't change. `t-unfinished.mjs`.
+  ✅ Due today brings them too (`pathDues` words.half, words.n): its word count is Today's own, a word with both checks to come
+  is listed "×2", and it closes only when they're done.
 
 ## 15. Parked — for later
 

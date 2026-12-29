@@ -5,7 +5,7 @@
 // answered, in every length, a "+5" and an Explorer session too. Before
 // 29 Dec 2026 the checks were only in the open session's queue: a word left
 // after its choice was typed once, after its first typed check not at all.
-//   --part quick | regular | long | mess | rest: one part of it (all, without).  APP=fr: the French app. Serve the repo (node run-suite.mjs t-unfinished.mjs does).
+//   --part quick | regular | long | mess | rest | dues: one part of it (all, without).  APP=fr: the French app. Serve the repo (node run-suite.mjs t-unfinished.mjs does).
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 const _p = process.argv.indexOf("--part"), PART = _p > 0 ? process.argv[_p + 1] : "", part = p => !PART || PART === p;
@@ -171,6 +171,49 @@ const s = await page.evaluate(() => {
 ok(/Start/.test(s.start) && s.due, "Today still says Start, with what's left in its count", JSON.stringify(s));
 ok(s.m1 === undefined && s.m2 === undefined, "finished on another device: finished here after a sync", JSON.stringify(s));
 
+}
+
+// ── ✅ DUE TODAY (Course › Practise): the same words as Start ──
+if (part("dues")) {
+const q = await page.evaluate(() => {
+  const o = { bad: [], cuts: 0, half: 0, both: 0 }, right = () => "T", wk = typeof WORD_KEY !== "undefined" ? WORD_KEY : "de";
+  const same = (k, where) => { const D = pathDues(), w = pathOwed(true).words; if (D.words.n !== w) o.bad.push([k, where, "Due today", D.words.n, "Today", w]); return D; };
+  for (const len of ["quick", "long"]) for (let k = 1; k < 60; k += len === "long" ? 2 : 1) {
+    T.reset(5); startPathSession(len); T.play(k, right); if (!pathSession) break;
+    endPathSession(true, "quit"); o.cuts++;
+    const D = same(k, "left"), open = Object.keys(S.words).filter(key => newChecksLeft(S.words[key])); // (a word whose card was on the screen counts: it is met)
+    o.half += D.words.half.length; o.both += open.filter(key => newChecksLeft(S.words[key]) === 2).length;
+    // listed, with how often each still comes; the number is the round's
+    renderDues(); const t = [...document.querySelectorAll(".cx-due")].map(b => b.textContent), H = document.querySelector(".cx-dnum").textContent;
+    open.forEach(key => { const at = key.lastIndexOf("_"), w = getDeck(key.slice(0, at)).words[+key.slice(at + 1)][wk], n = newChecksLeft(S.words[key]);
+      if (t.length < 40 && !t.some(x => x.replace("🩹 ", "") === w + (n > 1 ? " ×" + n : ""))) o.bad.push([k, "not listed", w, n]); });
+    const cap = PATH.SESSION_LENGTHS.long;
+    document.querySelector(".cx-jgo").click();
+    const cnt = +document.getElementById("p-count").textContent.split("/")[1];
+    if (+H !== D.n || cnt !== Math.min(cap, D.n)) o.bad.push([k, "count", H, D.n, cnt]);
+    if (pathSession.items.some(x => ["learn", "bonus", "sheet"].includes(x.t))) o.bad.push([k, "something new in it"]);
+    // the two checks of one word are not side by side
+    const seq = pathSession.items.filter(x => x.t === "typed" && x.fresh).map(x => wordKey(x.w)), at = {};
+    if (pathSession.items.length > 12) pathSession.items.forEach((x, i) => { if (x.t !== "typed" || !x.fresh) return; const key = wordKey(x.w); if (at[key] !== undefined && i - at[key] < 3) o.bad.push([k, "side by side", key]); at[key] = i; });
+    if (seq.length !== open.reduce((n, key) => n + newChecksLeft(S.words[key]), 0)) o.bad.push([k, "checks", seq.length]);
+    // played by itself, it finishes the words and closes
+    let g = 0; while (pathDues().n && g++ < 6) { if (!pathSession) startPathSession("long", { focus: "dues" }); T.play(400, right); }
+    T.new().forEach(([key, v]) => { if (S.words[key].nw || T.typed(v) !== "TT") o.bad.push([k, key, v]); });
+    same(k, "after");
+  }
+  // left in the middle of a Due round, a miss in it, then Start for the rest
+  T.reset(5); startPathSession("long"); T.play(12, right); endPathSession(true, "quit");
+  let n = 0; startPathSession("long", { focus: "dues" }); T.play(9, () => ++n === 2 ? "x" : "T"); if (pathSession) endPathSession(true, "quit");
+  same(0, "left again"); T.rest("long", right);
+  T.new().forEach(([key, v]) => { if (T.typed(v).length < 2 || S.words[key].nw) o.bad.push(["mixed", key, v]); });
+  // nothing left half-way: the round is what it was, question for question
+  T.reset(5); const D = pathDues(); o.plain = D.words.half.length === 0 && D.words.n === D.words.fix.length + D.words.due.length;
+  T.dice(3); const a = buildPathQueue("long", { focus: "dues" }).items.filter(x => x.w && !x.w.vx && !x.warm).map(x => wordKey(x.w)).join();
+  o.order = a === [...D.words.fix, ...D.words.due].slice(0, a.split(",").length).map(x => x.d.id + "_" + x.i).join();
+  return o;
+});
+ok(!q.bad.length && q.cuts > 30 && q.half > 0 && q.both > 0, `Due today after leaving at ${q.cuts} cards: Today's own count, each new word listed and typed as often as it still needs, then closed`, JSON.stringify(q.bad.slice(0, 6)) + JSON.stringify([q.cuts, q.half, q.both]));
+ok(q.plain && q.order, "with no word left half-way, its round is as before", JSON.stringify([q.plain, q.order]));
 }
 ok(!errors.length, "no page errors", errors.slice(0, 2).join("\n"));
 console.log(`\nunfinished (${process.env.APP || "de"}): ${pass} passed, ${fail} failed`);
