@@ -1567,16 +1567,20 @@ What's left of it:
 
 ## Voice: what's left
 
-**1 January 2027 — everything waiting is ready to record: 200,767 characters** (German 82,347, French 118,420), of the 900,000 the scripts allow in a
+**1 January 2027 — everything waiting is ready to record: 200,769 characters** (German 82,349, French 118,420), of the 900,000 the scripts allow in a
 month. Nothing was sent since December closed at 983,198. In them: every new text, the men's lines of the dialogues in a second voice, and the lessons
 that waited (German `s2.conj4`, `s3.opinion`; French, the paragraph below).
 
 1. **Not before 10:00 in Beirut on 1 January** (Google's month turns at midnight in California), and only once the learner says go.
 2. `python3 tools/audio/voices.py --go`: one dialogue, both languages, three men's voices (2,257 characters). The learner listens to
    `tools/audio/work/voices.html` and picks one: it becomes the default of `--man` in `tools/audio/synth.py`.
-3. `python3 tools/audio/run_all.py full` (over 2 hours: run it again, it goes on where it was), then the learner listens to `work/samples.html`.
+3. `python3 tools/audio/run_all.py full` (2,782 clips, German 946 and French 1,836: about 20 minutes; stopped, run it again, it goes on where it was), then the learner listens to `work/samples.html`.
 4. `status.mjs --lang de --strict`, `--lang fr --strict`; empty `tools/audio/state/waiting.json`; `node tools/audio/tests/run.mjs`; commit `audio/`
    and `tools/audio/state` together.
+
+**Rehearsed on 30 December** in a throwaway copy, with a fake Google and the clock moved: on 30 December and at 09:59 in Beirut on 1 January the
+scripts refuse to send anything; at 10:05 the voices page, then the whole run, go through: 0 refused, German 72,853/72,853 and French 61,129/61,129
+recorded, `--strict` clean. The real key answers, and Google offers Aoede, Charon, Puck and Achird in both languages (the voice list: free).
 
 Until then the phone's own voice says them, everywhere: the mock and Today work the same.
 
