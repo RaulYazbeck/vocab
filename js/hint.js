@@ -270,8 +270,25 @@ const ASK_HINT_FR_ART = /^(le|la|les|l|un|une|des|du|de|d|se|s|à|au|aux|en|y|qu
 // Spanish "a", "se", "te", "es" alone never count — «se pronuncia», «a una persona»)
 const ASK_HINT_FR_SUBJ = /^(je|j|tu|il|elle|on|nous|vous|ils|elles|ai|avons|avez|ont|suis|sommes|êtes|sont|est)$/i;
 const ASK_HINT_FR_AFTER_SUBJ = /^(a|as|es|me|m|te|t|se|s|l|le|la|les|lui|leur|y|en|ne|n)$/i;
+// The parts of a French hint that are only for after the answer: how it is
+// spelt or said («la t no se pronuncia», «h aspirada», «se lee 'smik'»), how
+// it is built («nouveau → nouvelle», «parler de → en») and the words behind
+// an abbreviation («taxe sur la valeur ajoutée», «la BD»). They are dropped
+// while the card is asked, unless nothing else would be left.
+function frHintAsked(hint, form) {
+  const word = form.replace(/^(le|la|les|l['’])\s*/i, "");
+  const initials = s => (s.match(/\p{L}+/gu) || []).map(x => normalize(x)[0]);
+  const inOrder = (a, b) => { let k = 0; for (const c of b) if (c === a[k]) k++; return k === a.length; };
+  const late = x => /\bse (pronuncian?|lee)\b|\bh aspirada\b/i.test(x) || (/→/.test(x) && !/___/.test(x))
+    || (/^\p{Lu}{2,}$/u.test(word) && inOrder([...word.toLowerCase()], initials(x)))
+    || (/^(la|le|l['’])\s*\p{Lu}{2,}$/u.test(x.trim()) && inOrder([...normalize(x.trim().replace(/^(la|le|l['’])\s*/, ""))], initials(word)));
+  const out = hint.replace(/\s*\(([^()]*)\)/g, (all, x) => late(x) ? "" : all)
+    .split(/\s+—\s+/).map(part => part.split(/;\s*/).filter(x => !late(x)).join("; ")).filter(Boolean).join(" — ");
+  return out || hint;
+}
 function askHintTextFr(w, hint) {
   const form = typeof gameForm === "function" ? gameForm(w) : String(w[WORD_KEY] || "");
+  hint = frHintAsked(hint, form);
   const ans = hintAnswerTokens(form).filter(t => t.length >= 3 && !ASK_HINT_FR_ART.test(t));
   const hide = new Set();
   const parts = [];
@@ -299,11 +316,34 @@ function askHintTextFr(w, hint) {
     const subjAt = k => k >= 0 && (ASK_HINT_FR_SUBJ.test(parts[k].t) || (ASK_HINT_FR_AFTER_SUBJ.test(parts[k].t) && k > 0 && joined(parts[k - 1], parts[k]) && subjAt(k - 1)));
     if (verbCard && i > 0 && !ASK_HINT_FR_AFTER_SUBJ.test(p.t) && !ASK_HINT_FR_SUBJ.test(p.t) && joined(parts[i - 1], p) && subjAt(i - 1)) hide.add(p);
   });
+  // (2b) the words the note itself names as a form of the answer: "femenino:
+  // la veuve", "plural: les baux", "participio de recevoir", "participio
+  // élu", "familiar: la clim", "livrer = entregar" (la livraison), "como
+  // suivre" (poursuivre) and "je suis" (suivre). The class labels «(como
+  // finir)», «(como vendre)» stay, and so does a part with a gap.
+  const last = normalize(form.split(/[\s'’]+/).pop() || "");
+  const endLen = (a, b) => { let k = 0; while (k < a.length && k < b.length && a[a.length - 1 - k] === b[b.length - 1 - k]) k++; return k; };
+  const starts = (n, k) => ans.some(a => commonPrefixLen(n, a) >= k);
+  const hideAfter = (rx, test) => {
+    for (const x of hint.matchAll(rx)) {
+      const from = x.index + x[0].length, stop = hint.slice(from).search(/[;,()·—]|$/) + from;
+      parts.forEach(p => { if (p.s >= from && p.e <= stop && !cue(p) && !ASK_HINT_FR_ART.test(p.t.toLowerCase()) && test(normalize(p.t), p)) hide.add(p); });
+    }
+  };
+  hideAfter(/\b(femenino|plural|singular):\s*/gi, () => true);
+  hideAfter(/\bparticipio\s+(de\s+)?(?=\p{L})/giu, () => !/\bparticipio\s+(usado|concuerda)/i.test(hint));
+  hideAfter(/\bfamiliar:\s*/gi, n => starts(n, 3));
+  hideAfter(/\babreviatura (familiar )?de\s+/gi, () => true);
+  hideAfter(/— como\s+/g, n => endLen(n, last) >= 4);
+  hideAfter(/\bje\s+(?=suis\s*([;,·—)]|$))/g, () => true);
+  parts.forEach(p => { if (!cue(p) && /^\s*=/.test(hint.slice(p.e)) && !ASK_HINT_KEEP_FR.test(p.t) && !enToks.has(normalize(p.t)) && starts(normalize(p.t), 4)) hide.add(p); });
   // (3) the gender, when the answer's article already tells it
   const art = (form.match(/^(le|la|un|une)\s/i) || [])[1];
-  // («femenino: la veuve» names another word's gender: it stays)
+  // («femenino: …» is the label of another form: it stays)
   if (art) parts.forEach(p => { if (/^(masculino|femenino|masculin|féminin|masc|fem)$/i.test(p.t) && !/^\s*:/.test(hint.slice(p.e))) hide.add(p); });
-  if (!hide.size) return hint;
+  // … nor by the word in front of its gap: «faire la ___», «familiar: la …»
+  const noArt = t => art ? t.replace(/(^|[^\p{L}])(?:le|la|un|une|du|au|el|ma|mon|ta|ton|sa|son|bon|bonne)\s+(?:(…)|(?=___))/giu, (m, a, dots) => a + (dots || "… ")) : t;
+  if (!hide.size) return noArt(hint);
   let out = "", pos = 0, lastHidden = false;
   parts.forEach(p => {
     const gap = hint.slice(pos, p.s);
@@ -316,7 +356,7 @@ function askHintTextFr(w, hint) {
   out += hint.slice(pos);
   // "sustantivo …" / "— … en francés": a hidden gender is just dropped
   if (art) out = out.replace(/(sustantivo|adjetivo|nombre)\s+…/gi, "$1").replace(/\s*[—·,]\s*…(\s+en francés)?(?=\s*($|[—·,;(]))/gi, "").replace(/^…(\s+en francés)?\s*[—·,]?\s*/i, "");
-  return out.trim();
+  return noArt(out).trim();
 }
 // The hint as HTML for a card that is being asked; revealAskHints()
 // shows the full one in its place after the answer.

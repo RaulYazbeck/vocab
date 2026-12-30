@@ -123,6 +123,7 @@ const CHECKS = [
   C("decks.append", "fr", "tools/decks/append.mjs", ["--check"]),
   // the German decks: no hint gives its card's answer while it is asked
   C("decks.hints", "de", "tools/decks/hints.mjs"),
+  C("decks.hints-fr", "fr", "tools/decks/hints.mjs", ["fr"]),
   // the rest of the browser and sync tests, one name a script — here so none
   // goes stale unseen (three had, 22 Dec 2026)
   C("day.t-reverse-fr", "fr", "tools/day/t-reverse.mjs", [], { browser: true, env: { APP: "fr" } }),

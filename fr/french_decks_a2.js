@@ -92,7 +92,7 @@ const DECKS_A2 = {
         { en:"la enfermera", fr:"l'infirmière", g:"f", hint:"sustantivo femenino", examples:[{fr:"L'infirmière me donne un comprimé.",en:"La enfermera me da una pastilla."}] },
         { en:"el artista", fr:"l'artiste", g:"mf", hint:"sustantivo", examples:[{fr:"L'artiste peint des tableaux modernes.",en:"El artista pinta cuadros modernos."}] },
         { en:"el mecánico", fr:"le mécanicien", also:["le garagiste", "le mécano"], hint:"sustantivo", examples:[{fr:"Le mécanicien répare ma voiture.",en:"El mecánico repara mi carro."}] },
-        { en:"el modelo", fr:"le mannequin", also:["le modèle"], hint:"sustantivo — casi siempre masculino, también para una mujer", examples:[{fr:"Le mannequin travaille pour une marque de mode.",en:"El modelo trabaja para una marca de moda."}] },
+        { en:"el modelo", fr:"le mannequin", also:["le modèle"], hint:"sustantivo — el mismo para un hombre y una mujer", examples:[{fr:"Le mannequin travaille pour une marque de mode.",en:"El modelo trabaja para una marca de moda."}] },
         { en:"el músico", fr:"le musicien", hint:"sustantivo", examples:[{fr:"Le musicien joue dans un groupe.",en:"El músico toca en un grupo."}] },
         { en:"el policía", fr:"le policier", also:["l'agent de police", "le flic"], hint:"sustantivo", examples:[{fr:"Le policier aide l'enfant.",en:"El policía ayuda al niño."}] },
         { en:"el jubilado", fr:"le retraité", also:["le pensionné"], hint:"sustantivo", examples:[{fr:"Mon oncle est retraité.",en:"Mi tío está jubilado."}] },
@@ -132,7 +132,7 @@ const DECKS_A2 = {
     {
       id: "a2_escuela", name: "Escuela y educación", icon: "🎓",
       words: [
-        { en:"el bachillerato (Francia)", fr:"le bac", also:["le baccalauréat"], hint:"sustantivo — le baccalauréat", examples:[{fr:"Après le bac, elle veut aller à l'université.",en:"Después del bachillerato, quiere ir a la universidad."}] },
+        { en:"el bachillerato (Francia)", fr:"le bac", also:["le baccalauréat"], hint:"sustantivo — abreviatura de baccalauréat", examples:[{fr:"Après le bac, elle veut aller à l'université.",en:"Después del bachillerato, quiere ir a la universidad."}] },
         { en:"el director", fr:"le directeur", also:["le principal", "le proviseur"], hint:"sustantivo", examples:[{fr:"Le directeur parle avec les parents.",en:"El director habla con los padres."}] },
         { en:"el viaje escolar", fr:"le voyage scolaire", also:["la sortie scolaire", "le voyage de classe"], hint:"sustantivo", examples:[{fr:"La semaine prochaine, on fait un voyage scolaire.",en:"La próxima semana hacemos un viaje escolar."}] },
         { en:"la secretaría", fr:"le secrétariat", hint:"sustantivo", examples:[{fr:"Vous trouvez le formulaire au secrétariat.",en:"Encuentra el formulario en la secretaría."}] },
@@ -186,7 +186,7 @@ const DECKS_A2 = {
         { en:"el cuchillo", fr:"le couteau", hint:"sustantivo", examples:[{fr:"Le couteau ne coupe pas bien.",en:"El cuchillo no corta bien."}] },
         { en:"las tijeras", fr:"les ciseaux", g:"m", hint:"sustantivo plural", examples:[{fr:"Ces ciseaux ne coupent pas bien.",en:"Estas tijeras no cortan bien."}] },
         { en:"el jabón", fr:"le savon", hint:"sustantivo", examples:[{fr:"Il n'y a pas de savon ici.",en:"No hay jabón aquí."}] },
-        { en:"la toalla", fr:"la serviette", hint:"sustantivo — también servilleta", examples:[{fr:"Tu me donnes une serviette propre ?",en:"¿Me das una toalla limpia?"}] },
+        { en:"la toalla", fr:"la serviette", hint:"sustantivo — también la de la mesa", examples:[{fr:"Tu me donnes une serviette propre ?",en:"¿Me das una toalla limpia?"}] },
         { en:"el bote de basura / la basura", fr:"la poubelle", also:["les ordures", "les déchets"], hint:"sustantivo", examples:[{fr:"Tu peux sortir la poubelle ?",en:"¿Puedes sacar la basura?"}] },
         { en:"la ropa (para lavar o recién lavada)", fr:"le linge", also:["les vêtements"], hint:"sustantivo", examples:[{fr:"Je dois encore laver le linge.",en:"Todavía tengo que lavar la ropa."}] },
         { en:"el interruptor", fr:"l'interrupteur", g:"m", hint:"sustantivo masculino", examples:[{fr:"L'interrupteur est à côté de la porte.",en:"El interruptor está al lado de la puerta."}] },
@@ -258,7 +258,7 @@ const DECKS_A2 = {
         { en:"el abrigo", fr:"le manteau", hint:"sustantivo", examples:[{fr:"Il fait froid. Mets ton manteau !",en:"Hace frío. ¡Ponte el abrigo!"}] },
         { en:"el gorro", fr:"le bonnet", hint:"sustantivo", examples:[{fr:"Vous avez des bonnets rouges ?",en:"¿Tienen gorros rojos?"}] },
         { en:"la bota", fr:"la botte", hint:"sustantivo", examples:[{fr:"Combien coûtent les bottes rouges ?",en:"¿Cuánto cuestan las botas rojas?"}] },
-        { en:"los jeans", fr:"le jean", hint:"sustantivo — singular en francés (un jean)", examples:[{fr:"Je préfère porter un jean.",en:"Prefiero usar jeans."}] },
+        { en:"los jeans", fr:"le jean", hint:"sustantivo — singular en francés", examples:[{fr:"Je préfère porter un jean.",en:"Prefiero usar jeans."}] },
         { en:"la playera / la camiseta", fr:"le t-shirt", also:["le tee-shirt", "le maillot"], hint:"sustantivo", examples:[{fr:"Vous avez ce t-shirt en M ?",en:"¿Tienen esta playera en M?"}] },
         { en:"el suéter", fr:"le pull", also:["le chandail", "le pullover", "le tricot"], hint:"sustantivo", examples:[{fr:"J'ai besoin d'un pull chaud.",en:"Necesito un suéter caliente."}] },
         { en:"los lentes / las gafas", fr:"les lunettes", g:"f", also:["la paire de lunettes"], hint:"sustantivo plural", examples:[{fr:"Où sont mes lunettes ?",en:"¿Dónde están mis lentes?"}] },
@@ -267,7 +267,7 @@ const DECKS_A2 = {
         { en:"el paraguas", fr:"le parapluie", hint:"sustantivo", examples:[{fr:"Prends le parapluie, il pleut.",en:"Llévate el paraguas, llueve."}] },
         { en:"el perfume", fr:"le parfum", hint:"sustantivo", examples:[{fr:"Je cherche un parfum pour ma femme.",en:"Busco un perfume para mi esposa."}] },
         { en:"el maquillaje", fr:"le maquillage", hint:"sustantivo", examples:[{fr:"Le maquillage est au rez-de-chaussée.",en:"El maquillaje está en la planta baja."}] },
-        { en:"quedar bien (la ropa)", fr:"aller bien", hint:"expresión («ça te va bien»)", examples:[{fr:"Cette robe te va très bien !",en:"¡Ese vestido te queda muy bien!"}] },
+        { en:"quedar bien (la ropa)", fr:"aller bien", hint:"expresión", examples:[{fr:"Cette robe te va très bien !",en:"¡Ese vestido te queda muy bien!"}] },
       ]
     },
 
@@ -510,7 +510,7 @@ const DECKS_A2 = {
         { en:"con retraso / tarde (llegar)", fr:"en retard", hint:"locución — 'être ___' = llegar tarde", examples:[{fr:"Excusez-moi, je suis en retard.",en:"Disculpe, llego tarde."}] },
         { en:"a tiempo / puntual (llegar)", fr:"à l'heure", also:["ponctuel"], hint:"locución — 'être ___' = llegar puntual", examples:[{fr:"Le train est à l'heure.",en:"El tren llega a tiempo."}] },
         { en:"el tiempo (que pasa)", fr:"le temps", hint:"sustantivo (también «el clima»)", examples:[{fr:"Je n'ai pas le temps aujourd'hui.",en:"Hoy no tengo tiempo."}] },
-        { en:"los lunes (cada lunes)", fr:"le lundi", also:["chaque lundi", "les lundis"], hint:"«le» + día = cada semana", examples:[{fr:"Le lundi, je vais à la piscine.",en:"Los lunes voy a la alberca."}] },
+        { en:"los lunes (cada lunes)", fr:"le lundi", also:["chaque lundi", "les lundis"], hint:"con artículo = cada semana", examples:[{fr:"Le lundi, je vais à la piscine.",en:"Los lunes voy a la alberca."}] },
       ]
     },
 
@@ -886,34 +886,34 @@ const DECKS_A2 = {
         // CONNAÎTRE
         { en:"connaître — je", fr:"connais", hint:"conocer", examples:[{fr:"Je connais bien Paris.",en:"Conozco bien París."}] },
         { en:"connaître — tu", fr:"connais", hint:"conocer", examples:[{fr:"Tu connais cette chanson ?",en:"¿Conoces esta canción?"}] },
-        { en:"connaître — il", fr:"connaît", hint:"conocer — con acento circunflejo", examples:[{fr:"Il connaît tout le monde ici.",en:"Conoce a todo el mundo aquí."}] },
+        { en:"connaître — il", fr:"connaît", hint:"conocer — ojo con el acento", examples:[{fr:"Il connaît tout le monde ici.",en:"Conoce a todo el mundo aquí."}] },
         { en:"connaître — nous", fr:"connaissons", hint:"conocer — cambio de raíz", examples:[{fr:"Nous connaissons un bon restaurant.",en:"Conocemos un buen restaurante."}] },
         { en:"connaître — vous", fr:"connaissez", hint:"conocer — cambio de raíz", examples:[{fr:"Vous connaissez cette femme ?",en:"¿Conoce usted a esta mujer?"}] },
         { en:"connaître — ils", fr:"connaissent", hint:"conocer — cambio de raíz", examples:[{fr:"Ils connaissent bien la ville.",en:"Conocen bien la ciudad."}] },
 
         // ACHETER
-        { en:"acheter — j'", fr:"achète", hint:"comprar — è con acento", examples:[{fr:"J'achète un kilo de pommes.",en:"Compro un kilo de manzanas."}] },
-        { en:"acheter — tu", fr:"achètes", hint:"comprar — è con acento", examples:[{fr:"Tu achètes le journal ?",en:"¿Compras el periódico?"}] },
-        { en:"acheter — il", fr:"achète", hint:"comprar — è con acento", examples:[{fr:"Il achète du pain à la boulangerie.",en:"Compra pan en la panadería."}] },
-        { en:"acheter — nous", fr:"achetons", hint:"comprar — sin acento", examples:[{fr:"Nous achetons les légumes au marché.",en:"Compramos las verduras en el mercado."}] },
-        { en:"acheter — vous", fr:"achetez", hint:"comprar — sin acento", examples:[{fr:"Vous achetez quelque chose ?",en:"¿Compra usted algo?"}] },
-        { en:"acheter — ils", fr:"achètent", hint:"comprar — è con acento", examples:[{fr:"Ils achètent une nouvelle voiture.",en:"Compran un carro nuevo."}] },
+        { en:"acheter — j'", fr:"achète", hint:"comprar — cambio de raíz", examples:[{fr:"J'achète un kilo de pommes.",en:"Compro un kilo de manzanas."}] },
+        { en:"acheter — tu", fr:"achètes", hint:"comprar — cambio de raíz", examples:[{fr:"Tu achètes le journal ?",en:"¿Compras el periódico?"}] },
+        { en:"acheter — il", fr:"achète", hint:"comprar — cambio de raíz", examples:[{fr:"Il achète du pain à la boulangerie.",en:"Compra pan en la panadería."}] },
+        { en:"acheter — nous", fr:"achetons", hint:"comprar", examples:[{fr:"Nous achetons les légumes au marché.",en:"Compramos las verduras en el mercado."}] },
+        { en:"acheter — vous", fr:"achetez", hint:"comprar", examples:[{fr:"Vous achetez quelque chose ?",en:"¿Compra usted algo?"}] },
+        { en:"acheter — ils", fr:"achètent", hint:"comprar — cambio de raíz", examples:[{fr:"Ils achètent une nouvelle voiture.",en:"Compran un carro nuevo."}] },
 
         // APPELER
-        { en:"appeler — j'", fr:"appelle", hint:"llamar — doble l", examples:[{fr:"J'appelle ma mère ce soir.",en:"Llamo a mi madre esta noche."}] },
-        { en:"appeler — tu", fr:"appelles", hint:"llamar — doble l", examples:[{fr:"Tu appelles le médecin ?",en:"¿Llamas al médico?"}] },
-        { en:"appeler — il", fr:"appelle", hint:"llamar — doble l", examples:[{fr:"Il appelle un taxi.",en:"Llama un taxi."}] },
-        { en:"appeler — nous", fr:"appelons", hint:"llamar — una sola l", examples:[{fr:"Nous appelons nos amis.",en:"Llamamos a nuestros amigos."}] },
-        { en:"appeler — vous", fr:"appelez", hint:"llamar — una sola l", examples:[{fr:"Vous appelez la police ?",en:"¿Llama usted a la policía?"}] },
-        { en:"appeler — ils", fr:"appellent", hint:"llamar — doble l", examples:[{fr:"Ils appellent leurs parents chaque semaine.",en:"Llaman a sus padres cada semana."}] },
+        { en:"appeler — j'", fr:"appelle", hint:"llamar — cambio de raíz", examples:[{fr:"J'appelle ma mère ce soir.",en:"Llamo a mi madre esta noche."}] },
+        { en:"appeler — tu", fr:"appelles", hint:"llamar — cambio de raíz", examples:[{fr:"Tu appelles le médecin ?",en:"¿Llamas al médico?"}] },
+        { en:"appeler — il", fr:"appelle", hint:"llamar — cambio de raíz", examples:[{fr:"Il appelle un taxi.",en:"Llama un taxi."}] },
+        { en:"appeler — nous", fr:"appelons", hint:"llamar", examples:[{fr:"Nous appelons nos amis.",en:"Llamamos a nuestros amigos."}] },
+        { en:"appeler — vous", fr:"appelez", hint:"llamar", examples:[{fr:"Vous appelez la police ?",en:"¿Llama usted a la policía?"}] },
+        { en:"appeler — ils", fr:"appellent", hint:"llamar — cambio de raíz", examples:[{fr:"Ils appellent leurs parents chaque semaine.",en:"Llaman a sus padres cada semana."}] },
 
         // PAYER
-        { en:"payer — je", fr:"paie", hint:"pagar — y se vuelve i", examples:[{fr:"Je paie par carte.",en:"Pago con tarjeta."}] },
-        { en:"payer — tu", fr:"paies", hint:"pagar — y se vuelve i", examples:[{fr:"Tu paies en espèces ?",en:"¿Pagas en efectivo?"}] },
-        { en:"payer — il", fr:"paie", hint:"pagar — y se vuelve i", examples:[{fr:"Il paie l'addition.",en:"Paga la cuenta."}] },
-        { en:"payer — nous", fr:"payons", hint:"pagar — con y", examples:[{fr:"Nous payons le loyer le premier du mois.",en:"Pagamos el alquiler el primero del mes."}] },
-        { en:"payer — vous", fr:"payez", hint:"pagar — con y", examples:[{fr:"Vous payez comment ?",en:"¿Cómo paga usted?"}] },
-        { en:"payer — ils", fr:"paient", hint:"pagar — y se vuelve i", examples:[{fr:"Ils paient à la caisse.",en:"Pagan en la caja."}] },
+        { en:"payer — je", fr:"paie", hint:"pagar — cambio de raíz", examples:[{fr:"Je paie par carte.",en:"Pago con tarjeta."}] },
+        { en:"payer — tu", fr:"paies", hint:"pagar — cambio de raíz", examples:[{fr:"Tu paies en espèces ?",en:"¿Pagas en efectivo?"}] },
+        { en:"payer — il", fr:"paie", hint:"pagar — cambio de raíz", examples:[{fr:"Il paie l'addition.",en:"Paga la cuenta."}] },
+        { en:"payer — nous", fr:"payons", hint:"pagar", examples:[{fr:"Nous payons le loyer le premier du mois.",en:"Pagamos el alquiler el primero del mes."}] },
+        { en:"payer — vous", fr:"payez", hint:"pagar", examples:[{fr:"Vous payez comment ?",en:"¿Cómo paga usted?"}] },
+        { en:"payer — ils", fr:"paient", hint:"pagar — cambio de raíz", examples:[{fr:"Ils paient à la caisse.",en:"Pagan en la caja."}] },
       ]
     },
 
@@ -986,8 +986,8 @@ const DECKS_A2 = {
         { en:"savoir (imparfait) — ils", fr:"savaient", hint:"sabían", examples:[{fr:"Ils savaient tout.",en:"Lo sabían todo."}] },
 
         // EXPRESIONES CLAVE EN IMPARFAIT
-        { en:"había (imparfait)", fr:"il y avait", hint:"forma pasada de il y a", examples:[{fr:"Il y avait beaucoup de gens à la fête.",en:"Había mucha gente en la fiesta."}] },
-        { en:"era / estaba (impersonal)", fr:"c'était", hint:"forma pasada de c'est", examples:[{fr:"C'était une très belle journée.",en:"Era un día muy bonito."}] },
+        { en:"había (imparfait)", fr:"il y avait", hint:"forma impersonal en pasado", examples:[{fr:"Il y avait beaucoup de gens à la fête.",en:"Había mucha gente en la fiesta."}] },
+        { en:"era / estaba (impersonal)", fr:"c'était", hint:"forma impersonal en pasado", examples:[{fr:"C'était une très belle journée.",en:"Era un día muy bonito."}] },
       ]
     },
 
