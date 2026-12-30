@@ -1188,6 +1188,23 @@ function questNudges() {
   return out;
 }
 
+// ── QUICK IS QUICK ────────────────────────────
+// The day's text to write comes last (30 Dec 2026, my wish: a quick one to
+// begin the day, without knowing the text is in it). A Quick session leaves
+// it out while the day has more left than this session holds; once the rest
+// of the day and the text fit in it together (13 words and the text), it
+// brings both. Regular and Long bring it as always, and the day still asks it.
+// → is the text kept out of this length?
+function pathTextWaits(lenKey, force = false) { return lenKey === "quick" && pathOwedQ(force) > PATH.SESSION_LENGTHS.quick; }
+// What today still owes (pathOwed), in questions: a new word asks 3, a verb
+// sheet and a course part as many as they hold.
+function pathOwedQ(force = false) {
+  const o = pathOwed(force);
+  const sheets = o.sheets ? vxSheetsToday().reduce((n, id) => n + pathSheetQ(id), 0) : 0;
+  const course = o.cx ? cxTodayParts().reduce((n, p) => n + cxPartSize(p), 0) : 0;
+  return o.words + o.fresh * 3 + o.vxDue + o.vxNew + o.cells + sheets + course;
+}
+function pathSheetQ(id) { return typeof gqSheetSize === "function" && typeof vxSheet === "function" && vxSheet(id) ? gqSheetSize(vxSheet(id)) : 4; }
 // ── THE GRAMMAR IN A SESSION ──────────────────
 // What of the day's grammar fits a session's room (its length less its
 // new words): the course's cards (cxTodayParts) and the verb track's
@@ -1200,15 +1217,15 @@ function questNudges() {
 // 14-question drill, in a Quick session of 15) could wait for ever: its parts
 // come in order, as many as fit — the sheet now, its drill next session — and
 // a single part bigger than the length has a session to itself.
+// noText: the writing prompt stays out (a Quick session: pathTextWaits).
 // → { cards, sheets: [verb sheet ids], q,
 //   wait: a part of such a lesson still waits }
-function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long) {
+function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long, noText = false) {
   const cards = [], sheets = [];
   let q = 0, wait = false;
   const course = typeof cxOn === "function" && cxOn();
   const cxp = course ? cxTodayParts(scan).map(p => ({ t: "cx", ...p, qn: cxPartSize(p) })).filter(c => c.qn > 0) : [];
   const vxs = typeof vxOn === "function" && vxOn() ? vxSheetsToday() : [];
-  const sheetQ = id => (typeof gqSheetSize === "function" && typeof vxSheet === "function" && vxSheet(id) ? gqSheetSize(vxSheet(id)) : 4);
   const fits = n => q + n <= room;
   // A list of rules (warm-up, reviews): as many as fit, at least one card's worth.
   const slice = c => {
@@ -1234,8 +1251,8 @@ function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long) {
   // (without the course the verb sheets keep coming on
   // top of the length, as they always have)
   if (!course) sheets.push(...vxs);
-  else for (const id of vxs) { const n = sheetQ(id); if (fits(n)) { sheets.push(id); q += n; } else break; }
-  late.forEach(c => { if (c.part === "write") { if (fits(1)) { cards.push(c); q += 1; } } else slice(c); });
+  else for (const id of vxs) { const n = pathSheetQ(id); if (fits(n)) { sheets.push(id); q += n; } else break; }
+  late.forEach(c => { if (c.part === "write") { if (!noText && fits(1)) { cards.push(c); q += 1; } } else slice(c); });
   return { cards, sheets, q, wait };
 }
 
@@ -1350,11 +1367,12 @@ function buildPathQueue(lenKey, opts = {}) {
     // verb track's sheets — counts inside the length you picked: its
     // questions take room from word reviews, never from new words. What
     // doesn't fit waits for the next session (pathGrammarFit).
-    let gfit = pathGrammarFit(Math.max(0, budget - nNew0 * 3), scan, budget);
+    const noText = pathTextWaits(lenKey, true);
+    let gfit = pathGrammarFit(Math.max(0, budget - nNew0 * 3), scan, budget, noText);
     // (a drill that fills a Quick session by itself never fits beside new
     // words: it comes first, they come in the next one)
     if (gfit.wait && nNew0 && !opts.extra) {
-      const alone = pathGrammarFit(budget, scan, budget), lesson = g => g.cards.filter(c => c.sec).length;
+      const alone = pathGrammarFit(budget, scan, budget, noText), lesson = g => g.cards.filter(c => c.sec).length;
       if (lesson(alone) > lesson(gfit)) { gfit = alone; clusters = []; nNew0 = 0; }
     }
     // Spot check (at most PATH.SPOT_PER_DAY a day, one a session): one question inside the length you

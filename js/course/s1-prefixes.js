@@ -68,7 +68,7 @@ cxPack({
           { w: ["die Schüler", "zuhören", "gut"], a: ["Die Schüler hören gut zu."], r: ["gs:pr6.r1"], vf: [["zuhören", "pr", "sie"]] },
           { w: ["mein Sohn", "aufwachen", "jeden Morgen", "um sechs"], a: ["Mein Sohn wacht jeden Morgen um sechs auf.", "Jeden Morgen wacht mein Sohn um sechs auf."], r: ["gs:pr6.r1"], vf: [["aufwachen", "pr", "er"]] },
           { w: ["die Touristen", "aussteigen", "am Bahnhof"], a: ["Die Touristen steigen am Bahnhof aus."], r: ["gs:pr6.r1"], vf: [["aussteigen", "pr", "sie"]] },
-          { w: ["niemand", "zumachen", "die Tür"], a: ["Niemand macht die Tür zu."], r: ["gs:pr6.r1"], vf: [["zumachen", "pr", "er"]] },
+          { w: ["niemand", "zumachen", "die Tür"], a: ["Niemand macht die Tür zu."], d: ["an", "um"], r: ["gs:pr6.r1"], vf: [["zumachen", "pr", "er"]] },
           { w: ["er", "anrufen", "seine Freundin", "jeden Tag"], a: ["Er ruft seine Freundin jeden Tag an.", "Er ruft jeden Tag seine Freundin an.", "Jeden Tag ruft er seine Freundin an."], r: ["gs:pr6.r1"], vf: [["anrufen", "pr", "er"]] },
           { w: ["der Bus", "abfahren", "pünktlich"], a: ["Der Bus fährt pünktlich ab."], r: ["gs:pr6.r1"], vf: [["abfahren", "pr", "er"]] },
           { w: ["viele Leute", "umsteigen", "in Olten"], a: ["Viele Leute steigen in Olten um.", "In Olten steigen viele Leute um."], r: ["gs:pr6.r1"], vf: [["umsteigen", "pr", "sie"]] },

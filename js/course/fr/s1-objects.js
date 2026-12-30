@@ -444,7 +444,7 @@ cxPack({
           { q: "Elle téléphone à ses parents ? (oui)", a: ["Oui, elle leur téléphone."], r: ["coi.before", "coi.leur"] },
         ] },
         // ── 8.12: production — build ──
-        { id: "f8.12", ex: "8.12", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga y cambia **à** + persona por su pronombre. Lo que está entre paréntesis dice el tiempo.", items: [
+        { id: "f8.12", ex: "8.12", t: "compose", end: true, keep: /^à /, title: "Constrúyela tú", how: "Conjuga y cambia **à** + persona por su pronombre. Lo que está entre paréntesis dice el tiempo.", items: [
           { w: ["je", "parler", "à Paul"], a: ["Je lui parle."], r: ["coi.before", "coi.lui"], d: ["le", "la"] },
           { w: ["nous", "écrire", "à nos parents"], a: ["Nous leur écrivons."], r: ["coi.before", "coi.lui", "coi.leur"], d: ["les", "leurs"] },
           { w: ["il", "donner", "un livre", "à sa fille"], a: ["Il lui donne un livre."], r: ["coi.before", "coi.dbl"], d: ["la"] },

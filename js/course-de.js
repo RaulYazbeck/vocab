@@ -1365,6 +1365,22 @@ function cxDecoys(set, item, have) {
   const h = [...String(item.q || item.w.join(" "))].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   return out.map((w, i) => ({ w, k: (h + i * 2654435761) >>> 0 })).sort((a, b) => a.k - b.k).slice(0, 2).map(x => x.w);
 }
+// A compose item built from tiles shows no cue: its words are the tiles. What
+// of the cue no tile says stays, as one quiet line (30 Dec 2026):
+//   • its brackets — the tense, who «sie» is, an order: "(Perfekt)", "sie (she)";
+//   • a figure the tiles spell out: "Fr. 4.20" → vier Franken zwanzig;
+//   • what the answer replaces, where the set says so (keep: a pattern):
+//     "à Paul" → lui.
+// → the pieces, as the cue writes them.
+function cxCueKeep(item, set) {
+  const w = (item.w || []).map(String), have = new Set(cxTiles(set, item).tiles.map(String));
+  return w.map((c, i) => {
+    if (/^\(.*\)$/.test(c)) return i && /^(sie|vous|celui)$/i.test(w[i - 1]) ? `${w[i - 1]} ${c}` : c;
+    if (/\(.*\)/.test(c)) return c;
+    if (/\d/.test(c) && !c.split(/\s+/).filter(x => /\d/.test(x)).every(x => have.has(x))) return c;
+    return set.keep && set.keep.test(c) ? c : "";
+  }).filter(Boolean);
+}
 // The start every answer shares, when the task gives it word for word (the
 // prompt or the instruction: "Start with Ich weiß nicht, …", "(Weißt du, …)",
 // a main clause to copy): written in for you — up to its last comma.

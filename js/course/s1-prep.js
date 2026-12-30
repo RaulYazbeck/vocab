@@ -840,8 +840,8 @@ cxPack({
         // ── Production: build it, say it ──
         { id: "dp.ww", t: "compose", end: true, title: "Build it yourself", how: "Make a sentence: is someone putting it there (accusative), or is it there (dative)?", d: ["dem", "den", "steht", "liegt"], items: [
           { w: ["ich", "stellen", "die Milch", "in", "der", "Kühlschrank"], a: ["Ich stelle die Milch in den Kühlschrank."], r: ["ww.pairs"] },
-          { w: ["die Milch", "stehen", "in", "der", "Kühlschrank"], a: ["Die Milch steht im Kühlschrank."], r: ["ww.pairs"] },
-          { w: ["wo", "liegen", "mein", "Schlüssel", "?"], a: ["Wo liegt mein Schlüssel?"], r: ["ww.ask"] },
+          { w: ["die Milch", "stehen", "in", "der", "Kühlschrank"], a: ["Die Milch steht im Kühlschrank."], d: ["dem", "den", "stellt"], r: ["ww.pairs"] },
+          { w: ["wo", "liegen", "mein", "Schlüssel", "?"], a: ["Wo liegt mein Schlüssel?"], d: ["dem", "den", "legt"], r: ["ww.ask"] },
           { w: ["wir", "joggen", "jeden Morgen", "in", "der", "Park"], a: ["Wir joggen jeden Morgen im Park."], r: ["ww.stay"] },
           { w: ["ich", "hängen", "die Jacke", "an", "die", "Garderobe"], a: ["Ich hänge die Jacke an die Garderobe."], r: ["ww.pairs"] },
           { k: "translate", q: "Where are you going? — Into town.", a: ["Wohin gehst du? — In die Stadt.", "Wo gehst du hin? — In die Stadt."], also: ["Wohin gehen Sie? — In die Stadt.", "Wohin fährst du? — In die Stadt."], r: ["ww.ask"] },

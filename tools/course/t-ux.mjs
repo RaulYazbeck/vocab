@@ -106,7 +106,7 @@ ok(nx.length >= 4 && nx.every(x => x.nb <= x.H && x.ft >= 0), "after a miss Next
 await ev(() => renderCourseDrill("s1.verbprep", "dvp.build")); await page.waitForTimeout(150);
 const bt = await ev(() => { const cur = _cx.list[_cx.i]; if (cur.mode !== "tiles") return null; const chips = [...document.querySelectorAll(".cx-cue .gs-chip")].map(c => c.textContent), toks = cur.bank.map(b => b.w);
   return { chips, w: cur.item.w, toks, ans: cur.item.a[0] }; });
-ok(bt && bt.chips.length === bt.w.length && bt.chips.join("|") !== bt.w.join("|") && bt.chips[0] !== bt.w[0], "with tiles the cue comes in another order (in sentence order it was the answer)", bt);
+ok(bt && !bt.chips.length, "with tiles no cue above them: the words are the tiles", bt);
 ok(bt && bt.toks.some(t => /^der$/i.test(t)) && bt.toks.some(t => /^den$/i.test(t)), "…and «der» lies beside «den»: the form is yours to choose", bt && bt.toks);
 await ev(() => { cxTypeInstead(); }); await page.waitForTimeout(100);
 ok(await ev(() => [...document.querySelectorAll(".cx-cue .gs-chip")].map(c => c.textContent).join("|") === _cx.list[_cx.i].item.w.join("|")), "typed, the cue stays as written (the forms are the work there)");
