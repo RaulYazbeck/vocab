@@ -419,6 +419,10 @@
 .cx-src { color:var(--text-3); }
 .cx-cue { display:flex; flex-wrap:wrap; gap:7px; margin:4px 0 2px; }
 .cx-cue .gs-chip { cursor:default; font-weight:700; }
+/* built from tiles: what no tile says (the tense, a price…), and how the sentence ends */
+.cx-keep { text-align:center; font-size:15px; font-weight:600; color:var(--text-2); line-height:1.4; }
+.cx-bend { font-size:20px; font-weight:800; color:var(--text-2); }
+.gs-built-ph + .cx-bend { margin-left:auto; padding-right:4px; }
 .cx-starters .gs-chip { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .cx-starters .gs-chip:active { transform:scale(0.96); background:var(--teal-hi); color:var(--bg, #0b1220); }
 .cx-en { color:var(--text); }

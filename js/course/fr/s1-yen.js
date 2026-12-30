@@ -196,7 +196,7 @@ cxPack({
           { q: "Tu bois beaucoup de café ? (oui)", a: ["Oui, j'en bois beaucoup."], r: ["yen.num"] },
         ] },
         // ── 8.28: production — build ──
-        { id: "f8.28", ex: "8.28", t: "compose", end: true, title: "Constrúyela tú", how: "Conjuga y cambia el lugar por **y**, la cosa por **en**.", d: ["y", "en", "le"], items: [
+        { id: "f8.28", ex: "8.28", t: "compose", end: true, keep: /^(au|à|dans|du) |^d'|^(enfants|bonbons)$/, title: "Constrúyela tú", how: "Conjuga y cambia el lugar por **y**, la cosa por **en**.", d: ["y", "en", "le"], items: [
           { w: ["je", "aller", "au parc", "le dimanche"], a: ["J'y vais le dimanche."], r: ["yen.y", "yen.must"] },
           { w: ["elle", "travailler", "à Lyon"], a: ["Elle y travaille."], r: ["yen.y"] },
           { w: ["nous", "vouloir", "aller", "à la plage"], a: ["Nous voulons y aller."], r: ["yen.yplace"] },

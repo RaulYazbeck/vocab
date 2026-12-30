@@ -106,7 +106,7 @@ function cxRender() {
   } else if (k === "order") {
     // Lines of a conversation to put in order: tap them one by one.
     if (!cur.bank) { cur.bank = item.a.map((w, i) => ({ w, i })); for (let t = 0; t < 8; t++) { shuffle(cur.bank); if (cur.bank.some((b, i) => b.i !== i)) break; } }
-    body = `<div class="gs-qtext">${gsMd(item.q || cxT("Put the lines in order."))}</div><div class="gs-built cx-lines" id="cx-built" aria-label="${cxT("Your order")}">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${cxT("tap the lines in order")}</span>`}</div>
+    body = `<div class="gs-qtext">${gsMd(item.q || cxT("Put the lines in order."))}</div><div class="gs-built cx-lines" id="cx-built" aria-label="${cxT("Your order")}">${cxBuiltHtml(cur)}</div>
       <div class="gs-bank cx-lines" id="cx-bank">${cur.bank.map((t, bi) => `<button class="gs-tok" data-b="${bi}" ${cur.picked.includes(bi) ? "disabled" : ""}>${escapeHtml(t.w)}</button>`).join("")}</div>`;
   } else if (k === "transform" && cur.mode === "place") {
     body = `<div class="gs-qtext cx-place-q">${item.hl ? cxQHtml({ q: item.q.replace(/\([^)]*\)\s*$/, "").trim(), hl: item.hl }) : cxT("Where does it go?")}</div>${cxPlaceHtml(cur)}`;
@@ -117,12 +117,13 @@ function cxRender() {
       const n = cxLead(item, set) ? cxLead(item, set).split(/\s+/).filter(w => !/^[,;:]$/.test(w)).length : 0;
       if (n && !cur.picked.length) cur.picked = cur.bank.map((b, bi) => [b.i, bi]).filter(x => x[0] < n).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     }
-    // (with the tiles, the cue in another order: in sentence order it was the answer)
-    const cue = k === "compose" ? `<div class="cx-cue">${cxCueOrder(item, true).map(w => `<span class="gs-chip">${escapeHtml(w)}</span>`).join("")}</div>` : `<div class="gs-qtext">${cxQHtml(item)}</div>`;
-    body = `${cue}<div class="gs-built" id="cx-built" aria-label="${cxT("Your sentence")}">${cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${cxT("tap the words in order")}</span>`}</div>
+    // (the words are the tiles below: no cue above them — only what no tile says, cxCueKeep)
+    const keep = k === "compose" ? cxCueKeep(item, set) : [];
+    const cue = k !== "compose" ? `<div class="gs-qtext">${cxQHtml(item)}</div>` : keep.length ? `<div class="cx-keep">${keep.map(escapeHtml).join(" · ")}</div>` : "";
+    body = `${cue}<div class="gs-built" id="cx-built" aria-label="${cxT("Your sentence")}">${cxBuiltHtml(cur)}</div>
       <div class="gs-bank" id="cx-bank">${cur.bank.map((t, bi) => `<button class="gs-tok" data-b="${bi}" ${cur.picked.includes(bi) ? "disabled" : ""}>${escapeHtml(t.w)}</button>`).join("")}</div>`;
   } else if (k === "compose") {
-    body = `<div class="cx-cue">${cxCueOrder(item, false).map(w => `<span class="gs-chip">${escapeHtml(w)}</span>`).join("")}</div>${input("your sentence…")}`;
+    body = `<div class="cx-cue">${(item.w || []).map(w => `<span class="gs-chip">${escapeHtml(w)}</span>`).join("")}</div>${input("your sentence…")}`;
   } else if (k === "translate") {
     body = `<div class="gs-qtext cx-en">${CX_FR ? CXF.fromFlag : "🇬🇧"} ${gsMd(item.q)}</div>${input("in German…")}`;
   } else if (k === "answer") {
@@ -179,25 +180,13 @@ function cxTileShow(cur, bi, j) {
   // (only where the answer is a sentence — a phrase like «eine neue Sprache zu lernen» stays small)
   return j === 0 && CX_UP_START.test(String((cur.item.a || [])[0] || "")) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
 }
-// A compose cue's words. With tiles they come in another order (the same
-// each time for an item) — "?" and a cue in brackets stay last; typed, as written.
-function cxCueOrder(item, mixed) {
-  const w = (item.w || []).slice();
-  if (!mixed || w.length < 3) return w;
-  const tail = w.filter(x => /^[?!.]$|^\(.*\)$/.test(String(x).trim())), body = w.filter(x => !tail.includes(x));
-  let h = [...body.join("|")].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 11);
-  const rnd = () => { h = (h * 1103515245 + 12345) >>> 0; return h / 4294967296; };
-  // (mixed enough to say nothing: the first word not first, and at most one
-  // pair of neighbours still side by side as in the sentence)
-  const orig = body.slice(), pairs = b => b.slice(1).filter((x, i) => orig.indexOf(x) === orig.indexOf(b[i]) + 1).length;
-  let best = body.slice(), bestS = Infinity;
-  for (let t = 0; t < 40; t++) {
-    for (let i = body.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [body[i], body[j]] = [body[j], body[i]]; }
-    const sc = pairs(body) + (body[0] === orig[0] ? 2 : 0);
-    if (sc < bestS) { bestS = sc; best = body.slice(); }
-    if (sc <= (orig.length > 4 ? 1 : 0)) break;
-  }
-  return [...best, ...tail];
+// Your sentence so far: its tiles, then — for a sentence built from the bank
+// alone — how it ends ("?", "!", "."): no tile says whether a question is asked.
+function cxBuiltHtml(cur) {
+  const k = cxItemKind(cxSet(cur.set), cur.item);
+  const end = k === "compose" ? (/[.!?]+$/.exec(String((cur.item.a || [])[0] || "")) || [""])[0] : "";
+  return (cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("")
+    || `<span class="gs-built-ph">${cxT(k === "order" ? "tap the lines in order" : "tap the words in order")}</span>`) + (end ? `<span class="cx-bend">${end}</span>` : "");
 }
 // A sentence box: as tall as its text (a typed line break is no answer: it goes).
 function cxGrow(t) {
@@ -304,7 +293,7 @@ function cxDragBind() {
       if (ph) ph.remove();
       const caret = document.createElement("span");
       caret.className = "g-caret" + (L.classList.contains("cx-lines") ? " cx-caret-row" : "");
-      L.insertBefore(caret, t.kids[t.index] || null);
+      L.insertBefore(caret, t.kids[t.index] || L.querySelector(".cx-bend"));
     },
     drop: (el, t) => {
       clear();
@@ -324,7 +313,7 @@ function cxRefreshTiles() {
   const r = _cx, cur = r.list[r.i];
   const built = document.getElementById("cx-built"), bank = document.getElementById("cx-bank");
   if (!built || !bank) return;
-  built.innerHTML = cur.picked.map((bi, j) => `<button class="gs-tok on" data-j="${j}">${escapeHtml(cxTileShow(cur, bi, j))}</button>`).join("") || `<span class="gs-built-ph">${cxT("tap the words in order")}</span>`;
+  built.innerHTML = cxBuiltHtml(cur);
   bank.querySelectorAll(".gs-tok").forEach(b => { b.disabled = cur.picked.includes(+b.dataset.b); });
   cxBind();
 }
@@ -986,7 +975,9 @@ function cxTodayHtml() {
   const sec = c.lesson && cxSection(c.lesson.sec);
   // (its sheet passed — in Today or ☰ › Course — only the drill is left)
   const what = sec ? cxT("📖 Grammar: <b>{0}</b> — {1}in your session", escapeHtml(sec.title), c.lesson.part === "drill" ? cxT("its drill, ") : "")
-    : c.write ? cxT("✍️ Writing: <b>{0}</b> — text {1} of {2} this week", escapeHtml((cxJournalPick(0) || { de: cxT("a few lines") }).de), Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK) : "";
+    : c.write ? cxT("✍️ Writing: <b>{0}</b> — text {1} of {2} this week", escapeHtml((cxJournalPick(0) || { de: cxT("a few lines") }).de), Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK)
+      // (Quick picked: the text isn't in it while the day has more than a Quick one holds — path.js)
+      + (typeof pathTextWaits === "function" && pathTextWaits(S.path.sessionLen) ? cxT(" · not in a Quick session") : "") : "";
   if (!what) return "";
   return `<button class="tc-vx lesson cx-today" style="${sec ? cxSecStyle(sec.id) : cxStyle(0)}" onclick="showScreen('course')">${what}</button>`;
 }

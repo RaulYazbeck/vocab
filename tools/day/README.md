@@ -66,6 +66,8 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node t-freeze-fuzz.mjs            # 🧊 two devices at random (opens, study, offline days; EARN=1 chests too, LONG=1 ~5 months) vs one device that saw everything
     node run-suite.mjs t-leave.mjs    # leaving a Today session: asked, Keep going by default
     node run-suite.mjs t-unfinished.mjs  # a session left at any card: its new words still get both typed checks that day (--part quick | regular | long | mess | rest | dues | reload)
+    node run-suite.mjs t-quick.mjs    # a Quick session leaves the text to write out until the rest of the day fits beside it; build-it
+                                      # exercises show their words once, as tiles (every item); APP=fr for the French app
     node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
     node run-suite.mjs t-also.mjs     # a card's other right answers (`also`), and the learning log's counts

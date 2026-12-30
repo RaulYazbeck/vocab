@@ -876,6 +876,7 @@ const CXF_ES = {
   "📖 Grammar: <b>{0}</b> — {1}in your session": "📖 Gramática: <b>{0}</b> — {1}en tu sesión",
   "its drill, ": "su práctica, ",
   "✍️ Writing: <b>{0}</b> — text {1} of {2} this week": "✍️ Escritura: <b>{0}</b> — texto {1} de {2} esta semana",
+  " · not in a Quick session": " · no viene en una sesión Quick",
   "a few lines": "unas líneas",
   "Done · in your verb track": "Lista · en tu sistema de verbos",
   "In your verb track · {0}/{1} sheets": "En tu sistema de verbos · {0}/{1} fichas",

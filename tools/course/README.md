@@ -111,6 +111,12 @@ a later session that uploads its chapter.
      tap or drag — no rewriting. A form the learner must work out is never placed. `place: false`
      on a set or item opts out. Typed gap items accept the gap's words alone, with some of the
      sentence around them, or the whole sentence (`cxGapInner`) — no need to list those.
+   - A compose item built from tiles shows no cue: its words are the tiles (30 Dec 2026). Above them
+     stays only what no tile says (`cxCueKeep`): the cue's brackets (a tense, who *sie* is), a figure the
+     tiles spell out (*Fr. 4.20*), and, where the set gives a pattern `keep: /^à /`, what the answer
+     replaces (*à Paul* → lui); the sentence box ends with the sentence's own "?", "!" or ".". So a decoy
+     (`d`) must never make another right sentence: *Niemand macht die Tür zu* can't lie beside «auf».
+     Typed ("type it instead", later rounds), the cue is there as written.
    - `ne: true` on an item (French): the *ne* is what it asks, so *je sais pas* is a miss there; without
      the flag a dropped *ne* is right, with a note (`CXF.spokenNe`).
    - Verb forms: `vf: [[inf, tense, person]]` on an item makes the validator check that

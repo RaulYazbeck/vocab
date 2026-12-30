@@ -183,7 +183,7 @@ cxPack({
           { w: ["vous", "avoir", "ce", "chemise", "en", "bleu", "?"], a: ["Vous avez cette chemise en bleu ?"], r: ["shop.look", "shop.size"] },
           { w: ["je", "chercher", "un cadeau", "moins cher"], a: ["Je cherche un cadeau moins cher."], r: ["shop.look", "shop.price"] },
           { w: ["je", "pouvoir", "essayer", "les baskets blanches", "?"], a: ["Je peux essayer les baskets blanches ?"], r: ["shop.try"] },
-          { w: ["ce", "couleur", "vous", "aller", "très bien"], a: ["Cette couleur vous va très bien."], r: ["shop.try"] },
+          { w: ["ce", "couleur", "vous", "aller", "très bien"], a: ["Cette couleur vous va très bien."], d: ["des", "ses"], r: ["shop.try"] },
           { w: ["une livre", "de", "abricots", "et", "ce sera tout"], a: ["Une livre d'abricots et ce sera tout."], r: ["shop.qty", "shop.pay"] },
           { w: ["le", "melons", "coûter", "trois euros", "la pièce"], a: ["Les melons coûtent trois euros la pièce."], r: ["shop.price"] },
           { w: ["il", "falloir", "une taille", "au-dessus"], a: ["Il faut une taille au-dessus."], r: ["shop.size"] },

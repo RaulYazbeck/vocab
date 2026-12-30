@@ -91,6 +91,9 @@ const CHECKS = [
   C("day.t-trips", "de", "tools/day/t-trips.mjs", [], { slow: true }),
   C("day.t-freeze-sync", "de", "tools/day/t-freeze-sync.mjs", [], { browser: true }),
   C("day.t-dayend", "de", "tools/day/t-dayend.mjs", [], { browser: true }),
+  // a Quick session never brings the text while anything else is left; build-it shows its words once
+  C("day.t-quick", "de", "tools/day/t-quick.mjs", [], { browser: true }),
+  C("day.t-quick-fr", "fr", "tools/day/t-quick.mjs", [], { browser: true, env: { APP: "fr" } }),
   // the tabs, the phone's back, the resets' question (js/nav.js)
   C("day.t-nav", "de", "tools/day/t-nav.mjs", [], { browser: true }),
   C("day.t-nav-fr", "fr", "tools/day/t-nav.mjs", [], { browser: true, env: { APP: "fr" } }),

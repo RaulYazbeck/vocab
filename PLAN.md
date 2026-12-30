@@ -1486,6 +1486,13 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   back too, as the round's "Later" says. A session played to its end, the plan and the pace don't change. `t-unfinished.mjs`.
   ✅ Due today brings them too (`pathDues` words.half, words.n): its word count is Today's own, a word with both checks to come
   is listed "×2", and it closes only when they're done.
+- 30 Dec 2026 (both apps, my wish) — **A Quick session is quick: the text to write comes last.** It stays out of Quick while the
+  day has more left than one Quick session holds; once the rest and the text fit in 15 questions together (13 words and the
+  text), Quick brings both (`pathTextWaits`, path.js). Regular and Long bring it as before, and the day still needs it to
+  close. The Today card says when it isn't in a Quick one. `tools/day/t-quick.mjs`.
+- 30 Dec 2026 (both apps, my wish) — **Building with the words below, no bubbles above.** They said the same words twice. Typing the
+  sentence keeps them. What no tile says stays in one quiet line (a tense, a price in figures, what a pronoun replaces:
+  `cxCueKeep`), and the sentence box shows how it ends ("?", "!", "."). Four decoys that made another right sentence are gone.
 
 ## 15. Parked — for later
 
