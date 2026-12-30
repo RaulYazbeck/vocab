@@ -345,7 +345,7 @@ cxTexts([
       { q: "Où est-ce que l'eau est très froide ?", o: ["dans la salle de bains", "dans la cuisine", "dans tout l'immeuble"], why: "«… mais **dans la salle de bains, elle est glacée**.»" },
       { q: "Pourquoi est-ce que c'est urgent pour elle ?", o: ["Elle a un bébé.", "Elle part jeudi.", "Elle est malade."], why: "«**Mon fils a quatre mois.**»" },
       { q: "Mme Mansour a parlé avec M. Bertin au téléphone.", o: ["Faux", "Vrai"], why: "«… mais **je suis tombée sur votre répondeur**.»" },
-      { q: "Qu'est-ce que la gardienne conseille ?", o: ["acheter un nouvel appareil", "réparer l'ancien appareil", "attendre dimanche"], why: "«… il faudrait **le changer au lieu de le réparer**.»" },
+      { q: "Qu'est-ce que la gardienne conseille ?", o: ["d'acheter un nouvel appareil", "de réparer l'ancien appareil", "d'attendre dimanche"], why: "«… il faudrait **le changer au lieu de le réparer**.»" },
       { q: "Qu'est-ce qu'elle propose ?", o: ["de trouver un plombier", "de payer la réparation", "de changer d'appartement"], why: "«Je peux **appeler moi-même un plombier** et vous envoyer la facture.»" },
     ],
     gloss: [["le chauffe-eau", "el calentador de agua"], ["tiède", "tibio"], ["la casserole", "la olla"], ["le répondeur", "la contestadora"], ["la facture", "la factura"]] },
@@ -386,7 +386,7 @@ cxTexts([
   { id: "rd.m.health", k: "read", lv: "A2", mock: true, sec: "s3.health", kind: "Folleto en la sala de espera", title: "Mieux dormir : cinq conseils simples",
     lines: ["Un adulte a besoin de sept à neuf heures de sommeil. Vous dormez mal ? Avant de prendre un médicament, essayez ceci.", "1. Couchez-vous et levez-vous à la même heure, même le dimanche.", "2. Ne buvez plus de café après 14 heures. Attention, certains sodas ont le même effet.", "3. Laissez votre téléphone dans une autre pièce. Pour vous réveiller, un vieux réveil suffit.", "4. La chambre doit être fraîche : 18 degrés, c'est l'idéal. Ouvrez la fenêtre dix minutes avant de vous coucher.", "5. Vous ne dormez toujours pas après vingt minutes ? Levez-vous, lisez quelques pages dans le salon et recouchez-vous quand vous avez sommeil.", "Si le problème dure plus d'un mois, parlez-en à votre médecin. Avant le rendez-vous, notez pendant une semaine à quelles heures vous dormez : cela l'aidera beaucoup."],
     q: [
-      { q: "Que conseille le texte pour le dimanche ?", o: ["se lever comme les autres jours", "dormir plus longtemps", "se coucher plus tôt"], why: "«Couchez-vous et levez-vous **à la même heure, même le dimanche**.»" },
+      { q: "Que conseille le texte pour le dimanche ?", o: ["de se lever comme les autres jours", "de dormir plus longtemps", "de se coucher plus tôt"], why: "«Couchez-vous et levez-vous **à la même heure, même le dimanche**.»" },
       { q: "Pourquoi est-ce qu'on parle des sodas ?", o: ["Ils empêchent aussi de dormir.", "Ils ont trop de sucre.", "Ils sont trop froids."], why: "«Attention, certains sodas **ont le même effet**.»" },
       { q: "Où est-ce qu'il faut mettre le téléphone ?", o: ["hors de la chambre", "à côté du lit", "sous l'oreiller"], why: "«Laissez votre téléphone **dans une autre pièce**.»" },
       { q: "Si on ne dort pas, il faut rester au lit.", o: ["Faux", "Vrai"], why: "«… après vingt minutes ? **Levez-vous**, lisez quelques pages.»" },
@@ -446,7 +446,7 @@ cxTexts([
       { q: "À qui est-ce qu'Inès doit rendre les clés ?", o: ["à Coralie", "à Malik", "à la directrice"], why: "«**Rends-les-moi** à mon retour, pas à lui.»" },
       { q: "Que manque-t-il au contrat de M. Sauvage ?", o: ["une signature", "des photos", "un prix"], why: "«La directrice **doit d'abord le signer**.»" },
       { q: "L'imprimeur a déjà reçu les textes.", o: ["Vrai", "Faux"], why: "«Dis-lui que **je les lui ai déjà donnés**.»" },
-      { q: "Qu'est-ce que Coralie demande aussi, avec humour ?", o: ["arroser les plantes", "répondre à ses mails", "acheter des chocolats"], why: "«**Une plante qui a soif, c'est une urgence !**» Es su manera de pedir, en broma, que le riegue las plantas." },
+      { q: "Qu'est-ce que Coralie demande aussi, avec humour ?", o: ["d'arroser les plantes", "de répondre à ses mails", "d'acheter des chocolats"], why: "«**Une plante qui a soif, c'est une urgence !**» Es su manera de pedir, en broma, que le riegue las plantas." },
     ],
     gloss: [["la formation", "el curso de capacitación"], ["l'imprimeur", "el impresor"], ["le tiroir", "el cajón"], ["le stagiaire", "el practicante"], ["arroser", "regar"]] },
 

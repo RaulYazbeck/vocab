@@ -1567,14 +1567,15 @@ What's left of it:
 
 ## Voice: what's left
 
-**1 January 2027 — everything waiting is ready to record: 200,769 characters** (German 82,349, French 118,420), of the 900,000 the scripts allow in a
+**1 January 2027 — everything waiting is ready to record: 200,806 characters** (German 82,349, French 118,457), of the 900,000 the scripts allow in a
 month. Nothing was sent since December closed at 983,198. In them: every new text, the men's lines of the dialogues in a second voice, and the lessons
-that waited (German `s2.conj4`, `s3.opinion`; French, the paragraph below).
+that waited (German `s2.conj4`, `s3.opinion`; French, the paragraph below). One French clip is made again: « Je mange. / Je suis en train de manger. »
+had a stray half second where the slash is; `overrides/fr.json` now sends it without.
 
 1. **Not before 10:00 in Beirut on 1 January** (Google's month turns at midnight in California), and only once the learner says go.
 2. `python3 tools/audio/voices.py --go`: one dialogue, both languages, three men's voices (2,257 characters). The learner listens to
    `tools/audio/work/voices.html` and picks one: it becomes the default of `--man` in `tools/audio/synth.py`.
-3. `python3 tools/audio/run_all.py full` (2,782 clips, German 946 and French 1,836: about 20 minutes; stopped, run it again, it goes on where it was), then the learner listens to `work/samples.html`.
+3. `python3 tools/audio/run_all.py full` (2,783 clips, German 946 and French 1,837: about 20 minutes; stopped, run it again, it goes on where it was), then the learner listens to `work/samples.html`.
 4. `status.mjs --lang de --strict`, `--lang fr --strict`; empty `tools/audio/state/waiting.json`; `node tools/audio/tests/run.mjs`; commit `audio/`
    and `tools/audio/state` together.
 
