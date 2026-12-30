@@ -159,7 +159,7 @@ function clozeKind(x) {
   if (p === "verb" || p === "participle") return "verb";
   if (p === "adj" || p === "adv") return "mod";
   // (revoir, refaire, relire: their hint tells the prefix, not «verbo»)
-  if (IS_FRENCH_APP && p === "other" && /re- [+=]/.test(x.hint || "") && /(er|ir|re)$/.test(x[WORD_KEY] || "")) return "verb";
+  if (IS_FRENCH_APP && p === "other" && /re- [+=]|prefijo de repetición/.test(x.hint || "") && /(er|ir|re)$/.test(x[WORD_KEY] || "")) return "verb";
   if (p === "other") return /conj|praet|präter|perfekt|imparfait|futur|pass/i.test(x.deckId || "") ? "verb" : "func";
   return p;
 }

@@ -196,17 +196,31 @@ function askHintText(w) {
     if (enToks.has(n) || /ing$/.test(n) || (i > 0 && /^to$/i.test(parts[i - 1].t))) return;
     if (ans.some(a => stemOf(n, normalize(a)))) hide.add(p);
   });
-  // 2. Principal parts: "<Präteritum> · hat|ist [sich] <Partizip II>" and "(hing · gehangen)".
+  // 2. Principal parts: "<Präteritum> · hat|ist [sich] <Partizip II>" (also
+  // "hat/ist", "(auch sandte)"), a Partizip II alone ("ist gegangen" under
+  // the Präteritum card), "<Präteritum> · Partizip II identical …",
+  // "Präteritum zog · takes hat" under the Partizip II card, "(hing ·
+  // gehangen)" and "irregular (nimmt teil)".
   const inRange = (s, e) => parts.filter(p => p.s >= s && p.e <= e && !ASK_HINT_KEEP.test(p.t)).forEach(p => hide.add(p));
-  const pp = /(?:^|·|—|\()\s*([^·—()]*?)\s*·\s*(?:hat|ist)\s+(?:sich\s+)?([^·—()]+?)\s*(?=$|·|\)|,)/gu;
-  while ((m = pp.exec(hint))) {
-    const at = m.index + m[0].indexOf(m[1]);
-    if (m[1] && !/\b(verb|regular|irregular|separable|phrase|idiom|noun|präteritum|partizip)\b/i.test(m[1])) inRange(at, at + m[1].length);
-    const at2 = m.index + m[0].lastIndexOf(m[2]);
-    inRange(at2, at2 + m[2].length);
-  }
-  const pair = /\(\s*(\p{L}+)\s*·\s*(\p{L}+)\s*\)/gu;
-  while ((m = pair.exec(hint))) inRange(m.index, m.index + m[0].length);
+  // (words about the verb — "weak in this sense", "the ab- goes to the end" — are no forms)
+  const about = /\b(verb|regular|irregular|separable|phrase|idiom|noun|präteritum|partizip|the|this|no)\b/i;
+  const each = (rx, f) => { let k; while ((k = rx.exec(hint))) f(k); };
+  const span = (k, g) => { const at = k.index + k[0].lastIndexOf(k[g]); inRange(at, at + k[g].length); };
+  each(/(?:^|·|—|\()\s*([^·—()]+?)\s*(?:\(auch\s+([^()]+)\)\s*)?(?=·\s*(?:(?:hat|ist)\b|Partizip II identical|the Perfekt keeps))/gu, k => {
+    if (about.test(k[1])) return;
+    const at = k.index + k[0].indexOf(k[1]);
+    inRange(at, at + k[1].length);
+    if (k[2]) span(k, 2);
+  });
+  each(/(?:^|·|—|\()\s*(?:hat|ist)(?:\s*\/\s*(?:hat|ist))?\s+(?:sich\s+)?([^·—(),]+?)\s*(?:\(auch\s+([^()]+)\))?\s*(?=$|[·—(),])/gu, k => {
+    if (/^(for|when)\b/.test(k[1])) return; // "ist for movement, hat when …"
+    const at = k.index + k[0].indexOf(k[1]);
+    inRange(at, at + k[1].length);
+    if (k[2]) span(k, 2);
+  });
+  each(/^Präteritum\s+(\p{Ll}[^·—()]*?)\s*(?=·)/gu, k => { if (!/^(of|form|stem)\b/.test(k[1])) span(k, 1); });
+  each(/\(\s*(\p{L}+)\s*·\s*(\p{L}+)\s*\)/gu, k => inRange(k.index, k.index + k[0].length));
+  each(/\birregular\s*\(([^()]*)\)/gu, k => { if (!/auxiliary/.test(k[1])) span(k, 1); });
   // 3. A noun is asked with its article, so the hint must not tell the
   // gender: "masculine noun — no plural" → "noun — no plural", and the
   // answer's own article elsewhere in it ("short for der …") is hidden.
@@ -214,6 +228,15 @@ function askHintText(w) {
   if (art && /n-declension/i.test(hint)) hide.add({ s: -1, e: -1, t: "" }); // the rebuild drops it below
   if (art) parts.forEach(p => {
     if (/^(masculine|feminine|neuter|masc|fem|neut)$/i.test(p.t) || p.t.toLowerCase() === art.toLowerCase()) hide.add(p);
+  });
+  // … nor in front of its gap: "'eine ___ treffen'", "'ein gutes ___ zu
+  // jemandem'", "'im ___ zu'" → "'… ___ treffen'".
+  if (art) parts.forEach((p, i) => {
+    if (!/^\s+___/.test(hint.slice(p.e))) return;
+    const det = /^(der|die|das|den|dem|des|[kmds]?ein(e|en|em|er|es)?|im|am|zum|zur|beim|vom)$/i;
+    if (det.test(p.t) || /^\p{L}{2,}(e|er|es|en|em)$/u.test(p.t)) hide.add(p);
+    const q = parts[i - 1];
+    if (hide.has(p) && q && det.test(q.t) && /^\s+$/.test(hint.slice(q.e, p.s))) hide.add(q);
   });
   if (!hide.size) return hint;
   // Rebuild, one "…" for a run of hidden words ("lebte getrennt" → "…").
@@ -247,8 +270,25 @@ const ASK_HINT_FR_ART = /^(le|la|les|l|un|une|des|du|de|d|se|s|à|au|aux|en|y|qu
 // Spanish "a", "se", "te", "es" alone never count — «se pronuncia», «a una persona»)
 const ASK_HINT_FR_SUBJ = /^(je|j|tu|il|elle|on|nous|vous|ils|elles|ai|avons|avez|ont|suis|sommes|êtes|sont|est)$/i;
 const ASK_HINT_FR_AFTER_SUBJ = /^(a|as|es|me|m|te|t|se|s|l|le|la|les|lui|leur|y|en|ne|n)$/i;
+// The parts of a French hint that are only for after the answer: how it is
+// spelt or said («la t no se pronuncia», «h aspirada», «se lee 'smik'»), how
+// it is built («nouveau → nouvelle», «parler de → en») and the words behind
+// an abbreviation («taxe sur la valeur ajoutée», «la BD»). They are dropped
+// while the card is asked, unless nothing else would be left.
+function frHintAsked(hint, form) {
+  const word = form.replace(/^(le|la|les|l['’])\s*/i, "");
+  const initials = s => (s.match(/\p{L}+/gu) || []).map(x => normalize(x)[0]);
+  const inOrder = (a, b) => { let k = 0; for (const c of b) if (c === a[k]) k++; return k === a.length; };
+  const late = x => /\bse (pronuncian?|lee)\b|\bh aspirada\b/i.test(x) || (/→/.test(x) && !/___/.test(x))
+    || (/^\p{Lu}{2,}$/u.test(word) && inOrder([...word.toLowerCase()], initials(x)))
+    || (/^(la|le|l['’])\s*\p{Lu}{2,}$/u.test(x.trim()) && inOrder([...normalize(x.trim().replace(/^(la|le|l['’])\s*/, ""))], initials(word)));
+  const out = hint.replace(/\s*\(([^()]*)\)/g, (all, x) => late(x) ? "" : all)
+    .split(/\s+—\s+/).map(part => part.split(/;\s*/).filter(x => !late(x)).join("; ")).filter(Boolean).join(" — ");
+  return out || hint;
+}
 function askHintTextFr(w, hint) {
   const form = typeof gameForm === "function" ? gameForm(w) : String(w[WORD_KEY] || "");
+  hint = frHintAsked(hint, form);
   const ans = hintAnswerTokens(form).filter(t => t.length >= 3 && !ASK_HINT_FR_ART.test(t));
   const hide = new Set();
   const parts = [];
@@ -276,11 +316,34 @@ function askHintTextFr(w, hint) {
     const subjAt = k => k >= 0 && (ASK_HINT_FR_SUBJ.test(parts[k].t) || (ASK_HINT_FR_AFTER_SUBJ.test(parts[k].t) && k > 0 && joined(parts[k - 1], parts[k]) && subjAt(k - 1)));
     if (verbCard && i > 0 && !ASK_HINT_FR_AFTER_SUBJ.test(p.t) && !ASK_HINT_FR_SUBJ.test(p.t) && joined(parts[i - 1], p) && subjAt(i - 1)) hide.add(p);
   });
+  // (2b) the words the note itself names as a form of the answer: "femenino:
+  // la veuve", "plural: les baux", "participio de recevoir", "participio
+  // élu", "familiar: la clim", "livrer = entregar" (la livraison), "como
+  // suivre" (poursuivre) and "je suis" (suivre). The class labels «(como
+  // finir)», «(como vendre)» stay, and so does a part with a gap.
+  const last = normalize(form.split(/[\s'’]+/).pop() || "");
+  const endLen = (a, b) => { let k = 0; while (k < a.length && k < b.length && a[a.length - 1 - k] === b[b.length - 1 - k]) k++; return k; };
+  const starts = (n, k) => ans.some(a => commonPrefixLen(n, a) >= k);
+  const hideAfter = (rx, test) => {
+    for (const x of hint.matchAll(rx)) {
+      const from = x.index + x[0].length, stop = hint.slice(from).search(/[;,()·—]|$/) + from;
+      parts.forEach(p => { if (p.s >= from && p.e <= stop && !cue(p) && !ASK_HINT_FR_ART.test(p.t.toLowerCase()) && test(normalize(p.t), p)) hide.add(p); });
+    }
+  };
+  hideAfter(/\b(femenino|plural|singular):\s*/gi, () => true);
+  hideAfter(/\bparticipio\s+(de\s+)?(?=\p{L})/giu, () => !/\bparticipio\s+(usado|concuerda)/i.test(hint));
+  hideAfter(/\bfamiliar:\s*/gi, n => starts(n, 3));
+  hideAfter(/\babreviatura (familiar )?de\s+/gi, () => true);
+  hideAfter(/— como\s+/g, n => endLen(n, last) >= 4);
+  hideAfter(/\bje\s+(?=suis\s*([;,·—)]|$))/g, () => true);
+  parts.forEach(p => { if (!cue(p) && /^\s*=/.test(hint.slice(p.e)) && !ASK_HINT_KEEP_FR.test(p.t) && !enToks.has(normalize(p.t)) && starts(normalize(p.t), 4)) hide.add(p); });
   // (3) the gender, when the answer's article already tells it
   const art = (form.match(/^(le|la|un|une)\s/i) || [])[1];
-  // («femenino: la veuve» names another word's gender: it stays)
+  // («femenino: …» is the label of another form: it stays)
   if (art) parts.forEach(p => { if (/^(masculino|femenino|masculin|féminin|masc|fem)$/i.test(p.t) && !/^\s*:/.test(hint.slice(p.e))) hide.add(p); });
-  if (!hide.size) return hint;
+  // … nor by the word in front of its gap: «faire la ___», «familiar: la …»
+  const noArt = t => art ? t.replace(/(^|[^\p{L}])(?:le|la|un|une|du|au|el|ma|mon|ta|ton|sa|son|bon|bonne)\s+(?:(…)|(?=___))/giu, (m, a, dots) => a + (dots || "… ")) : t;
+  if (!hide.size) return noArt(hint);
   let out = "", pos = 0, lastHidden = false;
   parts.forEach(p => {
     const gap = hint.slice(pos, p.s);
@@ -293,7 +356,7 @@ function askHintTextFr(w, hint) {
   out += hint.slice(pos);
   // "sustantivo …" / "— … en francés": a hidden gender is just dropped
   if (art) out = out.replace(/(sustantivo|adjetivo|nombre)\s+…/gi, "$1").replace(/\s*[—·,]\s*…(\s+en francés)?(?=\s*($|[—·,;(]))/gi, "").replace(/^…(\s+en francés)?\s*[—·,]?\s*/i, "");
-  return out.trim();
+  return noArt(out).trim();
 }
 // The hint as HTML for a card that is being asked; revealAskHints()
 // shows the full one in its place after the answer.
