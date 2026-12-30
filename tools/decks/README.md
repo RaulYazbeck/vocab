@@ -9,6 +9,7 @@ node tools/decks/parity.mjs            # the audit: check + write PARITY.md
 node tools/decks/parity.mjs --check    # check only (check-all: decks.parity)
 node tools/decks/append.mjs --file additions-s4.mjs   # append a session's new cards
 node tools/decks/append.mjs --check    # every batch where it belongs (check-all: decks.append)
+node tools/decks/hints.mjs             # German: no hint gives its answer (check-all: decks.hints)
 ```
 
 ## parity.mjs and parity-map.json
@@ -58,3 +59,14 @@ Before writing a card, the checks the Session 2 / 3 audits taught
   adjectives: «femenino: …» where the rule can't guess;
 - a verb's hint contains «verbo»: the card enters the verb bank — check its
   Spanish conjugates (`esCellForm`) and its *avoir / être*.
+
+## hints.mjs — a hint never gives the answer (German decks)
+
+A hint says what kind of word is asked ("masculine noun", "verb regular",
+"preposition + Dativ") or how it is used — never the word, a word built on it
+(*Arbeitsamt* for *das Amt*, *from trennen* for *die Trennung*), its long or
+short form (*zum Beispiel* for *z.B.*) or the ending being asked. A verb's
+principal parts may stand in the data (the verb engine reads them) in the
+usual shape, `ging · ist gegangen`: `askHintText` (js/hint.js) shows them, and
+a noun's gender, as "…" until the card is answered. `hints.mjs` checks what
+each card really shows; `--list` prints them all.

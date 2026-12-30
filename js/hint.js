@@ -196,17 +196,31 @@ function askHintText(w) {
     if (enToks.has(n) || /ing$/.test(n) || (i > 0 && /^to$/i.test(parts[i - 1].t))) return;
     if (ans.some(a => stemOf(n, normalize(a)))) hide.add(p);
   });
-  // 2. Principal parts: "<Präteritum> · hat|ist [sich] <Partizip II>" and "(hing · gehangen)".
+  // 2. Principal parts: "<Präteritum> · hat|ist [sich] <Partizip II>" (also
+  // "hat/ist", "(auch sandte)"), a Partizip II alone ("ist gegangen" under
+  // the Präteritum card), "<Präteritum> · Partizip II identical …",
+  // "Präteritum zog · takes hat" under the Partizip II card, "(hing ·
+  // gehangen)" and "irregular (nimmt teil)".
   const inRange = (s, e) => parts.filter(p => p.s >= s && p.e <= e && !ASK_HINT_KEEP.test(p.t)).forEach(p => hide.add(p));
-  const pp = /(?:^|·|—|\()\s*([^·—()]*?)\s*·\s*(?:hat|ist)\s+(?:sich\s+)?([^·—()]+?)\s*(?=$|·|\)|,)/gu;
-  while ((m = pp.exec(hint))) {
-    const at = m.index + m[0].indexOf(m[1]);
-    if (m[1] && !/\b(verb|regular|irregular|separable|phrase|idiom|noun|präteritum|partizip)\b/i.test(m[1])) inRange(at, at + m[1].length);
-    const at2 = m.index + m[0].lastIndexOf(m[2]);
-    inRange(at2, at2 + m[2].length);
-  }
-  const pair = /\(\s*(\p{L}+)\s*·\s*(\p{L}+)\s*\)/gu;
-  while ((m = pair.exec(hint))) inRange(m.index, m.index + m[0].length);
+  // (words about the verb — "weak in this sense", "the ab- goes to the end" — are no forms)
+  const about = /\b(verb|regular|irregular|separable|phrase|idiom|noun|präteritum|partizip|the|this|no)\b/i;
+  const each = (rx, f) => { let k; while ((k = rx.exec(hint))) f(k); };
+  const span = (k, g) => { const at = k.index + k[0].lastIndexOf(k[g]); inRange(at, at + k[g].length); };
+  each(/(?:^|·|—|\()\s*([^·—()]+?)\s*(?:\(auch\s+([^()]+)\)\s*)?(?=·\s*(?:(?:hat|ist)\b|Partizip II identical|the Perfekt keeps))/gu, k => {
+    if (about.test(k[1])) return;
+    const at = k.index + k[0].indexOf(k[1]);
+    inRange(at, at + k[1].length);
+    if (k[2]) span(k, 2);
+  });
+  each(/(?:^|·|—|\()\s*(?:hat|ist)(?:\s*\/\s*(?:hat|ist))?\s+(?:sich\s+)?([^·—(),]+?)\s*(?:\(auch\s+([^()]+)\))?\s*(?=$|[·—(),])/gu, k => {
+    if (/^(for|when)\b/.test(k[1])) return; // "ist for movement, hat when …"
+    const at = k.index + k[0].indexOf(k[1]);
+    inRange(at, at + k[1].length);
+    if (k[2]) span(k, 2);
+  });
+  each(/^Präteritum\s+(\p{Ll}[^·—()]*?)\s*(?=·)/gu, k => { if (!/^(of|form|stem)\b/.test(k[1])) span(k, 1); });
+  each(/\(\s*(\p{L}+)\s*·\s*(\p{L}+)\s*\)/gu, k => inRange(k.index, k.index + k[0].length));
+  each(/\birregular\s*\(([^()]*)\)/gu, k => { if (!/auxiliary/.test(k[1])) span(k, 1); });
   // 3. A noun is asked with its article, so the hint must not tell the
   // gender: "masculine noun — no plural" → "noun — no plural", and the
   // answer's own article elsewhere in it ("short for der …") is hidden.
@@ -214,6 +228,15 @@ function askHintText(w) {
   if (art && /n-declension/i.test(hint)) hide.add({ s: -1, e: -1, t: "" }); // the rebuild drops it below
   if (art) parts.forEach(p => {
     if (/^(masculine|feminine|neuter|masc|fem|neut)$/i.test(p.t) || p.t.toLowerCase() === art.toLowerCase()) hide.add(p);
+  });
+  // … nor in front of its gap: "'eine ___ treffen'", "'ein gutes ___ zu
+  // jemandem'", "'im ___ zu'" → "'… ___ treffen'".
+  if (art) parts.forEach((p, i) => {
+    if (!/^\s+___/.test(hint.slice(p.e))) return;
+    const det = /^(der|die|das|den|dem|des|[kmds]?ein(e|en|em|er|es)?|im|am|zum|zur|beim|vom)$/i;
+    if (det.test(p.t) || /^\p{L}{2,}(e|er|es|en|em)$/u.test(p.t)) hide.add(p);
+    const q = parts[i - 1];
+    if (hide.has(p) && q && det.test(q.t) && /^\s+$/.test(hint.slice(q.e, p.s))) hide.add(q);
   });
   if (!hide.size) return hint;
   // Rebuild, one "…" for a run of hidden words ("lebte getrennt" → "…").

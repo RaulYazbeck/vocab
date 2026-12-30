@@ -46,8 +46,8 @@ const DECKS_A2 = {
         { en:"to be on the way", de:"unterwegs sein", also:["auf dem Weg sein"], hint:"phrase", examples:[{de:"Ich bin unterwegs und komme gleich.",en:"I am on the way and will be there soon."}] },
         { en:"to have a date / an arrangement", de:"verabredet sein", also:["eine Verabredung haben", "ein Date haben"], hint:"phrase", examples:[{de:"Ich bin heute mit Anna verabredet.",en:"I have an arrangement with Anna today."}] },
         { en:"to be one's turn", de:"an der Reihe sein", also:["dran sein", "am Zug sein"], hint:"phrase", examples:[{de:"Wer ist jetzt an der Reihe?",en:"Whose turn is it now?"}] },
-        { en:"that is / i.e.", de:"das heißt", also:["d.h.", "das bedeutet"], hint:"abbreviation: d. h.", examples:[{de:"Der Kurs ist am Wochenende, das heißt am Samstag und Sonntag.",en:"The course is at the weekend, that is on Saturday and Sunday."}] },
-        { en:"and so on / etcetera", de:"und so weiter", also:["usw.", "etc.", "und so fort", "et cetera"], hint:"abbreviation: usw.", examples:[{de:"Wir brauchen Teller, Gläser und so weiter.",en:"We need plates, glasses and so on."}] },
+        { en:"that is / i.e.", de:"das heißt", also:["d.h.", "das bedeutet"], hint:"fixed phrase", examples:[{de:"Der Kurs ist am Wochenende, das heißt am Samstag und Sonntag.",en:"The course is at the weekend, that is on Saturday and Sunday."}] },
+        { en:"and so on / etcetera", de:"und so weiter", also:["usw.", "etc.", "und so fort", "et cetera"], hint:"fixed phrase", examples:[{de:"Wir brauchen Teller, Gläser und so weiter.",en:"We need plates, glasses and so on."}] },
       ]
     },
 
@@ -180,7 +180,7 @@ const DECKS_A2 = {
       id: "a2_home", name: "Home & Household", icon: "🏡",
       words: [
         { en:"the ground floor", de:"das Erdgeschoss", pl:"die Erdgeschosse", also:["das Parterre"], hint:"noun", examples:[{de:"Ich wohne im Erdgeschoss.",en:"I live on the ground floor."}] },
-        { en:"the floor / storey (full word)", de:"das Stockwerk", pl:"die Stockwerke", hint:"noun — long form of der Stock", examples:[{de:"Das Gebäude hat zwanzig Stockwerke.",en:"The building has twenty storeys."}] },
+        { en:"the floor / storey (full word)", de:"das Stockwerk", pl:"die Stockwerke", hint:"noun", examples:[{de:"Das Gebäude hat zwanzig Stockwerke.",en:"The building has twenty storeys."}] },
         { en:"the cellar / basement", de:"der Keller", pl:"die Keller", also:["das Untergeschoss", "das Souterrain"], hint:"noun", examples:[{de:"Die Waschmaschinen sind im Keller.",en:"The washing machines are in the basement."}] },
         { en:"the garage", de:"die Garage", pl:"die Garagen", hint:"noun", examples:[{de:"Hier ist eine Garage für dein Auto.",en:"Here is a garage for your car."}] },
         { en:"the heating", de:"die Heizung", pl:"die Heizungen", hint:"noun", examples:[{de:"Es ist kalt. Ist die Heizung kaputt?",en:"It is cold. Is the heating broken?"}] },
@@ -228,8 +228,8 @@ const DECKS_A2 = {
         { en:"the sausage", de:"die Wurst", pl:"die Würste", also:["das Würstchen"], hint:"noun", examples:[{de:"Eine Wurst mit Pommes, bitte.",en:"A sausage with chips, please."}] },
         { en:"the cream (for skin, or on a cake)", de:"die Creme", pl:"die Cremes", hint:"noun", examples:[{de:"Ich suche eine Creme für die Hände.",en:"I am looking for a cream for the hands."}] },
         { en:"the recipe / prescription", de:"das Rezept", pl:"die Rezepte", hint:"noun", examples:[{de:"Kannst du mir das Rezept für den Kuchen geben?",en:"Can you give me the recipe for the cake?"}] },
-        { en:"the pig", de:"das Schwein", pl:"die Schweine", hint:"noun — pork = das Schweinefleisch", examples:[{de:"Auf dem Bauernhof gibt es Schweine und Kühe.",en:"There are pigs and cows on the farm."},{de:"Ich esse kein Schweinefleisch.",en:"I do not eat pork."}] },
-        { en:"the cow / cattle (the animal)", de:"das Rind", pl:"die Rinder", also:["die Kuh", "das Vieh"], hint:"noun — beef = das Rindfleisch", examples:[{de:"Die Rinder stehen auf der Wiese.",en:"The cattle are standing in the meadow."},{de:"Ich esse nur Rindfleisch.",en:"I only eat beef."}] },
+        { en:"the pig", de:"das Schwein", pl:"die Schweine", hint:"noun — the animal", examples:[{de:"Auf dem Bauernhof gibt es Schweine und Kühe.",en:"There are pigs and cows on the farm."},{de:"Ich esse kein Schweinefleisch.",en:"I do not eat pork."}] },
+        { en:"the cow / cattle (the animal)", de:"das Rind", pl:"die Rinder", also:["die Kuh", "das Vieh"], hint:"noun — the animal", examples:[{de:"Die Rinder stehen auf der Wiese.",en:"The cattle are standing in the meadow."},{de:"Ich esse nur Rindfleisch.",en:"I only eat beef."}] },
       ]
     },
 
@@ -271,7 +271,7 @@ const DECKS_A2 = {
         { en:"the coat", de:"der Mantel", pl:"die Mäntel", hint:"noun", examples:[{de:"Es ist kalt. Zieh deinen Mantel an!",en:"It is cold. Put your coat on!"}] },
         { en:"the cap / woolly hat", de:"die Mütze", pl:"die Mützen", also:["die Kappe", "die Wollmütze"], hint:"noun", examples:[{de:"Haben Sie rote Mützen?",en:"Do you have red caps?"}] },
         { en:"the boot", de:"der Stiefel", pl:"die Stiefel", hint:"noun", examples:[{de:"Wie viel kosten die roten Stiefel?",en:"How much do the red boots cost?"}] },
-        { en:"the jeans", de:"die Jeans", hint:"noun — used as singular or plural (die Jeans ist / sind)", examples:[{de:"Ich mag Jeans lieber als Röcke.",en:"I like jeans better than skirts."}] },
+        { en:"the jeans", de:"die Jeans", hint:"noun — used as singular or plural", examples:[{de:"Ich mag Jeans lieber als Röcke.",en:"I like jeans better than skirts."}] },
         { en:"the T-shirt", de:"das T-Shirt", pl:"die T-Shirts", hint:"noun", examples:[{de:"Haben Sie dieses T-Shirt auch in M?",en:"Do you have this T-shirt in M as well?"}] },
         { en:"the sweater / jumper", de:"der Pullover", pl:"die Pullover", also:["der Pulli", "der Sweater"], hint:"noun", examples:[{de:"Ich brauche einen warmen Pullover.",en:"I need a warm sweater."}] },
         { en:"the glasses", de:"die Brille", pl:"die Brillen", hint:"noun — singular in German", examples:[{de:"Wo ist meine Brille?",en:"Where are my glasses?"}] },
@@ -331,7 +331,7 @@ const DECKS_A2 = {
         { en:"the capital city", de:"die Hauptstadt", pl:"die Hauptstädte", hint:"noun", examples:[{de:"Berlin ist die Hauptstadt von Deutschland.",en:"Berlin is the capital of Germany."}] },
         { en:"the building site", de:"die Baustelle", pl:"die Baustellen", hint:"noun", examples:[{de:"Vor unserem Haus ist eine große Baustelle.",en:"There is a big building site in front of our house."}] },
         { en:"the way / path", de:"der Weg", pl:"die Wege", also:["der Pfad"], hint:"noun", examples:[{de:"Können Sie mir den Weg zum Bahnhof beschreiben?",en:"Can you describe the way to the station for me?"}] },
-        { en:"the vicinity / nearby area", de:"die Nähe", also:["die Umgebung", "die Nachbarschaft"], hint:"noun — 'in der ___' = nearby", examples:[{de:"Die Post ist in der Nähe vom Bahnhof.",en:"The post office is near the station."}] },
+        { en:"the vicinity / nearby area", de:"die Nähe", also:["die Umgebung", "die Nachbarschaft"], hint:"noun — after in it means nearby", examples:[{de:"Die Post ist in der Nähe vom Bahnhof.",en:"The post office is near the station."}] },
         { en:"the space / room (general, e.g. classroom)", de:"der Raum", pl:"die Räume", hint:"noun — e.g. classroom", examples:[{de:"Der Unterricht findet in Raum 332 statt.",en:"The lesson takes place in room 332."}] },
         { en:"the sign (a board with writing)", de:"das Schild", pl:"die Schilder", also:["die Tafel"], hint:"noun", examples:[{de:"Haben Sie das Schild nicht gesehen?",en:"Did you not see the sign?"}] },
         { en:"the police", de:"die Polizei", hint:"noun", examples:[{de:"Rufen Sie die Polizei!",en:"Call the police!"}] },
@@ -697,7 +697,7 @@ const DECKS_A2 = {
         { en:"last / most recently", de:"zuletzt", also:["als Letztes"], hint:"adverb", examples:[{de:"Wir haben uns vor drei Jahren zuletzt gesehen.",en:"We last saw each other three years ago."}] },
         { en:"a few / a couple of", de:"ein paar", also:["einige"], hint:"pronoun — written lowercase", examples:[{de:"Wir fahren ein paar Tage ans Meer.",en:"We are going to the sea for a few days."}] },
         { en:"away / gone", de:"weg", also:["fort"], hint:"adverb", examples:[{de:"Meine Brille ist weg. Ich finde sie nicht mehr.",en:"My glasses are gone. I can't find them anymore."}] },
-        { en:"further / onwards", de:"weiter", hint:"adverb — also weitermachen", examples:[{de:"Der Bus fährt nicht weiter.",en:"The bus does not go any further."}] },
+        { en:"further / onwards", de:"weiter", hint:"adverb", examples:[{de:"Der Bus fährt nicht weiter.",en:"The bus does not go any further."}] },
         { en:"towards the speaker (hither)", de:"her", hint:"direction particle", examples:[{de:"Komm bitte mal her!",en:"Please come here!"}] },
         { en:"away from the speaker (thither)", de:"hin", hint:"direction particle", examples:[{de:"Wo gehst du hin?",en:"Where are you going (to)?"}] },
       ]
@@ -833,7 +833,7 @@ const DECKS_A2 = {
         { en:"to throw away", de:"wegwerfen", also:["wegschmeißen"], hint:"verb separable irregular (wirft weg)", examples:[{de:"Sie können diese Papiere wegwerfen.",en:"You can throw these papers away."}] },
         { en:"to cry / weep", de:"weinen", also:["heulen"], hint:"verb regular", examples:[{de:"Warum weint das Baby?",en:"Why is the baby crying?"}] },
         { en:"to wish", de:"wünschen", hint:"verb regular", examples:[{de:"Ich wünsche Ihnen alles Gute!",en:"I wish you all the best!"}] },
-        { en:"to pay (short form)", de:"zahlen", hint:"verb regular — = bezahlen", examples:[{de:"Entschuldigung, zahlen bitte!",en:"Excuse me, the bill please!"}] },
+        { en:"to pay (short form)", de:"zahlen", hint:"verb regular", examples:[{de:"Entschuldigung, zahlen bitte!",en:"Excuse me, the bill please!"}] },
         { en:"to draw", de:"zeichnen", hint:"verb regular", examples:[{de:"Caterina kann gut zeichnen.",en:"Caterina can draw well."}] },
         { en:"to listen (to someone)", de:"zuhören", hint:"verb separable — with Dativ", examples:[{de:"Hör mir doch mal zu!",en:"Do listen to me!"}] },
       ]
@@ -877,10 +877,10 @@ const DECKS_A2 = {
         { en:"to move in", de:"eingezogen", hint:"Partizip II — sein", examples:[{de:"Die neuen Nachbarn sind im Juni eingezogen.",en:"The new neighbours moved in in June."}] },
         { en:"to remember", de:"sich erinnert", hint:"Partizip II — haben", examples:[{de:"Ich habe mich nicht an ihn erinnert.",en:"I did not remember him."}] },
         { en:"to reach / catch (train, person)", de:"erreicht", hint:"Partizip II — haben", examples:[{de:"Wir haben den Zug noch erreicht.",en:"We still caught the train."}] },
-        { en:"to fall", de:"gefallen", hint:"Partizip II — sein (fallen!)", examples:[{de:"Das Glas ist vom Tisch gefallen.",en:"The glass fell off the table."}] },
+        { en:"to fall", de:"gefallen", hint:"Partizip II — sein", examples:[{de:"Das Glas ist vom Tisch gefallen.",en:"The glass fell off the table."}] },
         { en:"to photograph", de:"fotografiert", hint:"Partizip II — haben", examples:[{de:"Ich habe die Kirche fotografiert.",en:"I photographed the church."}] },
         { en:"to feel", de:"sich gefühlt", hint:"Partizip II — haben", examples:[{de:"Ich habe mich gestern nicht gut gefühlt.",en:"I did not feel well yesterday."}] },
-        { en:"to please / be pleasing", de:"gefallen", hint:"Partizip II — takes haben; identical to the infinitive", examples:[{de:"Das Konzert hat mir gefallen.",en:"I liked the concert."}] },
+        { en:"to please / be pleasing", de:"gefallen", hint:"Partizip II — takes haben", examples:[{de:"Das Konzert hat mir gefallen.",en:"I liked the concert."}] },
         { en:"to hold / to stop (vehicle)", de:"gehalten", hint:"Partizip II — haben", examples:[{de:"Der Zug hat hier nicht gehalten.",en:"The train did not stop here."}] },
         { en:"to produce / manufacture", de:"hergestellt", hint:"Partizip II — haben", examples:[{de:"Die Firma hat Möbel hergestellt.",en:"The company produced furniture."}] },
         { en:"to download", de:"heruntergeladen", hint:"Partizip II — haben", examples:[{de:"Ich habe die Musik heruntergeladen.",en:"I downloaded the music."}] },
@@ -1010,72 +1010,72 @@ const DECKS_A2 = {
 
         // EINLADEN (ä-change, separable)
         { en:"einladen — ich ___ dich ___", de:"lade ein", hint:"to invite, 1st sg. — separable", examples:[{de:"Ich lade dich zum Essen ein.",en:"I invite you for dinner."}] },
-        { en:"einladen — du ___ mich ___", de:"lädst ein", hint:"to invite, 2nd sg. — ä-change", examples:[{de:"Lädst du mich zur Party ein?",en:"Are you inviting me to the party?"}] },
-        { en:"einladen — er/sie/es ___ uns ___", de:"lädt ein", hint:"to invite, 3rd sg. — ä-change", examples:[{de:"Er lädt uns zum Kaffee ein.",en:"He invites us for coffee."}] },
+        { en:"einladen — du ___ mich ___", de:"lädst ein", hint:"to invite, 2nd sg. — vowel change", examples:[{de:"Lädst du mich zur Party ein?",en:"Are you inviting me to the party?"}] },
+        { en:"einladen — er/sie/es ___ uns ___", de:"lädt ein", hint:"to invite, 3rd sg. — vowel change", examples:[{de:"Er lädt uns zum Kaffee ein.",en:"He invites us for coffee."}] },
         { en:"einladen — wir ___ euch ___", de:"laden ein", hint:"to invite, 1st pl.", examples:[{de:"Wir laden euch zur Hochzeit ein.",en:"We invite you to the wedding."}] },
         { en:"einladen — ihr ___ sie ___", de:"ladet ein", hint:"to invite, 2nd pl.", examples:[{de:"Ladet ihr die Nachbarn ein?",en:"Are you inviting the neighbours?"}] },
         { en:"einladen — sie/Sie ___ alle ___", de:"laden ein", hint:"to invite, 3rd pl. / formal", examples:[{de:"Sie laden alle Freunde ein.",en:"They invite all their friends."}] },
 
         // VERGESSEN (i-change)
         { en:"vergessen — ich ___", de:"vergesse", hint:"to forget, 1st sg.", examples:[{de:"Ich vergesse immer die Namen.",en:"I always forget names."}] },
-        { en:"vergessen — du ___", de:"vergisst", hint:"to forget, 2nd sg. — i-change", examples:[{de:"Vergisst du nie einen Geburtstag?",en:"Do you never forget a birthday?"}] },
-        { en:"vergessen — er/sie/es ___", de:"vergisst", hint:"to forget, 3rd sg. — i-change", examples:[{de:"Er vergisst oft seinen Schlüssel.",en:"He often forgets his key."}] },
+        { en:"vergessen — du ___", de:"vergisst", hint:"to forget, 2nd sg. — vowel change", examples:[{de:"Vergisst du nie einen Geburtstag?",en:"Do you never forget a birthday?"}] },
+        { en:"vergessen — er/sie/es ___", de:"vergisst", hint:"to forget, 3rd sg. — vowel change", examples:[{de:"Er vergisst oft seinen Schlüssel.",en:"He often forgets his key."}] },
         { en:"vergessen — wir ___", de:"vergessen", hint:"to forget, 1st pl.", examples:[{de:"Wir vergessen den Termin nicht.",en:"We won't forget the appointment."}] },
         { en:"vergessen — ihr ___", de:"vergesst", hint:"to forget, 2nd pl.", examples:[{de:"Vergesst ihr nie etwas?",en:"Do you never forget anything?"}] },
         { en:"vergessen — sie/Sie ___", de:"vergessen", hint:"to forget, 3rd pl. / formal", examples:[{de:"Sie vergessen immer die Hausaufgaben.",en:"They always forget their homework."}] },
 
         // GEFALLEN (ä-change, + Dativ)
         { en:"gefallen — ich ___ dir", de:"gefalle", hint:"to please, 1st sg.", examples:[{de:"Gefalle ich dir in diesem Kleid?",en:"Do you like me in this dress?"}] },
-        { en:"gefallen — du ___ mir", de:"gefällst", hint:"to please, 2nd sg. — ä-change", examples:[{de:"Du gefällst mir sehr.",en:"I like you a lot."}] },
-        { en:"gefallen — er/sie/es ___ mir", de:"gefällt", hint:"to please, 3rd sg. — ä-change", examples:[{de:"Das Bild gefällt mir.",en:"I like the picture."}] },
+        { en:"gefallen — du ___ mir", de:"gefällst", hint:"to please, 2nd sg. — vowel change", examples:[{de:"Du gefällst mir sehr.",en:"I like you a lot."}] },
+        { en:"gefallen — er/sie/es ___ mir", de:"gefällt", hint:"to please, 3rd sg. — vowel change", examples:[{de:"Das Bild gefällt mir.",en:"I like the picture."}] },
         { en:"gefallen — wir ___ euch", de:"gefallen", hint:"to please, 1st pl.", examples:[{de:"Gefallen wir euch in den Kostümen?",en:"Do you like us in the costumes?"}] },
         { en:"gefallen — ihr ___ uns", de:"gefallt", hint:"to please, 2nd pl.", examples:[{de:"Ihr gefallt uns so, wie ihr seid.",en:"We like you just the way you are."}] },
         { en:"gefallen — sie/Sie ___ mir", de:"gefallen", hint:"to please, 3rd pl. / formal", examples:[{de:"Die Blumen gefallen mir.",en:"I like the flowers."}] },
 
         // LASSEN (ä-change)
         { en:"lassen — ich ___", de:"lasse", hint:"to let / leave, 1st sg.", examples:[{de:"Ich lasse das Auto zu Hause.",en:"I leave the car at home."}] },
-        { en:"lassen — du ___", de:"lässt", hint:"to let / leave, 2nd sg. — ä-change", examples:[{de:"Lässt du mich in Ruhe?",en:"Will you leave me alone?"}] },
-        { en:"lassen — er/sie/es ___", de:"lässt", hint:"to let / leave, 3rd sg. — ä-change", examples:[{de:"Er lässt die Kinder draußen spielen.",en:"He lets the children play outside."}] },
+        { en:"lassen — du ___", de:"lässt", hint:"to let / leave, 2nd sg. — vowel change", examples:[{de:"Lässt du mich in Ruhe?",en:"Will you leave me alone?"}] },
+        { en:"lassen — er/sie/es ___", de:"lässt", hint:"to let / leave, 3rd sg. — vowel change", examples:[{de:"Er lässt die Kinder draußen spielen.",en:"He lets the children play outside."}] },
         { en:"lassen — wir ___", de:"lassen", hint:"to let / leave, 1st pl.", examples:[{de:"Wir lassen das Gepäck im Hotel.",en:"We leave the luggage at the hotel."}] },
         { en:"lassen — ihr ___", de:"lasst", hint:"to let / leave, 2nd pl.", examples:[{de:"Lasst ihr die Fenster offen?",en:"Are you leaving the windows open?"}] },
         { en:"lassen — sie/Sie ___", de:"lassen", hint:"to let / leave, 3rd pl. / formal", examples:[{de:"Sie lassen den Hund im Garten.",en:"They leave the dog in the garden."}] },
 
         // HALTEN (ä-change)
         { en:"halten — ich ___", de:"halte", hint:"to hold / stop, 1st sg.", examples:[{de:"Ich halte deine Tasche.",en:"I am holding your bag."}] },
-        { en:"halten — du ___", de:"hältst", hint:"to hold / stop, 2nd sg. — ä-change", examples:[{de:"Hältst du kurz meine Jacke?",en:"Will you hold my jacket for a moment?"}] },
-        { en:"halten — er/sie/es ___", de:"hält", hint:"to hold / stop, 3rd sg. — ä-change", examples:[{de:"Der Zug hält nicht in Rüdesheim.",en:"The train does not stop in Rüdesheim."}] },
+        { en:"halten — du ___", de:"hältst", hint:"to hold / stop, 2nd sg. — vowel change", examples:[{de:"Hältst du kurz meine Jacke?",en:"Will you hold my jacket for a moment?"}] },
+        { en:"halten — er/sie/es ___", de:"hält", hint:"to hold / stop, 3rd sg. — vowel change", examples:[{de:"Der Zug hält nicht in Rüdesheim.",en:"The train does not stop in Rüdesheim."}] },
         { en:"halten — wir ___", de:"halten", hint:"to hold / stop, 1st pl.", examples:[{de:"Wir halten an der nächsten Tankstelle.",en:"We stop at the next petrol station."}] },
         { en:"halten — ihr ___", de:"haltet", hint:"to hold / stop, 2nd pl.", examples:[{de:"Haltet ihr die Leiter fest?",en:"Are you holding the ladder tight?"}] },
         { en:"halten — sie/Sie ___", de:"halten", hint:"to hold / stop, 3rd pl. / formal", examples:[{de:"Die Busse halten hier nicht.",en:"The buses do not stop here."}] },
 
         // WASCHEN (ä-change)
         { en:"waschen — ich ___", de:"wasche", hint:"to wash, 1st sg.", examples:[{de:"Ich wasche die Wäsche am Samstag.",en:"I do the laundry on Saturday."}] },
-        { en:"waschen — du ___", de:"wäschst", hint:"to wash, 2nd sg. — ä-change", examples:[{de:"Wäschst du dir die Hände?",en:"Are you washing your hands?"}] },
-        { en:"waschen — er/sie/es ___", de:"wäscht", hint:"to wash, 3rd sg. — ä-change", examples:[{de:"Er wäscht sein Auto jede Woche.",en:"He washes his car every week."}] },
+        { en:"waschen — du ___", de:"wäschst", hint:"to wash, 2nd sg. — vowel change", examples:[{de:"Wäschst du dir die Hände?",en:"Are you washing your hands?"}] },
+        { en:"waschen — er/sie/es ___", de:"wäscht", hint:"to wash, 3rd sg. — vowel change", examples:[{de:"Er wäscht sein Auto jede Woche.",en:"He washes his car every week."}] },
         { en:"waschen — wir ___", de:"waschen", hint:"to wash, 1st pl.", examples:[{de:"Wir waschen das Geschirr zusammen.",en:"We wash the dishes together."}] },
         { en:"waschen — ihr ___", de:"wascht", hint:"to wash, 2nd pl.", examples:[{de:"Wascht ihr euch vor dem Essen die Hände?",en:"Do you wash your hands before eating?"}] },
         { en:"waschen — sie/Sie ___", de:"waschen", hint:"to wash, 3rd pl. / formal", examples:[{de:"Sie waschen die Handtücher heiß.",en:"They wash the towels hot."}] },
 
         // TREFFEN (i-change)
         { en:"treffen — ich ___", de:"treffe", hint:"to meet, 1st sg.", examples:[{de:"Ich treffe heute einen Freund.",en:"I am meeting a friend today."}] },
-        { en:"treffen — du ___", de:"triffst", hint:"to meet, 2nd sg. — i-change", examples:[{de:"Triffst du dich oft mit Anna?",en:"Do you often meet up with Anna?"}] },
-        { en:"treffen — er/sie/es ___", de:"trifft", hint:"to meet, 3rd sg. — i-change", examples:[{de:"Er trifft seine Kollegen im Café.",en:"He meets his colleagues at the café."}] },
+        { en:"treffen — du ___", de:"triffst", hint:"to meet, 2nd sg. — vowel change", examples:[{de:"Triffst du dich oft mit Anna?",en:"Do you often meet up with Anna?"}] },
+        { en:"treffen — er/sie/es ___", de:"trifft", hint:"to meet, 3rd sg. — vowel change", examples:[{de:"Er trifft seine Kollegen im Café.",en:"He meets his colleagues at the café."}] },
         { en:"treffen — wir ___", de:"treffen", hint:"to meet, 1st pl.", examples:[{de:"Wir treffen uns immer freitags.",en:"We always meet on Fridays."}] },
         { en:"treffen — ihr ___", de:"trefft", hint:"to meet, 2nd pl.", examples:[{de:"Wo trefft ihr euch heute?",en:"Where are you meeting today?"}] },
         { en:"treffen — sie/Sie ___", de:"treffen", hint:"to meet, 3rd pl. / formal", examples:[{de:"Sie treffen sich vor dem Kino.",en:"They meet in front of the cinema."}] },
 
         // FALLEN (ä-change)
         { en:"fallen — ich ___", de:"falle", hint:"to fall, 1st sg.", examples:[{de:"Ich falle fast vom Stuhl.",en:"I almost fall off the chair."}] },
-        { en:"fallen — du ___", de:"fällst", hint:"to fall, 2nd sg. — ä-change", examples:[{de:"Pass auf, sonst fällst du!",en:"Watch out, otherwise you will fall!"}] },
-        { en:"fallen — er/sie/es ___", de:"fällt", hint:"to fall, 3rd sg. — ä-change", examples:[{de:"Das Glas fällt gleich vom Tisch.",en:"The glass is about to fall off the table."}] },
+        { en:"fallen — du ___", de:"fällst", hint:"to fall, 2nd sg. — vowel change", examples:[{de:"Pass auf, sonst fällst du!",en:"Watch out, otherwise you will fall!"}] },
+        { en:"fallen — er/sie/es ___", de:"fällt", hint:"to fall, 3rd sg. — vowel change", examples:[{de:"Das Glas fällt gleich vom Tisch.",en:"The glass is about to fall off the table."}] },
         { en:"fallen — wir ___", de:"fallen", hint:"to fall, 1st pl.", examples:[{de:"Im Winter fallen wir manchmal auf dem Eis.",en:"In winter we sometimes fall on the ice."}] },
         { en:"fallen — ihr ___", de:"fallt", hint:"to fall, 2nd pl.", examples:[{de:"Fallt nicht ins Wasser!",en:"Don't fall into the water!"}] },
         { en:"fallen — sie/Sie ___", de:"fallen", hint:"to fall, 3rd pl. / formal", examples:[{de:"Im Herbst fallen die Blätter.",en:"In autumn the leaves fall."}] },
 
         // RATEN (ä-change)
         { en:"raten — ich ___", de:"rate", hint:"to guess / advise, 1st sg.", examples:[{de:"Ich rate dir: Nimm den Zug.",en:"I advise you: take the train."}] },
-        { en:"raten — du ___", de:"rätst", hint:"to guess / advise, 2nd sg. — ä-change", examples:[{de:"Was rätst du mir?",en:"What do you advise me?"}] },
-        { en:"raten — er/sie/es ___", de:"rät", hint:"to guess / advise, 3rd sg. — ä-change", examples:[{de:"Der Arzt rät mir, viel Tee zu trinken.",en:"The doctor advises me to drink a lot of tea."}] },
+        { en:"raten — du ___", de:"rätst", hint:"to guess / advise, 2nd sg. — vowel change", examples:[{de:"Was rätst du mir?",en:"What do you advise me?"}] },
+        { en:"raten — er/sie/es ___", de:"rät", hint:"to guess / advise, 3rd sg. — vowel change", examples:[{de:"Der Arzt rät mir, viel Tee zu trinken.",en:"The doctor advises me to drink a lot of tea."}] },
         { en:"raten — wir ___", de:"raten", hint:"to guess / advise, 1st pl.", examples:[{de:"Wir raten die Antwort einfach.",en:"We simply guess the answer."}] },
         { en:"raten — ihr ___", de:"ratet", hint:"to guess / advise, 2nd pl.", examples:[{de:"Ratet mal, wer kommt!",en:"Guess who is coming!"}] },
         { en:"raten — sie/Sie ___", de:"raten", hint:"to guess / advise, 3rd pl. / formal", examples:[{de:"Sie raten mir zu diesem Kurs.",en:"They advise me to take this course."}] },
