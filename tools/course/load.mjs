@@ -25,7 +25,7 @@ export function courseFiles(lang = LANG) {
 export function loadCourse({ state = null, real = false, extra = "", lang = LANG } = {}) {
   if (lang === "fr") return loadCourseFr({ state, real, extra });
   const engine = ["de/german_decks_a1.js", "de/german_decks_a2.js", "de/german_decks_b1.js", "js/grammar-de.js", "js/verb-lab.js", "js/verb-track.js", "js/grammar-sheets-de.js", "js/grammar-quiz.js"];
-  const files = [...(real ? ["js/config.js", "js/srs.js"] : []), ...engine, ...courseFiles().filter(f => !/course-ui\.js$/.test(f))];
+  const files = [...(real ? ["js/config.js", "js/srs.js"] : []), ...engine, ...courseFiles().filter(f => !/course-(ui|mock)\.js$/.test(f))];
   let src = (real ? `var APP_CONFIG = { targetProp: "de", storageKey: "gv5_de", speechLang: "de-DE", allGroups: [] };` : `var WORD_KEY = "de"; var IS_FRENCH_APP = false;`) + ` function escapeHtml(s){return String(s)}
     function normalize(s){return String(s).trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ß/g,"ss").replace(/['\\-]/g," ").replace(/\\s+/g," ")}
     var S = { words: {}, verb: {}, path: {} }; var __saved = 0;
@@ -48,7 +48,7 @@ export function loadCourse({ state = null, real = false, extra = "", lang = LANG
 function loadCourseFr({ state = null, real = false, extra = "" } = {}) {
   const engine = ["fr/french_decks_a1.js", "fr/french_decks_a2.js", "fr/french_decks_b1.js", "js/grammar-de.js", "js/grammar-fr.js", "js/verb-lab.js",
     "js/verb-track-fr.js", "js/verb-track.js", "js/grammar-sheets-fr.js", "js/grammar-quiz.js"];
-  const files = [...(real ? ["js/config.js", "js/srs.js"] : []), ...engine, ...courseFiles("fr").filter(f => !/course-ui\.js$/.test(f))];
+  const files = [...(real ? ["js/config.js", "js/srs.js"] : []), ...engine, ...courseFiles("fr").filter(f => !/course-(ui|mock)\.js$/.test(f))];
   let src = (real ? `var APP_CONFIG = { targetProp: "fr", storageKey: "gv5_fr", speechLang: "fr-FR", allGroups: [] };` : `var WORD_KEY = "fr"; var IS_FRENCH_APP = true;`) + ` function escapeHtml(s){return String(s)}
     function stripAccents(s){return String(s).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")}
     function normalize(s){return String(s).trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ß/g,"ss").replace(/['\\-]/g," ").replace(/\\s+/g," ")}

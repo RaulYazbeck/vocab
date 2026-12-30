@@ -1189,7 +1189,7 @@ function questNudges() {
 }
 
 // ── QUICK IS QUICK ────────────────────────────
-// The day's text to write comes last (30 Dec 2026, my wish: a quick one to
+// The day's text (to write, to read or to listen to) comes last (30 Dec 2026, my wish: a quick one to
 // begin the day, without knowing the text is in it). A Quick session leaves
 // it out while the day has more left than this session holds; once the rest
 // of the day and the text fit in it together (13 words and the text), it
@@ -1217,7 +1217,7 @@ function pathSheetQ(id) { return typeof gqSheetSize === "function" && typeof vxS
 // 14-question drill, in a Quick session of 15) could wait for ever: its parts
 // come in order, as many as fit — the sheet now, its drill next session — and
 // a single part bigger than the length has a session to itself.
-// noText: the writing prompt stays out (a Quick session: pathTextWaits).
+// noText: the text to write, to read or to listen to stays out (a Quick session: pathTextWaits).
 // → { cards, sheets: [verb sheet ids], q,
 //   wait: a part of such a lesson still waits }
 function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long, noText = false) {
@@ -1234,7 +1234,7 @@ function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long, noText = fa
     if (n < c.qn) { const extra = c.contrast ? Math.min(CX_CONTRAST_MIX, n) : 0; c.rules = c.rules.slice(0, n - extra); c.qn = c.rules.length + extra; c.cut = 1; }
     if (c.qn > 0) { cards.push(c); q += c.qn; }
   };
-  const warm = cxp.filter(c => c.part === "warm"), late = cxp.filter(c => c.part === "review" || c.part === "write");
+  const warm = cxp.filter(c => c.part === "warm"), big = c => c.part === "write" || c.part === "text", late = cxp.filter(c => c.part === "review" || big(c));
   warm.forEach(slice);
   // The lesson: what's left of it today comes whole (test-out, sheet and
   // drill together) or waits for the next session.
@@ -1252,7 +1252,7 @@ function pathGrammarFit(room, scan, len = PATH.SESSION_LENGTHS.long, noText = fa
   // top of the length, as they always have)
   if (!course) sheets.push(...vxs);
   else for (const id of vxs) { const n = pathSheetQ(id); if (fits(n)) { sheets.push(id); q += n; } else break; }
-  late.forEach(c => { if (c.part === "write") { if (!noText && fits(1)) { cards.push(c); q += 1; } } else slice(c); });
+  late.forEach(c => { if (big(c)) { if (!noText && fits(1)) { cards.push(c); q += 1; } } else slice(c); });
   return { cards, sheets, q, wait };
 }
 
@@ -1678,7 +1678,7 @@ function pathAnswerSrc(it) {
 // already shown fixed), and an item never moves past another of the
 // same word, so learn → choice → typed keeps its order.
 function pathAbout(it) {
-  if (!it || !it.w) return it && it.t === "sheet" ? "sheet:" + it.sheet : it && it.t === "cx" ? "cx:" + it.part + ":" + (it.sec || "") : null;
+  if (!it || !it.w) return it && it.t === "sheet" ? "sheet:" + it.sheet : it && it.t === "cx" ? "cx:" + it.part + ":" + (it.sec || it.id || "") : null;
   const v = typeof vxVerbOfWord === "function" ? vxVerbOfWord(it.w) : null;
   return v ? "verb:" + v : it.w.deckId + "_" + it.w.idx;
 }

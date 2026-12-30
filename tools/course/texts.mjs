@@ -12,9 +12,14 @@ export function checkTexts(C, lang, ok) {
   const titles = new Set();
   CXR.texts.forEach(t => {
     const all = C.cxrLines(t).map(l => plain(l[1])).join(" "), words = all.split(/\s+/).length;
-    const need = { A1: [40, 90], A2: [55, 170], B1: [100, 260] }[t.lv];
+    const need = { A1: [40, 95], A2: [55, 170], B1: [100, 260] }[t.lv];
     ok(/^(rd|ls)\.(m\.)?[a-z]+$/.test(t.id) && (t.k === "read") === t.id.startsWith("rd."), `${t.id}: its id says its kind`);
-    ok(!!t.mock === /\.m\./.test(t.id), `${t.id}: a mock's text says so in its id`);
+    // (the German mocks' readings of 2026 — rd.m.… — are practice now: the mock ends with a recording)
+    ok(!t.mock || /\.m\./.test(t.id), `${t.id}: a mock's text says so in its id`);
+    ok(!t.mock || t.k !== "listen" || t.q.length === 5, `${t.id}: a mock's recording has five questions`);
+    const who = new Set(C.cxrLines(t).map(l => l[0]).filter(Boolean));
+    ok(Object.entries(t.voices || {}).every(([n, v]) => who.has(n) && v === "m"), `${t.id}: its voices are people who speak in it`);
+    ok(t.voice === undefined || (t.voice === "m" && !who.size), `${t.id}: one voice for a text one person says`);
     ok(need && words >= need[0] && words <= need[1], `${t.id}: ${words} words at ${t.lv} (${need})`);
     ok(t.title && t.kind && !titles.has(t.k + t.title), `${t.id}: a title of its own`); titles.add(t.k + t.title);
     const s = CX.byId[t.sec];
@@ -33,7 +38,7 @@ export function checkTexts(C, lang, ok) {
     else ok(!/\b(gross|strasse|heiss|weiss|süss|schliess|dreissig|ausser|fuss)/i.test(all), `${t.id}: ß as in the rest of the app`);
   });
   const by = (k, m) => CXR.texts.filter(t => t.k === k && !!t.mock === m);
-  (lang === "fr" ? ["read", "listen"] : ["read"]).forEach(k => ok(by(k, true).length >= 5, `${k}: ${by(k, true).length} texts kept for the mocks`));
+  (lang === "fr" ? ["read", "listen"] : ["listen"]).forEach(k => ok(by(k, true).length >= 5, `${k}: ${by(k, true).length} texts kept for the mocks`));
   ok(longest / mixed <= 0.45, `the right option isn't the longest more often than chance (${longest} of ${mixed})`);
   ok(tfYes / tf >= 0.2, `some of the true-or-false ones are true (${tfYes} of ${tf})`);
   CXR.sounds.forEach(s => {

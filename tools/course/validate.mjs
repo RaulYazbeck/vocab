@@ -37,9 +37,9 @@ checkTexts(C, "de", ok);
 
 // ── files ──
 const listed = courseFiles();
-const onDisk = ["js/course-de.js", "js/course-read.js", "js/course-ui.js", ...fs.readdirSync(path.join(ROOT, "js/course")).filter(f => f.endsWith(".js")).map(f => "js/course/" + f)];
+const onDisk = ["js/course-de.js", "js/course-read.js", "js/course-ui.js", "js/course-mock.js", ...fs.readdirSync(path.join(ROOT, "js/course")).filter(f => f.endsWith(".js")).map(f => "js/course/" + f)];
 onDisk.forEach(f => ok(listed.includes(f), `de/index.html loads ${f}`));
-ok(listed[0] === "js/course-de.js" && listed[listed.length - 1] === "js/course-ui.js", "the engine first, the screens last");
+ok(listed[0] === "js/course-de.js" && listed[listed.length - 1] === "js/course-mock.js", "the engine first, the screens last");
 // (Since the French course — PLAN-FR.md, Session 1 — the French app loads the shared engine and
 // screens, but none of the German packs, and the German app nothing French.)
 ok(courseFiles("fr").every(f => !/^js\/course\/[^/]+\.js$/.test(f)), "the French app loads none of the German course packs");

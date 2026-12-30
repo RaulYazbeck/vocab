@@ -4,19 +4,23 @@
 //    · short texts to read, and recordings to listen to, each with its
 //      questions (as the fide / DELF ask them);
 //    · word pairs that sound alike: one is said, which was it?
-//  And the text of a mock exam (🎓): one to read after its 20 questions —
-//  in French, one to listen to first.
+//  Today gives two a week (one to read, one to listen to), between the days
+//  I write (course-de.js cxBigDue). A mock exam (🎓) ends with one or two
+//  recordings of its own (course-mock.js); in French one to read may follow.
 //
 //  It never touches the lessons, the reviews, the word queue or the pace:
 //  everything it keeps is in one place of its own, S.course.rd —
 //    rd[text id] = { n: times done, b: best score, t: its questions, d: "2026-12-24" }
 //    rd[pair id] = the same, for a sound pair (out of the round's length)
-//    rd["m:<mock>:read"] = { r, t }, the text of a mock already done
-//  A mock done before this existed has no mark (rec.t) and never asks one.
+//    rd["m:<mock>:read"] = { r, t }, the text that came after a mock, with its own score
+//  — and the days a text was the day's big exercise, in S.course.td:
+//    td["2027-01-05"] = "rd.flat" · "ls.market|2,4|3" (questions 2 and 4 missed, heard 3 times)
 //
 //  Data (js/course/reading.js, listening.js, soundpairs.js · js/course/fr/…):
 //    cxTexts([{ id, k: "read" | "listen", lv, sec, mock, kind, title, lines, q, gloss }])
 //      sec: the lesson that must be done first · mock: kept for the mocks
+//      voice: "m" — a man says it all · voices: { Beat: "m" } — the men among the speakers
+//      (the others: the app's usual voice, a woman's)
 //      lines: ["…"] or [["Anna", "…"]] — a paragraph or a turn each
 //      q: [{ q, o: [right first], why }] — shown in another order
 //      gloss: [["Wort", "word"]]
@@ -45,6 +49,22 @@ function cxrKeep(id, right, of) {
   return S.course.rd[id];
 }
 function cxrLines(t) { return (t.lines || []).map(l => Array.isArray(l) ? l : ["", l]); }
+// A line as it's said: a man's carries the mark of his voice (audio.js AUDIO_MAN).
+function cxrSay(t, [who, x]) { return ((who ? (t.voices || {})[who] : t.voice) === "m" ? AUDIO_MAN : "") + gsSayText(x); }
+// The people who speak in a recording, in the order they're heard: said before it starts,
+// so a question that names one makes sense by ear.
+function cxrWhoHtml(t) {
+  const who = [...new Set(cxrLines(t).map(l => String(l[0] || "").replace(/\s*:$/, "")).filter(Boolean))];
+  return who.length > 1 ? `<div class="cxr-who">💬 ${cxT("Speaking:")} ${who.map(escapeHtml).join(" · ")}</div>` : "";
+}
+// Is every line of it recorded? (No voice pack on this device: nothing to compare. A man's
+// line recorded so far in the usual voice only is recorded: audioFind plays that.)
+function cxrRecorded(t) {
+  if (typeof audioReady !== "function" || !audioReady()) return true;
+  return cxrLines(t).every(l => { const say = cxrSay(t, l), idx = AUDIO.manifest.idx; return !!(idx[audioKey(say)] || idx[audioKey(audioBare(say))]); });
+}
+// Where its lesson stands in the course: the later, the harder.
+function cxrAt(t) { return CX.sections.findIndex(s => s.id === t.sec); }
 // A text opens once its lesson is done.
 function cxrOpen(t) { return !t.sec || cxSecDone(t.sec); }
 const CXR_LV = { A1: 0, A2: 1, B1: 2 };
@@ -53,21 +73,66 @@ function cxrShown(k) { return CXR.texts.filter(t => t.k === k && (!t.mock || cxr
 
 // Everything this says aloud, for the recorded voice (tools/audio/runtime.mjs).
 function cxrSayAll() {
-  return [...CXR.texts.flatMap(t => cxrLines(t).map(l => [gsSayText(l[1]), "s"])), ...CXR.sounds.flatMap(s => s.pairs.flat().map(w => [w, "w"]))];
+  return [...CXR.texts.flatMap(t => cxrLines(t).map(l => [cxrSay(t, l), "s"])), ...CXR.sounds.flatMap(s => s.pairs.flat().map(w => [w, "w"]))];
 }
 
-// ── THE MOCK'S TEXT ───────────────────────────
-// Which kinds a mock asks, in order. German: the fide's reading; its listening is
-// part of the talk. French: the DELF has a listening and a reading paper.
-function cxrMockKinds() { return CX_FR ? ["listen", "read"] : ["read"]; }
+// ── THE MOCK'S RECORDINGS ─────────────────────
+// What a mock ends with (course-de.js cxMockListenRows): one recording at A1/A2, two at
+// B1 — at my level (else the nearest below), never done before, recorded in the natural
+// voice, the mocks' own first, the latest lesson's first. All done: the ones done longest ago.
+function cxrMockListen() {
+  const lv = cxLevel(), n = lv === "B1" ? 2 : 1, my = CXR_LV[lv], today = studyToday();
+  // (five questions each: the older ones with fewer are for practice — in the very first
+  // German lessons there is none yet, and the mock is its 20 questions)
+  const open = CXR.texts.filter(t => t.k === "listen" && t.q.length === 5 && cxrOpen(t) && CXR_LV[t.lv] <= my);
+  const rank = t => { const e = cxrGet(t.id); return [e ? 1 : 0, e ? -daysBetween(String(e.d || today), today) : 0, my - CXR_LV[t.lv], cxrRecorded(t) ? 0 : 1, t.mock ? 0 : 1, -cxrAt(t)]; };
+  return open.map(t => ({ t, r: rank(t) })).sort((a, b) => { for (let i = 0; i < a.r.length; i++) if (a.r[i] !== b.r[i]) return a.r[i] - b.r[i]; return 0; }).slice(0, n).map(x => x.t);
+}
+
+// ── TODAY'S TEXT ──────────────────────────────
+// The days a text was the day's big exercise ("2027-01-05" → its id).
+function cxrDays() { const T = S.course && S.course.td; return T && typeof T === "object" && !Array.isArray(T) ? T : {}; }
+function cxrKindOf(id) { return String(id || "").startsWith("ls.") ? "listen" : "read"; }
+function cxrKeepDay(id, missed = [], heard = 0, day = studyToday()) {
+  if (!S.course || typeof S.course !== "object") return;
+  const T = { ...cxrDays() };
+  if (!T[day]) T[day] = id + (missed.length || heard ? `|${missed.join(",")}` : "") + (heard ? `|${heard}` : "");
+  S.course.td = Object.fromEntries(Object.entries(T).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-200));
+  saveState();
+}
+// Reading and listening take turns: the other kind than the last one's (reading first) —
+// with the voice off, reading.
+function cxrNextKind(last) {
+  if (typeof audioOk === "function" && !audioOk()) return "read";
+  if (last === undefined) { const D = Object.keys(cxrDays()).sort(); last = D.length ? cxrKindOf(cxrDays()[D[D.length - 1]]) : ""; }
+  return last === "read" ? "listen" : "read";
+}
+// The text Today gives: never done, open to me, at my level — in the order of the course,
+// so they grow with it —, then what's left below it. None of that kind left: the other
+// one; everything done: one done a month ago or more, the oldest first. Never a mock's.
+function cxrTodayPick(kind = cxrNextKind()) {
+  const my = CXR_LV[cxLevel()], deaf = typeof audioOk === "function" && !audioOk(), today = studyToday();
+  const all = CXR.texts.filter(t => !t.mock && cxrOpen(t) && CXR_LV[t.lv] <= my && !(deaf && t.k === "listen"));
+  const by = (a, b) => (CXR_LV[b.lv] - CXR_LV[a.lv]) || (cxrAt(a) - cxrAt(b));
+  const fresh = all.filter(t => !cxrGet(t.id)).sort(by);
+  // (one the natural voice hasn't recorded yet waits while there is another)
+  const of = l => l.find(cxrRecorded) || l[0];
+  return of(fresh.filter(t => t.k === kind)) || of(fresh)
+    || all.filter(t => { const e = cxrGet(t.id); return e && daysBetween(String(e.d || today), today) >= 30; }).sort((a, b) => (cxrGet(a.id).d < cxrGet(b.id).d ? -1 : 1))[0] || null;
+}
+
+// ── THE TEXT AFTER A MOCK (French: the DELF's reading; and mocks of before 2027) ──
+// Which kinds come after a mock, with a score of their own. Since its listening counts in
+// the mark (rec.ls), only the DELF's reading does; a mock of before: as it was then.
+function cxrMockKinds(res) { return res && res.ls ? (CX_FR ? ["read"] : []) : CX_FR ? ["listen", "read"] : ["read"]; }
 function cxrMockKey(m, k) { return `m:${m}:${k}`; }
 function cxrMockGot(m, k) { return cxrGet(cxrMockKey(m, k)); }
 // The text a mock gives: at my level (else the nearest below), never done — the ones
-// kept for the mocks first; all done, the one done longest ago.
+// kept for the mocks first, the latest lesson's first; all done, the one done longest ago.
 function cxrMockPick(k) {
   const my = CXR_LV[cxLevel()], open = CXR.texts.filter(t => t.k === k && cxrOpen(t) && CXR_LV[t.lv] <= my);
   const fresh = open.filter(t => !cxrGet(t.id));
-  const by = (a, b) => (CXR_LV[b.lv] - CXR_LV[a.lv]) || ((b.mock ? 1 : 0) - (a.mock ? 1 : 0));
+  const by = (a, b) => (CXR_LV[b.lv] - CXR_LV[a.lv]) || ((b.mock ? 1 : 0) - (a.mock ? 1 : 0)) || (cxrAt(b) - cxrAt(a));
   if (fresh.length) return fresh.slice().sort(by)[0];
   return open.slice().sort((a, b) => (cxrGet(a.id).d < cxrGet(b.id).d ? -1 : 1))[0] || null;
 }
@@ -77,7 +142,7 @@ function cxrMockDue(today = studyToday()) {
   const s = cxMockState(today);
   if (s.st !== "done" || !s.res || !s.res.t) return null;
   // (the voice off, or muted for today: what can be read comes first, the recording waits)
-  const mute = typeof audioOk === "function" && !audioOk(), kinds = cxrMockKinds();
+  const mute = typeof audioOk === "function" && !audioOk(), kinds = cxrMockKinds(s.res);
   const k = (mute ? kinds.slice().reverse() : kinds).find(k => !cxrMockGot(s.m, k) && cxrMockPick(k));
   return k ? { m: s.m, k, t: cxrMockPick(k) } : null;
 }
@@ -85,7 +150,47 @@ function cxrMockDue(today = studyToday()) {
 // ── SCREENS ───────────────────────────────────
 // One text under way: { t, sel: [option index…], ord: [[…]…], done, m, plays, seen }
 let _cxr = null;
-function cxrStop() { if (_cxr) _cxr.at = -1; if (typeof speakStop === "function") speakStop(); }
+// ── A RECORDING, LINE BY LINE ─────────────────
+// One at a time, 450 ms between two lines. o: from (the line to begin at), rate, alive()
+// (false: the page is gone), onLine(i), onEnd(), onCut(i) — the sound stopped without a
+// word (a call, a blocked player): where it stood.
+let _cxp = null;
+function cxrRun(t, o = {}) {
+  cxrStop();
+  const L = cxrLines(t).map(l => cxrSay(t, l)), rate = o.rate || 0.85, p = _cxp = { t, o, i: 0, timer: 0 };
+  const live = () => _cxp === p && (!o.alive || o.alive());
+  const step = i => {
+    if (!live()) return;
+    clearTimeout(p.timer);
+    if (i >= L.length) { _cxp = null; if (o.onEnd) o.onEnd(); return; }
+    p.i = i;
+    if (o.onLine) o.onLine(i);
+    let said = false;
+    // (a line never takes this long: no end heard means the sound was cut)
+    p.timer = setTimeout(() => { if (live() && !said) { cxrStop(); if (o.onCut) o.onCut(i); } }, 9000 + L[i].length * 140 / Math.min(1, rate / 0.85));
+    speak(L[i], rate, { then: () => { if (said) return; said = true; setTimeout(() => step(i + 1), 450); } });
+  };
+  step(Math.max(0, Math.min(o.from || 0, L.length - 1)));
+}
+function cxrPlaying() { return _cxp; }
+function cxrStop() { if (_cxp) { clearTimeout(_cxp.timer); _cxp = null; } if (typeof speakStop === "function") speakStop(); }
+// The line being said, marked in the text (once the text is there to read).
+function cxrMark(box, i) { if (box) box.querySelectorAll(".cxr-text p").forEach((p, j) => p.classList.toggle("now", j === i)); }
+
+// ── MY NOTES ──────────────────────────────────
+// A big box above the questions of a recording, in sight all the way down: for me only,
+// never graded. ⤢ makes it bigger. (Text to type stays at 16 px: a phone would zoom in.)
+function cxrNotesHtml(val, oninput) {
+  return `<div class="cxr-notes" id="cxr-notes"><div class="cxr-notes-h"><label for="cxr-nt">📝 ${cxT("My notes")}</label><small>${cxT("just for you, never graded")}</small><button type="button" class="tc-link" onclick="cxrNotesBig(this)" aria-expanded="false">⤢ ${cxT("Bigger")}</button></div>
+    <textarea id="cxr-nt" maxlength="${CX_MOCK.notes}" placeholder="${cxT("Names, times, numbers, key words…")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="${oninput}" onblur="${oninput}">${escapeHtml(val || "")}</textarea></div>`;
+}
+function cxrNotesBig(b) {
+  const box = document.getElementById("cxr-notes"), big = box && box.classList.toggle("big");
+  if (!box) return;
+  b.textContent = big ? "⤡ " + cxT("Smaller") : "⤢ " + cxT("Bigger");
+  b.setAttribute("aria-expanded", big ? "true" : "false");
+}
+function cxrNote() { const ta = document.getElementById("cxr-nt"); if (_cxr && ta) _cxr.nt = ta.value; }
 function cxrLeave(go) { cxrStop(); _cxr = null; go(); }
 
 function cxrRow(ico, title, sub, go, done, off) {
@@ -121,11 +226,22 @@ function renderText(id, m = null) {
   if (!t || typeof cxOn !== "function" || !cxOn()) return;
   showGameScreen();
   cxClose(); cxrStop();
-  _cxr = { t, m, sel: t.q.map(() => null), ord: t.q.map(q => cxrOrder(q.o)), done: false, plays: 0, seen: false };
+  _cxr = cxrNew(t, { m });
   cxrDraw();
   scrollPageTop();
   if (typeof logScreen === "function") logScreen(m ? "mockread" : "text");
 }
+function cxrNew(t, o) { return { t, m: null, host: null, onDone: null, ...o, sel: t.q.map(() => null), ord: t.q.map(q => cxrOrder(q.o)), done: false, plays: 0, seen: false, nt: "" }; }
+// In a Today session (course-ui.js renderPathCx): the same text, inside its card.
+function cxrCard(host, id, onDone) {
+  const t = CXR.byId[id];
+  if (!host || !t) { onDone(); return; }
+  cxClose(); cxrStop();
+  _cxr = cxrNew(t, { host, onDone });
+  cxrDraw();
+  if (typeof logEvent === "function") logEvent("cx_open", { id: t.id, where: "path" });
+}
+function cxrCardDone() { const r = _cxr; cxrStop(); _cxr = null; if (r && r.onDone) r.onDone(); }
 // True or false keep their order; the rest are mixed.
 function cxrOrder(o) {
   const ix = o.map((_, i) => i);
@@ -134,7 +250,7 @@ function cxrOrder(o) {
 function cxrBack() { return _cxr && _cxr.m ? "cxrLeave(renderExam)" : "cxrLeave(renderReading)"; }
 function cxrTextHtml(t, tap) {
   const L = cxrLines(t);
-  return `<div class="cxr-text">${L.map(([who, x]) => `<p ${tap ? sayTapAttrs(gsSayText(x)) : ""}>${who ? `<b>${escapeHtml(who)}</b> ` : ""}${gsMd(x)}</p>`).join("")}</div>`;
+  return `<div class="cxr-text">${L.map(([who, x]) => `<p ${tap ? sayTapAttrs(cxrSay(t, [who, x])) : ""}>${who ? `<b>${escapeHtml(who)}</b> ` : ""}${gsMd(x)}</p>`).join("")}</div>`;
 }
 function cxrPlayHtml(r) {
   if (!(typeof audioOk === "function" && audioOk())) return `<div class="gr-unote">🔇 ${cxT("The voice is off: turn it on in ⚙️ Settings to listen.")}</div>`;
@@ -150,10 +266,23 @@ function cxrPlay(rate = 0.85) {
   const p = document.getElementById("cxr-plays"), b = document.getElementById("cxr-play");
   if (p) p.textContent = cxrPlaysText(r);
   if (b) b.textContent = "▶ " + cxT("Listen again");
-  // (line by line, as speakLines does — and no further once the page is left)
-  const L = cxrLines(r.t).map(l => gsSayText(l[1]));
-  const step = i => { if (i < L.length && _cxr === r && document.getElementById("cxr-play")) speak(L[i], rate, { then: () => setTimeout(() => { if (r.at === i) step(r.at = i + 1); }, 450) }); };
-  step(r.at = 0);
+  // (line by line — and no further once the page is left)
+  const box = () => document.getElementById("cxr-box");
+  cxrRun(r.t, { rate, alive: () => _cxr === r && !!document.getElementById("cxr-play"), onLine: i => cxrMark(box(), i), onEnd: () => cxrMark(box(), -1) });
+}
+// The questions, a b c. pick: the function a tap calls.
+function cxrQsHtml(t, ord, sel, done, pick) {
+  return t.q.map((q, i) => `<div class="cxr-q"><div class="cxr-qt">${i + 1}. ${escapeHtml(q.q)}</div><div class="gs-opts">${ord[i].map((oi, j) => {
+    const cls = done ? (oi === 0 ? "right" : sel[i] === oi ? "wrong" : "dim") : sel[i] === oi ? "picked" : "";
+    return `<button type="button" class="g-opt gs-opt ${cls}" ${done ? "disabled" : ""} aria-pressed="${sel[i] === oi}" onclick="${pick}(${i}, ${oi})"><span class="g-key">${"abc"[j]}</span><span class="g-opt-text">${escapeHtml(q.o[oi])}</span></button>`;
+  }).join("")}</div>${done ? `<div class="cxr-why ${sel[i] === 0 ? "ok" : "bad"}">${sel[i] === 0 ? "✓" : "✗"} ${gsMd(q.why)}</div>` : ""}</div>`).join("");
+}
+function cxrGlossHtml(t) { return t.gloss && t.gloss.length ? `<details class="gr-how cxr-gloss"><summary>💡 ${cxT("Words of the text")}</summary><p>${t.gloss.map(([a, b]) => `<b>${escapeHtml(a)}</b> ${escapeHtml(b)}`).join(" · ")}</p></details>` : ""; }
+function cxrLeftText(left) { return cxT(left === 1 ? "1 question left" : "{0} questions left", left); }
+// A question answered: its buttons only — the page stays where it is.
+function cxrPicked(ord, i, oi) {
+  const box = document.querySelectorAll(".cxr-q")[i];
+  if (box) box.querySelectorAll(".gs-opt").forEach((b, j) => { const on = ord[i][j] === oi; b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on); });
 }
 // Can't listen now: the text to read instead (then the score isn't kept).
 function cxrShow() { if (_cxr && !_cxr.m) { _cxr.seen = true; cxrStop(); cxrDraw(); } }
@@ -161,21 +290,23 @@ function cxrShow() { if (_cxr && !_cxr.m) { _cxr.seen = true; cxrStop(); cxrDraw
 function cxrDraw() {
   const r = _cxr, t = r.t, ear = t.k === "listen", right = r.sel.filter(x => x === 0).length, left = r.sel.filter(x => x === null).length;
   const title = r.m ? cxT(ear ? "The mock's listening" : "The mock's reading") : cxT(ear ? "Listen" : "Read");
-  const qs = t.q.map((q, i) => `<div class="cxr-q"><div class="cxr-qt">${i + 1}. ${escapeHtml(q.q)}</div><div class="gs-opts">${r.ord[i].map((oi, j) => {
-    const cls = r.done ? (oi === 0 ? "right" : r.sel[i] === oi ? "wrong" : "dim") : r.sel[i] === oi ? "picked" : "";
-    return `<button type="button" class="g-opt gs-opt ${cls}" ${r.done ? "disabled" : ""} aria-pressed="${r.sel[i] === oi}" onclick="cxrPick(${i}, ${oi})"><span class="g-key">${"abc"[j]}</span><span class="g-opt-text">${escapeHtml(q.o[oi])}</span></button>`;
-  }).join("")}</div>${r.done ? `<div class="cxr-why ${r.sel[i] === 0 ? "ok" : "bad"}">${r.sel[i] === 0 ? "✓" : "✗"} ${gsMd(q.why)}</div>` : ""}</div>`).join("");
-  const gloss = (r.done || !r.m) && t.gloss && t.gloss.length && (!ear || r.done || r.seen) ? `<details class="gr-how cxr-gloss"><summary>💡 ${cxT("Words of the text")}</summary><p>${t.gloss.map(([a, b]) => `<b>${escapeHtml(a)}</b> ${escapeHtml(b)}`).join(" · ")}</p></details>` : "";
+  const qs = cxrQsHtml(t, r.ord, r.sel, r.done, "cxrPick");
+  const gloss = (r.done || !r.m) && (!ear || r.done || r.seen) ? cxrGlossHtml(t) : "";
   const pct = right / t.q.length;
   const res = r.done ? `<div class="gs-result ${pct >= 0.8 ? "ok" : pct >= 0.6 ? "mid" : "bad"}" id="cxr-res"><div class="gs-result-title">${cxT("{0} of {1} right", right, t.q.length)}</div><div class="gs-result-note">${ear && !r.seen ? cxT("The text is above now: tap a line to hear it again.") : ear ? cxT("You read it instead of listening, so this score isn't kept.") : cxT(right === t.q.length ? "You found every answer in the text." : "Look for the line in the text that gives each answer.")}</div></div>` : "";
   const nextK = r.done && r.m ? cxrMockDue() : null;
-  const act = !r.done ? `<button class="g-big-btn cxr-go" id="cxr-check" ${left ? "disabled" : ""} onclick="cxrCheck()">${left ? cxT(left === 1 ? "1 question left" : "{0} questions left", left) : cxT("Check")}</button>`
+  const act = !r.done ? `<button class="g-big-btn cxr-go" id="cxr-check" ${left ? "disabled" : ""} onclick="cxrCheck()">${left ? cxrLeftText(left) : cxT("Check")}</button>`
+    : r.host ? `<button class="g-big-btn cxr-go" id="cxr-done" onclick="cxrCardDone()">${cxT("Continue ▶")}</button>`
     : r.m ? `<button class="g-big-btn cxr-go" id="cxr-done" onclick="${nextK ? `renderText('${nextK.t.id}', '${nextK.m}')` : cxrBack()}">${nextK ? cxT(nextK.k === "listen" ? "Now the listening 🎧" : "Now the reading text 📖") : cxT("Done ✓")}</button>`
       : `<button class="g-big-btn cxr-go" id="cxr-done" onclick="${cxrBack()}">${cxT("Done ✓")}</button><button class="g-sec-btn cxr-again" onclick="renderText('${t.id}')">🔁 ${cxT("Once more")}</button>`;
-  document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen cxr ${r.m ? "ex-run" : ""}" ${r.m ? `style="${CX_EXAM_STYLE}"` : ""}>
-    <div class="screen-top"><div class="screen-label">${r.m ? "🎓" : ear ? "🎧" : "📖"} ${title}</div>${cxBackHtml(cxrBack(), cxT(r.m ? "Exam" : "Read and listen"))}</div>
+  // (in Today: the card's own head, what it is and where the week stands)
+  const top = r.host ? `<div class="gs-head"><span class="gs-unit"><span class="gs-sign">${ear ? "🎧" : "📖"}</span>${title} · ${r.done ? cxT("done for today") : cxT("text {0} of {1} this week", Math.min(CX_TEXT_WEEK, cxTextWeek() + 1), CX_TEXT_WEEK)}</span></div>`
+    : `<div class="screen-top"><div class="screen-label">${r.m ? "🎓" : ear ? "🎧" : "📖"} ${title}</div>${cxBackHtml(cxrBack(), cxT(r.m ? "Exam" : "Read and listen"))}</div>`;
+  const note = ear && !r.seen && !(r.done && !r.nt) ? cxrNotesHtml(r.nt, "cxrNote()") : "";
+  (r.host || document.getElementById("main-screen")).innerHTML = `<div class="${r.host ? "gs-viewer cx-run" : "screen grammar gs-screen"} cxr ${r.m ? "ex-run" : ""}" id="cxr-box" style="${r.m ? CX_EXAM_STYLE : r.host ? cxStyle(0) : ""}">
+    ${top}
     <div class="cxr-h"><b>${escapeHtml(ear && !r.done && !r.seen ? t.kind : t.title)}</b><span>${t.lv}${ear && !r.done && !r.seen ? "" : " · " + escapeHtml(t.kind)}</span></div>
-    ${ear ? cxrPlayHtml(r) : ""}${!ear || r.done || r.seen ? cxrTextHtml(t, r.done) : ""}
+    ${ear ? (r.done || r.seen ? "" : cxrWhoHtml(t)) + cxrPlayHtml(r) : ""}${note ? `<div class="cxr-stick">${note}</div>` : ""}${!ear || r.done || r.seen ? cxrTextHtml(t, r.done) : ""}
     ${ear && !r.done && !r.seen && !r.m ? `<button type="button" class="tc-link cxr-cant" onclick="cxrShow()">${cxT("Can't listen now? Read it instead")}</button>` : ""}
     ${gloss}${qs}${res}<div class="cxr-act">${act}</div></div>`;
 }
@@ -183,26 +314,43 @@ function cxrPick(i, oi) {
   const r = _cxr;
   if (!r || r.done) return;
   r.sel[i] = oi;
-  // (only this question's buttons and the Check button change: the page stays where it is)
-  const box = document.querySelectorAll(".cxr-q")[i];
-  if (box) box.querySelectorAll(".gs-opt").forEach((b, j) => { const on = r.ord[i][j] === oi; b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on); });
+  cxrPicked(r.ord, i, oi);
   const left = r.sel.filter(x => x === null).length, b = document.getElementById("cxr-check");
-  if (b) { b.disabled = !!left; b.textContent = left ? cxT(left === 1 ? "1 question left" : "{0} questions left", left) : cxT("Check"); }
+  if (b) { b.disabled = !!left; b.textContent = left ? cxrLeftText(left) : cxT("Check"); }
 }
 function cxrCheck() {
   const r = _cxr;
   if (!r || r.done || r.sel.includes(null)) return;
   cxrStop();
+  cxrNote();
   r.done = true;
-  const right = r.sel.filter(x => x === 0).length;
+  const right = r.sel.filter(x => x === 0).length, fresh = !cxrGet(r.t.id);
+  // (one line of the day's plan: Today's card, or the same thing done from Practise)
+  const big = !r.m && cxrIsDays(r, fresh), missed = r.sel.map((x, i) => x === 0 ? 0 : i + 1).filter(Boolean);
   if (!(r.t.k === "listen" && r.seen)) cxrKeep(r.t.id, right, r.t.q.length);
   // (the mock's: the first try is the one kept)
   if (r.m && !cxrMockGot(r.m, r.t.k)) { S.course.rd[cxrMockKey(r.m, r.t.k)] = { r: right, t: r.t.q.length }; saveState(); }
-  if (typeof logEvent === "function") logEvent("cx_text", { id: r.t.id, right, n: r.t.q.length, m: r.m || "" });
+  if (typeof logEvent === "function") logEvent("cx_text", { id: r.t.id, right, n: r.t.q.length, m: r.m || "", where: r.host ? "path" : "menu", day: big, h: r.plays, seen: r.seen, notes: r.nt.length, miss: missed.join(",") });
+  if (big) {
+    cxrKeepDay(r.t.id, missed, r.plays);
+    // It counts one right answer of the day, whatever the score — like a text written
+    // (its card counts 1 in Today's plan): the point is to have done it.
+    if (typeof questEvent === "function" && cxPlanTake("text:", 1, true)) questEvent("answer", { mode: r.host ? "path" : "grammar", ok: true, typed: false });
+    if (r.host && typeof pathSession !== "undefined" && pathSession) { pathSession.stats.answered++; pathSession.stats.correct++; }
+    S.course.dd.text = 1;
+    saveState();
+  }
   if (right / r.t.q.length >= 0.6) { if (typeof playSuccess === "function") playSuccess(); } else if (typeof playFailure === "function") playFailure();
   cxrDraw();
   const el = document.getElementById("cxr-res");
   if (el) try { el.scrollIntoView({ block: "center" }); } catch (e) {}
+}
+
+// Is this text the day's big exercise? Today's card, always; in Practise a new one of
+// mine (not a mock's), while the day still has none — written or not — and the week a place.
+function cxrIsDays(r, fresh) {
+  if (cxSimple() || cxrDays()[studyToday()]) return false;
+  return !!r.host || (fresh && !r.t.mock && !cxWriteDays().includes(studyToday()) && cxTextWeek() < CX_TEXT_WEEK);
 }
 
 // ── THE MOCK ON THE EXAM PAGE ─────────────────
@@ -211,7 +359,7 @@ function cxrMockHtml(m) {
   const s = cxMockState();
   if (!s.res || !s.res.t || s.m !== m) return "";
   const due = cxrMockDue();
-  const got = cxrMockKinds().map(k => [k, cxrMockGot(m, k)]).filter(x => x[1]).map(([k, e]) => `<div class="ex-res-line">${k === "listen" ? "🎧 " + cxT("Listening:") : "📖 " + cxT("Reading:")} <b>${e.r}/${e.t}</b></div>`).join("");
+  const got = cxrMockKinds(s.res).map(k => [k, cxrMockGot(m, k)]).filter(x => x[1]).map(([k, e]) => `<div class="ex-res-line">${k === "listen" ? "🎧 " + cxT("Listening:") : "📖 " + cxT("Reading:")} <b>${e.r}/${e.t}</b></div>`).join("");
   const go = due ? `<div class="ex-text"><div class="ex-text-h">${due.k === "listen" ? "🎧 " + cxT("The mock's listening") : "📖 " + cxT("The mock's reading")} <span>${cxT("{0} questions", due.t.q.length)}</span></div><p class="ex-mock-txt">${cxT(due.k === "listen" ? "A short recording with questions, as in the exam. It has its own score: your mock's result stays as it is." : "A short text with questions, as in the exam. It has its own score: your mock's result stays as it is.")}</p><button class="g-big-btn" onclick="renderMockRead()">${cxT(due.k === "listen" ? "Listen 🎧" : "Read it 📖")}</button></div>` : "";
   return got + go;
 }
@@ -268,7 +416,18 @@ function cxsNext() {
 function cxrReportLine() {
   const D = cxrData(), one = id => D[id] ? `${id} ${D[id].b}/${D[id].t}` : "";
   const T = CXR.texts.map(t => one(t.id)).filter(Boolean), P = CXR.sounds.map(s => one(s.id)).filter(Boolean), M = Object.keys(D).filter(k => k.startsWith("m:")).sort().map(k => `${k.slice(2)} ${D[k].r}/${D[k].t}`);
-  return T.length || P.length || M.length ? `Read and listen (best): ${T.join(", ") || "no text yet"}${P.length ? ` · sounds: ${P.join(", ")}` : ""}${M.length ? ` · mocks' texts: ${M.join(", ")}` : ""}` : "";
+  const days = Object.entries(cxrDays()).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-10).map(([d, v]) => { const x = cxrDayOf(v); return `${d} ${x.id}${x.miss.length ? ` (missed Q${x.miss.join(", Q")})` : ""}${x.h ? ` heard ×${x.h}` : ""}`; });
+  return T.length || P.length || M.length ? `Read and listen (best): ${T.join(", ") || "no text yet"}${P.length ? ` · sounds: ${P.join(", ")}` : ""}${M.length ? ` · mocks' texts: ${M.join(", ")}` : ""}`
+    + ` · the day's big exercise: ${cxTextWeek()}/${CX_TEXT_WEEK} texts and ${cxWriteWeek()}/${CX_WRITE_WEEK} writings this week${days.length ? ` (last texts: ${days.join(" · ")})` : ""}` : "";
+}
+function cxrDayOf(v) { const [id, m, h] = String(v || "").split("|"); return { id, miss: m ? m.split(",").map(Number).filter(Boolean) : [], h: +h || 0 }; }
+// What I didn't understand, for a tutor: the questions missed in the last texts of the day.
+function cxrMissLine() {
+  const rows = Object.entries(cxrDays()).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 12).map(([d, v]) => {
+    const x = cxrDayOf(v), t = CXR.byId[x.id], q = t ? x.miss.map(i => t.q[i - 1]).filter(Boolean) : [];
+    return q.length ? `${d} "${t.title}" (${t.k === "listen" ? "heard" : "read"}): ${q.map(y => `${y.q} → ${y.o[0]}`).join(" | ")}` : "";
+  }).filter(Boolean);
+  return rows.length ? `Comprehension questions I missed (question → right answer): ${rows.join(" · ")}` : "";
 }
 // The learning log's line, for a tutor: by name, best score each.
 function cxrLearnLine() {

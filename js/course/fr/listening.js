@@ -21,7 +21,7 @@ cxTexts([
     ],
     gloss: [["le rayon", "la sección"], ["goûter", "probar"]] },
 
-  { id: "ls.lost", k: "listen", lv: "A2", sec: "s1.pc", kind: "Conversación en una ventanilla", title: "Aux objets trouvés",
+  { id: "ls.lost", k: "listen", lv: "A2", sec: "s1.pc", kind: "Conversación en una ventanilla", title: "Aux objets trouvés", voices: { "L'employé": "m" },
     lines: [["L'employé", "Bonjour, madame. Je peux vous aider ?"], ["Elena", "Bonjour. J'ai oublié mon sac à dos dans le bus, hier soir."], ["L'employé", "Quelle ligne avez-vous prise ?"], ["Elena", "La neuf, vers dix-huit heures. C'est un petit sac bleu."], ["L'employé", "Et qu'est-ce qu'il y avait dedans ?"], ["Elena", "Une veste, un livre et mes clés. Heureusement, mon portefeuille était dans ma poche."], ["L'employé", "Voyons… J'ai bien un sac bleu, mais on l'a trouvé dans la ligne douze et il est vide. Le vôtre n'est pas encore arrivé."], ["Elena", "Je reviens demain, alors ?"], ["L'employé", "Ce n'est pas la peine. Laissez-moi votre numéro et je vous appelle."]],
     q: [
       { q: "Où est-ce qu'Elena a oublié son sac ?", o: ["dans le bus", "dans le métro", "au bureau"], why: "«J'ai oublié mon sac à dos **dans le bus**.»" },
@@ -41,7 +41,7 @@ cxTexts([
     ],
     gloss: [["l'arrêt", "la parada"], ["juste en face", "justo enfrente"], ["taper", "aquí: marcar (una tecla)"]] },
 
-  { id: "ls.swap", k: "listen", lv: "A2", sec: "s1.modal", kind: "Mensaje de un colega", title: "Tu peux me remplacer ?",
+  { id: "ls.swap", k: "listen", lv: "A2", sec: "s1.modal", kind: "Mensaje de un colega", title: "Tu peux me remplacer ?", voice: "m",
     lines: ["Salut Marco, c'est Bruno.", "Écoute, j'ai un problème : ma fille a de la fièvre et elle ne peut pas aller à l'école demain.", "Ma femme est à Bordeaux toute la semaine, alors je dois rester à la maison.", "Est-ce que tu peux travailler à ma place ? Je commence à six heures et je finis à quatorze heures.", "En échange, je prends ton samedi. Comme ça, tu as tout le week-end !", "Le chef est déjà au courant, il est d'accord.", "Envoie-moi un message ce soir pour me dire si c'est possible. Merci !"],
     q: [
       { q: "Pourquoi est-ce que Bruno ne travaille pas demain ?", o: ["Sa fille est malade.", "Il est malade.", "Il va à Bordeaux."], why: "«**ma fille a de la fièvre**». En Burdeos está su esposa." },
@@ -91,6 +91,7 @@ cxTexts([
       { q: "Où va le train ?", o: ["à Marseille", "à Versailles", "à Montpellier"], why: "«pour **Marseille**»" },
       { q: "De quelle voie est-ce qu'il part ?", o: ["de la voie 7", "de la voie 4", "de la voie 12"], why: "«de la voie **sept**, et **non** de la voie quatre»" },
       { q: "Quel est le problème ?", o: ["Il est en retard.", "Il est annulé.", "Il est complet."], why: "«Il a **vingt minutes de retard**.»" },
+      { q: "Où sont les voitures de première classe ?", o: ["à l'avant du train", "au milieu du train", "à l'arrière du train"], why: "«Les voitures de première classe sont **en tête du train**.»" },
       { q: "On peut manger au restaurant du train.", o: ["Faux", "Vrai"], why: "«**Il n'y a pas de restaurant** dans ce train.»" },
     ],
     gloss: [["la voie", "la vía"], ["en tête", "al frente"], ["le hall", "el vestíbulo"]] },
@@ -106,11 +107,12 @@ cxTexts([
     ],
     gloss: [["coucou", "hola (entre amigos)"], ["offrir", "regalar"], ["chacun", "cada quien"]] },
 
-  { id: "ls.m.neigh", k: "listen", lv: "A2", mock: true, sec: "s1.comp", kind: "Conversación en la escalera", title: "La nouvelle voisine",
+  { id: "ls.m.neigh", k: "listen", lv: "A2", mock: true, sec: "s1.comp", kind: "Conversación en la escalera", title: "La nouvelle voisine", voices: { "Paul": "m" },
     lines: [["Paul", "Bonsoir ! Vous êtes la nouvelle voisine du deuxième ?"], ["Inès", "Oui, c'est ça. Je m'appelle Inès. On a emménagé la semaine dernière, mon mari, notre chien et moi."], ["Paul", "Enchanté, moi, c'est Paul. J'habite ici depuis vingt ans. L'appartement vous plaît ?"], ["Inès", "Beaucoup ! Il est plus clair que notre ancien appartement. Mais je ne sais pas où mettre les bouteilles."], ["Paul", "Il y a un conteneur au coin de la rue. Mais jamais après vingt-deux heures, sinon madame Vasseur se fâche !"], ["Inès", "Merci du conseil. Au fait, samedi, on fait une petite fête. Vous voulez venir ?"], ["Paul", "Samedi, je suis chez ma sœur. Mais venez prendre un café chez moi dimanche !"], ["Inès", "Avec plaisir. J'apporterai un gâteau."]],
     q: [
       { q: "Pourquoi est-ce qu'Inès aime son appartement ?", o: ["Il a plus de lumière que l'autre.", "Il est plus grand que l'autre.", "Il est moins cher que l'autre."], why: "«Il est **plus clair** que notre ancien appartement.»" },
       { q: "Quand est-ce qu'il ne faut pas jeter les bouteilles ?", o: ["tard le soir", "le matin", "le dimanche"], why: "«**jamais après vingt-deux heures**»" },
+      { q: "Qui se fâche à cause du bruit ?", o: ["Mme Vasseur", "le mari d'Inès", "la sœur de Paul"], why: "«… sinon **madame Vasseur se fâche** !»" },
       { q: "Paul ira à la fête.", o: ["Faux", "Vrai"], why: "«Samedi, je suis **chez ma sœur**.»" },
       { q: "Qu'est-ce qu'ils vont faire dimanche ?", o: ["boire un café ensemble", "promener le chien", "aller chez la sœur de Paul"], why: "«venez **prendre un café** chez moi dimanche»" },
     ],
@@ -127,7 +129,7 @@ cxTexts([
     ],
     gloss: [["le comptable", "el contador"], ["à distance", "a distancia"], ["partagé", "compartido"], ["l'informaticien", "el ingeniero en sistemas"]] },
 
-  { id: "ls.m.library", k: "listen", lv: "B1", mock: true, sec: "s2.on", kind: "Entrevista de radio", title: "Une bibliothèque sans livres",
+  { id: "ls.m.library", k: "listen", lv: "B1", mock: true, sec: "s2.on", kind: "Entrevista de radio", title: "Une bibliothèque sans livres", voices: { "Le journaliste": "m" },
     lines: [["Le journaliste", "Madame Morel, dans votre bibliothèque, on peut emprunter une perceuse, mais pas un roman. Expliquez-nous."], ["Mme Morel", "C'est une bibliothèque d'objets. On y trouve des outils, des tentes, des machines à coudre… Tout ce qu'on utilise deux fois par an."], ["Le journaliste", "D'où vient l'idée ?"], ["Mme Morel", "Un jour, j'ai voulu acheter une échelle pour changer une ampoule. Mon voisin en avait une, et le voisin du dessous aussi. Je me suis dit que c'était absurde."], ["Le journaliste", "Combien ça coûte ?"], ["Mme Morel", "Vingt-cinq euros par an, et ensuite, chaque objet est gratuit pendant une semaine. Si on le rend en retard, on n'a pas d'amende, mais on doit nous aider une heure le samedi."], ["Le journaliste", "Et les objets reviennent en bon état ?"], ["Mme Morel", "Presque toujours. En trois ans, on n'en a perdu que deux. Le plus dur, ce n'est pas la casse : c'est de trouver de la place. Les gens nous donnent trop de choses !"]],
     q: [
       { q: "Qu'est-ce qu'on emprunte dans cette bibliothèque ?", o: ["des objets qu'on utilise rarement", "des romans et des films", "des livres sur le bricolage"], why: "«Tout ce qu'on utilise **deux fois par an**.»" },
@@ -137,4 +139,289 @@ cxTexts([
       { q: "Quel est le plus grand problème ?", o: ["le manque de place", "les objets cassés", "les objets perdus"], why: "«Le plus dur … c'est de **trouver de la place**.»" },
     ],
     gloss: [["emprunter", "pedir prestado"], ["la perceuse", "el taladro"], ["l'échelle", "la escalera de mano"], ["l'amende", "la multa"], ["la casse", "lo que se rompe"]] },
+
+  // ── más para escuchar, A1 y A2 (para Hoy: uno por semana) ──
+  { id: "ls.radio", k: "listen", lv: "A1", sec: "s0.plural", kind: "Juego en la radio", title: "Qui est-ce ?",
+    lines: ["Bonjour, c'est Radio Midi, et voici notre jeu : qui est-ce ?", "C'est une femme. Elle est grande et elle a les cheveux courts et noirs.", "Elle est française, mais ses parents sont sénégalais.", "Une actrice ? Non ! Elle chante des chansons tristes et des chansons d'amour.", "Elle a deux enfants et elle habite à Marseille, près de la mer.", "Vous avez la réponse ? Vous gagnez deux billets pour son concert !"],
+    q: [
+      { q: "Comment sont ses cheveux ?", o: ["courts et noirs", "longs et noirs", "courts et blonds"], why: "«Elle a les cheveux **courts et noirs**.»" },
+      { q: "Quel est son travail ?", o: ["Elle est chanteuse.", "Elle est actrice.", "Elle est professeure."], why: "«Une actrice ? **Non !** **Elle chante** des chansons …»" },
+      { q: "Elle a trois enfants.", o: ["Faux", "Vrai"], why: "«Elle a **deux enfants**.»" },
+      { q: "Qu'est-ce qu'on gagne ?", o: ["des billets de concert", "un disque", "un voyage à Marseille"], why: "«Vous gagnez **deux billets pour son concert** !»" },
+    ],
+    gloss: [["les cheveux", "el pelo"], ["court", "corto"], ["la chanson", "la canción"], ["gagner", "ganar"]] },
+
+  { id: "ls.phone", k: "listen", lv: "A1", sec: "s0.wq", kind: "Conversación por teléfono", title: "Où est-ce que tu es ?", voices: { "Nico": "m" },
+    lines: [["Nico", "Allô, Emma ? Où est-ce que tu es ?"], ["Emma", "Je suis devant le cinéma. Et toi ?"], ["Nico", "Moi aussi, je suis devant le cinéma !"], ["Emma", "Quel cinéma ? Moi, je suis place Bellecour."], ["Nico", "Ah non ! Moi, je suis au cinéma de la gare. À quelle heure est le film ?"], ["Emma", "À huit heures. Il est huit heures moins vingt."], ["Nico", "Bon, j'arrive. Je prends le métro, c'est dix minutes."], ["Emma", "D'accord. J'achète les billets, et toi, tu paies les glaces !"]],
+    q: [
+      { q: "Où est Emma ?", o: ["place Bellecour", "à la gare", "dans le métro"], why: "«Moi, je suis **place Bellecour**.»" },
+      { q: "À quelle heure est le film ?", o: ["à 8 heures", "à 7 h 40", "à 8 h 20"], why: "«**À huit heures.** Il est huit heures moins vingt.»" },
+      { q: "Comment vient Nico ?", o: ["en métro", "à pied", "en bus"], why: "«**Je prends le métro**, c'est dix minutes.»" },
+      { q: "Qui paie les glaces ?", o: ["Nico", "Emma", "les deux"], why: "Emma dice: «J'achète les billets, et **toi, tu paies les glaces** !»" },
+    ],
+    gloss: [["allô", "bueno (por teléfono)"], ["moins vingt", "veinte para las…"], ["j'arrive", "ya voy"], ["la glace", "el helado"]] },
+
+  { id: "ls.schoolday", k: "listen", lv: "A1", sec: "s0.verbs", kind: "Mensaje de voz de una mamá", title: "Ce soir, les enfants",
+    lines: ["Salut Marc, c'est Hélène. Je finis tard ce soir, alors voilà le programme.", "Léo sort de l'école à quatre heures et demie. Il va avoir faim : prends une banane pour lui.", "Il a perdu son bonnet hier. Demande à sa maîtresse, s'il te plaît.", "Après, vous allez chercher Alice à la piscine. Elle finit à cinq heures.", "Pour le dîner, il y a de la soupe dans le frigo. Et choisis un film court : à neuf heures, ils dorment !", "Merci, tu es un ange. Je rentre vers dix heures."],
+    q: [
+      { q: "Pourquoi est-ce que Marc aide Hélène ?", o: ["Elle travaille tard.", "Elle est malade.", "Elle est à la piscine."], why: "«**Je finis tard ce soir.**»" },
+      { q: "Qu'est-ce que Marc apporte à l'école ?", o: ["un fruit", "un bonnet", "un film"], why: "«Il va avoir faim : **prends une banane** pour lui.»" },
+      { q: "Qu'est-ce que Marc demande à la maîtresse ?", o: ["où est le bonnet", "l'heure de la piscine", "le numéro d'Hélène"], why: "«**Il a perdu son bonnet** hier. Demande à sa maîtresse.»" },
+      { q: "Les enfants dorment quand Hélène rentre.", o: ["Vrai", "Faux"], why: "«**À neuf heures**, ils dorment» y ella «rentre **vers dix heures**»." },
+    ],
+    gloss: [["le bonnet", "el gorro"], ["la maîtresse", "la maestra"], ["le frigo", "el refri"], ["un ange", "un ángel"]] },
+
+  { id: "ls.keys", k: "listen", lv: "A2", sec: "s1.cod", kind: "Conversación en casa", title: "Où sont les clés ?", voices: { "Olivier": "m" },
+    lines: [["Olivier", "Nadège, tu as vu les clés de la voiture ?"], ["Nadège", "Tu les as mises dans le panier de l'entrée, comme toujours."], ["Olivier", "Non, je les ai cherchées là, et aussi dans ma veste. Je dois partir dans dix minutes !"], ["Nadège", "Tu as pris la voiture hier soir ?"], ["Olivier", "Oui, pour aller chercher les pizzas. Après, j'ai posé les cartons dans la cuisine."], ["Nadège", "Et les cartons, tu les as jetés ?"], ["Olivier", "Oui, ce matin… Oh non. Dans la poubelle jaune, devant l'immeuble !"], ["Nadège", "Alors cours ! Le camion passe à huit heures, et il est huit heures moins cinq."], ["Olivier", "J'y vais ! Garde mon café au chaud."], ["Nadège", "Olivier, attends ! Elles sont là, sous le journal. Olivier ? Il est déjà parti."]],
+    q: [
+      { q: "Où est-ce qu'Olivier met ses clés d'habitude ?", o: ["dans un panier", "dans sa veste", "dans la cuisine"], why: "«Tu les as mises **dans le panier de l'entrée**, comme toujours.»" },
+      { q: "Pourquoi est-ce qu'il a pris la voiture hier ?", o: ["pour le dîner", "pour son travail", "pour jeter des cartons"], why: "«Oui, **pour aller chercher les pizzas**.»" },
+      { q: "Quand est-ce que le camion passe ?", o: ["dans cinq minutes", "dans dix minutes", "dans une heure"], why: "«Le camion passe **à huit heures**, et il est **huit heures moins cinq**.»" },
+      { q: "Les clés sont dans l'appartement.", o: ["Vrai", "Faux"], why: "«Elles sont là, **sous le journal**.»" },
+      { q: "Que fait Olivier à la fin ?", o: ["Il court dehors pour rien.", "Il boit son café.", "Il part en voiture."], why: "Nadège encuentra las llaves, pero «**il est déjà parti**»." },
+    ],
+    gloss: [["le panier", "la canasta"], ["jeter", "tirar"], ["le camion", "el camión (aquí: el de la basura)"], ["au chaud", "caliente"], ["d'habitude", "normalmente"]] },
+
+  { id: "ls.gift", k: "listen", lv: "A2", sec: "s1.verbcod", kind: "Consejos en la radio", title: "Bien choisir un cadeau", voice: "m",
+    lines: ["Bonjour à tous ! Aujourd'hui, on parle de cadeaux.", "Mon premier conseil : écoutez vos amis pendant l'année. Ils vous donnent souvent des idées, mais on oublie. Moi, j'écris tout dans mon téléphone.", "Deuxième conseil : n'offrez pas de parfum, c'est trop personnel. Et si votre ami est allergique ?", "Pour les grands-parents, un objet n'est pas toujours une bonne idée : ils ont déjà beaucoup de choses. Offrez-leur plutôt une sortie avec vous, au cinéma ou au restaurant.", "Aux enfants, demandez un dessin de leur cadeau idéal. Vous allez rire, et vous allez comprendre.", "Enfin, gardez toujours le ticket de caisse. Ma tante m'a offert trois fois le même livre. Je lui ai dit merci trois fois, bien sûr."],
+    q: [
+      { q: "Que fait l'homme pour ne pas oublier les idées ?", o: ["Il les note.", "Il les dit à ses amis.", "Il achète le cadeau tout de suite."], why: "«Moi, **j'écris tout dans mon téléphone**.»" },
+      { q: "Qu'est-ce qu'il ne faut pas offrir, d'après lui ?", o: ["un parfum", "un livre", "un dessin"], why: "«**N'offrez pas de parfum**, c'est trop personnel.»" },
+      { q: "Quel est le bon cadeau pour les grands-parents ?", o: ["du temps avec eux", "un bel objet", "de l'argent"], why: "«Offrez-leur plutôt **une sortie avec vous**.»" },
+      { q: "Sa tante lui a offert trois livres différents.", o: ["Faux", "Vrai"], why: "«Ma tante m'a offert **trois fois le même livre**.»" },
+      { q: "Est-ce qu'il a dit la vérité à sa tante ?", o: ["Non, il a dit merci.", "Oui, tout de suite.", "Oui, la troisième fois."], why: "«**Je lui ai dit merci trois fois**, bien sûr.»" },
+    ],
+    gloss: [["offrir", "regalar"], ["la sortie", "la salida, el paseo"], ["plutôt", "mejor, más bien"], ["le dessin", "el dibujo"], ["la vérité", "la verdad"]] },
+
+  { id: "ls.recipe", k: "listen", lv: "A2", sec: "s1.yen", kind: "Receta en la radio", title: "Les crêpes de Bretagne",
+    lines: ["Ce matin, on fait des crêpes ! C'est facile, et les enfants adorent en faire.", "Pour quinze crêpes, il faut deux cent cinquante grammes de farine, un demi-litre de lait, trois œufs et un peu de beurre. Du sucre ? N'en mettez pas dans la pâte, on en met après.", "Dans un saladier, mélangez la farine et les œufs. Ajoutez le lait petit à petit.", "Maintenant, le secret : laissez la pâte une heure au frigo. Oui, une heure ! Allez vous promener, et n'y pensez plus.", "Faites chauffer la poêle avec un peu de beurre. La première crêpe est toujours ratée, c'est normal. Chez moi, on la donne au cuisinier.", "Et pour finir ? Moi, j'y mets du citron et du sucre. Mon mari, lui, préfère le fromage. Bon appétit !"],
+    q: [
+      { q: "Combien d'œufs est-ce qu'il faut ?", o: ["trois", "deux", "quinze"], why: "«… un demi-litre de lait, **trois œufs** et un peu de beurre.»" },
+      { q: "Quand est-ce qu'on met le sucre ?", o: ["à la fin", "avec la farine", "avec le lait"], why: "«**N'en mettez pas dans la pâte**, on en met **après**.»" },
+      { q: "Qu'est-ce qu'il faut faire avant la cuisson ?", o: ["attendre une heure", "laver la poêle", "couper le fromage"], why: "«**Laissez la pâte une heure** au frigo.»" },
+      { q: "C'est normal de rater la première crêpe.", o: ["Vrai", "Faux"], why: "«La première crêpe est **toujours ratée**, c'est normal.»" },
+      { q: "Comment est-ce que son mari mange les crêpes ?", o: ["avec du fromage", "avec du citron", "avec du beurre"], why: "«Mon mari, lui, **préfère le fromage**.»" },
+    ],
+    gloss: [["le saladier", "el tazón grande"], ["la farine", "la harina"], ["la pâte", "la masa"], ["mélanger", "mezclar"], ["la poêle", "la sartén"], ["raté", "fallido, que salió mal"]] },
+
+  { id: "ls.parking", k: "listen", lv: "A2", sec: "s1.prep", kind: "Conversación por teléfono", title: "Je suis devant chez toi", voices: { "Simon": "m" },
+    lines: [["Simon", "Allô, Jeanne ? Je suis en bas de chez toi, mais je ne trouve pas la porte."], ["Jeanne", "Tu es de quel côté ? Devant la pharmacie ?"], ["Simon", "Non, à côté d'une école, avec un grand arbre."], ["Jeanne", "Alors, tu es derrière l'immeuble. Fais le tour, passe entre l'école et le garage."], ["Simon", "D'accord, je marche… Je vois une porte verte."], ["Jeanne", "Ce n'est pas la bonne, c'est la cave. Continue jusqu'à la porte bleue, en face de l'arrêt de bus."], ["Simon", "Ça y est. Il y a un code ?"], ["Jeanne", "Oui, 47 B 12. Ensuite, monte au quatrième, c'est la porte de gauche. L'ascenseur est au fond, derrière l'escalier."], ["Simon", "Le quatrième ? Avec ta machine à coudre dans les bras, heureusement, il y a un ascenseur !"], ["Jeanne", "Ah… Il est en panne depuis hier. Attends-moi, je descends !"]],
+    q: [
+      { q: "Où est Simon au début ?", o: ["derrière l'immeuble", "devant la pharmacie", "dans la cave"], why: "«Alors, tu es **derrière l'immeuble**.»" },
+      { q: "Quelle est la bonne porte ?", o: ["la porte bleue", "la porte verte", "la porte de l'école"], why: "«Continue jusqu'à **la porte bleue**, en face de l'arrêt de bus.»" },
+      { q: "À quel étage habite Jeanne ?", o: ["au quatrième", "au septième", "au deuxième"], why: "«Ensuite, monte **au quatrième**.»" },
+      { q: "Qu'est-ce que Simon apporte ?", o: ["une machine", "un arbre", "des médicaments"], why: "«Avec ta **machine à coudre** dans les bras …»" },
+      { q: "Pourquoi est-ce que Jeanne descend ?", o: ["pour aider Simon", "pour donner le code", "pour prendre le bus"], why: "El elevador «**est en panne** depuis hier»: hay que subir la máquina por la escalera." },
+    ],
+    gloss: [["en bas", "abajo"], ["faire le tour", "dar la vuelta"], ["la cave", "el sótano"], ["au fond", "al fondo"], ["la machine à coudre", "la máquina de coser"]] },
+
+  { id: "ls.neighbour", k: "listen", lv: "A2", sec: "s3.greet", kind: "Conversación en una fiesta", title: "On se connaît ?", voices: { "Mehdi": "m" },
+    lines: [["Mehdi", "Bonsoir ! Je crois qu'on ne se connaît pas. Moi, c'est Mehdi, un collègue de Laure."], ["Camille", "Enchantée. Moi, c'est Camille. Laure et moi, on a été voisines pendant trois ans, à Lille."], ["Mehdi", "Tu es venue de Lille pour la fête ?"], ["Camille", "Non, j'habite à Rennes depuis septembre. Je suis dentiste, j'ai trouvé un cabinet ici."], ["Mehdi", "Dentiste ! Alors, je ferme la bouche."], ["Camille", "Tout le monde me dit ça. Et toi, tu travailles aussi à la bibliothèque ?"], ["Mehdi", "Oui, avec les enfants. Je leur lis des histoires le mercredi. Tu connais déjà un peu la ville ?"], ["Camille", "Pas beaucoup. Je connais mon cabinet et le supermarché."], ["Mehdi", "C'est triste ! Samedi, on va au marché des Lices avec Laure. C'est le plus beau de la région. Tu veux venir ?"], ["Camille", "Avec plaisir. À quelle heure ?"], ["Mehdi", "Neuf heures et demie, devant l'église. Et on y mange des galettes, c'est la règle."]],
+    q: [
+      { q: "Comment est-ce que Camille connaît Laure ?", o: ["Elles ont été voisines.", "Elles travaillent ensemble.", "Elles sont sœurs."], why: "«Laure et moi, **on a été voisines** pendant trois ans, à Lille.»" },
+      { q: "Pourquoi est-ce que Camille habite à Rennes ?", o: ["pour son travail", "pour ses études", "pour être avec Laure"], why: "«Je suis dentiste, **j'ai trouvé un cabinet ici**.»" },
+      { q: "Que fait Mehdi le mercredi ?", o: ["Il lit pour les enfants.", "Il va au marché.", "Il va chez le dentiste."], why: "«**Je leur lis des histoires** le mercredi.»" },
+      { q: "Camille connaît bien la ville.", o: ["Faux", "Vrai"], why: "«**Pas beaucoup.** Je connais mon cabinet et le supermarché.»" },
+      { q: "Que vont-ils faire samedi ?", o: ["aller au marché", "visiter l'église", "cuisiner des galettes"], why: "«Samedi, **on va au marché** des Lices avec Laure.»" },
+    ],
+    gloss: [["le cabinet", "el consultorio"], ["fermer", "cerrar"], ["la galette", "crepa salada de Bretaña"], ["la règle", "la regla"]] },
+
+  { id: "ls.morning", k: "listen", lv: "A2", sec: "s1.refl", kind: "Entrevista en la radio", title: "Se lever à trois heures", voices: { "Rémi": "m" },
+    lines: [["La journaliste", "Rémi, vous êtes conducteur de métro. Demain, vous commencez à quelle heure ?"], ["Rémi", "À quatre heures et demie. Donc, je me lève à trois heures, comme tous les matins."], ["La journaliste", "Vous vous couchez quand ?"], ["Rémi", "À vingt heures. Mes filles se moquent de moi : elles se couchent après leur père !"], ["La journaliste", "Vous vous habituez à ces horaires ?"], ["Rémi", "Le soir, oui. Le matin, jamais. J'ai trois réveils, et le dernier est dans la salle de bains. Je suis obligé de me lever pour l'arrêter."], ["La journaliste", "Qu'est-ce que vous aimez dans ce métier ?"], ["Rémi", "Le premier métro. Les gens se connaissent, ils se disent bonjour. Il y a un cuisinier, deux infirmières… À huit heures, plus personne ne se regarde."], ["La journaliste", "Et l'après-midi ?"], ["Rémi", "Je finis à midi. Je vais chercher mes filles à l'école tous les jours, et ça, mes amis avec un travail de bureau ne peuvent pas le faire."]],
+    q: [
+      { q: "À quelle heure est-ce que Rémi se lève demain ?", o: ["à 3 heures", "à 4 h 30", "à 8 heures"], why: "«Donc, **je me lève à trois heures**.» A las 4:30 empieza a trabajar." },
+      { q: "Pourquoi est-ce que ses filles rient ?", o: ["Il se couche avant elles.", "Il dort dans la salle de bains.", "Il n'entend pas son réveil."], why: "«**Elles se couchent après leur père** !»" },
+      { q: "Pourquoi est-ce qu'il y a un réveil dans la salle de bains ?", o: ["pour se lever vraiment", "pour ne pas réveiller ses filles", "parce qu'il est trop bruyant"], why: "«**Je suis obligé de me lever** pour l'arrêter.»" },
+      { q: "Comment sont les gens dans le premier métro ?", o: ["Ils se parlent.", "Ils dorment.", "Ils ne se regardent pas."], why: "«Les gens se connaissent, **ils se disent bonjour**.»" },
+      { q: "L'après-midi, Rémi a du temps pour ses filles.", o: ["Vrai", "Faux"], why: "«Je finis à midi. **Je vais chercher mes filles à l'école** tous les jours.»" },
+    ],
+    gloss: [["le conducteur", "el conductor"], ["le réveil", "el despertador"], ["se moquer de", "burlarse de"], ["s'habituer à", "acostumbrarse a"]] },
+
+  { id: "ls.storm", k: "listen", lv: "A2", sec: "s1.pcim", kind: "Anécdota en un pódcast", title: "La nuit de l'orage",
+    lines: ["C'était en août, j'avais dix-neuf ans et je travaillais dans un camping au bord d'un lac.", "Un soir, il faisait très lourd et personne ne dormait. Vers minuit, l'orage est arrivé d'un coup.", "Le vent était si fort qu'une tente s'est envolée. Elle était vide, heureusement : la famille était aux douches !", "J'ai ouvert la salle de jeux et tout le monde est venu, en pyjama, avec des lampes et des couvertures. Nous étions quatre-vingts dans une pièce pour trente personnes.", "Les enfants avaient peur, alors un vieux monsieur hollandais a commencé à chanter. Il chantait faux, mais très fort. On n'entendait plus l'orage.", "Le matin, le soleil brillait. On a retrouvé la tente dans un arbre, à deux cents mètres.", "La famille du vieux monsieur revient encore chaque été. Et moi, maintenant, je suis la directrice du camping."],
+    q: [
+      { q: "Que faisait la femme cet été-là ?", o: ["Elle travaillait.", "Elle était en vacances.", "Elle faisait des études."], why: "«… **je travaillais dans un camping** au bord d'un lac.»" },
+      { q: "Où était la famille quand la tente s'est envolée ?", o: ["aux douches", "dans la tente", "au bord du lac"], why: "«Elle était vide, heureusement : la famille **était aux douches** !»" },
+      { q: "Pourquoi est-ce que le monsieur a chanté ?", o: ["Les enfants avaient peur.", "Il ne pouvait pas dormir.", "C'était son anniversaire."], why: "«**Les enfants avaient peur**, alors un vieux monsieur hollandais a commencé à chanter.»" },
+      { q: "Le monsieur chantait mal.", o: ["Vrai", "Faux"], why: "«**Il chantait faux**, mais très fort.»" },
+      { q: "Où est-ce qu'on a retrouvé la tente ?", o: ["dans un arbre", "dans le lac", "dans la salle de jeux"], why: "«On a retrouvé la tente **dans un arbre**.»" },
+    ],
+    gloss: [["l'orage", "la tormenta"], ["il fait lourd", "hace bochorno"], ["s'envoler", "salir volando"], ["la couverture", "la cobija"], ["chanter faux", "desafinar"]] },
+
+  { id: "ls.flat", k: "listen", lv: "A2", sec: "s1.comp", kind: "Conversación entre una pareja", title: "Lequel est le mieux ?", voices: { "Adrien": "m" },
+    lines: [["Clara", "Alors, on choisit quel appartement ? Il faut répondre ce soir."], ["Adrien", "Moi, je préfère l'appartement de la rue Pasteur. Il est plus grand, et il y a deux chambres."], ["Clara", "Oui, mais il est plus cher : quatre-vingts euros de plus par mois. Et il est au rez-de-chaussée, il est moins lumineux."], ["Adrien", "L'autre est au sixième sans ascenseur ! Tu imagines, avec les courses ?"], ["Clara", "On fera du sport. Et il est aussi près de ton travail que le premier."], ["Adrien", "C'est vrai. Et le bruit ? La rue Pasteur est la plus calme du quartier."], ["Clara", "Hum. Et si ta mère vient nous voir ? Elle ne montera pas six étages."], ["Adrien", "Tu vois ! Donc, la rue Pasteur ?"], ["Clara", "Attends, justement. Elle vient déjà tous les dimanches…"], ["Adrien", "Clara !"], ["Clara", "Je plaisante. D'accord pour la rue Pasteur, mais tu m'achètes des lampes. Beaucoup de lampes."]],
+    q: [
+      { q: "Pourquoi est-ce qu'Adrien préfère la rue Pasteur ?", o: ["Il y a plus de place.", "C'est moins cher.", "C'est plus lumineux."], why: "«**Il est plus grand**, et il y a deux chambres.»" },
+      { q: "Quel est le problème de l'autre appartement ?", o: ["Il faut monter à pied.", "Il est loin du travail.", "Il est trop cher."], why: "«L'autre est au sixième **sans ascenseur** !»" },
+      { q: "Les deux appartements sont à la même distance du travail d'Adrien.", o: ["Vrai", "Faux"], why: "«Il est **aussi près de ton travail que** le premier.»" },
+      { q: "Comment est la rue Pasteur ?", o: ["Elle est calme.", "Elle est près du métro.", "Elle a beaucoup de magasins."], why: "«La rue Pasteur est **la plus calme** du quartier.»" },
+      { q: "Pourquoi est-ce que Clara veut des lampes ?", o: ["L'appartement est sombre.", "C'est un cadeau pour la mère.", "Les lampes sont cassées."], why: "«… il est **moins lumineux**»: está en planta baja." },
+    ],
+    gloss: [["le rez-de-chaussée", "la planta baja"], ["lumineux", "luminoso"], ["les courses", "las compras, el mandado"], ["plaisanter", "bromear"], ["sombre", "oscuro"]] },
+
+  { id: "ls.garage", k: "listen", lv: "A2", sec: "s1.inf", kind: "Mensaje de una clienta", title: "Un message pour le garage",
+    lines: ["Bonjour, c'est madame Kaplan. Je vous ai laissé ma voiture hier, une petite Renault grise.", "Vous m'avez promis de m'appeler avant midi, et il est déjà seize heures. J'essaie de vous joindre depuis ce matin, mais personne ne répond.", "Avant de changer les freins, dites-moi le prix, s'il vous plaît. L'année dernière, j'ai oublié de le demander, et j'ai eu une mauvaise surprise.", "J'ai aussi besoin de récupérer le siège de mon petit-fils. Il est à l'arrière. Je vais passer le prendre ce soir, sans rien payer, j'espère !", "Et si vous n'avez pas encore commencé à travailler sur la voiture, ce n'est pas grave. Je n'en ai pas besoin avant vendredi.", "Merci de me rappeler, même tard. Je me couche rarement avant minuit."],
+    q: [
+      { q: "Pourquoi est-ce que Mme Kaplan n'est pas contente ?", o: ["Le garage n'a pas appelé.", "La voiture n'est pas grise.", "Le prix est trop élevé."], why: "«**Vous m'avez promis de m'appeler avant midi**, et il est déjà seize heures.»" },
+      { q: "Qu'est-ce qu'elle veut savoir avant la réparation ?", o: ["combien ça coûte", "combien de temps ça dure", "qui va travailler sur la voiture"], why: "«Avant de changer les freins, **dites-moi le prix**.»" },
+      { q: "Qu'est-ce qu'elle va chercher ce soir ?", o: ["le siège d'un enfant", "sa voiture", "la facture"], why: "«J'ai aussi besoin de récupérer **le siège de mon petit-fils**.»" },
+      { q: "Elle peut attendre la voiture jusqu'à vendredi.", o: ["Vrai", "Faux"], why: "«**Je n'en ai pas besoin avant vendredi.**»" },
+      { q: "Quand est-ce qu'on peut la rappeler ?", o: ["le soir aussi", "le matin seulement", "vendredi seulement"], why: "«Merci de me rappeler, **même tard**.»" },
+    ],
+    gloss: [["les freins", "los frenos"], ["joindre", "localizar, contactar"], ["récupérer", "recuperar, recoger"], ["le siège", "el asiento"], ["ce n'est pas grave", "no hay problema"]] },
+
+  { id: "ls.waiter", k: "listen", lv: "A2", sec: "s1.tout", kind: "Conversación en un restaurante", title: "Une table pour huit", voices: { "Le serveur": "m" },
+    lines: [["Le serveur", "Bonsoir, madame. Vous avez réservé ?"], ["La cliente", "Oui, au nom de Benali, pour huit personnes. On a un petit problème : on est dix."], ["Le serveur", "Dix… Toutes les grandes tables sont prises. Je peux vous donner deux tables de cinq, l'une à côté de l'autre."], ["La cliente", "C'est parfait. Dites-moi, plusieurs personnes ne mangent pas de viande. Qu'est-ce que vous avez pour elles ?"], ["Le serveur", "Chaque jour, nous avons deux plats végétariens. Ce soir, c'est un gratin de légumes ou des lasagnes aux champignons."], ["La cliente", "Très bien. Et est-ce qu'on peut payer séparément ?"], ["Le serveur", "Dix additions, c'est difficile. Mais chacun peut payer sa part par carte, si vous me dites les montants."], ["La cliente", "D'accord. Une dernière chose : c'est l'anniversaire de mon père. Vous avez quelques bougies ?"], ["Le serveur", "Bien sûr. Il a quel âge ?"], ["La cliente", "Soixante-dix-huit ans. Mais une seule bougie, ça suffit !"]],
+    q: [
+      { q: "Quel est le problème ?", o: ["Il y a deux personnes de plus.", "La réservation est pour demain.", "Deux personnes ne sont pas venues."], why: "«… **pour huit personnes**. On a un petit problème : **on est dix**.»" },
+      { q: "Qu'est-ce que le serveur propose ?", o: ["deux tables voisines", "une grande table", "une table dehors"], why: "«Je peux vous donner **deux tables de cinq**, l'une à côté de l'autre.»" },
+      { q: "Les végétariens peuvent choisir entre deux plats.", o: ["Vrai", "Faux"], why: "«Chaque jour, nous avons **deux plats végétariens**.»" },
+      { q: "Que répond le serveur pour l'addition ?", o: ["Chacun peut payer sa part.", "Il va préparer dix additions.", "Une seule personne doit payer."], why: "«Dix additions, c'est difficile. Mais **chacun peut payer sa part** par carte.»" },
+      { q: "Combien de bougies veut la cliente ?", o: ["une", "dix", "soixante-dix-huit"], why: "«Mais **une seule bougie**, ça suffit !»" },
+    ],
+    gloss: [["l'addition", "la cuenta"], ["la part", "la parte"], ["le montant", "el monto"], ["la bougie", "la vela"], ["ça suffit", "con eso basta"]] },
+
+  { id: "ls.pharmacy", k: "listen", lv: "A2", sec: "s3.health", kind: "Conversación en la farmacia", title: "Un rhume qui dure", voices: { "Le client": "m" },
+    lines: [["La pharmacienne", "Bonjour monsieur, qu'est-ce qui vous arrive ?"], ["Le client", "J'ai mal à la gorge depuis quatre jours, et je tousse surtout la nuit. Ma femme dort dans le salon à cause de moi."], ["La pharmacienne", "Vous avez de la fièvre ?"], ["Le client", "Lundi, j'avais trente-huit cinq, mais c'est fini."], ["La pharmacienne", "Bon. Je vous donne un sirop. Prenez-en une cuillère le soir, avant de vous coucher. Mais pas si vous conduisez, ça donne sommeil."], ["Le client", "Et pour la gorge ?"], ["La pharmacienne", "Des pastilles, six par jour au maximum. Et du thé avec du miel, ça marche aussi bien. Vous êtes allergique à quelque chose ?"], ["Le client", "À l'aspirine."], ["La pharmacienne", "Pas de problème, il n'y en a pas dedans. Si ça ne va pas mieux dans trois jours, allez voir un médecin."], ["Le client", "Et je peux aller travailler ? Je suis professeur de chant…"], ["La pharmacienne", "Alors là, monsieur, reposez votre voix !"]],
+    q: [
+      { q: "Pourquoi est-ce que sa femme dort dans le salon ?", o: ["Il tousse la nuit.", "Elle est malade aussi.", "Le lit est trop petit."], why: "«**Je tousse surtout la nuit.** Ma femme dort dans le salon à cause de moi.»" },
+      { q: "Le client a encore de la fièvre.", o: ["Faux", "Vrai"], why: "«Lundi, j'avais trente-huit cinq, mais **c'est fini**.»" },
+      { q: "Quand est-ce qu'il ne doit pas prendre le sirop ?", o: ["avant de conduire", "avant de dormir", "avec du thé"], why: "«Mais **pas si vous conduisez**, ça donne sommeil.»" },
+      { q: "Quand est-ce qu'il doit voir un médecin ?", o: ["si ça continue trois jours de plus", "si le sirop donne sommeil", "s'il tousse cette nuit"], why: "«**Si ça ne va pas mieux dans trois jours**, allez voir un médecin.»" },
+      { q: "Pourquoi est-ce qu'il ne doit pas travailler ?", o: ["Il chante dans son travail.", "Il travaille la nuit.", "Il travaille avec des malades."], why: "«Je suis **professeur de chant**…» — «… reposez votre voix !»" },
+    ],
+    gloss: [["le rhume", "el resfriado"], ["la gorge", "la garganta"], ["tousser", "toser"], ["la cuillère", "la cuchara, la cucharada"], ["le miel", "la miel"]] },
+
+  // ── más para escuchar, B1 ──
+  { id: "ls.lighthouse", k: "listen", lv: "B1", sec: "s2.rel", kind: "Audioguía", title: "Le phare et son dernier gardien",
+    lines: ["Bienvenue au phare de l'Ourle. Vous êtes au pied de l'escalier. Avant de monter, regardez la petite chambre qui se trouve à votre gauche.", "C'est ici que dormait Yann Le Bris, le dernier gardien, qui a vécu dans ce phare pendant vingt-six ans. Le lit que vous voyez est le sien. Il est courbe, comme le mur : les meubles normaux n'entraient pas ici.", "Le bateau qui apportait les provisions venait tous les quinze jours, sauf en hiver, où la mer était souvent trop forte. En 1974, Yann a passé cinquante-deux jours sans voir personne. Il ne mangeait plus que des pommes de terre.", "Sur la table, il y a un cahier où il notait le temps, les bateaux et, chaque dimanche, le titre du livre qu'il venait de finir. On en compte plus de neuf cents.", "Depuis 1991, la lampe s'allume toute seule. Maintenant, montez les 164 marches. La fenêtre où Yann prenait son café est la troisième, celle qui regarde le port."],
+    q: [
+      { q: "Pourquoi est-ce que le lit a une forme spéciale ?", o: ["Le mur est rond.", "Yann était très grand.", "Il vient d'un bateau."], why: "«Il est **courbe, comme le mur**.»" },
+      { q: "Quel était le problème en hiver ?", o: ["Le bateau ne pouvait pas toujours venir.", "La lampe ne marchait pas.", "Les visiteurs étaient trop nombreux."], why: "«… sauf en hiver, où **la mer était souvent trop forte**.»" },
+      { q: "Qu'est-ce qu'on apprend dans le cahier ?", o: ["Yann lisait beaucoup.", "Yann écrivait des romans.", "Yann dessinait des bateaux."], why: "«… **le titre du livre qu'il venait de finir**. On en compte plus de neuf cents.»" },
+      { q: "Aujourd'hui, quelqu'un doit encore allumer la lampe.", o: ["Faux", "Vrai"], why: "«Depuis 1991, la lampe **s'allume toute seule**.»" },
+      { q: "Qu'est-ce qu'on voit par la troisième fenêtre ?", o: ["le port", "l'escalier", "la chambre"], why: "«… la troisième, **celle qui regarde le port**.»" },
+    ],
+    gloss: [["le phare", "el faro"], ["courbe", "curvo"], ["le meuble", "el mueble"], ["les provisions", "los víveres"], ["la marche", "el escalón"]] },
+
+  { id: "ls.farewell", k: "listen", lv: "B1", sec: "s2.yen", kind: "Conversación entre compañeros", title: "Tu y as pensé ?", voices: { "Bruno": "m" },
+    lines: [["Fatou", "Bruno, le pot de départ de Michel, c'est vendredi. Tu y as pensé ?"], ["Bruno", "J'y pense depuis lundi, mais je ne m'en suis pas encore occupé. On a combien dans la cagnotte ?"], ["Fatou", "Cent quarante euros. Tout le monde a participé, sauf Régis, qui est en congé."], ["Bruno", "Et le cadeau ? Michel parle toujours de son jardin."], ["Fatou", "Justement, des outils de jardin, il en a déjà trop. J'en ai parlé avec sa femme. Il rêve plutôt d'apprendre la guitare, il en a même une vieille chez lui."], ["Bruno", "Alors, on lui offre des cours ! J'ai un ami professeur, je peux en parler avec lui ce soir."], ["Fatou", "Excellente idée. Il faut aussi réserver la salle du troisième."], ["Bruno", "Je m'en charge. Et le discours ?"], ["Fatou", "Le directeur veut le faire."], ["Bruno", "Oh non. Celui de Nicole a duré quarante minutes, les glaces ont fondu !"], ["Fatou", "Je sais. Je lui ai donc dit que la salle était libre une demi-heure seulement."]],
+    q: [
+      { q: "Pourquoi est-ce qu'il y a une fête vendredi ?", o: ["Michel quitte l'entreprise.", "Michel a cinquante ans.", "Michel revient de congé."], why: "«**Le pot de départ de Michel**, c'est vendredi.»" },
+      { q: "Pourquoi est-ce qu'ils n'achètent rien pour le jardin ?", o: ["Michel a déjà beaucoup d'outils.", "Michel n'a plus de jardin.", "C'est trop cher."], why: "«Justement, des outils de jardin, **il en a déjà trop**.»" },
+      { q: "Que va recevoir Michel ?", o: ["des cours de guitare", "une guitare neuve", "un livre de musique"], why: "«Il rêve plutôt d'apprendre la guitare.» — «Alors, **on lui offre des cours** !»" },
+      { q: "Qui réserve la salle ?", o: ["Bruno", "Fatou", "le directeur"], why: "«Il faut aussi réserver la salle du troisième.» — «**Je m'en charge.**»" },
+      { q: "Fatou a trouvé une solution pour avoir un discours court.", o: ["Vrai", "Faux"], why: "«Je lui ai donc dit que la salle était libre **une demi-heure seulement**.»" },
+    ],
+    gloss: [["le pot de départ", "el brindis de despedida"], ["la cagnotte", "la vaquita, el dinero juntado"], ["le discours", "el discurso"], ["fondre", "derretirse"], ["se charger de", "encargarse de"]] },
+
+  { id: "ls.riverclean", k: "listen", lv: "B1", sec: "s2.sj", kind: "Mensaje para voluntarios", title: "Rendez-vous au bord de la rivière",
+    lines: ["Bonjour à toutes et à tous, c'est Nadia, de l'association Rivière propre. Vous êtes soixante-deux à venir samedi, c'est un record !", "Il faut que vous soyez au pont Neuf à neuf heures. Nous formerons des groupes de six, et chaque groupe aura un morceau de rive.", "Il faut que chacun prenne des bottes et une bouteille d'eau. Les gants et les sacs, c'est nous qui les apportons. Pour les enfants de moins de douze ans, il faut qu'un adulte reste toujours à côté d'eux.", "Si vous trouvez un objet lourd, un vélo par exemple, n'essayez pas de le sortir seuls. Appelez-moi, les pompiers ont un petit camion sur place.", "L'année dernière, nous avons ramassé huit cents kilos de déchets, dont une baignoire. Personne ne sait comment elle est arrivée là.", "À treize heures, il y aura de la soupe pour tout le monde. Si la météo est trop mauvaise, il faudra que nous attendions une semaine. Dans ce cas, je vous écrirai vendredi soir. À samedi !"],
+    q: [
+      { q: "Qu'est-ce qu'il faut apporter ?", o: ["des bottes", "des gants", "des sacs"], why: "«Il faut que chacun prenne **des bottes** et une bouteille d'eau.» Lo demás lo lleva la asociación." },
+      { q: "Quelle est la règle pour les jeunes enfants ?", o: ["Un adulte les accompagne.", "Ils restent sur le pont.", "Ils ne peuvent pas venir."], why: "«Il faut **qu'un adulte reste toujours à côté d'eux**.»" },
+      { q: "Que faire si on trouve un vélo dans l'eau ?", o: ["téléphoner à Nadia", "le sortir tout de suite", "le laisser là"], why: "«N'essayez pas de le sortir seuls. **Appelez-moi.**»" },
+      { q: "Combien de personnes viennent d'habitude ?", o: ["moins de soixante-deux", "environ cent", "plus de huit cents"], why: "«Vous êtes soixante-deux à venir samedi, **c'est un record** !»" },
+      { q: "Nadia préviendra tout le monde si la météo est trop mauvaise.", o: ["Vrai", "Faux"], why: "«Dans ce cas, **je vous écrirai vendredi soir**.»" },
+    ],
+    gloss: [["la rive", "la orilla"], ["les bottes", "las botas"], ["les gants", "los guantes"], ["ramasser", "recoger"], ["les pompiers", "los bomberos"]] },
+
+  { id: "ls.survey", k: "listen", lv: "B1", sec: "s2.indq", kind: "Encuesta en la calle", title: "Vous avez deux minutes ?", voices: { "L'enquêteur": "m" },
+    lines: [["L'enquêteur", "Bonjour madame, je fais une enquête pour la ville. Vous pouvez me dire comment vous êtes venue au centre aujourd'hui ?"], ["Mme Renaud", "À pied, parce que le bus 7 n'est pas passé. J'aimerais bien savoir pourquoi, d'ailleurs."], ["L'enquêteur", "Je le noterai. Est-ce que je peux vous demander ce que vous êtes venue faire ?"], ["Mme Renaud", "Je suis allée chez l'opticien, et maintenant je cherche un café où on peut s'asseoir au soleil."], ["L'enquêteur", "Et ce qui vous manque le plus dans le centre ?"], ["Mme Renaud", "Des bancs ! J'ai soixante-dix-neuf ans. Il y a des vitrines magnifiques, mais je ne sais jamais où je pourrai me reposer."], ["L'enquêteur", "Vous êtes la onzième personne à me le dire ce matin. Dernière question : est-ce que vous venez plus souvent ou moins souvent qu'avant ?"], ["Mme Renaud", "Plus souvent, depuis qu'on a interdit les voitures. Avant, je ne m'entendais pas parler."], ["L'enquêteur", "Merci beaucoup, madame."], ["Mme Renaud", "Dites-moi, jeune homme, vous savez où il y a un banc ?"]],
+    q: [
+      { q: "Pourquoi est-ce que Mme Renaud est venue à pied ?", o: ["Il n'y avait pas de bus.", "Elle aime marcher.", "Elle habite au centre."], why: "«À pied, parce que **le bus 7 n'est pas passé**.»" },
+      { q: "Qu'est-ce qu'elle a déjà fait ?", o: ["Elle est allée chez l'opticien.", "Elle a pris un café.", "Elle a acheté des vêtements."], why: "«**Je suis allée chez l'opticien**, et maintenant je cherche un café.»" },
+      { q: "Qu'est-ce qui lui manque ?", o: ["des endroits pour s'asseoir", "de belles vitrines", "des parkings"], why: "«**Des bancs !** … je ne sais jamais où je pourrai me reposer.»" },
+      { q: "D'autres personnes ont donné la même réponse.", o: ["Vrai", "Faux"], why: "«Vous êtes **la onzième personne** à me le dire ce matin.»" },
+      { q: "Pourquoi est-ce qu'elle vient plus souvent qu'avant ?", o: ["C'est moins bruyant.", "Les magasins sont plus beaux.", "Le bus est plus rapide."], why: "«Avant, **je ne m'entendais pas parler**»: los coches hacían mucho ruido." },
+    ],
+    gloss: [["l'enquête", "la encuesta"], ["d'ailleurs", "por cierto"], ["l'opticien", "el óptico (chez l'opticien: en la óptica)"], ["la vitrine", "el aparador"], ["interdire", "prohibir"]] },
+
+  { id: "ls.bankcard", k: "listen", lv: "B1", sec: "s3.office", kind: "Llamada al banco", title: "Carte perdue", voices: { "M. Diallo": "m" },
+    lines: [["La conseillère", "Service des cartes perdues, bonjour. Puis-je avoir votre nom et votre date de naissance ?"], ["M. Diallo", "Ibrahim Diallo, 4 mai 1988. Je ne trouve plus ma carte depuis hier soir."], ["La conseillère", "Vous l'avez utilisée où pour la dernière fois ?"], ["M. Diallo", "Dans une station-service, vers vingt heures. J'ai téléphoné là-bas, ils ne l'ont pas."], ["La conseillère", "Je vois ici un paiement de quarante-six euros à 20 h 05, et un autre de douze euros ce matin, dans une boulangerie de Rouen."], ["M. Diallo", "Ce matin ? J'étais chez moi, au Havre !"], ["La conseillère", "Dans ce cas, je bloque la carte tout de suite. Vous recevrez la nouvelle carte dans cinq jours ouvrables. Elle aura un autre code, qui arrivera dans une lettre séparée."], ["M. Diallo", "Et les douze euros ?"], ["La conseillère", "La banque vous remboursera. Remplissez le formulaire sur notre site et déclarez le vol à la police. Gardez bien le papier qu'on vous donnera."], ["M. Diallo", "Comment est-ce que je paie en attendant ?"], ["La conseillère", "Vous pouvez retirer de l'argent dans votre agence, avec votre passeport."]],
+    q: [
+      { q: "Quel paiement est-ce que M. Diallo n'a pas fait ?", o: ["celui de la boulangerie", "celui de la station-service", "les deux"], why: "«… douze euros ce matin, **dans une boulangerie de Rouen**.» — «J'étais chez moi, au Havre !»" },
+      { q: "Que fait la conseillère immédiatement ?", o: ["Elle bloque la carte.", "Elle appelle la police.", "Elle rend l'argent."], why: "«**Je bloque la carte tout de suite.**»" },
+      { q: "Le code de la nouvelle carte sera le même.", o: ["Faux", "Vrai"], why: "«Elle aura **un autre code**.»" },
+      { q: "Qu'est-ce que M. Diallo doit faire ?", o: ["remplir un formulaire et aller à la police", "aller à Rouen et parler au boulanger", "écrire une lettre et envoyer son passeport"], why: "«**Remplissez le formulaire** sur notre site et **déclarez le vol à la police**.»" },
+      { q: "Comment peut-il avoir de l'argent cette semaine ?", o: ["avec son passeport", "avec son téléphone", "avec la carte d'un ami"], why: "«Vous pouvez retirer de l'argent dans votre agence, **avec votre passeport**.»" },
+    ],
+    gloss: [["la station-service", "la gasolinera"], ["jours ouvrables", "días hábiles"], ["le formulaire", "el formulario"], ["déclarer", "denunciar, declarar"], ["l'agence", "la sucursal"]] },
+
+  { id: "ls.hotelroom", k: "listen", lv: "B1", sec: "s3.travel", kind: "Conversación en la recepción", title: "La chambre 214", voices: { "Le réceptionniste": "m" },
+    lines: [["La cliente", "Excusez-moi, je suis arrivée il y a une heure, chambre 214. J'avais réservé une chambre calme sur la cour, et la mienne donne sur le boulevard."], ["Le réceptionniste", "Je suis vraiment désolé, madame. Vous avez votre confirmation ?"], ["La cliente", "La voici. C'est écrit en toutes lettres : « côté cour »."], ["Le réceptionniste", "En effet, c'est notre erreur. Malheureusement, nous sommes complets ce soir à cause du salon du livre."], ["La cliente", "Je donne une conférence demain matin à ce salon. Si je ne dors pas, ce sera une catastrophe."], ["Le réceptionniste", "Attendez, je regarde… Une chambre se libère demain à onze heures. Pour cette nuit, je peux demander à un collègue de l'hôtel des Arts, juste en face. Ils ont des chambres sur le jardin."], ["La cliente", "Et je devrai payer la différence ?"], ["Le réceptionniste", "Pas du tout, elle est pour nous, et le petit déjeuner aussi. On portera vos bagages."], ["La cliente", "Dans ce cas, j'accepte volontiers. Mais demain, je reviens chez vous ?"], ["Le réceptionniste", "Avec plaisir, et côté cour cette fois !"]],
+    q: [
+      { q: "De quoi est-ce que la cliente se plaint ?", o: ["Sa chambre donne sur la rue.", "Sa chambre est trop petite.", "Sa chambre n'est pas prête."], why: "«… et la mienne **donne sur le boulevard**.»" },
+      { q: "Qui a fait l'erreur ?", o: ["l'hôtel", "la cliente", "le salon du livre"], why: "«En effet, **c'est notre erreur**.»" },
+      { q: "Pourquoi est-ce qu'il est important qu'elle dorme bien ?", o: ["Elle doit parler en public.", "Elle est malade.", "Elle part très tôt."], why: "«**Je donne une conférence demain matin** à ce salon.»" },
+      { q: "Où est-ce qu'elle passera cette nuit ?", o: ["dans un autre hôtel", "dans la chambre 214", "chez un collègue"], why: "«… un collègue de **l'hôtel des Arts, juste en face**.» — «Dans ce cas, j'accepte volontiers.»" },
+      { q: "La cliente ne paiera rien de plus.", o: ["Vrai", "Faux"], why: "«**Pas du tout, elle est pour nous**, et le petit déjeuner aussi.»" },
+    ],
+    gloss: [["la cour", "el patio"], ["donner sur", "dar a"], ["le salon du livre", "la feria del libro"], ["les bagages", "el equipaje"], ["volontiers", "con mucho gusto"]] },
+
+  { id: "ls.crane", k: "listen", lv: "B1", sec: "s3.work", kind: "Pódcast sobre oficios", title: "Conductrice de grue", voices: { "Romain": "m" },
+    lines: [["Romain", "Sandra, tu es grutière. Raconte-nous ta journée, là-haut."], ["Sandra", "Je monte à sept heures. Quarante-cinq mètres d'échelle, ça prend dix minutes. Et comme il n'y a pas de toilettes, je bois mon café après le travail !"], ["Romain", "Tu es toute seule ?"], ["Sandra", "Oui et non. J'ai toujours un collègue à la radio. Je ne vois pas toujours ce que je soulève, donc je dois lui faire une confiance totale."], ["Romain", "Comment es-tu arrivée à ce métier ?"], ["Sandra", "J'étais coiffeuse. Un jour, un client m'a dit qu'on cherchait des grutiers et que la formation durait trois mois. J'ai pris rendez-vous par curiosité. Je pensais que j'aurais le vertige, mais pas du tout."], ["Romain", "Et l'ambiance avec les hommes du chantier ?"], ["Sandra", "Au début, certains faisaient des blagues. Puis ils ont vu que je posais trois tonnes au centimètre près. Maintenant, quand je pars en vacances, ils me demandent toujours quand je rentre !"], ["Romain", "Le plus difficile ?"], ["Sandra", "Le vent. Au-dessus de soixante-dix kilomètres à l'heure, on arrête tout. C'est moi qui décide, et le chef doit l'accepter."]],
+    q: [
+      { q: "Pourquoi est-ce que Sandra ne boit pas de café le matin ?", o: ["Il n'y a pas de toilettes en haut.", "Elle n'a pas le temps.", "Elle n'aime pas ça."], why: "«Et **comme il n'y a pas de toilettes**, je bois mon café après le travail !»" },
+      { q: "Pourquoi a-t-elle besoin de son collègue ?", o: ["Il voit ce qu'elle ne voit pas.", "Il conduit la grue avec elle.", "Il lui apporte son repas."], why: "«**Je ne vois pas toujours ce que je soulève**, donc je dois lui faire une confiance totale.»" },
+      { q: "Que faisait-elle avant ?", o: ["Elle coupait les cheveux.", "Elle vendait des maisons.", "Elle conduisait un bus."], why: "«**J'étais coiffeuse.**»" },
+      { q: "Aujourd'hui, ses collègues la respectent.", o: ["Vrai", "Faux"], why: "«Puis ils ont vu que je posais trois tonnes **au centimètre près**. Maintenant, quand je pars en vacances, ils me demandent toujours **quand je rentre** !»" },
+      { q: "Qui arrête le travail quand il y a trop de vent ?", o: ["Sandra", "le chef", "le collègue à la radio"], why: "«**C'est moi qui décide**, et le chef doit l'accepter.»" },
+    ],
+    gloss: [["la grue", "la grúa"], ["le grutier, la grutière", "el operador, la operadora de grúa"], ["l'échelle", "la escalera de mano"], ["soulever", "levantar"], ["le chantier", "la obra"], ["avoir le vertige", "tener vértigo"]] },
+
+  { id: "ls.memorytricks", k: "listen", lv: "B1", sec: "s2.ge", kind: "Pódcast", title: "Retenir les prénoms", voice: "m",
+    lines: ["Vous rencontrez quelqu'un, il vous dit son prénom, et trois secondes plus tard, il n'y a plus rien. Rassurez-vous : votre mémoire n'est pas mauvaise, vous n'écoutiez pas.", "En serrant la main d'un inconnu, on pense à soi : est-ce que je souris bien, qu'est-ce que je vais dire ? Le prénom passe, et personne ne l'attrape.", "Première astuce : répétez-le tout de suite. « Enchanté, Capucine. » En l'entendant dans votre propre bouche, vous le retenez deux fois mieux.", "Deuxième astuce : créez une image. Je me souviens d'un Olivier en l'imaginant sous un arbre, avec une olive sur le nez. Plus c'est ridicule, mieux ça marche. Gardez simplement l'image pour vous.", "Troisième astuce : révisez en partant. Dans l'escalier, redites les prénoms de la soirée. Moi, j'en note trois, pas plus.", "Et si vous avez oublié ? N'attendez pas six mois en évitant la personne. Dites simplement : « Aidez-moi, j'ai perdu votre prénom. » En général, l'autre est soulagé, car il a oublié le vôtre."],
+    q: [
+      { q: "Pourquoi est-ce qu'on oublie les prénoms ?", o: ["On ne fait pas attention.", "On a une mauvaise mémoire.", "Les prénoms sont trop longs."], why: "«Votre mémoire n'est pas mauvaise, **vous n'écoutiez pas**.»" },
+      { q: "Que faut-il faire tout de suite ?", o: ["dire le prénom à voix haute", "écrire le prénom", "demander comment il s'écrit"], why: "«Première astuce : **répétez-le tout de suite**.»" },
+      { q: "Quelles images marchent le mieux ?", o: ["les plus bizarres", "les plus belles", "les plus simples"], why: "«**Plus c'est ridicule, mieux ça marche.**»" },
+      { q: "On devrait raconter l'image à la personne.", o: ["Faux", "Vrai"], why: "«**Gardez simplement l'image pour vous.**»" },
+      { q: "Que conseille-t-il quand on a oublié ?", o: ["de l'avouer", "d'éviter la personne", "d'attendre un peu"], why: "«Dites simplement : « Aidez-moi, **j'ai perdu votre prénom**. »»" },
+    ],
+    gloss: [["serrer la main", "dar la mano"], ["l'astuce", "el truco"], ["retenir", "recordar, retener"], ["soulagé", "aliviado"], ["avouer", "confesar"]] },
+
+  { id: "ls.oldbread", k: "listen", lv: "B1", sec: "s2.pv", kind: "Reportaje en la radio", title: "Le pain d'hier",
+    lines: ["En France, une grande quantité de pain est jetée chaque jour. À Dijon, trois amis ont décidé d'en faire autre chose : des biscuits pour l'apéritif.", "Chaque soir, le pain invendu est collecté dans quatorze boulangeries. Il est transporté à vélo jusqu'à l'atelier, où il est séché, puis réduit en farine. Le lendemain, cette farine est mélangée avec de l'huile, du sel et des herbes.", "« Au début, nos biscuits étaient durs comme des pierres, raconte Justine, l'une des fondatrices. Un paquet entier a été donné aux poules de mon oncle. Même elles n'en ont pas voulu ! »", "Aujourd'hui, deux mille paquets sont vendus chaque semaine, dans des épiceries et des cafés. Quatre personnes ont été embauchées, dont deux qui étaient sans emploi depuis longtemps.", "Les boulangers ne sont pas payés pour leur pain, mais ils reçoivent des biscuits gratuits, qu'ils proposent à leurs clients.", "Prochain projet : une bière. La recette a été testée par quarante volontaires. « Ils n'ont pas été difficiles à trouver », dit Justine."],
+    q: [
+      { q: "Avec quoi est-ce que les biscuits sont faits ?", o: ["avec du pain qui n'a pas été vendu", "avec de la farine achetée au moulin", "avec des gâteaux de la veille"], why: "«Chaque soir, **le pain invendu est collecté** dans quatorze boulangeries.»" },
+      { q: "Comment étaient les premiers biscuits ?", o: ["trop durs", "trop salés", "trop chers"], why: "«Au début, nos biscuits étaient **durs comme des pierres**.»" },
+      { q: "L'entreprise a créé des emplois.", o: ["Vrai", "Faux"], why: "«**Quatre personnes ont été embauchées.**»" },
+      { q: "Qu'est-ce que les boulangers reçoivent ?", o: ["des biscuits", "de l'argent", "de la farine"], why: "«Les boulangers ne sont pas payés pour leur pain, mais **ils reçoivent des biscuits gratuits**.»" },
+      { q: "Pourquoi était-il facile de trouver des volontaires ?", o: ["Il fallait goûter de la bière.", "Ils étaient bien payés.", "C'étaient des amis de Justine."], why: "«Prochain projet : **une bière**. La recette a été testée par quarante volontaires.»" },
+    ],
+    gloss: [["invendu", "que no se vendió"], ["l'atelier", "el taller"], ["sécher", "secar"], ["embaucher", "contratar"], ["la poule", "la gallina"], ["l'épicerie", "la tienda de abarrotes"]] },
+
+  { id: "ls.shouldhave", k: "listen", lv: "B1", sec: "s2.modpf", kind: "Conversación entre dos hermanos", title: "On aurait dû réserver", voices: { "Victor": "m" },
+    lines: [["Manon", "Complet ! Le troisième camping complet. On aurait dû réserver, je te l'avais dit."], ["Victor", "Tu aurais pu le faire, toi aussi. Et puis, qui aurait pensé que tout serait plein un mardi ?"], ["Manon", "C'est le 14 juillet demain, Victor !"], ["Victor", "Ah. J'ai dû me tromper de semaine. Bon, il est vingt et une heures. Qu'est-ce qu'on fait ? On dort dans la voiture ?"], ["Manon", "À deux, avec la tente, les valises et le chien ? J'ai voulu appeler les parents, mais il n'y a pas de réseau."], ["Victor", "Attends. On est passés devant une ferme, tout à l'heure. Il y avait un panneau « œufs frais ». On pourrait demander si on peut mettre la tente dans leur champ."], ["Manon", "À cette heure-ci ? Ils vont nous prendre pour des voleurs."], ["Victor", "Avec ta tête de prof de musique ? Mais non. On achète des œufs, on sourit et on demande poliment."], ["Manon", "D'accord, mais c'est toi qui parles. Et demain matin, on réserve pour la suite."], ["Victor", "Promis. Tu as pu acheter du pain ?"], ["Manon", "Non, j'ai voulu, mais le magasin fermait à dix-neuf heures. Ce sera donc une omelette sans pain."]],
+    q: [
+      { q: "Pourquoi est-ce que tous les campings sont pleins ?", o: ["Le lendemain est un jour de fête.", "C'est le week-end.", "Deux campings sont fermés."], why: "«**C'est le 14 juillet demain**, Victor !»" },
+      { q: "Pourquoi est-ce que Manon n'a pas parlé à ses parents ?", o: ["Le téléphone ne passait pas.", "Il était trop tard.", "Elle était fâchée avec eux."], why: "«J'ai voulu appeler les parents, mais **il n'y a pas de réseau**.»" },
+      { q: "Où est-ce qu'ils vont essayer de dormir ?", o: ["près d'une ferme", "dans la voiture", "chez leurs parents"], why: "«On pourrait demander si on peut **mettre la tente dans leur champ**.» — «D'accord, mais c'est toi qui parles.»" },
+      { q: "De quoi est-ce que Manon a peur ?", o: ["que les gens les croient malhonnêtes", "que le chien mange les œufs", "que la tente soit trop petite"], why: "«Ils vont **nous prendre pour des voleurs**.»" },
+      { q: "Manon a réussi à acheter du pain.", o: ["Faux", "Vrai"], why: "«Non, j'ai voulu, mais **le magasin fermait à dix-neuf heures**.»" },
+    ],
+    gloss: [["le réseau", "la señal"], ["la ferme", "la granja"], ["le panneau", "el letrero"], ["le champ", "el campo"], ["le voleur", "el ladrón"], ["malhonnête", "deshonesto"]] },
+
+  { id: "ls.spokenfr", k: "listen", lv: "B1", sec: "s2.oral", kind: "Mensaje de voz de una amiga", title: "Du coup, t'es libre samedi ?",
+    lines: ["Coucou, c'est Lou ! Bon, je t'appelle parce que j'ai un petit souci. En fait, samedi, je déménage, et mon frère, qui devait conduire le camion, s'est cassé le poignet au handball.", "Du coup, je me demandais si t'étais libre. T'as le permis, non ? Le camion, il est pas énorme, c'est comme une grosse voiture. Enfin, une très grosse voiture.", "Y a pas grand-chose à porter, les copains s'occupent des meubles. Toi, tu conduis, tu mets de la musique, et voilà.", "Je sais que t'aimes pas conduire dans Paris, mais on part à sept heures du mat', y aura personne. Et puis, le nouvel appart est à Montreuil, c'est vraiment à côté.", "Le soir, je paie les pizzas pour tout le monde. J'ai pas encore de table, donc on mangera par terre, ça fera pique-nique.", "Si tu peux pas, c'est pas grave, mais dis-le-moi avant demain midi, hein, parce que je dois donner un nom à l'agence. Allez, bisous !"],
+    q: [
+      { q: "Pourquoi est-ce que Lou a besoin d'aide ?", o: ["Son frère ne peut pas conduire.", "Le camion est en panne.", "Ses copains ne viennent pas."], why: "«Mon frère, qui devait conduire le camion, **s'est cassé le poignet**.»" },
+      { q: "Qu'est-ce que son ami devrait faire ?", o: ["conduire", "porter les meubles", "acheter les pizzas"], why: "«**Toi, tu conduis**, tu mets de la musique, et voilà.»" },
+      { q: "Qu'est-ce que Lou dit pour le rassurer ?", o: ["Il n'y aura pas de voitures si tôt.", "Quelqu'un sera à côté de lui.", "Elle connaît très bien la route."], why: "«On part à sept heures du mat', **y aura personne**.»" },
+      { q: "Le soir, ils mangeront au restaurant.", o: ["Faux", "Vrai"], why: "«J'ai pas encore de table, donc **on mangera par terre**.»" },
+      { q: "Pourquoi est-ce qu'il doit répondre vite ?", o: ["Lou doit dire qui conduira.", "Lou part demain midi.", "Les pizzas doivent être commandées."], why: "«… parce que **je dois donner un nom à l'agence**.»" },
+    ],
+    gloss: [["sept heures du mat'", "las siete de la mañana"], ["le souci", "el problema"], ["du coup", "entonces, por eso"], ["le poignet", "la muñeca (de la mano)"], ["le permis", "la licencia (de manejo)"], ["par terre", "en el piso"], ["l'agence", "(aquí) la agencia de renta"]] },
+
+  { id: "ls.someone", k: "listen", lv: "B1", sec: "s2.indef", kind: "Entrevista en la radio", title: "Le pianiste de la gare", voices: { "Gaspard": "m" },
+    lines: [["La journaliste", "Dans le hall de la gare de Nantes, il y a un piano. N'importe qui peut s'y asseoir. Gaspard, vous êtes agent de nettoyage ici, et vous en jouez tous les matins."], ["Gaspard", "De cinq heures à cinq heures et quart, avant que le travail commence. À ce moment-là, il n'y a presque personne."], ["La journaliste", "Quelqu'un vous a appris ?"], ["Gaspard", "Personne. J'ai regardé des vidéos et j'ai posé mes doigts n'importe où, jusqu'à ce que ça ressemble à quelque chose. Il m'a fallu deux ans."], ["La journaliste", "Et puis, il y a eu cette vidéo."], ["Gaspard", "Oui. Une voyageuse m'a filmé sans rien dire. En une semaine, quatre millions de personnes l'ont vue ! Une école de musique m'a proposé des cours gratuits."], ["La journaliste", "Vous allez changer de métier ?"], ["Gaspard", "On me le demande partout. Non, j'aime la gare. Quand quelqu'un rate son train, il s'assoit, il écoute, et il oublie un peu. Dans une salle de concert, les gens ont payé, ils attendent quelque chose. Ici, ils n'attendent rien. C'est plus beau."], ["La journaliste", "Vous nous jouez un morceau ?"], ["Gaspard", "Volontiers. Mais vite, mon chef arrive dans cinq minutes."]],
+    q: [
+      { q: "Quel est le travail de Gaspard ?", o: ["Il nettoie la gare.", "Il est professeur de piano.", "Il conduit des trains."], why: "«Gaspard, vous êtes **agent de nettoyage** ici.»" },
+      { q: "Comment est-ce qu'il a appris à jouer ?", o: ["tout seul", "dans une école", "avec un voyageur"], why: "«Quelqu'un vous a appris ?» — «**Personne.** J'ai regardé des vidéos.»" },
+      { q: "Il a demandé à la voyageuse de le filmer.", o: ["Faux", "Vrai"], why: "«Une voyageuse m'a filmé **sans rien dire**.»" },
+      { q: "Qu'est-ce qui a changé après la vidéo ?", o: ["On lui a offert des cours.", "Il a donné des concerts.", "Il a eu un nouveau chef."], why: "«Une école de musique **m'a proposé des cours gratuits**.»" },
+      { q: "Pourquoi préfère-t-il jouer à la gare ?", o: ["Les gens n'y attendent rien de lui.", "Il y gagne plus d'argent.", "Il y a plus de monde."], why: "«Ici, **ils n'attendent rien**. C'est plus beau.»" },
+    ],
+    gloss: [["n'importe qui", "cualquiera"], ["l'agent de nettoyage", "el empleado de limpieza"], ["le doigt", "el dedo"], ["rater", "perder (el tren)"], ["le morceau", "la pieza (de música)"]] },
 ]);

@@ -15,7 +15,8 @@ await page.evaluate(() => {
   window.__said = []; window.__on = true;
   audioOk = () => __on;
   speak = (t, r, o) => { __said.push(t); if (o && o.then) setTimeout(o.then, 1); };
-  window.__rest = () => { const { rd, ...c } = S.course; return JSON.stringify([c, S.words, S.verb, S.path, S.exp, S.quests, S.daily]); };
+  // (rd: the scores · td, dd, dq: the day's big exercise and its line in Today's plan, looked at apart)
+  window.__rest = () => { const { rd, td, dd, dq, ...c } = S.course; return JSON.stringify([c, S.words, S.verb, S.path, S.exp, S.daily]); };
   // three lessons done, nothing past them
   migrateCourse(); S.course.sec = {}; S.verb.sh = {};
   CX.sections.filter(s => s.stage === 0).forEach(s => { S.course.sec[s.id] = { st: 3, at: studyToday() }; (s.verb || []).forEach(v => { S.verb.sh[v] = 100; }); });
@@ -76,7 +77,8 @@ for (let i = 0; i < 10; i++) {
 ok(JSON.stringify(await page.evaluate(id => { const { n, b, t } = S.course.rd[id]; return [n, b, t]; }, sp)) === "[1,7,10]", "a round of ten: seven right, kept");
 for (const id of await page.evaluate(() => CXR.sounds.map(s => s.id))) { await page.evaluate(id => renderSounds(id), id); ok(await wide(), `${id} fits the phone`); }
 for (const id of await page.evaluate(() => CXR.texts.map(s => s.id))) { await page.evaluate(id => { renderText(id); _cxr.sel = _cxr.sel.map(() => 0); _cxr.done = true; cxrDraw(); }, id); ok(await wide(), `${id} fits the phone`); }
-ok(await page.evaluate(() => __rest()) === before, "lessons, reviews, words, verbs, plan and quests: not a thing moved");
+ok(await page.evaluate(() => __rest()) === before, "lessons, reviews, words, verbs, plan: not a thing moved");
+ok(await page.evaluate(id => { const T = S.course.td || {}, k = Object.keys(T); return k.length === 1 && k[0] === studyToday() && T[k[0]] === id + "|1" && S.course.dd.text === 1 && JSON.stringify(S.course.dq) === '{"text:":1}'; }, rd.id), "the day's first new text is the day's big exercise, once: nothing after it adds to it");
 
 // ── the logs: both name what was done ──
 ok(await page.evaluate(id => { const u = buildUsageReport(), l = buildLearningReport(); return u.includes(`${id} 7/10`) && l.includes(`${CXR.sndId[id].title} 7/10`) && /Texts with questions, best score — /.test(l); }, sp), "the usage report and the learning log both have the round");
@@ -113,7 +115,7 @@ for (const k of M.kinds) {
 ok(await page.evaluate(() => cxrMockDue()) === null && await page.locator('[onclick="renderMockRead()"]').count() === 0, "done: nothing more to ask"); await shot("exam-done");
 ok(await page.evaluate(([k, h]) => { const x = JSON.parse(JSON.stringify(S.course.mock.hist)); delete x[k].t; return JSON.stringify(x) === h; }, [M.key, M.h]), "the mock's own result is as it was");
 // the runner itself: a mock taken now carries the mark
-ok(await page.evaluate(() => { S.course.mock = { open: {}, hist: {} }; const m = cxMockState().m, st = cxMockState().st; const r = cxMockResult([{ stage: 0, k: "type", ok: true, first: true }], {}); return r.t === 1 && (r.practice || S.course.mock.hist[m].t === 1) && !!st; }), "a mock taken now is marked");
+ok(await page.evaluate(FR => { S.course.mock = { open: {}, hist: {} }; const r = cxMockResult([{ stage: 0, k: "type", ok: true, first: true }], { ls: [{ id: "x", r: 3, t: 5, h: 2, sel: [0, 0, 0, 1, 1] }] }); return FR ? r.t === 1 && cxrMockKinds(r).join() === "read" : r.t === undefined && !cxrMockKinds(r).length && cxrMockDue() === null; }, FR), "a mock taken now: its listening is in the mark; in French the reading still follows, in German nothing");
 // twelve mocks more: a text every time, never the same twice while a new one is left
 const many = await page.evaluate(() => { S.course.rd = {}; CX.sections.forEach(s => { S.course.sec[s.id] = { st: 3, at: studyToday() }; (s.verb || []).forEach(v => { S.verb.sh[v] = 100; }); }); const out = {}; cxrMockKinds().forEach(k => { out[k] = []; for (let i = 0; i < 20; i++) { const t = cxrMockPick(k); out[k].push([t.id, t.mock ? 1 : 0]); S.course.rd[t.id] = { n: 1, b: 1, t: 5, d: addDays("2027-01-01", i) }; } }); return [out, CXR.texts.filter(t => t.mock).length]; });
 for (const [k, l] of Object.entries(many[0])) { const total = await page.evaluate(k => CXR.texts.filter(t => t.k === k).length, k); ok(new Set(l.slice(0, Math.min(20, total)).map(x => x[0])).size === Math.min(20, total), `${k}: twenty mocks, no text twice while a new one is left`); }

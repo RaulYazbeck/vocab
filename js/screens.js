@@ -1092,7 +1092,7 @@ function forecastHtml() {
       <div class="jf-stack">${seg(x.g, "jf-g")}${seg(x.c, "jf-c")}${seg(x.m, "jf-m")}${seg(x.n, "jf-new")}${seg(x.s, "jf-s")}</div>
       <div class="jf-l">${i === 0 ? "today" : i === 1 ? "tmr" : "+" + i}</div>
       <div class="jf-nw">${d.newWords ? `🌱${d.newWords}` : ""}</div>
-      ${cxd.length ? (() => { const c = cxd[i] || {}; return `<div class="jf-cx" title="${[c.lesson && "a new grammar lesson and its drill", c.rules && `${c.rules} grammar rule${c.rules > 1 ? "s" : ""} to review`, c.write && "a writing prompt"].filter(Boolean).join(" · ") || "no grammar"}"><span>${c.lesson ? "📖" : ""}${c.write ? "✍️" : ""}</span><span>${c.rules ? `📏${c.rules}` : ""}</span></div>`; })() : ""}
+      ${cxd.length ? (() => { const c = cxd[i] || {}; return `<div class="jf-cx" title="${[c.lesson && "a new grammar lesson and its drill", c.rules && `${c.rules} grammar rule${c.rules > 1 ? "s" : ""} to review`, c.write && "a text to write", c.text && (c.text === "listen" ? "something to listen to" : "a text to read")].filter(Boolean).join(" · ") || "no grammar"}"><span>${c.lesson ? "📖" : ""}${c.write ? "✍️" : c.text === "listen" ? "🎧" : c.text ? "📄" : ""}</span><span>${c.rules ? `📏${c.rules}` : ""}</span></div>`; })() : ""}
     </div>`;
   }).join("");
   const d0 = f.days[0];

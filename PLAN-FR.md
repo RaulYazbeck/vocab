@@ -2212,6 +2212,8 @@ saved progress: every word, rule, verb sheet and finished lesson identical.
 
 ### Voice: what's left (French)
 
+**30 Dec 2026:** 118,420 characters wait for 1 January, with the new texts and the men's voice. The steps are in `PLAN.md`, *Voice: what's left*.
+
 **⛔ NEVER SPEND MONEY ON THE VOICE.** Google gives 1,000,000 characters a month
 free and **charges by itself** past that (US$30 a million). The scripts stop at
 900,000 a month, and no option can take them past 950,000.
@@ -2518,10 +2520,15 @@ What doesn't fit waits for the next month.
 - 24 Dec 2026 — être, avoir and the everyday verbs are the second lesson. **The 140-sheet budget is full:** a new French point goes into a sheet that exists.
 - 25 Dec 2026 — The learner asked for work, housing and offices: the sheet budget goes from 140 to **146** and the break at the start
   from 0.85 to **0.75**. A *Should* unit gives way when behind, so the *Must* lessons lose nothing. This one is full too.
-- 25 Dec 2026 — The mock's recording and reading have their own scores and never enter the mock's result.
+- 25 Dec 2026 — The mock's recording and reading have their own scores and never enter the mock's result. *(Changed on 30 Dec: the recording is now part of the mark.)*
 - 25 Dec 2026 — Full check of the French content (cards, verb track, course, games, idioms) and its fixes. No card, lesson, question or id
   added, removed or moved. The hints of revoir / refaire / relire never say «verbo»: that would add them to the verb track.
 - 25 Dec 2026 — *carro*, not *coche*, and *la radio*, in the whole course. Idiom cards explain themselves in Spanish.
 - 25 Dec 2026 — «Elle est chaude / bonne» is crude of a person: 🔢 Concordancia asks those two with a thing (`AGREE_THINGS`).
 - 25 Dec 2026 — Voice: 41 clips, 59,207 / 59,207. December 925,172 with the German fix of the same day, under the 950,000 the learner allowed.
 - 25 Dec 2026 — 🔁 Both directions from 🌿 to ⭐, as in the German app (`PLAN.md`, decisions log): *le poisson* → *(el) pescado* or *(el) pez*.
+- 30 Dec 2026 (both apps, the learner's wish) — **The mock's recording is part of the mark /20**: 5 questions at A1/A2, two recordings of 5 at B1, two hearings,
+  notes, help that costs, to stop and carry on. The DELF's text to read (its own score) and the text to write (never marked) follow as before.
+  Results of before stay as they were. The whole of it: `PLAN.md`, Session 11.
+- 30 Dec 2026 — **Five big exercises a week in Today**, three texts to write and two to read or listen to. 110 French texts, written for French and not
+  translated from the German ones, every one read again by a teacher.

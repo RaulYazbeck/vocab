@@ -24,7 +24,7 @@ class H(BaseHTTPRequestHandler):
         with LOCK:
             N[0] += 1; n = N[0]; LOG.append({"t": time.time(), "path": self.path, "key_in_url": "key=" in self.path, "voice": data["voice"]["name"], "text": data["input"]["text"], "cp": data["input"].get("customPronunciations")})
         if key == "bad": return self.send(403, {"error": {"code": 403, "status": "PERMISSION_DENIED", "message": "API key not valid."}})
-        if not data["voice"]["name"].endswith("-Chirp3-HD-Aoede"): return self.send(400, {"error": {"status": "INVALID_ARGUMENT", "message": "bad voice"}})
+        if data["voice"]["name"].rsplit("-", 1)[-1] not in ("Aoede", "Charon") or "Chirp3-HD" not in data["voice"]["name"] or "♂" in data["input"]["text"]: return self.send(400, {"error": {"status": "INVALID_ARGUMENT", "message": "bad voice"}})
         if "BADTEXT" in data["input"]["text"]: return self.send(400, {"error": {"status": "INVALID_ARGUMENT", "message": "text refused"}})
         if "ALWAYSSILENT" in data["input"]["text"] or data["input"]["text"] == "silentword": return self.send(200, {"audioContent": base64.b64encode(wav(data["input"]["text"])).decode()})
         if n % 9 == 0: return self.send(429, {"error": {"status": "RESOURCE_EXHAUSTED", "message": "slow down"}}, {"Retry-After": "1"})
@@ -37,7 +37,7 @@ class H(BaseHTTPRequestHandler):
             if not key: return self.send(403, {"error": {"status": "PERMISSION_DENIED", "message": "Method doesn't allow unregistered callers (callers without established identity)."}})
             if key == "bad": return self.send(403, {"error": {"status": "PERMISSION_DENIED", "message": "API key not valid."}})
             loc = self.path.split("languageCode=")[1]
-            return self.send(200, {"voices": [{"name": f"{loc}-Chirp3-HD-{v}"} for v in ("Aoede", "Kore", "Puck")] + [{"name": f"{loc}-Neural2-A"}]})
+            return self.send(200, {"voices": [{"name": f"{loc}-Chirp3-HD-{v}"} for v in ("Aoede", "Charon", "Kore", "Puck")] + [{"name": f"{loc}-Neural2-A"}]})
         with LOCK: self.send(200, {"requests": LOG})
 INJECT = sys.argv[2] if len(sys.argv) > 2 else ""   # simulate the environment adding the key
 srv = ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H); srv.serve_forever()

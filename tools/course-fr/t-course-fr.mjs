@@ -339,18 +339,20 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     ok(_cx.list.length === 20 && _cx.list.filter(e => CX_PRODUCTION.has(e.k)).length === 6 && _cx.list.every(e => cxSection(e.sec).prio !== "C"), "a mock: 20 questions, 6 of production, none from the bonus");
     let n = 0; const bad = [];
     while (_cx && !_cx.done && n++ < 60) { const t = document.getElementById("cx-run").innerText, m = t.match(new RegExp(EN)); if (m) bad.push(m[0]); cxAnswerCur(n !== 3); cxNext(); }
-    ok(_cx.done && !bad.length, `the whole mock runs, in Spanish (${bad})`);
+    ok(!_cx && !!cxlRow() && !bad.length, `the whole mock runs, in Spanish, then its recording (${bad})`);
   }, ENGLISH.source);
+  await examEs("a mock's recording");
+  await page.evaluate(() => (() => { let g = 0; while (cxlRow() && g++ < 3) { const r = cxlRow(); r.h = 2; r.ord.forEach((_, i) => cxlPick(i, 0)); cxlSend(); } })());
   await examEs("a mock's result");
   await page.evaluate(() => {
-    const p = +(document.querySelector(".ex-res-pct") || { textContent: "0" }).textContent.replace(/\D/g, "");
-    ok(p === 95 && cxMockState().st === "done", `the mock kept (${p} %)`);
+    const p = (document.querySelector(".ex-res-pct") || { textContent: "" }).textContent.replace(/\s/g, "");
+    ok(p === "19,2/20" && cxMockState().st === "done", `the mock kept, 19 + 5 of 25 (${p})`);
     ok(JSON.stringify([S.quests.m.ok || 0, S.quests.m.typed || 0]) === JSON.stringify(window._okBefore), "its answers count for no quest");
     ok(!!document.getElementById("cx-mtext"), "the result offers the text");
     document.getElementById("cx-done").click();
   });
   await examEs("Examen, the mock done, its text to write");
-  await page.evaluate(() => { ok(/texto del simulacro/.test(cxMockTodayHtml()), "Today says the text is still to write"); document.querySelector(".ex-text .g-big-btn").click(); });
+  await page.evaluate(() => { const rd = cxrMockDue(); if (rd) { ok(rd.k === "read" && /renderMockRead/.test(document.querySelector(".ex-text .g-big-btn").getAttribute("onclick")), "the DELF's text to read first, with its own score"); renderMockRead(); _cxr.sel = _cxr.ord.map(o => o.indexOf(0)); _cxr.t.q.forEach((q, i) => document.querySelectorAll(".cxr-q")[i].querySelectorAll(".gs-opt")[_cxr.ord[i].indexOf(0)].click()); document.getElementById("cxr-check").click(); renderExam(); } ok(/texto del simulacro/.test(cxMockTodayHtml()), "Today says the text is still to write"); document.querySelector(".ex-text .g-big-btn").click(); });
   await noOverflow("the mock's text");
   await page.evaluate(() => {
     const min = cxJournalMin(_cj.p), ta = document.getElementById("cx-jtext");
@@ -363,7 +365,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
     ok(boxes.length >= 5, `a checklist of ${boxes.length} lines`);
     boxes[1].click();
     ok(cxMockText(m).k[1] === 1 && document.querySelectorAll(".ex-check")[1].getAttribute("aria-checked") === "true", "a line ticked is kept");
-    ok(cxMockPct(cxMockState().res) === 95, "the text never changes the mock's result");
+    ok(cxMockMark(cxMockState().res) === 19.2, "the text never changes the mock's result");
     cxJournalDone();
   });
   await examEs("Examen, all done");
@@ -454,7 +456,7 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   });
   // a writing day in Today, and the checkpoint once Stage 0 is done
   await page.evaluate(() => {
-    S.writing = {};
+    S.writing = {}; S.course.td = {};
     ok(cxWriteDue(), "nothing written: a writing day");
     startPathSession("long", { noBonus: true });
     const w = pathSession.items.find(x => x.t === "cx" && x.part === "write");

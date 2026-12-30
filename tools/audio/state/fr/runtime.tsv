@@ -653,157 +653,749 @@ w	_agree	les tribunaux
 w	_agree	les trous
 w	_agree	les virus
 w	_agree	les voix
+s	_course:read	1. Couchez-vous et levez-vous à la même heure, même le dimanche.
+s	_course:read	1. Dites bonjour à tout le monde. C'est court, et on vous répond toujours.
+s	_course:read	2. Demandez de l'aide, même pour une petite chose : « Vous connaissez un bon dentiste ? » Les gens aiment donner des conseils.
+s	_course:read	2. Ne buvez plus de café après 14 heures. Attention, certains sodas ont le même effet.
+s	_course:read	3. Laissez votre téléphone dans une autre pièce. Pour vous réveiller, un vieux réveil suffit.
+s	_course:read	3. Écoutez les réponses jusqu'à la fin. Un mot est trop difficile ? Répétez-le d'un air surpris, et on va vous aider.
+s	_course:read	4. La chambre doit être fraîche : 18 degrés, c'est l'idéal. Ouvrez la fenêtre dix minutes avant de vous coucher.
+s	_course:read	4. Téléphonez à vos voisins, ne leur écrivez pas de messages. Au téléphone, c'est plus difficile, donc on apprend plus vite.
+s	_course:read	5. Attendez l'ascenseur avec eux. Trente secondes, c'est parfait pour parler de la pluie.
+s	_course:read	5. Vous ne dormez toujours pas après vingt minutes ? Levez-vous, lisez quelques pages dans le salon et recouchez-vous quand vous avez sommeil.
+s	_course:read	Ah… Il est en panne depuis hier. Attends-moi, je descends !
+s	_course:read	Alors cours ! Le camion passe à huit heures, et il est huit heures moins cinq.
+s	_course:read	Alors là, monsieur, reposez votre voix !
+s	_course:read	Alors, Bastien, ce dimanche à la campagne ?
+s	_course:read	Alors, on choisit quel appartement ? Il faut répondre ce soir.
 s	_course:read	Alors, que faites-vous ?
+s	_course:read	Alors, tu es derrière l'immeuble. Fais le tour, passe entre l'école et le garage.
+s	_course:read	Amicalement, Hélène Faure, cheffe de chœur
 s	_course:read	Appelez-nous aujourd'hui, s'il vous plaît, au zéro quatre, soixante-douze, treize, vingt, seize.
+s	_course:read	Après, vous allez chercher Alice à la piscine. Elle finit à cinq heures.
+s	_course:read	Asseyez-vous, Kevin. Votre CV m'a surprise : vous avez travaillé cinq ans dans une banque.
+s	_course:read	Attends, justement. Elle vient déjà tous les dimanches…
 s	_course:read	Attention, ce soir, nous fermons à dix-neuf heures et non à vingt heures.
 s	_course:read	Attention, il n'y a pas de parking.
+s	_course:read	Attention, le pont est payant pour les voitures, mais pas pour les vélos ni pour les piétons. Le dernier bus pour La Rochelle part vers vingt-deux heures en été.
 s	_course:read	Attention, on ne peut pas mettre de vélos dans les cars. Pour les personnes en fauteuil roulant, il y a un taxi : appelez-nous la veille.
+s	_course:read	Au Japon, un employé qui s'endort à son bureau n'est pas forcément mal vu : on pense qu'il a beaucoup travaillé. En France, on le réveille, et il s'excuse. Pourtant, à mon avis, c'est nous qui avons tort.
+s	_course:read	Au début, certains faisaient des blagues. Puis ils ont vu que je posais trois tonnes au centimètre près. Maintenant, quand je pars en vacances, ils me demandent toujours quand je rentre !
 s	_course:read	Au quotidien, c'est plus simple que je ne pensais. On a acheté un grand vélo pour les courses et pour emmener les enfants à la crèche. Ce qui est compliqué, c'est d'aller chez mes parents. Ils habitent un village où il n'y a qu'un bus toutes les deux heures.
 s	_course:read	Au rayon fromages, venez goûter notre nouveau fromage de montagne.
+s	_course:read	Aujourd'hui, deux mille paquets sont vendus chaque semaine, dans des épiceries et des cafés. Quatre personnes ont été embauchées, dont deux qui étaient sans emploi depuis longtemps.
+s	_course:read	Aujourd'hui, elle nage vingt mètres sans s'arrêter. Son professeur dit qu'elle est son élève la plus sérieuse, et aussi la plus bavarde.
 s	_course:read	Aujourd'hui, elle y est toujours. Elle va à Paris deux jours par mois, pour les réunions importantes.
+s	_course:read	Aujourd'hui, la maison est louée à des touristes. Je ne suis pas triste : la table est chez moi, et ma fille lit dessous.
 s	_course:read	Aujourd'hui, les pommes de la région sont à un euro quatre-vingts le kilo.
+s	_course:read	Aujourd'hui, mardi : une soupe de légumes ou une salade, puis du poulet avec du riz, ou des pâtes avec du fromage. Le plat coûte 11 euros.
 s	_course:read	Aujourd'hui, plus de soixante personnes y jardinent. Certaines n'avaient jamais eu de plante ; d'autres viennent de la campagne et ont retrouvé le plaisir de travailler la terre. « Au début, c'était pour les légumes, dit Selma Aydin, qui a lancé le projet. Maintenant, ce sont les conversations qui comptent. »
 s	_course:read	Aujourd'hui, à quarante et un ans, elle est sur le point de devenir infirmière. Dans sa classe, c'est la plus âgée. Au début, cela la gênait, puis elle a remarqué que les jeunes venaient la voir dès qu'ils avaient besoin d'un conseil.
+s	_course:read	Aurélie, Rennes
 s	_course:read	Avant d'entrer dans l'eau, il faut prendre une douche. Le bonnet de bain est obligatoire pour tout le monde. Vous n'en avez pas ? On en vend à l'accueil, à trois euros.
+s	_course:read	Avant de changer les freins, dites-moi le prix, s'il vous plaît. L'année dernière, j'ai oublié de le demander, et j'ai eu une mauvaise surprise.
+s	_course:read	Avant de commencer cette expérience, j'ai ouvert mon armoire et j'ai compté : quarante-deux T-shirts. J'en portais neuf.
 s	_course:read	Avec plaisir. J'apporterai un gâteau.
+s	_course:read	Avec plaisir. À quelle heure ?
+s	_course:read	Avec un dessert, le menu coûte 14 euros. Il y a de la tarte aux pommes et de la glace.
 s	_course:read	Beaucoup ! Il est plus clair que notre ancien appartement. Mais je ne sais pas où mettre les bouteilles.
+s	_course:read	Bien sûr. Je vous propose un essai de trois jours, payé. Si nous sommes contents tous les deux, vous commencerez en février.
+s	_course:read	Bien. Et avec les clients difficiles ?
+s	_course:read	Bienvenue au phare de l'Ourle. Vous êtes au pied de l'escalier. Avant de monter, regardez la petite chambre qui se trouve à votre gauche.
+s	_course:read	Bises, Coralie
+s	_course:read	Bises, Marisol
+s	_course:read	Bon. Je vous donne un sirop. Prenez-en une cuillère le soir, avant de vous coucher. Mais pas si vous conduisez, ça donne sommeil.
+s	_course:read	Bonjour ! Je m'appelle Carmen et je suis mexicaine.
+s	_course:read	Bonjour Diego,
+s	_course:read	Bonjour Monsieur Bertin,
+s	_course:read	Bonjour Nathalie,
+s	_course:read	Bonjour Sofía !
 s	_course:read	Bonjour et bienvenue au musée des Transports.
+s	_course:read	Bonjour et bienvenue dans « Ma santé ». Aujourd'hui, une question d'un auditeur : est-il dangereux de rester assis toute la journée ?
 s	_course:read	Bonjour madame Rivas,
+s	_course:read	Bonjour monsieur, qu'est-ce qui vous arrive ?
+s	_course:read	Bonjour monsieur. Je voudrais savoir combien de temps il faut pour avoir un passeport. On part au Canada le 2 juillet, et celui de mon fils n'est plus valable.
+s	_course:read	Bonjour à tous. Il y a un petit chien noir devant ma porte, au troisième. Il est à qui ?
+s	_course:read	Bonjour à toutes et à tous, c'est Nadia, de l'association Rivière propre. Vous êtes soixante-deux à venir samedi, c'est un record !
+s	_course:read	Bonjour, c'est Radio Midi, et voici notre jeu : qui est-ce ?
+s	_course:read	Bonjour, c'est madame Kaplan. Je vous ai laissé ma voiture hier, une petite Renault grise.
 s	_course:read	Bonjour, ici le cabinet du docteur Vidal.
+s	_course:read	Bonjour, monsieur. Vous désirez ?
 s	_course:read	Bonjour. J'ai oublié mon sac à dos dans le bus, hier soir.
-s	_course:read	Bonsoir ! Vous êtes la nouvelle voisine du deuxième ?
+s	_course:read	Bonne semaine, Colette et Moussa
+s	_course:read	Bruno, le pot de départ de Michel, c'est vendredi. Tu y as pensé ?
+s	_course:read	C'est ici que dormait Yann Le Bris, le dernier gardien, qui a vécu dans ce phare pendant vingt-six ans. Le lit que vous voyez est le sien. Il est courbe, comme le mur : les meubles normaux n'entraient pas ici.
+s	_course:read	C'est le 14 juillet demain, Victor !
+s	_course:read	C'est ma chienne ! Elle s'appelle Olive. Mon frère la garde, mais il a encore laissé la porte ouverte. Il arrive tout de suite. Merci, madame Girard !
+s	_course:read	C'est parfait. Dites-moi, plusieurs personnes ne mangent pas de viande. Qu'est-ce que vous avez pour elles ?
+s	_course:read	C'est pour quoi, monsieur ?
 s	_course:read	C'est une bibliothèque d'objets. On y trouve des outils, des tentes, des machines à coudre… Tout ce qu'on utilise deux fois par an.
-s	_course:read	Ce n'est pas la peine. Laissez-moi votre numéro et je vous appelle.
+s	_course:read	C'est une femme. Elle est grande et elle a les cheveux courts et noirs.
+s	_course:read	C'était en août, j'avais dix-neuf ans et je travaillais dans un camping au bord d'un lac.
+s	_course:read	Cabinet médical des Tilleuls, bonjour.
+s	_course:read	Ce matin, on fait des crêpes ! C'est facile, et les enfants adorent en faire.
+s	_course:read	Ce n'est pas grave. Écrivez-nous dès aujourd'hui, et envoyez la facture plus tard. Ce dont j'ai besoin maintenant, c'est de votre lettre.
+s	_course:read	Ce n'est pas la bonne, c'est la cave. Continue jusqu'à la porte bleue, en face de l'arrêt de bus.
 s	_course:read	Ce qui me manque ? La mer ! Je n'y suis pas allée une seule fois depuis mon arrivée. Cet été, ça va changer.
+s	_course:read	Ce sera trop tard ! Qu'est-ce que je peux faire ?
+s	_course:read	Ce serait un début. Mais je continuerai à me battre pour le reste.
 s	_course:read	Ce week-end, le temps sera sec, mais il fera encore froid.
+s	_course:read	Cent quarante euros. Tout le monde a participé, sauf Régis, qui est en congé.
+s	_course:read	Certes, toutes les entreprises n'ont pas la place d'installer des lits. Mais il n'en faut pas : une pièce calme et trois fauteuils font l'affaire. Une imprimerie de Nantes a essayé. Au début, personne n'osait entrer dans la pièce, jusqu'au jour où la directrice y a été vue, en chaussettes. Depuis, il faut réserver.
+s	_course:read	Chaque mardi, Yvette Colin met son bonnet rose et descend dans le petit bassin. Autour d'elle, les autres élèves ont six ou sept ans. « Au début, ils me regardaient bizarrement, raconte-t-elle. Maintenant, ils me gardent une place. »
+s	_course:read	Chaque soir, le pain invendu est collecté dans quatorze boulangeries. Il est transporté à vélo jusqu'à l'atelier, où il est séché, puis réduit en farine. Le lendemain, cette farine est mélangée avec de l'huile, du sel et des herbes.
+s	_course:read	Chers choristes,
 s	_course:read	Chers clients, bienvenue dans votre magasin.
+s	_course:read	Chers membres du jardin des Tilleuls,
 s	_course:read	Chers parents,
 s	_course:read	Chers voisins,
 s	_course:read	Chers voyageurs,
+s	_course:read	Chère Aurore,
+s	_course:read	Chère Lucie,
 s	_course:read	Chère madame Dubreuil,
+s	_course:read	Chères clientes, chers clients,
+s	_course:read	Combien de temps durera le voyage ?
+s	_course:read	Combien est-ce que ça coûte ?
+s	_course:read	Commencez par ce qui vous plaît : beaucoup de gens aimeraient avoir leur sœur si près. Ensuite, donnez un exemple précis : « Mardi, la voiture n'avait plus d'essence et je suis arrivée en retard. » Évitez les mots « toujours » et « jamais ».
+s	_course:read	Comment savoir si votre appareil est concerné ? Regardez le numéro qui est imprimé sous la bouilloire. S'il commence par TH4, ne l'utilisez plus.
+s	_course:read	Complet ! Le troisième camping complet. On aurait dû réserver, je te l'avais dit.
 s	_course:read	Cordialement, Pauline Garnier
 s	_course:read	Cordialement, le service des inscriptions
+s	_course:read	Coucou Paola,
 s	_course:read	Coucou, c'est Julie !
+s	_course:read	Coucou, c'est Lou ! Bon, je t'appelle parce que j'ai un petit souci. En fait, samedi, je déménage, et mon frère, qui devait conduire le camion, s'est cassé le poignet au handball.
+s	_course:read	D'abord, la fatigue coûte cher. Après le déjeuner, on lit trois fois la même phrase et on fait des erreurs qu'il faut corriger le lendemain. Une sieste de vingt minutes suffit pour retrouver son attention. Si elle dure plus longtemps, en revanche, on se réveille de mauvaise humeur.
+s	_course:read	D'accord, mais c'est toi qui parles. Et demain matin, on réserve pour la suite.
+s	_course:read	D'accord. J'achète les billets, et toi, tu paies les glaces !
+s	_course:read	D'accord. Une dernière chose : c'est l'anniversaire de mon père. Vous avez quelques bougies ?
 s	_course:read	D'après les spécialistes, ce n'est pas une question de temps, mais d'émotion : on évite ce qui nous fait peur ou ce qui nous ennuie.
-s	_course:read	D'où vient l'idée ?
+s	_course:read	Dans ce cas, j'accepte volontiers. Mais demain, je reviens chez vous ?
+s	_course:read	Dans ce cas, je bloque la carte tout de suite. Vous recevrez la nouvelle carte dans cinq jours ouvrables. Elle aura un autre code, qui arrivera dans une lettre séparée.
+s	_course:read	Dans l'avion, j'ai voulu la lire. Le livre n'était plus dans mon sac : je l'avais oublié sur un banc de l'aéroport. Je n'ai jamais osé le dire à Pilar.
 s	_course:read	Dans la nuit, il commencera à pleuvoir à l'ouest, et il neigera au-dessus de mille mètres.
+s	_course:read	Dans le collège de monsieur Perrin, il n'y a presque plus de notes depuis trois ans. Monsieur Perrin, pourquoi ce choix ?
+s	_course:read	Dans le hall de la gare de Nantes, il y a un piano. N'importe qui peut s'y asseoir. Gaspard, vous êtes agent de nettoyage ici, et vous en jouez tous les matins.
+s	_course:read	Dans un accordéon, il y a plus de trois mille pièces, et chacune peut casser. « Celui que vous voyez ici a passé trente ans dans une cave, dit-elle. Il était plein de souris. »
+s	_course:read	Dans un saladier, mélangez la farine et les œufs. Ajoutez le lait petit à petit.
+s	_course:read	De quoi avez-vous peur ?
 s	_course:read	De temps en temps, on loue une voiture. Ça nous revient quand même beaucoup moins cher que d'en avoir une.
 s	_course:read	Demain, dimanche, nous sommes ouverts le matin, de neuf heures à midi. Bonne journée à tous.
+s	_course:read	Denis, le film pour les enfants commence dans une heure, et le vidéoprojecteur n'est plus dans l'armoire !
+s	_course:read	Depuis 1991, la lampe s'allume toute seule. Maintenant, montez les 164 marches. La fenêtre où Yann prenait son café est la troisième, celle qui regarde le port.
 s	_course:read	Depuis la gare, prenez le tramway, ligne deux, et descendez à l'arrêt Hôtel de Ville. Le musée est juste en face.
+s	_course:read	Depuis le pont, on voit déjà la mer des deux côtés. L'île est petite : trente kilomètres de long, et presque pas de montées. C'est donc l'endroit idéal pour le vélo. On peut louer un vélo dans tous les villages, à partir de quinze euros la journée.
 s	_course:read	Depuis que notre école ramasse les téléphones, j'entends de nouveau les enfants rire dans la cour. Bien sûr, ils ont protesté au début. Mais si c'était volontaire, tout le monde aurait vite son portable à la main.
 s	_course:read	Depuis un mois, je vais à un cours de danse le jeudi soir. C'est ma voisine qui m'y a emmenée. Je danse assez mal, mais tout le monde rit avec moi et, après le cours, on va toujours manger quelque chose.
+s	_course:read	Depuis, le chat déjeune au premier et dîne au troisième. Le vétérinaire a expliqué hier qu'il était trop gros et qu'il fallait que ses deux familles se parlent davantage.
+s	_course:read	Dernier point : le déjeuner. Ne mangez pas devant votre écran. En sortant vingt minutes, vous bougez et vous voyez la lumière du jour, ce qui aide aussi à mieux dormir.
+s	_course:read	Des bancs ! J'ai soixante-dix-neuf ans. Il y a des vitrines magnifiques, mais je ne sais jamais où je pourrai me reposer.
+s	_course:read	Des chiens ? Non ! J'ai toujours un biscuit dans ma poche, ils m'adorent. J'ai peur du verglas. L'hiver dernier, je suis tombée deux fois. La deuxième fois, j'ai perdu toutes mes lettres dans la neige. Un petit garçon m'a aidée à les ramasser. Depuis, il me demande tous les jours si je suis tombée.
+s	_course:read	Des pastilles, six par jour au maximum. Et du thé avec du miel, ça marche aussi bien. Vous êtes allergique à quelque chose ?
 s	_course:read	Dimanche, on fait un pique-nique au parc avec Hugo et Léa. Tu viens ? On se retrouve à une heure devant la boulangerie de la place, et après on marche dix minutes.
+s	_course:read	Dites-moi, jeune homme, vous savez où il y a un banc ?
+s	_course:read	Dix ans plus tard, je cherchais un cadeau chez un bouquiniste de Lyon. J'ai ouvert un livre en espagnol, et j'ai reconnu l'écriture. C'était le mien ! Quelqu'un l'avait trouvé, l'avait lu et avait même corrigé une faute au crayon.
+s	_course:read	Dix-huit heures, voici les informations de la région.
 s	_course:read	Donc, plus jamais de voiture ?
+s	_course:read	Donne un peu d'eau aux plantes du balcon, mais pas à la grande plante du salon.
 s	_course:read	Donnez à votre enfant un pique-nique et une bouteille d'eau. Pas de bonbons ni d'argent, s'il vous plaît. Il faut de bonnes chaussures, parce que nous marchons une heure dans la forêt.
+s	_course:read	Du 5 au 23 avril, la ville remplacera les conduites d'eau de la rue des Écoles. Voici ce qui changera pour vous.
+s	_course:read	Du coup, je me demandais si t'étais libre. T'as le permis, non ? Le camion, il est pas énorme, c'est comme une grosse voiture. Enfin, une très grosse voiture.
+s	_course:read	Elle a appris le métier avec lui pendant quatre ans. Le plus difficile, c'était l'oreille : il faut entendre les notes qui sont un tout petit peu fausses.
+s	_course:read	Elle a deux enfants et elle habite à Marseille, près de la mer.
+s	_course:read	Elle est française, mais ses parents sont sénégalais.
+s	_course:read	Elle le savait donc depuis le début. Elle avait attendu dix ans que je le lui dise.
+s	_course:read	Elle n'est pas là, elle est partie ce matin avec une valise.
+s	_course:read	Elle perd toujours tout, alors les poches, c'est important. Je prends le gris. Je peux l'échanger si elle ne l'aime pas ?
+s	_course:read	En 2011, j'ai passé un an à Valparaíso. Avant mon départ, une amie, Pilar, m'avait offert un recueil de poèmes. Elle avait écrit une longue phrase sur la première page.
+s	_course:read	En France, une grande quantité de pain est jetée chaque jour. À Dijon, trois amis ont décidé d'en faire autre chose : des biscuits pour l'apéritif.
 s	_course:read	En classe, je n'ai pas besoin de mon portable, je suis d'accord. Mais à midi, j'aimerais pouvoir écrire à ma mère. Pourquoi est-ce qu'on ne choisit pas un moment où c'est permis ?
+s	_course:read	En effet. Votre contrat va normalement jusqu'en décembre. Mais en cas de déménagement, ce qui compte, c'est la preuve : une facture d'électricité avec votre nouvelle adresse, par exemple.
+s	_course:read	En face de nous, il y avait un monsieur avec une moustache blanche. Il n'a rien dit. Il a pris une feuille de papier et il a fait un oiseau. Puis un bateau. Puis une grenouille, et elle sautait !
+s	_course:read	En janvier, la mairie a annoncé une nouvelle que tout le village commente encore : elle voulait couper l'arbre, qui est malade, avant l'été. « Une branche qui tombe, c'est un accident que je ne veux pas avoir sur la conscience », disait le maire.
+s	_course:read	En juillet, toute la famille ira en Bretagne. Yvette a déjà acheté un maillot neuf.
+s	_course:read	En mars dernier, Hakim Belkacem a envoyé à son patron la photo d'un sandwich triste, avec ce commentaire : « Encore dix ans comme ça et je deviens fou. » Le message était pour sa femme.
 s	_course:read	En montagne, le vent sera fort l'après-midi. Si vous partez en randonnée, prenez une veste chaude.
-s	_course:read	En échange, je prends ton samedi. Comme ça, tu as tout le week-end !
-s	_course:read	Enchanté, moi, c'est Paul. J'habite ici depuis vingt ans. L'appartement vous plaît ?
+s	_course:read	Enchantée. Moi, c'est Camille. Laure et moi, on a été voisines pendant trois ans, à Lille.
+s	_course:read	Encore désolé, et bonne soirée !
+s	_course:read	Enfin, la météo. La pluie s'arrêtera dans la nuit, et samedi sera ensoleillé. Profitez-en, car dimanche, la pluie reviendra dès midi.
 s	_course:read	Enfin, le paiement ne se fait qu'au premier cours. N'envoyez donc pas de chèque.
 s	_course:read	Enfin, ne soyez pas trop dur avec vous. Plus on se fait de reproches, plus on attend.
+s	_course:read	Enfin, un petit rappel : les chiens ne devraient pas entrer dans le jardin. Quelqu'un a mangé nos carottes, et ce n'était pas un lapin.
 s	_course:read	Ensuite, parlez-en à quelqu'un. Il est bien plus difficile de décevoir une amie que de se décevoir soi-même.
-s	_course:read	Envoie-moi un message ce soir pour me dire si c'est possible. Merci !
-s	_course:read	Est-ce que tu peux travailler à ma place ? Je commence à six heures et je finis à quatorze heures.
+s	_course:read	Est-ce que cela vous conviendrait ? Écrivez-nous avant le 15 juin et donnez-nous deux semaines possibles.
+s	_course:read	Est-ce que les enfants pourront nous appeler ?
+s	_course:read	Est-ce que tu as des frères et sœurs ? Est-ce qu'il y a de la neige à Puebla ?
 s	_course:read	Est-ce que vous pouvez venir vendredi à deux heures et demie ?
+s	_course:read	Et après ?
+s	_course:read	Et après ? J'ai de nouveau le droit d'acheter depuis le 1er avril. Je suis entrée dans un magasin, j'ai essayé une jolie robe verte, et je suis repartie sans elle. J'ai bien fait : après être rentrée chez moi, j'ai vu que j'avais déjà presque la même, en bleu.
 s	_course:read	Et avec deux petits enfants, comment est-ce que vous faites ?
-s	_course:read	Et les objets reviennent en bon état ?
+s	_course:read	Et avec le café, un croissant ? Ils sont très bons.
+s	_course:read	Et celui de son grand-père ? Il est toujours sur l'étagère. « Je répare d'abord ceux des autres », explique Marion.
+s	_course:read	Et elle te l'a rendu ?
+s	_course:read	Et je devrai payer la différence ?
+s	_course:read	Et je pourrai aller le chercher chez vous ?
+s	_course:read	Et l'après-midi ?
+s	_course:read	Et le lycée, où les notes existent toujours ?
+s	_course:read	Et le prix ?
+s	_course:read	Et les bureaux où l'on travaille debout ? Ils sont utiles à condition de changer de position. En restant debout toute la journée, on a mal aux jambes, et on n'a rien gagné.
+s	_course:read	Et les cartons, tu les as jetés ?
 s	_course:read	Et maintenant, la météo de demain, mercredi.
-s	_course:read	Et qu'est-ce qu'il y avait dedans ?
+s	_course:read	Et n'oubliez pas : dans la nuit de samedi à dimanche, on change d'heure. À trois heures, il sera deux heures. Vous dormirez donc une heure de plus.
+s	_course:read	Et pour finir ? Moi, j'y mets du citron et du sucre. Mon mari, lui, préfère le fromage. Bon appétit !
+s	_course:read	Et puis, il y a eu cette vidéo.
 s	_course:read	Et si c'était à refaire ? « Tout de suite, répond-elle. Mais dix ans plus tôt. »
+s	_course:read	Et si ma fille est triste ? Elle n'a jamais dormi hors de la maison.
+s	_course:read	Et si on ne le retrouve pas ?
+s	_course:read	Et si quelqu'un connaît une école, un garage ou un cinéma vide, qu'il m'appelle !
+s	_course:read	Et si vous avez peur de faire des erreurs, regardez les enfants : ils font cent erreurs par jour, et personne ne leur dit d'arrêter de parler.
+s	_course:read	Et si vous n'avez pas encore commencé à travailler sur la voiture, ce n'est pas grave. Je n'en ai pas besoin avant vendredi.
 s	_course:read	Et surtout, ne lui dis rien ! Bisous.
+s	_course:read	Et vos téléphones ?
+s	_course:read	Et votre travail ?
+s	_course:read	Exactement. On apprend vite, cette semaine-là.
+s	_course:read	Excellente idée. Il faut aussi réserver la salle du troisième.
+s	_course:read	Excusez-moi, je suis arrivée il y a une heure, chambre 214. J'avais réservé une chambre calme sur la cour, et la mienne donne sur le boulevard.
+s	_course:read	Faites chauffer la poêle avec un peu de beurre. La première crêpe est toujours ratée, c'est normal. Chez moi, on la donne au cuisinier.
+s	_course:read	Gabriel
 s	_course:read	Honnêtement, ce n'était pas pour la planète ! La voiture était en panne et la réparation aurait coûté deux mille euros. On s'est dit : et si on essayait sans ?
+s	_course:read	Hum. Et si ta mère vient nous voir ? Elle ne montera pas six étages.
+s	_course:read	Il a fallu quatre ans et trois refus. La ville, elle, préférait un poète local. C'est finalement une lettre du poète lui-même qui a convaincu la mairie : il y demandait qu'on donne sa rue à Yvonne. Elle lui avait prêté de l'argent en 1987.
+s	_course:read	Il a perdu son bonnet hier. Demande à sa maîtresse, s'il te plaît.
+s	_course:read	Il a quinze ans, il sera ravi.
 s	_course:read	Il a vingt minutes de retard, à cause d'un problème électrique.
+s	_course:read	Il faut que chacun prenne des bottes et une bouteille d'eau. Les gants et les sacs, c'est nous qui les apportons. Pour les enfants de moins de douze ans, il faut qu'un adulte reste toujours à côté d'eux.
+s	_course:read	Il faut que chaque enfant prenne un sac de couchage, une gourde et des chaussons, car on ne marche pas en chaussures dans la grande salle. Les téléphones restent dans une boîte, à l'accueil. Le petit déjeuner est compris dans le prix (38 euros).
+s	_course:read	Il faut que vous soyez au pont Neuf à neuf heures. Nous formerons des groupes de six, et chaque groupe aura un morceau de rive.
 s	_course:read	Il n'y a pas de restaurant dans ce train. Vous pouvez acheter à boire et à manger dans le hall.
+s	_course:read	Il y a neuf étudiants dans le groupe. Le livre coûte 22 euros. N'achetez pas le livre sur internet : il est en vente à la réception de l'école.
 s	_course:read	Il y a trois ans, Nadia était comptable à Paris. Elle passait deux heures par jour dans les transports et ne voyait presque jamais la lumière.
-s	_course:read	Il y a un conteneur au coin de la rue. Mais jamais après vingt-deux heures, sinon madame Vasseur se fâche !
+s	_course:read	Il y a une boîte de chocolats dans mon tiroir. C'est un cadeau des clients. Mange-les, ou offre-les aux stagiaires, mais n'en parle pas à Malik.
 s	_course:read	Ils sont huit maintenant : un traducteur, une architecte, deux informaticiens… Et à midi, quand il fait beau, ils mangent sur la plage.
+s	_course:read	J'ai acheté du lait et du fromage hier. Prends tout, je ne vais pas manger ça !
+s	_course:read	J'ai aussi besoin de récupérer le siège de mon petit-fils. Il est à l'arrière. Je vais passer le prendre ce soir, sans rien payer, j'espère !
+s	_course:read	J'ai aussi un vélo pour enfant. Il est rouge. Il coûte 20 euros.
+s	_course:read	J'ai cherché une autre solution, mais tous les bus sont complets et une voiture de location coûte 210 euros. Je prends donc le premier train demain, à 6 h 48. S'il est à l'heure, j'arrive vers midi.
+s	_course:read	J'ai deux frères. Le grand, Antoine, est cuisinier. Le petit, Félix, est encore étudiant et il habite avec moi. Nous avons aussi un vieux chien, Biscuit. Il est très gentil, mais il mange tout.
 s	_course:read	J'ai déjà acheté le fromage et les fruits. Hugo apporte du pain. Toi, tu peux prendre des boissons ? Pas de vin, Léa n'aime pas ça.
+s	_course:read	J'ai lavé des salades pendant trois heures. Des salades, encore des salades ! Ensuite, on m'a donné les tomates. Je les ai coupées en trop gros morceaux, et le chef les a recoupées sans rien dire. Demain, je vais faire mieux.
+s	_course:read	J'ai ouvert la salle de jeux et tout le monde est venu, en pyjama, avec des lampes et des couvertures. Nous étions quatre-vingts dans une pièce pour trente personnes.
+s	_course:read	J'ai vingt-huit ans et j'habite à Lyon avec ma sœur et un petit chat.
+s	_course:read	J'aime la musique et la cuisine italienne. Le samedi, je danse avec des amis.
+s	_course:read	J'aimerais que chacun me dise ce qu'il préfère. Il est important que vous répondiez avant le 10 septembre, même si vous n'avez pas d'avis.
+s	_course:read	J'apprendrais le japonais. Enfin, c'est ce que je dis à mes parents. Si j'avais ce jour, je dormirais jusqu'à midi et je jouerais au basket.
+s	_course:read	J'habite à Nantes, rue de la Paix. Je suis à la maison le soir et le week-end.
+s	_course:read	J'étais coiffeuse. Un jour, un client m'a dit qu'on cherchait des grutiers et que la formation durait trois mois. J'ai pris rendez-vous par curiosité. Je pensais que j'aurais le vertige, mais pas du tout.
+s	_course:read	J'étais seul et je ne parle pas bien français. La patronne m'a expliqué chaque plat avec ses mains ! Pour la « tarte aux pralines », elle a simplement dit : « Mangez. » Elle avait raison. Je mets seulement quatre étoiles, parce que la musique était trop forte.
 s	_course:read	Je cherche encore deux parents pour nous accompagner. Si vous êtes libre, écrivez-moi avant vendredi.
+s	_course:read	Je cherche quelqu'un pour quatre jours par semaine, samedi compris. La veille de la Saint-Valentin et de la fête des Mères, on commence à trois heures du matin.
 s	_course:read	Je comprends l'école, pourtant je trouve qu'interdire est une erreur. Les enfants doivent apprendre à se servir d'un téléphone. Où le feraient-ils, sinon là ? Il vaudrait mieux un cours où l'on en parle.
+s	_course:read	Je cours chez madame Olivier.
+s	_course:read	Je donne une conférence demain matin à ce salon. Si je ne dors pas, ce sera une catastrophe.
+s	_course:read	Je l'ai acheté quatre euros. Le soir même, j'ai enfin tout raconté à Pilar. Il y a eu un silence, puis elle a éclaté de rire. Elle avait mis son adresse à l'intérieur, et un inconnu lui avait écrit une carte pour la remercier du livre.
+s	_course:read	Je lui ai conseillé d'aller voir madame Lopez. Il m'a demandé ce qu'elle dirait. J'ai promis de l'accompagner.
+s	_course:read	Je m'appelle Maude, j'ai trente et un ans et j'habite à Québec. Ici, il y a beaucoup de neige en janvier, et moi, j'adore ça ! Je suis professeure de musique dans une petite école.
+s	_course:read	Je monte à sept heures. Quarante-cinq mètres d'échelle, ça prend dix minutes. Et comme il n'y a pas de toilettes, je bois mon café après le travail !
+s	_course:read	Je n'ouvrirai pas mes mails. En cas de vraie urgence, téléphone-moi. Et une plante qui a soif, c'est une urgence !
 s	_course:read	Je ne dis pas jamais. Si on déménageait à la campagne, il nous en faudrait sans doute une. Mais pour l'instant, rien ne me manque. À part chanter au volant, peut-être.
+s	_course:read	Je ne ferais rien. Vraiment rien ! Mais je me connais : au bout de deux heures, je commencerais à ranger la cave.
+s	_course:read	Je ne suis pas médecin, mais à votre place, je ne porterais plus de machine à laver !
+s	_course:read	Je parle espagnol, anglais et un peu français.
+s	_course:read	Je peux travailler plus longtemps demain soir ou prendre une demi-journée de congé, comme tu préfères.
+s	_course:read	Je plaisante. D'accord pour la rue Pasteur, mais tu m'achètes des lampes. Beaucoup de lampes.
+s	_course:read	Je rentre jeudi. Bises, Monique
 s	_course:read	Je reviens demain, alors ?
+s	_course:read	Je sais que t'aimes pas conduire dans Paris, mais on part à sept heures du mat', y aura personne. Et puis, le nouvel appart est à Montreuil, c'est vraiment à côté.
+s	_course:read	Je sais. Je lui ai donc dit que la salle était libre une demi-heure seulement.
+s	_course:read	Je suis allée chez l'opticien, et maintenant je cherche un café où on peut s'asseoir au soleil.
+s	_course:read	Je suis arrivée à Lyon il y a trois mois et je pense souvent à vous. Au début, c'était difficile : je ne connaissais personne et les gens parlaient trop vite pour moi. Au bureau, maintenant, je comprends presque tout. Mais au marché, je demande encore de répéter !
+s	_course:read	Je suis devant le cinéma. Et toi ?
+s	_course:read	Je suis désolé, mais je ne peux pas être au bureau demain matin. Je suis allé au mariage de ma cousine à Toulouse et mon train de ce soir est annulé, parce qu'il y a un arbre sur les rails.
+s	_course:read	Je t'ai trouvé une veste blanche, mais je n'ai pas de chaussures pour toi. Mets des chaussures fermées, c'est obligatoire.
 s	_course:read	Je t'appelle pour l'anniversaire de Samir. Il va avoir trente ans samedi, mais il ne sait pas qu'on prépare une fête.
+s	_course:read	Je vends une table et quatre chaises. La table est grande et blanche. Les chaises sont bleues. Une chaise est un peu cassée.
+s	_course:read	Je viens de chez lui ! Il m'a dit qu'il n'avait rien pour nous.
+s	_course:read	Je vois ici un paiement de quarante-six euros à 20 h 05, et un autre de douze euros ce matin, dans une boulangerie de Rouen.
+s	_course:read	Je vous ai appelé lundi et mardi, mais je suis tombée sur votre répondeur. J'ai aussi demandé à la gardienne : d'après elle, le chauffe-eau a plus de vingt ans, et il faudrait le changer au lieu de le réparer.
 s	_course:read	Je vous embrasse, Lucía
+s	_course:read	Je vous écris parce que nous n'avons plus d'eau chaude depuis dimanche soir. Dans la cuisine, l'eau est tiède, mais dans la salle de bains, elle est glacée. Mon fils a quatre mois, et je dois faire chauffer de l'eau dans une casserole pour son bain.
+s	_course:read	Jeudi dernier, je voyageais avec mes deux filles dans le train de Rennes. La petite pleurait, la grande avait faim, et moi, j'étais fatiguée. En plus, notre sac avec les sandwichs n'était pas dans le train : il était encore sur le quai !
+s	_course:read	Julien, tu as l'air épuisé. C'est encore la maison ?
+s	_course:read	Justement, des outils de jardin, il en a déjà trop. J'en ai parlé avec sa femme. Il rêve plutôt d'apprendre la guitare, il en a même une vieille chez lui.
 s	_course:read	L'aide est gratuite, on paie seulement les pièces neuves. Ceux qui veulent laissent un peu d'argent dans une boîte. Et pendant qu'on attend, il y a du gâteau. Pour certains, c'est même la meilleure raison de venir.
+s	_course:read	L'année dernière, nous avons ramassé huit cents kilos de déchets, dont une baignoire. Personne ne sait comment elle est arrivée là.
+s	_course:read	L'année dernière, sa petite-fille lui a offert dix leçons. Yvette voulait les échanger contre un massage, mais finalement, elle a essayé.
+s	_course:read	L'après-midi, montez en haut du phare des Baleines. Il y a 257 marches, mais la vue est magnifique. Le phare existe depuis 1854, et on peut le visiter toute l'année.
+s	_course:read	L'après-midi, tout le village dormait. Moi, je lisais sous la table de la cuisine, parce que c'était l'endroit le plus frais. Le soir, les vieux chantaient sur la place et je connaissais toutes les paroles, même si je ne comprenais pas tout.
+s	_course:read	L'ascenseur est en panne. Le technicien arrive mercredi matin, à huit heures. Prenez l'escalier, s'il vous plaît.
 s	_course:read	L'entrée coûte neuf euros, six euros pour les étudiants. C'est gratuit pour les moins de douze ans.
+s	_course:read	L'été arrive, et nous aimerions mieux organiser l'arrosage. L'année dernière, en août, tout le monde était en vacances et les tomates ont eu très soif !
+s	_course:read	La banque vous remboursera. Remplissez le formulaire sur notre site et déclarez le vol à la police. Gardez bien le papier qu'on vous donnera.
+s	_course:read	La bonne nouvelle, c'est qu'on peut changer beaucoup de choses en faisant de petits gestes. Levez-vous toutes les demi-heures, même une minute.
+s	_course:read	La bouilloire « Thermia 1,7 litre », vendue dans nos magasins entre le 3 février et le 28 avril, est rappelée par le fabricant. Dans certains cas, la poignée peut se détacher quand l'eau est très chaude. Deux personnes ont été légèrement brûlées.
+s	_course:read	La caution : nous gardons 150 euros sur votre carte. Nous rendons cette somme le jour où vous rapportez le vélo, sauf si une pièce importante est cassée. Un pneu crevé, qui coûte 12 euros, est à votre charge.
 s	_course:read	La chambre fait treize mètres carrés. Elle n'est pas meublée. Le loyer est de 480 euros par mois, avec l'eau et internet. L'électricité, on la partage à trois.
+s	_course:read	La famille du vieux monsieur revient encore chaque été. Et moi, maintenant, je suis la directrice du camping.
+s	_course:read	La mairie nous propose la salle des fêtes, mais seulement le lundi. Je ne crois pas que ce soit possible pour tout le monde. L'église Saint-Paul nous accueillerait le jeudi, comme maintenant, mais elle n'est pas chauffée.
 s	_course:read	La neuf, vers dix-huit heures. C'est un petit sac bleu.
+s	_course:read	La petite ne pleurait plus. Après, il a coupé sa pomme en quatre et il nous a donné trois morceaux.
+s	_course:read	La première semaine, tu ne vas pas être à la caisse. Tu vas d'abord ranger le pain et préparer les sandwichs avec Youssef.
+s	_course:read	La rue sera fermée aux voitures de 7 h 30 à 17 heures. Le soir et le week-end, vous pourrez passer normalement. Pour vous garer, vous aurez une place gratuite au parking de la gare : il suffira de montrer cette lettre.
+s	_course:read	La semaine prochaine, nous parlerons des yeux. D'ici là, levez-vous !
+s	_course:read	La voici. C'est écrit en toutes lettres : « côté cour ».
 s	_course:read	Laissez vos objets de valeur à la maison. Pour les casiers, prévoyez une pièce d'un euro : la machine vous la rend à la fin.
-s	_course:read	Le chef est déjà au courant, il est d'accord.
+s	_course:read	Le bateau qui apportait les provisions venait tous les quinze jours, sauf en hiver, où la mer était souvent trop forte. En 1974, Yann a passé cinquante-deux jours sans voir personne. Il ne mangeait plus que des pommes de terre.
+s	_course:read	Le café est gratuit avec le menu.
+s	_course:read	Le cinéma Lumière cherche une personne pour le soir et le week-end, à partir du 1er mars.
+s	_course:read	Le club est fermé du 24 décembre au 2 janvier.
+s	_course:read	Le cours de français commence lundi 11 janvier, à 18 heures. Vous êtes dans le groupe de madame Petit, salle 12. Ce n'est pas au rez-de-chaussée, c'est au deuxième étage.
+s	_course:read	Le deuxième mois, j'ai appris à coudre un bouton. Après avoir réparé trois chemises, j'ai même proposé mes services à mes collègues. Ils ont ri, puis ils m'ont apporté leurs vestes.
+s	_course:read	Le directeur veut le faire.
+s	_course:read	Le docteur Haddad est en vacances jusqu'à vendredi. Mais sa remplaçante, le docteur Morin, pourrait vous voir demain à onze heures quarante.
+s	_course:read	Le maire a accepté, à une condition. Le banc où les anciens s'assoient l'après-midi ira de l'autre côté de la place.
+s	_course:read	Le mardi 13 avril, il n'y aura pas d'eau entre 9 heures et midi. Remplissez quelques bouteilles la veille !
+s	_course:read	Le matin, allez à Saint-Martin et promenez-vous sur le port. En cinq minutes, vous êtes au marché, où on trouve les fameuses huîtres.
+s	_course:read	Le matin, elle me réveillait à sept heures parce qu'après, il faisait trop chaud. On allait chercher de l'eau à la fontaine avec un vieil âne. Il s'appelait Napoléon, il était têtu et il s'arrêtait toujours devant la maison du boulanger.
 s	_course:read	Le matin, il y aura du brouillard dans les vallées, avec quatre degrés seulement.
+s	_course:read	Le matin, le soleil brillait. On a retrouvé la tente dans un arbre, à deux cents mètres.
+s	_course:read	Le patron l'a appelé dans son bureau. Au lieu de se fâcher, il lui a posé une question : « Et si vous étiez libre, vous feriez quoi ? » Hakim a parlé pendant une demi-heure des recettes de sa mère.
+s	_course:read	Le patron l'a finalement licencié, mais avec une aide de six mois de salaire. En octobre, Hakim a ouvert un petit restaurant près de la gare de Lille. Huit tables, une carte courte, et toujours un sandwich, mais beau, celui-là.
 s	_course:read	Le plus dur n'a pas été la théorie, mais l'argent : pendant sa formation, elle gagne moins qu'avant, et la famille n'est pas partie en vacances depuis deux ans. Son fils, qui est lui-même apprenti, l'aide parfois à réviser.
+s	_course:read	Le pont de Saint-Aubin restera fermé jusqu'à lundi. En le contrôlant, des techniciens ont découvert une fissure. Les automobilistes devront passer par Tours, ce qui rallonge le trajet d'un quart d'heure. Les piétons, eux, peuvent encore traverser.
+s	_course:read	Le premier mois, j'ai souffert. Après avoir passé dix ans à faire les magasins le samedi, je ne savais plus quoi faire de mes week-ends. Je m'arrêtais devant les vitrines sans entrer, comme un enfant puni.
 s	_course:read	Le premier samedi du mois, il y a du monde à la maison de quartier : sur les tables, des lampes, des radios, des pantalons. Au « Café répar' », des bénévoles aident les visiteurs à réparer leurs objets cassés.
+s	_course:read	Le prix : 60 euros.
+s	_course:read	Le retour : le magasin ferme à 19 heures. Ceux qui rentrent plus tard peuvent laisser leur vélo à l'hôtel d'en face, où quelqu'un est présent toute la nuit. Prévenez-nous simplement par téléphone.
+s	_course:read	Le service des eaux
+s	_course:read	Le soir, je paie les pizzas pour tout le monde. J'ai pas encore de table, donc on mangera par terre, ça fera pique-nique.
+s	_course:read	Le soir, monsieur Blin, du troisième, m'a raconté qu'un chat noir venait manger chez lui depuis une semaine. Il pensait que ce chat n'avait pas de maître. Il lui avait même acheté un panier !
 s	_course:read	Le train de quinze heures douze pour Marseille partira aujourd'hui de la voie sept, et non de la voie quatre.
+s	_course:read	Le troisième mois, je n'y pensais presque plus. Maintenant, avant de sortir, je m'habille en cinq minutes, parce que j'ai donné tout ce que je ne portais pas.
+s	_course:read	Le vent était si fort qu'une tente s'est envolée. Elle était vide, heureusement : la famille était aux douches !
+s	_course:read	Le vent. Au-dessus de soixante-dix kilomètres à l'heure, on arrête tout. C'est moi qui décide, et le chef doit l'accepter.
+s	_course:read	Le vol : attachez toujours le vélo à un objet fixe avec les deux cadenas. Si quelqu'un vole le vélo et si vous ne pouvez pas nous montrer les deux clés, vous devrez le payer.
+s	_course:read	Le vélo : celui que vous louez a été contrôlé le matin même. Si vous remarquez un problème dans les trente premières minutes, revenez : nous vous en donnerons un autre sans frais.
+s	_course:read	Lequel est le moins cher ?
+s	_course:read	Les 14 et 15 mai, il n'y a pas de trains entre Vienne et Valence. Nous changeons les rails.
+s	_course:read	Les bouilloires noires ne sont pas concernées : elles sont fabriquées dans une autre usine.
+s	_course:read	Les boulangers ne sont pas payés pour leur pain, mais ils reçoivent des biscuits gratuits, qu'ils proposent à leurs clients.
+s	_course:read	Les chats mangent le matin et le soir. Leurs croquettes sont sous la fenêtre de la cuisine. Attention : Minou sort souvent quand on ouvre la porte. Ne cours pas après lui, il revient toujours.
+s	_course:read	Les clés de l'armoire : Malik les a. Demande-les-lui dès lundi matin, parce qu'il part en formation mardi. Rends-les-moi à mon retour, pas à lui : il les perd toujours.
+s	_course:read	Les enfants avaient peur, alors un vieux monsieur hollandais a commencé à chanter. Il chantait faux, mais très fort. On n'entendait plus l'orage.
 s	_course:read	Les enfants de moins de dix ans doivent venir avec un adulte. Le grand bassin est réservé aux personnes qui savent nager.
+s	_course:read	Les gens n'écrivent presque plus de lettres. Maintenant, il y a surtout des colis. C'est plus lourd, et on a moins de temps pour parler avec les gens. Mais certaines personnes âgées ne voient que moi dans la journée. Alors, je prends deux minutes, et tant pis pour l'horaire.
+s	_course:read	Les photos du catalogue sont prêtes. L'imprimeur les attend, envoie-les-lui avant mercredi midi. S'il te demande les textes, dis-lui que je les lui ai déjà donnés.
+s	_course:read	Les poubelles seront ramassées au coin de la rue, comme d'habitude le jeudi, mais une heure plus tôt.
+s	_course:read	Les rues françaises portent des noms de généraux, d'écrivains et de saints. Des concierges, on n'en trouve presque jamais. À Clermont, il y en a une désormais : la rue Yvonne-Mazet.
 s	_course:read	Les spécialistes conseillent de dormir dans une chambre bien noire et d'éviter les repas lourds avant de se coucher. Ils recommandent aussi de travailler moins la nuit à mesure qu'on vieillit. Ce n'est pas une obligation, mais certaines entreprises proposent à leurs employés les plus âgés de passer à un horaire de jour.
 s	_course:read	Les trains circulent de nouveau lundi, à partir de cinq heures.
 s	_course:read	Les voitures de première classe sont en tête du train.
+s	_course:read	Leïla Mansour, 3e étage gauche
+s	_course:read	Lundi et jeudi : yoga, de 18 h 30 à 19 h 30, avec Nadia. Apportez votre tapis.
 s	_course:read	Là où il y avait des voitures, au dernier étage du parking, poussent maintenant des tomates, des haricots et des herbes. Il y a deux ans, des voisins ont demandé à la ville s'ils pouvaient utiliser ce toit, presque toujours vide. Après de longues discussions, ils ont eu l'autorisation, d'abord pour un seul été.
-s	_course:read	Ma femme est à Bordeaux toute la semaine, alors je dois rester à la maison.
-s	_course:read	Madame Morel, dans votre bibliothèque, on peut emprunter une perceuse, mais pas un roman. Expliquez-nous.
+s	_course:read	Léo sort de l'école à quatre heures et demie. Il va avoir faim : prends une banane pour lui.
+s	_course:read	M. Sauvage va t'appeler, sûrement plusieurs fois. Il veut voir son contrat. Ne le lui envoie pas avant jeudi : la directrice doit d'abord le signer.
+s	_course:read	Madame Costa, votre fille est dans ce collège. Vous étiez contre, au départ.
+s	_course:read	Madame Traoré, ça vous irait ?
+s	_course:read	Madame, Monsieur,
+s	_course:read	Maintenant, le secret : laissez la pâte une heure au frigo. Oui, une heure ! Allez vous promener, et n'y pensez plus.
+s	_course:read	Malheureusement, j'ai aussi une mauvaise nouvelle : la salle où nous répétons depuis douze ans est à vendre, et nous devrons partir en décembre. Il faut donc que nous trouvions une autre solution avant l'hiver.
 s	_course:read	Malheureusement, le docteur est malade.
+s	_course:read	Mardi 8 juin, nous allons au parc animalier avec la classe. Rendez-vous à 8 h 15 devant l'école ; nous rentrons vers 16 heures.
+s	_course:read	Mardi : football pour les enfants de 6 à 10 ans, à 17 h. S'il pleut, il n'y a pas de cours.
+s	_course:read	Marion n'est pas musicienne. Avant, elle était infirmière. Un jour, elle a apporté l'accordéon cassé de son grand-père chez un artisan. Il cherchait quelqu'un pour prendre sa suite.
+s	_course:read	Merci d'avance pour votre réponse. Cordialement,
+s	_course:read	Merci de me rappeler, même tard. Je me couche rarement avant minuit.
+s	_course:read	Merci de me remplacer pendant ces deux semaines ! Voici l'essentiel.
 s	_course:read	Merci de votre compréhension.
 s	_course:read	Merci de votre patience. La gardienne de nuit ne travaille pas cette semaine.
 s	_course:read	Merci du conseil. Au fait, samedi, on fait une petite fête. Vous voulez venir ?
 s	_course:read	Merci et au revoir.
+s	_course:read	Merci pour ton aide ! Je vais rester trois jours à Paris, chez mon fils. Voici mes clés.
 s	_course:read	Merci pour vos cours de français. Sans vous, je serais restée à Veracruz.
+s	_course:read	Merci, tu es un ange. Je rentre vers dix heures.
+s	_course:read	Mercredi : danse. Le premier cours est gratuit !
 s	_course:read	Mesdames, messieurs, votre attention, s'il vous plaît.
+s	_course:read	Moi, je serais favorable à un système entre les deux : des conseils toute l'année, et une note en juin.
+s	_course:read	Mon patron remplirait ce jour avec des réunions. Il faudrait donc qu'il soit secret.
+s	_course:read	Monsieur Lacaze, vous êtes chargé des finances de la ville.
 s	_course:read	Monsieur Navarro,
+s	_course:read	Monsieur, si vous lisez ce journal : elle saute toujours !
+s	_course:read	N'attendez pas que la colère monte. Parlez-lui avant qu'elle ait besoin de quelque chose, un dimanche autour d'un café par exemple, et pas à vingt heures dans l'escalier.
+s	_course:read	Non ! Tout le sandwich ?
+s	_course:read	Non, j'ai voulu, mais le magasin fermait à dix-neuf heures. Ce sera donc une omelette sans pain.
+s	_course:read	Non, j'habite à Rennes depuis septembre. Je suis dentiste, j'ai trouvé un cabinet ici.
+s	_course:read	Non, malheureusement. Nous n'avons pas de service en ligne : il faut un courrier avec votre signature. Vous paierez encore un mois, et après, c'est terminé.
+s	_course:read	Notre concert de juin a été magnifique, et vous êtes tous venus malgré la grève des trains. Merci ! Je pense que c'était notre plus beau concert.
 s	_course:read	Notre invitée aujourd'hui s'appelle Claire Rousseau. Claire, il y a un an, vous avez vendu votre voiture. Pourquoi ?
+s	_course:read	Notre ville se pose la question : et si la cantine était gratuite pour tous les élèves ? Madame Traoré, vous êtes pour.
+s	_course:read	Nous aurions aussi besoin d'une personne pour réparer la porte de la cabane. Le bois est déjà acheté.
+s	_course:read	Nous avons attendu notre plat cinquante minutes, et il est arrivé froid. Le serveur était gentil et il nous a offert le café, mais avec deux enfants, c'est trop long. Dommage, parce que la terrasse est très jolie.
+s	_course:read	Nous avons bien reçu votre demande d'inscription au cours de français du soir et nous vous en remercions. Pour que votre dossier soit complet, il nous manque encore deux documents : une copie de votre titre de séjour et le résultat de votre test de niveau.
+s	_course:read	Nous avons sonné. Le chat est entré le premier, comme un roi, et il s'est couché sur le canapé. Madame Lopez a voulu savoir combien monsieur Blin avait dépensé, et il a répondu que ce n'était rien.
+s	_course:read	Nous fermons à 15 heures. Le dimanche, le restaurant est fermé.
+s	_course:read	Nous n'avons pas de parking, mais il y a un arrêt de bus devant la porte.
+s	_course:read	Nous offrons 13 euros de l'heure, et tous les films gratuits pour vous et un ami.
+s	_course:read	Nous savons que le bruit sera pénible, et nous nous en excusons. En échange, nous planterons douze arbres dans la rue à l'automne.
 s	_course:read	Nous sommes Inès (26 ans) et Tom (29 ans) et nous cherchons une troisième personne pour notre appartement, à partir du 1er avril. Il est au quatrième étage, sans ascenseur, mais il a un grand balcon plein sud.
 s	_course:read	Nous sommes ouverts du mercredi au lundi, de dix heures à dix-huit heures. Le musée est fermé le mardi.
+s	_course:read	Nous sommes passés aujourd'hui à 10 h 40 pour vous donner un colis, mais il n'y avait personne. Il est trop grand pour votre boîte aux lettres.
 s	_course:read	Nous travaillons beaucoup la semaine et nous aimons le calme le soir. Le dimanche, on cuisine souvent ensemble. Vous fumez ? Sur le balcon seulement. Désolés, pas d'animaux : Tom est allergique.
+s	_course:read	Nous vous prions d'excuser ce désagrément.
+s	_course:read	Olivier, attends ! Elles sont là, sous le journal. Olivier ? Il est déjà parti.
+s	_course:read	On a la clé ?
 s	_course:read	On croit souvent que c'est de la paresse. Mais le paresseux ne fait rien ! Celui qui remet à plus tard, lui, travaille beaucoup, simplement pas au bon endroit.
+s	_course:read	On fera du sport. Et il est aussi près de ton travail que le premier.
+s	_course:read	On me répondra que les gens n'ont qu'à dormir la nuit. C'est oublier ceux qui ont un bébé, un voisin bruyant ou deux heures de train. Je ne demande pas qu'on travaille moins, je demande qu'on travaille bien réveillé.
 s	_course:read	On peut manger à la cafétéria et sur l'herbe, mais jamais au bord de l'eau.
 s	_course:read	On sait depuis longtemps que le travail de nuit fatigue le corps : on dort moins et moins bien pendant la journée. Pourtant, certains ne voudraient pas changer. « J'emmène mes enfants à l'école avant de me coucher et, quand ils rentrent, je suis réveillé, explique Yann, boulanger. Mon frère, avec son travail de bureau, ne voit les siens que le soir. »
 s	_course:read	On se retrouve chez moi à dix-neuf heures. Lui, il arrive à vingt heures, il croit qu'on dîne à deux.
+s	_course:read	On y est allés à quatre, un mardi soir. La carte est courte, mais tout est fait maison. J'ai pris le canard et je le conseille à tout le monde. On a payé 28 euros par personne avec le vin. Pensez à réserver, la salle est toute petite.
+s	_course:read	Onze ans. Elle n'est pas très grande.
+s	_course:read	Oui et non. J'ai toujours un collègue à la radio. Je ne vois pas toujours ce que je soulève, donc je dois lui faire une confiance totale.
+s	_course:read	Oui, 47 B 12. Ensuite, monte au quatrième, c'est la porte de gauche. L'ascenseur est au fond, derrière l'escalier.
+s	_course:read	Oui, au fromage ou au poulet.
+s	_course:read	Oui, au nom de Benali, pour huit personnes. On a un petit problème : on est dix.
 s	_course:read	Oui, c'est ça. Je m'appelle Inès. On a emménagé la semaine dernière, mon mari, notre chien et moi.
+s	_course:read	Oui, je cherche un sac à dos pour ma fille. Elle part trois jours en montagne avec sa classe.
+s	_course:read	Oui, mais il est plus cher : quatre-vingts euros de plus par mois. Et il est au rez-de-chaussée, il est moins lumineux.
+s	_course:read	Oui, si l'on reste assis sans bouger. Même les gens qui font du sport le soir ne compensent pas complètement huit heures sur une chaise.
+s	_course:read	Oui, un collier rouge, mais sans nom. Il ne mange rien et il ne veut plus quitter mon tapis.
+s	_course:read	Oui. Si tous les enfants mangeaient à la cantine, ils auraient au moins un vrai repas par jour. Aujourd'hui, dans ma classe, certains arrivent l'après-midi avec le ventre vide, et ils n'osent pas le dire.
+s	_course:read	Parce que, si c'était pour tout le monde, personne n'aurait honte.
+s	_course:read	Pas beaucoup. Je connais mon cabinet et le supermarché.
+s	_course:read	Pas de problème, il n'y en a pas dedans. Si ça ne va pas mieux dans trois jours, allez voir un médecin.
+s	_course:read	Pas de problème. Olive peut rester encore cinq minutes, elle dort.
+s	_course:read	Pas à moi, je n'ai jamais eu de chien. Il a un collier ?
+s	_course:read	Pas à nous non plus, nous n'avons plus d'animaux. La nouvelle voisine du cinquième a peut-être un chien ?
 s	_course:read	Pendant ses vacances en Bretagne, elle avait remarqué une petite maison à louer. Elle a demandé à son chef si elle pouvait travailler à distance. Il a d'abord refusé, puis il a accepté pour six mois.
+s	_course:read	Plus souvent, depuis qu'on a interdit les voitures. Avant, je ne m'entendais pas parler.
+s	_course:read	Pour la plage, choisissez le sud de l'île en été et venez avant dix heures : après, il n'y a plus de place.
+s	_course:read	Pour la réunion de neuf heures, Hugo peut présenter les chiffres : je lui ai envoyé le document et il connaît bien le projet. Dans le train, je vais aussi répondre à mes mails.
 s	_course:read	Pour le cadeau, on lui offre une guitare. Chacun donne quinze euros.
+s	_course:read	Pour le dîner, il y a de la soupe dans le frigo. Et choisis un film court : à neuf heures, ils dorment !
+s	_course:read	Pour les enfants de moins de dix ans : des pâtes et un jus, 7 euros.
+s	_course:read	Pour participer, il faut que votre enfant ait entre huit et onze ans et qu'il sache dormir loin de ses parents. Les frères et sœurs plus jeunes ne peuvent pas venir, même avec un adulte.
+s	_course:read	Pour quinze crêpes, il faut deux cent cinquante grammes de farine, un demi-litre de lait, trois œufs et un peu de beurre. Du sucre ? N'en mettez pas dans la pâte, on en met après.
 s	_course:read	Pour réserver une visite guidée, tapez un.
+s	_course:read	Pourriez-vous nous envoyer quelqu'un avant la fin de la semaine ? Je suis à la maison toute la journée, sauf jeudi matin.
 s	_course:read	Prenez les cars : ils partent toutes les vingt minutes devant la gare, pas sur le quai. Le voyage dure environ une demi-heure de plus. Votre billet de train est valable dans le car.
 s	_course:read	Presque toujours. En trois ans, on n'en a perdu que deux. Le plus dur, ce n'est pas la casse : c'est de trouver de la place. Les gens nous donnent trop de choses !
+s	_course:read	Prix : 25 euros par mois, un sport au choix. Pour deux sports, 40 euros.
+s	_course:read	Prochain projet : une bière. La recette a été testée par quarante volontaires. « Ils n'ont pas été difficiles à trouver », dit Justine.
+s	_course:read	Proposez enfin une règle simple, pour que chacune sache où est la limite : votre sœur demande la voiture la veille, et elle la rend avec le plein.
+s	_course:read	Qu'est-ce qu'ils doivent emporter ?
+s	_course:read	Qu'est-ce que vous aimez dans ce métier ?
+s	_course:read	Qu'est-ce que vous ferez quand vous arriverez à la mer ?
+s	_course:read	Qu'est-ce qui a changé dans votre métier ?
 s	_course:read	Quand Rosa Mendes est arrivée en France, à dix-neuf ans, elle ne parlait pas un mot de français. Elle a fait des ménages, élevé deux enfants et appris la langue le soir, avec un vieux dictionnaire. « Chaque fois que j'étais fatiguée, je me disais : encore un mot », raconte-t-elle.
+s	_course:read	Quand elle était petite, Yvette habitait à la montagne, loin de la mer. Plus tard, elle a eu quatre enfants et pas une minute pour elle. Elle les emmenait à la plage, mais elle restait toujours sur sa serviette. « J'avais honte, alors je disais que l'eau était trop froide. »
+s	_course:read	Quand j'étais petit, je passais tous les étés chez ma grand-mère, dans un village de Corse. Il n'y avait ni télévision ni voisins de mon âge, et pourtant je ne m'ennuyais jamais.
 s	_course:read	Quand les autres vont se coucher, leur journée commence. En France, des millions de personnes travaillent la nuit, au moins de temps en temps. Ce ne sont pas seulement des médecins ou des policiers, mais aussi des boulangers, des chauffeurs routiers et ceux qui nettoient les trains.
 s	_course:read	Quand on lui demande si elle gagne moins, Nadia sourit : « Un peu. Mais je dépense beaucoup moins. »
+s	_course:read	Quant aux oignons, je ne changerais rien. Il est possible qu'elle vienne surtout pour vous voir.
 s	_course:read	Quatre mois plus tard, on a sonné à sa porte. C'était un vieux monsieur qu'il ne connaissait pas, avec le vélo, propre comme un sou neuf. Il l'avait acheté quatre-vingts euros au marché aux puces et, en le nettoyant, il avait trouvé sous la selle un papier avec le nom et l'adresse de Lucas.
 s	_course:read	Que faire ? D'abord, commencer petit. Ne prévoyez pas de tout finir, prévoyez dix minutes. En général, on continue.
-s	_course:read	Quelle ligne avez-vous prise ?
+s	_course:read	Quel cinéma ? Moi, je suis place Bellecour.
+s	_course:read	Quel est le meilleur moment de votre journée ?
+s	_course:read	Quelqu'un vous a appris ?
+s	_course:read	Quels documents est-ce que je dois apporter ?
+s	_course:read	Rapportez-la dans le magasin de votre choix, même sans ticket. Le prix vous sera remboursé immédiatement, en espèces ou sur votre carte. Il n'est pas possible de l'échanger contre une bouilloire neuve du même modèle, parce que le stock n'a pas encore été contrôlé.
+s	_course:read	Rendez-la à l'accueil le dernier jour, on vous rendra vos dix euros.
+s	_course:read	Rémi, vous êtes conducteur de métro. Demain, vous commencez à quelle heure ?
 s	_course:read	Réponds-moi avant samedi. Bises, Zoé
 s	_course:read	S'il pleut, nous y allons jeudi. Dans ce cas, vous recevez un message le matin, avant sept heures.
 s	_course:read	S'il pleut, on va au cinéma. Il y a un nouveau film mexicain !
-s	_course:read	Salut Marco, c'est Bruno.
+s	_course:read	Salut Inès,
+s	_course:read	Salut Inés, c'est Sandrine, de la boulangerie. J'ai parlé avec le patron et je te donne les informations pour lundi.
+s	_course:read	Salut Marc, c'est Hélène. Je finis tard ce soir, alors voilà le programme.
 s	_course:read	Salut Pablo !
-s	_course:read	Samedi, je suis chez ma sœur. Mais venez prendre un café chez moi dimanche !
+s	_course:read	Samedi matin : marche dans la forêt, deux heures. Le rendez-vous est à 9 h, devant le club.
+s	_course:read	Samedi, madame Lopez, du premier, a sonné chez moi. Elle m'a dit que son chat avait disparu depuis deux jours et elle m'a demandé si je l'avais vu. J'ai répondu que non, mais que je regarderais dans la cave.
+s	_course:read	Seize heures dix, alors ?
+s	_course:read	Sept euros cinquante, avec le café. Vous êtes en terrasse ?
+s	_course:read	Sept heures du matin. Les rues sont vides, il fait frais, et je suis seule avec mon vélo jaune. À dix heures, il y a déjà trop de voitures.
+s	_course:read	Service clients, bonjour. Que puis-je faire pour vous ?
+s	_course:read	Service des cartes perdues, bonjour. Puis-je avoir votre nom et votre date de naissance ?
+s	_course:read	Ses clients viennent de toute l'Europe. Certains pleurent quand ils entendent de nouveau l'instrument d'un parent.
+s	_course:read	Si je pouvais, je prendrais le petit déjeuner avec mes enfants. À l'heure où ils se lèvent, moi, je rentre me coucher. Un seul matin par semaine, ça changerait ma vie.
+s	_course:read	Si le problème dure plus d'un mois, parlez-en à votre médecin. Avant le rendez-vous, notez pendant une semaine à quelles heures vous dormez : cela l'aidera beaucoup.
+s	_course:read	Si tu as un problème, appelle-moi. Ne téléphone pas au patron le matin, il dort encore. À lundi !
+s	_course:read	Si tu peux pas, c'est pas grave, mais dis-le-moi avant demain midi, hein, parce que je dois donner un nom à l'agence. Allez, bisous !
+s	_course:read	Si vous l'avez offerte à quelqu'un, prévenez cette personne.
 s	_course:read	Si vous n'avez pas encore passé le test, ne vous inquiétez pas. Il aura lieu dans nos locaux le 20 septembre à 18 heures et dure une quarantaine de minutes. Il est gratuit, mais il faut s'inscrire.
+s	_course:read	Si vous préférez, je peux appeler moi-même un plombier et vous envoyer la facture. Dites-moi seulement si vous êtes d'accord.
+s	_course:read	Si vous trouvez un objet lourd, un vélo par exemple, n'essayez pas de le sortir seuls. Appelez-moi, les pompiers ont un petit camion sur place.
+s	_course:read	Soixante-dix-huit ans. Mais une seule bougie, ça suffit !
+s	_course:read	Sport : malgré une blessure au genou, la nageuse Clara Lenoir participera aux championnats de France. Son entraîneur aurait préféré qu'elle attende, mais les médecins ont donné leur accord.
+s	_course:read	Sur la place d'Aubignan, il y a un platane qui a deux cent dix ans. C'est sous ses branches que l'on joue aux boules, que l'on se marie et que l'on se dispute.
+s	_course:read	Sur la table, il y a un cahier où il notait le temps, les bateaux et, chaque dimanche, le titre du livre qu'il venait de finir. On en compte plus de neuf cents.
+s	_course:read	Thomas Keller, dans trois jours, vous partirez à pied de Strasbourg pour aller jusqu'à la mer. Mille kilomètres, avec un âne. Pourquoi un âne ?
 s	_course:read	Tout le monde doit sortir de l'eau vingt minutes avant la fermeture.
+s	_course:read	Tout le monde me dit ça. Et toi, tu travailles aussi à la bibliothèque ?
 s	_course:read	Tout le monde n'est pas ravi : quelques commerçants craignent qu'on manque bientôt de places de parking. La ville doit donc décider à l'automne de la suite. Selma, elle, reste calme. Elle vient de commander des pommiers qui ne donneront des fruits que dans trois ans.
 s	_course:read	Tout n'est pas parfait. L'hiver est long, et ses collègues lui manquent. Elle a donc ouvert, avec d'autres, un bureau partagé dans l'ancienne école du village.
+s	_course:read	Tout à fait. J'avais peur que ma fille travaille moins. En réalité, elle travaille autant, mais elle dort mieux avant les contrôles. Cela dit, je ne sais pas toujours où elle en est. Un chiffre, c'est clair.
+s	_course:read	Très bien. Et est-ce qu'on peut payer séparément ?
+s	_course:read	Très bien. Quelle est la raison pour laquelle vous partez ?
+s	_course:read	Tu as pris la voiture hier soir ?
+s	_course:read	Tu commences à six heures et demie. Moi, j'arrive à cinq heures avec les boulangers, donc la porte est déjà ouverte. Passe par la cour, pas par le magasin.
+s	_course:read	Tu es de quel côté ? Devant la pharmacie ?
+s	_course:read	Tu les as mises dans le panier de l'entrée, comme toujours.
 s	_course:read	Tu peux apporter un dessert ? Pas de gâteau, ma mère en fait un. Une salade de fruits, par exemple.
+s	_course:read	Téléphonez en marchant. Allez parler à votre collègue au lieu de lui écrire. En buvant plus d'eau, vous devrez de toute façon vous lever !
+s	_course:read	Téléphonez à Claire, s'il vous plaît. Pas de messages, merci !
+s	_course:read	Un adulte a besoin de sept à neuf heures de sommeil. Vous dormez mal ? Avant de prendre un médicament, essayez ceci.
+s	_course:read	Un jour de plus ? Non merci, ma semaine est déjà pleine ! Lundi la chorale, mardi mes petits-enfants, mercredi la gym… Je le donnerais à ma fille, elle en a plus besoin que moi.
 s	_course:read	Un jour, j'ai voulu acheter une échelle pour changer une ampoule. Mon voisin en avait une, et le voisin du dessous aussi. Je me suis dit que c'était absurde.
 s	_course:read	Un matin d'octobre, quand Lucas Ferrand est sorti de chez lui, son vélo avait disparu. Il est allé au commissariat, mais on ne lui a pas donné beaucoup d'espoir : sur dix vélos volés, on en retrouve à peine un.
+s	_course:read	Un soir, il faisait très lourd et personne ne dormait. Vers minuit, l'orage est arrivé d'un coup.
+s	_course:read	Une actrice ? Non ! Elle chante des chansons tristes et des chansons d'amour.
+s	_course:read	Une fois par mois, le musée d'Histoire naturelle garde ses portes ouvertes… pour trente enfants, toute la nuit !
+s	_course:read	Une question ? M. Renard sera devant l'école tous les lundis, de 8 heures à 9 heures.
+s	_course:read	Une retraitée, Odile Reynaud, a alors appelé un spécialiste qu'elle a payé elle-même. Il a passé deux jours dans l'arbre. Son avis : la partie malade est petite, et il suffit de couper trois branches.
 s	_course:read	Une veste, un livre et mes clés. Heureusement, mon portefeuille était dans ma poche.
+s	_course:read	Venez nous voir avec votre CV, du mardi au jeudi, entre 14 et 17 heures. N'envoyez pas de mail : nous aimons voir les gens !
 s	_course:read	Vers midi, le soleil arrivera partout et il fera jusqu'à quatorze degrés.
 s	_course:read	Vingt-cinq euros par an, et ensuite, chaque objet est gratuit pendant une semaine. Si on le rend en retard, on n'a pas d'amende, mais on doit nous aider une heure le samedi.
+s	_course:read	Voici notre idée : chaque famille s'occuperait de tout le jardin pendant une semaine. Il faudrait arroser le soir, environ une heure. En échange, elle pourrait prendre tous les légumes mûrs de la semaine.
+s	_course:read	Voilà, c'est moi ! Et vous ?
 s	_course:read	Voilà. Et maintenant, éteignez-moi. Vous savez très bien pourquoi.
+s	_course:read	Votre carte Vitale et la liste de vos médicaments. Vous devriez arriver dix minutes avant, parce que vous êtes un nouveau patient pour elle.
+s	_course:read	Votre enfant a peur ou tombe malade ? Deux animatrices restent éveillées toute la nuit, et nous vous appelons. Il faut seulement que vous puissiez être au musée en moins d'une heure.
+s	_course:read	Votre travail : vendre les billets, préparer le pop-corn et contrôler les salles après chaque film. Vous travaillez trois soirs par semaine, de 18 heures à 23 h 30, et un dimanche sur deux.
+s	_course:read	Vous allez changer de métier ?
+s	_course:read	Vous apprenez le français et vous n'osez pas parler ? Commencez dans votre immeuble !
+s	_course:read	Vous avez choisi un de nos vélos ? Merci ! Voici les règles que nous vous demandons de respecter.
 s	_course:read	Vous avez des sacs lourds ? Karim, le gardien, est là tous les jours, de neuf heures à midi. Il aide les personnes âgées.
+s	_course:read	Vous avez la réponse ? Vous gagnez deux billets pour son concert !
 s	_course:read	Vous avez rendez-vous demain à dix heures.
 s	_course:read	Vous connaissez ça ? Vous devez remplir votre déclaration d'impôts et, tout à coup, il vous semble très important de laver les vitres.
+s	_course:read	Vous dormez où, avec tout ça ?
+s	_course:read	Vous l'avez utilisée où pour la dernière fois ?
+s	_course:read	Vous m'avez promis de m'appeler avant midi, et il est déjà seize heures. J'essaie de vous joindre depuis ce matin, mais personne ne répond.
+s	_course:read	Vous n'avez jamais travaillé dans un cinéma ? Ce n'est pas un problème, on vous montre tout pendant la première semaine. Mais vous devez parler français et un peu anglais, parce que nous avons beaucoup de touristes.
 s	_course:read	Vous ne pouvez pas venir ? Signez au dos, et une autre personne peut le prendre pour vous.
+s	_course:read	Vous nous jouez un morceau ?
 s	_course:read	Vous pouvez le retirer dès demain, à partir de 14 heures, au bureau de poste de la place du Marché. Apportez cet avis et une pièce d'identité. Nous gardons le colis quinze jours ; après, il repart chez l'expéditeur.
 s	_course:read	Vous pouvez nous les envoyer par mail ou les déposer à l'accueil, au plus tard le 30 septembre. Passé ce délai, votre place sera donnée à une autre personne : la liste d'attente est longue.
+s	_course:read	Vous pouvez retirer de l'argent dans votre agence, avec votre passeport.
 s	_course:read	Vous préférez une deuxième livraison ? C'est gratuit : choisissez le jour sur notre site.
-s	_course:read	Voyons… J'ai bien un sac bleu, mais on l'a trouvé dans la ligne douze et il est vide. Le vôtre n'est pas encore arrivé.
-s	_course:read	je suis arrivée à Lyon il y a trois mois et je pense souvent à vous. Au début, c'était difficile : je ne connaissais personne et les gens parlaient trop vite pour moi. Au bureau, maintenant, je comprends presque tout. Mais au marché, je demande encore de répéter !
-s	_course:read	l'ascenseur est en panne. Le technicien arrive mercredi matin, à huit heures. Prenez l'escalier, s'il vous plaît.
-s	_course:read	les 14 et 15 mai, il n'y a pas de trains entre Vienne et Valence. Nous changeons les rails.
-s	_course:read	mardi 8 juin, nous allons au parc animalier avec la classe. Rendez-vous à 8 h 15 devant l'école ; nous rentrons vers 16 heures.
-s	_course:read	nous avons bien reçu votre demande d'inscription au cours de français du soir et nous vous en remercions. Pour que votre dossier soit complet, il nous manque encore deux documents : une copie de votre titre de séjour et le résultat de votre test de niveau.
-s	_course:read	nous sommes passés aujourd'hui à 10 h 40 pour vous donner un colis, mais il n'y avait personne. Il est trop grand pour votre boîte aux lettres.
+s	_course:read	Vous savez qu'on ne passe pas la journée à faire des bouquets ? On porte des seaux d'eau, on nettoie, et l'hiver, il fait cinq degrés dans la boutique.
+s	_course:read	Vous vous couchez quand ?
+s	_course:read	Vous vous habituez à ces horaires ?
+s	_course:read	Vous vous êtes baignés, au moins ?
+s	_course:read	Vous vous êtes entraîné ?
+s	_course:read	Y a pas grand-chose à porter, les copains s'occupent des meubles. Toi, tu conduis, tu mets de la musique, et voilà.
+s	_course:read	Yvonne Mazet n'a jamais gagné de bataille. Ce qu'elle a fait, pendant trente-huit ans, c'est garder l'immeuble du numéro 12 et, surtout, ses habitants. C'est elle qui montait la soupe aux malades. Les clés de tout le monde, elle les avait. Les secrets aussi, dit-on.
+s	_course:read	« Au début, nos biscuits étaient durs comme des pierres, raconte Justine, l'une des fondatrices. Un paquet entier a été donné aux poules de mon oncle. Même elles n'en ont pas voulu ! »
+s	_course:read	« Celui-là, on ne le bougera pas ! », répond Odile. La discussion continue. Sous le platane, bien sûr.
 s	_course:read	« Il n'a même pas voulu que je lui rende l'argent », raconte Lucas. Il l'a donc invité à dîner et, depuis, il leur arrive de rouler ensemble le dimanche. Lucas n'a pas enlevé le papier. Il y a seulement ajouté son numéro de téléphone.
+s	_course:read	« J'aurais dû vérifier le nom, reconnaît-il. J'ai passé la pire heure de ma vie. J'aurais pu dire que c'était une blague, mais personne ne m'aurait cru. »
 s	_course:read	« La plupart des appareils ne sont pas vraiment morts », explique Marcel Pons, un électricien à la retraite qui est là depuis le début. « Souvent, c'est juste un fil. On en a pour cinq minutes. » Les appareils récents sont plus difficiles : beaucoup ne s'ouvrent même plus.
+s	_course:read	« Ma sœur habite l'appartement au-dessus du mien. Elle descend tous les soirs : un oignon, du lait, ma voiture… Bien qu'elle soit très gentille, je n'en peux plus. Je voudrais lui en parler sans qu'elle se fâche. Aurore, 34 ans »
+s	_course:read	« Si je n'avais pas envoyé ce message, je serais encore au bureau. » Son ancien patron vient tous les vendredis. Il paie, précise Hakim : « Je voulais l'inviter, mais il a insisté. »
+s	_course:read	À Blois, une boulangère a retrouvé son chien grâce à une bonne idée. Il avait disparu depuis neuf jours. Elle avait imprimé sa photo sur les sacs à pain, et c'est un facteur qui l'a reconnu, à quarante kilomètres de là.
+s	_course:read	À Tulle, il y a une petite rue où l'on entend de la musique du matin au soir. C'est là que travaille Marion Vialle, qui répare des accordéons.
+s	_course:read	À Vitré, il est descendu trop vite et je n'ai pas eu le temps de lui dire merci. Il a laissé la grenouille sur la table.
+s	_course:read	À bientôt, Maude
+s	_course:read	À cette heure-ci ? Ils vont nous prendre pour des voleurs.
+s	_course:read	À deux, avec la tente, les valises et le chien ? J'ai voulu appeler les parents, mais il n'y a pas de réseau.
+s	_course:read	À dix heures, on fait une pause et on mange les croissants d'hier. C'est le meilleur moment !
+s	_course:read	À huit heures. Il est huit heures moins vingt.
+s	_course:read	À l'arrivée, chacun choisit sa place pour dormir. Les places sous le squelette de la baleine sont très demandées : il faut donc que vous arriviez avant 19 heures. Ensuite, les enfants cherchent des traces d'animaux avec une lampe de poche.
+s	_course:read	À lundi ! Julie, secrétariat
+s	_course:read	À pied, parce que le bus 7 n'est pas passé. J'aimerais bien savoir pourquoi, d'ailleurs.
+s	_course:read	À quinze heures, on a mangé tous ensemble. Tout le monde a parlé en même temps, et je n'ai pas tout compris. Mais on m'a donné un tablier avec mon nom. Je le porte sur la photo, regarde !
+s	_course:read	À sa mort, en 2019, ce sont les enfants du quartier, devenus grands, qui ont eu l'idée. « Ce que nous voulions, c'était le nom de quelqu'un que nous avions vraiment connu », explique Samir Haddad, pompier.
+s	_course:read	À treize heures, il y aura de la soupe pour tout le monde. Si la météo est trop mauvaise, il faudra que nous attendions une semaine. Dans ce cas, je vous écrirai vendredi soir. À samedi !
 s	_course:read	Ça vous intéresse ? Écrivez-nous quelques lignes pour vous présenter. Nous ne répondons pas aux appels.
-s	_course:read	Écoute, j'ai un problème : ma fille a de la fièvre et elle ne peut pas aller à l'école demain.
+s	_course:read	Ça y est, j'ai commencé ! Je travaille dans la cuisine d'un petit restaurant à Bordeaux. Ce matin, je me suis levée à six heures et j'ai pris le tram de sept heures. Le chef m'a présentée à l'équipe : on est cinq, et il y a même une Colombienne, Diana. Je l'ai tout de suite trouvée sympa.
+s	_course:read	Écoute, ma sœur part quinze jours en juillet. Son appartement sera vide. Tu veux que je lui demande ?
+s	_course:read	♂ Ah non ! Moi, je suis au cinéma de la gare. À quelle heure est le film ?
+s	_course:read	♂ Ah. J'ai dû me tromper de semaine. Bon, il est vingt et une heures. Qu'est-ce qu'on fait ? On dort dans la voiture ?
+s	_course:read	♂ Allô, Emma ? Où est-ce que tu es ?
+s	_course:read	♂ Allô, Jeanne ? Je suis en bas de chez toi, mais je ne trouve pas la porte.
+s	_course:read	♂ Alors je leur raconterai une histoire. J'en connais une excellente, avec un gardien et un trésor.
+s	_course:read	♂ Alors, j'ai ces deux modèles. Le vert est léger, mais il n'a pas de poches. Le gris en a quatre, et on peut y mettre une bouteille.
+s	_course:read	♂ Alors, on lui offre des cours ! J'ai un ami professeur, je peux en parler avec lui ce soir.
+s	_course:read	♂ Alors, un sandwich au fromage. C'est combien ?
+s	_course:read	♂ Après, on s'est trompés de route. On a cherché le lac et on est arrivés devant une usine.
+s	_course:read	♂ Attendez, je regarde… Une chambre se libère demain à onze heures. Pour cette nuit, je peux demander à un collègue de l'hôtel des Arts, juste en face. Ils ont des chambres sur le jardin.
+s	_course:read	♂ Attends, le dimanche, c'est son fils qui le remplace. Il l'a peut-être mis dans l'autre bureau, celui du garage.
+s	_course:read	♂ Attends. On est passés devant une ferme, tout à l'heure. Il y avait un panneau « œufs frais ». On pourrait demander si on peut mettre la tente dans leur champ.
+s	_course:read	♂ Aux enfants, demandez un dessin de leur cadeau idéal. Vous allez rire, et vous allez comprendre.
+s	_course:read	♂ Avec plaisir, et côté cour cette fois !
+s	_course:read	♂ Avec quinze degrés ? Non, merci ! On s'est assis sur un banc pour manger, et un canard a pris mon sandwich.
+s	_course:read	♂ Avec ta tête de prof de musique ? Mais non. On achète des œufs, on sourit et on demande poliment.
+s	_course:read	♂ Bien sûr, pendant un mois. Gardez le ticket, je le mets dans la petite poche.
+s	_course:read	♂ Bien sûr. Il a quel âge ?
+s	_course:read	♂ Bon, j'arrive. Je prends le métro, c'est dix minutes.
+s	_course:read	♂ Bonjour madame, je fais une enquête pour la ville. Vous pouvez me dire comment vous êtes venue au centre aujourd'hui ?
+s	_course:read	♂ Bonjour madame, je voudrais un rendez-vous avec le docteur Haddad, si possible cette semaine.
+s	_course:read	♂ Bonjour à tous ! Aujourd'hui, on parle de cadeaux.
+s	_course:read	♂ Bonjour à tous ! Je m'appelle Karim et je suis votre guide.
+s	_course:read	♂ Bonjour, je peux vous aider ?
+s	_course:read	♂ Bonjour, madame. Je peux vous aider ?
+s	_course:read	♂ Bonjour, monsieur Roche à l'appareil. Je voudrais arrêter mon abonnement à la salle de sport.
+s	_course:read	♂ Bonjour. Je voudrais un café et un verre d'eau, s'il vous plaît.
+s	_course:read	♂ Bonsoir ! Je crois qu'on ne se connaît pas. Moi, c'est Mehdi, un collègue de Laure.
+s	_course:read	♂ Bonsoir ! Vous êtes la nouvelle voisine du deuxième ?
+s	_course:read	♂ Bonsoir à tous. En mai, la classe de CM2 partira cinq jours à la montagne. Je sais que certains d'entre vous sont inquiets, alors posez vos questions.
+s	_course:read	♂ Bonsoir, madame. Vous avez réservé ?
+s	_course:read	♂ C'est triste ! Samedi, on va au marché des Lices avec Laure. C'est le plus beau de la région. Tu veux venir ?
+s	_course:read	♂ C'est vrai, certains parents nous le reprochent. Nous les recevons donc trois fois par an, au lieu d'une.
+s	_course:read	♂ C'est vrai. Et le bruit ? La rue Pasteur est la plus calme du quartier.
+s	_course:read	♂ Ce matin ? J'étais chez moi, au Havre !
+s	_course:read	♂ Ce n'est donc pas la presse qui sauve Mireille, ce sont les services. Chez elle, on dépose ses clés, on retire un colis, on laisse un mot pour un voisin.
+s	_course:read	♂ Ce n'est pas la peine. Laissez-moi votre numéro et je vous appelle.
+s	_course:read	♂ Ce qui se vend encore ? Les mots croisés, les magazines pour enfants et, le mercredi, le journal local. Les quotidiens nationaux, presque personne ne les achète.
+s	_course:read	♂ Ce serait formidable. Mais ne dis rien aux enfants, ils ne voudront pas quitter le salon !
+s	_course:read	♂ Cent quatre-vingts euros. Il ne faut pas que l'argent soit un problème : la mairie peut payer la moitié. Il suffit de m'en parler avant le 15 mars, je resterai discret.
+s	_course:read	♂ Chaque jour, nous avons deux plats végétariens. Ce soir, c'est un gratin de légumes ou des lasagnes aux champignons.
+s	_course:read	♂ Chers auditeurs, samedi prochain, le quartier Saint-Jacques fera la fête !
+s	_course:read	♂ Clara !
+s	_course:read	♂ Combien ça coûte ?
+s	_course:read	♂ Comment es-tu arrivée à ce métier ?
+s	_course:read	♂ Comment est-ce que je paie en attendant ?
+s	_course:read	♂ D'abord, il a plu. Ensuite, en enlevant les tuiles, les ouvriers ont trouvé du bois pourri. Il a fallu faire venir un charpentier, et il était pris jusqu'en mai.
+s	_course:read	♂ D'accord, je marche… Je vois une porte verte.
+s	_course:read	♂ D'accord. Et en attendant, qu'est-ce que je peux faire ?
+s	_course:read	♂ D'où vient l'idée ?
+s	_course:read	♂ Dans le salon, tous les quatre. Les enfants trouvent ça génial. On les laisse même regarder un film au lit, parce qu'on n'a plus la force de dire non.
+s	_course:read	♂ Dans une station-service, vers vingt heures. J'ai téléphoné là-bas, ils ne l'ont pas.
+s	_course:read	♂ De cinq heures à cinq heures et quart, avant que le travail commence. À ce moment-là, il n'y a presque personne.
+s	_course:read	♂ Demain, je travaille jusqu'à midi. Vous n'auriez pas quelque chose l'après-midi ?
+s	_course:read	♂ Dentiste ! Alors, je ferme la bouche.
+s	_course:read	♂ Des kiosques, il y en avait onze dans la ville quand elle a commencé, il y a trente et un ans. Aujourd'hui, c'est le dernier.
+s	_course:read	♂ Deuxième astuce : créez une image. Je me souviens d'un Olivier en l'imaginant sous un arbre, avec une olive sur le nez. Plus c'est ridicule, mieux ça marche. Gardez simplement l'image pour vous.
+s	_course:read	♂ Deuxième conseil : n'offrez pas de parfum, c'est trop personnel. Et si votre ami est allergique ?
+s	_course:read	♂ Dix additions, c'est difficile. Mais chacun peut payer sa part par carte, si vous me dites les montants.
+s	_course:read	♂ Dix… Toutes les grandes tables sont prises. Je peux vous donner deux tables de cinq, l'une à côté de l'autre.
+s	_course:read	♂ Dès quatorze heures, il y aura des jeux pour les enfants dans la cour de l'école. L'inscription est gratuite, mais il faudra arriver avant treize heures trente.
+s	_course:read	♂ Elle a quel âge ?
+s	_course:read	♂ En ce moment, il faut compter six semaines après le rendez-vous. Mais le premier rendez-vous libre est le 9 juin.
+s	_course:read	♂ En effet, c'est notre erreur. Malheureusement, nous sommes complets ce soir à cause du salon du livre.
+s	_course:read	♂ En serrant la main d'un inconnu, on pense à soi : est-ce que je souris bien, qu'est-ce que je vais dire ? Le prénom passe, et personne ne l'attrape.
+s	_course:read	♂ En échange, je prends ton samedi. Comme ça, tu as tout le week-end !
+s	_course:read	♂ Enchanté, moi, c'est Paul. J'habite ici depuis vingt ans. L'appartement vous plaît ?
+s	_course:read	♂ Enfin, gardez toujours le ticket de caisse. Ma tante m'a offert trois fois le même livre. Je lui ai dit merci trois fois, bien sûr.
+s	_course:read	♂ Environ trois mois. S'il fait trop chaud, on marchera seulement le matin.
+s	_course:read	♂ Envoie-moi un message ce soir pour me dire si c'est possible. Merci !
+s	_course:read	♂ Est-ce que tu peux travailler à ma place ? Je commence à six heures et je finis à quatorze heures.
+s	_course:read	♂ Et ce qui vous manque le plus dans le centre ?
+s	_course:read	♂ Et je peux aller travailler ? Je suis professeur de chant…
+s	_course:read	♂ Et l'ambiance avec les hommes du chantier ?
+s	_course:read	♂ Et la carte avec laquelle j'entre dans la salle ?
+s	_course:read	♂ Et le cadeau ? Michel parle toujours de son jardin.
+s	_course:read	♂ Et les douze euros ?
+s	_course:read	♂ Et les objets reviennent en bon état ?
+s	_course:read	♂ Et pour la gorge ?
+s	_course:read	♂ Et qu'est-ce qu'il y avait dedans ?
+s	_course:read	♂ Et s'il pleut ? On ne changera pas de date, on ira simplement au gymnase. À samedi !
+s	_course:read	♂ Et si vous avez oublié ? N'attendez pas six mois en évitant la personne. Dites simplement : « Aidez-moi, j'ai perdu votre prénom. » En général, l'autre est soulagé, car il a oublié le vôtre.
+s	_course:read	♂ Ibrahim Diallo, 4 mai 1988. Je ne trouve plus ma carte depuis hier soir.
+s	_course:read	♂ Il est normal qu'elle ait un peu peur. Je pense que ça passera dès le deuxième jour. Mais si cela ne va vraiment pas, je vous appellerai moi-même.
+s	_course:read	♂ Il y a deux ans, elle a voulu fermer. C'est un client, un ancien avocat, qui a écrit à la mairie. Six cents personnes ont signé sa lettre, et la ville a baissé le loyer de moitié.
+s	_course:read	♂ Il y a un conteneur au coin de la rue. Mais jamais après vingt-deux heures, sinon madame Vasseur se fâche !
+s	_course:read	♂ J'ai mal au dos depuis dix jours. J'ai porté une machine à laver avec mon voisin.
+s	_course:read	♂ J'ai mal à la gorge depuis quatre jours, et je tousse surtout la nuit. Ma femme dort dans le salon à cause de moi.
+s	_course:read	♂ J'ai pris un congé sans solde, donc trois mois sans salaire. Quand je reviendrai, je raconterai le voyage à mes élèves : je suis professeur d'histoire-géo.
+s	_course:read	♂ J'enlèverai mes chaussures. Ensuite, je chercherai un camion pour rentrer. L'âne a déjà dit non pour le retour à pied.
+s	_course:read	♂ J'y pense depuis lundi, mais je ne m'en suis pas encore occupé. On a combien dans la cagnotte ?
+s	_course:read	♂ J'y vais ! Garde mon café au chaud.
+s	_course:read	♂ Je déménage à Brest le mois prochain, et vous n'avez pas de salle là-bas.
+s	_course:read	♂ Je finis à midi. Je vais chercher mes filles à l'école tous les jours, et ça, mes amis avec un travail de bureau ne peuvent pas le faire.
+s	_course:read	♂ Je le noterai. Est-ce que je peux vous demander ce que vous êtes venue faire ?
+s	_course:read	♂ Je m'en charge. Et le discours ?
+s	_course:read	♂ Je ne l'aurai que dans trois semaines.
+s	_course:read	♂ Je propose autre chose : un repas à un euro pour les familles modestes. Ce serait possible dès septembre.
+s	_course:read	♂ Je sais. L'hiver dernier, j'ai travaillé dehors sur un marché.
+s	_course:read	♂ Je suis vraiment désolé, madame. Vous avez votre confirmation ?
+s	_course:read	♂ Je veux que chacun ait de vraies chaussures de marche. Pour le reste, vous recevrez une liste. Et pas de bonbons : l'année dernière, nous avons eu la visite d'une famille de souris.
+s	_course:read	♂ Juste avant la Saint-Valentin !
+s	_course:read	♂ L'ancien passeport, une photo de moins de six mois et une preuve de votre adresse. Pour un enfant, il faut aussi votre pièce d'identité. Et votre fils doit venir avec vous.
+s	_course:read	♂ L'après-midi, il n'y a pas de visite : vous êtes libres. Il y a un marché sur la place et un joli parc au bord de la rivière.
+s	_course:read	♂ L'autre est au sixième sans ascenseur ! Tu imagines, avec les courses ?
+s	_course:read	♂ L'idée est belle, mais elle coûterait deux millions d'euros par an. Si on dépensait cet argent, on devrait le prendre ailleurs, à la piscine ou aux bibliothèques. Et pourquoi offrir le repas à ceux qui gagnent bien leur vie ?
+s	_course:read	♂ La rue des Lilas sera fermée aux voitures de midi à une heure du matin.
+s	_course:read	♂ Le bus part à dix-huit heures, devant la gare. Pas devant l'hôtel !
+s	_course:read	♂ Le chef est déjà au courant, il est d'accord.
+s	_course:read	♂ Le plus difficile ?
+s	_course:read	♂ Le premier métro. Les gens se connaissent, ils se disent bonjour. Il y a un cuisinier, deux infirmières… À huit heures, plus personne ne se regarde.
+s	_course:read	♂ Le quatrième ? Avec ta machine à coudre dans les bras, heureusement, il y a un ascenseur !
+s	_course:read	♂ Le soir, oui. Le matin, jamais. J'ai trois réveils, et le dernier est dans la salle de bains. Je suis obligé de me lever pour l'arrêter.
+s	_course:read	♂ Le vert, il coûte trente-cinq euros. Le gris coûte quarante-neuf euros, mais il est garanti dix ans.
+s	_course:read	♂ Lundi, j'avais trente-huit cinq, mais c'est fini.
+s	_course:read	♂ Ma femme est à Bordeaux toute la semaine, alors je dois rester à la maison.
+s	_course:read	♂ Madame Morel, dans votre bibliothèque, on peut emprunter une perceuse, mais pas un roman. Expliquez-nous.
+s	_course:read	♂ Mairie de Vannes, service des passeports, bonjour.
+s	_course:read	♂ Merci beaucoup, madame.
+s	_course:read	♂ Moi aussi, je suis devant le cinéma !
+s	_course:read	♂ Moi, je préfère l'appartement de la rue Pasteur. Il est plus grand, et il y a deux chambres.
+s	_course:read	♂ Moi, non, mais madame Olivier l'a. Demande-la-lui, elle habite au premier. Moi, pendant ce temps, j'installe les chaises.
+s	_course:read	♂ Moi, oui, tous les week-ends depuis janvier. Lui, moins. Il s'arrête dès qu'il voit une fleur. Je crois que c'est lui qui décidera.
+s	_course:read	♂ Mon premier conseil : écoutez vos amis pendant l'année. Ils vous donnent souvent des idées, mais on oublie. Moi, j'écris tout dans mon téléphone.
+s	_course:read	♂ Nadège, tu as vu les clés de la voiture ?
+s	_course:read	♂ Neuf heures et demie, devant l'église. Et on y mange des galettes, c'est la règle.
+s	_course:read	♂ Neuf mille euros de plus que prévu. J'ai fait vérifier la facture par mon beau-frère, elle est correcte, malheureusement.
+s	_course:read	♂ Non merci, mais est-ce que vous avez des sandwichs ?
+s	_course:read	♂ Non, il faut le retirer là où on a fait la demande. Remplissez d'abord le formulaire en ligne, vous gagnerez du temps.
+s	_course:read	♂ Non, je les ai cherchées là, et aussi dans ma veste. Je dois partir dans dix minutes !
+s	_course:read	♂ Non, à côté d'une école, avec un grand arbre.
+s	_course:read	♂ Non. Elle est venue me le rapporter dimanche, mais je n'étais pas là. Elle l'a donc laissé au gardien.
+s	_course:read	♂ Non. Nous préférons qu'ils n'aient pas de téléphone. J'écrirai un message tous les soirs sur le site de l'école, avec des photos.
+s	_course:read	♂ Oh non. Celui de Nicole a duré quarante minutes, les glaces ont fondu !
+s	_course:read	♂ On me le demande partout. Non, j'aime la gare. Quand quelqu'un rate son train, il s'assoit, il écoute, et il oublie un peu. Dans une salle de concert, les gens ont payé, ils attendent quelque chose. Ici, ils n'attendent rien. C'est plus beau.
+s	_course:read	♂ Oui, avec les enfants. Je leur lis des histoires le mercredi. Tu connais déjà un peu la ville ?
+s	_course:read	♂ Oui, ce matin… Oh non. Dans la poubelle jaune, devant l'immeuble !
+s	_course:read	♂ Oui, et je m'ennuyais. Depuis deux ans, j'aide un ami le week-end, il décore des mariages. J'ai compris que c'était ce que je voulais faire.
+s	_course:read	♂ Oui, je suis à la petite table, avec ma fille.
+s	_course:read	♂ Oui, pour aller chercher les pizzas. Après, j'ai posé les cartons dans la cuisine.
+s	_course:read	♂ Oui. On fait refaire le toit depuis mars. Ça devait durer trois semaines, on est en juin.
+s	_course:read	♂ Oui. Une voyageuse m'a filmé sans rien dire. En une semaine, quatre millions de personnes l'ont vue ! Une école de musique m'a proposé des cours gratuits.
+s	_course:read	♂ Parce que j'ai mal au dos ! Il portera la tente et la nourriture. Et puis, quand on voyage avec un âne, les gens viennent vous parler.
+s	_course:read	♂ Parce que les élèves ne lisaient que le chiffre. Quand j'écrivais dix lignes de conseils, personne ne les regardait. Maintenant, je n'écris que les conseils, et ils les lisent.
+s	_course:read	♂ Parfait. Je dois apporter quelque chose ?
+s	_course:read	♂ Pas de panique. Je l'ai prêté à Karima samedi, pour les photos de son mariage.
+s	_course:read	♂ Pas de réseau ! Un monsieur très gentil nous a montré le chemin, et on a enfin trouvé le lac, à deux heures de l'après-midi.
+s	_course:read	♂ Pas du tout, elle est pour nous, et le petit déjeuner aussi. On portera vos bagages.
+s	_course:read	♂ Personne. J'ai regardé des vidéos et j'ai posé mes doigts n'importe où, jusqu'à ce que ça ressemble à quelque chose. Il m'a fallu deux ans.
+s	_course:read	♂ Place de la Liberté, à six heures, il fait encore nuit. Une seule lumière est allumée : c'est celle du kiosque de Mireille.
+s	_course:read	♂ Pour les grands-parents, un objet n'est pas toujours une bonne idée : ils ont déjà beaucoup de choses. Offrez-leur plutôt une sortie avec vous, au cinéma ou au restaurant.
+s	_course:read	♂ Première astuce : répétez-le tout de suite. « Enchanté, Capucine. » En l'entendant dans votre propre bouche, vous le retenez deux fois mieux.
+s	_course:read	♂ Promis. Tu as pu acheter du pain ?
+s	_course:read	♂ Quelle ligne avez-vous prise ?
+s	_course:read	♂ Salut Marco, c'est Bruno.
+s	_course:read	♂ Samedi, je suis chez ma sœur. Mais venez prendre un café chez moi dimanche !
+s	_course:read	♂ Sandra, tu es grutière. Raconte-nous ta journée, là-haut.
+s	_course:read	♂ Tout. Mon frère a tellement ri qu'il est tombé du banc. Finalement, on a passé une très belle journée.
+s	_course:read	♂ Troisième astuce : révisez en partant. Dans l'escalier, redites les prénoms de la soirée. Moi, j'en note trois, pas plus.
+s	_course:read	♂ Tu aurais pu le faire, toi aussi. Et puis, qui aurait pensé que tout serait plein un mardi ?
+s	_course:read	♂ Tu es toute seule ?
+s	_course:read	♂ Tu es venue de Lille pour la fête ?
+s	_course:read	♂ Tu vois ! Donc, la rue Pasteur ?
+s	_course:read	♂ Un mail suffit ?
+s	_course:read	♂ Une catastrophe ! D'abord, je ne me suis pas réveillé. Mon frère m'a attendu une demi-heure en bas.
+s	_course:read	♂ Vers vingt et une heures, un groupe de musiciens du quartier jouera sur la place. Et à minuit, tout s'arrêtera : les voisins ont aussi le droit de dormir !
+s	_course:read	♂ Voici le programme. Ce matin, nous allons au château. La visite commence à dix heures et quart.
+s	_course:read	♂ Volontiers. Mais vite, mon chef arrive dans cinq minutes.
+s	_course:read	♂ Vous avez des questions ? Mon numéro est sur votre billet.
+s	_course:read	♂ Vous n'êtes pas obligée de venir ici : vous pouvez faire la demande dans toutes les mairies qui font les passeports. À Auray, ils ont encore des places la semaine prochaine.
+s	_course:read	♂ Vous rencontrez quelqu'un, il vous dit son prénom, et trois secondes plus tard, il n'y a plus rien. Rassurez-vous : votre mémoire n'est pas mauvaise, vous n'écoutiez pas.
+s	_course:read	♂ Vous êtes la onzième personne à me le dire ce matin. Dernière question : est-ce que vous venez plus souvent ou moins souvent qu'avant ?
+s	_course:read	♂ Voyons… J'ai bien un sac bleu, mais on l'a trouvé dans la ligne douze et il est vide. Le vôtre n'est pas encore arrivé.
+s	_course:read	♂ « Voilà pourquoi je me lève », dit Mireille.
+s	_course:read	♂ À huit heures, un petit garçon s'arrête et achète une bande dessinée avec ses pièces. Il compte lentement. Derrière lui, la file attend sans rien dire.
+s	_course:read	♂ À l'aspirine.
+s	_course:read	♂ À la banque, j'en avais tous les jours. Je les laisse parler, puis je propose deux solutions, jamais dix.
+s	_course:read	♂ À midi et demi, nous mangeons dans un petit restaurant près du pont.
+s	_course:read	♂ À mon avis, c'est la vraie difficulté. C'est pourquoi nous remettons des notes en troisième, la dernière année, pour que les élèves s'habituent.
+s	_course:read	♂ À partir de dix-huit heures, on mangera tous ensemble dans la rue. La mairie apportera les tables et les chaises. Vous, vous apporterez un plat à partager.
+s	_course:read	♂ À quatre heures et demie. Donc, je me lève à trois heures, comme tous les matins.
+s	_course:read	♂ À vingt heures. Mes filles se moquent de moi : elles se couchent après leur père !
+s	_course:read	♂ Ça me convient. Est-ce que vous me formeriez ?
+s	_course:read	♂ Ça y est. Il y a un code ?
+s	_course:read	♂ Écoute, j'ai un problème : ma fille a de la fièvre et elle ne peut pas aller à l'école demain.
 w	_course:read	avis
 w	_course:read	baiser
 w	_course:read	banc

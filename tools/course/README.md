@@ -69,6 +69,15 @@ days or more to go. The first attempt is kept in `S.course.mock` (synced: the ea
 later ones are practice. The monthly mocks of before (`YYYY-MM`) are filed under the half they were
 taken in (`cxMockData`, at every read — a sync from a device not updated yet too).
 
+**Its listening** (since 30 Dec 2026; `js/course-mock.js`, screens `cxl…`): after the 20 questions, `cxrMockListen` picks one
+recording of 5 questions (two at B1: once every A2 lesson is done). `cxMockMark` makes the mark /20, help taken off (`CX_MOCK`: `x3`,
+half for the text). A mock under way lives in `S.course.mock.run[m]` (questions, answers, `ls`: the recordings with their
+hearings, help and notes), so it can be stopped at any point; the result keeps `ls` and the mark `s`. A result without `ls` is one of before:
+its 20 questions alone, never recounted. Left without its listening until the next mock opens, that part counts 0.
+
+**The day's big exercise** (`cxBigDue`): writing, text, writing, text, writing over a week; the text (`cxrTodayPick`) in turn to read and
+to listen to, kept in `S.course.td[day] = "id|missed|heard"`.
+
 In French (Session 11) the same screen is 🎓 Examen: the DELF B1 (`CXF_EXAM`), every string through
 `cxT`. Its mock also has a **text** (`cxMockText…`, course-de.js; `renderMockText`, course-ui.js): one
 writing prompt at my level, kept as a journal entry with `m` (the mock) and `k` (the checklist's ticks),
@@ -382,7 +391,11 @@ no text cut (`de.t-width`, `fr.t-width`).
 
 A text (`cxTexts`, format at the top of `js/course-read.js`): the right option first; whatever a *why*
 quotes in «…» must stand in the text word for word; `mock: true` (id `rd.m.…` / `ls.m.…`) keeps it for the mocks.
-`t-read` also checks that nothing outside `S.course.rd` moves.
+A man's lines: `voices: { Name: "m" }` in a dialogue, `voice: "m"` when he speaks alone. They're said by the second voice (`AUDIO_MAN`).
+`t-read` also checks that nothing outside what it should touch moves.
+
+    node tools/course/t-mock.mjs [--lang fr]                        # the mock's marks, help, stop and resume, two devices; the week; the texts to 15 August
+    node tools/course/t-mock-ui.mjs [--lang fr] [--shots DIR]       # the same on the screen, Today's texts, the logs
 
 ## Everything at once — `tools/check-all.mjs`
 

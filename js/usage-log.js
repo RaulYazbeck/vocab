@@ -181,7 +181,7 @@ function _inc(obj, k, i, n = 1) {
 // Events that are study (not just looking around): the day has begun
 // (config.js, THE STUDY DAY — dayNoteStudy).
 const USAGE_STUDY_EVENTS = new Set(["answer", "session_start", "game_start", "hint", "extra_new", "extra_undo", "skip_level",
-  "vx_ans", "vx_cell", "vx_intro", "vx_review", "vx_sheet", "vx_drill_start", "cx_part", "cx_drill", "cx_write", "cx_sheet", "cx_checkpoint", "cx_testout", "cx_mock"]);
+  "vx_ans", "vx_cell", "vx_intro", "vx_review", "vx_sheet", "vx_drill_start", "cx_part", "cx_drill", "cx_write", "cx_sheet", "cx_checkpoint", "cx_testout", "cx_mock", "cx_text"]);
 // type: short event name. data: small flat object.
 function logEvent(type, data = {}) {
   try {
@@ -271,11 +271,18 @@ function _usageAggregate(type, d, now) {
     case "vx_switch": { const v = _uf(day, "vx", () => ({})); v.on = d.on ? 1 : 0; break; }
     // The course (course-de.js): cx = { sh / sf: sheets passed / not,
     // to: test-outs [taken, passed], dr: drills finished, cp: checkpoints
-    // [taken, passed], wr: texts written, ww: their words }.
+    // [taken, passed], wr: texts written, ww: their words,
+    // mk: a mock done [right, asked, late, its mark out of 20, listening right, asked, hearings,
+    // third hearings, texts read, minutes, sittings], ms: mocks left to carry on later,
+    // hr: a mock's recordings [started, cut, gone on with], tx: texts with questions
+    // [done, right, asked, hearings, the day's big exercise] }.
     case "cx_sheet": { const v = _uf(day, "cx", () => ({})); if (d.ok) v.sh = (v.sh || 0) + 1; else v.sf = (v.sf || 0) + 1; break; }
     case "cx_testout": { const v = _uf(day, "cx", () => ({})), a = v.to || (v.to = [0, 0]); a[0]++; if (d.ok) a[1]++; break; }
     case "cx_drill": { const v = _uf(day, "cx", () => ({})); v.dr = (v.dr || 0) + 1; break; }
-    case "cx_mock": { if (d.practice) break; const v = _uf(day, "cx", () => ({})); v.mk = [d.right || 0, d.n || 0, d.late ? 1 : 0]; break; }
+    case "cx_mock": { if (d.practice) break; const v = _uf(day, "cx", () => ({})); v.mk = [d.right || 0, d.n || 0, d.late ? 1 : 0, ...(d.s != null ? [d.s, d.lr || 0, d.ln || 0, d.h || 0, d.x3 || 0, d.tx || 0, d.min || 0, d.sit || 1] : [])]; break; }
+    case "cx_mock_stop": { const v = _uf(day, "cx", () => ({})); v.ms = (v.ms || 0) + 1; break; }
+    case "cx_listen": { const i = ["start", "cut", "go"].indexOf(d.a); if (i >= 0) { const v = _uf(day, "cx", () => ({})), a = v.hr || (v.hr = [0, 0, 0]); a[i]++; } break; }
+    case "cx_text": { if (d.m) break; const v = _uf(day, "cx", () => ({})), a = v.tx || (v.tx = [0, 0, 0, 0, 0]); [1, d.right || 0, d.n || 0, d.h || 0, d.day ? 1 : 0].forEach((x, i) => { a[i] += x; }); break; }
     case "cx_checkpoint": { const v = _uf(day, "cx", () => ({})), a = v.cp || (v.cp = [0, 0]); a[0]++; if (d.ok) a[1]++; break; }
     case "cx_write": { const v = _uf(day, "cx", () => ({})); v.wr = (v.wr || 0) + 1; v.ww = (v.ww || 0) + (d.w || 0); break; }
     case "session_end": {
@@ -612,7 +619,7 @@ function buildUsageReport(nDays = 0) {
   if (typeof cxReportLines === "function") lines.push(...cxReportLines());
   // One line per active day: the trend at a glance.
   const cxOnNow = typeof cxOn === "function" && cxOn();
-  lines.push(``, `Per day (date · minutes on screen/active · answers · typed ok · typed latency · path sessions started/finished/abandoned · games started/quit · new words met · words up/down${typeof vxOn === "function" && vxOn() ? " · verbs: 📖 sheets passed/failed, ↩ misses looked up in the sheet, 🏆 mastery passed/taken, 🎯 drill right/answers, 🧩 items started, 📒 ledger forms" : ""}${cxOnNow ? " · grammar course: answers right/all, 📖 sheets passed/failed, 🎓 test-outs passed/taken, 🎯 drills, 🏁 checkpoints passed/taken, 🗓️ a mock (right/asked), ✍️ texts (words)" : ""}):`);
+  lines.push(``, `Per day (date · minutes on screen/active · answers · typed ok · typed latency · path sessions started/finished/abandoned · games started/quit · new words met · words up/down${typeof vxOn === "function" && vxOn() ? " · verbs: 📖 sheets passed/failed, ↩ misses looked up in the sheet, 🏆 mastery passed/taken, 🎯 drill right/answers, 🧩 items started, 📒 ledger forms" : ""}${cxOnNow ? " · grammar course: answers right/all, 📖 sheets passed/failed, 🎓 test-outs passed/taken, 🎯 drills, 🏁 checkpoints passed/taken, 🗓️ a mock (right/asked, its mark out of 20 with the listening, hearings, help paid for; ⏸ left to carry on later), ✍️ texts written (words), 📄 texts with questions (right/asked, ★ the day's big exercise)" : ""}):`);
   activeDays.forEach(([d, v]) => {
     const t = (v.ans || {})["path:typed"] || [0, 0];
     const p = (v.ses || {}).path || [0, 0, 0];
@@ -620,7 +627,7 @@ function buildUsageReport(nDays = 0) {
     const n = Object.values(v.ans || {}).reduce((a, x) => a + (x[0] || 0), 0);
     const vx = v.vx ? ` · 📖${v.vx.sh || 0}/${v.vx.sf || 0}${v.vx.rv ? ` ↩${v.vx.rv}` : ""}${v.vx.ma ? ` 🏆${v.vx.mp || 0}/${v.vx.ma}` : ""}${v.vx.dr ? ` 🎯${v.vx.dr[1]}/${v.vx.dr[0]}${v.vx.drv ? `+${v.vx.drv}` : ""}` : ""} 🧩${v.vx.in || 0} 📒${v.vx.cell || 0}${v.vx.u ? " [" + v.vx.u.join(", ") + "]" : ""}${v.vx.on !== undefined ? (v.vx.on ? " [switched on]" : " [switched off]") : ""}` : "";
     const ca = Object.entries(v.ans || {}).filter(([k]) => k.startsWith("course:")).reduce((a, [, x]) => [a[0] + (x[0] || 0), a[1] + (x[1] || 0)], [0, 0]), c = v.cx;
-    const cx = ca[0] || c ? ` · ✎${ca[1]}/${ca[0]}${c && (c.sh || c.sf) ? ` 📖${c.sh || 0}/${c.sf || 0}` : ""}${c && c.to ? ` 🎓${c.to[1]}/${c.to[0]}` : ""}${c && c.dr ? ` 🎯${c.dr}` : ""}${c && c.cp ? ` 🏁${c.cp[1]}/${c.cp[0]}` : ""}${c && c.mk ? ` 🗓️mock ${c.mk[0]}/${c.mk[1]}${c.mk[2] ? " late" : ""}` : ""}${c && c.wr ? ` ✍️${c.wr} (${c.ww || 0}w)` : ""}` : "";
+    const cx = ca[0] || c ? ` · ✎${ca[1]}/${ca[0]}${c && (c.sh || c.sf) ? ` 📖${c.sh || 0}/${c.sf || 0}` : ""}${c && c.to ? ` 🎓${c.to[1]}/${c.to[0]}` : ""}${c && c.dr ? ` 🎯${c.dr}` : ""}${c && c.cp ? ` 🏁${c.cp[1]}/${c.cp[0]}` : ""}${c && c.mk ? ` 🗓️mock ${c.mk[0]}/${c.mk[1]}${c.mk[2] ? " late" : ""}${c.mk.length > 3 ? ` = ${c.mk[3]}/20 🎧${c.mk[4]}/${c.mk[5]} (${c.mk[6]} hearings${c.mk[7] ? `, ${c.mk[7]} third` : ""}${c.mk[8] ? `, ${c.mk[8]} read` : ""}, ${c.mk[9]} min${c.mk[10] > 1 ? ` in ${c.mk[10]} goes` : ""})` : ""}` : ""}${c && c.ms ? ` ⏸${c.ms}` : ""}${c && c.hr ? ` 🎧${c.hr[0]}${c.hr[1] ? ` (cut ${c.hr[1]})` : ""}` : ""}${c && c.tx ? ` 📄${c.tx[0]} (${c.tx[1]}/${c.tx[2]}${c.tx[3] ? `, heard ×${c.tx[3]}` : ""})${c.tx[4] ? "★" : ""}` : ""}${c && c.wr ? ` ✍️${c.wr} (${c.ww || 0}w)` : ""}` : "";
     lines.push(`${d} · ${Math.round(v.min)}${v.act != null ? "/" + Math.round(v.act) : ""} · ${n} · ${pct(t[1], t[0])} · ${secs(v.lat[0], v.lat[1])} · ${p[0]}/${p[1]}/${p[2]} · ${g[0]}/${g[1]} · ${v.met ?? "—"} · ${v.up ?? "—"}/${v.down ?? "—"}${vx}${cx}`);
   });
   lines.push(...usagePlanLines(activeDays));

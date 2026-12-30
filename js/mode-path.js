@@ -1322,6 +1322,7 @@ function endPathSession(abandoned, how) {
   const s = pathSession;
   if (!s) return;
   stopPathVoice();
+  if (typeof cxrStop === "function") cxrStop();
   const moves = s.moves ? [...s.moves.values()] : [];
   logEvent("session_end", { kind: "path", abandoned, ...(abandoned ? { how: how || (pathHasWork(s) ? "back" : "empty") } : {}), n: s.stats.answered, ok: s.stats.correct, ms: Date.now() - s.startedAt, at: s.i,
     sd: typeof usageDateOf === "function" ? usageDateOf(s.startedAt) : undefined, met: (s.met || []).filter(w => !w.vx).length, vxNew: (s.met || []).filter(w => w.vx).length, vxCells: s.vxCells || 0, up: moves.filter(m => m.to > m.from).length, down: moves.filter(m => m.to < m.from).length });

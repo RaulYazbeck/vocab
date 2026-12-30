@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { workDir, stateDir } from "./lib.mjs";
+import { MAN, bare, workDir, stateDir } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf("--" + n); return i >= 0 ? args[i + 1] : d; };
@@ -39,11 +39,12 @@ for (const lang of langs) {
     .filter(t => fs.existsSync(path.join(dir, "wav", t.key + ".wav")));
   const overrides = readJson(path.join(path.dirname(new URL(import.meta.url).pathname), "overrides", lang + ".json"));
   const variantsUsed = readJson(path.join(stateDir(lang), "variants.json"));
-  const pick = kind => shuffle(texts.filter(t => t.kind === kind)).slice(0, Math.ceil(n / 2));
+  const pick = kind => shuffle(texts.filter(t => t.kind === kind && !t.text.startsWith(MAN))).slice(0, Math.ceil(n / 2));
   const sent = t => { const o = t.text.startsWith("_") ? null : overrides[t.text];
     if (o && typeof o === "object") return (o.say || t.text) + (o.sounds ? "  (sounds: " + Object.entries(o.sounds).map(([w, ipa]) => `${w} = /${ipa}/`).join(", ") + ")" : "");
     return o || t.say || ""; };
   const row = t => { total++; const v = variantsUsed[t.text] || sent(t);
+    if (t.text.startsWith(MAN)) return `<li><p>${esc(bare(t.text))} <small>the man's voice</small></p><audio controls preload="none" src="data:audio/mpeg;base64,${mp3(path.join(dir, "wav", t.key + ".wav"))}"></audio></li>`;
     return `<li><p>${esc(t.text)}${v && v !== t.text ? ` <small>sent to Google as “${esc(v)}”</small>` : ""}</p><audio controls preload="none" src="data:audio/mpeg;base64,${mp3(path.join(dir, "wav", t.key + ".wav"))}"></audio></li>`; };
   if (check) {
     const byText = new Map(texts.map(t => [t.text, t]));
@@ -57,7 +58,10 @@ for (const lang of langs) {
   // an exclamation mark: worth hearing on purpose.
   const helped = new Set([...Object.keys(variantsUsed), ...Object.keys(overrides).filter(k => !k.startsWith("_"))]);
   const fixed = texts.filter(t => helped.has(t.text));
+  // The men's lines of the texts to listen to: the second voice (synth.py --man).
+  const men = shuffle(texts.filter(t => t.text.startsWith(MAN))).slice(0, 8);
   sections += `<section><h2>${NAMES[lang] || lang}</h2><ul>${[...pick("w"), ...pick("s")].map(row).join("\n")}</ul>` +
+    (men.length ? `<h3>The man's voice, in the texts to listen to (${men.length})</h3><ul>${men.map(row).join("\n")}</ul>` : "") +
     (fixed.length ? `<h3>Short words that needed a second try (${fixed.length})</h3><ul>${fixed.map(row).join("\n")}</ul>` : "") + `</section>\n`;
 }
 

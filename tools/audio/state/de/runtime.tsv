@@ -1,138 +1,721 @@
 # levels=a1,a2,b1	skip=	verbs=erziehen,begleiten,sich verabreden,siezen,trennen,sich fürchten,aufregen,beruhigen,erschrecken,leiden,behandeln,operieren,pflegen,atmen,bluten,schwitzen,spülen
+s	_course:read	1964 bekamen wir ein eigenes Telefon. Ich war stolz, doch meine Großmutter war enttäuscht. «Jetzt weiß man ja gar nichts mehr», sagte sie.
 s	_course:read	Ab Montag, 5 Uhr, fahren die Züge wieder normal.
+s	_course:read	Ab März gilt deshalb: Am Dienstag sind alle im Büro. An den anderen Tagen entscheidet jedes Team selbst. Mehr als zwei Tage Homeoffice pro Woche sind weiterhin nicht möglich.
+s	_course:read	Aber du hast dich doch drei Monate darauf gefreut. Gibt es denn keine Karten mehr?
+s	_course:read	Ach was, das passiert jeden Tag. Letzte Woche hat ein Mann angerufen, der einfach keinen Strom im Haus hatte.
+s	_course:read	Ach, so teuer ist das ja nicht. Und bis dahin grillen wir unten im Hof, da ist sowieso mehr Platz.
+s	_course:read	Achtung, der schwarze Hebel darf bewegt werden, der rote bitte nicht. Er wurde schon zweimal abgebrochen.
+s	_course:read	Alpina Versicherung, Moser, guten Tag.
 s	_course:read	Als Lukas Frei an einem Morgen im Oktober aus dem Haus trat, war sein Velo verschwunden. Er meldete den Diebstahl der Polizei, doch große Hoffnung machte man ihm dort nicht: Nur eines von zehn gestohlenen Velos taucht wieder auf.
 s	_course:read	Als Milena Horvat mit neunzehn in die Schweiz kam, sprach sie kein Wort Deutsch. Sie putzte Büros, zog zwei Kinder groß und lernte abends mit einem alten Wörterbuch. «Immer wenn ich müde war, habe ich mir gesagt: Ein Wort noch», erzählt sie.
+s	_course:read	Als ich ein Kind war, gab es in unserem Dorf genau ein Telefon. Es hing im Restaurant Linde, zwischen der Küche und der Toilette. Wenn jemand anrief, lief der Sohn der Wirtin durchs Dorf und holte die richtige Person. Das konnte dauern, und deshalb rief niemand ohne guten Grund an.
+s	_course:read	Als meine Tante in Kanada ein Kind bekam, war es bei uns zwei Uhr nachts. Die Wirtin weckte zuerst ihren Sohn, dann weckte er meine Großmutter, und am Ende stand die halbe Straße im Nachthemd in der Linde. Verstanden hat man kaum etwas, so schlecht war die Verbindung. Geklatscht haben trotzdem alle.
+s	_course:read	Also die zweite?
 s	_course:read	Am 12. Oktober um 19 Uhr laden wir alle, die neu in der Gemeinde wohnen, zu einem Rundgang mit Apéro ein. Wir würden uns freuen, Sie dort kennenzulernen.
+s	_course:read	Am 2. November habe ich bei Ihnen eine grüne Stehlampe bestellt (Bestellnummer 48 213). Gestern ist das Paket endlich angekommen, zehn Tage später als versprochen. Leider ist die Lampe nicht grün, sondern orange, und der Schirm hat auf einer Seite ein kleines Loch.
+s	_course:read	Am Anfang fand ich das lustig. Dann begann er, mir Rezepte zu empfehlen. Alle mit Brokkoli. Ich mag keinen Brokkoli. Meine Tochter lachte: «Der meint es doch nur gut mit dir!»
+s	_course:read	Am Dienstag nach der Schule haben wir eine Schreibgruppe. Das sind nur fünf Kinder, und es kostet nichts.
+s	_course:read	Am Freitag um 17 Uhr zeigen die Kinder, was sie gemacht haben. Dazu sind auch Großeltern und Geschwister eingeladen.
 s	_course:read	Am Käsestand im Erdgeschoss können Sie unseren neuen Bergkäse probieren.
 s	_course:read	Am Morgen liegt in den Tälern noch Nebel, und es ist mit vier Grad recht kühl.
-s	_course:read	Am Samstag bin ich leider bei meiner Schwester. Aber kommen Sie doch am Sonntag zum Kaffee zu mir!
 s	_course:read	Am Samstag habe ich Geburtstag und ich mache ein Picknick am See. Wir treffen uns um zwei Uhr beim Bahnhof. Mit dem Velo brauchen wir dann nur zehn Minuten.
+s	_course:read	Am Samstag musste der Film wegen eines Gewitters nach vierzig Minuten unterbrochen werden. Die Gäste durften im Zelt warten, wo es heiße Suppe gab. Statt des erwarteten Ärgers herrschte dort beste Stimmung: Ein Gast setzte sich ans Klavier, und es wurde getanzt. Als der Film weitergehen konnte, wollten viele gar nicht mehr hinaus.
+s	_course:read	Am Samstag, dem 8. Mai, öffnet unser Freibad wieder. Bis Ende August sind wir jeden Tag von 9 bis 20 Uhr für Sie da, im September nur noch bis 18.30 Uhr. Bei Gewitter müssen alle Gäste sofort aus dem Wasser.
 s	_course:read	Am Wochenende wird es dann wieder trocken, aber es bleibt kalt.
+s	_course:read	Am beliebtesten ist übrigens nicht die Bohrmaschine, sondern das Karaokegerät. Es ist bis im Februar ausgebucht. «Am Anfang dachten wir, es geht ums Sparen und um die Umwelt», sagt Ammann. «Inzwischen glaube ich, dass viele einfach Lust haben, etwas auszuprobieren, was sie nie kaufen würden.»
 s	_course:read	Am ersten Samstag im Monat ist im Quartierzentrum viel los: Auf den Tischen liegen Lampen, Radios und Hosen, und überall wird geschraubt und genäht. Im «Repair-Café» helfen Freiwillige den Besuchern, ihre kaputten Sachen zu reparieren.
+s	_course:read	Am ersten Tag laden wir alle zu einer Glace ein. Wir freuen uns auf Sie!
 s	_course:read	Am schwersten fiel ihr nicht die Theorie, sondern das Geld: Während der Ausbildung verdient sie weniger als vorher. Ihre Familie hat deshalb zwei Jahre lang auf Ferien verzichtet. Ihr Sohn, der selbst gerade eine Lehre macht, hilft ihr manchmal beim Lernen.
+s	_course:read	An deiner Stelle würde ich einen Zettel an den Kühlschrank hängen. Etwas Lustiges, zum Beispiel: «Dieses Joghurt ist seit März abgelaufen.»
+s	_course:read	Antwort: Liebe Jasmin, Sie sind nicht unhöflich, Sie sind müde. Das darf Ihre Nachbarin wissen. Wahrscheinlich ist sie viel allein und wartet den ganzen Tag auf ein Gespräch.
+s	_course:read	Auch Peter Hug hat inzwischen einen Streifen verkauft. Und manchmal, gibt er zu, setzt er sich abends ans Wasser und wartet, bis sich etwas bewegt.
+s	_course:read	Auch mit der Bahn kommen Sie gut ans Ziel: Bis Montag fahren zwanzig zusätzliche Züge ins Tessin. Reservieren Sie aber unbedingt einen Platz! Als gestern Abend die ersten Züge in den Süden fuhren, mussten viele Leute zwei Stunden lang stehen.
+s	_course:read	Auf Deutsch oder auf Polnisch?
+s	_course:read	Außerdem wäre ich froh, wenn Sie die falsche Lampe bei mir abholen würden. Das Paket ist sehr groß, und ich habe kein Auto.
+s	_course:read	Bei Fragen hilft euch Samira aus der Personalabteilung gern weiter.
 s	_course:read	Bei Regen fahren wir am Donnerstag. In diesem Fall bekommen Sie am Morgen vor sieben Uhr eine Nachricht.
+s	_course:read	Bei dem Gewicht passiert wahrscheinlich nichts Schlimmes. Geben Sie ihm viel Wasser, und gehen Sie heute öfter mit ihm hinaus, damit er sein Geschäft machen kann.
+s	_course:read	Bei mir ist es umgekehrt. Ich lerne den ganzen Tag, und am Abend weiß ich nichts mehr.
+s	_course:read	Benutzen Sie den Namen sofort: «Freut mich, Herr Becker.» Und verbinden Sie ihn mit einem Bild, je verrückter, desto besser. Stellen Sie sich Herrn Becker mit einem Brot auf dem Kopf vor.
+s	_course:read	Bevor Sie das nächste Mal im Auto sitzen bleiben, machen Sie ihr doch einen Vorschlag: «Unter der Woche bin ich am Abend kaputt. Aber am Sonntag trinke ich gern einen Kaffee mit Ihnen.» So sagen Sie Nein und Ja in einem Satz.
 s	_course:read	Bevor Sie ins Wasser gehen, müssen Sie duschen. Straßenschuhe sind nur bis zu den Garderoben erlaubt.
+s	_course:read	Bitte füllen Sie das Formular auf der Rückseite aus: Ist Ihr Kind gegen etwas allergisch? Wir brauchen das Formular bis am 14. Mai zurück.
 s	_course:read	Bitte geben Sie Ihrem Kind ein Mittagessen und genug Wasser mit. Süßigkeiten und Geld braucht es nicht. Gute Schuhe sind wichtig, denn wir gehen ungefähr eine Stunde zu Fuß durch den Wald.
 s	_course:read	Bitte nehmen Sie Ihre Wertsachen nicht mit ans Wasser. Für den Kasten in der Garderobe brauchen Sie ein Zweifrankenstück; Sie bekommen es zurück.
 s	_course:read	Bitte rufen Sie uns heute an. Unsere Nummer ist null drei eins, vier vier zwei, sechzehn, siebzig.
+s	_course:read	Bitte schauen Sie auch in Ihrem Keller und in Ihrer Garage nach. Letztes Jahr war Mimi drei Tage lang in einem fremden Gartenhaus, und niemand hat sie gehört.
 s	_course:read	Bitte senden Sie uns diese bis zum 30. September per Post oder bringen Sie sie persönlich vorbei. Per E-Mail können wir sie aus Gründen des Datenschutzes leider nicht annehmen.
+s	_course:read	Bleiben Sie ruhig. Wissen Sie, was für Schokolade es war?
 s	_course:read	Bücher dürfen Sie vier Wochen behalten, Filme nur eine Woche. Brauchen Sie mehr Zeit? Auf unserer Webseite können Sie die Ausleihe zweimal verlängern. Wer zu spät kommt, zahlt pro Woche zwei Franken.
 s	_course:read	Computer für Anfänger. Sie möchten E-Mails schreiben und Fotos speichern? Wir üben langsam und in kleinen Gruppen. Mittwochs, 9.30 bis 11 Uhr. Bringen Sie wenn möglich Ihren eigenen Laptop mit.
-s	_course:read	Dafür arbeite ich am Samstag für dich. Dann hast du das ganze Wochenende frei.
+s	_course:read	Da habe ich Zweifel. Mit unseren Kunden aus Lausanne brauchen wir oft anderthalb Stunden, schon wegen der Übersetzung.
+s	_course:read	Da haben Sie recht. Wir dürfen aber nicht vergessen, dass nicht alle Kinder Eltern haben, die am Abend Zeit haben oder gut genug Deutsch können. Gerade diese Kinder verlieren durch die Hausaufgaben den Anschluss.
+s	_course:read	Damit bin ich einverstanden. Und drittens?
+s	_course:read	Danach werden die Bohnen getrocknet, in Säcke gefüllt und mit dem Schiff nach Europa gebracht.
 s	_course:read	Danke, Ihre Hausverwaltung
+s	_course:read	Danke, aber ich bin mit einer Freundin verabredet. Kann ich das Essen auf morgen verschieben?
+s	_course:read	Dann am Montag um neun. Und wir legen beide das Handy in meine Tasche.
+s	_course:read	Dann eben nächste Woche. Zieh dich warm an, am Abend ist es noch kalt.
+s	_course:read	Dann empfehle ich Ihnen unsere Erdbeertorte. Für wie viele Personen?
+s	_course:read	Dann gebe ich Ihnen diesen Saft. Nehmen Sie am Abend nach dem Essen einen Löffel.
+s	_course:read	Dann gehen Sie nach einer Woche bitte zum Arzt. Und trinken Sie viel, am besten warmen Tee.
+s	_course:read	Dann genügen uns ein Foto und der ungefähre Preis. Wir bezahlen das, was die Lampe heute noch wert ist.
+s	_course:read	Dann hätte der Dieb gewonnen. Sag mal, was für ein Joghurt ist es denn?
+s	_course:read	Dann komm doch mit uns joggen! Wir treffen uns jeden Mittwoch nach der Arbeit, vier Leute aus dem Büro.
+s	_course:read	Dann machen wir es so. Wir fangen im Mai an, und nach den Sommerferien schauen wir, ob es etwas gebracht hat. Schreibst du dem Team?
+s	_course:read	Dann passt der Kurs A2. Er beginnt am dritten Februar und dauert zehn Wochen. Haben Sie am Vormittag oder am Abend Zeit?
+s	_course:read	Dann reicht eine Torte für zehn Personen. Die kostet achtundfünfzig Franken. Sollen wir etwas auf die Torte schreiben?
+s	_course:read	Dann rufe ich gleich die Verwaltung an. Vielleicht geht es schon morgen in der Mittagspause.
+s	_course:read	Dann rufst du mich bis um acht an. Eine Nachricht genügt nicht, die sehe ich manchmal zu spät. Ab dem dritten Tag brauchen wir ein Arztzeugnis.
+s	_course:read	Dann ruft sie in der Pause noch einmal an. Du erklärst mir die Statistik, und ich helfe dir bei der Geschichte, einverstanden?
+s	_course:read	Dann schauen wir mal. Leuchtet an Ihrem Gerät ein Licht?
+s	_course:read	Dann seien Sie ehrlich und fragen Sie nach. Den meisten ist das viel weniger unangenehm, als man denkt. Schlimmer ist es, zehn Jahre lang «Hallo, du» zu sagen.
+s	_course:read	Dann versuchen wir es halt noch einmal, und dieses Mal zählen wir zusammen. Und noch eine Frage: Haben Sie in letzter Zeit etwas umgestellt?
+s	_course:read	Dann war es für den Koffer wohl zu knapp. Ja, hier sehe ich ihn, Herr Ferrari: Er steht noch in Lissabon. Er kommt morgen mit der ersten Maschine.
+s	_course:read	Darüber freuen sich nicht alle. Der Bauer Peter Hug hat im letzten Herbst einen Teil seiner Ernte verloren, weil ein Biber den Bach gestaut hat. «Eines Morgens stand mein Gemüse einen halben Meter tief im Wasser», erzählt er. Den Schaden hat zwar der Kanton bezahlt, aber die Arbeit eines ganzen Jahres war weg.
+s	_course:read	Das Buch hat dreihundert Seiten und kostet achtundzwanzig Franken. Wir verschenken drei Stück. Schreiben Sie uns einfach, in welchem Hotel Sie einmal übernachten möchten.
+s	_course:read	Das Essen war sehr gut. Mein Vater hat den Fisch genommen und alles aufgegessen. Meine Schwester isst kein Fleisch, und auch für sie gab es drei Gerichte zur Auswahl.
+s	_course:read	Das Mittagessen kochen wir zusammen auf dem Feuer. Sie müssen also kein Essen einpacken.
+s	_course:read	Das Rezept finden Sie auch auf unserer Webseite. Guten Appetit!
+s	_course:read	Das Schiff fährt um Viertel nach zehn. Wir treffen uns am besten um zehn Uhr am Hafen, nicht am Bahnhof.
 s	_course:read	Das Zimmer ist 14 Quadratmeter groß und nicht möbliert. Es kostet 750 Franken im Monat, Strom und Internet sind schon dabei.
-s	_course:read	Das müssen Sie nicht. Geben Sie mir Ihre Nummer, dann rufe ich Sie an.
-s	_course:read	Das stellt man am ersten Montag im Monat vor das Haus. Aber bitte erst am Morgen, sonst gibt es Ärger mit Frau Wyss.
-s	_course:read	Das tut mir leid. Mit welcher Linie sind Sie gefahren?
+s	_course:read	Das habe ich nicht gelesen. Auf dem Foto auf Ihrer Webseite sieht man jedenfalls den See, und genau darum habe ich dieses Zimmer genommen.
+s	_course:read	Das hoffe ich auch. So, und jetzt das Wichtigste: die Kaffeemaschine.
+s	_course:read	Das höre ich oft. Wir würden Ihnen aber jeden Monat einen kurzen Bericht schicken.
+s	_course:read	Das ist ein guter Vorschlag. Ich nehme ihn mit in die nächste Sitzung. Abgestimmt wird dann im Juni, und alle Eltern bekommen vorher einen Brief.
+s	_course:read	Das ist freundlich. Und was mache ich heute Nacht mit dem Lärm? Schon jetzt fahren dort ständig Autos.
+s	_course:read	Das ist gut so, er soll seine Muttersprache nicht verlieren. Lesen kann er ja. Schwierig ist das Schreiben: Er macht viele Fehler, weil er zu schnell ist.
+s	_course:read	Das ist ja mehr als ein ganzer Arbeitstag! Was schlägst du vor?
+s	_course:read	Das ist mein Nachbar. Er liegt mit einer Grippe im Bett und hat mich gebeten, das Paket zu holen.
+s	_course:read	Das ist mir zu viel. Funktioniert sie überhaupt?
+s	_course:read	Das ist viel, aber ein kaputter Rücken ist teurer. Schickst du mir den Namen von der Firma?
+s	_course:read	Das kenne ich. Ich habe mich im Januar für einen Schwimmkurs angemeldet. Seitdem fühle ich mich viel besser.
+s	_course:read	Das macht nichts, Sie haben zehn Tage Zeit. Wie alt ist Ihr Sohn?
+s	_course:read	Das macht nichts. Am Vormittag packen wir die letzten Kisten, und die Möbel tragen wir erst nach dem Mittagessen.
+s	_course:read	Das müssen Sie vielleicht auch nicht. Manche Betriebe zahlen Erwachsenen deutlich mehr, und der Kanton kann Sie mit einem Stipendium unterstützen. Weil Sie schon einen Beruf gelernt haben, dauert die Lehre außerdem nur drei statt vier Jahre.
+s	_course:read	Das sagst du ihm. Dir glaubt er immer.
+s	_course:read	Das schreibe ich der Stadt noch diese Woche. Sonst noch etwas?
+s	_course:read	Das tut mir leid. Haben Sie den Abschnitt, den Sie beim Einchecken bekommen haben?
+s	_course:read	Das verstehe ich. Es gibt noch eine Gruppe am Freitag, vor dem Unterricht. Dann muss er aber schon um Viertel nach sieben hier sein.
+s	_course:read	Das verstehe ich. Haben Sie schon einmal in einem Hotel gearbeitet?
+s	_course:read	Das war der alte Plan. Jetzt ziehen wir schon eine Woche früher um, weil wir die Schlüssel schneller bekommen.
+s	_course:read	Das wissen die sowieso.
 s	_course:read	Dass Nachtarbeit den Körper belastet, weiß man seit Langem. Wer am Tag schläft, schläft kürzer und schlechter. Trotzdem wollen manche nicht tauschen. «Ich bringe die Kinder zur Schule, bevor ich mich hinlege, und wenn sie nach Hause kommen, bin ich wach», sagt der Bäcker Urs Meier. «Mein Bruder mit seinem Bürojob sieht seine Kinder nur am Abend.»
-s	_course:read	Der Chef weiß schon Bescheid, er ist einverstanden.
+s	_course:read	Dass die Karte überhaupt ankam, ist ein Zufall: Ruth Bischof ist nie umgezogen. Und Peter? Der wohnt seit zwanzig Jahren in Norwegen. Seine Schwester hat ihm ein Foto geschickt. Er hat sofort geantwortet: «Das Essen war wirklich schlecht.»
+s	_course:read	Dass wir eine funktionierende Glocke haben. Damit rufe ich zum Essen. Nach einem Tag legen die meisten das Handy von selbst weg und spielen Karten.
+s	_course:read	Den Koffer bringen wir Ihnen nach Hause, aber bis um neun schaffen wir das nicht, eher gegen Mittag. Kaufen Sie sich, was Sie dringend brauchen, und behalten Sie die Quittung. Bis hundertfünfzig Franken bezahlt die Fluggesellschaft.
+s	_course:read	Denken Sie an Schokolade.
+s	_course:read	Denken Sie auch an Pausen, bevor jemand danach fragt. Wenn alle schon hungrig sind, ist es zu spät. Und versprechen Sie nicht jede halbe Stunde, dass Sie «gleich» da sind. Daran glaubt nach dem dritten Mal niemand mehr.
+s	_course:read	Der Abendkurs ist am Dienstag und am Donnerstag, von halb sieben bis acht Uhr.
 s	_course:read	Der Eintritt kostet achtzehn Franken, für Studierende zwölf. Kinder unter sechs Jahren gehen gratis hinein.
+s	_course:read	Der Eintritt kostet wie letztes Jahr acht Franken, für Kinder vier. Ab 17 Uhr bezahlen Sie nur noch die Hälfte. Ein Saisonabo lohnt sich ab dem dreizehnten Besuch.
 s	_course:read	Der Schlüssel ist bei Frau Keller im ersten Stock. Am Sonntag waschen wir nicht!
+s	_course:read	Der Unterricht dauert in dieser Woche für alle von 8.15 bis 14 Uhr. Am Mittag essen wir gemeinsam in der Turnhalle. Die Gruppe Kochen kümmert sich darum, Sie müssen also nichts mitgeben außer einer Trinkflasche.
+s	_course:read	Der ist um Mitternacht noch fast zur Hälfte in Ihrem Körper. Trinken Sie nach dem Mittagessen lieber keinen mehr. Wenn es nach einem Monat nicht besser ist, sprechen Sie mit Ihrer Hausärztin.
+s	_course:read	Der kommt einfach am ersten Dienstag im Monat um sieben Uhr abends vorbei. Beim ersten Mal wird nur zugeschaut.
+s	_course:read	Die App weiß das nicht immer. Schauen Sie, hier hängt ein Zettel: Bis vierzehn Uhr fährt die Fünf bei der Brücke ab.
+s	_course:read	Die Firma bezahlt neu einen zweiten Bildschirm für zu Hause. Stühle können wir leider nicht bezahlen, aber ihr dürft euch im Lager einen alten aussuchen.
 s	_course:read	Die Hilfe ist gratis, nur neue Teile muss man selbst bezahlen. Wer will, wirft etwas in die Kaffeekasse. Und während man wartet, gibt es Kuchen. Für einige ist das sogar der wichtigste Grund, zu kommen.
-s	_course:read	Du, ich habe ein Problem. Meine Tochter hat Fieber und darf morgen nicht in die Schule.
+s	_course:read	Die Passstraße über den Gotthard ist weiterhin geschlossen, weil dort noch zu viel Schnee liegt. Sie öffnet erst Ende Mai.
+s	_course:read	Die Preise sind ein bisschen hoch, aber die Portionen sind groß. Wir kommen gern wieder, nur nicht mehr am Samstagabend.
+s	_course:read	Die Vase brauche ich nicht, danke. Aber fünfunddreißig ist in Ordnung. Haben Sie eine Tasche für mich?
+s	_course:read	Die erste war größer, und die Küche ist ganz neu. Aber sie liegt an einer lauten Straße.
+s	_course:read	Die große Maschine vor Ihnen wurde um 1900 gebaut. Damit wurde die flüssige Schokolade stundenlang gerührt, bis sie fein genug war. Vorher war Schokolade hart und sandig, darum hat man sie meistens getrunken.
+s	_course:read	Die nächsten Informationen hören Sie um halb acht. Gute Fahrt!
+s	_course:read	Die zusätzlichen Stunden wären am Montag und am Donnerstag. Die Vereine trainieren hier meistens am Mittwoch, das haben wir vorher abgeklärt.
+s	_course:read	Doch, aber nur eine kleine Portion. Und die Schokolade gehört in den Schrank, bevor Sie das nächste Mal duschen.
+s	_course:read	Drei Monate vorher: Kündigen Sie Ihre alte Wohnung schriftlich und mit der Unterschrift aller Personen, die im Mietvertrag stehen. Schauen Sie nach, ob die Frist in Ihrem Vertrag länger ist.
+s	_course:read	Dreimal pro Sommer mit dem Helikopter. Frisches Gemüse trage ich selbst hoch, zwei Stunden mit zwanzig Kilo auf dem Rücken. Darum gibt es bei mir selten Salat.
+s	_course:read	Dreißig.
+s	_course:read	Du arbeitest doch zwei Tage in der Woche zu Hause.
+s	_course:read	Du könntest eine Mail an alle schreiben.
+s	_course:read	Du. Letzten Sonntag, am Telefon. Ich stand daneben.
+s	_course:read	Durch Zufall. Als ich neu im Dorf war, bekam ich einen Brief von der Gemeinde. Ich dachte zuerst an eine Rechnung, dabei war es eine Einladung zu einem Informationsabend. Ich ging nur hin, um ein paar Leute kennenzulernen.
 s	_course:read	Ehrlich gesagt, nicht wegen der Umwelt. Das Auto war kaputt, und die Reparatur hätte viertausend Franken gekostet. Da haben wir gesagt: Wir probieren es einmal ohne.
+s	_course:read	Eigentlich schon, die Linie fünf. Aber heute hält sie nicht hier. Im Zentrum ist Markt.
+s	_course:read	Eine Bohrmaschine wird in ihrem ganzen Leben durchschnittlich eine Viertelstunde lang benutzt. Den Rest der Zeit liegt sie im Keller. Für diese Viertelstunde, dachten sich ein paar Leute in Basel, muss nicht jeder eine eigene haben.
 s	_course:read	Eine Jacke, ein Buch und leider auch mein Hausschlüssel. Das Portemonnaie hatte ich zum Glück in der Hosentasche.
+s	_course:read	Eine Karte kostet vierzig Franken, zusammen sind das hundertzwanzig. Du bezahlst die Hälfte und ich auch.
+s	_course:read	Eine Woche vorher: Putzen Sie nicht alles auf einmal. Sperrgut nehmen wir gratis mit, wenn Sie es bei uns anmelden und am Vorabend vor das Haus stellen.
+s	_course:read	Eine gute Idee. Wie wäre es am nächsten Donnerstag?
+s	_course:read	Eine gute Möglichkeit ist der Weg über den San Bernardino. Er ist zwar etwas länger, aber dort gibt es im Moment keine Probleme.
 s	_course:read	Eine halbe Stunde bevor wir schließen, müssen alle aus dem Wasser.
-s	_course:read	Einen Moment. Hier ist ein blauer Rucksack, aber der ist aus der Linie zwölf und fast leer. Ihrer ist noch nicht da.
+s	_course:read	Einen Monat vorher: Reservieren Sie bei der Polizei einen Parkplatz für den Umzugswagen, wenn Sie an einer engen Straße wohnen. Das kostet 40 Franken. Melden Sie der Post Ihre neue Adresse, dann kommen Ihre Briefe ein Jahr lang am richtigen Ort an.
+s	_course:read	Einen Schal habe ich ihr schon zu Weihnachten geschenkt. Ich habe eine andere Idee: Wir laden sie ins Konzert ein.
+s	_course:read	Einerseits kaufen wir zu viel auf einmal, andererseits glauben wir dem Datum auf der Packung mehr als unserer Nase. Ein Joghurt ist oft noch eine Woche nach diesem Datum gut.
+s	_course:read	Entschuldigung, ich habe Zimmer 208 bekommen und bin nicht ganz zufrieden. Ich habe eins mit Blick auf den See gebucht. Vor meinem Fenster ist aber der Parkplatz des Supermarkts.
+s	_course:read	Er hat Verständnis dafür, denn vor zwei Jahren haben wir sein Lager gerettet. Schwieriger ist es für meine Familie. An Weihnachten bin ich einmal zwischen der Suppe und dem Hauptgang losgefahren und erst um Mitternacht zurückgekommen.
+s	_course:read	Erstens: Am Donnerstag gehen wir mit allen Kindern in den Wald. Bitte vergessen Sie nicht, Noah Stiefel und eine Regenjacke mitzugeben.
+s	_course:read	Es heißt «Das Haus am Pass» und erzählt von Vera, die ein altes Hotel in den Bergen erbt. Ein Hotel, in dem seit zwanzig Jahren kein Gast mehr geschlafen hat.
+s	_course:read	Es ist jetzt zehn vor eins, das reicht gut. Die Fahrt dauert nur eine Viertelstunde.
+s	_course:read	Es ist sieben Uhr. Guten Morgen, hier ist der Verkehrsdienst mit Informationen für das lange Wochenende.
 s	_course:read	Essen darf man im Bistro und auf der Wiese, aber nicht am Becken. Glasflaschen sind im ganzen Bad verboten.
+s	_course:read	Etwa dreißigmal im Jahr. Die wenigsten Leute wissen, dass es nur selten brennt. Meistens geht es um Wasser im Keller, um umgestürzte Bäume oder um eine Katze, die nicht mehr vom Dach kommt.
 s	_course:read	Fachleute raten, das Zimmer ganz dunkel zu machen und vor dem Schlafen nichts Schweres zu essen. Außerdem sollte man, je älter man wird, desto seltener nachts arbeiten. Eine Pflicht gibt es dafür nicht. Einige Firmen bieten ihren älteren Angestellten aber an, auf Tagschichten zu wechseln.
 s	_course:read	Fachleute sagen: Es geht nicht um die Zeit, sondern um das Gefühl. Wir schieben auf, was uns Angst macht oder was uns langweilt.
+s	_course:read	Fachleute sehen das anders. Wo Biber bauen, leben nach kurzer Zeit viel mehr Fische, Frösche und Vögel. Außerdem bleibt das Wasser länger in der Erde, was in trockenen Sommern immer wichtiger wird.
 s	_course:read	Falls Sie noch keine Krankenkasse gewählt haben: In der Schweiz haben Sie dafür nach Ihrer Ankunft drei Monate Zeit. In diesem Fall genügt es, wenn Sie uns kurz informieren. Sie müssen dann nicht noch einmal kommen.
+s	_course:read	Familie Studer, Lindenweg 4. Unsere Telefonnummer steht unten auf den kleinen Zetteln.
+s	_course:read	Frage: Meine Nachbarin ist achtzig und sehr nett. Aber jedes Mal, wenn ich nach Hause komme, steht sie im Treppenhaus und erzählt eine halbe Stunde lang. Obwohl ich nach der Arbeit müde bin, höre ich zu, weil ich nicht unhöflich sein will. Letzte Woche habe ich sogar im Auto gewartet, bis das Licht im Treppenhaus aus war. Was kann ich tun? Jasmin, 34
 s	_course:read	Freundliche Grüße, Einwohnerdienste Wabern
+s	_course:read	Freundliche Grüße, Elif Demir
+s	_course:read	Freundliche Grüße, Katrin Wyss
 s	_course:read	Freundliche Grüße, Petra Zaugg
-s	_course:read	Freut mich, ich bin Paul. Ich wohne schon seit zwanzig Jahren hier. Gefällt es Ihnen?
+s	_course:read	Freundliche Grüße, Regula Frick, Schulleiterin
+s	_course:read	Früh am Morgen, irgendwo an einem kleinen Fluss im Thurgau: Mitten im Wasser liegt ein großer Haufen aus Ästen. Was wie Unordnung aussieht, ist in Wirklichkeit ein perfekt gebautes Haus.
+s	_course:read	Für die Gruppe am Bach suchen wir noch zwei Erwachsene, die am Dienstag oder am Mittwoch mitkommen. Fachwissen brauchen Sie nicht, nur gute Schuhe.
+s	_course:read	Für vier Personen nehmen Sie ein Kilo Kartoffeln, zwei Karotten, eine Zwiebel und einen Liter Wasser.
+s	_course:read	Geben Sie dann die Kartoffeln und die Karotten in kleinen Stücken dazu. Jetzt kommt das Wasser in den Topf.
 s	_course:read	Gegen Mittag kommt überall die Sonne, und die Temperaturen steigen auf vierzehn Grad.
+s	_course:read	Gegen Mittag wird es wahrscheinlich noch schlimmer. Fahren Sie besser erst am Abend los, denn nach acht Uhr gibt es normalerweise kaum noch Stau.
+s	_course:read	Genau. Dann ist der Brief wahrscheinlich bei fremden Leuten. Was mache ich jetzt?
+s	_course:read	Genau: anschauen, riechen, probieren. Nur bei Fleisch und Fisch wäre ich vorsichtig.
+s	_course:read	Gern. Wie lange lernen Sie schon Deutsch?
+s	_course:read	Geschrieben hat sie Peter, der Bruder von Ruth Bischof, mit dem sie damals in derselben Wohnung lebte. «Er war längst wieder zu Hause, als wir uns fragten, wo die Karte bleibt», erzählt sie. «Irgendwann haben wir sie vergessen.»
+s	_course:read	Gestern haben wir im Gasthaus Krone den Geburtstag von meinem Vater gefeiert. Wir hatten eine Reservierung für sechs Personen auf der Terrasse. Leider hat es geregnet, aber der Kellner hat uns sofort einen Tisch am Fenster gegeben.
 s	_course:read	Gut, dass Sie das sagen. Übrigens, am Samstag machen wir ein kleines Fest. Haben Sie Lust zu kommen?
-s	_course:read	Guten Abend! Sind Sie die neue Nachbarin aus dem zweiten Stock?
+s	_course:read	Gut, dunkle wäre viel gefährlicher. Wie schwer ist Ihr Hund?
+s	_course:read	Gut. Aber den Kaffee am Montagmorgen möchte ich behalten, auch wenn dort nichts entschieden wird. Gerade für diejenigen, die viel zu Hause arbeiten, ist er wichtig.
+s	_course:read	Gut. Am Samstag sind wir von sieben bis zwölf Uhr da. Am Nachmittag haben wir geschlossen.
+s	_course:read	Gute Idee. Am Montag und am Donnerstag in der Bibliothek?
+s	_course:read	Guten Abend, alle zusammen. Die Stadt fragt uns, ob die Rosenstraße im Sommer autofrei werden soll. Wer möchte beginnen? Frau Haller, bitte.
+s	_course:read	Guten Abend. Fehlt Ihnen etwas?
+s	_course:read	Guten Morgen! Heute kochen wir zusammen eine Kartoffelsuppe. Sie ist einfach, und Sie brauchen nur eine halbe Stunde.
+s	_course:read	Guten Morgen, Emre, willkommen! Wir sagen uns hier alle Du, ich bin Claudia.
+s	_course:read	Guten Tag! Was darf es sein?
 s	_course:read	Guten Tag, Frau Pereira
+s	_course:read	Guten Tag, Herr Baumann, hier ist Sandra von der Kita Sonnenblume.
 s	_course:read	Guten Tag, hier ist die Zahnarztpraxis Vogt.
+s	_course:read	Guten Tag, hier spricht Rahimi. Mein Ausweis B läuft in sechs Wochen ab, und ich habe noch keinen Brief bekommen. Können Sie mir sagen, ob das normal ist?
+s	_course:read	Guten Tag, kann ich Ihnen helfen?
 s	_course:read	Guten Tag. Ich habe gestern im Bus meinen Rucksack vergessen.
+s	_course:read	Guten Tag. Ich möchte ein Paket abholen, hier ist der Zettel.
 s	_course:read	Guten Tag. Sie haben das Museum für Kommunikation gewählt.
+s	_course:read	Haben Sie auch Fieber?
+s	_course:read	Haben Sie eine ganze Minute gewartet?
+s	_course:read	Haben Sie noch eine Frage an mich?
+s	_course:read	Haben Sie schon an eine Lehre als Schreiner gedacht? Es gibt immer mehr Erwachsene, die das machen.
+s	_course:read	Hallo Jonas, hier ist Mirjam. Es geht um unseren Ausflug am Sonntag.
 s	_course:read	Hallo Mia!
+s	_course:read	Hans Zumbrunn, 74
 s	_course:read	Hast du Interesse? Dann ruf uns nicht an, sondern schreib uns eine Nachricht mit ein paar Sätzen über dich.
+s	_course:read	Hat sich jemand verletzt?
+s	_course:read	Hattest du keine Angst vor Fehlern?
+s	_course:read	Herr Costa, Sie möchten bei uns an der Rezeption arbeiten. Warum wollen Sie Ihre jetzige Stelle aufgeben?
+s	_course:read	Herr Keller, erzählen Sie mal: Was führt Sie zu mir?
 s	_course:read	Herzliche Grüße, Daniel Ortiz
+s	_course:read	Heute gehst du mit Sandra zu zwei Kunden. Sie arbeitet seit elf Jahren hier und weiß mehr als ich. Stell ihr alle Fragen, die dir einfallen.
+s	_course:read	Heute habe ich mein Telefon immer in der Tasche. Wenn es klingelt, nehme ich meistens nicht ab.
 s	_course:read	Heute kosten die Äpfel aus der Region nur zwei Franken achtzig pro Kilo.
 s	_course:read	Heute um 10.40 Uhr wollten wir Ihnen ein Paket bringen, aber Sie waren nicht zu Hause. Das Paket ist zu groß für Ihren Briefkasten.
 s	_course:read	Heute zu Gast ist Familie Roth, das heißt: Andrea Roth. Frau Roth, Sie haben vor einem Jahr Ihr Auto verkauft. Warum?
 s	_course:read	Heute, mit einundvierzig, steht sie kurz vor dem Abschluss ihrer Ausbildung zur Pflegefachfrau. In der Klasse ist sie die Älteste. Am Anfang war ihr das unangenehm, doch dann merkte sie, dass die Jungen oft zu ihr kamen, wenn sie einen Rat brauchten.
-s	_course:read	Hoi Marco, hier ist Beat.
+s	_course:read	Hübsch. Aber hier unten hat sie einen langen Kratzer.
+s	_course:read	Ich bestelle seit Jahren bei Ihnen und war immer zufrieden. Deshalb hoffe ich, dass wir auch dieses Mal eine gute Lösung finden.
+s	_course:read	Ich bin dafür. Unsere Kinder könnten endlich draußen spielen, ohne dass ich ständig aus dem Fenster schauen muss.
+s	_course:read	Ich finde, ja. Ich arbeite unter der Woche bis sieben, und am Samstag ist es überall voll. Wer am Sonntag nicht einkaufen will, kann ja zu Hause bleiben.
+s	_course:read	Ich habe darum eine andere Idee: Wir fahren mit dem Schiff über den See und essen im Dorf zu Mittag.
+s	_course:read	Ich habe gedacht, Yannick ist die Marke.
 s	_course:read	Ich habe schon Brot und Käse gekauft, und Leo bringt Getränke mit. Kannst du vielleicht einen Salat machen? Ein Geschenk brauche ich nicht!
+s	_course:read	Ich habe schon versucht, das Problem selbst zu lösen, aber es hat nicht geklappt. Könnten Sie bitte so schnell wie möglich einen Techniker schicken? Ich arbeite bis halb vier und bin ab vier Uhr zu Hause. Am Vormittag kann meine Nachbarin, Frau Haas, die Tür öffnen. Sie hat einen Schlüssel von mir.
+s	_course:read	Ich hätte gern die Lampe, die ich bestellt habe. Könnten Sie mir bitte sagen, wie lange das dauern würde? Ich bräuchte sie spätestens am 20. Dezember, denn sie ist ein Geschenk. Wenn das nicht möglich ist, möchte ich mein Geld zurück.
+s	_course:read	Ich rufe sie gleich an. Und Sie schreiben inzwischen Ihren Lebenslauf. Vergessen Sie die Möbel nicht, am besten mit Fotos!
+s	_course:read	Ich rufe sie gleich an. Und dein Bruder? Interessiert er sich überhaupt für Jazz?
+s	_course:read	Ich stimme Nein. Ich habe vierzig Jahre lang im Verkauf gearbeitet. Der Sonntag war der einzige Tag, an dem meine ganze Familie zusammen am Tisch gesessen ist.
 s	_course:read	Ich verstehe die Schule, trotzdem finde ich ein Verbot falsch. Kinder müssen lernen, mit dem Handy umzugehen. Wo sollen sie das tun, wenn nicht dort? Besser wäre ein Fach, in dem man darüber spricht.
+s	_course:read	Ich weiß es ehrlich gesagt noch nicht. Die Großen würden am Sonntag mehr verkaufen. Ob ich mir Leute für den Sonntag leisten kann, weiß ich nicht. Wenn nicht, müsste ich selbst im Laden stehen, und zwar sieben Tage pro Woche.
+s	_course:read	Ihre Frau hat recht. Machen Sie doch zuerst eine Schnupperwoche. Ich kenne eine Schreinerei in Olten, deren Chefin selbst erst mit dreißig angefangen hat.
 s	_course:read	Im Alltag ist es einfacher, als ich dachte. Wir haben ein großes Velo gekauft, mit dem wir einkaufen und die Kinder in die Kita bringen. Schwierig wird es, wenn wir meine Eltern besuchen. Sie wohnen in einem Dorf, wo nur alle zwei Stunden ein Bus fährt.
+s	_course:read	Im Gegenteil. Ich zeige dir zuerst alles, um neun lernst du dann das Team kennen. Hier ist dein Tisch. Dein Computer kommt leider erst morgen.
 s	_course:read	Im Unterricht brauche ich mein Handy nicht, da bin ich einverstanden. Aber am Mittag möchte ich meiner Mutter schreiben können. Warum gibt es nicht einfach eine Zeit, in der es erlaubt ist?
+s	_course:read	Im nächsten Raum wird frische Schokolade gemacht. Um elf und um fünfzehn Uhr dürfen Sie zuschauen und natürlich auch probieren. Kinder werden übrigens nicht ohne Eltern hineingelassen. Bei den Eltern sind wir weniger streng.
 s	_course:read	In den Bergen weht am Nachmittag ein starker Wind. Nehmen Sie für eine Wanderung also eine warme Jacke mit.
 s	_course:read	In der Nacht auf Donnerstag beginnt es im Westen zu regnen, und oberhalb von tausend Metern fällt Schnee.
+s	_course:read	In der ersten Juniwoche bleiben die Schulbücher zu: Dann findet unsere Projektwoche statt. Die Kinder der vierten bis sechsten Klasse arbeiten in kleinen Gruppen an einem Thema, das sie selbst gewählt haben. Zur Auswahl stehen Kochen, Theater, Holz und «Leben am Bach».
+s	_course:read	In ihrem Lokal beim Bahnhof stehen deshalb keine Bücher in den Regalen, sondern Zelte, Nähmaschinen, Waffeleisen und ein aufblasbarer Pool. Wer im Jahr achtzig Franken bezahlt, darf so viel ausleihen, wie er will, allerdings höchstens fünf Dinge auf einmal und nicht länger als zwei Wochen.
 s	_course:read	Inzwischen gärtnern dort über sechzig Personen. Manche haben noch nie eine Pflanze gehabt, andere kommen vom Land und vermissen die Arbeit mit der Erde. «Am Anfang ging es uns ums Gemüse», sagt die Gründerin Selma Yildiz. «Jetzt sind die Gespräche wichtiger.»
+s	_course:read	Inzwischen machen elf Bäckereien mit, und pro Jahr werden so vier Tonnen Brot gerettet. Reich werden die beiden damit nicht. «Aber ich schlafe besser», sagt Lenz.
+s	_course:read	Ist es gelb?
+s	_course:read	Ja, das ist genau der Fall, für den Sie versichert sind. Die ersten zweihundert Franken müssen Sie aber selbst übernehmen.
 s	_course:read	Ja, genau. Ich heiße Ines Costa. Wir sind letzte Woche eingezogen, mein Mann, ich und unser Hund.
+s	_course:read	Ja, im Januar, aber ich habe mich damals sofort umgemeldet.
+s	_course:read	Ja, mein Vater leiht uns den Lieferwagen von seiner Firma. Wir müssen nur das Benzin bezahlen. Mir macht etwas anderes Sorgen: das Klavier. Die neue Wohnung liegt im vierten Stock, und der Lift ist zu klein.
+s	_course:read	Ja. Früher kamen erfahrene Bergsteiger, die wussten, dass es kein warmes Wasser gibt. Heute fragt fast jeder Zweite zuerst nach dem WLAN.
+s	_course:read	Ja. Wer räumt am Abend die Spielsachen weg? Sonst gibt es nach einer Woche den nächsten Streit.
+s	_course:read	Jeden Abend bleibt in den Bäckereien Brot übrig. Ein Teil davon wird am nächsten Tag billiger verkauft, ein Teil an Tiere verfüttert. Der Rest wird verbrannt. «Das hat mich schon als Lehrling gestört», sagt der Bäcker Fabian Lenz aus Aarau.
+s	_course:read	Jeden Freitag empfehlen wir Ihnen ein Buch. Heute eines, in dem ich gestern so lange gelesen habe, dass ich meinen Bus verpasst habe.
 s	_course:read	Jeden Mittwoch um 15 Uhr lesen wir Geschichten für Kinder vor. Eine Anmeldung ist nicht nötig.
+s	_course:read	Jeden Sonntag schreibe ich auf, was noch im Kühlschrank ist. Das koche ich zuerst, bevor ich wieder einkaufe. So spare ich fast hundert Franken im Monat.
+s	_course:read	Jetzt habe ich die Nachrichten ausgeschaltet. Das war gar nicht einfach: Ich brauchte dafür eine Stunde und die Hilfe meiner Tochter. Seitdem ist der Kühlschrank wieder das, was er sein soll: kalt und still.
+s	_course:read	Kein großes, aber ich möchte früh genug mit Ihnen sprechen. Filip ist ein fröhlicher Junge, und im Rechnen gehört er zu den Besten. In Deutsch hat er aber noch Mühe.
+s	_course:read	Keine Angst, Ihrem Sohn geht es gut. Ich rufe an, um Ihnen drei Dinge zu sagen.
 s	_course:read	Kennen Sie das? Sie sollten die Steuererklärung ausfüllen, und plötzlich finden Sie es ganz wichtig, die Fenster zu putzen.
+s	_course:read	Kinder unter acht Jahren dürfen nur mit einer erwachsenen Person ins Bad. Hunde müssen leider draußen bleiben, auch wenn sie sehr gut schwimmen.
 s	_course:read	Kinder unter acht Jahren dürfen nur mit einer erwachsenen Person ins Bad. Im großen Becken muss jedes Kind sicher schwimmen können.
+s	_course:read	Kinder wandern nicht gern, sagen viele Eltern. Das stimmt nicht: Kinder gehen nur nicht gern geradeaus. Woran liegt es also, wenn der Ausflug mit Tränen endet?
 s	_course:read	Kochen aus aller Welt. Jede Woche zeigt uns jemand aus dem Quartier ein Gericht aus seiner Heimat. Dienstags, 18.30 bis 21 Uhr, sechs Abende, 180 Franken. Die Lebensmittel sind inbegriffen.
+s	_course:read	Kundendienst, Keel, wie kann ich Ihnen helfen?
 s	_course:read	Können Sie am Freitag um halb drei kommen?
-s	_course:read	Könntest du morgen meine Schicht übernehmen? Sie fängt um sechs Uhr an und dauert bis zwei.
+s	_course:read	Können Sie keine Ausnahme machen? Ich wohne seit zwölf Jahren neben ihm.
+s	_course:read	Laut dem Plan, Herr Vogel, dürfen Lieferwagen jeden Morgen bis elf Uhr hineinfahren.
+s	_course:read	Legen Sie den Deckel auf den Topf und lassen Sie alles zwanzig Minuten kochen. Das Salz kommt erst am Schluss dazu.
 s	_course:read	Leider ist Frau Doktor Vogt morgen krank.
 s	_course:read	Leider können wir in den Bussen keine Velos transportieren. Für Reisende im Rollstuhl gibt es ein Taxi; bitte rufen Sie uns einen Tag vorher an.
+s	_course:read	Leider nicht. Füllen Sie bitte das Formular auf unserer Webseite aus. Sie haben bis Freitag Zeit.
+s	_course:read	Lernt man mit fünfzig denn langsamer als mit zwanzig?
+s	_course:read	Letzte Woche habe ich um elf Uhr nachts noch ein Stück Kuchen geholt. Am nächsten Morgen stand auf seinem Bildschirm: «Die Tür war gestern um 23.04 Uhr offen.» Mein Mann las es laut vor, und ich sagte: «Das war der Hund.» Wir haben keinen Hund.
+s	_course:read	Letzter Punkt für heute: unsere Sitzungen. Reto, du hast nachgerechnet?
+s	_course:read	Liebe Eltern
 s	_course:read	Liebe Eltern,
+s	_course:read	Liebe Eltern, unsere Schule überlegt, die Hausaufgaben abzuschaffen. Stattdessen würden die Kinder zweimal in der Woche eine Stunde länger bleiben und unter Aufsicht üben. Was halten Sie davon, Herr Meier?
 s	_course:read	Liebe Frau Aeschbacher,
+s	_course:read	Liebe Kolleginnen und Kollegen
 s	_course:read	Liebe Kundinnen und Kunden, willkommen bei uns im Markt.
 s	_course:read	Liebe Mieterinnen und Mieter,
 s	_course:read	Liebe Reisende,
+s	_course:read	Lieber heute. Ich glaube nämlich, es sind die Medikamente für seine Katze.
+s	_course:read	Links sehen Sie eine Kakaofrucht. In jeder Frucht stecken etwa vierzig Bohnen. Sie werden von Hand herausgeholt und liegen dann rund eine Woche unter Blättern. Erst dabei entsteht der Geschmack. Frische Bohnen schmecken bitter und kein bisschen nach Schokolade.
+s	_course:read	Luca, am Freitag hat Mama Geburtstag. Hast du schon eine Idee?
+s	_course:read	Luca, freust du dich auf das Konzert am Freitag?
+s	_course:read	Malik_ZH: Ich arbeite selbst im Service und sehe das anders. Freundlich bin ich zu allen, das gehört zu meinem Beruf. Mir wäre ein besserer Lohn lieber als ein paar Münzen. Außerdem ist es unfair: Der Koch, der das gute Essen gemacht hat, bekommt bei uns nichts davon.
 s	_course:read	Manchmal mieten wir ein Auto. Das kommt uns immer noch viel billiger, als eines zu besitzen.
-s	_course:read	Meine Frau ist diese Woche in Genf, darum muss ich zu Hause bleiben.
+s	_course:read	Mein Tipp: Bestellen Sie den Schokoladenkuchen, und zwar ein Stück für zwei Personen!
+s	_course:read	Mein Tipp: Kochen Sie gleich für acht Personen und frieren Sie den Rest ein. Dann müssen Sie nächste Woche einmal nicht kochen.
+s	_course:read	Mein neuer Kühlschrank kann sprechen. Nicht laut, zum Glück, aber er schickt mir Nachrichten. «Du hast nur noch ein Ei», schreibt er, während ich in einer Sitzung bin. Was soll ich damit anfangen? Ich kann ja nicht aufstehen und sagen: Entschuldigung, es geht um ein Ei.
+s	_course:read	Meine Badewanne. Und im September, wenn ich wieder unten bin, fehlt mir die Ruhe. Dann schlafe ich die ersten Nächte bei geöffnetem Fenster, aber ich höre nur Autos.
+s	_course:read	Meine Schwester kommt auch mit, und sie bringt ihren Hund mit. Ich hoffe, das ist für dich in Ordnung.
+s	_course:read	Meistens am Weg. Eine breite Straße durch den Wald ist für Erwachsene bequem und für Kinder langweilig. Wählen Sie lieber einen schmalen Weg mit Steinen, Brücken und einem Bach. Rechnen Sie damit, dass Sie doppelt so lange brauchen, wie auf dem Schild steht.
+s	_course:read	Mimi ist zehn Jahre alt und hat Angst vor fremden Leuten. Bitte laufen Sie ihr nicht nach, sonst versteckt sie sich. Rufen Sie uns lieber sofort an, auch mitten in der Nacht!
+s	_course:read	Mit dem Internet hat er es nicht so. Dann hole ich seine Unterschrift. Bis wann haben Sie offen?
 s	_course:read	Mit dem Quartierausweis sind alle Kurse zwanzig Prozent günstiger.
 s	_course:read	Mit der Bibliothekskarte können Sie Bücher, Filme und Spiele nach Hause nehmen. Für Kinder bis sechzehn Jahre ist die Karte gratis, Erwachsene zahlen 40 Franken pro Jahr.
 s	_course:read	Mit der Neun, so gegen sechs Uhr am Abend. Er ist blau und ziemlich klein.
+s	_course:read	Mittags hast du eine Stunde, wann du gehst, entscheidest du selbst. Nur zwischen elf und zwei Uhr muss immer jemand am Telefon sein, das macht ihr untereinander ab.
 s	_course:read	Morgen sind wir wieder ab acht Uhr für Sie da. Wir wünschen Ihnen einen schönen Tag.
 s	_course:read	Möchten Sie eine Führung für eine Gruppe reservieren? Dann drücken Sie jetzt die Eins.
+s	_course:read	Nachher: Sie haben vierzehn Tage Zeit, um sich am neuen Wohnort anzumelden. Bringen Sie einen Ausweis, den Mietvertrag und die Karte der Krankenkasse mit. In vielen Gemeinden geht das auch online.
+s	_course:read	Natürlich nicht. Wir kaufen drei Karten und gehen mit.
+s	_course:read	Natürlich. Aber heben Sie die Rechnung gut auf. Ich schicke Ihnen jetzt einen Link, mit dem Sie alles hochladen können.
 s	_course:read	Nehmen Sie bitte die Busse. Sie fahren alle fünfzehn Minuten vor dem Bahnhof ab, nicht am Gleis. Die Reise dauert etwa dreißig Minuten länger als sonst. Ihr Billett ist auch im Bus gültig.
+s	_course:read	Nehmen Sie eine Freundin oder einen Freund Ihres Kindes mit. Das klingt nach mehr Arbeit, ist aber das Gegenteil davon.
+s	_course:read	Nein, Jonas, heute, um sieben. Morgen kommen deine.
+s	_course:read	Nein, Sie bezahlen am Samstag. Geben Sie mir bitte nur Ihre Telefonnummer.
+s	_course:read	Nein, aber ein Hemd. Und um diese Zeit hat im Flughafen nur noch ein Geschäft offen, bis zehn. Sie haben noch zwanzig Minuten.
+s	_course:read	Nein, bei der Brücke steht ein Automat. Warten Sie, ich komme mit. Ich muss auch in diese Richtung.
+s	_course:read	Nein, fünf Minuten zu Fuß. Gehen Sie geradeaus und bei der Kirche nach links.
+s	_course:read	Nein, gar nicht. Wir laufen langsam und unterhalten uns. Nach vierzig Minuten sind wir wieder hier und duschen.
+s	_course:read	Nein, ich schaue nur. Was kostet denn die kleine Lampe da hinten?
+s	_course:read	Nein, lieber nicht. Der Saft macht müde. Für den Tag habe ich diese Tabletten: eine am Morgen und eine am Mittag.
+s	_course:read	Nein, man muss vor allem ruhig bleiben können. Wir brauchen auch Leute, die den Verkehr regeln oder am Funk sitzen. Was uns fehlt, sind Menschen, die tagsüber im Dorf arbeiten, denn die meisten pendeln in die Stadt.
+s	_course:read	Nein. Meistens haben Sie den Namen nicht vergessen, sondern gar nie richtig gehört. Beim Kennenlernen denkt man nämlich schon daran, was man selbst gleich sagen will.
+s	_course:read	Neu gibt es am Morgen das Frühschwimmen: Dienstags und donnerstags können Sie schon ab 6.30 Uhr Ihre Bahnen ziehen. Das Restaurant ist dann noch zu, aber am Automaten bekommen Sie Kaffee.
 s	_course:read	Nicht alle sind begeistert: Ein paar Geschäfte befürchten, dass bald Parkplätze fehlen. Die Stadt will deshalb im Herbst entscheiden, wie es weitergeht. Selma Yildiz bleibt ruhig. Sie hat schon Apfelbäume bestellt, die erst in drei Jahren Früchte tragen.
+s	_course:read	Nicht so gut war, dass wir fast eine Stunde auf das Essen warten mussten. Ein Kind am Nachbartisch ist sogar eingeschlafen! Der Chef hat sich entschuldigt, und den Kaffee mussten wir nicht bezahlen.
 s	_course:read	Nie sage ich nicht. Wenn wir aufs Land ziehen würden, bräuchten wir wohl eines. Aber im Moment fehlt mir nichts, außer vielleicht das Singen im Auto.
+s	_course:read	Nimm bitte eine Sonnenbrille mit. Die Badehose kannst du zu Hause lassen, das Wasser ist noch zu kalt.
+s	_course:read	Noch etwas: Im Treppenhaus ist seit einer Woche das Licht kaputt. Das ist am Abend gefährlich, vor allem für ältere Leute. Wissen Sie schon, wann jemand kommt, um es zu reparieren?
+s	_course:read	Nur der Anfang ist etwas langsam. Halten Sie die ersten dreißig Seiten durch, danach geht es schnell.
 s	_course:read	Nur die Berge fehlen mir ein bisschen: Man sieht sie von hier, aber ich war noch kein einziges Mal dort. Im Sommer möchte ich das ändern.
+s	_course:read	Nur wenn er zittert oder stark erbricht. Dann kommen Sie sofort, auch in der Nacht. Obwohl er jetzt fit aussieht, sollten Sie ihn bis morgen gut beobachten.
+s	_course:read	Nur, wenn man nach zehn Uhr noch draußen sitzen will. Das steht in der Hausordnung. Kommen Sie doch am Samstag mit Ihrer Frau dazu! Es gibt Gemüse, Fisch und Würste.
+s	_course:read	Nächstes Jahr findet das Kino wieder statt, und zwar eine Woche früher als bisher. Dass dann die Sonne scheint, wollte Egli nicht versprechen.
 s	_course:read	Ob sie es wieder tun würde? «Sofort», sagt sie. «Nur zehn Jahre früher.»
 s	_course:read	Oder möchten Sie, dass wir noch einmal kommen? Das kostet nichts. Wählen Sie den Tag auf unserer Webseite.
+s	_course:read	Oh, das tut mir leid, das habe ich nicht gewusst! Warum haben Sie denn nichts gesagt?
+s	_course:read	Oh. Im Glas? Yannick, ich glaube, wir müssen reden. Ich dachte, die gehören der Firma, so wie die Milch.
+s	_course:read	Oma_Heidi: Seit man überall mit Karte bezahlt, fragt mich sogar beim Bäcker eine Maschine, ob ich zehn oder fünfzehn Prozent geben will. Für ein Gipfeli! Einerseits verstehe ich, dass alles teurer wird. Andererseits möchte ich selbst entscheiden, ohne dass hinter mir fünf Leute zuschauen. Ich drücke jetzt immer auf «Nein» und lege etwas in das Glas neben der Kasse.
+s	_course:read	PS: Ein Foto vom Loch hänge ich an.
 s	_course:read	Parkplätze haben wir leider keine.
+s	_course:read	Philipp Aebi, Geschäftsleiter
+s	_course:read	Pizza für alle, auf dem Boden. Einen Tisch haben wir noch nicht.
+s	_course:read	Reich wird man damit nicht, aber der Laden macht keinen Verlust mehr. Inzwischen haben sich schon neun andere Gemeinden gemeldet, die wissen möchten, wie es geht. Und die Schülerin von damals? Die bedient jetzt jeden Samstag selbst im Dorfladen.
+s	_course:read	Ruf mich bitte heute Abend kurz an. Ab neun Uhr bin ich zu Hause. Tschüss!
 s	_course:read	Schade. Soll ich morgen noch einmal kommen?
+s	_course:read	Schlafe ich gut? Nein. Der Zug bremst, jemand schnarcht, und um drei Uhr stehen wir eine Ewigkeit in irgendeinem Bahnhof. Trotzdem gefällt es mir. Im Flugzeug rede ich mit niemandem.
+s	_course:read	Schmeckt man das Brot? «Ein wenig, ganz am Schluss. Es erinnert an eine Kruste», meint die Brauerin Lea Ott. Am besten funktioniert es mit hellem Brot. Einmal wurden aus Versehen Olivenbrote verwendet. Dieses Bier wurde nicht verkauft.
+s	_course:read	Schnee schaufeln! Manchmal finde ich die Tür nicht. Dann heize ich und kontrolliere, ob die Mäuse etwas übrig gelassen haben.
+s	_course:read	Schneiden Sie zuerst die Zwiebel klein und braten Sie sie kurz in Butter an.
 s	_course:read	Schreib mir bitte bis Freitag. Liebe Grüße, Nora
-s	_course:read	Schreib mir bitte noch heute Abend, ob es geht. Danke dir!
+s	_course:read	Schön, dass Sie Zeit haben, Herr Nowak. Setzen Sie sich bitte.
+s	_course:read	Sechshundertvierzig Franken, das Buch ist schon dabei. Der Kurs ist fast voll, es gibt nur noch zwei Plätze.
+s	_course:read	Sehr geehrter Herr Lüthi,
 s	_course:read	Sehr geehrter Herr Navarro
 s	_course:read	Sehr gern. Ich bringe einen Kuchen mit.
 s	_course:read	Sehr! Die Wohnung ist heller als unsere alte. Nur eine Sache verstehe ich nicht: Wohin kommt das Altpapier?
+s	_course:read	Seit Sonntagabend suchen wir unsere kleine graue Katze. Sie heißt Mimi, hat weiße Pfoten und trägt ein rotes Halsband. An ihrem linken Ohr fehlt ein kleines Stück.
 s	_course:read	Seit einem Monat gehe ich jeden Dienstag in einen Chor. Meine Nachbarin hat mich mitgenommen. Ich singe nicht besonders gut, aber das stört niemanden, und nach der Probe gehen wir immer zusammen etwas trinken.
 s	_course:read	Seit unsere Schule die Handys einsammelt, höre ich in den Pausen wieder Kinder lachen. Natürlich gab es am Anfang Protest. Aber wenn wir es freiwillig machen würden, hätte bald wieder jeder sein Telefon in der Hand.
 s	_course:read	Sie haben morgen um zehn Uhr einen Termin bei uns.
+s	_course:read	Sie hat schon hundert Bücher. Und das letzte hat ihr nicht gefallen.
 s	_course:read	Sie können es ab morgen, 14 Uhr, bei der Post am Marktplatz abholen. Bringen Sie bitte diesen Zettel und einen Ausweis mit. Wir behalten das Paket sieben Tage, danach schicken wir es zurück.
 s	_course:read	Sie können nicht selbst kommen? Dann unterschreiben Sie auf der Rückseite, und eine andere Person darf das Paket für Sie holen.
+s	_course:read	Sie müssen mich nicht zurückrufen. Ich wünsche Ihnen einen schönen Abend!
+s	_course:read	Sie sind besser als nichts. Meiner Meinung nach lösen sie das Problem aber nicht. Je billiger das Essen ist, desto mehr kaufen manche Leute, und dann werfen sie es eben zu Hause weg.
+s	_course:read	Sie würden auch an Feiertagen arbeiten. Dafür hätten Sie jedes zweite Wochenende frei.
+s	_course:read	Simon, du siehst müde aus. Hast du schlecht geschlafen?
 s	_course:read	So, und jetzt schalten Sie mich aus. Sie wissen schon, warum.
+s	_course:read	Sprachschule Limmat, Lang, guten Tag.
+s	_course:read	Steht denn dein Name drauf?
+s	_course:read	Stellen Sie als Erstes die Uhr so hin, dass Sie sie nicht sehen. Wenn Sie nach etwa zwanzig Minuten noch wach sind, stehen Sie auf und machen Sie bei wenig Licht etwas Langweiliges. Bügeln zum Beispiel.
+s	_course:read	Stimmt, die zweite kostet zweihundert mehr. Aber sie hat einen Garten! Und zu Fuß brauche ich nur zehn Minuten zur Arbeit.
+s	_course:read	Sven, du hast doch gesagt, dass du uns beim Umzug hilfst. Gilt das noch?
+s	_course:read	Tierarztpraxis am Park, guten Tag.
+s	_course:read	Tim, hast du schon mit dem Lernen angefangen? Die Prüfung ist in drei Wochen.
+s	_course:read	Trotz des schlechten Wetters haben am Wochenende mehr als neunhundert Personen das Kino am See besucht. Während der ersten beiden Abende regnete es fast ununterbrochen. Am Eingang verteilten Helferinnen gelbe Regenmäntel, und bald leuchtete auf der Wiese ein Meer aus Zitronen.
+s	_course:read	Um 20 Uhr steige ich in Zürich ein, um 8 Uhr soll ich in Hamburg sein. Im Abteil sind sechs schmale Betten. Meins ist ganz oben, und wenn man sich dort umziehen will, sollte man Yoga machen.
+s	_course:read	Um unseren Grill? Stört er Sie denn?
+s	_course:read	Und das kostet dann mehr, nehme ich an?
+s	_course:read	Und den Fisch hier, den friere ich ein. Hast du überhaupt genug Käse?
+s	_course:read	Und drittens hat Noah heute sein rotes Auto hier vergessen. Es liegt bei mir im Büro. Ich habe ihm versprochen, gut auf das Auto aufzupassen.
 s	_course:read	Und drittens: Seien Sie nicht zu streng mit sich. Wer sich ständig Vorwürfe macht, schiebt nur noch mehr auf.
+s	_course:read	Und ganz zum Schluss: Schreiben Sie Ihren Namen an den Briefkasten. Sie glauben nicht, wie oft das vergessen geht!
+s	_course:read	Und je länger Sie rechnen, desto wacher werden Sie.
+s	_course:read	Und jetzt möchtest du mit ihm hingehen statt mit mir.
 s	_course:read	Und mit zwei kleinen Kindern, wie geht das?
 s	_course:read	Und noch eine Information: Heute schließen wir schon um siebzehn Uhr.
+s	_course:read	Und noch etwas: Die Billette habe ich schon gekauft. Du kannst mir das Geld am Sonntag geben.
 s	_course:read	Und nun das Wetter für morgen, Mittwoch.
-s	_course:read	Und was war drin?
+s	_course:read	Und so ist es gekommen. Zweihundertzehn Leute aus dem Dorf haben je fünfhundert Franken bezahlt, und seither gehört ihnen der Laden. Am Vormittag bedient eine Verkäuferin. Den Rest des Tages öffnet man die Tür mit einer Karte, nimmt sich, was man braucht, und bezahlt am Automaten.
+s	_course:read	Und was hat sich dann geändert?
+s	_course:read	Und wenn es trotzdem nicht klappt? Dann drehen Sie um. Der Berg ist nächstes Jahr auch noch da.
+s	_course:read	Und wenn etwas kaputtgeht? «Dann reden wir miteinander», sagt der Mitgründer Joël Ammann. «Niemand muss bezahlen, wenn er ehrlich ist. Schlimmer ist es, wenn jemand etwas zurückbringt und nichts sagt, denn dann merkt es erst der Nächste.»
+s	_course:read	Und wenn man eine Ausnahme für Ihre Kunden machen würde? Zwei Parkplätze am Ende der Straße würden doch reichen, oder?
+s	_course:read	Und wie ist es mit den Sprachen?
+s	_course:read	Und wissen Sie, ob ich in zwei Wochen ins Ausland reisen darf? Meine Cousine heiratet in Wien.
+s	_course:read	Und zum Schluss das Wetter: Im Norden bleibt es bis morgen nass und kalt, im Tessin scheint heute schon die Sonne.
+s	_course:read	Unser nächster Hörer ist Herr Ammann aus Chur. Guten Abend, was möchten Sie wissen?
 s	_course:read	Unsere Öffnungszeiten: Dienstag bis Sonntag von zehn bis siebzehn Uhr. Montags bleibt das Museum geschlossen.
+s	_course:read	Unter mir liegt ein Ehepaar aus Bern, das zum ersten Mal seit dreißig Jahren ohne Kinder verreist. Gegenüber sitzt eine Musikerin mit ihrem Cello. Das Cello hat ein eigenes Bett, sie hat extra dafür bezahlt.
+s	_course:read	Vera will es eigentlich sofort verkaufen. Aber dann findet sie in der Küche ein Heft, in das ihre Großmutter alles geschrieben hat, was sie niemandem erzählen konnte.
 s	_course:read	Viele denken, das sei Faulheit. Aber wer faul ist, tut gar nichts. Wer etwas aufschiebt, ist oft sehr fleißig, nur eben am falschen Ort.
+s	_course:read	Vielen Dank für Ihre Hilfe.
 s	_course:read	Vielen Dank für Ihren Deutschkurs. Ohne Sie hätte ich den Schritt nicht gemacht.
 s	_course:read	Vielen Dank und auf Wiederhören.
 s	_course:read	Vier Monate später klingelte es an seiner Tür. Draußen stand ein älterer Mann, den er nicht kannte, und neben ihm das Velo, frisch geputzt. Der Mann hatte es am Flohmarkt für achtzig Franken gekauft. Beim Putzen fand er unter dem Sattel einen Zettel mit Lukas' Namen und Adresse.
+s	_course:read	Vierhundert Menschen, eine Kirche, ein Postauto pro Stunde: So sieht das Leben in Steinmoos aus. Vor zwei Jahren sollte hier auch der letzte Laden schließen, weil die Besitzerin in Pension ging und niemand das Geschäft übernehmen wollte. Beat Kunz, Sie waren damals Gemeindepräsident. Was ging Ihnen durch den Kopf?
 s	_course:read	Vom Bahnhof kommen Sie mit dem Tram Nummer sechs zu uns. Steigen Sie an der Haltestelle Helvetiaplatz aus und gehen Sie über die Straße.
+s	_course:read	Vor allem über die Hemden. Gehen Sie erst wieder ins Bett, wenn Sie müde sind. Und stehen Sie jeden Tag zur gleichen Zeit auf, auch am Wochenende.
+s	_course:read	Vor einem halben Jahr haben wir damit begonnen, zwei Tage pro Woche von zu Hause aus zu arbeiten. Vielen Dank, dass so viele von euch den Fragebogen ausgefüllt haben! Die meisten sind zufrieden, aber fast alle vermissen die Gespräche beim Kaffee.
+s	_course:read	Vor vier Jahren hatte er zusammen mit einer Brauerin eine Idee. Das Brot wird bei ihm gesammelt, in Würfel geschnitten und getrocknet. In der Brauerei ersetzt es dann ein Viertel des Malzes, aus dem Bier normalerweise gemacht wird. Der Rest der Arbeit bleibt gleich, nur dauert das Filtern länger, weil das Brot am Boden klebt.
+s	_course:read	Vor zweihundert Jahren wurde der letzte Biber der Schweiz getötet. Man jagte die Tiere, weil ihr Fell viel Geld brachte. Erst in den Fünfzigerjahren wurden wieder einige Biber aus Frankreich und Norwegen in die Schweiz gebracht. Heute leben hier fast fünftausend.
+s	_course:read	Wann ist das passiert?
+s	_course:read	Warte, meine Kollegin Jana hat gestern davon gesprochen, dass sie ihre Karte loswerden will. Sie hat sich den Fuß gebrochen.
+s	_course:read	Was brauche ich noch dazu?
 s	_course:read	Was hilft? Erstens: klein anfangen. Nehmen Sie sich nicht die ganze Arbeit vor, sondern nur zehn Minuten. Meistens macht man dann weiter.
 s	_course:read	Was machen Sie dann?
+s	_course:read	Was mir besonders gefällt: Die Autorin erklärt nicht alles. Es gibt Figuren, mit denen man Mitleid hat, obwohl sie etwas Schlimmes getan haben.
+s	_course:read	Was rätst du unseren Hörerinnen und Hörern?
+s	_course:read	Was würde Ihnen denn Freude machen?
+s	_course:read	Wegen heute Abend. Meine Eltern kommen doch.
+s	_course:read	Weil Namen nichts bedeuten. Wenn ich Ihnen sage, dass jemand Bäcker ist, sehen Sie sofort Brot vor sich. Wenn ich sage, dass er Becker heißt, sehen Sie nichts, obwohl es gleich klingt.
+s	_course:read	Weil dein Vater keinen Fisch isst und meine Mutter kein Fleisch.
+s	_course:read	Wenn Sie heute mit dem Auto in den Süden fahren, brauchen Sie viel Geduld. Vor dem Gotthardtunnel gibt es schon jetzt acht Kilometer Stau. Das bedeutet eine Wartezeit von ungefähr einer Stunde und zwanzig Minuten.
 s	_course:read	Wenn andere ins Bett gehen, beginnt für sie der Tag: In der Schweiz arbeitet ungefähr jede zwanzigste Person regelmäßig in der Nacht. Dazu gehören nicht nur Ärztinnen und Polizisten, sondern auch Bäcker, Lastwagenfahrer und Leute, die Züge putzen.
 s	_course:read	Wenn es regnet, essen wir bei mir zu Hause.
+s	_course:read	Wenn ihr zu Hause arbeitet, seid ihr zwischen 9 und 11 Uhr und zwischen 14 und 16 Uhr erreichbar. Den Rest der Zeit könnt ihr frei einteilen. Bitte tragt eure Homeoffice-Tage bis am Donnerstag der Vorwoche in den Kalender ein, damit wir wissen, wer da ist.
+s	_course:read	Wer Krimis mag, wird übrigens auch zufrieden sein, denn irgendwann verschwindet im Dorf ein Mann, von dem alle behaupten, dass sie ihn nie gesehen haben.
+s	_course:read	Wer sie findet, bekommt von uns einen großen Apfelkuchen.
 s	_course:read	Werden Sie also nie wieder eines kaufen?
+s	_course:read	Wichtig ist nur, dass Sie den Kaffee dann auch wirklich trinken. Und vielleicht hören Sie am Sonntag Geschichten, für die Sie am Dienstag keine Geduld hatten.
+s	_course:read	Wie kann man beide Seiten zufriedenstellen? An manchen Orten versucht man es so: Der Kanton kauft den Bauern schmale Streifen am Ufer ab. Dort dürfen die Biber machen, was sie wollen.
+s	_course:read	Wie schön! Soll es eine Schokoladentorte sein? Die mögen die meisten Kinder.
+s	_course:read	Willkommen bei unserem Podcast über das Lernen. Mein Gast ist Goran, dreiundfünfzig Jahre alt und seit vier Jahren in der Schweiz. Goran, du hast in kurzer Zeit sehr gut Deutsch gelernt. Wie hast du das geschafft?
+s	_course:read	Willkommen in Raum vier. Drücken Sie auf Pause, wenn Sie sich etwas länger ansehen möchten.
 s	_course:read	Willkommen in Wabern! Sie haben sich am 3. September bei uns angemeldet. Damit wir Ihr Dossier abschließen können, fehlen uns noch zwei Unterlagen: eine Kopie Ihres Mietvertrags und die Bestätigung Ihrer Krankenkasse.
 s	_course:read	Wir arbeiten beide viel und haben es am Abend gern ruhig. Einmal in der Woche kochen wir zusammen. Rauchen darf man nur auf dem Balkon. Haustiere passen leider nicht zu uns, denn Tim ist allergisch.
+s	_course:read	Wir fahren schon um halb neun los. Versuchen Sie bitte, pünktlich zu sein, denn der Bus kann nicht warten.
+s	_course:read	Wir haben viele Gäste aus der Westschweiz. Wären Sie bereit, einen Kurs zu machen? Das Hotel würde die Hälfte bezahlen.
+s	_course:read	Wir kommen mit fünfzig Minuten Verspätung an. Dafür gibt es Kaffee und Brötchen ans Bett, und die Bernerin schenkt mir ihren Stadtplan.
 s	_course:read	Wir sind Sara (27) und Tim (31) und suchen ab dem 1. März eine Person für unser drittes Zimmer. Die Wohnung liegt im vierten Stock, leider ohne Lift, aber mit einem großen Balkon.
 s	_course:read	Wir sind von Dienstag bis Samstag für Sie da. Am Montag ist die Bibliothek geschlossen, aber Sie können Ihre Bücher in den Kasten neben der Tür legen.
 s	_course:read	Wir suchen noch zwei Eltern, die mitkommen. Wer Zeit hat, meldet sich bitte bis Freitag bei mir.
+s	_course:read	Wir wohnen erst seit zwei Wochen im Quartier. Vielleicht sucht Mimi den Weg zurück zu unserem alten Haus beim Bahnhof.
+s	_course:read	Wir wollten ja auf den Berg, aber die Seilbahn ist kaputt. Das habe ich heute in der Zeitung gelesen.
+s	_course:read	Wirklich gar nichts?
+s	_course:read	Wissen Sie was? Mein Mann wünscht sich schon lange einen Elektrogrill. Der macht fast keinen Rauch. Dann kaufen wir jetzt eben einen.
+s	_course:read	Wo die Karte die ganze Zeit war, kann die Post nicht sagen. Eine Sprecherin vermutet, dass sie hinter ein Regal gefallen ist, das man jetzt beim Umbau eines Postzentrums entfernt hat. So etwas kommt offenbar alle paar Jahre vor.
 s	_course:read	Wo früher auf dem obersten Deck Autos standen, wachsen heute Tomaten, Bohnen und Kräuter. Vor zwei Jahren hat eine Gruppe von Nachbarn die Stadt gefragt, ob sie das Dach des Parkhauses benutzen dürfte, das fast immer leer war. Nach langem Hin und Her bekam sie die Erlaubnis, zuerst nur für einen Sommer.
+s	_course:read	Worüber denn? Du klingst so ernst.
+s	_course:read	Wunderbar. Bevor die Sommerferien beginnen, sprechen wir noch einmal zusammen.
+s	_course:read	Würde ich es wieder tun? Ja, aber mit Ohrstöpseln. Und mit einem Bett ganz unten.
 s	_course:read	Yoga am Mittag. Eine Dreiviertelstunde Pause für den Kopf. Montags und donnerstags um 12.15 Uhr. Man muss sich nicht anmelden: einfach kommen und zwölf Franken mitbringen.
+s	_course:read	Ziehen Sie bitte den Stecker heraus und warten Sie eine Minute.
+s	_course:read	Zitrone88: In der Schweiz ist der Service seit über fünfzig Jahren im Preis inbegriffen. Trotzdem runde ich immer auf. Wenn das Essen 47 Franken kostet, gebe ich 50. Meiner Meinung nach zeigt man so, dass man zufrieden war. Wenn jemand unfreundlich ist, gebe ich nichts.
+s	_course:read	Zu Hause wirft jeder von uns ungefähr neunzig Kilo Lebensmittel im Jahr weg. Viele glauben, dass vor allem die Supermärkte schuld sind. Aber in unseren Küchen landet viel mehr Essen im Müll als in allen Läden zusammen.
+s	_course:read	Zu Recht. Sie helfen für ein paar Nächte, lösen aber das Problem nicht. Wissen Sie, dass es ganz normal ist, nachts aufzuwachen? Jeder von uns wacht mehrmals auf, die meisten erinnern sich nur nicht daran. Das Problem ist nicht das Aufwachen, sondern der Ärger darüber.
+s	_course:read	Zuerst suchten Sie eine große Kette, die den Laden weiterführt.
+s	_course:read	Zweitens: Nächsten Montag bleibt die Kita geschlossen, weil wir einen Kurs haben.
 s	_course:read	Zweitens: Sagen Sie jemandem, was Sie vorhaben. Es ist nämlich viel schwieriger, eine Freundin zu enttäuschen als sich selbst.
+s	_course:read	Zweiundzwanzig Franken fünfzig, bitte. Gute Besserung!
 s	_course:read	am Dienstag, 8. Juni, machen wir mit der Klasse einen Ausflug in den Tierpark. Wir treffen uns um 8.15 Uhr auf dem Schulhof und sind gegen 16 Uhr wieder zurück.
 s	_course:read	am Wochenende vom 14. und 15. Mai fahren zwischen Olten und Aarau keine Züge. Wir bauen neue Gleise.
 s	_course:read	die Waschmaschine ist kaputt. Der Techniker kommt am Donnerstag um neun Uhr. Bis dann ist die Waschküche im Haus nebenan offen, jeden Tag von acht bis zwanzig Uhr.
+s	_course:read	ich wohne seit Oktober im dritten Stock an der Gartenstraße 12. Seit vorgestern ist die Heizung in meinem Schlafzimmer kalt. In den anderen Zimmern ist es warm, aber im Schlafzimmer habe ich am Morgen nur noch vierzehn Grad.
 s	_course:read	vor drei Monaten bin ich nach Bern gezogen, und ich wollte Ihnen schon lange schreiben. In den ersten Wochen war alles neu für mich: die Arbeit, die Leute und natürlich das Berndeutsch! Im Büro verstehe ich inzwischen fast alles, aber beim Bäcker muss ich noch oft nachfragen.
+s	_course:read	«Das Wetter ist herrlich, das Essen nicht. Bis Sonntag!» Das steht auf der Postkarte, die Ruth Bischof letzte Woche aus ihrem Briefkasten genommen hat. Sie kommt aus Rimini, und zwar aus dem Sommer 1988.
 s	_course:read	«Die meisten Geräte sind gar nicht richtig kaputt», sagt Heinz Brunner. Der pensionierte Elektriker ist von Anfang an dabei. «Oft ist nur ein Kabel locker. Das dauert fünf Minuten.» Schwieriger sind neue Geräte: Viele kann man gar nicht mehr öffnen.
 s	_course:read	«Er wollte nicht einmal das Geld zurück», erzählt Lukas. Er hat den Mann dann zum Essen eingeladen, und seither fahren die beiden manchmal am Sonntag zusammen aus. Den Zettel hat Lukas nicht entfernt. Er hat nur seine Telefonnummer dazugeschrieben.
+s	_course:read	«So viel Suppe haben wir noch nie verkauft», sagt die Organisatorin Miriam Egli. Beim Getränkestand sah es wegen der Kälte weniger gut aus. Insgesamt ist man aber zufrieden.
+s	_course:read	♂ Ab dann bezahlen Sie nicht mehr mit Münzen, sondern mit einer Karte. Ihre Karte lege ich Ihnen am Dienstag in den Briefkasten, es sind schon zwanzig Franken drauf.
+s	_course:read	♂ Ach, den sieht man doch fast nicht. Gut, sagen wir vierzig.
+s	_course:read	♂ Achtzehn Uhr, die Nachrichten aus der Region.
+s	_course:read	♂ Also einfach probieren?
+s	_course:read	♂ Am Abend. Ich arbeite bis halb sechs.
+s	_course:read	♂ Am Anfang gar nicht gut! Im ersten Jahr habe ich jeden Abend zwei Stunden lang Listen mit Wörtern gelernt, und trotzdem habe ich im Laden kein Wort herausgebracht.
+s	_course:read	♂ Am Anfang hatten viele Angst, dass gestohlen wird. Im ganzen ersten Jahr haben aber nur achtzig Franken gefehlt. Wahrscheinlich haben sich ein paar Leute einfach vertippt.
+s	_course:read	♂ Am Dienstag hat er Fußball. Das möchte ich ihm nicht wegnehmen.
+s	_course:read	♂ Am Ende können Sie drei Sorten probieren. Und wenn Sie etwas kaufen möchten: Der Laden ist heute bis halb sechs geöffnet.
+s	_course:read	♂ Am Montag bin ich nicht im Büro, denn ich habe eine Weiterbildung in Bern. Am Dienstag können wir dann alles in Ruhe besprechen, am besten gleich um acht.
+s	_course:read	♂ Am Samstag bin ich leider bei meiner Schwester. Aber kommen Sie doch am Sonntag zum Kaffee zu mir!
+s	_course:read	♂ Am Samstag. Gestern habe ich angerufen, aber am Sonntag erreicht man bei Ihnen ja niemanden.
+s	_course:read	♂ Am ersten Sonntag war die halbe Stadt auf dem See. Es gab Stände mit heißen Marroni, und jemand ist sogar mit dem Velo ans andere Ufer gefahren.
+s	_course:read	♂ Am meisten Strom braucht man zu Hause für alles, was heiß oder kalt wird: den Boiler, den Backofen, den Tumbler und den Kühlschrank.
+s	_course:read	♂ Angefangen schon. Ich sitze jeden Abend vor dem Buch, aber nach zehn Minuten schaue ich aufs Handy.
+s	_course:read	♂ Ausverkauft. Ich habe schon zweimal nachgesehen.
+s	_course:read	♂ Bei Fragen erreichen Sie mich jeden Morgen zwischen acht und neun. Danke und einen schönen Tag.
+s	_course:read	♂ Bei mir im Studio ist Nina Gerber. Sie ist von Beruf Buchhalterin und seit sechs Jahren bei der freiwilligen Feuerwehr. Frau Gerber, wie sind Sie dazu gekommen?
+s	_course:read	♂ Beide Handys? Und wenn meine Chefin anruft?
+s	_course:read	♂ Beim Kochen sparen Sie, indem Sie einen Deckel auf die Pfanne legen. Das klingt banal, halbiert den Verbrauch aber oft.
+s	_course:read	♂ Bis elf! Meine Kunden kommen nach der Arbeit. Meiner Meinung nach denkt die Stadt nur an die Familien.
+s	_course:read	♂ Bitte stellen Sie Ihre Koffer nicht in den Gang. Große Koffer gehören in das Regal neben der Tür.
+s	_course:read	♂ Da hast du recht. Und das Arbeitszimmer ist dort viel schöner als in der ersten.
+s	_course:read	♂ Dafür arbeite ich am Samstag für dich. Dann hast du das ganze Wochenende frei.
+s	_course:read	♂ Damit könnte ich leben. Aber dann möchte ich das schriftlich.
+s	_course:read	♂ Danach kommt der Käse in ein Salzbad und schließlich in den Keller, wo er mindestens fünf Monate bleibt.
+s	_course:read	♂ Danke! Mein Termin ist um halb zwei. Schaffe ich das?
+s	_course:read	♂ Danke. Darf ich noch Ihren Ausweis sehen? Hm, auf dem Zettel steht Bernhard Kopp.
+s	_course:read	♂ Danke. Nachdem Sie angerufen hatten, habe ich mir ein bisschen Sorgen gemacht. Gibt es ein Problem mit Filip?
+s	_course:read	♂ Dann bringen Sie gleich auch seinen Ausweis mit, eine Kopie reicht. Und gute Besserung für beide!
+s	_course:read	♂ Dann füllen wir das Formular bitte schnell aus.
+s	_course:read	♂ Dann komme ich um elf. Muss ich jetzt schon bezahlen?
+s	_course:read	♂ Dann machen wir Raclette, das mögen alle. Das übernehme ich, du musst gar nichts tun.
+s	_course:read	♂ Dann machen wir für diese Kunden eine Ausnahme. Es geht mir vor allem um das, was wir unter uns besprechen.
+s	_course:read	♂ Dann nehme ich gleich einen. Kann ich das am Telefon machen?
+s	_course:read	♂ Dann vielleicht einen Schal? Blau steht ihr gut.
+s	_course:read	♂ Dann, Anfang Februar, durften wir endlich hinaus. Als ich die ersten Schritte machte, hatte ich furchtbare Angst. Man hörte das Eis singen, ganz tief, wie ein großes Tier.
+s	_course:read	♂ Darf ich danach noch Auto fahren?
+s	_course:read	♂ Das Fenster kostet etwa neunhundert. Und die Lampe? Sie war ein Geschenk, zu dem es keine Rechnung mehr gibt.
+s	_course:read	♂ Das Treffen ist am Mittwoch um zehn. Die Unterlagen liegen auf meinem Schreibtisch, aber ich schicke sie Ihnen heute Abend auch noch per Mail.
+s	_course:read	♂ Das gefällt mir! Aber allein geht sie nicht gern.
+s	_course:read	♂ Das geht leider nur, wenn er unterschrieben hat. Schauen Sie, hier auf der Rückseite, dieses Feld ist leer.
+s	_course:read	♂ Das geht, ich fange auch früh an. Ich bringe ihn auf dem Weg zur Arbeit vorbei.
+s	_course:read	♂ Das geht. Und wie viel kostet er?
+s	_course:read	♂ Das habe ich ja schon dreimal gemacht. Das bringt nichts.
+s	_course:read	♂ Das heißt, mein Gedächtnis ist gar nicht schlecht?
+s	_course:read	♂ Das ist ja auch keine Sitzung, das ist Kaffee!
+s	_course:read	♂ Das klingt gut. Aber diesen Mittwoch geht es nicht, da habe ich einen Termin beim Zahnarzt.
+s	_course:read	♂ Das mache ich. Er bekommt heute also kein Abendessen?
+s	_course:read	♂ Das müssen Sie nicht. Geben Sie mir Ihre Nummer, dann rufe ich Sie an.
+s	_course:read	♂ Das stellt man am ersten Montag im Monat vor das Haus. Aber bitte erst am Morgen, sonst gibt es Ärger mit Frau Wyss.
+s	_course:read	♂ Das stimmt, jetzt fällt es mir wieder ein. Also zwei Abendessen in zwei Tagen. Warum laden wir nicht einfach alle für heute ein?
+s	_course:read	♂ Das stört mich nicht. Dafür ist sie billiger: nur sechzehnhundert Franken.
+s	_course:read	♂ Das tragen wir auf keinen Fall selbst! Ein Freund von mir hat das versucht und konnte danach drei Wochen nicht arbeiten. Es gibt spezielle Firmen für Klaviere. Bei meiner Schwester hat das ungefähr vierhundert Franken gekostet.
+s	_course:read	♂ Das tut mir leid, Frau Marti. Darf ich kurz Ihre Buchung sehen? … Hier steht: Seeblick ohne Garantie.
+s	_course:read	♂ Das tut mir leid. Mit welcher Linie sind Sie gefahren?
+s	_course:read	♂ Das verstehe ich, aber ich habe eine Schreinerei. Wie sollen meine Kunden einen Tisch abholen? Zu Fuß?
+s	_course:read	♂ Das wundert mich. Er liest doch jeden Abend.
+s	_course:read	♂ Das wusste ich nicht. Meine Frau meint allerdings, dass ich zuerst herausfinden soll, ob mir die Arbeit auch acht Stunden am Tag gefällt.
+s	_course:read	♂ Das wäre eine Idee, Dora. Oder ich bringe einfach keins mehr mit und esse mittags in der Kantine.
+s	_course:read	♂ Das wäre für mich sogar besser als jetzt. Im Restaurant habe ich im Sommer nie ein freies Wochenende.
+s	_course:read	♂ Das wäre natürlich schön. Aber Sie müssen doch nicht extra für uns so viel Geld ausgeben.
+s	_course:read	♂ Das würde nur böse klingen. Und die Person, die es war, würde sich sowieso nicht melden.
+s	_course:read	♂ Den Bericht für März müssen Sie dafür nicht schreiben, das macht jetzt Frau Sutter.
+s	_course:read	♂ Der Chef weiß schon Bescheid, er ist einverstanden.
+s	_course:read	♂ Der Familienwagen mit dem Spielplatz ist ganz vorne im Zug.
+s	_course:read	♂ Der Speisewagen ist heute geschlossen. Zwischen den Wagen vier und fünf steht aber ein Automat mit Getränken und kleinen Snacks.
+s	_course:read	♂ Der Supermarkt schließt um acht, danach ist es ruhig. Und wenn Sie möchten, lade ich Sie heute Abend zum Essen in unser Restaurant ein.
+s	_course:read	♂ Die Arme! Aber für uns wäre das natürlich perfekt.
+s	_course:read	♂ Die Stadt will das Parkieren im Zentrum teurer machen. Statt zwei Franken soll eine Stunde ab Januar drei Franken fünfzig kosten. Mit dem Geld möchte die Stadt neue Velowege bauen. Die Geschäfte sind dagegen, denn sie fürchten, dass ihre Kunden dann lieber im Internet einkaufen. Entschieden wird im September.
+s	_course:read	♂ Die erste gute Nachricht: Trotz der Änderung kommen Sie alle ans Ziel. Vor der Station warten zwei Busse, die Sie nach Brunnen bringen. Ihr Billett ist auch im Bus gültig.
+s	_course:read	♂ Die grüne? Das ist eine schöne alte Lampe aus den Sechzigerjahren. Fünfundvierzig Franken.
+s	_course:read	♂ Die zweite gute Nachricht: Während der restlichen Fahrt sind Kaffee und Tee gratis. Bitte bleiben Sie sitzen und lassen Sie sich bedienen, denn es wird noch etwas schaukeln.
+s	_course:read	♂ Doch, und wie! Einmal wollte ich um eine Schaufel bitten und habe um eine Schüssel gebeten. Ich stand dann mit einer Salatschüssel vor einem frisch gegrabenen Loch. Alle haben gelacht, ich auch. Das Wort Schaufel habe ich nie wieder vergessen.
+s	_course:read	♂ Donnerstag geht. Am Montag arbeite ich im Kino, da kann ich nur am Morgen.
+s	_course:read	♂ Dort muss jeder Käse zweimal pro Woche gedreht und mit Salzwasser gewaschen werden. Das war früher die schwerste Arbeit im ganzen Haus. Seit drei Jahren wird sie von einem Roboter gemacht, den wir Heidi nennen.
+s	_course:read	♂ Drei Dinge. Erstens: Der Mittwoch bleibt frei von Sitzungen, damit alle einmal in Ruhe arbeiten können. Zweitens: Wer eine Sitzung plant, schreibt vorher auf, was entschieden werden soll. Wenn es nichts zu entscheiden gibt, genügt eine Mail.
+s	_course:read	♂ Drei Leute, drei Meinungen. Laut einer Umfrage sind im Moment achtundvierzig Prozent dafür und siebenundvierzig dagegen. Es wird also knapp. Die Abstimmung ist am letzten Sonntag im September.
+s	_course:read	♂ Drittens dauert keine Sitzung länger als vierzig Minuten.
+s	_course:read	♂ Du, ich habe ein Problem. Meine Tochter hat Fieber und darf morgen nicht in die Schule.
+s	_course:read	♂ Ehrlich gesagt bin ich dagegen. Wenn meine Tochter zu Hause rechnet, sehe ich, was sie kann und was nicht. Ohne Hausaufgaben erfahre ich das erst aus dem Zeugnis.
+s	_course:read	♂ Ein Bericht ist nicht dasselbe, wie neben dem Kind zu sitzen. Außerdem sollen die Kinder doch lernen, sich die Arbeit selbst einzuteilen.
+s	_course:read	♂ Eine Woche Ferien habe ich noch. Könnten Sie mir die Nummer geben?
+s	_course:read	♂ Einen Moment. Hier ist ein blauer Rucksack, aber der ist aus der Linie zwölf und fast leer. Ihrer ist noch nicht da.
+s	_course:read	♂ Einverstanden. Aber den Kaffee bezahlst du. Mein Fach ist nämlich viel schwieriger.
+s	_course:read	♂ Einverstanden. Und wer sagt Papa, dass er zu Hause bleibt?
+s	_course:read	♂ Einwohnerdienste, Zbinden, guten Tag.
+s	_course:read	♂ Elf. Bezahlen Sie denn auch, wenn es ein Kind war?
+s	_course:read	♂ Entschuldigung, dürfte ich Sie kurz fragen, ob die Geschäfte auch am Sonntag offen sein sollten?
+s	_course:read	♂ Entschuldigung, fährt hier der Bus zum Spital?
+s	_course:read	♂ Erfreuliches meldet das Tierheim: Alle siebzehn Hunde, die nach dem Brand im März dorthin gebracht wurden, haben ein neues Zuhause gefunden. Über hundert Familien hatten sich gemeldet. Die Leiterin des Tierheims bittet aber darum, sich vor den Ferien gut zu überlegen, ob man wirklich Zeit für ein Tier hat.
+s	_course:read	♂ Erst morgen! Um neun habe ich in Bern ein wichtiges Gespräch, und mein Anzug ist im Koffer.
+s	_course:read	♂ Es geht um den Waschplan. Sie waschen ja immer am Mittwoch, aber nächsten Mittwoch kommt der Techniker und stellt eine neue Maschine auf. Die Waschküche ist dann den ganzen Tag geschlossen.
+s	_course:read	♂ Es ist schon wieder weg! Das dritte Joghurt in dieser Woche.
+s	_course:read	♂ Etwa fünfunddreißig Kilo. Es geht ihm gut, er schaut mich nur ganz unschuldig an.
+s	_course:read	♂ Etwas mit den Händen. In meiner Freizeit repariere ich alte Möbel. Wenn ein Tisch, den andere weggeworfen haben, wieder in einer Küche steht, bin ich glücklich.
+s	_course:read	♂ Eva Tresch führt eine Berghütte auf zweitausendfünfhundert Metern. Frau Tresch, was machen Sie als Erstes, wenn Sie im Juni ankommen?
+s	_course:read	♂ Fehlt Ihnen etwas da oben?
+s	_course:read	♂ Frau Blum, Sie untersuchen seit Jahren, wie viel Essen wir wegwerfen. Wie schlimm ist es wirklich?
+s	_course:read	♂ Freut mich, ich bin Paul. Ich wohne schon seit zwanzig Jahren hier. Gefällt es Ihnen?
+s	_course:read	♂ Fünfunddreißig, und ich gebe Ihnen diese blaue Vase dazu.
+s	_course:read	♂ Für hundertfünfzig Franken bekomme ich keinen Anzug.
+s	_course:read	♂ Für neue Wörter brauche ich länger, das stimmt. Dafür habe ich mehr Geduld als früher und schäme mich weniger.
+s	_course:read	♂ Gar nichts. Na gut, vielleicht die Kartoffeln. Und den Salat.
+s	_course:read	♂ Gedacht schon. Aber von einem Lehrlingslohn kann ich nicht leben, ich habe zwei Kinder.
+s	_course:read	♂ Gelb, ja. So, jetzt steckt es drin. Und das Licht ist wieder grün! Das ist mir aber peinlich.
+s	_course:read	♂ Genau so ist es! Mein Bruder hat mir geraten, Tabletten zu nehmen. Davor habe ich aber Respekt.
+s	_course:read	♂ Gern. Wie ist das mit den Pausen?
+s	_course:read	♂ Groß und rot, auf dem Deckel. Ich würde ja nichts sagen, wenn es nur einmal passieren würde. Aber jeden zweiten Tag?
+s	_course:read	♂ Grüezi, Moos. Mein Internet geht seit heute früh nicht mehr, und ich sollte doch arbeiten!
+s	_course:read	♂ Gut. Habt ihr schon ein Auto?
+s	_course:read	♂ Gut. Mit einem Versuch wäre ich einverstanden.
+s	_course:read	♂ Gut. Und wenn es nicht besser wird?
+s	_course:read	♂ Guten Abend! Sind Sie die neue Nachbarin aus dem zweiten Stock?
+s	_course:read	♂ Guten Abend, Frau Doktor. Ich schlafe schnell ein, aber jede Nacht um drei bin ich hellwach. Dann schaue ich auf die Uhr und rechne aus, wie viele Stunden mir noch bleiben.
+s	_course:read	♂ Guten Abend, Frau Petrović, hier ist Daniel Roth. Es geht um die nächste Woche.
+s	_course:read	♂ Guten Abend, Frau Öztürk. Haben Sie mal kurz Zeit? Es geht um Ihren Grill.
+s	_course:read	♂ Guten Morgen! Suchen Sie etwas Bestimmtes?
+s	_course:read	♂ Guten Morgen, Claudia. Ich bin ein bisschen zu früh, hoffentlich ist das kein Problem.
+s	_course:read	♂ Guten Tag, Baumann. Mein Hund hat Schokolade gefressen! Eine ganze Tafel, während ich unter der Dusche war.
+s	_course:read	♂ Guten Tag, Frau Alves, hier ist Zaugg, Ihr Hauswart.
+s	_course:read	♂ Guten Tag, Fuchs ist mein Name. Ich möchte einen Schaden melden. Mein Sohn hat beim Fußballspielen das Küchenfenster von unserer Nachbarin getroffen.
+s	_course:read	♂ Guten Tag, mein Name ist Okoye. Ich möchte einen Deutschkurs machen.
+s	_course:read	♂ Guten Tag, was kann ich für Sie tun?
+s	_course:read	♂ Guten Tag. Ich habe seit drei Tagen Husten, und der Hals tut mir weh.
+s	_course:read	♂ Guten Tag. Ich möchte für Samstag eine Torte bestellen. Meine Tochter wird acht.
+s	_course:read	♂ Herr Brunner hat sich gestern beim Skifahren das Bein gebrochen und fällt mindestens sechs Wochen aus. Darum müssen wir die Arbeit neu verteilen.
+s	_course:read	♂ Herzlich willkommen in unserer Käserei! Mein Name ist Urs, und ich arbeite hier seit zweiundzwanzig Jahren.
+s	_course:read	♂ Heute Abend. Und was gibt es nach der Arbeit zu essen?
+s	_course:read	♂ Heute bis halb sieben. Sie brauchen sich aber nicht zu beeilen, das Paket bleibt noch fünf Tage hier.
+s	_course:read	♂ Heute? Ich dachte, die kommen morgen!
+s	_course:read	♂ Hier links sehen Sie den großen Kessel, in dem die Milch langsam erwärmt wird. Früher wurde dafür Holz verbrannt, heute heizen wir mit Wärme aus der Erde.
+s	_course:read	♂ Hier. Ich komme aus Porto und bin in Lissabon umgestiegen. Dort hatte ich nur eine halbe Stunde Zeit.
+s	_course:read	♂ Himbeere, das kleine im Glas.
+s	_course:read	♂ Hm, da arbeite ich am Vormittag. Vor eins schaffe ich es nicht.
+s	_course:read	♂ Hm, daran habe ich nicht gedacht. Und was passiert mit dem Sport am Nachmittag?
+s	_course:read	♂ Hoffen wir, dass ich nie eines brauche.
+s	_course:read	♂ Hoi Marco, hier ist Beat.
+s	_course:read	♂ Ich arbeite seit vier Jahren in einem Restaurant am See. Die Arbeit gefällt mir, aber im Winter ist es geschlossen, und ich bin jedes Jahr vier Monate ohne Stelle.
+s	_course:read	♂ Ich baue Ihnen eine große Kiste. Gratis.
+s	_course:read	♂ Ich bin vierunddreißig, habe Verkäufer gelernt und arbeite seit zehn Jahren im Verkauf. Ich verdiene nicht schlecht, aber wenn ich mir vorstelle, das bis fünfundsechzig zu machen, wird mir ganz anders.
+s	_course:read	♂ Ich brauche dann aber länger, mit dem Bus fast eine Stunde.
+s	_course:read	♂ Ich dachte an meine Mutter, die nicht mehr Auto fährt. Bis zum nächsten Supermarkt sind es elf Kilometer. Ein Laden ist aber nicht nur zum Einkaufen da, man trifft dort auch die Leute. Ohne ihn wären wir nur noch ein Ort, an dem man schläft.
+s	_course:read	♂ Ich glaube es Ihnen, Frau Sahin, aber das Paket ist eingeschrieben. Wenn etwas fehlt, bekomme ich Ärger. Herr Kopp kann aber auch auf unserer Webseite angeben, dass Sie das Paket abholen.
+s	_course:read	♂ Ich korrigiere das und schicke Ihnen heute ein neues Formular. Wenn Sie es ausgefüllt haben, bringen Sie es bitte persönlich vorbei. Schicken Sie es nicht mit der Post.
+s	_course:read	♂ Ich verstehe Ihren Ärger. Heute ist Musikfest, deshalb sind wir leider ausgebucht. Morgen wird aber Zimmer 412 frei, das liegt im obersten Stock und hat einen Balkon zum See.
+s	_course:read	♂ Ich war neun, als der Zürichsee zum letzten Mal ganz zugefroren ist. Das war im Winter 1963.
+s	_course:read	♂ Ich wollte ihr ein Buch schenken. Sie liest doch so gern.
+s	_course:read	♂ Ihren Anschluss nach St. Moritz erreichen Sie trotzdem. Der Zug wartet auf Gleis acht.
+s	_course:read	♂ Ihren Pass, den alten Ausweis und eine Kopie vom Arbeitsvertrag. Das Foto machen wir hier am Schalter.
+s	_course:read	♂ Im Keller dürfen Sie gern fotografieren, aber der Käse darf nicht angefasst werden. Ziehen Sie auch eine Jacke an, denn unten sind es nur zwölf Grad.
+s	_course:read	♂ In Winterthur ist heute Mittag eine Bäckerei evakuiert worden. Ein Kunde hatte Gas gerochen und sofort die Feuerwehr gerufen. Diese fand die Ursache nach wenigen Minuten: Es war kein Gas, sondern eine Kiste mit vergessenen Eiern im Keller. Verletzt wurde niemand.
+s	_course:read	♂ Ist das weit?
+s	_course:read	♂ Ja, als ich in Lissabon studiert habe. Damals habe ich am Wochenende immer die Nachtschicht gemacht.
+s	_course:read	♂ Ja, bitte nur ihren Namen: Emma, mit zwei m.
+s	_course:read	♂ Ja, der alte Ausweis ist dann ja noch gültig. Kommen Sie aber vor der Reise zu uns, sonst wird die Zeit knapp.
+s	_course:read	♂ Ja, ein rotes. Gestern war es noch grün.
+s	_course:read	♂ Ja, ich schlafe seit Wochen nicht gut. Ich sitze den ganzen Tag am Computer und bewege mich zu wenig.
+s	_course:read	♂ Ja, mein Koffer. Alle anderen von meinem Flug haben ihren schon. Ich warte seit fünfzig Minuten.
+s	_course:read	♂ Ja, sehr. Das heißt, ich muss mit dir noch über etwas reden.
+s	_course:read	♂ Ja, wahrscheinlich. Aber ich möchte sie noch einmal am Tag sehen. Am Abend sieht alles schöner aus.
+s	_course:read	♂ Ja, wir haben fünf angeschrieben. Alle haben abgesagt, weil wir ihnen zu klein waren. Da stand an einer Versammlung eine Schülerin auf und fragte: Warum machen wir es nicht einfach selbst?
+s	_course:read	♂ Ja. Im letzten Monat hat jede Person in unserem Team im Durchschnitt elf Stunden pro Woche in Sitzungen verbracht. Und bei der Hälfte davon haben die meisten kein einziges Wort gesagt.
+s	_course:read	♂ Ja. Könnte ich einmal einen Tag lang mitarbeiten, bevor ich mich entscheide?
+s	_course:read	♂ Je weniger warmes Wasser Sie brauchen, desto mehr sparen Sie. Duschen Sie also fünf Minuten statt zehn.
+s	_course:read	♂ Jeden Morgen um sechs wird die Milch von vierzehn Bauern aus dem Tal gebracht. Aus zehn Litern Milch wird ungefähr ein Kilo Käse gemacht.
+s	_course:read	♂ Kein bisschen. Aber er kommt mit, wenn es danach etwas zu essen gibt.
+s	_course:read	♂ Klar. Das ist am letzten Samstag im Monat, oder?
+s	_course:read	♂ Käse nicht, aber eine Stunde Zeit und ein Velo. Ruf du bitte meine Eltern an. Aber sag nicht, dass ich es vergessen habe.
+s	_course:read	♂ Könnte man das Ganze nicht zuerst ausprobieren, zum Beispiel ein halbes Jahr lang mit zwei Klassen?
+s	_course:read	♂ Könnten Sie seine Kunden in Luzern übernehmen? Sie kennen die Firma schon, weil Sie letztes Jahr einmal mit ihm dort waren.
+s	_course:read	♂ Könntest du morgen meine Schicht übernehmen? Sie fängt um sechs Uhr an und dauert bis zwei.
+s	_course:read	♂ Leider nicht, nur eine alte Zeitung. Moment, ich packe Ihnen die Lampe ein.
+s	_course:read	♂ Lieber nicht. Sie isst am liebsten Erdbeeren.
+s	_course:read	♂ Mache ich. Und ganz ohne Sitzung.
+s	_course:read	♂ Mein Bruder kommt am Freitag überraschend zu Besuch. Er bleibt nur eine Nacht, und ich habe ihn seit Weihnachten nicht gesehen.
+s	_course:read	♂ Meine Damen und Herren, hier spricht Ihr Kapitän. Ich habe leider eine schlechte Nachricht und zwei gute.
+s	_course:read	♂ Meine Damen und Herren, willkommen im Zug von Zürich nach Chur.
+s	_course:read	♂ Meine Frau ist diese Woche in Genf, darum muss ich zu Hause bleiben.
+s	_course:read	♂ Meine Mutter ist nie mitgekommen. Wenn wir nach Hause kamen, stand sie am Fenster und zählte uns.
+s	_course:read	♂ Meine Tochter hat gesagt: Papa, du lernst wie für eine Prüfung, aber du redest mit niemandem. Also habe ich in einem Gemeinschaftsgarten angefangen. Dort arbeiten Leute aus zwölf Ländern, und die einzige gemeinsame Sprache ist Deutsch.
+s	_course:read	♂ Meine kommen auch? Wer hat die denn eingeladen?
+s	_course:read	♂ Meistens auf Polnisch, obwohl wir auch deutsche Bücher haben.
+s	_course:read	♂ Milchschokolade, hundert Gramm. Das Papier hat er liegen lassen.
+s	_course:read	♂ Mira, warum steht unsere ganze Küche voll?
+s	_course:read	♂ Mit meinem Namen drauf?
+s	_course:read	♂ Moment, ich sehe nach. Die Straße stimmt, aber bei der Hausnummer steht siebzehn. Sie wohnen in Nummer siebzig, oder?
+s	_course:read	♂ Muss ich nicht vorbeikommen?
+s	_course:read	♂ Muss man besonders stark sein?
+s	_course:read	♂ Muss man da nicht vorher die Verwaltung fragen?
+s	_course:read	♂ Na ja, gestern Abend war unser Schlafzimmer voller Rauch. Und meine Frau hat Asthma.
+s	_course:read	♂ Na ja, zehn Sekunden vielleicht.
+s	_course:read	♂ Nach gut einem Monat war alles vorbei. An das letzte Eis kann ich mich nicht erinnern, aber an das Geräusch schon. Wenn meine Enkel mich danach fragen, versuche ich, es nachzumachen. Sie lachen dann immer.
+s	_course:read	♂ Natürlich! Schauen Sie, sie brennt. Sie hat sogar ein neues Kabel.
+s	_course:read	♂ Nein, nein, Sina! Ich dachte daran, dir meine Karte zu geben. Dann könntest du jemanden mitnehmen.
+s	_course:read	♂ Nein, zum Glück nicht. Aber in der Nacht muss ich viel husten und kann nicht schlafen.
+s	_course:read	♂ Nein, zum Glück war niemand in der Küche. Aber auf dem Tisch stand eine Lampe, die jetzt auch kaputt ist.
+s	_course:read	♂ Noch etwas: Letzte Woche ist ein grauer Pullover liegen geblieben. Er hängt jetzt bei mir im Büro. Wenn er Ihnen gehört, holen Sie ihn bitte bis Ende Monat ab.
+s	_course:read	♂ Normalerweise kommt das Formular etwa zwei Monate vorher. Sind Sie vielleicht umgezogen?
+s	_course:read	♂ Normalerweise vierzig Franken pro Nacht. Das müssen Sie nicht bezahlen. Um die Koffer brauchen Sie sich auch nicht zu kümmern, wir bringen sie hinauf, während Sie frühstücken.
+s	_course:read	♂ Nur das Regal. Moment mal. Hinter dem Regal liegt ein Kabel auf dem Boden. Gehört das etwa in das Gerät?
+s	_course:read	♂ Oh. In meiner App steht: in drei Minuten.
+s	_course:read	♂ Portugiesisch und Englisch spreche ich sehr gut, Deutsch jeden Tag bei der Arbeit. Französisch verstehe ich, aber beim Sprechen fehlt mir die Übung.
+s	_course:read	♂ Schreib mir bitte noch heute Abend, ob es geht. Danke dir!
+s	_course:read	♂ Schwimmen ist nichts für mich. Und im Fitnessstudio langweile ich mich.
+s	_course:read	♂ Sehr gern! Dann bringe ich den Salat mit.
+s	_course:read	♂ Sehr gern, das hatte ich sowieso vor.
+s	_course:read	♂ Sehr gut. Darf die Firma, die das Fenster repariert, schon kommen?
+s	_course:read	♂ Seid ihr schnell? Ich bin seit zwei Jahren nicht mehr gejoggt.
+s	_course:read	♂ Seit einem Jahr. Vor zwei Monaten habe ich die A1-Prüfung gemacht.
+s	_course:read	♂ Selbstverständlich. Bringen Sie Ihre Freundin doch gleich mit!
+s	_course:read	♂ Sie haben ein kleines Lebensmittelgeschäft. Darf ich fragen, was Sie davon halten?
+s	_course:read	♂ Sie können dafür am Donnerstag ab Mittag waschen. Am Vormittag ist Familie Brand an der Reihe, und die braucht mit vier Kindern beide Maschinen.
+s	_course:read	♂ Sie treffen jemanden auf der Straße, Sie wissen genau, wo er arbeitet und wie sein Hund heißt, nur sein Name fällt Ihnen nicht ein. Frau Professor Lindt, warum ist das so?
+s	_course:read	♂ Sind die Gäste heute anders als früher?
+s	_course:read	♂ So bin ich leider auch. Was können wir tun?
+s	_course:read	♂ Sucht euch etwas, was ihr gern macht, und macht es auf Deutsch. Und lernt lieber jeden Tag eine Viertelstunde als am Sonntag drei Stunden.
+s	_course:read	♂ Tee habe ich zu Hause genug. Was macht das zusammen?
+s	_course:read	♂ Um drei Uhr morgens? Meine Frau wird sich freuen!
+s	_course:read	♂ Und Sie sind geblieben. Wie oft werden Sie gerufen?
+s	_course:read	♂ Und Sie? Wissen Sie schon, wie Sie abstimmen?
+s	_course:read	♂ Und das Wetter: In der Nacht gibt es noch Gewitter, morgen Vormittag bleibt es bewölkt. Am Nachmittag setzt sich dann die Sonne durch, bei höchstens fünfundzwanzig Grad.
+s	_course:read	♂ Und der Kühlschrank? Sieben Grad genügen. Bei vielen steht er auf vier, sodass er fast ohne Pause arbeitet.
+s	_course:read	♂ Und noch ein Rat: Kaufen Sie nicht gleich neue Geräte. Messen Sie zuerst eine Woche lang, was die alten brauchen. Das Messgerät dafür können Sie in vielen Gemeinden gratis ausleihen.
+s	_course:read	♂ Und noch etwas Schönes zum Schluss: Für die zusätzliche Arbeit bekommen Sie zwei freie Tage. Vielen Dank und bis Dienstag!
+s	_course:read	♂ Und was kostet das?
+s	_course:read	♂ Und was mache ich heute ohne Computer?
+s	_course:read	♂ Und was machen Sie selbst?
+s	_course:read	♂ Und was sagen Sie dann?
+s	_course:read	♂ Und was war drin?
+s	_course:read	♂ Und wenn es schon zu spät ist?
+s	_course:read	♂ Und wer mitmachen möchte?
+s	_course:read	♂ Und wie ist es mit dem Kaffee? Ich trinke den letzten um fünf Uhr nachmittags.
+s	_course:read	♂ Und wo kaufe ich das Billett? Beim Fahrer?
+s	_course:read	♂ Und? Welche Wohnung gefällt dir besser?
+s	_course:read	♂ Unser nächster Halt ist Sargans. Der Ausstieg ist dort auf der linken Seite.
+s	_course:read	♂ Velos und Kinderwagen laden wir am Schluss aus. Innerhalb der nächsten zwanzig Minuten sind wir da. Vielen Dank für Ihr Verständnis.
+s	_course:read	♂ Verstanden. Und wenn ich einmal krank bin?
+s	_course:read	♂ Viele fragen mich, ob wir jetzt weniger Leute brauchen. Nein, wir sind immer noch zu acht. Aber niemand hat mehr Rückenschmerzen!
+s	_course:read	♂ Viele von uns schalten brav das Licht aus und wundern sich, dass die Rechnung trotzdem hoch bleibt. Das liegt daran, dass moderne Lampen fast nichts brauchen.
+s	_course:read	♂ Vielen Dank! Und mein Sohn spielt ab heute im Park.
+s	_course:read	♂ Vielen Dank, Frau … Entschuldigung, wie war Ihr Name?
+s	_course:read	♂ Vielen Dank, und wir wünschen Ihnen eine gute Reise.
+s	_course:read	♂ Vielleicht sollten wir uns treffen, Aylin. Meine Schwester sagt, man versteht etwas erst, wenn man es jemandem erklären kann.
+s	_course:read	♂ Was halten Sie von den Apps, mit denen man am Abend billiges Essen aus Restaurants bekommt?
+s	_course:read	♂ Was raten Sie also?
+s	_course:read	♂ Was sagt Ihr Chef dazu, wenn Sie mitten in einer Sitzung wegmüssen?
+s	_course:read	♂ Was soll ich also tun?
+s	_course:read	♂ Wegen des Sturms können wir heute nicht bis Brunnen fahren. Der Wind ist auf dem oberen Teil des Sees zu stark. Wir halten stattdessen in Vitznau, und dort endet die Fahrt.
+s	_course:read	♂ Wenn Sie lieber nicht allein nach Luzern fahren möchten, sagen Sie es mir bitte. Dann komme ich mit.
+s	_course:read	♂ Wie kommt das Essen zu Ihnen hinauf?
+s	_course:read	♂ Wir haben wegen des Windes allerdings schon Verspätung, und der Bus braucht noch einmal etwa vierzig Minuten. Wer in Brunnen den Zug um 16.10 Uhr nehmen möchte, wird ihn leider verpassen, der nächste fährt eine halbe Stunde später.
+s	_course:read	♂ Wir sind heute leider zu spät abgefahren, denn eine Tür war kaputt. In Chur kommen wir ungefähr zehn Minuten später an.
+s	_course:read	♂ Wir sind zwölf, aber drei sind noch ganz klein.
+s	_course:read	♂ Wir wollten halt keinen Streit. Wir haben ja nichts gegen das Grillen. Es riecht sogar gut. Nur der Rauch ist eben ein Problem.
+s	_course:read	♂ Wochenlang war es so kalt, dass wir in der Schule die Mäntel angelassen haben. Jeden Tag sind wir ans Ufer gerannt, aber die Polizei hat uns immer wieder weggeschickt.
+s	_course:read	♂ Woran liegt das?
+s	_course:read	♂ Wäsche trocknet entweder an der Luft oder im Tumbler. Die Luft braucht länger, dafür kostet sie nichts.
+s	_course:read	♂ Zum Sport: Die Frauen des FC Winterthur haben gestern zwei zu eins gewonnen, obwohl sie die ganze zweite Halbzeit mit nur zehn Spielerinnen gespielt haben. Damit stehen sie im Halbfinal.
 w	_course:read	Akt
 w	_course:read	Becher
 w	_course:read	Beet

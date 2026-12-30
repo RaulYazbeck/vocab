@@ -50,6 +50,14 @@ function audioKey(text) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
+// THE SECOND VOICE. Everything is said by one voice (a woman's); a line a man says in a
+// text to listen to (course-read.js) starts with this mark: "♂ Guten Tag." It is a text
+// of its own for the pack (its own key, its own clip, made with the man's voice:
+// tools/audio/synth.py), and nobody ever hears or reads the mark. No such clip yet: the
+// same words in the usual voice, then the phone's.
+const AUDIO_MAN = "♂ ";
+function audioBare(text) { return String(text == null ? "" : text).replace(/^♂\s*/, ""); }
+
 // ── STATE ─────────────────────────────────────
 // Persisted (localStorage, this device): { asked, want }
 //   asked — the first-launch offer has been shown (once per language)
@@ -478,6 +486,7 @@ function audioFindKey(text) {
   const m = AUDIO.manifest;
   if (!m) return null;
   let k = audioKey(text);
+  if (!m.idx[k] && audioBare(text) !== String(text)) return audioFindKey(audioBare(text));
   if (!m.idx[k] && typeof formOf === "function") { const f = formOf(text); if (f !== text) k = audioKey(f); }
   return m.idx[k] ? k : null;
 }
@@ -494,6 +503,7 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   const e = audioFind(text);
   if (!e) { if (!(opts && opts.quiet)) audioNoteMiss(text); return false; }
   if (!AUDIO.have.has(e[0])) return false;             // that shard isn't downloaded
+  if (audioBare(text) !== String(text) && !AUDIO.manifest.idx[audioKey(text)]) text = audioBare(text); // (a man's line in the usual voice)
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
   const then = opts && typeof opts.then === "function" ? opts.then : null;
   _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then);

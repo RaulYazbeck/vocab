@@ -45,7 +45,7 @@ function speakSystem(text, rate = 0.85, then) {
   if (typeof audioStop === "function") audioStop();
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(typeof audioBare === "function" ? audioBare(text) : text);
   u.lang = APP_CONFIG.speechLang;
   u.rate = rate;
   if (targetVoice) u.voice = targetVoice;

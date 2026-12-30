@@ -1,5 +1,5 @@
 // A Quick session is quick, and building from tiles shows no bubbles (30 Dec 2026, my wish):
-//   • the day's text to write is never in a Quick session (a "+5" round neither) while the day has
+//   • the day's text (to write; to read or to listen to since the same day) is never in a Quick session (a "+5" round neither) while the day has
 //     more left than the session holds; with 13 words left and the text it brings both; Regular and
 //     Long bring it; a day played in Quick sessions alone ends with nothing owed, the text in the
 //     one that closes it, once; the Today card says when it isn't in a Quick one
@@ -17,7 +17,7 @@ const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else 
 const q = await page.evaluate(() => {
   speak = () => {}; audioOk = () => false; mistakeHeld = () => false; holdAfterMistake = () => {}; confettiBurst = () => {}; rewardToast = () => {}; playSuccess = playFailure = () => {}; saveState = () => {};
   const out = {}, qOf = x => x.t === "cx" ? x.qn || 1 : x.t === "sheet" ? gqSheetSize(vxSheet(x.sheet)) : x.t !== "learn" && x.t !== "bonus" && !x.warm ? 1 : 0;
-  const isText = x => x.t === "cx" && x.part === "write", has = s => !!s && s.items.some(isText), size = s => s.items.reduce((n, x) => n + qOf(x), 0);
+  const isText = x => x.t === "cx" && (x.part === "write" || x.part === "text"), has = s => !!s && s.items.some(isText), size = s => s.items.reduce((n, x) => n + qOf(x), 0);
   const fresh = () => { invalidatePathScan(); invalidatePathOwed(); };
   // (a sheet learned today: a day between sheets, with a text)
   S.course.last = S.course.since = studyToday(); fresh();
@@ -42,6 +42,13 @@ const q = await page.evaluate(() => {
   out.w13 = left(13); out.w14 = left(14); out.w15 = left(15); out.w0 = left(0);
   ({ words: pathReviewCandidates, half: pathUnfinishedNew, quota: pathNewQuota, owed: pathWordsOwedScan, owed2: pathWordsOwed, due: vxDueItems, vq: vxQuotas, sheets: vxSheetsToday } = real); cxTodayParts = parts;
   [S.path, S.quests, S.course] = JSON.parse(keep0); fresh();
+  // …and a day whose big exercise is a text to read, then to listen to: the same rule
+  out.text = ["read", "listen"].map(k => { S.writing = {}; S.course.td = {}; delete S.course.dd.text; delete S.course.dd.write; audioOk = () => true;
+    const open = cxrOpen; cxrOpen = () => true; const big = cxBigDue, kind = cxrNextKind; cxBigDue = () => S.course.td[studyToday()] ? null : "text"; cxrNextKind = () => k; fresh();
+    const o = { due: cxTodayParts().filter(isTextPart).map(p => p.part + ":" + p.k).join(), quick: count("quick"), long: count("long"), line: "" };
+    cxTodayParts = s => parts(s).filter(p => !["sheet", "testout", "drill"].includes(p.part)); o.line = [line("quick"), line("regular")]; cxTodayParts = parts;
+    cxBigDue = big; cxrNextKind = kind; cxrOpen = open; audioOk = () => false; return o; });
+  S.writing = {}; [S.path, S.quests, S.course] = JSON.parse(keep0); fresh();
   // the day, in Quick sessions only, everything right
   const playCx = it => { if (it.part === "write") { if (_cj) { document.getElementById("cx-jtext").value = Array(cxJournalMin(_cj.p) + 2).fill(IS_FRENCH_APP ? "mot" : "Wort").join(" "); cxJournalSubmit(); cxJournalDone(); return; } return pathNext(); }
     if (it.part === "sheet" || it.t === "sheet") { if (_gs && _gs.mode === "path") { let g = 0; while (_gs && !_gs.quiz && g++ < 30) gsGo(1); g = 0;
@@ -64,6 +71,7 @@ const q = await page.evaluate(() => {
   }
   out.left = pathOwed(true); out.texts = cxJournalList().filter(e => e.d === studyToday() && !/^drill:/.test(e.p)).length;
   return out;
+  function isTextPart(p) { return p.part === "write" || p.part === "text"; }
 });
 ok(q.textDue, "a text is due today");
 ok(q.quick.n === 0 && !q.quick.over, "Quick: never the text at the start of the day, never over 15", JSON.stringify(q.quick));
@@ -75,6 +83,8 @@ ok(q.left.total === 0 && q.texts === 1, `a day in Quick sessions alone (${q.day.
 ok(texts.length === 1 && q.day.every(d => d.text === (d.due && d.owed <= 15)), "…the text once, in the session that closes the day", JSON.stringify(q.day));
 ok(q.w13.words === 13 && q.w13.text && q.w13.all && q.w13.n <= 15 && q.w14.text && q.w14.all && q.w14.n <= 15 && !/Quick/.test(q.w13.line), "13 words left and the text: a Quick session brings both (14 too)", JSON.stringify([q.w13, q.w14]));
 ok(q.w15.words === 15 && !q.w15.text && /Quick/.test(q.w15.line) && q.w0.text, "15 words left and the text: words only · the text alone: the text", JSON.stringify([q.w15, q.w0]));
+
+q.text.forEach((o, i) => ok(o.due === "text:" + ["read", "listen"][i] && o.quick.n === 0 && !o.quick.over && o.long.n === 15 && /Quick/.test(o.line[0]) && !/Quick/.test(o.line[1]), `a text to ${["read", "listen to"][i]} waits the same way: not in Quick, in every Long, and the card says so`, JSON.stringify(o)));
 
 // ── 2. every build-it item, built from its tiles ──
 const b = await page.evaluate(() => {

@@ -289,6 +289,8 @@ function buildLearningReport() {
   L(`Typed accuracy: last 14 days ${acc(recentFrom, today)} · the 14 days before ${acc(addDays(today, -27), addDays(today, -14))}`);
   const texts = typeof cxrLearnLine === "function" && typeof cxOn === "function" && cxOn() ? cxrLearnLine() : "";
   if (texts) L(texts);
+  const notGot = texts && typeof cxrMissLine === "function" ? cxrMissLine() : "";
+  if (notGot) L(notGot);
 
   // Mistake types
   const typeAll = {}, typeRecent = {}, softAll = {};

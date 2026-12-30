@@ -123,6 +123,31 @@ function syncSet(o, path, v) {
 }
 const syncNum = v => (typeof v === "number" && isFinite(v) ? v : 0);
 
+// Mocks under way (course-de.js S.course.mock.run): a mock begun on one device and
+// carried on on the other keeps whichever got further — questions answered, then the
+// missed ones asked again, then recordings handed in, then the later save. The same
+// recording open on both: no hearing and no help paid for is forgotten.
+function syncMockRuns(a, b, hist) {
+  const out = {}, far = r => [r.a.length, syncNum(r.rp), Array.isArray(r.ls) ? 1 : 0, (r.ls || []).filter(l => l && l.done).length, syncNum(r.at)];
+  const ok = r => syncIsObj(r) && Array.isArray(r.q) && Array.isArray(r.a);
+  new Set([...Object.keys(syncIsObj(a) ? a : {}), ...Object.keys(syncIsObj(b) ? b : {})]).forEach(m => {
+    if (hist[m]) return;
+    const x = (a || {})[m], y = (b || {})[m];
+    if (!ok(x) || !ok(y)) { const one = ok(x) ? x : ok(y) ? y : null; if (one) out[m] = syncClone(one); return; }
+    const fx = far(x), fy = far(y), i = fx.findIndex((v, n) => v !== fy[n]);
+    const [win, lose] = i < 0 || fx[i] > fy[i] ? [x, y] : [y, x], r = syncClone(win);
+    (Array.isArray(r.ls) ? r.ls : []).forEach(l => {
+      const o = (Array.isArray(lose.ls) ? lose.ls : []).find(z => z && z.id === l.id);
+      if (!o) return;
+      if (syncNum(o.h) > syncNum(l.h)) { l.h = o.h; if (o.cut === undefined) delete l.cut; else l.cut = o.cut; }
+      ["x3", "tx"].forEach(k => { if (o[k]) l[k] = 1; });
+      if (!l.nt && o.nt) l.nt = o.nt;
+      l.ms = Math.max(syncNum(l.ms), syncNum(o.ms));
+    });
+    out[m] = r;
+  });
+  return Object.keys(out).length ? out : null;
+}
 // Higher-wins for any shape: numbers → max, arrays → element-wise,
 // objects → per key, anything else → the first (preferred) value.
 function syncDeepMax(a, b) {
@@ -688,6 +713,12 @@ function mergeStates(local, cloud, opts = {}) {
     if (syncIsObj(lc.rd) || syncIsObj(cc.rd)) K.rd = syncDeepMax(syncIsObj(lc.rd) ? lc.rd : {}, syncIsObj(cc.rd) ? cc.rd : {});
     const since = [lc.since, cc.since].filter(Boolean).sort()[0];
     if (since) K.since = since;
+    // The days a text was the day's big exercise (the last 200): both sides'.
+    if (syncIsObj(lc.td) || syncIsObj(cc.td)) {
+      const T = { ...(syncIsObj(cc.td) ? cc.td : {}), ...(syncIsObj(lc.td) ? lc.td : {}) };
+      if (syncIsObj(cc.td) && !localWins) Object.assign(T, cc.td);
+      K.td = Object.fromEntries(Object.entries(T).filter(([d, v]) => typeof v === "string").sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-200));
+    }
     // The days I studied (the last 60): both sides'. The last sheet and
     // the last contrast day: the later.
     if (Array.isArray(lc.seen) || Array.isArray(cc.seen)) K.seen = [...new Set([...(Array.isArray(lc.seen) ? lc.seen : []), ...(Array.isArray(cc.seen) ? cc.seen : [])])].filter(d => typeof d === "string").sort().slice(-60);
@@ -696,14 +727,18 @@ function mergeStates(local, cloud, opts = {}) {
     if (Array.isArray(lc.idle) || Array.isArray(cc.idle)) K.idle = [...new Set([...(Array.isArray(lc.idle) ? lc.idle : []), ...(Array.isArray(cc.idle) ? cc.idle : [])])].filter(d => typeof d === "string").sort().slice(-28);
     // The mocks (🎓 Exam, two a month — course-de.js; a key a mock, the monthly
     // ones of before under their month): every one either side has — its result as
-    // first taken (the earlier attempt counts), the day it opened (the earlier).
+    // first taken (the earlier attempt counts — but one whose listening was done before
+    // one that ran out of time, z), the day it opened (the earlier). One under way
+    // (run): the side further along; gone once its result is in.
     if (syncIsObj(lc.mock) || syncIsObj(cc.mock)) {
       const hist = {}, open = {};
       [lc.mock, cc.mock].filter(syncIsObj).forEach(src => {
-        if (syncIsObj(src.hist)) Object.entries(src.hist).forEach(([m, h]) => { if (syncIsObj(h) && typeof h.d === "string" && (!hist[m] || h.d < hist[m].d)) hist[m] = syncClone(h); });
+        if (syncIsObj(src.hist)) Object.entries(src.hist).forEach(([m, h]) => { if (syncIsObj(h) && typeof h.d === "string" && (!hist[m] || (!!h.z !== !!hist[m].z ? !h.z : h.d < hist[m].d))) hist[m] = syncClone(h); });
         if (syncIsObj(src.open)) Object.entries(src.open).forEach(([m, d]) => { if (typeof d === "string" && (!open[m] || d < open[m])) open[m] = d; });
       });
       K.mock = { open, hist };
+      const run = syncMockRuns(syncIsObj(lc.mock) ? lc.mock.run : null, syncIsObj(cc.mock) ? cc.mock.run : null, hist);
+      if (run) K.mock.run = run;
     }
     const ld = String(lc.day || ""), cd = String(cc.day || "");
     if (ld === cd) ["dd", "dq"].forEach(k => { K[k] = syncDeepMax(syncIsObj(lc[k]) ? lc[k] : {}, syncIsObj(cc[k]) ? cc[k] : {}); });

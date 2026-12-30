@@ -65,6 +65,12 @@ and writes `work/REPORT.md` and a listening page **`work/samples.html`** (48 ran
 clips with their text). Listen to it, then commit the `audio/` folders. The app
 offers the download on its next launch.
 
+**Two voices.** Everything is said by Aoede, a woman; the men in the dialogues by a second voice (`synth.py --man`). The app
+asks for their lines with `♂ ` in front (`AUDIO_MAN`, `js/audio.js`): a text of its own, never sent with the mark. No such clip: the woman's plays.
+To choose the voice: `python tools/audio/voices.py` (what it would send), `--go` (makes the same dialogue with each: `work/voices.html`).
+
+Google's month turns at midnight in California (10:00 in Beirut in winter): on the 1st, wait for it.
+
 `run_all.py pilot` makes ~20 clips per language and the listening page, to judge
 the voice before a full run.
 

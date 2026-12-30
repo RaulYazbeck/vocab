@@ -325,7 +325,10 @@ function hubSummary() {
     const R = cxReadiness(today);
     if (!R) return null;
     const date = typeof pathDeadlineOn === "function" && pathDeadlineOn() ? S.path.deadline : null;
-    return { date, days: R.days, level: R.level, title: R.title || "", hint: R.hint || "" };
+    // the last mocks: the mark out of 20, its parts (since 2027 the listening counts), what help was paid for
+    const mocks = typeof cxMockHistory === "function" ? cxMockHistory(today).filter(h => !h.missed).slice(-6).reverse().map(h => ({ d: h.d, name: cxMockName(h.m) || h.m, mark: cxMockMark(h), questions: [h.r, h.n],
+      listening: h.ls && h.ls.length ? [h.ls.reduce((a, l) => a + l.r, 0), h.ls.reduce((a, l) => a + l.t, 0)] : null, third: h.ls ? h.ls.filter(l => l.x3).length : 0, read: h.ls ? h.ls.filter(l => l.tx).length : 0, late: !!h.late })) : [];
+    return { date, days: R.days, level: R.level, title: R.title || "", hint: R.hint || "", mocks };
   }, null);
 
   // ── writing: counts, and what each text was about (the prompts live in
@@ -342,6 +345,13 @@ function hubSummary() {
       prompts[e.p] = { title: cxJournalTitle(e), task: p ? p.t || "" : e.q || "", lv: p ? p.lv || "" : "", kind: drill ? "drill" : p && p.k ? p.k : "theme", theme: th ? th.name : "" };
     });
     return { total: all.length, open: all.filter(e => !e.c).length, week: cxWriteWeek(), weekTarget: typeof CX_WRITE_WEEK !== "undefined" ? CX_WRITE_WEEK : 3, prompts };
+  }, null);
+
+  // ── the texts to read and to listen to: the week's (two, between the three written), the last ones and their scores
+  out.texts = hubSafe(() => {
+    if (typeof cxrDays !== "function" || typeof cxOn !== "function" || !cxOn()) return null;
+    const last = Object.entries(cxrDays()).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 6).map(([d, v]) => { const x = cxrDayOf(v), t = CXR.byId[x.id]; return t ? { d, title: t.title, kind: t.k, lv: t.lv, right: t.q.length - x.miss.length, of: t.q.length } : null; }).filter(Boolean);
+    return { week: cxTextWeek(), weekTarget: CX_TEXT_WEEK, last };
   }, null);
 
   // ── the last 14 days: active minutes, answers, accuracy
