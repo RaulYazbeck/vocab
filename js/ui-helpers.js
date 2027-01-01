@@ -282,6 +282,32 @@ function mistakeHeld(fbId) {
   return true;
 }
 
+// ── STRAY TAPS ────────────────────────────────
+// A card's "? Don't know", its answers or the next "Got it" come up right
+// where "Next" was: the second tap of a double tap answered the new card
+// with nothing chosen. So a tap in the place of a button that has just
+// moved the screen on does nothing for a moment; tapping on and on keeps
+// it shut, up to STRAY_MAX_MS. Anywhere else on the screen works at once,
+// and the same button tapped again (Next while a mistake is held) too.
+const STRAY_TAP_MS = 600, STRAY_MAX_MS = 1500;
+const STRAY_FROM = ["p-go", "p-show", "p-repair-go", "cx-next", "cx-done", "gs-next", "gs-qnext", "gs-done", "drill-next", "vd-go", "vd-show", "g-continue", "cxs-next", "pl-go", "pl-ok", "pl-dk", "pl-ask-no", "pl-ask-yes"].map(id => "#" + id)
+  .concat(".say-show", "#pl-host .g-opt", `[onclick^="startPathSession"]`, `[onclick^="pathMinion"]`, `[onclick^="pathBonus"]`).join(", ");
+let _stray = null; // { btn, r, at: when it was tapped, last: the last tap there }
+window.addEventListener("click", e => {
+  if (!e.isTrusted || !e.target || !e.target.closest) { _stray = null; return; } // (a click from code)
+  const now = performance.now(), p = _stray, r = p && p.r;
+  if (p && !p.btn.contains(e.target) && now - p.last < STRAY_TAP_MS && now - p.at < STRAY_MAX_MS
+    && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+    && !e.target.closest("input, textarea, .gs-next")) { // (a lesson's pages turn as fast as you like)
+    p.last = now;
+    e.preventDefault(); e.stopImmediatePropagation();
+    return;
+  }
+  const btn = e.target.closest(STRAY_FROM);
+  _stray = btn ? { btn, r: btn.getBoundingClientRect(), at: now, last: now } : null;
+}, true);
+window.addEventListener("keydown", () => { _stray = null; }, true); // (typing: the tapping is over)
+
 // ── PRIVATE "MY TYPO" OVERRIDE (every typed answer) ──
 // Shift+Enter ×3 within 1.5s, or the ✗ tapped ×3, on a wrong typed answer
 // turns it into a right one — honour system. Today's cards (mode-path.js)

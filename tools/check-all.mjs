@@ -97,6 +97,9 @@ const CHECKS = [
   // a Quick session never brings the text while anything else is left; build-it shows its words once
   C("day.t-quick", "de", "tools/day/t-quick.mjs", [], { browser: true }),
   C("day.t-quick-fr", "fr", "tools/day/t-quick.mjs", [], { browser: true, env: { APP: "fr" } }),
+  // a double tap on Next never answers the next card
+  C("day.t-stray-tap", "de", "tools/day/t-stray-tap.mjs", [], { browser: true }),
+  C("day.t-stray-tap-fr", "fr", "tools/day/t-stray-tap.mjs", [], { browser: true, env: { APP: "fr" } }),
   // the tabs, the phone's back, the resets' question (js/nav.js)
   C("day.t-nav", "de", "tools/day/t-nav.mjs", [], { browser: true }),
   C("day.t-nav-fr", "fr", "tools/day/t-nav.mjs", [], { browser: true, env: { APP: "fr" } }),
