@@ -65,6 +65,12 @@ and writes `work/REPORT.md` and a listening page **`work/samples.html`** (48 ran
 clips with their text). Listen to it, then commit the `audio/` folders. The app
 offers the download on its next launch.
 
+**Two voices.** Everything is said by Aoede, a woman; the men in the dialogues by a second voice (`synth.py --man`). The app
+asks for their lines with `♂ ` in front (`AUDIO_MAN`, `js/audio.js`): a text of its own, never sent with the mark. No such clip: the woman's plays.
+To choose the voice: `python tools/audio/voices.py` (what it would send), `--go` (makes the same dialogue with each: `work/voices.html`).
+
+Google's month turns at midnight in California (10:00 in Beirut in winter): on the 1st, wait for it.
+
 `run_all.py pilot` makes ~20 clips per language and the listening page, to judge
 the voice before a full run.
 
@@ -152,6 +158,30 @@ kept. `python tools/audio/synth.py --lang de --redo-cut` re-checks every clip
 already made (this re-made 343 German and 105 French clips in the first pass).
 Google's takes also vary from one request to the next, so asking again often
 gives a better clip.
+
+### The long texts: full stops and commas (automatic)
+
+The texts to read and listen to (deck `_course:read`, sentences only) are sent at 0.9 of the normal speed (the men's German at normal speed: slower, it sounds flat) and as `markup`, with Google's
+`[pause]` after a full stop, `?`, `!`, `:` and `;`, and `[pause short]` after a comma (`pace.py`, `mark()`; not inside *4. Mai* or *St. Moritz*).
+The marks are counted in the characters. Then, before packing, `pace.py --lang de` gives at least 1.05 s / 0.7 s / 0.38 s where Google stopped
+for less, in the quietest spot between the two words: no word is ever split. The app leaves 1.1 s between two lines (`CXR_GAP`).
+In the same listening it notes the words Whisper hears differently (`work/<lang>/odd.json`): numbers and silent letters mostly; the rest is to be
+listened to and, if it's wrong, made again (`synth.py --redo-file`, then `pace.py` once more).
+After that, always `check.py --lang de --all --no-ear --deck _course:read` too: now and then Google adds nonsense of its own to a line, and Whisper may
+leave it out of what it writes. A line far too slow for its letters is one of those.
+In the pack these texts have 8 files of their own, each text whole in one (`pack.mjs`, `READ_SHARDS`).
+
+### A word said with a foreign accent, cut, or with a breath
+
+Alone, a short word can come out in another language's accent («Religion» was heard as Russian, «streng» as English) and sound hints don't
+always cure it. In `overrides/<lang>.json`, `{"say": "Religion.", "after": "Das deutsche Wort heißt:"}` has Google say the word after a few
+German words and a long pause, and cuts those off again.
+
+### Listening to the new clips before packing
+
+`check.py --lang de` has every new clip heard by Whisper (on this machine, free) and lists those where a word is missing or wrong, where an
+end is cut, with a hole, too fast or too slow. `--no-ear` checks the sound only, in seconds. It and `pace.py` need `pip install faster-whisper`
+and `WHISPER_DIR`, the folder of a large-v3-turbo model in CTranslate2 format. `synth.py --skip-deck _course:read` leaves the long texts out.
 
 ### "…" in a text
 The typographic "…" made Google add a stray sound or clip the end, so it is
@@ -257,6 +287,10 @@ rules it. One listener (`sayTapInstall`, feedback.js) handles every tap. The
 French app is unchanged. Tested by `tests/run.mjs say`.
 
 ### Fixing one clip or a pronunciation
+- **A long text:** its player has its own ⚑ (`course-play.js`, `rpFlag`): it pauses and asks which
+  sentence, the one just heard already chosen. The flag is the line (one clip), the sentence and its second go into the note:
+  `line | «sentence» (0:11) note`; two sentences of one line are two notes. While the text is still hidden
+  (an exercise's questions open, the mock) it shows times only, and the ⚑ at the edge stays away: its sheet shows the text.
 - **Flagging in the app:** after a recording plays, a small ⚑ shows at the
   right edge for a few seconds. Tap it, add a note if you like ("French
   accent", "cut off"). Settings → Account → For developers → "Copy voice log"

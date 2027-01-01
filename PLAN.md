@@ -1297,6 +1297,33 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - Left out: the conjugation and participle decks (one right form each), a reflexive verb without *sich*, a noun without its article.
 - `t-also.mjs` checks each alternative is right and needed, the punctuation, and the wrong choices.
 
+### Session 11 — 30 Dec 2026 · the mock listens, and a text in Today (both apps, asked for by the learner)
+
+- **The mock has a listening, and it counts.** After the 20 questions: at A1/A2 one recording of 5 questions, at B1 two. Every
+  question weighs the same and the mark is out of 20 (`cxMockMark`): 25 questions at A2, 30 at B1. Each recording is heard twice,
+  started by hand; its text stays hidden until it's handed in. No question whether to do it: it follows. No mark before it's done;
+  still not done when the next mock opens, it counts 0.
+- **My notes** above the questions, in sight while they scroll, ⤢ Bigger. Kept with the mock, never marked.
+- **Help that costs**, once a recording each, its price said before: a third hearing, 1 point of 20; the text, half of the
+  recording's points. Both: both are paid. Never below 0 for that recording, and the 20 questions keep theirs.
+- **Stopped at any point, carried on later** (`S.course.mock.run`, on the other device too): the question, the answers, the notes, the
+  line a hearing was cut at.
+- **After it:** the mark and what it's made of, each answer with its why, the text, to be heard again. From 🎓 Exam too, for every mock.
+- **Old results stay as they were**; a dotted line in *Your mocks* shows where the listening starts to count. The mock's recordings go from A2
+  to B1 when the last A2 lesson is done.
+- **One big exercise a day, five a week, in Today** (`cxBigDue`): writing, text, writing, text, writing. A day skipped moves the rest. The texts go
+  read / listen in turn; the listening there is lenient (as many hearings as I like). The day needs it to close; Quick leaves it out
+  while more is left (`pathTextWaits`). Not in Grandma mode.
+- **Texts:** 95 in German, 110 in French, each language written on its own, every one read again by a teacher of the language (wording, level, one
+  right answer only). Played forward from the learner's backup to 15 Aug 2027: 66 days with a text, one of them a repeat (early March);
+  15 mocks, no recording twice.
+- **A second voice** for the men in the dialogues: lines marked `♂ ` (`AUDIO_MAN`) are a clip of their own; without it the woman's
+  plays, then the phone's.
+- **Logs:** the usage report, the learning log, the Hub (`exam.mocks`, `texts`), the sync. My notes are in none of the reports' lines: only in the
+  saved data.
+- **Checks:** `t-mock.mjs` (the engine, two devices, the week, the texts to August), `t-mock-ui.mjs` (the screens, the logs), both apps.
+- **Voice:** nothing recorded. See *Voice: what's left*.
+
 ### Definition of done (every session)
 
 - Every built section has its sheet(s), rules, mirrored drills and at least
@@ -1469,7 +1496,7 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 
 - 24 Dec 2026 — **A learner's progress comes first:** a new point goes in a new lesson after the current one, never in a lesson
   already done; anything else new is optional practice. Every step is run on a real backup, old app against new, before it goes out.
-- 25 Dec 2026 — The mock's reading text has its own score and never enters the mock's: the results before and after stay comparable.
+- 25 Dec 2026 — ~~The mock's reading text has its own score and never enters the mock's~~ (changed on 30 Dec: below).
 - 25 Dec 2026 (both apps) — **🔁 Both directions from 🌿 to ⭐** (`js/path.js` BOTH DIRECTIONS, `REVERSE` in config.js). Reversed
   cards came only at ⭐, one time in four: three words in four reached 💎 without one. Now a review is even either way, leans to
   the way not asked last (75 %), and never goes the same way three times; a ⭐ word never asked reversed gets it before 💎. It
@@ -1493,6 +1520,9 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - 30 Dec 2026 (both apps, my wish) — **Building with the words below, no bubbles above.** They said the same words twice. Typing the
   sentence keeps them. What no tile says stays in one quiet line (a tense, a price in figures, what a pronoun replaces:
   `cxCueKeep`), and the sentence box shows how it ends ("?", "!", "."). Four decoys that made another right sentence are gone.
+- 30 Dec 2026 (both apps, my wish) — **The mock's text is a recording and is part of the mark /20**, two hearings, notes above the questions, help that
+  costs. It isn't the fide's own rule: the fide is a conversation, and following one is what this trains. Results of before are never recounted.
+- 30 Dec 2026 (both apps, my wish) — **Five big exercises a week in Today**: three texts to write, two to read or listen to, one a day. A day skipped moves the rest.
 
 ## 15. Parked — for later
 
@@ -1535,10 +1565,32 @@ What's left of it:
 
 ---
 
+## ▶ The player of the recordings (1 Jan 2027)
+
+Asked for by the learner: play / pause, where it stands over how long it is, in the exercises and in the mock. `js/course-play.js` (README of the
+course, "The player"). Decisions, the learner's: −5 s is limited to **3 a listening** while the questions are open, no +5 s and no jump on the track
+(else one hunts the answers instead of listening); once handed in everything opens, with the sentence being said written under it. The mock: play and
+pause only. Proposed, not decided: no −5 s at all in the first listening.
+
+**⚑ one sentence, not the whole text** (1 Jan 2027, asked for): the player's own ⚑ pauses and asks which sentence; only times while the text is
+hidden. Found with it: the ⚑ at the edge showed the text during an exercise and the mock — gone there; a line tapped in the pause between
+two lines was cut off by the next one. The logs count pauses, 5 s back, slower and heard again after.
+
 ## Voice: what's left
 
-**For January 2027:** 348 German texts (15,534 characters): `s2.conj4` (its two sheets are recorded) and the 💬 unit `s3.opinion` with its two sheets;
-until then the phone's own voice says them. And 1,244 French texts (55,499 characters).
+**1 January 2027, after Google's month turned: every short sentence is recorded** (German 348, French 1,040: 53,744 characters, 0 refused), each
+heard by Whisper afterwards (`check.py`), the few with a swallowed word or a cut end made again. The three German recordings of voice log
+c7353dc0814f too (Kreditkarte, Religion, streng: said after a few German words that are cut off again, `"after"` in `overrides/de.json`).
+
+**Then, with the learner's yes, every long text** (`_course:read`: German 717, French 796, the 119 older German lines made again so that a text
+has one pace). Woman: Aoede. Man: **Charon** in both, chosen by ear (men's German at normal speed — slowed down he sounds like a robot — everything
+else at 0.9). Pauses chosen by ear too: `GAP` 1.05 / 0.7 / 0.38 s, `CXR_GAP` 1.1 s between two lines. Each one heard by Whisper (`pace.py`).
+In the pack a text is whole in one of 8 files (`READ_SHARDS`), so that opening one reads one small file.
+
+**In the packs since 1 January; nothing waits any more** (`waiting.json` is empty). Whisper found what no measure of the sound had: in 8 of the 1,513
+lines Google had added words of its own («Embassy souverne hauks»), twice without Whisper writing them down — only the length told (23 s for a line
+of 7). It read a «…» between two sentences aloud, and said *Chur*, *Vitznau*, *CV* and *Bises* wrongly (now in `overrides/`; three *CV* cards of the word
+decks had it too). About 40 lines made again, each then heard right, of a normal length, with clean ends.
 
 **26 Dec 2026 — five 💬 units, recorded** (asked for by the learner: German first, up to 985,000 for this December only). `s3.food`, `s3.health`, `s3.home`,
 `s3.work`, `s3.office` whole with their sheets, and the two sheets of `s2.conj4`: 942 clips, 34,767 characters, 0 refused. German **71,922 / 72,270**.

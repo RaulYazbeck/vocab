@@ -2027,21 +2027,24 @@ function cxTodayParts(scan) {
   // A contrast day: the due reviews and a few mixed items on top.
   if (contrast && !dd.contrast) parts.push({ part: "review", rules: rev, contrast: true });
   else if (rev.length && !dd.review) parts.push({ part: "review", rules: rev });
-  // Writing: three texts a week, never two days in a row (cxWriteDue).
-  if (!cxSimple() && !dd.write && cxWriteDue() && cxJournalPick()) parts.push({ part: "write" });
+  // The day's big exercise (cxBigDue): a text to write, or one to read or to listen to.
+  const big = !cxSimple() && !dd.write && !dd.text ? cxBigDue() : "";
+  if (big === "write") parts.push({ part: "write" });
+  else if (big === "text") { const t = cxrTodayPick(); if (t) parts.push({ part: "text", id: t.id, k: t.k }); }
   return parts;
 }
 // The course's next days for the Journey's forecast (≈, if I come every
 // day): a lesson day (the lesson clock, with what is built — cxClockSim),
 // the grammar rules coming due, a writing prompt — the same rules as
 // cxTodayParts. Today is what's planned or done today.
-// [{ d, lesson, sec, rules, write }]
+// [{ d, lesson, sec, rules, write, text: "read" | "listen" | "" }]
 function cxForecastDays(n = 8) {
   if (!cxOn()) return [];
   migrateCourse();
   const today = studyToday(), C = S.course, dd = C.dd || {}, parts = cxTodayParts();
   const sim = cxClockSim(n, false);
-  const wdays = cxWriteDays(), prompts = !!cxJournalPick();
+  const wdays = cxWriteDays(), tdays = cxTextDays(), can = cxBigCan(), simple = cxSimple();
+  let lastK; // (the kind of the last text given: reading and listening take turns)
   const out = [];
   for (let i = 0; i < n; i++) {
     const d = addDays(today, i), sd = sim.days[i] || {};
@@ -2051,11 +2054,14 @@ function cxForecastDays(n = 8) {
     const end = studyDayStart(i + 1), start = studyDayStart(i);
     const rules = i === 0 ? (({ fix, due }) => fix.length + due.length)(cxDueRules())
       : Object.keys(CX.rules).filter(r => { const ws = cxRuleWS(r); return ws && ws.st && !(ws.rp || ws.fl || ws.lrn) && ws.dueAt >= start && ws.dueAt < end; }).length;
-    // (a later day: if every writing day before it is taken)
-    const write = i === 0 ? parts.some(p => p.part === "write") || !!dd.write
-      : !!prompts && cxWriteDue(d, wdays);
-    if (write && i > 0) wdays.push(d);
-    out.push({ d, lesson, sec, rules, write });
+    // (a later day: if every big exercise before it is done)
+    const p0 = i === 0 ? parts.find(p => p.part === "text") : null;
+    const big = i === 0 ? "" : simple ? "" : cxBigDue(d, wdays, tdays, can);
+    const write = i === 0 ? parts.some(p => p.part === "write") || !!dd.write : big === "write";
+    const text = i === 0 ? (p0 ? p0.k : dd.text ? cxrKindOf(cxrDays()[d]) : "") : big === "text" ? cxrNextKind(lastK) : "";
+    if (write && !wdays.includes(d)) wdays.push(d);
+    if (text) { lastK = text; if (!tdays.includes(d)) tdays.push(d); }
+    out.push({ d, lesson, sec, rules, write, text });
   }
   return out;
 }
@@ -2067,7 +2073,7 @@ function cxForecastAnswers(n = 8) {
   if (!cxOn()) return [];
   const sheetQ = (sh, dflt) => sh && typeof gqSheetSize === "function" ? gqSheetSize(sh) : dflt;
   return cxForecastDays(n).map(x => {
-    let q = x.rules + (x.write ? 1 : 0);
+    let q = x.rules + (x.write || x.text ? 1 : 0);
     const s = x.sec && cxSection(x.sec);
     if (s) q += cxIsVerb(s) ? sheetQ(typeof vxSheet === "function" ? vxSheet(s.verb.find(id => !vxSheetPassed(id)) || s.verb[0]) : null, 4)
       : sheetQ(cxSheet(s.sheets.find(id => !cxSheetPassed(id)) || s.sheets[0]), 3) + CX_DRILL_N[1];
@@ -2100,7 +2106,7 @@ function cxPartSize(p) {
     return Math.max(1, n);
   }
   if (p.part === "review") return p.rules.length + (p.contrast ? CX_CONTRAST_MIX : 0);
-  if (p.part === "write") return 1;
+  if (p.part === "write" || p.part === "text") return 1;
   return 0;
 }
 // A part of a section starts: that section is one of today's.
@@ -2123,6 +2129,7 @@ function cxPartLive(p) {
   // (✅ Due today asks the rules due whatever Today did)
   if (p.part === "review") return !!p.dues || !S.course.dd[p.contrast ? "contrast" : "review"];
   if (p.part === "write") return !S.course.dd.write;
+  if (p.part === "text") return !S.course.dd.text && !cxrDays()[studyToday()] && !!CXR.byId[p.id];
   return true;
 }
 // What a part asks, in order (course-ui.js runs it; sim.mjs answers it).
@@ -2172,7 +2179,7 @@ function cxPartList(p) {
     }
     return [...reviews(), ...shuffle(mix).slice(0, CX_CONTRAST_MIX)];
   }
-  if (p.part === "write") return []; // the journal (course-ui.js cxJournalOpen)
+  if (p.part === "write" || p.part === "text") return []; // the journal, the text (course-ui.js renderPathCx)
   return [];
 }
 function cxPartDone(p) {
@@ -2187,7 +2194,7 @@ function cxPartDone(p) {
   // (✅ Due today doesn't close Today's reviews: rules it left, or due later
   // today, still come — Today's card only holds the rules still due)
   else if (p.part === "review" && !p.dues) { if (!p.cut || p.contrast) C.dd[p.contrast ? "contrast" : "review"] = 1; if (p.contrast) C.cd = studyToday(); }
-  else if (p.part === "write") C.dd.write = 1;
+  else if (p.part === "write" || p.part === "text") C.dd[p.part] = 1;
   else if (p.part === "testout") C.dd["to:" + p.sec] = 1;
   else if (p.part === "sheet") { if (!C.dd["sheet:" + p.sec]) C.dd["sheet:" + p.sec] = 1; } // (counted when passed: cxSheetResult)
   else if (p.part === "drill" || p.part === "checkpoint") C.dd["sec:" + p.sec] = 1;
@@ -2209,7 +2216,7 @@ function cxTodayCounts() {
   const asked = new Set(parts.filter(p => p.part === "warm" || p.part === "review").flatMap(p => p.rules || []));
   const slips = new Set(fix);
   return { due: asked.size, fix: [...asked].filter(r => slips.has(r)).length, dueAll: due.length + fix.length, fixAll: fix.length,
-    lesson, write: parts.some(p => p.part === "write"), parts: parts.length };
+    lesson, write: parts.some(p => p.part === "write"), text: parts.find(p => p.part === "text") || null, parts: parts.length };
 }
 // The day's plan (made once in the morning, path.js): the right answers
 // the course adds to the target.
@@ -2458,7 +2465,9 @@ function cxSectionsOfChapter(ch) { return CX.sections.filter(s => (s.book || [])
 //   "YYYY-MM-a" (due the 15th) or "YYYY-MM-b" (due the month's end). The
 //   monthly mocks of before ("YYYY-MM") go to the half they were taken in
 //   (cxMockData).
-const CX_MOCK = { n: 20, prod: 6, mid: 15, lead: 7, minSecs: 3, minLeft: 3 };
+// of: the mark a mock is out of · hear: hearings a recording has · x3: what a third
+// one costs, in points · text: what's left of a recording's points once its text was read.
+const CX_MOCK = { n: 20, prod: 6, mid: 15, lead: 7, minSecs: 3, minLeft: 3, of: 20, hear: 2, x3: 1, text: 0.5, notes: 3000 };
 function cxMonthEnd(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return `${m}-${String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, "0")}`; }
 function cxMonthAfter(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`; }
 function cxMonthBefore(m) { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`; }
@@ -2523,7 +2532,8 @@ function cxMockState(today = studyToday()) {
   if (!cxOn()) return { st: "off", ...base, lessons: 0 };
   const M = cxMockData(), open = M.open, hist = M.hist;
   if (hist[m]) return { st: "done", ...base, res: hist[m] };
-  if (!cxMockReady()) return { st: "off", ...base, lessons: cxMixSections().filter(s => s.prio !== "C").length };
+  if (cxMockRun(m)) base.run = cxMockStep(m); // (begun, stopped half-way: it carries on from there)
+  if (!base.run && !cxMockReady()) return { st: "off", ...base, lessons: cxMixSections().filter(s => s.prio !== "C").length };
   let o = typeof open[m] === "string" ? open[m] : "";
   if (!o) {
     const before = Object.keys(hist).length > 0 || Object.keys(open).length > 0;
@@ -2539,6 +2549,7 @@ function cxMockState(today = studyToday()) {
 function cxMockDue(today = studyToday()) { const s = cxMockState(today); return ["open", "soon", "late"].includes(s.st) ? s : null; }
 // Keep the day the month's mock opened (its deadline counts from it).
 function cxMockTouch(today = studyToday()) {
+  cxMockSettle(today);
   const s = cxMockDue(today);
   if (!s) return s;
   const M = cxMockStore();
@@ -2601,6 +2612,8 @@ function cxMockPlan(n = CX_MOCK.n) {
 // A mock is over: its result (the first attempt) — or, for a practice
 // mock, nothing kept. entries: the runner's (each { stage, k, ok, first,
 // res }). → the result, with its key (m).
+// opts.ls: its recordings, submitted (cxMockListenRows) — then the mark is out of 20
+// over all its questions, what the extra help cost taken off (cxMockScore).
 function cxMockResult(entries, opts = {}) {
   const today = studyToday();
   // (the mock it was started as: one begun the evening before the next opens and finished after the day's end is still that one's)
@@ -2612,13 +2625,24 @@ function cxMockResult(entries, opts = {}) {
   first.forEach(e => { const k = String(e.stage); by[k] = by[k] || [0, 0]; by[k][1]++; if (e.ok) by[k][0]++; });
   const prod = first.filter(e => CX_PRODUCTION.has(e.k));
   const miss = [...new Set(first.filter(e => !e.ok).map(e => (e.res && e.res.rule) || e.rule).filter(Boolean))].slice(0, 20);
-  const rec = { d: today, r: right, n: first.length, by: st.by || today, st: by, pr: [prod.filter(e => e.ok).length, prod.length], miss };
-  if (st.st === "late") rec.late = 1;
+  const rec = { d: opts.d || today, r: right, n: first.length, by: st.by || today, st: by, pr: [prod.filter(e => e.ok).length, prod.length], miss };
+  if (opts.d ? opts.d > rec.by : st.st === "late") rec.late = 1;
   if (opts.min) rec.min = opts.min;
-  // (this mock has a text after it — course-read.js; the ones done before never do)
-  if (typeof CXR !== "undefined" && CXR.texts.length) rec.t = 1;
+  if (opts.ls) {
+    rec.ls = opts.ls;
+    rec.s = cxMockScore(rec).s;
+    if (opts.z) rec.z = 1;           // (the next mock opened before its listening was done: 0 for it)
+    if (opts.sit > 1) rec.sit = opts.sit;
+    // (what I got wrong, to see it again: [set, question, what I answered])
+    rec.mq = first.filter(e => !e.ok && e.set).map(e => [e.set, e.i, String(e.given || "").slice(0, 120)]);
+    // (French: the DELF's reading still comes after it, with a score of its own — course-read.js)
+    if (CX_FR) rec.t = 1;
+  }
   const practice = !!opts.practice || !["open", "soon", "late"].includes(st.st);
-  if (typeof logEvent === "function") logEvent("cx_mock", { right, n: first.length, practice, late: !!rec.late, m: st.m || "" });
+  if (typeof logEvent === "function") {
+    const ls = rec.ls || [], sum = k => ls.reduce((a, l) => a + (+l[k] || 0), 0);
+    logEvent("cx_mock", { right, n: first.length, practice, late: !!rec.late, m: st.m || "", ...(ls.length ? { s: rec.s, lr: sum("r"), ln: sum("t"), h: sum("h"), x3: sum("x3"), tx: sum("tx"), notes: ls.reduce((a, l) => a + (l.nt || "").length, 0), min: rec.min || 0, sit: rec.sit || 1, z: rec.z || 0 } : {}) });
+  }
   if (practice) return { ...rec, practice: true, m: st.m };
   const M = cxMockStore();
   if (!M.hist[st.m]) { M.hist[st.m] = rec; if (!M.open[st.m]) M.open[st.m] = st.open || today; }
@@ -2633,7 +2657,136 @@ function cxMockWeakest(res) {
   rows.sort((a, b) => a.p - b.p || b.n - a.n);
   return rows[0].p < 1 ? rows[0] : null;
 }
-function cxMockPct(res) { return res && res.n ? Math.round(res.r / res.n * 100) : null; }
+// The mark, out of 20, to one decimal: every question weighs the same — the 20
+// questions and the recordings' (A2: 20 + 5 = 25, B1: 20 + 10 = 30) —, then what the
+// help cost: the text read halves that recording's points, a third hearing takes one
+// point off them. Both used: both are paid. A recording never goes below 0, so help
+// never touches the 20 questions' points.
+// → { s, q: the questions' points, parts: [{ full, pts, x3, tx }], cost }
+function cxMockScore(res) {
+  const L = (res && res.ls) || [], N = (res ? res.n || 0 : 0) + L.reduce((a, l) => a + (l.t || 0), 0);
+  if (!N) return { s: 0, q: 0, parts: [], cost: 0 };
+  const u = CX_MOCK.of / N, one = x => Math.round(x * 10) / 10;
+  const parts = L.map(l => {
+    const full = (l.r || 0) * u, half = l.tx ? full * CX_MOCK.text : full, pts = l.x3 ? Math.max(0, half - CX_MOCK.x3) : half;
+    return { full, pts, tx: full - half, x3: half - pts };
+  });
+  const q = (res.r || 0) * u, sum = parts.reduce((a, p) => a + p.pts, 0);
+  return { s: one(q + sum), q: one(q), parts, cost: one(parts.reduce((a, p) => a + p.full - p.pts, 0)) };
+}
+// A mock's mark out of 20 (one done before the listening counted: its 20 questions alone).
+function cxMockMark(res) { return !res || !res.n ? null : typeof res.s === "number" ? res.s : Math.round(res.r / res.n * CX_MOCK.of * 10) / 10; }
+function cxMockPct(res) { return !res || !res.n ? null : typeof res.s === "number" ? Math.round(res.s / CX_MOCK.of * 100) : Math.round(res.r / res.n * 100); }
+
+// Its listening in a few words, for the logs: "4/5, 2 hearings" · "7/10, 5 hearings, a third hearing −1".
+function cxMockHeard(res) {
+  const L = res.ls || [], sum = k => L.reduce((a, l) => a + (+l[k] || 0), 0), n = sum("h"), x3 = sum("x3"), tx = sum("tx");
+  return `${sum("r")}/${sum("t")}, ${n} hearing${n === 1 ? "" : "s"}${x3 ? `, third hearing ×${x3} (−1 each)` : ""}${tx ? `, text read ×${tx} (half points)` : ""}${res.z ? ", not finished in time" : ""}`;
+}
+
+// ── A MOCK UNDER WAY ──────────────────────────
+// A mock can be stopped at any point and carried on later, here or on another
+// device: S.course.mock.run[its key] is saved after every answer —
+//   { d: its last day, q: [[set, question]…], a: [[1 | 0, rule missed, my answer]…],
+//     rp: missed ones asked again so far, ms: time spent, sit: sittings,
+//     ls: [{ id, ord, sel, h, cut, x3, tx, nt, ms, done }…], once its questions are done }
+// ls: h hearings started · cut: the line a hearing was cut at (it goes on from
+// there: leaving, a call or a reload never costs one) · x3 / tx: the help paid
+// for · nt: my notes. No mark before the listening is done; when the next mock
+// opens first, the listening counts 0 (cxMockSettle) — and a mock whose 20
+// questions weren't finished is a missed one, as always.
+function cxMockRun(m) {
+  const R = cxMockData().run, r = R && typeof R === "object" && !Array.isArray(R) ? R[m] : null;
+  return r && Array.isArray(r.q) && r.q.length && Array.isArray(r.a) ? r : null;
+}
+function cxMockRunPut(m, run) {
+  const M = cxMockStore();
+  if (M.hist[m]) return null;
+  if (!M.run || typeof M.run !== "object" || Array.isArray(M.run)) M.run = {};
+  run.d = studyToday();
+  run.at = Date.now();
+  M.run[m] = run;
+  saveState();
+  return run;
+}
+function cxMockRunDrop(m) { const M = cxMockData(); if (M.run && M.run[m]) { delete M.run[m]; if (!Object.keys(M.run).length) delete M.run; } }
+// Where a mock under way stands: { part: "q", n: questions answered, of } · { part: "ls", n: recordings done, of }.
+function cxMockStep(m) {
+  const r = cxMockRun(m);
+  if (!r) return null;
+  if (r.a.length < r.q.length) return { part: "q", n: r.a.length, of: r.q.length };
+  return { part: "ls", n: (r.ls || []).filter(l => l.done).length, of: (r.ls || []).length || cxMockListenPick().length };
+}
+// Its questions as the runner takes them (course-ui.js cxRun), the ones answered marked. A
+// question the course no longer has (an update in between) gives way to another one.
+function cxMockRunList(run) {
+  const out = [], one = (set, i) => {
+    const S0 = cxSet(set), item = S0 && (S0.items || [])[i], sec = S0 && cxSection(S0.sec);
+    return item && sec ? { set, i, item, sec: sec.id, stage: sec.stage, rule: (item.r || [])[0] || "", k: cxItemKind(S0, item), mock: true } : null;
+  };
+  let spare = null;
+  run.q.forEach(([set, i], j) => {
+    let e = one(set, i);
+    if (!e) {
+      if (!spare) spare = cxMockPlan(CX_MOCK.n * 2).filter(x => !run.q.some(q => q[0] === x.set && q[1] === x.i));
+      e = spare.shift();
+      if (!e) return;
+      run.q[j] = [e.set, e.i];
+    }
+    const a = run.a[j];
+    if (a) { e.ok = !!a[0]; e.given = a[2] || ""; e.res = a[1] ? { rule: a[1] } : {}; }
+    out.push(e);
+  });
+  return out;
+}
+// The recordings a mock ends with: one at A1/A2, two at B1, five questions each.
+function cxMockListenPick() { return typeof cxrMockListen === "function" ? cxrMockListen() : []; }
+// The questions are done: its recordings, chosen once.
+function cxMockListenRows(m) {
+  const run = cxMockRun(m);
+  if (!run) return null;
+  if (!Array.isArray(run.ls)) {
+    run.ls = cxMockListenPick().map(t => ({ id: t.id, ord: t.q.map(q => cxrOrder(q.o)), sel: t.q.map(() => null), h: 0, nt: "", ms: 0 }));
+    cxMockRunPut(m, run);
+  }
+  return run.ls;
+}
+// The mock is over: its mark, kept (the first try of each mock). z: what isn't done counts 0.
+function cxMockFinish(m, z = false) {
+  const run = cxMockRun(m);
+  if (!run) return null;
+  const list = cxMockRunList(run).map((e, j) => ({ ...e, first: true, ok: !!e.ok, j })).filter(e => e.j < run.a.length);
+  const rows = (z && !Array.isArray(run.ls) ? cxMockListenPick().map(t => ({ id: t.id, sel: [] })) : run.ls || []).map(l => {
+    const t = typeof CXR !== "undefined" && CXR.byId[l.id], of = t ? t.q.length : (l.sel || []).length;
+    const sel = l.done ? (l.sel || []).slice(0, of) : [];
+    const row = { id: l.id, r: sel.filter(x => x === 0).length, t: of, h: l.h || 0, sel };
+    if (l.x3) row.x3 = 1;
+    if (l.tx) row.tx = 1;
+    if (l.nt) row.nt = String(l.nt).slice(0, CX_MOCK.notes);
+    if (l.ms) row.min = Math.max(1, Math.round(l.ms / 60000));
+    return row;
+  }).filter(l => l.t);
+  const ms = (run.ms || 0) + (run.ls || []).reduce((a, l) => a + (l.ms || 0), 0);
+  const rec = cxMockResult(list, { m, by: cxMockBy(m), d: run.d, min: Math.max(1, Math.round(ms / 60000)), ls: rows, sit: run.sit || 1, z });
+  // (a recording heard here is one done: 📖 Read and listen shows it, no mock asks it again)
+  if (!rec.practice) rows.forEach(l => { if (l.sel.length && typeof cxrKeep === "function") cxrKeep(l.id, l.r, l.t); });
+  cxMockRunDrop(m);
+  saveState();
+  return rec;
+}
+// Mocks left half-way whose time is over (the next one has opened).
+function cxMockSettle(today = studyToday()) {
+  const M = cxMockData();
+  if (!M.run || typeof M.run !== "object") return;
+  const now = cxMockKeyAt(today);
+  Object.keys(M.run).sort().forEach(m => {
+    if (M.hist[m] || !cxMockRun(m)) { cxMockRunDrop(m); saveState(); }
+    else if (m < now) {
+      const st = cxMockStep(m);
+      if (st.part === "ls") cxMockFinish(m, true); else { cxMockRunDrop(m); saveState(); }
+    }
+  });
+}
 // The mocks taken, oldest first: [{ m, ...result }], the missed ones among them (missed: true).
 function cxMockHistory(today = studyToday()) {
   const M = cxMockData();
@@ -2700,7 +2853,7 @@ function cxReadiness(today = studyToday()) {
   } catch (e) {}
   const talkSecs = CX.sections.filter(s => s.kind === "scenario"), talk = { done: talkSecs.filter(s => cxSecDone(s.id)).length, total: talkSecs.length };
   const hist = cxMockHistory(today).filter(h => !h.missed), last = hist[hist.length - 1] || null, prev = hist[hist.length - 2] || null;
-  const mock = { last, pct: cxMockPct(last), prev: cxMockPct(prev), count: hist.length, weak: cxMockWeakest(last), missed: cxMockMissed(today).length };
+  const mock = { last, before: prev, pct: cxMockPct(last), prev: cxMockPct(prev), count: hist.length, weak: cxMockWeakest(last), missed: cxMockMissed(today).length };
   const deadline = typeof pathDeadlineOn === "function" && pathDeadlineOn() ? S.path.deadline : "";
   const days = deadline ? daysBetween(today, deadline) : null;
   // The verdict, and the one thing to say.
@@ -2713,15 +2866,15 @@ function cxReadiness(today = studyToday()) {
   const level = !deadline ? "none" : red.length ? "red" : amber.length ? "amber" : lessons.done + (mock.count ? 1 : 0) === 0 ? "start" : "green";
   const weakName = mock.weak ? [(cxStage(mock.weak.stage) || {}).sign, (cxStage(mock.weak.stage) || {}).name].filter(Boolean).join(" · ") : "";
   const fd = d => cxShortDate(d);
-  const date = deadline ? fd(deadline) : "";
+  const date = deadline ? fd(deadline) : "", mark = mock.last ? String(cxMockMark(mock.last)).replace(".", CX_FR ? "," : ".") : "";
   let title = "", hint = "";
   if (level === "none") { title = cxT("No exam date yet"); hint = cxT("Set your finish date in ⚙️ Study plan: the countdown, the pace and the mocks all follow it."); }
   else if (level === "start") { title = cxT("Just starting"); hint = cxT("Your first mock opens once three lessons are done. Until then, the daily hour does the work — for {0}.", date); }
-  else if (level === "green") { title = cxT("On course for {0}", date); hint = mock.pct !== null ? cxT("Your last mock: {0}%. Keep the daily hour and your weekly conversations — that is what the oral test rewards.", mock.pct) : cxT("Lessons and words are on pace. Keep the daily hour and your weekly conversations — that is what the oral test rewards."); }
+  else if (level === "green") { title = cxT("On course for {0}", date); hint = mock.pct !== null ? cxT("Your last mock: {0} out of 20. Keep the daily hour and your weekly conversations — that is what the oral test rewards.", mark) : cxT("Lessons and words are on pace. Keep the daily hour and your weekly conversations — that is what the oral test rewards."); }
   else if (red.includes("words")) { title = cxT("The words are behind"); hint = cxT("At the fastest pace, your words would be Known by {0} — after {1}. Short sessions every day help more than long ones now.", fd(words.eta), date); }
   else if (red.includes("lessons")) { title = cxT("The lessons are behind"); hint = cxT("Some days bring a second sheet now, so the course still ends before {0}. Coming every day keeps it there.", date); }
-  else if (red.includes("mock")) { title = cxT("Your last mock was hard"); hint = cxT("{0}%{1}. The rules you missed come first in your reviews; the next mock will show the difference.", mock.pct, weakName ? cxT(" — the weakest part: {0}", weakName) : ""); }
-  else if (amber.includes("mock")) { title = cxT("Nearly there"); hint = cxT("Your last mock: {0}%{1}. Its missed rules come first in your reviews. 80% is the mark to aim for.", mock.pct, weakName ? cxT(" — the weakest part: {0}", weakName) : ""); }
+  else if (red.includes("mock")) { title = cxT("Your last mock was hard"); hint = cxT("{0} out of 20{1}. The rules you missed come first in your reviews; the next mock will show the difference.", mark, weakName ? cxT(" — the weakest part: {0}", weakName) : ""); }
+  else if (amber.includes("mock")) { title = cxT("Nearly there"); hint = cxT("Your last mock: {0} out of 20{1}. Its missed rules come first in your reviews. 16 is the mark to aim for.", mark, weakName ? cxT(" — the weakest part: {0}", weakName) : ""); }
   else if (amber.includes("lessons")) { title = cxT("Tight but on course"); hint = cxT("The lessons come back to back to finish before {0}. Studying every day keeps the date.", date); }
   else { title = cxT("A mock was missed"); hint = cxT("A mock went by without being done. The next one shows where you stand — do it before its deadline."); }
   return { level, title, hint, deadline, days, lessons, rules, words, talk, mock, planner: P.status };
@@ -2776,7 +2929,12 @@ function cxLevel() {
   const next = cxNextSections(1)[0] || [...CX.sections].reverse().find(s => s.built && cxSecDone(s.id));
   const lv = next && next.level;
   // (a C1 bonus lesson next is no reason to go back to A1's texts)
-  return lv === "B1" || lv === "B2" || lv === "C1" ? "B1" : lv === "A2" ? "A2" : "A1";
+  if (lv !== "B1" && lv !== "B2" && lv !== "C1") return lv === "A2" ? "A2" : "A1";
+  // B1 begins once A2's lessons are done: one B1 lesson that comes early (the strong
+  // Präteritum, in the middle of A2) doesn't make everything B1. (A lesson put off
+  // because I'm behind — cxGivesWay — doesn't hold it back.)
+  const late = cxLate();
+  return CX.sections.some(s => s.built && (s.level === "A1" || s.level === "A2") && !cxSecDone(s.id) && !cxGivesWay(s, late)) ? "A2" : "B1";
 }
 // The words a text asks: the level's ramp by the plan's texts of that
 // level written so far (cxWriteDone) — a prompt's own min first.
@@ -2812,6 +2970,31 @@ function cxWriteDue(d = studyToday(), days = cxWriteDays()) {
   const last = before[before.length - 1];
   if (last && daysBetween(last, d) < CX_WRITE_GAP) return false;
   return cxWriteWeek(d, days) < CX_WRITE_WEEK;
+}
+// ── THE DAY'S BIG EXERCISE ──
+// One a day, five a week: three texts to write and two with questions — one to read, one
+// to listen to (course-read.js) — turn and turn about: write, text, write, text, write. A
+// day skipped moves the rest along, never two on one day; the week (Monday to Sunday)
+// starts again with writing. Like the writing it's part of the day: Today asks it until
+// it's done, and one done from 🧩 Practise or ✍️ Writing counts as the day's.
+const CX_TEXT_WEEK = 2;
+function cxTextDays() { return typeof cxrDays === "function" ? Object.keys(cxrDays()).sort() : []; }
+function cxTextWeek(d = studyToday(), days = cxTextDays()) { return cxWriteWeek(d, days); }
+// Is there anything to give, of each kind?
+function cxBigCan() { return { write: !!cxJournalPick(), text: typeof cxrTodayPick === "function" && !!cxrTodayPick() }; }
+// → "write" · "text" · "" (done, or the week's five are)
+function cxBigDue(d = studyToday(), wdays = cxWriteDays(), tdays = cxTextDays(), can = cxBigCan()) {
+  if (wdays.includes(d) || tdays.includes(d)) return "";
+  const w = can.write && cxWriteDue(d, wdays), t = can.text && cxTextWeek(d, tdays) < CX_TEXT_WEEK;
+  if (!w || !t) return w ? "write" : t ? "text" : "";
+  const mon = cxWeekStart(d), last = l => l.filter(x => x >= mon && x < d).sort().pop() || "";
+  return last(wdays) > last(tdays) ? "text" : "write";
+}
+// The next day each comes, if the ones before it are done (today's too), or "".
+function cxBigNextDay(kind) {
+  const today = studyToday(), w = cxWriteDays().slice(), t = cxTextDays().slice(), can = cxBigCan();
+  for (let i = 0; i < 14; i++) { const d = addDays(today, i), k = cxBigDue(d, w, t, can); if (k === kind) return d; if (k) (k === "write" ? w : t).push(d); }
+  return "";
 }
 // Texts written in day d's week (up to d).
 function cxWriteWeek(d = studyToday(), days = cxWriteDays()) { const mon = cxWeekStart(d); return days.filter(x => x >= mon && x <= d).length; }
@@ -2921,7 +3104,12 @@ function cxLearnLines() {
   if (weak.length) out.push(`Grammar rules I slip on — please practise them with me: ${weak.map(o => `${o.r.title} (“${o.r.text.replace(/\*\*|~~/g, "").slice(0, 80)}”)`).join(" · ")}`);
   // 🎓 the mocks (two a month): each one's score, its weakest part, the rules it missed
   const mocks = cxMockHistory();
-  if (mocks.length) out.push(`Mocks (🎓 Exam, two a month): ` + mocks.map(h => h.missed ? `${cxMockName(h.m) || h.m} missed` : `${cxMockName(h.m) || h.m} ${cxMockPct(h)}% (${h.r}/${h.n}${h.pr && h.pr[1] ? `, production ${h.pr[0]}/${h.pr[1]}` : ""}${h.late ? ", late" : ""}${(h.miss || []).length ? `; missed: ${h.miss.map(r => (cxRule(r) || cxRuleView(r) || { title: r }).title).join(", ")}` : ""})`).join(" · "));
+  if (mocks.length) out.push(`Mocks (🎓 Exam, two a month): ` + mocks.map(h => h.missed ? `${cxMockName(h.m) || h.m} missed` : `${cxMockName(h.m) || h.m} ${h.ls && h.ls.length ? `${h.s}/20 (questions ${h.r}/${h.n}, listening ${cxMockHeard(h)}` : `${cxMockPct(h)}% (grammar only: ${h.r}/${h.n}`}${h.pr && h.pr[1] ? `, production ${h.pr[0]}/${h.pr[1]}` : ""}${h.late ? ", late" : ""}${(h.miss || []).length ? `; missed: ${h.miss.map(r => (cxRule(r) || cxRuleView(r) || { title: r }).title).join(", ")}` : ""})`).join(" · "));
+  // (what I didn't understand in their recordings: the question, what I answered, the right answer)
+  const ears = mocks.filter(h => h.ls).slice(-3).flatMap(h => h.ls.map(l => { const t = typeof CXR !== "undefined" && CXR.byId[l.id];
+    const w = t ? t.q.map((q, i) => l.sel.length && l.sel[i] !== 0 ? `${q.q} "${q.o[l.sel[i]]}" → ${q.o[0]}` : "").filter(Boolean) : [];
+    return w.length ? `"${t.title}" (${t.lv}): ${w.join(" | ")}` : ""; })).filter(Boolean);
+  if (ears.length) out.push(`Mock listening questions I got wrong (what I answered → right): ${ears.join(" · ")}`);
   out.push(...cxJournalLines());
   const miss = rules.filter(o => (o.ws.mh || []).length);
   if (miss.length) {
@@ -2940,7 +3128,7 @@ function cxReportLines() {
   Object.keys(CX.rules).forEach(r => { const ws = cxRuleWS(r); if (ws && ws.st) { const t = tierOfStage(ws.st).icon; tiers[t] = (tiers[t] || 0) + 1; } });
   const sets = Object.values(S.course.ds || {}).reduce((a, d) => [a[0] + (d[0] || 0), a[1] + (d[1] || 0)], [0, 0]);
   return [`Course: ${done.length} section(s) done${done.length ? " (" + done.join(", ") + ")" : ""} · rules ${learned} learned / ${started} started / ${Object.keys(CX.rules).length}${started ? " (" + Object.entries(tiers).map(([t, n]) => t + n).join(" ") + ")" : ""}`,
-    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.res ? ` · ${cxMockPct(m.res)}%` : ""}${cxMockHasText() && m.st === "done" ? (cxMockText(m.m) ? " · its text written" : " · its text to write") : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
+    (() => { const m = cxMockState(), R = cxReadiness(); return `Mock: ${cxMockName(m.m)} ${m.st}${["open", "soon", "late"].includes(m.st) ? ` (due ${m.by}${m.st === "late" ? ", late" : ""})` : ` (next opens ${m.st === "done" ? m.next : m.st === "wait" ? m.next : m.opens})`}${m.run ? ` · under way: ${m.run.part === "q" ? "question" : "recording"} ${m.run.n}/${m.run.of} done` : ""}${m.res ? ` · ${cxMockMark(m.res)}/20${m.res.ls ? ` (questions ${m.res.r}/${m.res.n}, listening ${cxMockHeard(m.res)}, in ${m.res.sit || 1} sitting(s), ${m.res.min || "?"} min)` : ""}` : ""}${cxMockHasText() && m.st === "done" ? (cxMockText(m.m) ? " · its text written" : " · its text to write") : ""} · readiness ${R ? R.level : "—"}${R && R.days !== null ? ` · ${R.days} days to the exam` : ""}`; })(),
     `Course drills: ${sets[0]}/${sets[1]} right · today ${T.parts} part(s), ${T.dueAll} rule(s) due${T.fixAll ? ` (${T.fixAll} to fix)` : ""}${T.dueAll > T.due ? ` — ${T.due} of them in today's parts` : ""} · ${P.cl} course sheets ahead (${P.left} with the verb track's), planner ${P.status}${P.target ? ` (all passed by ${P.target}, the last at this pace ${P.eta})` : ""} · lesson clock: ${(cxClockLesson() || {}).id || "waiting for new lessons"}${cxCurrentLesson() ? " under way" : ""}, breaks ≈ ${P.G.toFixed(1)} day(s) (this one ${cxBreak()}), next sheet ${cxNextLessonDay()}${P.pace !== null ? ` · my pace over 4 weeks: ${P.pace.toFixed(2)} sheets a day` : ""}`,
     ...(typeof cxrReportLine === "function" && cxrReportLine() ? [cxrReportLine()] : [])];
 }

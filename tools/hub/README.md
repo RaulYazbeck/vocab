@@ -57,7 +57,7 @@ it's Known or recalled unaided — typed or said from its English, no hint, no c
 last 6, merged across devices; each word carries `td`, its days so far), `slipping` (≤ 30: Known once, missed in the
 last 14 days, until the same 3 days), `review` (`days`, `okPerMiss`, `slipDays`, `troubleDays`: the lists' rules),
 `verbs` (accuracy by tense, weakest forms, last misses, verb track, `trouble`), `rules` (learned / started / total, ≤ 25 to fix or
-due with their text and last misses, lessons done), `exam` (the 🎓 Exam screen's verdict), `writing` (total, open, this
+due with their text and last misses, lessons done), `exam` (the 🎓 Exam screen's verdict; `mocks`: the last ones, `mark` /20, `questions`, `listening`, hearings and help), `texts` (📖 read and listened to in Today: this week's, scores), `writing` (total, open, this
 week, and `prompts`: title, task, level, kind, theme for every text, so old texts get their titles too), `days`
 (the last 14: active minutes, answers, right). The Hub validates it (`GermanSummary` in its `shared/germanSummary.ts`); add
 fields as optional, and bump `v` only for a breaking change.

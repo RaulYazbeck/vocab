@@ -21,6 +21,12 @@ The voice: Google Cloud Text-to-Speech, Chirp 3: HD, voice "Aoede", the same
 voice for German (de-DE-Chirp3-HD-Aoede) and French (fr-FR-Chirp3-HD-Aoede).
 No GPU, no model download: each text is one HTTPS request.
 
+The second voice: a line a man says in a text to listen to starts with "♂ "
+(js/audio.js AUDIO_MAN). Such a line is made with --man (default "Charon", also
+Chirp 3: HD: the same price list, the same free characters). The mark is never
+sent to Google and never counted; it stays in spoken.json, so the same words in
+the other voice are another clip.
+
 Cost guard: Google's free tier for Chirp 3: HD is 1,000,000 characters a month.
 Both decks together are about 405,000. Before sending anything this script adds
 up what it is about to send plus what this work folder already sent this month,
@@ -74,7 +80,10 @@ import urllib.error
 import urllib.request
 import wave
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -83,6 +92,26 @@ WORK = os.environ.get("AUDIO_WORK") or os.path.join(HERE, "work")
 # Small records that must outlive the work folder (it is not in git): what each
 # clip was made from, which needed a variant, characters sent per month. Kept
 # in git under tools/audio/state/ (in the work folder when AUDIO_WORK is set).
+MAN = "♂ "              # js/audio.js AUDIO_MAN: this line is said by the man's voice
+
+
+def bare(text):
+    """The words themselves, without the man's mark."""
+    return text[len(MAN):] if text.startswith(MAN) else text
+
+
+def google_month(now=None):
+    """The month Google counts in: its free characters start again at midnight Pacific time
+    (10:00 in Beirut in winter), not at midnight UTC. Counting in UTC would let the first
+    hours of a new month spend characters of the old one."""
+    now = now or datetime.now(timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return now.astimezone(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m")
+    except Exception:                                # no time zone data: winter time, all year
+        return (now - timedelta(hours=8)).strftime("%Y-%m")
+
+
 STATE = WORK if os.environ.get("AUDIO_WORK") else os.path.join(HERE, "state")
 LOCALES = {"de": "de-DE", "fr": "fr-FR"}
 ENDPOINT = os.environ.get("GOOGLE_TTS_ENDPOINT", "https://texttospeech.googleapis.com/v1/text:synthesize")
@@ -116,9 +145,9 @@ class ToneEngine:
     def __init__(self, args):
         pass
 
-    def synth(self, text, sounds=None):
+    def synth(self, text, sounds=None, man=False, markup=False, rate=None):
         secs = min(8.0, 0.35 + 0.055 * len(text))
-        f = 300 + (sum(map(ord, text)) % 400)
+        f = (150 if man else 300) + (sum(map(ord, text)) % (150 if man else 400))
         n = int(SAMPLE_RATE * secs)
         pcm = b"".join(struct.pack("<h", int(9000 * min(1.0, i / 800, (n - i) / 800) * math.sin(2 * math.pi * f * i / SAMPLE_RATE))) for i in range(n))
         return wav_bytes(pcm, SAMPLE_RATE)
@@ -135,10 +164,12 @@ class GoogleEngine:
     def __init__(self, args):
         self.key = os.environ.get("GOOGLE_TTS_API_KEY", "").strip()   # optional: else the environment adds it
         self.voice = {"languageCode": LOCALES[args.lang], "name": f"{LOCALES[args.lang]}-Chirp3-HD-{args.voice}"}
+        self.man = {**self.voice, "name": f"{LOCALES[args.lang]}-Chirp3-HD-{args.man}"}
+        self.uses_man = getattr(args, "uses_man", False)     # this run has lines for him
         self.rate = args.speaking_rate
         self.limiter = None          # set by main(): every attempt, retries included, waits its turn
         self.check_voice()
-        print(f"Google voice: {self.voice['name']} (key {'from GOOGLE_TTS_API_KEY' if self.key else 'added by the environment'})")
+        print(f"Google voice: {self.voice['name']}{' and, for the men, ' + self.man['name'] if self.uses_man else ''} (key {'from GOOGLE_TTS_API_KEY' if self.key else 'added by the environment'})")
 
     def headers(self):
         h = {"Content-Type": "application/json; charset=utf-8"}
@@ -161,20 +192,22 @@ class GoogleEngine:
             raise Fatal(f"Couldn't list Google's voices (HTTP {e.code}): {detail}")
         except (urllib.error.URLError, OSError) as e:
             raise Fatal(f"Couldn't reach Google: {e}")
-        if self.voice["name"] not in names:
+        for v in [self.voice] + ([self.man] if self.uses_man else []):
+            if v["name"] in names:
+                continue
             chirp = sorted(n for n in names if "Chirp3-HD" in n)
-            raise Fatal(f"Voice {self.voice['name']} isn't offered. Chirp 3 HD voices for {self.voice['languageCode']}: "
+            raise Fatal(f"Voice {v['name']} isn't offered. Chirp 3 HD voices for {self.voice['languageCode']}: "
                         + (", ".join(chirp[:30]) or "none"))
 
-    def synth(self, text, sounds=None):
-        inp = {"text": text}
+    def synth(self, text, sounds=None, man=False, markup=False, rate=None):
+        inp = {"markup" if markup else "text": text}     # markup: Google's own pause marks are obeyed
         if sounds:                                   # Chirp 3: HD custom pronunciations, IPA
             inp["customPronunciations"] = {"pronunciations": [
                 {"phrase": w, "phoneticEncoding": "PHONETIC_ENCODING_IPA", "pronunciation": ipa} for w, ipa in sounds.items()]}
         body = json.dumps({
             "input": inp,
-            "voice": self.voice,
-            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SAMPLE_RATE, "speakingRate": self.rate},
+            "voice": self.man if man else self.voice,
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SAMPLE_RATE, "speakingRate": rate or self.rate},
         }).encode()
         delay = 2.0
         detail = ""
@@ -253,6 +286,40 @@ def end_db(wav):
     return 20 * math.log10(rms / peak) if rms and peak else -120.0
 
 
+def start_db(wav):
+    """Level of the first 20 ms, relative to the peak (dB): a clip starts with a little quiet."""
+    with wave.open(io.BytesIO(wav)) as w:
+        rate = w.getframerate()
+        a = array.array("h", w.readframes(w.getnframes()))
+    if sys.byteorder == "big":
+        a.byteswap()
+    head = a[:max(1, rate // 50)]
+    peak = max((abs(x) for x in a), default=0)
+    rms = math.sqrt(sum(x * x for x in head) / len(head)) if head else 0
+    return 20 * math.log10(rms / peak) if rms and peak else -120.0
+
+
+def after_lead(wav):
+    """The word alone, out of "Das deutsche Wort heißt: [pause long] Religion.": what follows the
+    longest quiet, with 60 ms of it in front. Refused when no clear quiet is found."""
+    with wave.open(io.BytesIO(wav)) as w:
+        sr = w.getframerate()
+        a = array.array("h", w.readframes(w.getnframes()))
+    if sys.byteorder == "big":
+        a.byteswap()
+    h = sr // 100
+    peak = max((abs(x) for x in a), default=1)
+    loud = [math.sqrt(sum(x * x for x in a[i:i + h]) / h) > peak * 0.01 for i in range(0, len(a) - h, h)]
+    on = [i for i, x in enumerate(loud) if x]
+    gaps = [(b - c, b) for c, b in zip(on, on[1:])]
+    if not gaps or max(gaps)[0] < 35:
+        raise Refused("no clear pause after the lead-in")
+    a = a[max(0, max(gaps)[1] - 6) * h:]
+    if sys.byteorder == "big":
+        a.byteswap()
+    return wav_bytes(a.tobytes(), sr)
+
+
 def cut_variants(text):
     """Other ways to send a text whose clip comes back cut off (never shouted)."""
     base = text.rstrip(".,!?… ")
@@ -303,7 +370,7 @@ class Ledger:
     def __init__(self, cap):
         self.path = os.path.join(STATE, "usage.json")
         self.cap = min(cap, HARD_CAP)
-        self.month = datetime.now(timezone.utc).strftime("%Y-%m")
+        self.month = google_month()
         self.lock = threading.Lock()
         os.makedirs(STATE, exist_ok=True)
 
@@ -347,9 +414,9 @@ def save_json(path, data):
 
 
 def load_overrides(lang):
-    """(text → what to send, text → {word: IPA})"""
+    """(text → what to send, text → {word: IPA}, text → words said before it and cut off again)"""
     data = load_json(os.path.join(HERE, "overrides", lang + ".json"), {})
-    say, sounds = {}, {}
+    say, sounds, lead = {}, {}, {}
     for k, v in data.items():
         if k.startswith("_"):
             continue
@@ -360,7 +427,9 @@ def load_overrides(lang):
                 say[k] = v["say"]
             if v.get("sounds"):
                 sounds[k] = v["sounds"]
-    return say, sounds
+            if v.get("after"):
+                lead[k] = v["after"]
+    return say, sounds, lead
 
 
 # -------------------------------------------------------------------- main
@@ -370,10 +439,12 @@ def main():
     ap.add_argument("--lang", required=True, choices=sorted(LOCALES))
     ap.add_argument("--engine", default="google", choices=sorted(ENGINES))
     ap.add_argument("--voice", default="Aoede", help="Chirp 3: HD voice name (the same for every language)")
+    ap.add_argument("--man", default="Charon", help="Chirp 3: HD voice name for the lines a man says (texts that start with \"♂ \")")
     ap.add_argument("--speaking-rate", type=float, default=1.0)
     ap.add_argument("--limit", type=int, help="only the first N texts")
     ap.add_argument("--kind", choices=["w", "s"], help="only words or only sentences")
     ap.add_argument("--part", help="i/n: do the i-th of n slices")
+    ap.add_argument("--skip-deck", default="", help="leave out the texts of these decks (comma separated), e.g. _course:read: the long texts, heard and approved first")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--per-minute", type=int, default=180, help="request rate (Google's default limit is 200/min)")
     ap.add_argument("--max-chars-month", type=int, default=900_000, help=f"stop before sending more than this per month (never above {HARD_CAP:,}, whatever is asked)")
@@ -390,6 +461,9 @@ def main():
     texts = json.load(open(texts_path, encoding="utf8"))
     if args.kind:
         texts = [t for t in texts if t["kind"] == args.kind]
+    skip = {d.strip() for d in args.skip_deck.split(",") if d.strip()}
+    if skip:                                     # (a text another deck says too is made)
+        texts = [t for t in texts if not set(t.get("decks") or [t.get("deck")]) <= skip]
     if args.part:
         i, n = (int(x) for x in args.part.split("/"))
         texts = [t for k, t in enumerate(texts) if k % n == i - 1]
@@ -434,20 +508,28 @@ def main():
             redo_keys.add(t["key"])
         print(f"--redo-file: {len(redo)} of {len(want)} listed texts found, will be made again")
 
-    overrides, sounds = load_overrides(args.lang)
+    overrides, sounds, lead = load_overrides(args.lang)
     # The typographic "…" makes Google add a stray sound or clip the end ("um … zu");
     # three plain dots give a clean pause.
-    say = lambda t: (overrides.get(t["text"]) or t.get("say") or t["text"]).replace("…", "...")
+    # (a man's line: the same words, so the same overrides; the mark is never sent)
+    man = lambda t: t["text"].startswith(MAN)
+    over = lambda t: overrides.get(t["text"]) or overrides.get(bare(t["text"]))
+    plain = lambda t: (over(t) or t.get("say") or bare(t["text"])).replace("…", "...")
+    # the long texts (📖 🎧) are said calmly, with a pause at every full stop and comma (pace.py);
+    # a word Google says with a foreign accent comes after a few words of the language, cut off again
+    calm = lambda t: t["kind"] != "w" and set(t.get("decks") or [t.get("deck")]) <= pace.LONG
+    intro = lambda t: lead.get(bare(t["text"]))
+    say = lambda t: pace.mark(plain(t)) if calm(t) else f"{intro(t)} [pause long] {plain(t)}" if intro(t) else plain(t)
     # What each existing clip was made from. Clips from before this record
     # existed count as made from the override or the plain text.
     state_dir = os.path.join(STATE, args.lang)
     os.makedirs(state_dir, exist_ok=True)
     spoken_path = os.path.join(state_dir, "spoken.json")
     spoken = load_json(spoken_path, {})
-    hint = lambda t: sounds.get(t["text"])
-    # what a clip is made from: the text sent, plus any pronunciation hints
-    ident = lambda t: say(t) + (" " + json.dumps(hint(t), ensure_ascii=False, sort_keys=True) if hint(t) else "")
-    made_from = lambda t: spoken.get(t["key"], overrides.get(t["text"]) or t["text"])
+    hint = lambda t: sounds.get(t["text"]) or sounds.get(bare(t["text"]))
+    # what a clip is made from: the voice (his is marked), the text sent, plus any pronunciation hints
+    ident = lambda t: (MAN if man(t) else "") + say(t) + (" " + json.dumps(hint(t), ensure_ascii=False, sort_keys=True) if hint(t) else "") + (" ¶" if calm(t) else "")
+    made_from = lambda t: spoken.get(t["key"], (MAN if man(t) else "") + (over(t) or bare(t["text"])))
     stale = [t for t in texts if made(t) and t["key"] not in redo_keys and made_from(t) != ident(t)]
     if stale:
         print(f"{len(stale)} clips will be made again because what they should say changed "
@@ -470,10 +552,12 @@ def main():
     save_json(spoken_path, spoken)
     print(f"{len(texts)} texts: {len(texts) - len(todo) - refused} already done, "
           + (f"{refused} refused earlier (see failures.json), " if refused else "")
-          + f"{len(todo)} to go ({chars:,} characters)")
+          + f"{len(todo)} to go ({chars:,} characters"
+          + (f", {sum(1 for t in todo if man(t))} of them in the man's voice" if any(man(t) for t in todo) else "") + ")")
     if not todo:
         return
 
+    args.uses_man = any(man(t) for t in todo)
     try:
         engine = ENGINES[args.engine](args)
     except Fatal as e:
@@ -502,12 +586,15 @@ def main():
                 ledger.take(len(text))
             if stop.is_set():
                 return
-            audio, used = engine.synth(text, hint(t)), None
+            how = {"markup": bool(calm(t) or intro(t)), "rate": (pace.MAN_RATE[args.lang] if man(t) else pace.RATE) if calm(t) else None}
+            tell = (lambda x: after_lead(engine.synth(x, None, man(t), **how))) if intro(t) and args.engine == "google" \
+                else (lambda x: engine.synth(x, hint(t), man(t), **how))
+            audio, used = tell(text), None
             if args.engine == "google" and peak_db(audio) < SILENT_DB:
                 for v in variants(text):
                     if ledger:
                         ledger.take(len(v))
-                    audio = engine.synth(v, hint(t))
+                    audio = tell(v)
                     if peak_db(audio) >= SILENT_DB:
                         used = v
                         break
@@ -518,13 +605,21 @@ def main():
                 for v in cut_variants(used or text):
                     if ledger:
                         ledger.take(len(v))
-                    a = engine.synth(v, hint(t))
+                    a = tell(v)
                     e = end_db(a)
                     if peak_db(a) >= SILENT_DB and e < best[0]:
                         best, best_v = (e, a), (None if v == text else v)
                     if e <= CUT_DB:
                         break
                 audio, used = best[1], best_v
+            for _ in range(2):                       # its first sound cut: the same again
+                if args.engine != "google" or intro(t) or start_db(audio) <= CUT_DB + 7:
+                    break
+                if ledger:
+                    ledger.take(len(used or text))
+                a = tell(used or text)
+                if peak_db(a) >= SILENT_DB and end_db(a) <= CUT_DB:
+                    audio = a
             path = os.path.join(wav_dir, t["key"] + ".wav")
             with open(path + ".part", "wb") as f:
                 f.write(audio)

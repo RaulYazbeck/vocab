@@ -295,10 +295,12 @@ for (const [w, h, tag] of [[390, 844, "phone"], [1280, 900, "desktop"]]) {
   await page.evaluate(() => { let n = 0; while (_cx && !_cx.done && n++ < 60) { const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), k = cxItemKind(set, cur.item);
       if (k === "pick" || k === "respond") cxPick((cur.item.o || set.o).indexOf(cur.item.a[0])); else if (cur.mode === "place") { cur.at = cxPlace(cur.item, set).slots[0]; cxCheckCur(); } else { document.getElementById("cx-input").value = cur.item.a[0]; cxCheckCur(); }
       cxNext(); } });
+  // (then its recording, heard twice, every answer right)
+  await noOverflow("a mock's recording"); await page.evaluate(() => (() => { let g = 0; while (cxlRow() && g++ < 3) { const r = cxlRow(); r.h = 2; r.ord.forEach((_, i) => cxlPick(i, 0)); cxlSend(); } })());
   await noOverflow("a mock's result");
-  await page.evaluate(() => ok(/100/.test(document.querySelector(".ex-res-pct").textContent) && cxMockState().st === "done", "a mock answered right: 100 %, the mock done"));
+  await page.evaluate(() => ok(/^20/.test(document.querySelector(".ex-res-pct").textContent) && cxMockState().st === "done", "a mock answered right: 20/20, the mock done"));
   await page.evaluate(() => ok(JSON.stringify([S.quests.m.ok || 0, S.quests.m.typed || 0, (S.quests.week || {}).ok || 0]) === JSON.stringify(window._okBefore), "…its 20 answers count for no quest (the day's right answers, typed, the week's)", JSON.stringify([window._okBefore, S.quests.m.ok])));
-  await page.evaluate(() => { cxFinish(); }); await noOverflow("Exam, the mock done");
+  await page.evaluate(() => { document.getElementById("cx-done").click(); }); await noOverflow("Exam, the mock done");
   await page.evaluate(() => ok(!!document.querySelector(".ex-col") && /practice mock/i.test(document.getElementById("main-screen").innerText), "Exam: the month's column, a practice mock offered"));
   await page.evaluate(() => { S.course.mock = {}; CX.sections.forEach(s => { if (S.course.sec[s.id]) delete S.course.sec[s.id]; }); Object.keys(S.words).filter(k => /^cx_/.test(k)).forEach(k => delete S.words[k]); });
   // (Session 8) a conversation unit's sheet: its dialogue, each line with its English, the German said on a tap

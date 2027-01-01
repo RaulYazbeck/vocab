@@ -84,7 +84,8 @@ const TRIM = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=
 
 async function encode(wav, dest) {
   // Pass 1: how loud is the trimmed speech?
-  const log = await ffmpeg(["-i", wav, "-af", `${TRIM},volumedetect`, "-f", "null", "-"]);
+  // (without its pauses: a long text with many of them would come out louder than its neighbours)
+  const log = await ffmpeg(["-i", wav, "-af", `${TRIM},silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB,volumedetect`, "-f", "null", "-"]);
   const mean = parseFloat((log.match(/mean_volume:\s*(-?[\d.]+) dB/) || [])[1]);
   const peak = parseFloat((log.match(/max_volume:\s*(-?[\d.]+) dB/) || [])[1]);
   // Real speech peaks around -10..0 dB. Below -30 it is a near-silent clip (a
@@ -151,6 +152,22 @@ const badKeys = new Set(bad.map(b => b.t.key));
 
 // ── lay the clips into shards ──
 const bucketOf = (deck, n) => parseInt(crypto.createHash("sha1").update(String(deck)).digest("hex").slice(0, 8), 16) % n;
+// The long texts are one deck of ~20 MB: they go to eight shards, a text's lines all in one (the
+// player opens one file, not twenty megabytes — and a new text changes one file of the eight).
+const READ = "_course:read", READ_SHARDS = 8, readOf = new Map(), letters = s => String(s).replace(/[^\p{L}\p{N}]+/gu, "");
+if (texts.some(t => (t.decks || [t.deck]).includes(READ))) {
+  try {
+    const { loadCourse } = await import("../course/load.mjs");
+    for (const t of Object.values(loadCourse({ lang }).CXR.byId)) for (const l of t.lines || []) {
+      const x = letters(Array.isArray(l) ? l[1] : l);
+      if (!readOf.has(x)) readOf.set(x, t.id);
+    }
+  } catch (e) { console.log(`  note: the long texts stay in one shard (${e.message})`); }
+}
+const bucketsOf = (t, n) => (t.decks && t.decks.length ? t.decks : [t.deck || t.key]).map(d => {
+  const own = d === READ && t.kind === "s" ? readOf.get(letters(t.text)) : null;
+  return own ? (bucketOf(READ, n) + bucketOf(own, READ_SHARDS)) % n : bucketOf(d, n);
+});
 const shards = [];                     // { f, k, n, h, buf }
 const idx = {};
 const tot = { w: { n: 0, b: 0 }, s: { n: 0, b: 0 } };
@@ -172,9 +189,8 @@ for (const kind of ["w", "s"]) {
     return f && f[0] === kind ? parseInt(f.slice(1, 4), 10) : -1;
   };
   for (const c of clips) {
-    const decks = c.t.decks && c.t.decks.length ? c.t.decks : [c.t.deck || c.t.key];
-    const was = prevBucket(c.t.key);
-    const b = decks.map(d => bucketOf(d, fixed)).includes(was) ? was : bucketOf(decks[0], fixed);
+    const may = bucketsOf(c.t, fixed), was = prevBucket(c.t.key);
+    const b = may.includes(was) ? was : may[0];
     groups[b].push(c);
   }
   groups.forEach((g, bi) => {

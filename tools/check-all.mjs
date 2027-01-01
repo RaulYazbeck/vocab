@@ -51,6 +51,9 @@ const course = lang => {
     C(p + "t-course", lang, "tools/course/t-course.mjs", L, { browser: true, needs }),
     C(p + "t-width", lang, "tools/course/t-width.mjs", L, { browser: true, needs }),
     C(p + "t-read", lang, "tools/course/t-read.mjs", L, { browser: true, needs }),
+    // 🎓 the mock with its listening, Today's texts: the engine, then the screens and the logs
+    C(p + "t-mock", lang, "tools/course/t-mock.mjs", L, { needs }),
+    C(p + "t-mock-ui", lang, "tools/course/t-mock-ui.mjs", L, { browser: true, needs }),
     C(p + "t-stuck", lang, "tools/course/t-stuck.mjs", [], { browser: true, needs, env: lang === "fr" ? { APP: "fr" } : {} }),
     C(p + "t-sides", lang, "tools/course/t-sides.mjs", [], { browser: true, needs, env: lang === "fr" ? { APP: "fr" } : {} }),
     ...(lang === "de" ? [

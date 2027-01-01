@@ -50,6 +50,14 @@ function audioKey(text) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
+// THE SECOND VOICE. Everything is said by one voice (a woman's); a line a man says in a
+// text to listen to (course-read.js) starts with this mark: "♂ Guten Tag." It is a text
+// of its own for the pack (its own key, its own clip, made with the man's voice:
+// tools/audio/synth.py), and nobody ever hears or reads the mark. No such clip yet: the
+// same words in the usual voice, then the phone's.
+const AUDIO_MAN = "♂ ";
+function audioBare(text) { return String(text == null ? "" : text).replace(/^♂\s*/, ""); }
+
 // ── STATE ─────────────────────────────────────
 // Persisted (localStorage, this device): { asked, want }
 //   asked — the first-launch offer has been shown (once per language)
@@ -478,6 +486,7 @@ function audioFindKey(text) {
   const m = AUDIO.manifest;
   if (!m) return null;
   let k = audioKey(text);
+  if (!m.idx[k] && audioBare(text) !== String(text)) return audioFindKey(audioBare(text));
   if (!m.idx[k] && typeof formOf === "function") { const f = formOf(text); if (f !== text) k = audioKey(f); }
   return m.idx[k] ? k : null;
 }
@@ -494,9 +503,10 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   const e = audioFind(text);
   if (!e) { if (!(opts && opts.quiet)) audioNoteMiss(text); return false; }
   if (!AUDIO.have.has(e[0])) return false;             // that shard isn't downloaded
+  if (audioBare(text) !== String(text) && !AUDIO.manifest.idx[audioKey(text)]) text = audioBare(text); // (a man's line in the usual voice)
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
   const then = opts && typeof opts.then === "function" ? opts.then : null;
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then);
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then, opts || {});
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }
@@ -505,7 +515,9 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
 // happens. onFail(reason) is called, once, if the clip can't be read or
 // played (reason = a DOMException name, e.g. NotAllowedError). onEnd, if
 // given, once the clip has played to its end (speakLines' next line).
-function _audioPlayEntry(e, rate, my, onFail, onEnd) {
+// x (the player of a long recording, course-play.js): at — the second to start
+// from; onPause — the sound stopped before its end (a call, the headphones).
+function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
   const m = AUDIO.manifest;
   const fail = why => { if (my === AUDIO.seq) onFail(why); };
   return _audioShardBytes(e[0]).then(buf => {
@@ -514,17 +526,52 @@ function _audioPlayEntry(e, rate, my, onFail, onEnd) {
     const url = URL.createObjectURL(blob);
     const el = _audioEl();
     const old = AUDIO.url; AUDIO.url = url;
-    el.onended = el.onerror = null;
+    el.onended = el.onerror = el.onpause = el.onloadedmetadata = null;
     el.src = url;
+    AUDIO.cur = my;                                    // (the clip in the player is this request's)
     if (old) URL.revokeObjectURL(old);
     el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true;
     el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE));
     el.onerror = () => fail(el.error && el.error.code === 4 ? "NotSupportedError" : "MediaError");
     el.onended = () => { _audioFlagHideSoon(); if (onEnd && my === AUDIO.seq) onEnd(); };
+    if (x.at > 0) { const go = () => { try { el.currentTime = x.at; } catch (err) {} }; if (el.readyState >= 1) go(); else el.onloadedmetadata = go; }
+    if (x.onPause) el.onpause = () => { if (!el.ended && el.paused && my === AUDIO.seq) x.onPause(); };   // (the event comes late: ▶ again since, and it isn't one)
     const p = el.play();
-    if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText) _audioFlagShow(); }, () => {});
-    if (p && p.catch) return p.catch(err => fail((err && err.name) || "PlayError"));
+    if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText && !x.onPause) _audioFlagShow(); }, () => {});
+    // (paused before its first sound: "AbortError" — held, not broken, so not for the phone's voice)
+    if (p && p.catch) return p.catch(err => { if (!(err && err.name === "AbortError" && el.paused)) fail((err && err.name) || "PlayError"); });
   }).catch(() => fail("ReadError"));
+}
+// ── A LONG RECORDING (course-play.js) ─────────
+// Its clip under way: where it stands, held, carried on, at another speed. my: the request
+// it was started with (AUDIO.seq) — anything else said since, and the clip isn't its any more.
+function audioAt(my) { const el = AUDIO.el; return my === AUDIO.seq && my === AUDIO.cur && el && el.src ? el.currentTime || 0 : null; }
+function audioHold() { try { if (AUDIO.el) AUDIO.el.pause(); } catch (e) {} }
+function audioGoOn(my, onFail) {
+  const el = AUDIO.el;
+  if (my !== AUDIO.seq || my !== AUDIO.cur || !el || !el.src || el.ended) return false;
+  const p = el.play();
+  if (p && p.catch) p.catch(err => { if (my === AUDIO.seq && onFail && !(err && err.name === "AbortError")) onFail(); });
+  return true;
+}
+function audioRateNow(rate) { if (AUDIO.el) AUDIO.el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE)); }
+// How long each text's recording lasts, in seconds (null: none on this device). Read off the
+// clip itself: an Ogg file ends with its number of samples (48,000 a second), no need to decode it.
+function audioLens(texts) {
+  return Promise.all(texts.map(t => {
+    const e = audioReady() ? audioFind(t) : null;
+    if (!e || !AUDIO.have.has(e[0])) return null;
+    return _audioShardBytes(e[0]).then(buf => _audioLen(new DataView(buf, e[1], e[2]))).catch(() => null);
+  }));
+}
+function _audioLen(d) {
+  const is = (i, s) => { for (let k = 0; k < s.length; k++) if (d.getUint8(i + k) !== s.charCodeAt(k)) return false; return true; };
+  const n = d.byteLength;
+  if (n < 60 || !is(0, "OggS")) return AUDIO.manifest && AUDIO.manifest.bitrate ? n * 8 / (AUDIO.manifest.bitrate * 1000) : null;
+  let skip = 0;
+  for (let i = 27; i < 60 && i + 12 <= n; i++) if (is(i, "OpusHead")) { skip = d.getUint16(i + 10, true); break; }
+  for (let i = n - 14; i >= 0; i--) if (is(i, "OggS")) return Math.max(0, (d.getUint32(i + 6, true) + d.getUint32(i + 10, true) * 4294967296 - skip) / 48000);
+  return null;
 }
 // Settings → "Hear a sample": plays one recorded word and says plainly
 // whether the phone accepted it, so a new device can be checked in one tap.
@@ -558,7 +605,8 @@ function _audioFallback(text, rate, then) {
 //     system voice.
 //   • flags — recordings that sound off (accent, cut short, wrong word),
 //     flagged with an optional note: a small ⚑ at the right edge shows for
-//     a few seconds after a recording plays.
+//     a few seconds after a recording plays. In a long text the player has
+//     its own ⚑ (course-play.js, rpFlag): the sentence goes into the note.
 // Both live in S.voiceLog, so they sync like progress (its own cloud doc,
 // sync.js): flag on the phone, copy on the laptop — one list with every
 // device's entries and notes. Each flagging and noting gets its own id;
@@ -764,7 +812,7 @@ function audioQuietText() {
 // marked edited away, so a device that still has them doesn't bring them back.
 function audioFlag(text, note) {
   const t = String(text || "").replace(/\s+/g, " ").trim(); if (!t) return;
-  const n = String(note || "").replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 200);
+  const n = String(note || "").replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 2000);
   const v = AUDIO.manifest && AUDIO.manifest.v;
   _audioLogWrite(log => {
     const old = log.flags.find(f => f.t === t);
@@ -777,6 +825,11 @@ function audioFlag(text, note) {
     }
     log.flags = log.flags.filter(f => f !== old).concat([e]);
   });
+}
+// One more remark on the same recording (another sentence of a long line): added to the others.
+function audioFlagMore(text, note) {
+  const old = audioFlagNote(String(text || "").replace(/\s+/g, " ").trim());
+  audioFlag(text, old && !old.split(" / ").includes(note) ? old + " / " + note : note);
 }
 function audioFlagNote(text) { const f = _audioLogList("flags").find(x => x.t === text); return f ? _audioNotesText(f) : null; }
 function audioFlagCount() { return _audioLogList("flags").length; }
@@ -824,6 +877,7 @@ function _audioFlagHideSoon() {
 }
 function audioFlagSheet(text) {
   if (!text) return;
+  if (typeof rpFlagLine === "function" && rpFlagLine(text)) return;   // (a long one: which sentence? course-play.js)
   const b = document.getElementById("audio-flag"); if (b) b.classList.remove("on");
   const old = document.getElementById("audio-flag-sheet"); if (old) old.remove();
   const prevNote = audioFlagNote(text);
@@ -831,8 +885,8 @@ function audioFlagSheet(text) {
   m.className = "modal-overlay"; m.id = "audio-flag-sheet";
   m.innerHTML = `<div class="modal-sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="af-title">
       <div class="modal-title" id="af-title">Flag this recording?</div>
-      <div class="af-phrase"><button class="af-play" id="af-play" aria-label="Play it again">▶</button><span>${escapeHtml(text)}</span></div>
-      <input class="af-note" id="af-note" type="text" maxlength="200" placeholder="Note (optional): accent, cut off, wrong word…" value="${escapeHtml(prevNote || "")}">
+      <div class="af-phrase"><button class="af-play" id="af-play" aria-label="Play it again">▶</button><span>${escapeHtml(audioBare(text))}</span></div>
+      <input class="af-note" id="af-note" type="text" maxlength="2000" placeholder="Note (optional): accent, cut off, wrong word…" value="${escapeHtml(prevNote || "")}">
       <div class="modal-actions">
         <button class="modal-btn secondary" id="af-no">Cancel</button>
         <button class="modal-btn primary" id="af-yes">${prevNote !== null ? "Update" : "Flag"}</button>

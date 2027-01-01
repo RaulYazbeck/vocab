@@ -35,7 +35,8 @@ desktop, and compares their parts, so most rows have it besides the one named.
 | 📖 Course: book, lesson, sheet, colours | English | Spanish (*Curso*) | French version | `fr.t-course`, `parity.screens` |
 | 🧩 Practise, 📚 By theme | 20 themes | 20 themes, 430 / 430 exercises | French version | `fr.t-course`, `fr.validate` |
 | ✍️ Writing: themes, long texts, corrections, copy for Claude | yes | *Escritura*, tasks in Spanish | French version | `fr.t-course`, `fr.t-unit` |
-| 🎓 Exam: countdown, readiness, two mocks a month | fide | DELF B1, and the mock's text with an examiner's checklist | French version | `fr.t-course`, `fr.t-unit` |
+| 🎓 Exam: countdown, readiness, two mocks a month | fide; the mock's listening in the mark | DELF B1; the same, and the mock's text to read and to write with an examiner's checklist | French version | `fr.t-course`, `fr.t-unit`, `fr.t-mock`, `fr.t-mock-ui` |
+| ☀️ Today's big exercise: writing, reading, listening | 95 texts | 110 texts, its own | French version | `fr.t-mock`, `fr.t-mock-ui`, `fr.t-read` |
 | 🗺️ Journey | yes | yes | same | `parity.screens`, `vt.t-screens-fr` |
 | 📐 Verbs: map, tenses, sheets, forms, meanings | yes | sheets in Spanish | French version | `vt.test-content-fr`, `vt.t-forms-fr`, `vt.t-adopt-fr`, `vt.t-alwayson-fr` |
 | Stats, collections, achievements, levels, bosses | yes | “🔢 plurals & agreements” in place of “🔢 plurals” | same | `parity.screens`, `quests.t-quests-fr` |

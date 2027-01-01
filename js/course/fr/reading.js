@@ -3,7 +3,7 @@
 // guardados para los simulacros (🎓). La opción correcta va primero aquí; la app las mezcla.
 cxTexts([
   { id: "rd.lift", k: "read", lv: "A1", sec: "s0.recap", kind: "Aviso en la entrada", title: "L'ascenseur",
-    lines: ["Chers voisins,", "l'ascenseur est en panne. Le technicien arrive mercredi matin, à huit heures. Prenez l'escalier, s'il vous plaît.", "Vous avez des sacs lourds ? Karim, le gardien, est là tous les jours, de neuf heures à midi. Il aide les personnes âgées.", "Merci de votre patience. La gardienne de nuit ne travaille pas cette semaine."],
+    lines: ["Chers voisins,", "L'ascenseur est en panne. Le technicien arrive mercredi matin, à huit heures. Prenez l'escalier, s'il vous plaît.", "Vous avez des sacs lourds ? Karim, le gardien, est là tous les jours, de neuf heures à midi. Il aide les personnes âgées.", "Merci de votre patience. La gardienne de nuit ne travaille pas cette semaine."],
     q: [
       { q: "Quel est le problème ?", o: ["L'ascenseur ne marche pas.", "Le gardien est malade.", "L'escalier est fermé."], why: "«L'ascenseur est **en panne**.»" },
       { q: "Quand est-ce que le technicien vient ?", o: ["mercredi", "tous les jours", "à midi"], why: "«Le technicien arrive **mercredi** matin.»" },
@@ -45,7 +45,7 @@ cxTexts([
     gloss: [["le bonnet de bain", "la gorra de baño"], ["le bassin", "la alberca"], ["le casier", "el locker"], ["prévoir", "aquí: llevar"]] },
 
   { id: "rd.lyon", k: "read", lv: "A2", sec: "s1.pcim", kind: "Correo", title: "Enfin à Lyon !",
-    lines: ["Chère madame Dubreuil,", "je suis arrivée à Lyon il y a trois mois et je pense souvent à vous. Au début, c'était difficile : je ne connaissais personne et les gens parlaient trop vite pour moi. Au bureau, maintenant, je comprends presque tout. Mais au marché, je demande encore de répéter !", "Depuis un mois, je vais à un cours de danse le jeudi soir. C'est ma voisine qui m'y a emmenée. Je danse assez mal, mais tout le monde rit avec moi et, après le cours, on va toujours manger quelque chose.", "Ce qui me manque ? La mer ! Je n'y suis pas allée une seule fois depuis mon arrivée. Cet été, ça va changer.", "Merci pour vos cours de français. Sans vous, je serais restée à Veracruz.", "Je vous embrasse, Lucía"],
+    lines: ["Chère madame Dubreuil,", "Je suis arrivée à Lyon il y a trois mois et je pense souvent à vous. Au début, c'était difficile : je ne connaissais personne et les gens parlaient trop vite pour moi. Au bureau, maintenant, je comprends presque tout. Mais au marché, je demande encore de répéter !", "Depuis un mois, je vais à un cours de danse le jeudi soir. C'est ma voisine qui m'y a emmenée. Je danse assez mal, mais tout le monde rit avec moi et, après le cours, on va toujours manger quelque chose.", "Ce qui me manque ? La mer ! Je n'y suis pas allée une seule fois depuis mon arrivée. Cet été, ça va changer.", "Merci pour vos cours de français. Sans vous, je serais restée à Veracruz.", "Je vous embrasse, Lucía"],
     q: [
       { q: "Qui est madame Dubreuil ?", o: ["l'ancienne professeure de Lucía", "la voisine de Lucía", "la chef de Lucía"], why: "«Merci pour **vos cours de français**.»" },
       { q: "Où est-ce que Lucía ne comprend pas encore bien ?", o: ["au marché", "au bureau", "au cours de danse"], why: "«Mais **au marché**, je demande encore de répéter !»" },
@@ -100,7 +100,7 @@ cxTexts([
 
   // ── para los simulacros ──
   { id: "rd.m.works", k: "read", lv: "A2", mock: true, sec: "s1.pc", kind: "Información para viajeros", title: "Travaux ce week-end",
-    lines: ["Chers voyageurs,", "les 14 et 15 mai, il n'y a pas de trains entre Vienne et Valence. Nous changeons les rails.", "Prenez les cars : ils partent toutes les vingt minutes devant la gare, pas sur le quai. Le voyage dure environ une demi-heure de plus. Votre billet de train est valable dans le car.", "Attention, on ne peut pas mettre de vélos dans les cars. Pour les personnes en fauteuil roulant, il y a un taxi : appelez-nous la veille.", "Les trains circulent de nouveau lundi, à partir de cinq heures."],
+    lines: ["Chers voyageurs,", "Les 14 et 15 mai, il n'y a pas de trains entre Vienne et Valence. Nous changeons les rails.", "Prenez les cars : ils partent toutes les vingt minutes devant la gare, pas sur le quai. Le voyage dure environ une demi-heure de plus. Votre billet de train est valable dans le car.", "Attention, on ne peut pas mettre de vélos dans les cars. Pour les personnes en fauteuil roulant, il y a un taxi : appelez-nous la veille.", "Les trains circulent de nouveau lundi, à partir de cinq heures."],
     q: [
       { q: "Qu'est-ce qui change le 14 mai ?", o: ["Des cars remplacent les trains.", "Les trains partent toutes les vingt minutes.", "La gare de Vienne est fermée."], why: "«**il n'y a pas de trains** … Prenez **les cars**»" },
       { q: "Est-ce qu'il faut un nouveau billet ?", o: ["Non, le billet de train suffit.", "Oui, on l'achète dans le car.", "Non, le car est gratuit pour tous."], why: "«Votre billet de train est **valable dans le car**.»" },
@@ -111,7 +111,7 @@ cxTexts([
     gloss: [["le car", "el autobús (entre ciudades)"], ["le quai", "el andén"], ["la veille", "un día antes"]] },
 
   { id: "rd.m.trip", k: "read", lv: "A2", mock: true, sec: "s1.prep", kind: "Carta a los padres", title: "Sortie de la classe de CE2",
-    lines: ["Chers parents,", "mardi 8 juin, nous allons au parc animalier avec la classe. Rendez-vous à 8 h 15 devant l'école ; nous rentrons vers 16 heures.", "Donnez à votre enfant un pique-nique et une bouteille d'eau. Pas de bonbons ni d'argent, s'il vous plaît. Il faut de bonnes chaussures, parce que nous marchons une heure dans la forêt.", "S'il pleut, nous y allons jeudi. Dans ce cas, vous recevez un message le matin, avant sept heures.", "Je cherche encore deux parents pour nous accompagner. Si vous êtes libre, écrivez-moi avant vendredi.", "Cordialement, Pauline Garnier"],
+    lines: ["Chers parents,", "Mardi 8 juin, nous allons au parc animalier avec la classe. Rendez-vous à 8 h 15 devant l'école ; nous rentrons vers 16 heures.", "Donnez à votre enfant un pique-nique et une bouteille d'eau. Pas de bonbons ni d'argent, s'il vous plaît. Il faut de bonnes chaussures, parce que nous marchons une heure dans la forêt.", "S'il pleut, nous y allons jeudi. Dans ce cas, vous recevez un message le matin, avant sept heures.", "Je cherche encore deux parents pour nous accompagner. Si vous êtes libre, écrivez-moi avant vendredi.", "Cordialement, Pauline Garnier"],
     q: [
       { q: "Qui écrit cette lettre ?", o: ["la maîtresse", "une mère", "le directeur du parc"], why: "«**nous allons** au parc animalier **avec la classe**»" },
       { q: "Qu'est-ce que les enfants doivent apporter ?", o: ["à manger et à boire", "de l'argent pour le repas", "des bonbons"], why: "«**un pique-nique et une bouteille d'eau**»" },
@@ -122,7 +122,7 @@ cxTexts([
     gloss: [["la sortie", "la excursión"], ["le parc animalier", "parque de animales"], ["accompagner", "acompañar"]] },
 
   { id: "rd.m.parcel", k: "read", lv: "A2", mock: true, sec: "s1.modal", kind: "Aviso en tu puerta", title: "Avis de passage",
-    lines: ["Bonjour madame Rivas,", "nous sommes passés aujourd'hui à 10 h 40 pour vous donner un colis, mais il n'y avait personne. Il est trop grand pour votre boîte aux lettres.", "Vous pouvez le retirer dès demain, à partir de 14 heures, au bureau de poste de la place du Marché. Apportez cet avis et une pièce d'identité. Nous gardons le colis quinze jours ; après, il repart chez l'expéditeur.", "Vous ne pouvez pas venir ? Signez au dos, et une autre personne peut le prendre pour vous.", "Vous préférez une deuxième livraison ? C'est gratuit : choisissez le jour sur notre site."],
+    lines: ["Bonjour madame Rivas,", "Nous sommes passés aujourd'hui à 10 h 40 pour vous donner un colis, mais il n'y avait personne. Il est trop grand pour votre boîte aux lettres.", "Vous pouvez le retirer dès demain, à partir de 14 heures, au bureau de poste de la place du Marché. Apportez cet avis et une pièce d'identité. Nous gardons le colis quinze jours ; après, il repart chez l'expéditeur.", "Vous ne pouvez pas venir ? Signez au dos, et une autre personne peut le prendre pour vous.", "Vous préférez une deuxième livraison ? C'est gratuit : choisissez le jour sur notre site."],
     q: [
       { q: "Pourquoi est-ce que madame Rivas n'a pas eu son colis ?", o: ["Elle n'était pas chez elle.", "Elle n'a pas de boîte aux lettres.", "Elle n'a pas payé."], why: "«mais **il n'y avait personne**»" },
       { q: "À partir de quand est-ce qu'elle peut le prendre ?", o: ["demain après-midi", "aujourd'hui à 14 heures", "dans quinze jours"], why: "«**dès demain, à partir de 14 heures**»" },
@@ -155,7 +155,7 @@ cxTexts([
     gloss: [["pousser", "crecer (una planta)"], ["le toit", "el techo"], ["craindre", "temer"], ["ravi", "encantado"]] },
 
   { id: "rd.m.letter", k: "read", lv: "B1", mock: true, sec: "s2.disc", kind: "Carta de la universidad", title: "Votre inscription",
-    lines: ["Monsieur Navarro,", "nous avons bien reçu votre demande d'inscription au cours de français du soir et nous vous en remercions. Pour que votre dossier soit complet, il nous manque encore deux documents : une copie de votre titre de séjour et le résultat de votre test de niveau.", "Vous pouvez nous les envoyer par mail ou les déposer à l'accueil, au plus tard le 30 septembre. Passé ce délai, votre place sera donnée à une autre personne : la liste d'attente est longue.", "Si vous n'avez pas encore passé le test, ne vous inquiétez pas. Il aura lieu dans nos locaux le 20 septembre à 18 heures et dure une quarantaine de minutes. Il est gratuit, mais il faut s'inscrire.", "Enfin, le paiement ne se fait qu'au premier cours. N'envoyez donc pas de chèque.", "Cordialement, le service des inscriptions"],
+    lines: ["Monsieur Navarro,", "Nous avons bien reçu votre demande d'inscription au cours de français du soir et nous vous en remercions. Pour que votre dossier soit complet, il nous manque encore deux documents : une copie de votre titre de séjour et le résultat de votre test de niveau.", "Vous pouvez nous les envoyer par mail ou les déposer à l'accueil, au plus tard le 30 septembre. Passé ce délai, votre place sera donnée à une autre personne : la liste d'attente est longue.", "Si vous n'avez pas encore passé le test, ne vous inquiétez pas. Il aura lieu dans nos locaux le 20 septembre à 18 heures et dure une quarantaine de minutes. Il est gratuit, mais il faut s'inscrire.", "Enfin, le paiement ne se fait qu'au premier cours. N'envoyez donc pas de chèque.", "Cordialement, le service des inscriptions"],
     q: [
       { q: "Pourquoi est-ce qu'on écrit à monsieur Navarro ?", o: ["Son dossier n'est pas complet.", "Il n'y a plus de place au cours.", "Il a raté son test."], why: "«**il nous manque encore deux documents**»" },
       { q: "Que se passe-t-il s'il répond en octobre ?", o: ["Il perd sa place.", "Il paie plus cher.", "Il commence plus tard."], why: "«Passé ce délai, **votre place sera donnée à une autre personne**.»" },
@@ -164,4 +164,388 @@ cxTexts([
       { q: "Quand est-ce qu'il doit payer ?", o: ["au premier cours", "tout de suite, par chèque", "le jour du test"], why: "«le paiement ne se fait **qu'au premier cours**»" },
     ],
     gloss: [["le dossier", "el expediente"], ["au plus tard", "a más tardar"], ["le délai", "el plazo"], ["les locaux", "las instalaciones"]] },
+
+  // ── más para leer, A1 y A2 (para Hoy: uno por semana) ──
+  { id: "rd.menu", k: "read", lv: "A1", sec: "s0.partitif", kind: "Pizarrón de un restaurante", title: "Chez Mamie Rose",
+    lines: ["Aujourd'hui, mardi : une soupe de légumes ou une salade, puis du poulet avec du riz, ou des pâtes avec du fromage. Le plat coûte 11 euros.", "Avec un dessert, le menu coûte 14 euros. Il y a de la tarte aux pommes et de la glace.", "Le café est gratuit avec le menu.", "Pour les enfants de moins de dix ans : des pâtes et un jus, 7 euros.", "Nous fermons à 15 heures. Le dimanche, le restaurant est fermé."],
+    q: [
+      { q: "Qu'est-ce qu'il y a avec le poulet ?", o: ["du riz", "du fromage", "des légumes"], why: "«… du poulet **avec du riz**.»" },
+      { q: "Vous prenez un plat et un dessert. Combien coûte le menu ?", o: ["14 euros", "11 euros", "7 euros"], why: "«**Avec un dessert**, le menu coûte **14 euros**.»" },
+      { q: "Un enfant de huit ans mange pour 7 euros.", o: ["Vrai", "Faux"], why: "«Pour les enfants de **moins de dix ans** : des pâtes et un jus, **7 euros**.»" },
+      { q: "Quand est-ce que le restaurant est fermé ?", o: ["le dimanche", "le mardi", "le midi"], why: "«**Le dimanche**, le restaurant est fermé.»" },
+    ],
+    gloss: [["puis", "luego, después"], ["les pâtes", "la pasta"], ["le plat", "el plato fuerte"], ["la tarte aux pommes", "la tarta de manzana"], ["gratuit", "gratis"]] },
+
+  { id: "rd.family", k: "read", lv: "A1", sec: "s0.q", kind: "Mensaje de una nueva amiga por correspondencia", title: "Bonjour du Québec !",
+    lines: ["Bonjour Sofía !", "Je m'appelle Maude, j'ai trente et un ans et j'habite à Québec. Ici, il y a beaucoup de neige en janvier, et moi, j'adore ça ! Je suis professeure de musique dans une petite école.", "J'ai deux frères. Le grand, Antoine, est cuisinier. Le petit, Félix, est encore étudiant et il habite avec moi. Nous avons aussi un vieux chien, Biscuit. Il est très gentil, mais il mange tout.", "Est-ce que tu as des frères et sœurs ? Est-ce qu'il y a de la neige à Puebla ?", "À bientôt, Maude"],
+    q: [
+      { q: "Maude aime la neige.", o: ["Vrai", "Faux"], why: "«Il y a beaucoup de neige en janvier, et moi, **j'adore ça** !»" },
+      { q: "Quel est le travail de Maude ?", o: ["Elle est professeure.", "Elle est cuisinière.", "Elle est étudiante."], why: "«Je suis **professeure de musique** dans une petite école.»" },
+      { q: "Qui habite avec Maude ?", o: ["Félix", "Antoine", "ses parents"], why: "«**Félix** … **habite avec moi**.»" },
+      { q: "Comment est le chien ?", o: ["vieux et gentil", "petit et méchant", "jeune et très grand"], why: "«Nous avons aussi un **vieux** chien … Il est très **gentil**.»" },
+    ],
+    gloss: [["la neige", "la nieve"], ["le cuisinier", "el cocinero"], ["encore", "todavía"], ["gentil", "bueno, amable"]] },
+
+  { id: "rd.sport", k: "read", lv: "A1", sec: "s0.num", kind: "Cartel en un centro deportivo", title: "La semaine au Club Soleil",
+    lines: ["Lundi et jeudi : yoga, de 18 h 30 à 19 h 30, avec Nadia. Apportez votre tapis.", "Mardi : football pour les enfants de 6 à 10 ans, à 17 h. S'il pleut, il n'y a pas de cours.", "Mercredi : danse. Le premier cours est gratuit !", "Samedi matin : marche dans la forêt, deux heures. Le rendez-vous est à 9 h, devant le club.", "Prix : 25 euros par mois, un sport au choix. Pour deux sports, 40 euros.", "Le club est fermé du 24 décembre au 2 janvier."],
+    q: [
+      { q: "Combien de fois par semaine est-ce qu'il y a un cours de yoga ?", o: ["deux fois", "une fois", "trois fois"], why: "«**Lundi et jeudi** : yoga.»" },
+      { q: "Il pleut. Quel cours est annulé ?", o: ["le football", "la danse", "le yoga"], why: "«Mardi : **football** … **S'il pleut, il n'y a pas de cours.**»" },
+      { q: "Le premier cours de danse coûte 25 euros.", o: ["Faux", "Vrai"], why: "«Le premier cours est **gratuit** !»" },
+      { q: "Vous faites du yoga et de la danse. Combien est-ce que vous payez par mois ?", o: ["40 euros", "25 euros", "50 euros"], why: "«Pour **deux sports**, **40 euros**.»" },
+    ],
+    gloss: [["le tapis", "el tapete"], ["il pleut", "llueve"], ["la marche", "la caminata"], ["au choix", "a elegir"]] },
+
+  { id: "rd.m.flat", k: "read", lv: "A1", mock: true, sec: "s0.gender", kind: "Anuncio en internet", title: "Table et chaises à vendre",
+    lines: ["Je vends une table et quatre chaises. La table est grande et blanche. Les chaises sont bleues. Une chaise est un peu cassée.", "Le prix : 60 euros.", "J'ai aussi un vélo pour enfant. Il est rouge. Il coûte 20 euros.", "J'habite à Nantes, rue de la Paix. Je suis à la maison le soir et le week-end.", "Téléphonez à Claire, s'il vous plaît. Pas de messages, merci !"],
+    q: [
+      { q: "De quelle couleur est la table ?", o: ["blanche", "bleue", "rouge"], why: "«La table est grande et **blanche**.»" },
+      { q: "Quel est le problème ?", o: ["Une chaise est cassée.", "La table est cassée.", "Le vélo est trop grand."], why: "«**Une chaise** est un peu **cassée**.»" },
+      { q: "Combien coûte le vélo ?", o: ["20 euros", "60 euros", "80 euros"], why: "«J'ai aussi un vélo … Il coûte **20 euros**.»" },
+      { q: "Quand est-ce que Claire est à la maison le lundi ?", o: ["le soir", "le matin", "à midi"], why: "«Je suis à la maison **le soir** et le week-end.»" },
+      { q: "Claire préfère les messages.", o: ["Faux", "Vrai"], why: "«**Téléphonez** à Claire … **Pas de messages**.»" },
+    ],
+    gloss: [["vendre", "vender"], ["cassé", "roto"], ["la chaise", "la silla"], ["le vélo", "la bicicleta"]] },
+
+  { id: "rd.m.class", k: "read", lv: "A1", mock: true, sec: "s0.neg", kind: "Correo de la escuela", title: "Votre cours de français",
+    lines: ["Bonjour Diego,", "Le cours de français commence lundi 11 janvier, à 18 heures. Vous êtes dans le groupe de madame Petit, salle 12. Ce n'est pas au rez-de-chaussée, c'est au deuxième étage.", "Il y a neuf étudiants dans le groupe. Le livre coûte 22 euros. N'achetez pas le livre sur internet : il est en vente à la réception de l'école.", "Nous n'avons pas de parking, mais il y a un arrêt de bus devant la porte.", "À lundi ! Julie, secrétariat"],
+    q: [
+      { q: "À quelle heure commence le cours ?", o: ["à 18 heures", "à 12 heures", "à 11 heures"], why: "«Le cours de français commence lundi 11 janvier, à **18 heures**.»" },
+      { q: "Où est la salle ?", o: ["au deuxième étage", "au rez-de-chaussée", "à la réception"], why: "«Ce n'est pas au rez-de-chaussée, c'est **au deuxième étage**.»" },
+      { q: "Combien d'étudiants est-ce qu'il y a dans le groupe ?", o: ["9", "12", "22"], why: "«Il y a **neuf** étudiants dans le groupe.»" },
+      { q: "Où est-ce que Diego achète le livre ?", o: ["à l'école", "sur internet", "dans une librairie"], why: "«… il est **en vente à la réception de l'école**.»" },
+      { q: "Diego peut aller à l'école en bus.", o: ["Vrai", "Faux"], why: "«… il y a **un arrêt de bus devant la porte**.»" },
+    ],
+    gloss: [["la salle", "el salón"], ["le rez-de-chaussée", "la planta baja"], ["l'étage", "el piso"], ["l'arrêt de bus", "la parada del camión"]] },
+
+  { id: "rd.m.cats", k: "read", lv: "A1", mock: true, sec: "s0.verbs", kind: "Recado de una vecina", title: "Mes chats et mes plantes",
+    lines: ["Chère Lucie,", "Merci pour ton aide ! Je vais rester trois jours à Paris, chez mon fils. Voici mes clés.", "Les chats mangent le matin et le soir. Leurs croquettes sont sous la fenêtre de la cuisine. Attention : Minou sort souvent quand on ouvre la porte. Ne cours pas après lui, il revient toujours.", "J'ai acheté du lait et du fromage hier. Prends tout, je ne vais pas manger ça !", "Donne un peu d'eau aux plantes du balcon, mais pas à la grande plante du salon.", "Je rentre jeudi. Bises, Monique"],
+    q: [
+      { q: "Où va Monique ?", o: ["chez son fils", "chez Lucie", "à l'hôtel"], why: "«Je vais rester trois jours à Paris, **chez mon fils**.»" },
+      { q: "Quand est-ce que les chats mangent ?", o: ["deux fois par jour", "une fois par jour", "trois fois par jour"], why: "«Les chats mangent **le matin et le soir**.»" },
+      { q: "Minou sort. Que doit faire Lucie ?", o: ["attendre", "courir après lui", "téléphoner à Monique"], why: "«**Ne cours pas après lui**, il revient toujours.»" },
+      { q: "Le lait et le fromage sont pour Lucie.", o: ["Vrai", "Faux"], why: "«**Prends tout**, je ne vais pas manger ça !»" },
+      { q: "Quelle plante n'a pas besoin d'eau ?", o: ["la plante du salon", "les plantes du balcon", "la plante de la cuisine"], why: "«… mais **pas à la grande plante du salon**.»" },
+    ],
+    gloss: [["la clé", "la llave"], ["les croquettes", "las croquetas"], ["revenir", "regresar"], ["rentrer", "volver a casa"]] },
+
+  { id: "rd.doglost", k: "read", lv: "A2", sec: "s1.resp", kind: "Mensajes en un grupo de vecinos", title: "Un chien dans l'escalier",
+    lines: [["Mme Girard :", "Bonjour à tous. Il y a un petit chien noir devant ma porte, au troisième. Il est à qui ?"], ["Farid :", "Pas à moi, je n'ai jamais eu de chien. Il a un collier ?"], ["Mme Girard :", "Oui, un collier rouge, mais sans nom. Il ne mange rien et il ne veut plus quitter mon tapis."], ["Les Moreau :", "Pas à nous non plus, nous n'avons plus d'animaux. La nouvelle voisine du cinquième a peut-être un chien ?"], ["Farid :", "Elle n'est pas là, elle est partie ce matin avec une valise."], ["Chloé, 5e étage :", "C'est ma chienne ! Elle s'appelle Olive. Mon frère la garde, mais il a encore laissé la porte ouverte. Il arrive tout de suite. Merci, madame Girard !"], ["Mme Girard :", "Pas de problème. Olive peut rester encore cinq minutes, elle dort."]],
+    q: [
+      { q: "Pourquoi est-ce que Mme Girard écrit ?", o: ["Elle cherche les maîtres d'un chien.", "Elle a perdu son chien.", "Elle n'aime pas les chiens."], why: "«Il y a un petit chien noir devant ma porte … **Il est à qui ?**»" },
+      { q: "Qu'est-ce que le chien ne veut pas faire ?", o: ["manger", "dormir", "rester devant la porte"], why: "«**Il ne mange rien** et il ne veut plus quitter mon tapis.»" },
+      { q: "Les Moreau ont un chien.", o: ["Faux", "Vrai"], why: "«Pas à nous non plus, **nous n'avons plus d'animaux**.»" },
+      { q: "Qui a laissé la porte ouverte ?", o: ["le frère de Chloé", "Chloé", "Farid"], why: "«**Mon frère** la garde, mais il a encore laissé la porte ouverte.»" },
+      { q: "À la fin, qu'est-ce que Mme Girard répond ?", o: ["Olive peut attendre un peu.", "Olive doit partir tout de suite.", "Olive est malade."], why: "«Olive **peut rester encore cinq minutes**, elle dort.»" },
+    ],
+    gloss: [["la chienne", "la perra"], ["le collier", "el collar"], ["le tapis", "el tapete"], ["garder", "cuidar"], ["la valise", "la maleta"], ["le maître", "(aquí) el dueño"]] },
+
+  { id: "rd.kitchen", k: "read", lv: "A2", sec: "s1.cod", kind: "Correo a una amiga", title: "Ma première journée de travail",
+    lines: ["Coucou Paola,", "Ça y est, j'ai commencé ! Je travaille dans la cuisine d'un petit restaurant à Bordeaux. Ce matin, je me suis levée à six heures et j'ai pris le tram de sept heures. Le chef m'a présentée à l'équipe : on est cinq, et il y a même une Colombienne, Diana. Je l'ai tout de suite trouvée sympa.", "J'ai lavé des salades pendant trois heures. Des salades, encore des salades ! Ensuite, on m'a donné les tomates. Je les ai coupées en trop gros morceaux, et le chef les a recoupées sans rien dire. Demain, je vais faire mieux.", "À quinze heures, on a mangé tous ensemble. Tout le monde a parlé en même temps, et je n'ai pas tout compris. Mais on m'a donné un tablier avec mon nom. Je le porte sur la photo, regarde !", "Bises, Marisol"],
+    q: [
+      { q: "Où est-ce que Marisol travaille ?", o: ["dans une cuisine", "dans un magasin", "dans un tram"], why: "«Je travaille **dans la cuisine** d'un petit restaurant.»" },
+      { q: "Qui est Diana ?", o: ["une collègue", "la chef", "une cliente"], why: "Es del equipo: «on est cinq, et **il y a même une Colombienne, Diana**»." },
+      { q: "Quel a été le problème avec les tomates ?", o: ["Elle les a mal coupées.", "Elle les a mal lavées.", "Elle les a oubliées."], why: "«Je les ai coupées **en trop gros morceaux**.»" },
+      { q: "Le chef a crié sur Marisol.", o: ["Faux", "Vrai"], why: "«… le chef les a recoupées **sans rien dire**.»" },
+      { q: "Qu'est-ce que Marisol a reçu ?", o: ["un vêtement pour le travail", "une photo de l'équipe", "un repas pour sa famille"], why: "«Mais on m'a donné **un tablier** avec mon nom.»" },
+    ],
+    gloss: [["l'équipe", "el equipo"], ["couper", "cortar"], ["le tablier", "el delantal"], ["ça y est", "¡listo!, ya está"], ["un morceau", "un pedazo"]] },
+
+  { id: "rd.neighbours", k: "read", lv: "A2", sec: "s1.verbcod", kind: "Consejos en internet", title: "Apprendre une langue avec ses voisins",
+    lines: ["Vous apprenez le français et vous n'osez pas parler ? Commencez dans votre immeuble !", "1. Dites bonjour à tout le monde. C'est court, et on vous répond toujours.", "2. Demandez de l'aide, même pour une petite chose : « Vous connaissez un bon dentiste ? » Les gens aiment donner des conseils.", "3. Écoutez les réponses jusqu'à la fin. Un mot est trop difficile ? Répétez-le d'un air surpris, et on va vous aider.", "4. Téléphonez à vos voisins, ne leur écrivez pas de messages. Au téléphone, c'est plus difficile, donc on apprend plus vite.", "5. Attendez l'ascenseur avec eux. Trente secondes, c'est parfait pour parler de la pluie.", "Et si vous avez peur de faire des erreurs, regardez les enfants : ils font cent erreurs par jour, et personne ne leur dit d'arrêter de parler."],
+    q: [
+      { q: "Pour qui est ce texte ?", o: ["pour les personnes timides", "pour les professeurs", "pour les enfants"], why: "«Vous apprenez le français et **vous n'osez pas parler** ?»" },
+      { q: "Pourquoi est-ce qu'il faut demander de l'aide ?", o: ["Les gens répondent avec plaisir.", "C'est moins cher.", "On oublie vite les mots."], why: "«Les gens **aiment donner des conseils**.»" },
+      { q: "Que faire quand on ne comprend pas un mot ?", o: ["le répéter", "le chercher sur internet", "dire « oui »"], why: "«**Répétez-le** d'un air surpris, et on va vous aider.»" },
+      { q: "D'après le texte, il vaut mieux écrire que téléphoner.", o: ["Faux", "Vrai"], why: "«**Téléphonez** à vos voisins, ne leur écrivez pas de messages.»" },
+      { q: "Pourquoi est-ce qu'on parle des enfants ?", o: ["Ils font des erreurs et ils continuent.", "Ils parlent très bien.", "Ils ne parlent à personne."], why: "«Ils font **cent erreurs par jour**, et personne ne leur dit d'arrêter de parler.»" },
+    ],
+    gloss: [["oser", "atreverse a"], ["l'immeuble", "el edificio"], ["un conseil", "un consejo"], ["surpris", "sorprendido"], ["l'erreur", "el error"]] },
+
+  { id: "rd.postwoman", k: "read", lv: "A2", sec: "s1.quel", kind: "Entrevista corta en una revista", title: "Trois questions à une factrice",
+    lines: ["Quel est le meilleur moment de votre journée ?", "Sept heures du matin. Les rues sont vides, il fait frais, et je suis seule avec mon vélo jaune. À dix heures, il y a déjà trop de voitures.", "Qu'est-ce qui a changé dans votre métier ?", "Les gens n'écrivent presque plus de lettres. Maintenant, il y a surtout des colis. C'est plus lourd, et on a moins de temps pour parler avec les gens. Mais certaines personnes âgées ne voient que moi dans la journée. Alors, je prends deux minutes, et tant pis pour l'horaire.", "De quoi avez-vous peur ?", "Des chiens ? Non ! J'ai toujours un biscuit dans ma poche, ils m'adorent. J'ai peur du verglas. L'hiver dernier, je suis tombée deux fois. La deuxième fois, j'ai perdu toutes mes lettres dans la neige. Un petit garçon m'a aidée à les ramasser. Depuis, il me demande tous les jours si je suis tombée."],
+    q: [
+      { q: "Pourquoi est-ce que la factrice aime sept heures du matin ?", o: ["Il n'y a presque personne.", "Il fait chaud.", "Elle a fini son travail."], why: "«**Les rues sont vides**, il fait frais.»" },
+      { q: "Qu'est-ce qui est différent aujourd'hui ?", o: ["Il y a beaucoup plus de colis.", "Il y a beaucoup plus de lettres.", "Il y a beaucoup moins de voitures."], why: "«Maintenant, il y a **surtout des colis**.»" },
+      { q: "Pourquoi est-ce qu'elle s'arrête chez des personnes âgées ?", o: ["Elles sont souvent seules.", "Elles lui offrent un café.", "Elles ont beaucoup de colis."], why: "«Certaines personnes âgées **ne voient que moi** dans la journée.»" },
+      { q: "Elle a peur des chiens.", o: ["Faux", "Vrai"], why: "«**Des chiens ? Non !** J'ai toujours un biscuit dans ma poche.»" },
+      { q: "Qu'est-ce que le petit garçon a fait ?", o: ["Il a ramassé les lettres.", "Il est tombé avec elle.", "Il a donné un biscuit au chien."], why: "«Un petit garçon m'a aidée **à les ramasser**.»" },
+    ],
+    gloss: [["le colis", "el paquete"], ["la factrice", "la cartera"], ["le métier", "el oficio"], ["tant pis", "ni modo"], ["le verglas", "el hielo en el piso"], ["ramasser", "recoger"]] },
+
+  { id: "rd.island", k: "read", lv: "A2", sec: "s1.time", kind: "Folleto turístico", title: "Une journée à l'île de Ré",
+    lines: ["Depuis le pont, on voit déjà la mer des deux côtés. L'île est petite : trente kilomètres de long, et presque pas de montées. C'est donc l'endroit idéal pour le vélo. On peut louer un vélo dans tous les villages, à partir de quinze euros la journée.", "Le matin, allez à Saint-Martin et promenez-vous sur le port. En cinq minutes, vous êtes au marché, où on trouve les fameuses huîtres.", "L'après-midi, montez en haut du phare des Baleines. Il y a 257 marches, mais la vue est magnifique. Le phare existe depuis 1854, et on peut le visiter toute l'année.", "Pour la plage, choisissez le sud de l'île en été et venez avant dix heures : après, il n'y a plus de place.", "Attention, le pont est payant pour les voitures, mais pas pour les vélos ni pour les piétons. Le dernier bus pour La Rochelle part vers vingt-deux heures en été."],
+    q: [
+      { q: "Pourquoi est-ce que l'île est bien pour le vélo ?", o: ["Elle est presque plate.", "Les vélos sont gratuits.", "Il n'y a pas de voitures."], why: "«… et **presque pas de montées**.»" },
+      { q: "Qu'est-ce qu'on peut manger au marché de Saint-Martin ?", o: ["des huîtres", "des glaces", "du fromage"], why: "«… au marché, où on trouve **les fameuses huîtres**.»" },
+      { q: "Au phare, qu'est-ce qu'il faut faire pour avoir une belle vue ?", o: ["monter beaucoup de marches", "attendre l'été", "prendre le bus"], why: "«**Il y a 257 marches**, mais la vue est magnifique.»" },
+      { q: "Quel est le conseil pour la plage en été ?", o: ["arriver tôt", "aller au nord", "venir en voiture"], why: "«… **venez avant dix heures** : après, il n'y a plus de place.»" },
+      { q: "À vélo, le pont est gratuit.", o: ["Vrai", "Faux"], why: "«Le pont est payant pour les voitures, **mais pas pour les vélos**.»" },
+    ],
+    gloss: [["la montée", "la subida"], ["louer", "rentar"], ["l'huître", "el ostión"], ["le phare", "el faro"], ["la marche", "el escalón"], ["le piéton", "el peatón"]] },
+
+  { id: "rd.stuck", k: "read", lv: "A2", sec: "s1.conj", kind: "Correo a la jefa", title: "Je suis bloqué à Toulouse",
+    lines: ["Bonjour Nathalie,", "Je suis désolé, mais je ne peux pas être au bureau demain matin. Je suis allé au mariage de ma cousine à Toulouse et mon train de ce soir est annulé, parce qu'il y a un arbre sur les rails.", "J'ai cherché une autre solution, mais tous les bus sont complets et une voiture de location coûte 210 euros. Je prends donc le premier train demain, à 6 h 48. S'il est à l'heure, j'arrive vers midi.", "Pour la réunion de neuf heures, Hugo peut présenter les chiffres : je lui ai envoyé le document et il connaît bien le projet. Dans le train, je vais aussi répondre à mes mails.", "Je peux travailler plus longtemps demain soir ou prendre une demi-journée de congé, comme tu préfères.", "Encore désolé, et bonne soirée !", "Gabriel"],
+    q: [
+      { q: "Pourquoi est-ce que Gabriel ne peut pas rentrer ce soir ?", o: ["Son train ne part pas.", "Il est malade.", "Le mariage n'est pas fini."], why: "«Mon train de ce soir est **annulé**.»" },
+      { q: "Pourquoi est-ce qu'il ne loue pas de voiture ?", o: ["C'est trop cher.", "Il ne sait pas conduire.", "Elles sont toutes louées."], why: "«… une voiture de location **coûte 210 euros**.» Lo que está lleno son los camiones." },
+      { q: "Qui va présenter les chiffres à neuf heures ?", o: ["Hugo", "Gabriel", "Nathalie"], why: "«Pour la réunion de neuf heures, **Hugo peut présenter les chiffres**.»" },
+      { q: "Gabriel va travailler un peu dans le train.", o: ["Vrai", "Faux"], why: "«Dans le train, **je vais aussi répondre à mes mails**.»" },
+      { q: "Qu'est-ce que Gabriel propose à Nathalie ?", o: ["de rester plus tard demain", "de changer l'heure de la réunion", "de payer la voiture"], why: "«Je peux **travailler plus longtemps demain soir** ou prendre une demi-journée de congé.»" },
+    ],
+    gloss: [["annulé", "cancelado"], ["les chiffres", "las cifras"], ["la réunion", "la junta"], ["le congé", "el día libre"], ["complet", "lleno"]] },
+
+  { id: "rd.memory", k: "read", lv: "A2", sec: "s1.im", kind: "Recuerdos en un blog", title: "Les étés chez ma grand-mère",
+    lines: ["Quand j'étais petit, je passais tous les étés chez ma grand-mère, dans un village de Corse. Il n'y avait ni télévision ni voisins de mon âge, et pourtant je ne m'ennuyais jamais.", "Le matin, elle me réveillait à sept heures parce qu'après, il faisait trop chaud. On allait chercher de l'eau à la fontaine avec un vieil âne. Il s'appelait Napoléon, il était têtu et il s'arrêtait toujours devant la maison du boulanger.", "L'après-midi, tout le village dormait. Moi, je lisais sous la table de la cuisine, parce que c'était l'endroit le plus frais. Le soir, les vieux chantaient sur la place et je connaissais toutes les paroles, même si je ne comprenais pas tout.", "Aujourd'hui, la maison est louée à des touristes. Je ne suis pas triste : la table est chez moi, et ma fille lit dessous."],
+    q: [
+      { q: "Pourquoi est-ce qu'il se levait tôt ?", o: ["À cause de la chaleur.", "À cause des voisins.", "À cause de l'école."], why: "«… parce qu'après, **il faisait trop chaud**.»" },
+      { q: "Où est-ce que l'âne s'arrêtait ?", o: ["devant chez le boulanger", "devant la fontaine", "sur la place"], why: "«Il s'arrêtait toujours devant **la maison du boulanger**.»" },
+      { q: "Pourquoi est-ce qu'il lisait sous la table ?", o: ["Il y faisait moins chaud.", "Il avait peur.", "Il voulait être seul."], why: "«… parce que c'était **l'endroit le plus frais**.»" },
+      { q: "Il connaissait les chansons du village.", o: ["Vrai", "Faux"], why: "«Le soir, les vieux chantaient sur la place et **je connaissais toutes les paroles**.»" },
+      { q: "Qu'est-ce qu'il a gardé de la maison ?", o: ["la table", "l'âne", "une chanson"], why: "«**La table est chez moi**, et ma fille lit dessous.»" },
+    ],
+    gloss: [["la fontaine", "la fuente"], ["l'âne", "el burro"], ["têtu", "terco"], ["les paroles", "la letra (de una canción)"], ["s'ennuyer", "aburrirse"]] },
+
+  { id: "rd.roadworks", k: "read", lv: "A2", sec: "s1.fu", kind: "Carta del ayuntamiento", title: "Travaux dans votre rue",
+    lines: ["Madame, Monsieur,", "Du 5 au 23 avril, la ville remplacera les conduites d'eau de la rue des Écoles. Voici ce qui changera pour vous.", "La rue sera fermée aux voitures de 7 h 30 à 17 heures. Le soir et le week-end, vous pourrez passer normalement. Pour vous garer, vous aurez une place gratuite au parking de la gare : il suffira de montrer cette lettre.", "Le mardi 13 avril, il n'y aura pas d'eau entre 9 heures et midi. Remplissez quelques bouteilles la veille !", "Les poubelles seront ramassées au coin de la rue, comme d'habitude le jeudi, mais une heure plus tôt.", "Nous savons que le bruit sera pénible, et nous nous en excusons. En échange, nous planterons douze arbres dans la rue à l'automne.", "Une question ? M. Renard sera devant l'école tous les lundis, de 8 heures à 9 heures.", "Le service des eaux"],
+    q: [
+      { q: "Quand est-ce que les voitures ne peuvent pas passer ?", o: ["en semaine, pendant la journée", "le soir et le week-end", "tous les jours, matin et soir"], why: "«… fermée aux voitures **de 7 h 30 à 17 heures**. Le soir et le week-end, vous pourrez passer.»" },
+      { q: "Que faut-il pour se garer sans payer ?", o: ["la lettre de la ville", "un ticket de la gare", "une carte de l'école"], why: "«… il suffira de **montrer cette lettre**.»" },
+      { q: "Pourquoi est-ce qu'il faut remplir des bouteilles ?", o: ["On n'aura pas d'eau un matin.", "L'eau sera sale en avril.", "L'eau sera plus chère."], why: "«Le mardi 13 avril, **il n'y aura pas d'eau** entre 9 heures et midi.»" },
+      { q: "Les poubelles seront ramassées le même jour que d'habitude.", o: ["Vrai", "Faux"], why: "«… **comme d'habitude le jeudi**, mais une heure plus tôt.»" },
+      { q: "Qu'est-ce que la ville fera à l'automne ?", o: ["Elle mettra des arbres.", "Elle fermera l'école.", "Elle changera la gare."], why: "«Nous **planterons douze arbres** dans la rue à l'automne.»" },
+    ],
+    gloss: [["les conduites d'eau", "las tuberías"], ["se garer", "estacionarse"], ["la veille", "la víspera, un día antes"], ["la poubelle", "el bote de basura"], ["pénible", "molesto"]] },
+
+  { id: "rd.review", k: "read", lv: "A2", sec: "s3.food", kind: "Reseñas de un restaurante", title: "Le Petit Bouchon",
+    lines: [["Marc D., 5 étoiles :", "On y est allés à quatre, un mardi soir. La carte est courte, mais tout est fait maison. J'ai pris le canard et je le conseille à tout le monde. On a payé 28 euros par personne avec le vin. Pensez à réserver, la salle est toute petite."], ["Sophie L., 2 étoiles :", "Nous avons attendu notre plat cinquante minutes, et il est arrivé froid. Le serveur était gentil et il nous a offert le café, mais avec deux enfants, c'est trop long. Dommage, parce que la terrasse est très jolie."], ["Kenji, 4 étoiles :", "J'étais seul et je ne parle pas bien français. La patronne m'a expliqué chaque plat avec ses mains ! Pour la « tarte aux pralines », elle a simplement dit : « Mangez. » Elle avait raison. Je mets seulement quatre étoiles, parce que la musique était trop forte."]],
+    q: [
+      { q: "Qu'est-ce que Marc conseille ?", o: ["de réserver une table", "de venir le mardi", "de prendre le café"], why: "«**Pensez à réserver**, la salle est toute petite.»" },
+      { q: "Pourquoi est-ce que Sophie n'est pas contente ?", o: ["L'attente était trop longue.", "Le serveur était désagréable.", "La terrasse était fermée."], why: "«Nous avons attendu notre plat **cinquante minutes**.»" },
+      { q: "Qu'est-ce que Sophie n'a pas payé ?", o: ["le café", "le plat froid", "le repas des enfants"], why: "«… il nous a **offert le café**.»" },
+      { q: "Comment est-ce que la patronne a aidé Kenji ?", o: ["avec des gestes", "avec un dictionnaire", "avec des photos"], why: "«La patronne m'a expliqué chaque plat **avec ses mains** !»" },
+      { q: "Kenji a trouvé la tarte mauvaise.", o: ["Faux", "Vrai"], why: "«Elle a simplement dit : « Mangez. » **Elle avait raison.**» Lo que no le gustó fue la música." },
+    ],
+    gloss: [["fait maison", "hecho en casa"], ["le canard", "el pato"], ["dommage", "qué lástima"], ["la patronne", "la dueña"], ["avoir raison", "tener razón"]] },
+
+  { id: "rd.swim", k: "read", lv: "A2", sec: "s1.recap", kind: "Artículo corto", title: "Elle apprend à nager à soixante-douze ans",
+    lines: ["Chaque mardi, Yvette Colin met son bonnet rose et descend dans le petit bassin. Autour d'elle, les autres élèves ont six ou sept ans. « Au début, ils me regardaient bizarrement, raconte-t-elle. Maintenant, ils me gardent une place. »", "Quand elle était petite, Yvette habitait à la montagne, loin de la mer. Plus tard, elle a eu quatre enfants et pas une minute pour elle. Elle les emmenait à la plage, mais elle restait toujours sur sa serviette. « J'avais honte, alors je disais que l'eau était trop froide. »", "L'année dernière, sa petite-fille lui a offert dix leçons. Yvette voulait les échanger contre un massage, mais finalement, elle a essayé.", "Aujourd'hui, elle nage vingt mètres sans s'arrêter. Son professeur dit qu'elle est son élève la plus sérieuse, et aussi la plus bavarde.", "En juillet, toute la famille ira en Bretagne. Yvette a déjà acheté un maillot neuf."],
+    q: [
+      { q: "Avec qui est-ce qu'Yvette prend ses cours ?", o: ["avec des enfants", "avec sa petite-fille", "avec des personnes âgées"], why: "«Autour d'elle, les autres élèves ont **six ou sept ans**.»" },
+      { q: "Pourquoi est-ce qu'elle restait sur sa serviette ?", o: ["Elle ne savait pas nager.", "L'eau était trop froide.", "Elle gardait les enfants."], why: "«**J'avais honte**, alors je disais que l'eau était trop froide.» Era un pretexto." },
+      { q: "Qui a eu l'idée des leçons ?", o: ["sa petite-fille", "son professeur", "ses enfants"], why: "«**Sa petite-fille** lui a offert dix leçons.»" },
+      { q: "Au début, elle ne voulait pas prendre les leçons.", o: ["Vrai", "Faux"], why: "«Yvette voulait **les échanger contre un massage**.»" },
+      { q: "Qu'est-ce que le professeur dit d'elle ?", o: ["Elle parle beaucoup.", "Elle nage très vite.", "Elle arrive en retard."], why: "«… la plus sérieuse, et aussi **la plus bavarde**.»" },
+    ],
+    gloss: [["le bassin", "la alberca"], ["la serviette", "la toalla"], ["avoir honte", "tener vergüenza"], ["bavard", "platicador"], ["le maillot", "el traje de baño"]] },
+
+  { id: "rd.heating", k: "read", lv: "A2", sec: "s3.home", kind: "Correo al propietario", title: "Le chauffe-eau est en panne",
+    lines: ["Bonjour Monsieur Bertin,", "Je vous écris parce que nous n'avons plus d'eau chaude depuis dimanche soir. Dans la cuisine, l'eau est tiède, mais dans la salle de bains, elle est glacée. Mon fils a quatre mois, et je dois faire chauffer de l'eau dans une casserole pour son bain.", "Je vous ai appelé lundi et mardi, mais je suis tombée sur votre répondeur. J'ai aussi demandé à la gardienne : d'après elle, le chauffe-eau a plus de vingt ans, et il faudrait le changer au lieu de le réparer.", "Pourriez-vous nous envoyer quelqu'un avant la fin de la semaine ? Je suis à la maison toute la journée, sauf jeudi matin.", "Si vous préférez, je peux appeler moi-même un plombier et vous envoyer la facture. Dites-moi seulement si vous êtes d'accord.", "Merci d'avance pour votre réponse. Cordialement,", "Leïla Mansour, 3e étage gauche"],
+    q: [
+      { q: "Où est-ce que l'eau est très froide ?", o: ["dans la salle de bains", "dans la cuisine", "dans tout l'immeuble"], why: "«… mais **dans la salle de bains, elle est glacée**.»" },
+      { q: "Pourquoi est-ce que c'est urgent pour elle ?", o: ["Elle a un bébé.", "Elle part jeudi.", "Elle est malade."], why: "«**Mon fils a quatre mois.**»" },
+      { q: "Mme Mansour a parlé avec M. Bertin au téléphone.", o: ["Faux", "Vrai"], why: "«… mais **je suis tombée sur votre répondeur**.»" },
+      { q: "Qu'est-ce que la gardienne conseille ?", o: ["d'acheter un nouvel appareil", "de réparer l'ancien appareil", "d'attendre dimanche"], why: "«… il faudrait **le changer au lieu de le réparer**.»" },
+      { q: "Qu'est-ce qu'elle propose ?", o: ["de trouver un plombier", "de payer la réparation", "de changer d'appartement"], why: "«Je peux **appeler moi-même un plombier** et vous envoyer la facture.»" },
+    ],
+    gloss: [["le chauffe-eau", "el calentador de agua"], ["tiède", "tibio"], ["la casserole", "la olla"], ["le répondeur", "la contestadora"], ["la facture", "la factura"]] },
+
+  { id: "rd.m.job", k: "read", lv: "A2", mock: true, sec: "s1.quel", kind: "Anuncio de trabajo", title: "Le cinéma Lumière cherche…",
+    lines: ["Le cinéma Lumière cherche une personne pour le soir et le week-end, à partir du 1er mars.", "Votre travail : vendre les billets, préparer le pop-corn et contrôler les salles après chaque film. Vous travaillez trois soirs par semaine, de 18 heures à 23 h 30, et un dimanche sur deux.", "Vous n'avez jamais travaillé dans un cinéma ? Ce n'est pas un problème, on vous montre tout pendant la première semaine. Mais vous devez parler français et un peu anglais, parce que nous avons beaucoup de touristes.", "Nous offrons 13 euros de l'heure, et tous les films gratuits pour vous et un ami.", "Venez nous voir avec votre CV, du mardi au jeudi, entre 14 et 17 heures. N'envoyez pas de mail : nous aimons voir les gens !"],
+    q: [
+      { q: "Quand est-ce qu'on travaille le plus souvent ?", o: ["le soir", "le matin", "l'après-midi"], why: "«… trois soirs par semaine, **de 18 heures à 23 h 30**.»" },
+      { q: "On peut commencer sans expérience.", o: ["Vrai", "Faux"], why: "«Vous n'avez jamais travaillé dans un cinéma ? **Ce n'est pas un problème.**»" },
+      { q: "Pourquoi est-ce qu'il faut parler un peu anglais ?", o: ["À cause des clients.", "À cause des films.", "À cause du directeur."], why: "«… parce que **nous avons beaucoup de touristes**.»" },
+      { q: "Qu'est-ce qu'on reçoit en plus de l'argent ?", o: ["des films gratuits", "du pop-corn gratuit", "un repas gratuit"], why: "«… et **tous les films gratuits** pour vous et un ami.»" },
+      { q: "Comment est-ce qu'on répond à l'annonce ?", o: ["On passe au cinéma.", "On envoie un mail.", "On téléphone le soir."], why: "«**Venez nous voir** avec votre CV … N'envoyez pas de mail.»" },
+    ],
+    gloss: [["un dimanche sur deux", "un domingo sí y otro no"], ["de l'heure", "por hora"], ["contrôler", "revisar"]] },
+
+  { id: "rd.m.stranger", k: "read", lv: "A2", mock: true, sec: "s1.pcim", kind: "Correo de los lectores", title: "Merci à l'inconnu du train",
+    lines: ["Jeudi dernier, je voyageais avec mes deux filles dans le train de Rennes. La petite pleurait, la grande avait faim, et moi, j'étais fatiguée. En plus, notre sac avec les sandwichs n'était pas dans le train : il était encore sur le quai !", "En face de nous, il y avait un monsieur avec une moustache blanche. Il n'a rien dit. Il a pris une feuille de papier et il a fait un oiseau. Puis un bateau. Puis une grenouille, et elle sautait !", "La petite ne pleurait plus. Après, il a coupé sa pomme en quatre et il nous a donné trois morceaux.", "À Vitré, il est descendu trop vite et je n'ai pas eu le temps de lui dire merci. Il a laissé la grenouille sur la table.", "Monsieur, si vous lisez ce journal : elle saute toujours !", "Aurélie, Rennes"],
+    q: [
+      { q: "Pourquoi est-ce que les filles n'avaient rien à manger ?", o: ["Le sac était sur le quai.", "Le train n'avait pas de bar.", "Les sandwichs étaient mauvais."], why: "«Notre sac avec les sandwichs n'était pas dans le train : il était encore **sur le quai** !»" },
+      { q: "Qu'est-ce que le monsieur a fait ?", o: ["des animaux en papier", "des dessins", "de la musique"], why: "«Il a pris **une feuille de papier** et il a fait **un oiseau**.» La rana hasta saltaba: no eran dibujos." },
+      { q: "Combien de morceaux de pomme est-ce qu'il a gardés ?", o: ["un", "trois", "quatre"], why: "La cortó «**en quatre**» y dio «**trois morceaux**»: le quedó uno." },
+      { q: "Dans le train, Aurélie a dit merci au monsieur.", o: ["Faux", "Vrai"], why: "«**Je n'ai pas eu le temps** de lui dire merci.»" },
+      { q: "Pourquoi est-ce qu'Aurélie écrit au journal ?", o: ["pour remercier cet homme", "pour retrouver son sac", "pour parler des trains"], why: "«**Monsieur, si vous lisez ce journal** : elle saute toujours !»" },
+    ],
+    gloss: [["la moustache", "el bigote"], ["la grenouille", "la rana"], ["sauter", "saltar"], ["le quai", "el andén"], ["un inconnu", "un desconocido"]] },
+
+  { id: "rd.m.garden", k: "read", lv: "A2", mock: true, sec: "s1.co", kind: "Correo de una asociación", title: "Votre avis sur le jardin",
+    lines: ["Chers membres du jardin des Tilleuls,", "L'été arrive, et nous aimerions mieux organiser l'arrosage. L'année dernière, en août, tout le monde était en vacances et les tomates ont eu très soif !", "Voici notre idée : chaque famille s'occuperait de tout le jardin pendant une semaine. Il faudrait arroser le soir, environ une heure. En échange, elle pourrait prendre tous les légumes mûrs de la semaine.", "Est-ce que cela vous conviendrait ? Écrivez-nous avant le 15 juin et donnez-nous deux semaines possibles.", "Nous aurions aussi besoin d'une personne pour réparer la porte de la cabane. Le bois est déjà acheté.", "Enfin, un petit rappel : les chiens ne devraient pas entrer dans le jardin. Quelqu'un a mangé nos carottes, et ce n'était pas un lapin.", "Bonne semaine, Colette et Moussa"],
+    q: [
+      { q: "Quel était le problème en août ?", o: ["Personne n'arrosait.", "Il pleuvait trop.", "Il n'y avait pas de légumes."], why: "«**Tout le monde était en vacances** et les tomates ont eu très soif !»" },
+      { q: "Qu'est-ce qu'une famille ferait pendant sa semaine ?", o: ["Elle arroserait tout le jardin.", "Elle vendrait des légumes.", "Elle nettoierait la cabane."], why: "«Chaque famille **s'occuperait de tout le jardin** … Il faudrait **arroser** le soir.»" },
+      { q: "Qu'est-ce que la famille aurait en échange ?", o: ["des légumes", "de l'argent", "une semaine de vacances"], why: "«Elle pourrait prendre **tous les légumes mûrs** de la semaine.»" },
+      { q: "L'association a déjà le bois pour la porte.", o: ["Vrai", "Faux"], why: "«**Le bois est déjà acheté.**»" },
+      { q: "Qui a mangé les carottes, d'après eux ?", o: ["un chien", "un lapin", "un voisin"], why: "Hablan de los perros: «les chiens ne devraient pas entrer», «**ce n'était pas un lapin**»." },
+    ],
+    gloss: [["arroser", "regar"], ["mûr", "maduro"], ["convenir", "convenir, acomodar"], ["la cabane", "la caseta"], ["le lapin", "el conejo"]] },
+
+  { id: "rd.m.health", k: "read", lv: "A2", mock: true, sec: "s3.health", kind: "Folleto en la sala de espera", title: "Mieux dormir : cinq conseils simples",
+    lines: ["Un adulte a besoin de sept à neuf heures de sommeil. Vous dormez mal ? Avant de prendre un médicament, essayez ceci.", "1. Couchez-vous et levez-vous à la même heure, même le dimanche.", "2. Ne buvez plus de café après 14 heures. Attention, certains sodas ont le même effet.", "3. Laissez votre téléphone dans une autre pièce. Pour vous réveiller, un vieux réveil suffit.", "4. La chambre doit être fraîche : 18 degrés, c'est l'idéal. Ouvrez la fenêtre dix minutes avant de vous coucher.", "5. Vous ne dormez toujours pas après vingt minutes ? Levez-vous, lisez quelques pages dans le salon et recouchez-vous quand vous avez sommeil.", "Si le problème dure plus d'un mois, parlez-en à votre médecin. Avant le rendez-vous, notez pendant une semaine à quelles heures vous dormez : cela l'aidera beaucoup."],
+    q: [
+      { q: "Que conseille le texte pour le dimanche ?", o: ["de se lever comme les autres jours", "de dormir plus longtemps", "de se coucher plus tôt"], why: "«Couchez-vous et levez-vous **à la même heure, même le dimanche**.»" },
+      { q: "Pourquoi est-ce qu'on parle des sodas ?", o: ["Ils empêchent aussi de dormir.", "Ils ont trop de sucre.", "Ils sont trop froids."], why: "«Attention, certains sodas **ont le même effet**.»" },
+      { q: "Où est-ce qu'il faut mettre le téléphone ?", o: ["hors de la chambre", "à côté du lit", "sous l'oreiller"], why: "«Laissez votre téléphone **dans une autre pièce**.»" },
+      { q: "Si on ne dort pas, il faut rester au lit.", o: ["Faux", "Vrai"], why: "«… après vingt minutes ? **Levez-vous**, lisez quelques pages.»" },
+      { q: "Qu'est-ce qu'il faut faire avant de voir le médecin ?", o: ["écrire ses heures de sommeil", "prendre un médicament", "attendre une semaine sans café"], why: "«Avant le rendez-vous, **notez** pendant une semaine **à quelles heures vous dormez**.»" },
+    ],
+    gloss: [["le sommeil", "el sueño (de dormir)"], ["frais, fraîche", "fresco, fresca"], ["la pièce", "el cuarto"], ["l'oreiller", "la almohada"], ["hors de", "fuera de"]] },
+
+  // ── más para leer, B1 ──
+  { id: "rd.m.bikes", k: "read", lv: "B1", mock: true, sec: "s2.rel", kind: "Condiciones de renta", title: "Louer un vélo : ce qu'il faut savoir",
+    lines: ["Vous avez choisi un de nos vélos ? Merci ! Voici les règles que nous vous demandons de respecter.", "Le vélo : celui que vous louez a été contrôlé le matin même. Si vous remarquez un problème dans les trente premières minutes, revenez : nous vous en donnerons un autre sans frais.", "La caution : nous gardons 150 euros sur votre carte. Nous rendons cette somme le jour où vous rapportez le vélo, sauf si une pièce importante est cassée. Un pneu crevé, qui coûte 12 euros, est à votre charge.", "Le vol : attachez toujours le vélo à un objet fixe avec les deux cadenas. Si quelqu'un vole le vélo et si vous ne pouvez pas nous montrer les deux clés, vous devrez le payer.", "Le retour : le magasin ferme à 19 heures. Ceux qui rentrent plus tard peuvent laisser leur vélo à l'hôtel d'en face, où quelqu'un est présent toute la nuit. Prévenez-nous simplement par téléphone."],
+    q: [
+      { q: "Après dix minutes, vous voyez que le frein ne marche pas. Que faut-il faire ?", o: ["retourner au magasin", "le réparer soi-même", "payer 12 euros"], why: "«Si vous remarquez un problème dans les trente premières minutes, **revenez**.»" },
+      { q: "Quand est-ce qu'on récupère les 150 euros ?", o: ["le jour du retour", "après un mois", "le jour du départ"], why: "«Nous rendons cette somme **le jour où vous rapportez le vélo**.»" },
+      { q: "Le client paie quand un pneu est crevé.", o: ["Vrai", "Faux"], why: "«Un pneu crevé, qui coûte 12 euros, **est à votre charge**.»" },
+      { q: "Que faut-il montrer si le vélo est volé ?", o: ["les deux clés", "les deux cadenas", "une photo du vélo"], why: "«… si vous ne pouvez pas **nous montrer les deux clés**, vous devrez le payer.»" },
+      { q: "Vous arrivez à 21 heures. Où laissez-vous le vélo ?", o: ["à l'hôtel", "devant le magasin", "chez vous"], why: "«Ceux qui rentrent plus tard peuvent laisser leur vélo **à l'hôtel d'en face**.»" },
+    ],
+    gloss: [["la caution", "el depósito"], ["le pneu crevé", "la llanta ponchada"], ["le cadenas", "el candado"], ["le vol", "el robo"], ["prévenir", "avisar"]] },
+
+  { id: "rd.m.choir", k: "read", lv: "B1", mock: true, sec: "s2.sjuse", kind: "Correo de un coro", title: "Je veux que nous chantions encore",
+    lines: ["Chers choristes,", "Notre concert de juin a été magnifique, et vous êtes tous venus malgré la grève des trains. Merci ! Je pense que c'était notre plus beau concert.", "Malheureusement, j'ai aussi une mauvaise nouvelle : la salle où nous répétons depuis douze ans est à vendre, et nous devrons partir en décembre. Il faut donc que nous trouvions une autre solution avant l'hiver.", "La mairie nous propose la salle des fêtes, mais seulement le lundi. Je ne crois pas que ce soit possible pour tout le monde. L'église Saint-Paul nous accueillerait le jeudi, comme maintenant, mais elle n'est pas chauffée.", "J'aimerais que chacun me dise ce qu'il préfère. Il est important que vous répondiez avant le 10 septembre, même si vous n'avez pas d'avis.", "Et si quelqu'un connaît une école, un garage ou un cinéma vide, qu'il m'appelle !", "Amicalement, Hélène Faure, cheffe de chœur"],
+    q: [
+      { q: "Quel problème y avait-il le jour du concert ?", o: ["Il y avait peu de trains.", "Des choristes étaient malades.", "La salle était trop petite."], why: "«… malgré **la grève des trains**.»" },
+      { q: "Pourquoi est-ce que la chorale doit partir ?", o: ["La salle est à vendre.", "La salle est trop chère.", "La salle n'est pas chauffée."], why: "«La salle où nous répétons … **est à vendre**, et nous devrons partir en décembre.»" },
+      { q: "Quel est l'inconvénient de la salle des fêtes ?", o: ["On ne peut pas choisir le jour.", "Il y fait froid.", "Elle est loin de la mairie."], why: "«… mais **seulement le lundi**.»" },
+      { q: "En ce moment, la chorale répète le lundi.", o: ["Faux", "Vrai"], why: "«L'église Saint-Paul nous accueillerait **le jeudi, comme maintenant**.»" },
+      { q: "Qui doit répondre à Hélène ?", o: ["tous les membres", "ceux qui préfèrent l'église", "ceux qui connaissent une école"], why: "«Il est important que vous répondiez …, **même si vous n'avez pas d'avis**.»" },
+    ],
+    gloss: [["la chorale", "el coro"], ["répéter", "ensayar"], ["la grève", "la huelga"], ["chauffé", "con calefacción"], ["l'avis", "la opinión"]] },
+
+  { id: "rd.m.nap", k: "read", lv: "B1", mock: true, sec: "s3.opinion", kind: "Artículo de opinión", title: "Laissez-nous dormir au travail !",
+    lines: ["Au Japon, un employé qui s'endort à son bureau n'est pas forcément mal vu : on pense qu'il a beaucoup travaillé. En France, on le réveille, et il s'excuse. Pourtant, à mon avis, c'est nous qui avons tort.", "D'abord, la fatigue coûte cher. Après le déjeuner, on lit trois fois la même phrase et on fait des erreurs qu'il faut corriger le lendemain. Une sieste de vingt minutes suffit pour retrouver son attention. Si elle dure plus longtemps, en revanche, on se réveille de mauvaise humeur.", "Certes, toutes les entreprises n'ont pas la place d'installer des lits. Mais il n'en faut pas : une pièce calme et trois fauteuils font l'affaire. Une imprimerie de Nantes a essayé. Au début, personne n'osait entrer dans la pièce, jusqu'au jour où la directrice y a été vue, en chaussettes. Depuis, il faut réserver.", "On me répondra que les gens n'ont qu'à dormir la nuit. C'est oublier ceux qui ont un bébé, un voisin bruyant ou deux heures de train. Je ne demande pas qu'on travaille moins, je demande qu'on travaille bien réveillé."],
+    q: [
+      { q: "Que pense l'auteur de la France ?", o: ["Elle devrait changer d'attitude.", "On y travaille trop.", "On y dort plus qu'au Japon."], why: "«Pourtant, à mon avis, **c'est nous qui avons tort**.»" },
+      { q: "Quelle est la durée idéale d'une sieste ?", o: ["vingt minutes", "une heure", "le temps du déjeuner"], why: "«Une sieste de **vingt minutes suffit**.»" },
+      { q: "Pour faire la sieste au bureau, il faut des lits.", o: ["Faux", "Vrai"], why: "«Mais **il n'en faut pas** : une pièce calme et trois fauteuils font l'affaire.»" },
+      { q: "Qu'est-ce qui a changé les choses à Nantes ?", o: ["La directrice a donné l'exemple.", "Les employés ont protesté.", "On a acheté des fauteuils."], why: "«… jusqu'au jour où **la directrice y a été vue**, en chaussettes.»" },
+      { q: "Pourquoi est-ce que l'auteur parle des bébés ?", o: ["Certains ne peuvent pas bien dormir la nuit.", "Les bébés font aussi la sieste.", "Les parents devraient travailler moins."], why: "Contesta a «les gens n'ont qu'à dormir la nuit»: «**C'est oublier ceux qui ont un bébé**»." },
+    ],
+    gloss: [["avoir tort", "estar equivocado"], ["la sieste", "la siesta"], ["en revanche", "en cambio"], ["faire l'affaire", "bastar, servir"], ["l'imprimerie", "la imprenta"], ["la chaussette", "el calcetín"]] },
+
+  { id: "rd.tree", k: "read", lv: "B1", sec: "s2.rel", kind: "Artículo de un periódico local", title: "Le platane que personne ne veut couper",
+    lines: ["Sur la place d'Aubignan, il y a un platane qui a deux cent dix ans. C'est sous ses branches que l'on joue aux boules, que l'on se marie et que l'on se dispute.", "En janvier, la mairie a annoncé une nouvelle que tout le village commente encore : elle voulait couper l'arbre, qui est malade, avant l'été. « Une branche qui tombe, c'est un accident que je ne veux pas avoir sur la conscience », disait le maire.", "Une retraitée, Odile Reynaud, a alors appelé un spécialiste qu'elle a payé elle-même. Il a passé deux jours dans l'arbre. Son avis : la partie malade est petite, et il suffit de couper trois branches.", "Le maire a accepté, à une condition. Le banc où les anciens s'assoient l'après-midi ira de l'autre côté de la place.", "« Celui-là, on ne le bougera pas ! », répond Odile. La discussion continue. Sous le platane, bien sûr."],
+    q: [
+      { q: "Pourquoi est-ce que la mairie voulait couper l'arbre ?", o: ["Elle avait peur d'un accident.", "Elle voulait faire un parking.", "Les habitants le demandaient."], why: "«**Une branche qui tombe, c'est un accident** que je ne veux pas avoir sur la conscience.»" },
+      { q: "Qui a payé le spécialiste ?", o: ["une habitante", "la mairie", "tout le village"], why: "«Une retraitée, Odile Reynaud, a alors appelé un spécialiste **qu'elle a payé elle-même**.»" },
+      { q: "D'après le spécialiste, on peut garder l'arbre.", o: ["Vrai", "Faux"], why: "«La partie malade est petite, et **il suffit de couper trois branches**.»" },
+      { q: "Quelle est la condition du maire ?", o: ["déplacer un banc", "payer les travaux", "interdire les boules"], why: "«Le banc … **ira de l'autre côté de la place**.»" },
+      { q: "Qu'est-ce que « celui-là » désigne ?", o: ["le banc", "l'arbre", "le maire"], why: "Odile contesta a la condición sobre **el banco**: no quiere que lo muevan." },
+    ],
+    gloss: [["le platane", "el plátano (árbol)"], ["les boules", "la petanca"], ["la branche", "la rama"], ["le maire", "el alcalde"], ["bouger", "mover"]] },
+
+  { id: "rd.handover", k: "read", lv: "B1", sec: "s2.dpron", kind: "Nota para una compañera", title: "Pendant mes vacances",
+    lines: ["Salut Inès,", "Merci de me remplacer pendant ces deux semaines ! Voici l'essentiel.", "Les clés de l'armoire : Malik les a. Demande-les-lui dès lundi matin, parce qu'il part en formation mardi. Rends-les-moi à mon retour, pas à lui : il les perd toujours.", "M. Sauvage va t'appeler, sûrement plusieurs fois. Il veut voir son contrat. Ne le lui envoie pas avant jeudi : la directrice doit d'abord le signer.", "Les photos du catalogue sont prêtes. L'imprimeur les attend, envoie-les-lui avant mercredi midi. S'il te demande les textes, dis-lui que je les lui ai déjà donnés.", "Il y a une boîte de chocolats dans mon tiroir. C'est un cadeau des clients. Mange-les, ou offre-les aux stagiaires, mais n'en parle pas à Malik.", "Je n'ouvrirai pas mes mails. En cas de vraie urgence, téléphone-moi. Et une plante qui a soif, c'est une urgence !", "Bises, Coralie"],
+    q: [
+      { q: "Pourquoi est-ce qu'Inès doit voir Malik lundi ?", o: ["Il ne sera pas là mardi.", "Il perd les clés le mardi.", "Coralie revient mardi."], why: "«… parce qu'**il part en formation mardi**.»" },
+      { q: "À qui est-ce qu'Inès doit rendre les clés ?", o: ["à Coralie", "à Malik", "à la directrice"], why: "«**Rends-les-moi** à mon retour, pas à lui.»" },
+      { q: "Que manque-t-il au contrat de M. Sauvage ?", o: ["une signature", "des photos", "un prix"], why: "«La directrice **doit d'abord le signer**.»" },
+      { q: "L'imprimeur a déjà reçu les textes.", o: ["Vrai", "Faux"], why: "«Dis-lui que **je les lui ai déjà donnés**.»" },
+      { q: "Qu'est-ce que Coralie demande aussi, avec humour ?", o: ["d'arroser les plantes", "de répondre à ses mails", "d'acheter des chocolats"], why: "«**Une plante qui a soif, c'est une urgence !**» Es su manera de pedir, en broma, que le riegue las plantas." },
+    ],
+    gloss: [["la formation", "el curso de capacitación"], ["l'imprimeur", "el impresor"], ["le tiroir", "el cajón"], ["le stagiaire", "el practicante"], ["arroser", "regar"]] },
+
+  { id: "rd.beforeafter", k: "read", lv: "B1", sec: "s2.yen", kind: "Relato en una revista", title: "Trois mois sans acheter de vêtements",
+    lines: ["Avant de commencer cette expérience, j'ai ouvert mon armoire et j'ai compté : quarante-deux T-shirts. J'en portais neuf.", "Le premier mois, j'ai souffert. Après avoir passé dix ans à faire les magasins le samedi, je ne savais plus quoi faire de mes week-ends. Je m'arrêtais devant les vitrines sans entrer, comme un enfant puni.", "Le deuxième mois, j'ai appris à coudre un bouton. Après avoir réparé trois chemises, j'ai même proposé mes services à mes collègues. Ils ont ri, puis ils m'ont apporté leurs vestes.", "Le troisième mois, je n'y pensais presque plus. Maintenant, avant de sortir, je m'habille en cinq minutes, parce que j'ai donné tout ce que je ne portais pas.", "Et après ? J'ai de nouveau le droit d'acheter depuis le 1er avril. Je suis entrée dans un magasin, j'ai essayé une jolie robe verte, et je suis repartie sans elle. J'ai bien fait : après être rentrée chez moi, j'ai vu que j'avais déjà presque la même, en bleu."],
+    q: [
+      { q: "Que montre l'histoire des quarante-deux T-shirts ?", o: ["Elle en avait trop.", "Elle les avait tous faits.", "Elle les portait tous."], why: "«… quarante-deux T-shirts. **J'en portais neuf.**»" },
+      { q: "Pourquoi est-ce que le premier mois était difficile ?", o: ["Elle s'ennuyait le samedi.", "Elle n'avait rien à se mettre.", "Ses collègues se moquaient d'elle."], why: "«**Je ne savais plus quoi faire de mes week-ends.**»" },
+      { q: "Qu'est-ce qu'elle a proposé à ses collègues ?", o: ["de réparer leurs vêtements", "de leur donner ses robes", "de faire leurs courses"], why: "«Ils ont ri, puis **ils m'ont apporté leurs vestes**.»" },
+      { q: "Elle a donné une partie de ses vêtements.", o: ["Vrai", "Faux"], why: "«**J'ai donné tout ce que je ne portais pas.**»" },
+      { q: "Qu'est-ce qu'elle a découvert à la maison ?", o: ["Elle avait déjà une robe semblable.", "La robe était trop petite.", "Elle avait oublié son sac."], why: "«J'ai vu que **j'avais déjà presque la même**.»" },
+    ],
+    gloss: [["la vitrine", "el aparador"], ["puni", "castigado"], ["coudre", "coser"], ["la veste", "el saco, la chamarra"], ["l'armoire", "el ropero, el clóset"]] },
+
+  { id: "rd.museumnight", k: "read", lv: "B1", sec: "s2.sj", kind: "Información para las familias", title: "Une nuit sous la baleine",
+    lines: ["Une fois par mois, le musée d'Histoire naturelle garde ses portes ouvertes… pour trente enfants, toute la nuit !", "Pour participer, il faut que votre enfant ait entre huit et onze ans et qu'il sache dormir loin de ses parents. Les frères et sœurs plus jeunes ne peuvent pas venir, même avec un adulte.", "À l'arrivée, chacun choisit sa place pour dormir. Les places sous le squelette de la baleine sont très demandées : il faut donc que vous arriviez avant 19 heures. Ensuite, les enfants cherchent des traces d'animaux avec une lampe de poche.", "Il faut que chaque enfant prenne un sac de couchage, une gourde et des chaussons, car on ne marche pas en chaussures dans la grande salle. Les téléphones restent dans une boîte, à l'accueil. Le petit déjeuner est compris dans le prix (38 euros).", "Votre enfant a peur ou tombe malade ? Deux animatrices restent éveillées toute la nuit, et nous vous appelons. Il faut seulement que vous puissiez être au musée en moins d'une heure."],
+    q: [
+      { q: "Qui peut participer ?", o: ["une fille de neuf ans", "un garçon de sept ans avec son père", "un garçon de treize ans"], why: "«Il faut que votre enfant ait **entre huit et onze ans**.»" },
+      { q: "Pourquoi est-ce qu'il faut arriver avant 19 heures ?", o: ["pour avoir une bonne place", "pour dîner avec les autres", "pour rencontrer les animatrices"], why: "«Les places sous le squelette de la baleine **sont très demandées** : il faut donc que vous arriviez avant 19 heures.»" },
+      { q: "Les enfants peuvent garder leur téléphone.", o: ["Faux", "Vrai"], why: "«Les téléphones **restent dans une boîte**, à l'accueil.»" },
+      { q: "Qu'est-ce que l'enfant n'a pas besoin d'apporter ?", o: ["le petit déjeuner", "le sac de couchage", "les chaussons"], why: "«Le petit déjeuner **est compris dans le prix**.»" },
+      { q: "Qu'est-ce que les parents doivent pouvoir faire ?", o: ["venir vite pendant la nuit", "dormir dans le musée", "téléphoner à leur enfant"], why: "«Il faut seulement que vous puissiez **être au musée en moins d'une heure**.»" },
+    ],
+    gloss: [["la baleine", "la ballena"], ["la lampe de poche", "la linterna"], ["le sac de couchage", "la bolsa de dormir"], ["la gourde", "la cantimplora"], ["les chaussons", "las pantuflas"], ["éveillé", "despierto"]] },
+
+  { id: "rd.advicecol", k: "read", lv: "B1", sec: "s2.conj", kind: "Consultorio de una revista", title: "Ma sœur m'emprunte tout",
+    lines: ["« Ma sœur habite l'appartement au-dessus du mien. Elle descend tous les soirs : un oignon, du lait, ma voiture… Bien qu'elle soit très gentille, je n'en peux plus. Je voudrais lui en parler sans qu'elle se fâche. Aurore, 34 ans »", "Chère Aurore,", "N'attendez pas que la colère monte. Parlez-lui avant qu'elle ait besoin de quelque chose, un dimanche autour d'un café par exemple, et pas à vingt heures dans l'escalier.", "Commencez par ce qui vous plaît : beaucoup de gens aimeraient avoir leur sœur si près. Ensuite, donnez un exemple précis : « Mardi, la voiture n'avait plus d'essence et je suis arrivée en retard. » Évitez les mots « toujours » et « jamais ».", "Proposez enfin une règle simple, pour que chacune sache où est la limite : votre sœur demande la voiture la veille, et elle la rend avec le plein.", "Quant aux oignons, je ne changerais rien. Il est possible qu'elle vienne surtout pour vous voir."],
+    q: [
+      { q: "Quel est le problème d'Aurore ?", o: ["Sa sœur lui demande trop de choses.", "Sa sœur est méchante avec elle.", "Sa sœur veut habiter chez elle."], why: "«**Elle descend tous les soirs** : un oignon, du lait, ma voiture…»" },
+      { q: "Quand est-ce qu'il faut lui parler ?", o: ["à un moment calme", "quand elle demande quelque chose", "quand Aurore est en colère"], why: "«Parlez-lui avant qu'elle ait besoin de quelque chose, **un dimanche autour d'un café**.»" },
+      { q: "Que faut-il éviter de dire ?", o: ["« Tu fais toujours ça ! »", "« J'aime habiter près de toi. »", "« Mardi, je suis arrivée en retard. »"], why: "«**Évitez les mots « toujours »** et « jamais ».»" },
+      { q: "Quelle règle est proposée pour la voiture ?", o: ["la demander un jour avant", "ne plus la prêter", "payer dix euros"], why: "«Votre sœur **demande la voiture la veille**, et elle la rend avec le plein.»" },
+      { q: "D'après la réponse, la sœur a peut-être envie de voir Aurore.", o: ["Vrai", "Faux"], why: "«Il est possible qu'elle vienne **surtout pour vous voir**.»" },
+    ],
+    gloss: [["je n'en peux plus", "ya no aguanto más"], ["se fâcher", "enojarse"], ["l'essence", "la gasolina"], ["le plein", "el tanque lleno"], ["quant à", "en cuanto a"]] },
+
+  { id: "rd.lostfriend", k: "read", lv: "B1", sec: "s2.pq", kind: "Relato de un lector", title: "Le livre de Valparaíso",
+    lines: ["En 2011, j'ai passé un an à Valparaíso. Avant mon départ, une amie, Pilar, m'avait offert un recueil de poèmes. Elle avait écrit une longue phrase sur la première page.", "Dans l'avion, j'ai voulu la lire. Le livre n'était plus dans mon sac : je l'avais oublié sur un banc de l'aéroport. Je n'ai jamais osé le dire à Pilar.", "Dix ans plus tard, je cherchais un cadeau chez un bouquiniste de Lyon. J'ai ouvert un livre en espagnol, et j'ai reconnu l'écriture. C'était le mien ! Quelqu'un l'avait trouvé, l'avait lu et avait même corrigé une faute au crayon.", "Je l'ai acheté quatre euros. Le soir même, j'ai enfin tout raconté à Pilar. Il y a eu un silence, puis elle a éclaté de rire. Elle avait mis son adresse à l'intérieur, et un inconnu lui avait écrit une carte pour la remercier du livre.", "Elle le savait donc depuis le début. Elle avait attendu dix ans que je le lui dise."],
+    q: [
+      { q: "Qui avait écrit une longue phrase dans le livre ?", o: ["Pilar", "le bouquiniste", "un poète connu"], why: "«**Elle avait écrit** une longue phrase sur la première page.»" },
+      { q: "Où est-ce que l'homme avait perdu le livre ?", o: ["à l'aéroport", "dans l'avion", "à Lyon"], why: "«Je l'avais oublié sur un banc **de l'aéroport**.»" },
+      { q: "Comment est-ce qu'il a reconnu son livre ?", o: ["à l'écriture", "à la couverture", "au prix"], why: "«J'ai ouvert un livre en espagnol, et **j'ai reconnu l'écriture**.»" },
+      { q: "Il a dit tout de suite la vérité à Pilar.", o: ["Faux", "Vrai"], why: "«**Je n'ai jamais osé le dire à Pilar.**»" },
+      { q: "Pourquoi est-ce que Pilar n'était pas surprise ?", o: ["Quelqu'un lui avait écrit.", "Elle avait vu le livre à Lyon.", "Un ami lui avait tout dit."], why: "«**Un inconnu lui avait écrit une carte** pour la remercier du livre.»" },
+    ],
+    gloss: [["le recueil de poèmes", "el libro de poemas"], ["le bouquiniste", "el librero de viejo"], ["l'écriture", "la letra (escritura)"], ["éclater de rire", "soltar la carcajada"], ["le crayon", "el lápiz"]] },
+
+  { id: "rd.ifonly", k: "read", lv: "B1", sec: "s2.cond", kind: "Encuesta en una revista", title: "Et si vous aviez un jour de plus par semaine ?",
+    lines: [["Bintou, 41 ans, conductrice de bus :", "Je ne ferais rien. Vraiment rien ! Mais je me connais : au bout de deux heures, je commencerais à ranger la cave."], ["Lucas, 19 ans, étudiant :", "J'apprendrais le japonais. Enfin, c'est ce que je dis à mes parents. Si j'avais ce jour, je dormirais jusqu'à midi et je jouerais au basket."], ["Marie-Odile, 73 ans, retraitée :", "Un jour de plus ? Non merci, ma semaine est déjà pleine ! Lundi la chorale, mardi mes petits-enfants, mercredi la gym… Je le donnerais à ma fille, elle en a plus besoin que moi."], ["Youssef, 36 ans, boulanger :", "Si je pouvais, je prendrais le petit déjeuner avec mes enfants. À l'heure où ils se lèvent, moi, je rentre me coucher. Un seul matin par semaine, ça changerait ma vie."], ["Solène, 28 ans, informaticienne :", "Mon patron remplirait ce jour avec des réunions. Il faudrait donc qu'il soit secret."]],
+    q: [
+      { q: "Est-ce que Bintou se reposerait toute la journée ?", o: ["Non, elle finirait par travailler.", "Oui, elle ne ferait rien.", "Oui, elle dormirait jusqu'à midi."], why: "«Au bout de deux heures, **je commencerais à ranger la cave**.»" },
+      { q: "Lucas dit toute la vérité à ses parents.", o: ["Faux", "Vrai"], why: "«J'apprendrais le japonais. Enfin, **c'est ce que je dis à mes parents**.»" },
+      { q: "Qui ne veut pas de ce jour ?", o: ["Marie-Odile", "Youssef", "Solène"], why: "«Un jour de plus ? **Non merci**, ma semaine est déjà pleine !»" },
+      { q: "Pourquoi est-ce que Youssef ne voit pas ses enfants le matin ?", o: ["Il travaille la nuit.", "Il se lève trop tard.", "Il habite loin d'eux."], why: "«À l'heure où ils se lèvent, moi, **je rentre me coucher**.»" },
+      { q: "De quoi est-ce que Solène aurait peur ?", o: ["d'avoir plus de travail", "de s'ennuyer", "de gagner moins"], why: "«Mon patron **remplirait ce jour avec des réunions**.»" },
+    ],
+    gloss: [["ranger", "ordenar"], ["la cave", "el sótano"], ["la chorale", "el coro"], ["remplir", "llenar"], ["l'informaticienne", "la ingeniera en sistemas"]] },
+
+  { id: "rd.regret", k: "read", lv: "B1", sec: "s2.cp", kind: "Artículo corto", title: "Le sandwich qui valait un restaurant",
+    lines: ["En mars dernier, Hakim Belkacem a envoyé à son patron la photo d'un sandwich triste, avec ce commentaire : « Encore dix ans comme ça et je deviens fou. » Le message était pour sa femme.", "« J'aurais dû vérifier le nom, reconnaît-il. J'ai passé la pire heure de ma vie. J'aurais pu dire que c'était une blague, mais personne ne m'aurait cru. »", "Le patron l'a appelé dans son bureau. Au lieu de se fâcher, il lui a posé une question : « Et si vous étiez libre, vous feriez quoi ? » Hakim a parlé pendant une demi-heure des recettes de sa mère.", "Le patron l'a finalement licencié, mais avec une aide de six mois de salaire. En octobre, Hakim a ouvert un petit restaurant près de la gare de Lille. Huit tables, une carte courte, et toujours un sandwich, mais beau, celui-là.", "« Si je n'avais pas envoyé ce message, je serais encore au bureau. » Son ancien patron vient tous les vendredis. Il paie, précise Hakim : « Je voulais l'inviter, mais il a insisté. »"],
+    q: [
+      { q: "Quelle erreur est-ce que Hakim a faite ?", o: ["Il s'est trompé de personne.", "Il a mangé le repas de son patron.", "Il a oublié une réunion."], why: "«**Le message était pour sa femme.**»" },
+      { q: "Pourquoi est-ce qu'il n'a pas dit que c'était une blague ?", o: ["On ne l'aurait pas cru.", "Son patron n'aime pas rire.", "Sa femme était présente."], why: "«… mais **personne ne m'aurait cru**.»" },
+      { q: "Comment est-ce que le patron a réagi ?", o: ["Il l'a écouté.", "Il s'est mis en colère.", "Il n'a rien dit."], why: "«**Au lieu de se fâcher, il lui a posé une question.**»" },
+      { q: "Hakim a perdu son travail, mais il a reçu de l'argent.", o: ["Vrai", "Faux"], why: "«Le patron l'a finalement licencié, mais **avec une aide de six mois de salaire**.»" },
+      { q: "Quelle est la relation entre Hakim et son ancien patron aujourd'hui ?", o: ["Le patron est un client fidèle.", "Ils ne se parlent plus.", "Ils ont ouvert le restaurant ensemble."], why: "«Son ancien patron **vient tous les vendredis**.»" },
+    ],
+    gloss: [["la blague", "la broma"], ["licencier", "despedir (del trabajo)"], ["le salaire", "el salario"], ["se tromper de", "equivocarse de"], ["la recette", "la receta"]] },
+
+  { id: "rd.recall", k: "read", lv: "B1", sec: "s2.pv", kind: "Aviso en una tienda", title: "Rappel de produit : bouilloire Thermia",
+    lines: ["Chères clientes, chers clients,", "La bouilloire « Thermia 1,7 litre », vendue dans nos magasins entre le 3 février et le 28 avril, est rappelée par le fabricant. Dans certains cas, la poignée peut se détacher quand l'eau est très chaude. Deux personnes ont été légèrement brûlées.", "Comment savoir si votre appareil est concerné ? Regardez le numéro qui est imprimé sous la bouilloire. S'il commence par TH4, ne l'utilisez plus.", "Rapportez-la dans le magasin de votre choix, même sans ticket. Le prix vous sera remboursé immédiatement, en espèces ou sur votre carte. Il n'est pas possible de l'échanger contre une bouilloire neuve du même modèle, parce que le stock n'a pas encore été contrôlé.", "Si vous l'avez offerte à quelqu'un, prévenez cette personne.", "Les bouilloires noires ne sont pas concernées : elles sont fabriquées dans une autre usine.", "Nous vous prions d'excuser ce désagrément."],
+    q: [
+      { q: "Quel est le danger ?", o: ["On peut se brûler.", "La bouilloire peut prendre feu.", "L'eau n'est pas propre."], why: "«Deux personnes ont été légèrement **brûlées**.»" },
+      { q: "Que faut-il vérifier ?", o: ["le numéro sous l'appareil", "la date sur le ticket", "la couleur de la poignée"], why: "«Regardez **le numéro qui est imprimé sous la bouilloire**.»" },
+      { q: "On peut être remboursé sans le ticket.", o: ["Vrai", "Faux"], why: "«Rapportez-la dans le magasin de votre choix, **même sans ticket**.»" },
+      { q: "Pourquoi est-ce qu'on ne reçoit pas une autre bouilloire ?", o: ["Les autres ne sont pas encore vérifiées.", "Il n'y en a plus dans les magasins.", "Les autres sont beaucoup plus chères."], why: "«… parce que **le stock n'a pas encore été contrôlé**.»" },
+      { q: "Vous avez une Thermia noire. Que faites-vous ?", o: ["Vous continuez à l'utiliser.", "Vous la rapportez.", "Vous appelez le fabricant."], why: "«**Les bouilloires noires ne sont pas concernées.**»" },
+    ],
+    gloss: [["la bouilloire", "la tetera eléctrica"], ["la poignée", "el asa"], ["se détacher", "desprenderse"], ["rappeler (un produit)", "retirar del mercado"], ["prévenir", "avisar"]] },
+
+  { id: "rd.reported", k: "read", lv: "B1", sec: "s2.disc", kind: "Relato de un vecino", title: "Le chat du troisième",
+    lines: ["Samedi, madame Lopez, du premier, a sonné chez moi. Elle m'a dit que son chat avait disparu depuis deux jours et elle m'a demandé si je l'avais vu. J'ai répondu que non, mais que je regarderais dans la cave.", "Le soir, monsieur Blin, du troisième, m'a raconté qu'un chat noir venait manger chez lui depuis une semaine. Il pensait que ce chat n'avait pas de maître. Il lui avait même acheté un panier !", "Je lui ai conseillé d'aller voir madame Lopez. Il m'a demandé ce qu'elle dirait. J'ai promis de l'accompagner.", "Nous avons sonné. Le chat est entré le premier, comme un roi, et il s'est couché sur le canapé. Madame Lopez a voulu savoir combien monsieur Blin avait dépensé, et il a répondu que ce n'était rien.", "Depuis, le chat déjeune au premier et dîne au troisième. Le vétérinaire a expliqué hier qu'il était trop gros et qu'il fallait que ses deux familles se parlent davantage."],
+    q: [
+      { q: "Qu'est-ce que Mme Lopez voulait savoir samedi ?", o: ["si le voisin avait vu son chat", "si la cave était ouverte", "si le voisin voulait un chat"], why: "«Elle m'a demandé **si je l'avais vu**.»" },
+      { q: "Que croyait M. Blin ?", o: ["que le chat n'était à personne", "que le chat était malade", "que Mme Lopez était partie"], why: "«**Il pensait que ce chat n'avait pas de maître.**»" },
+      { q: "M. Blin a demandé de l'argent à Mme Lopez.", o: ["Faux", "Vrai"], why: "«… il a répondu que **ce n'était rien**.»" },
+      { q: "Où est-ce que le chat mange maintenant ?", o: ["chez les deux voisins", "seulement chez Mme Lopez", "dans la cave"], why: "«Depuis, le chat **déjeune au premier et dîne au troisième**.»" },
+      { q: "Qu'est-ce que le vétérinaire a conseillé ?", o: ["de se parler plus", "de fermer la cave", "d'acheter un autre panier"], why: "«… **il fallait que ses deux familles se parlent davantage**.»" },
+    ],
+    gloss: [["sonner", "tocar el timbre"], ["le maître", "(aquí) el dueño"], ["le panier", "(aquí) la camita, la canasta"], ["le canapé", "el sofá"], ["davantage", "más"]] },
+
+  { id: "rd.streetname", k: "read", lv: "B1", sec: "s2.relief", kind: "Artículo de una revista", title: "Une rue au nom de la concierge",
+    lines: ["Les rues françaises portent des noms de généraux, d'écrivains et de saints. Des concierges, on n'en trouve presque jamais. À Clermont, il y en a une désormais : la rue Yvonne-Mazet.", "Yvonne Mazet n'a jamais gagné de bataille. Ce qu'elle a fait, pendant trente-huit ans, c'est garder l'immeuble du numéro 12 et, surtout, ses habitants. C'est elle qui montait la soupe aux malades. Les clés de tout le monde, elle les avait. Les secrets aussi, dit-on.", "À sa mort, en 2019, ce sont les enfants du quartier, devenus grands, qui ont eu l'idée. « Ce que nous voulions, c'était le nom de quelqu'un que nous avions vraiment connu », explique Samir Haddad, pompier.", "Il a fallu quatre ans et trois refus. La ville, elle, préférait un poète local. C'est finalement une lettre du poète lui-même qui a convaincu la mairie : il y demandait qu'on donne sa rue à Yvonne. Elle lui avait prêté de l'argent en 1987."],
+    q: [
+      { q: "Qu'est-ce qui est rare en France ?", o: ["une rue au nom d'une concierge", "une rue au nom d'un écrivain", "une rue au nom d'un saint"], why: "«**Des concierges, on n'en trouve presque jamais.**»" },
+      { q: "Pourquoi est-ce que les gens aimaient Yvonne ?", o: ["Elle s'occupait d'eux.", "Elle était très riche.", "Elle écrivait des poèmes."], why: "«**C'est elle qui montait la soupe aux malades.**»" },
+      { q: "Qui a eu l'idée de la rue ?", o: ["des gens du quartier", "la mairie", "la famille d'Yvonne"], why: "«**Ce sont les enfants du quartier, devenus grands**, qui ont eu l'idée.»" },
+      { q: "La ville a dit oui tout de suite.", o: ["Faux", "Vrai"], why: "«Il a fallu **quatre ans et trois refus**.»" },
+      { q: "Pourquoi est-ce que le poète a écrit la lettre ?", o: ["Yvonne l'avait aidé.", "Il voulait une rue à son nom.", "La mairie le lui avait demandé."], why: "«**Elle lui avait prêté de l'argent** en 1987.»" },
+    ],
+    gloss: [["désormais", "a partir de ahora, ya"], ["la bataille", "la batalla"], ["le refus", "el rechazo"], ["convaincre", "convencer"], ["prêter", "prestar"]] },
 ]);

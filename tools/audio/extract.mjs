@@ -20,7 +20,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { collectTexts, workDir, ROOT, extraFile as savedExtraFile, savedExtras } from "./lib.mjs";
+import { collectTexts, workDir, ROOT, extraFile as savedExtraFile, savedExtras, bare, MAN } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf("--" + n); return i >= 0 ? args[i + 1] : d; };
@@ -60,7 +60,7 @@ try { before = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
 fs.writeFileSync(file, JSON.stringify(list, null, 1));
 
 const nw = list.filter(x => x.kind === "w").length, ns = list.length - nw;
-const chars = k => list.filter(x => x.kind === k).reduce((n, x) => n + x.text.length, 0);
+const chars = k => list.filter(x => x.kind === k).reduce((n, x) => n + bare(x.text).length, 0);
 console.log(`${lang}: ${list.length} unique texts → ${file}`);
 console.log(`  words/phrases: ${nw} (${chars("w")} characters)`);
 console.log(`  sentences:     ${ns} (${chars("s")} characters)`);
@@ -79,7 +79,7 @@ if (pub && pub.idx) {
   const fresh = list.filter(x => !(x.key in pub.idx));
   const now = new Set(list.map(x => x.key));
   const gone = Object.keys(pub.idx).filter(k => !now.has(k)).length;
-  console.log(`  vs the published pack: ${fresh.length} to record (${fresh.reduce((n, x) => n + x.text.length, 0)} characters), ${gone} no longer used`);
+  console.log(`  vs the published pack: ${fresh.length} to record (${fresh.reduce((n, x) => n + bare(x.text).length, 0)} characters${fresh.some(x => x.text.startsWith(MAN)) ? `, ${fresh.filter(x => x.text.startsWith(MAN)).length} of them in the man's voice` : ""}), ${gone} no longer used`);
   fresh.slice(0, 8).forEach(x => console.log(`    + ${x.text}`));
 }
 

@@ -158,6 +158,9 @@ try {
     const at = fr.findIndex(l => / — ils", fr:"/.test(l));
     if (at >= 0) fr.splice(at + 1, 0, `        { en:"courir — ils", fr:"courent", hint:"correr", examples:[{fr:"Ils courent dans le parc.",en:"Ellos corren en el parque."}] },`);
     fs.writeFileSync(frF, fr.join("\n"));
+    // …and a new line said by a man (runtime.mjs writes this list from the course): made in the second voice
+    const HIS = "Der Bergsteiger hat heute, glaube ich, kein Seil dabei.";
+    fs.appendFileSync(path.join(SIM, "tools", "audio", "state", "de", "runtime.tsv"), `s\tmodule_test\t♂ ${HIS}\n`);
     // 4. the documented routine again
     const r = await full();
     for (const l of r.out.split("\n")) if (/to record|clips to make|reusing|shards changed|have a recording|⚠|STOPPED|Error/.test(l)) console.log("  " + l.trim());
@@ -168,7 +171,13 @@ try {
     fs.mkdirSync(path.join(SITE, "audio"));
     const s3 = await serve(SITE); servers.push(s3.srv);
     const u = await run("node", [path.join(HERE, "test_update.mjs")], { env: { ...process.env, OLD: WAIT, NEW: SIM, SITE, BASE: s3.base } });
-    results.push(["update", routineOk && u.code === 0]);
+    // 6. the second voice: the men's lines, and only those, were made with it; its mark was never sent
+    const log = (await (await fetch(`http://127.0.0.1:${gport}/log`)).json()).requests.filter(x => x.text);
+    const men = new Set(["de", "fr"].flatMap(l => JSON.parse(fs.readFileSync(path.join(SIM, "tools", "audio", "work", l, "texts.json"), "utf8"))).filter(t => t.text.startsWith("♂ ")).map(t => t.text.slice(2).replace(/…/g, "...")));
+    const his = new Set(log.filter(x => !x.voice.endsWith("-Aoede")).map(x => x.text.replace(/ \[pause( short)?\]/g, "")));
+    const two = men.has(HIS) && his.has(HIS) && [...his].every(t => men.has(t)) && !log.some(x => x.text.includes("♂") || (x.voice.endsWith("-Aoede") && men.has(x.text.replace(/ \[pause( short)?\]/g, ""))));
+    console.log(two ? `  ✓ the new man's line, and only his, was made with the man's voice, and the mark was never sent` : "  ✗ FAIL: the second voice");
+    results.push(["update", routineOk && u.code === 0 && two]);
   }
 } finally {
   if (fake) fake.kill();

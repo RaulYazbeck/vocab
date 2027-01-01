@@ -1305,7 +1305,7 @@ ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review},
   ok(R.level === "green", `on pace, no mock yet: green (${R.level}: ${R.title})`);
   C.S.course.mock = { open: { "2026-11-b": "2026-11-23" }, hist: { "2026-11-b": { d: "2026-11-24", r: 13, n: 20, st: { 0: [9, 10], 1: [4, 10] } } } };
   R = C.cxReadiness();
-  ok(R.level === "amber" && /65%/.test(R.hint) && /Building sentences/.test(R.hint), "a mock of 65 %: amber, its weakest part named", R.hint);
+  ok(R.level === "amber" && /13 out of 20/.test(R.hint) && /Building sentences/.test(R.hint), "a mock of 65 %: amber, its weakest part named", R.hint);
   C.S.course.mock.hist["2026-11-b"].r = 9;
   ok(C.cxReadiness().level === "red", "under 60 %: red");
   C.pathDeadlineStatus = () => ({ ok: false, eta: "2027-10-01" });

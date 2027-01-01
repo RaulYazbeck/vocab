@@ -35,7 +35,7 @@ import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
 import { spawnSync } from "node:child_process";
-import { ROOT, collectTexts, runtimeFile, runtimeSettings, runtimeTexts } from "./lib.mjs";
+import { ROOT, bare, collectTexts, runtimeFile, runtimeSettings, runtimeTexts } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf("--" + n); return i >= 0 ? args[i + 1] : d; };
@@ -189,7 +189,7 @@ for (const [text, kind, deck, lv, src] of found) {
   if (!now.has(text)) now.set(text, [kind, deck]);
   else if (kind === "w") now.get(text)[0] = "w";       // used as a word anywhere = a word
 }
-const chars = it => [...it].reduce((n, t) => n + t.length, 0);
+const chars = it => [...it].reduce((n, t) => n + bare(t).length, 0);
 console.log(`${lang}: levels ${levels.join(", ")}${verbs.size ? ` + ${verbs.size} verb(s): ${[...verbs].join(", ")}` : ""}`);
 for (const [s, set] of Object.entries(bySrc)) console.log(`  ${s.padEnd(11)} ${String(set.size).padStart(6)} phrases`);
 const added = [...now.keys()].filter(t => !kept.has(t)), dropped = [...kept.keys()].filter(t => !now.has(t));

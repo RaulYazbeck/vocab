@@ -87,7 +87,7 @@ const seen = await page.evaluate(async () => {
   while (pathSession === s && s.cur && n++ < 160) {
     const it = s.cur, scr = document.getElementById("path-screen"); if (!scr) break;
     kinds[it.t + (it.w && it.w.vx ? "-vx" : "")] = 1;
-    if (it.t === "cx" && (it.part === "testout" || it.part === "write")) bad.push("part " + it.part);
+    if (it.t === "cx" && (it.part === "testout" || it.part === "write" || it.part === "text")) bad.push("part " + it.part);
     if (it.golden) bad.push("golden");
     if (scr.querySelector(".p-meta, .p-chip, .tier-badge, .pips")) bad.push("decoded " + it.t);
     if (/🩹|badge|step up|Repair/i.test(scr.innerText)) bad.push("words: " + it.t);

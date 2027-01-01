@@ -67,6 +67,12 @@ export function loadApp(lang) {
 }
 export function evalIn(ctx, code) { return vm.runInContext(code, ctx); }
 
+// A line a man says in a text to listen to starts with "♂ " (js/audio.js AUDIO_MAN): a clip
+// of its own, made with the second voice (synth.py --man). The mark is never sent, so it
+// never counts.
+export const MAN = "♂ ";
+export const bare = text => text.startsWith(MAN) ? text.slice(MAN.length) : text;
+
 // Languages whose bare verb forms are read wrongly on their own, so a
 // conjugation card's form is spoken WITH its pronoun ("as" → "tu as",
 // "ai" → "j'ai", "puissent" → "qu'ils puissent"). French: silent endings and

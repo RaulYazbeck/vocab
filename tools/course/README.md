@@ -69,6 +69,28 @@ days or more to go. The first attempt is kept in `S.course.mock` (synced: the ea
 later ones are practice. The monthly mocks of before (`YYYY-MM`) are filed under the half they were
 taken in (`cxMockData`, at every read — a sync from a device not updated yet too).
 
+**Its listening** (since 30 Dec 2026; `js/course-mock.js`, screens `cxl…`): after the 20 questions, `cxrMockListen` picks one
+recording of 5 questions (two at B1: once every A2 lesson is done). `cxMockMark` makes the mark /20, help taken off (`CX_MOCK`: `x3`,
+half for the text). A mock under way lives in `S.course.mock.run[m]` (questions, answers, `ls`: the recordings with their
+hearings, help and notes), so it can be stopped at any point; the result keeps `ls` and the mark `s`. A result without `ls` is one of before:
+its 20 questions alone, never recounted. Left without its listening until the next mock opens, that part counts 0.
+
+**The player** (`js/course-play.js`, functions `rp…`; the sound itself `cxr…`): a recording is a clip a line, shown as one: ▶/⏸, a track with a part a
+line in the colour of who speaks, 0:12 / 1:04. The length is the recording's own, read off its clips (`audioLens`, audio.js); with the phone's voice it
+is estimated ("≈"). A pause keeps the exact place; any other sound, a call or leaving the app pauses it. Scrolled away while it plays, a small one
+stays at the top. Three modes: `exam` (a mock: ▶ and ⏸ only, `cxlHears` counts the hearings), `work` (an exercise, its questions open: also slower, from
+the start = one more listening, 5 s back `RP_BACKS` = 3 times a listening), `free` (handed in: a jump anywhere, ±5 s, and the sentence being said
+written under it — `rpSubs`, timed by the silences of the recording, `rpSubTimes`).
+
+**⚑** in the player: the sentence that sounds wrong (tools/audio/README.md, "A long text"). **Logged:** `cx_text` with the pauses, 5 s back and 🐢 of
+the exercise, `cx_listen` for the mock (start, pause, on, cut, end, help) and `again` for a recording heard once handed in; the usage report's day line: `▶(paused ×2, 5 s back ×3, slower ×1, heard again after ×1)`.
+
+    node tools/course/t-player.mjs [--lang fr] [--shots DIR]       # with the published recordings and real sound
+    node tools/course/t-spam.mjs [--lang fr] [--mode free|work|mock] [--seed N] [--secs 50]   # every button of the player in any order, as fast as can be
+
+**The day's big exercise** (`cxBigDue`): writing, text, writing, text, writing over a week; the text (`cxrTodayPick`) in turn to read and
+to listen to, kept in `S.course.td[day] = "id|missed|heard"`.
+
 In French (Session 11) the same screen is 🎓 Examen: the DELF B1 (`CXF_EXAM`), every string through
 `cxT`. Its mock also has a **text** (`cxMockText…`, course-de.js; `renderMockText`, course-ui.js): one
 writing prompt at my level, kept as a journal entry with `m` (the mock) and `k` (the checklist's ticks),
@@ -382,7 +404,11 @@ no text cut (`de.t-width`, `fr.t-width`).
 
 A text (`cxTexts`, format at the top of `js/course-read.js`): the right option first; whatever a *why*
 quotes in «…» must stand in the text word for word; `mock: true` (id `rd.m.…` / `ls.m.…`) keeps it for the mocks.
-`t-read` also checks that nothing outside `S.course.rd` moves.
+A man's lines: `voices: { Name: "m" }` in a dialogue, `voice: "m"` when he speaks alone. They're said by the second voice (`AUDIO_MAN`).
+`t-read` also checks that nothing outside what it should touch moves.
+
+    node tools/course/t-mock.mjs [--lang fr]                        # the mock's marks, help, stop and resume, two devices; the week; the texts to 15 August
+    node tools/course/t-mock-ui.mjs [--lang fr] [--shots DIR]       # the same on the screen, Today's texts, the logs
 
 ## Everything at once — `tools/check-all.mjs`
 

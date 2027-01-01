@@ -98,6 +98,14 @@ const r = await page.evaluate(async (CFG) => {
     cxCheckCur(); if (!r.answered) cxCheckCur();
   };
   const playRunner = () => { let k = 0; while (_cx && !_cx.done && k++ < 120) { cxAnswer(rnd() < P("course")); cxNext(); } if (_cx && _cx.done) cxFinish(); };
+  // (a text to read or to listen to, since 30 Dec 2026: every question answered, then on)
+  const playText = ok => {
+    const r = _cxr;
+    r.t.q.forEach((q, i) => { const j = r.ord[i].indexOf(ok() ? 0 : 1); document.querySelectorAll(".cxr-q")[i].querySelectorAll(".gs-opt")[j].click(); });
+    document.getElementById("cxr-check").click();
+    if (!r.done || !cxrDays()[studyToday()]) throw new Error("text not kept");
+    document.getElementById("cxr-done").click();
+  };
   const playWrite = () => {
     const min = cxJournalMin(_cj.p), words = Array.from({ length: min + 3 }, (_, i) => ["Ich", "wohne", "seit", "zwei", "Jahren", "in", "Zürich", "und", "lerne", "Deutsch."][i % 10]).join(" ");
     document.getElementById("cx-jtext").value = words; cxJournalCount(); cxJournalSubmit(); cxJournalDone();
@@ -124,6 +132,7 @@ const r = await page.evaluate(async (CFG) => {
       if (it.t === "sheet" || it.t === "cx" && it.part === "sheet") { if (!_gs || _gs.mode !== "path") { fail(`${studyToday()}: a sheet card without its viewer`); pathNext(); continue; } playSheet(); continue; }
       if (it.t === "cx") {
         if (it.part === "write") { if (!_cj) { pathNext(); continue; } playWrite(); continue; }
+        if (it.part === "text") { if (!_cxr || _cxr.t.id !== it.id) { pathNext(); continue; } playText(() => rnd() < P("course")); continue; }
         if (!_cx) { pathNext(); continue; }
         playRunner(); continue;
       }
