@@ -66,16 +66,21 @@ if (dir) await page.screenshot({ path: `${dir}/${app}-mock-sticky.png` });
 ok(await page.evaluate(() => __said.length) === 0 && await page.locator("#cxl-x3").isDisabled(), "nothing plays by itself; the third hearing waits for the first two");
 await page.evaluate(() => { __hold = true; }); await page.click("#cxl-go"); await page.waitForTimeout(80);
 await page.fill("#cxr-nt", "acht Uhr\n<b>Zettelwort</b>");
-ok(await page.locator("#cxl-go").count() === 0 && await page.locator("#cxl-tx").isDisabled(), "while it plays: no second start, no help"); if (dir) await page.screenshot({ path: `${dir}/${app}-mock-playing.png` });
+ok(await page.getAttribute("#cxl-go", "aria-label") === (FR ? "Pausa" : "Pause") && await page.locator("#cxl-tx").isDisabled(), "while it plays: ▶ is a pause, no help");
+// paused: the exact place kept, no hearing spent, and no way to go back or slower
+await page.click("#cxl-go"); await page.waitForTimeout(60); await shot("paused"); await spanish("paused");
+ok(await page.evaluate(() => !!_cxp && !_cxp.on && !cxrPlaying() && cxlRow().h === 1 && cxlRow().cut === 0) && await page.getAttribute("#cxl-go", "aria-label") === (FR ? "Reproducir" : "Play"), "paused: the same hearing waits");
+ok(await page.locator(".rp.exam .rp-b, .rp.exam .rp-knob, .rp.exam [role=slider]").count() === 0, "the mock's player: nothing to go back with, no slower speed");
+await page.click("#cxl-go"); await page.waitForTimeout(60); ok(await page.evaluate(() => cxrPlaying() && cxlRow().h === 1), "▶ again: it goes on, still the first hearing"); if (dir) await page.screenshot({ path: `${dir}/${app}-mock-playing.png` });
 await page.evaluate(() => { _cxp.i = 2; if (_cxp.o.onLine) _cxp.o.onLine(2); cxlLeave(); }); await page.waitForTimeout(60);
 await page.evaluate(() => { __hold = false; __said = []; renderMock(false); }); t = await text();
 ok(await page.evaluate(() => { const l = cxMockRun(cxMockState().m).ls[0]; return l.h === 1 && l.cut === 2; }) && await page.inputValue("#cxr-nt") === "acht Uhr\n<b>Zettelwort</b>", "left in the middle: the hearing isn't lost, my notes are there"); await shot("cut"); await spanish("cut short");
 await page.click("#cxl-go"); await page.waitForFunction(k => __said.length >= k, ls.lines.length - 2); await page.waitForFunction(() => !cxrPlaying());
 ok(JSON.stringify(await page.evaluate(() => __said)) === JSON.stringify(ls.lines.slice(2)), "it goes on from the line it stopped at");
 // the sound off: its place kept
-await page.evaluate(() => { __on = false; cxlDraw(); }); await shot("sound-off"); await spanish("sound off"); ok(await page.locator("#cxl-go").count() === 0, "sound off: it says so, with the button to turn it on"); await page.evaluate(() => cxlSound());
+await page.evaluate(() => { __on = false; cxlDraw(); }); await shot("sound-off"); await spanish("sound off"); ok(!(await page.locator("#cxl-go").isVisible()), "sound off: it says so, with the button to turn it on"); await page.evaluate(() => cxlSound());
 await page.evaluate(() => { __said = []; }); await page.click("#cxl-go"); await page.waitForFunction(k => __said.length >= k && !cxrPlaying(), ls.lines.length);
-ok(await page.locator("#cxl-go").count() === 0 && !(await page.locator("#cxl-x3").isDisabled()), "two hearings and no more — but the help");
+ok(await page.locator("#cxl-go").isDisabled() && !(await page.locator("#cxl-x3").isDisabled()), "two hearings and no more — but the help");
 // the help: its price first
 await page.click("#cxl-x3"); await page.waitForTimeout(80); const c3 = await page.evaluate(() => document.querySelector("#ac-yes").closest("div[role], .ac-box, .app-confirm, body").innerText);
 ok((FR ? /1 punto/ : /1 point/).test(c3) && (FR ? /3 puntos como máximo, en vez de 4/ : /3 points at most, instead of 4/).test(c3), "a third hearing: its price said first", c3.slice(-300)); if (dir) await page.screenshot({ path: `${dir}/${app}-mock-help.png` });
@@ -83,7 +88,7 @@ await page.click("#ac-no").catch(() => page.keyboard.press("Escape")); await pag
 ok(await page.evaluate(() => !cxMockRun(cxMockState().m).ls[0].x3), "Keep trying: nothing paid");
 await page.click("#cxl-x3"); await page.waitForTimeout(60); await page.click("#ac-yes"); await page.waitForTimeout(60);
 await page.click("#cxl-go"); await page.waitForFunction(() => cxMockRun(cxMockState().m).ls[0].h === 3 && !cxrPlaying());
-ok(await page.locator("#cxl-x3").isDisabled() && await page.locator("#cxl-go").count() === 0, "the third heard: once only");
+ok(await page.locator("#cxl-x3").isDisabled() && await page.locator("#cxl-go").isDisabled(), "the third heard: once only");
 ok(!(await text()).includes(ls.words), "the text still hidden");
 // the answers: four right; then in
 await page.evaluate(() => { [0, 0, 1, 0, 0].forEach((x, i) => { const j = cxlRow().ord[i].indexOf(x); document.querySelectorAll(".cxr-q")[i].querySelectorAll(".gs-opt")[j].click(); }); }); await shot("ready"); await spanish("ready");

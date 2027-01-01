@@ -75,6 +75,15 @@ half for the text). A mock under way lives in `S.course.mock.run[m]` (questions,
 hearings, help and notes), so it can be stopped at any point; the result keeps `ls` and the mark `s`. A result without `ls` is one of before:
 its 20 questions alone, never recounted. Left without its listening until the next mock opens, that part counts 0.
 
+**The player** (`js/course-play.js`, functions `rp…`; the sound itself `cxr…`): a recording is a clip a line, shown as one: ▶/⏸, a track with a part a
+line in the colour of who speaks, 0:12 / 1:04. The length is the recording's own, read off its clips (`audioLens`, audio.js); with the phone's voice it
+is estimated ("≈"). A pause keeps the exact place; any other sound, a call or leaving the app pauses it. Scrolled away while it plays, a small one
+stays at the top. Three modes: `exam` (a mock: ▶ and ⏸ only, `cxlHears` counts the hearings), `work` (an exercise, its questions open: also slower, from
+the start = one more listening, 5 s back `RP_BACKS` = 3 times a listening), `free` (handed in: a jump anywhere, ±5 s, and the sentence being said
+written under it — `rpSubs`, timed by the silences of the recording, `rpSubTimes`).
+
+    node tools/course/t-player.mjs [--lang fr] [--shots DIR]       # with the published recordings and real sound
+
 **The day's big exercise** (`cxBigDue`): writing, text, writing, text, writing over a week; the text (`cxrTodayPick`) in turn to read and
 to listen to, kept in `S.course.td[day] = "id|missed|heard"`.
 

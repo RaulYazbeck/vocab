@@ -51,12 +51,6 @@ function cxrKeep(id, right, of) {
 function cxrLines(t) { return (t.lines || []).map(l => Array.isArray(l) ? l : ["", l]); }
 // A line as it's said: a man's carries the mark of his voice (audio.js AUDIO_MAN).
 function cxrSay(t, [who, x]) { return ((who ? (t.voices || {})[who] : t.voice) === "m" ? AUDIO_MAN : "") + gsSayText(x); }
-// The people who speak in a recording, in the order they're heard: said before it starts,
-// so a question that names one makes sense by ear.
-function cxrWhoHtml(t) {
-  const who = [...new Set(cxrLines(t).map(l => String(l[0] || "").replace(/\s*:$/, "")).filter(Boolean))];
-  return who.length > 1 ? `<div class="cxr-who">💬 ${cxT("Speaking:")} ${who.map(escapeHtml).join(" · ")}</div>` : "";
-}
 // Is every line of it recorded? (No voice pack on this device: nothing to compare. A man's
 // line recorded so far in the usual voice only is recorded: audioFind plays that.)
 function cxrRecorded(t) {
@@ -150,34 +144,6 @@ function cxrMockDue(today = studyToday()) {
 // ── SCREENS ───────────────────────────────────
 // One text under way: { t, sel: [option index…], ord: [[…]…], done, m, plays, seen }
 let _cxr = null;
-// ── A RECORDING, LINE BY LINE ─────────────────
-// One at a time, CXR_GAP ms between two lines: a breath longer than a full stop inside one. o: from (the line to begin at), rate, alive()
-// (false: the page is gone), onLine(i), onEnd(), onCut(i) — the sound stopped without a
-// word (a call, a blocked player): where it stood.
-let _cxp = null;
-const CXR_GAP = 1100;
-function cxrRun(t, o = {}) {
-  cxrStop();
-  const L = cxrLines(t).map(l => cxrSay(t, l)), rate = o.rate || 0.85, p = _cxp = { t, o, i: 0, timer: 0 };
-  const live = () => _cxp === p && (!o.alive || o.alive());
-  const step = i => {
-    if (!live()) return;
-    clearTimeout(p.timer);
-    if (i >= L.length) { _cxp = null; if (o.onEnd) o.onEnd(); return; }
-    p.i = i;
-    if (o.onLine) o.onLine(i);
-    let said = false;
-    // (a line never takes this long: no end heard means the sound was cut)
-    p.timer = setTimeout(() => { if (live() && !said) { cxrStop(); if (o.onCut) o.onCut(i); } }, 9000 + L[i].length * 140 / Math.min(1, rate / 0.85));
-    speak(L[i], rate, { then: () => { if (said) return; said = true; setTimeout(() => step(i + 1), CXR_GAP); } });
-  };
-  step(Math.max(0, Math.min(o.from || 0, L.length - 1)));
-}
-function cxrPlaying() { return _cxp; }
-function cxrStop() { if (_cxp) { clearTimeout(_cxp.timer); _cxp = null; } if (typeof speakStop === "function") speakStop(); }
-// The line being said, marked in the text (once the text is there to read).
-function cxrMark(box, i) { if (box) box.querySelectorAll(".cxr-text p").forEach((p, j) => p.classList.toggle("now", j === i)); }
-
 // ── MY NOTES ──────────────────────────────────
 // A big box above the questions of a recording, in sight all the way down: for me only,
 // never graded. ⤢ makes it bigger. (Text to type stays at 16 px: a phone would zoom in.)
@@ -253,24 +219,18 @@ function cxrTextHtml(t, tap) {
   const L = cxrLines(t);
   return `<div class="cxr-text">${L.map(([who, x]) => `<p ${tap ? sayTapAttrs(cxrSay(t, [who, x])) : ""}>${who ? `<b>${escapeHtml(who)}</b> ` : ""}${gsMd(x)}</p>`).join("")}</div>`;
 }
+// The player (course-play.js), or why there is none.
 function cxrPlayHtml(r) {
   if (!(typeof audioOk === "function" && audioOk())) return `<div class="gr-unote">🔇 ${cxT("The voice is off: turn it on in ⚙️ Settings to listen.")}</div>`;
-  return `<div class="cxr-play"><button type="button" class="g-big-btn" id="cxr-play" onclick="cxrPlay()">▶ ${cxT(r.plays ? "Listen again" : "Listen")}</button>
-    <button type="button" class="g-sec-btn" onclick="cxrPlay(0.6)">🐢 ${cxT("Slower")}</button><button type="button" class="g-sec-btn" onclick="cxrStop()" aria-label="${cxT("Stop")}">⏹</button></div>
-    <div class="cxr-plays" id="cxr-plays">${cxrPlaysText(r)}</div>`;
+  const box = () => document.getElementById("cxr-box");
+  return rpHtml("text", r.t, r.done || r.seen ? "free" : "work", "cxr-play", {
+    left: () => RP_BACKS - (r.backs || 0), back: () => { r.backs = (r.backs || 0) + 1; },
+    alive: () => _cxr === r && !!document.getElementById("cxr-play"),
+    onStart: () => { r.backs = 0; if (!r.done) r.plays++; },
+    onLine: i => cxrMark(box(), i), onEnd: () => cxrMark(box(), -1),
+    say: () => ({ sub: r.done ? "" : cxrPlaysText(r) + (r.backs ? " · " + cxT(RP_BACKS - r.backs === 1 ? "5 seconds back: 1 left" : "5 seconds back: {0} left", RP_BACKS - r.backs) : "") }) });
 }
 function cxrPlaysText(r) { return r.plays ? cxT(r.plays === 1 ? "Played once" : "Played {0} times", r.plays) : cxT("Read the questions first, then listen: twice, as in an exam."); }
-function cxrPlay(rate = 0.85) {
-  const r = _cxr;
-  if (!r) return;
-  if (!r.done) r.plays++;
-  const p = document.getElementById("cxr-plays"), b = document.getElementById("cxr-play");
-  if (p) p.textContent = cxrPlaysText(r);
-  if (b) b.textContent = "▶ " + cxT("Listen again");
-  // (line by line — and no further once the page is left)
-  const box = () => document.getElementById("cxr-box");
-  cxrRun(r.t, { rate, alive: () => _cxr === r && !!document.getElementById("cxr-play"), onLine: i => cxrMark(box(), i), onEnd: () => cxrMark(box(), -1) });
-}
 // The questions, a b c. pick: the function a tap calls.
 function cxrQsHtml(t, ord, sel, done, pick) {
   return t.q.map((q, i) => `<div class="cxr-q"><div class="cxr-qt">${i + 1}. ${escapeHtml(q.q)}</div><div class="gs-opts">${ord[i].map((oi, j) => {
@@ -307,9 +267,10 @@ function cxrDraw() {
   (r.host || document.getElementById("main-screen")).innerHTML = `<div class="${r.host ? "gs-viewer cx-run" : "screen grammar gs-screen"} cxr ${r.m ? "ex-run" : ""}" id="cxr-box" style="${r.m ? CX_EXAM_STYLE : r.host ? cxStyle(0) : ""}">
     ${top}
     <div class="cxr-h"><b>${escapeHtml(ear && !r.done && !r.seen ? t.kind : t.title)}</b><span>${t.lv}${ear && !r.done && !r.seen ? "" : " · " + escapeHtml(t.kind)}</span></div>
-    ${ear ? (r.done || r.seen ? "" : cxrWhoHtml(t)) + cxrPlayHtml(r) : ""}${note ? `<div class="cxr-stick">${note}</div>` : ""}${!ear || r.done || r.seen ? cxrTextHtml(t, r.done) : ""}
+    ${ear ? cxrPlayHtml(r) + (note ? `<div class="cxr-stick">${note}${rpMiniHtml("text")}</div>` : rpMiniHtml("text", true)) : ""}${!ear || r.done || r.seen ? cxrTextHtml(t, r.done) : ""}
     ${ear && !r.done && !r.seen && !r.m ? `<button type="button" class="tc-link cxr-cant" onclick="cxrShow()">${cxT("Can't listen now? Read it instead")}</button>` : ""}
     ${gloss}${qs}${res}<div class="cxr-act">${act}</div></div>`;
+  if (ear) rpMount();
 }
 function cxrPick(i, oi) {
   const r = _cxr;
@@ -325,13 +286,14 @@ function cxrCheck() {
   cxrStop();
   cxrNote();
   r.done = true;
+  const pl = _rp.get("text") || {};
   const right = r.sel.filter(x => x === 0).length, fresh = !cxrGet(r.t.id);
   // (one line of the day's plan: Today's card, or the same thing done from Practise)
   const big = !r.m && cxrIsDays(r, fresh), missed = r.sel.map((x, i) => x === 0 ? 0 : i + 1).filter(Boolean);
   if (!(r.t.k === "listen" && r.seen)) cxrKeep(r.t.id, right, r.t.q.length);
   // (the mock's: the first try is the one kept)
   if (r.m && !cxrMockGot(r.m, r.t.k)) { S.course.rd[cxrMockKey(r.m, r.t.k)] = { r: right, t: r.t.q.length }; saveState(); }
-  if (typeof logEvent === "function") logEvent("cx_text", { id: r.t.id, right, n: r.t.q.length, m: r.m || "", where: r.host ? "path" : "menu", day: big, h: r.plays, seen: r.seen, notes: r.nt.length, miss: missed.join(",") });
+  if (typeof logEvent === "function") logEvent("cx_text", { id: r.t.id, right, n: r.t.q.length, m: r.m || "", where: r.host ? "path" : "menu", day: big, h: r.plays, seen: r.seen, hold: pl.holds || 0, back: pl.back || 0, slow: !!pl.slow, notes: r.nt.length, miss: missed.join(",") });
   if (big) {
     cxrKeepDay(r.t.id, missed, r.plays);
     // It counts one right answer of the day, whatever the score — like a text written

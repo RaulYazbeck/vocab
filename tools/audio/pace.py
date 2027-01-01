@@ -12,7 +12,8 @@ Step 1 is done by synth.py for the decks in LONG. Steps 2 and 3, before packing:
 
     WHISPER_DIR=… python3 tools/audio/pace.py --lang de
 
-Each new clip once (work/<lang>/paced.json remembers which, by its content).
+Each new clip once (work/<lang>/paced.json remembers which, by its content). The same listening notes the
+words Whisper hears differently, clip by clip (work/<lang>/odd.json): numbers and silent letters, mostly.
 """
 import re
 
@@ -72,6 +73,8 @@ def spread(x, sr, times, text, gap=GAP):
     db = 20 * np.log10(smooth / np.percentile(rms, 95))
     cuts, told = [], []
     for i, kind in breaks(text):
+        if "?" in times[max(0, i - 1):i + 3]:               # no sure time next to it: left alone
+            continue
         a = next((times[j][1] for j in range(i, -1, -1) if times[j]), None)
         b = next((times[j][0] for j in range(i + 1, len(times)) if times[j]), None)
         if a is None or b is None:
@@ -115,10 +118,12 @@ def main():
     import json
     import os
     import sys
+    import numpy as np
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import listen
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lang", required=True)
+    ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
     W = os.path.join(os.path.dirname(os.path.abspath(__file__)), "work", a.lang)
     log = os.path.join(W, "paced.json")
@@ -128,24 +133,55 @@ def main():
     for t in json.load(open(W + "/texts.json")):
         p = f"{W}/wav/{t['key']}.wav"
         text = t["text"].lstrip("♂ ")
-        if set(t.get("decks") or [t.get("deck")]) <= LONG and breaks(text) and os.path.exists(p) and done.get(t["key"]) != sha(p):
+        if set(t.get("decks") or [t.get("deck")]) <= LONG and os.path.exists(p) and done.get(t["key"]) != sha(p):
             todo.append((t["key"], text, p))
-    print(f"{a.lang}: {len(todo)} long texts to pace")
+    print(f"{a.lang}: {len(todo)} long texts to pace and check", flush=True)
     if not todo:
         return
-    ear, had, longer = listen.Ear(), {}, 0
-    for n, (key, text, p) in enumerate(todo, 1):
+    import difflib
+    oddp = os.path.join(W, "odd.json")
+    odd = json.load(open(oddp)) if os.path.exists(oddp) else {}
+    for _, text, _ in todo:
+        odd.pop(text, None)
+    ear, had, longer = listen.Ear(a.threads), {}, 0
+    same = lambda t: "".join(listen.plain(t))
+    gap = np.zeros(int(0.7 * listen.SR), np.float32)
+    groups, size = [[]], 0                              # short ones together, 28 s at a time
+    for key, text, p in todo:
         x, sr = listen.read(p)
-        y, told = spread(x, sr, ear.align(listen.to16k(x, sr), text, a.lang), text)
-        if len(y) != len(x):
-            listen.write(p, y, sr)
-            longer += 1
-        for kind, h, _ in told:
-            had.setdefault(kind, []).append(h)
-        done[key] = sha(p)
-        if n % 50 == 0 or n == len(todo):
-            json.dump(done, open(log, "w"))
-            print(f"  {n}/{len(todo)}  {longer} made longer", flush=True)
+        y = listen.to16k(x, sr)
+        if groups[-1] and size + len(y) > 28 * listen.SR:
+            groups.append([])
+            size = 0
+        groups[-1].append((key, text, p, x, sr, y))
+        size += len(y) + len(gap)
+    n = 0
+    for g in groups:
+        whole = " ".join(text for _, text, *_ in g)
+        x16 = np.concatenate([part for c in g for part in (c[5], gap)])
+        times, heard = ear.both(x16, whole, a.lang) if len(x16) <= 30 * listen.SR else ear.far(x16, whole, a.lang)
+        at = wi = 0
+        for key, text, p, x, sr, y in g:
+            k = len(text.split())
+            mine = [(t[0] - at, t[1] - at) if isinstance(t, tuple) else t for t in times[wi:wi + k]]
+            wi, at = wi + k, at + (len(y) + len(gap)) / listen.SR
+            z, told = spread(x, sr, mine, text)
+            if len(z) != len(x):
+                listen.write(p, z, sr)
+                longer += 1
+            for kind, h, _ in told:
+                had.setdefault(kind, []).append(h)
+            done[key] = sha(p)
+        if same(heard) != same(whole):                  # which one? the words that differ, with their clip
+            want = [(w, c[1]) for c in g for w in listen.plain(c[1])]
+            got = listen.plain(heard)
+            for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [w for w, _ in want], got, autojunk=False).get_opcodes():
+                if op != "equal":
+                    odd.setdefault(want[min(i1, len(want) - 1)][1], []).append(f"{' '.join(w for w, _ in want[i1:i2]) or '-'} → {' '.join(got[j1:j2]) or '-'}")
+        n += len(g)
+        json.dump(done, open(log, "w"))
+        json.dump(odd, open(oddp, "w"), ensure_ascii=False, indent=1)
+        print(f"  {n}/{len(todo)}  {longer} made longer, {len(odd)} with a word heard differently", flush=True)
     for kind, v in had.items():
         v.sort()
         print(f"  {kind}: {len(v)} pauses, Google's own: middle {v[len(v) // 2]:.2f} s, 1 in 10 under {v[len(v) // 10]:.2f} s, "

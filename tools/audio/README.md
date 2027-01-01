@@ -165,6 +165,9 @@ The texts to read and listen to (deck `_course:read`, sentences only) are sent a
 `[pause]` after a full stop, `?`, `!`, `:` and `;`, and `[pause short]` after a comma (`pace.py`, `mark()`; not inside *4. Mai* or *St. Moritz*).
 The marks are counted in the characters. Then, before packing, `pace.py --lang de` gives at least 1.05 s / 0.7 s / 0.38 s where Google stopped
 for less, in the quietest spot between the two words: no word is ever split. The app leaves 1.1 s between two lines (`CXR_GAP`).
+In the same listening it notes the words Whisper hears differently (`work/<lang>/odd.json`): numbers and silent letters mostly; the rest is to be
+listened to and, if it's wrong, made again (`synth.py --redo-file`, then `pace.py` once more).
+In the pack these texts have 8 files of their own, each text whole in one (`pack.mjs`, `READ_SHARDS`).
 
 ### A word said with a foreign accent, cut, or with a breath
 

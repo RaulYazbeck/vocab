@@ -62,30 +62,38 @@ function renderMockListen(m) {
   document.getElementById("main-screen").innerHTML = `<div class="screen grammar gs-screen cxr ex-run cxl" id="cxl-page" style="${CX_EXAM_STYLE}">
     <div class="screen-top"><div class="screen-label">🎓 ${cxT("The mock's listening")}</div>${cxBackHtml("cxlLeave()", cxT("Exam"))}</div>
     <div class="cxr-h"><b>${escapeHtml(t.kind)}</b><span>${rows.length > 1 ? cxT("Recording {0} of {1}", k + 1, rows.length) + " · " : ""}${cxT("{0} questions", t.q.length)}</span></div>
-    ${cxrWhoHtml(t)}<div class="cxl-play" id="cxl-play"></div>
-    <div class="cxr-stick"><div class="cxl-prog" id="cxl-prog" hidden><span></span><i><b></b></i></div>${cxrNotesHtml(row.nt, "cxlNote()")}</div>
+    <div id="cxl-off"></div>${rpHtml("mock", t, "exam", "cxl-go", { go: cxlPlay, say: cxlSay, ...cxlHears(_cxl) })}
+    <div class="cxr-stick">${cxrNotesHtml(row.nt, "cxlNote()")}${rpMiniHtml("mock")}</div>
     <div id="cxl-text"></div>
     ${cxrQsHtml(t, row.ord, row.sel, false, "cxlPick")}
     <div id="cxl-help"></div>
     <div class="cxr-act" id="cxl-act"></div></div>`;
   cxlDraw();
+  rpMount();
   scrollPageTop();
   if (typeof logScreen === "function") logScreen("mocklisten");
+}
+// What the player says, and when its ▶ has nothing left to play.
+function cxlSay() {
+  const row = cxlRow(), r = _cxl;
+  if (!row) return {};
+  const h = row.h || 0, all = CX_MOCK.hear + (row.x3 ? 1 : 0), left = all - h;
+  if (cxrPlaying()) return { label: cxT("Hearing {0} of {1}", h, all), sub: cxT("⏸ whenever you like: it goes on from the same place.") };
+  if (cxrUnder(r.t)) return { label: cxT("Go on listening"), sub: cxT("Hearing {0} of {1}, paused.", h, all) };
+  if (row.cut >= 0 && h > 0) return { label: cxT("Go on listening"), sub: cxT("Hearing {0} was cut short: it goes on from there, nothing is lost.", h) };
+  if (!h) return { label: cxT("Start the recording"), sub: cxT("Read the questions first. You can hear it twice; it starts when you press.") };
+  if (left > 0) return { label: cxT(row.x3 && h >= CX_MOCK.hear ? "Start your third hearing" : "Start your second hearing"), sub: cxT(left === 1 ? "1 hearing left" : "{0} hearings left", left) };
+  return { label: cxT(row.x3 ? "All three hearings used." : "Both hearings used."), sub: "", off: true };
 }
 // What changes as I go: the player, the help, the hand-in button — never the notes (I may be typing).
 function cxlDraw() {
   const row = cxlRow(), t = _cxl && _cxl.t, on = !!cxrPlaying(), $ = id => document.getElementById(id);
   if (!row || !$("cxl-page")) return;
   const sound = typeof audioOk === "function" && audioOk(), h = row.h || 0, cut = row.cut >= 0 && h > 0, all = CX_MOCK.hear + (row.x3 ? 1 : 0), left = all - h;
-  const btn = (txt, sub) => `<button type="button" class="g-big-btn cxl-go" id="cxl-go" onclick="cxlPlay()">${txt}</button>${sub ? `<div class="cxr-plays">${sub}</div>` : ""}`;
-  $("cxl-play").innerHTML = on ? `<div class="cxl-on" role="status"><span class="cxl-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${cxT("Hearing {0} of {1}", h, all)}</div>`
-    : !sound ? `<div class="gr-unote cxl-off">🔇 ${cxT(typeof mutedToday === "function" && mutedToday() ? "The app is muted until tomorrow. Your place is kept: turn the sound on to listen." : "The sound is off. Your place is kept: turn it on to listen.")}</div><button type="button" class="g-big-btn" onclick="cxlSound()">🔊 ${cxT("Turn the sound on")}</button>`
-    : cut ? btn(`▶ ${cxT("Go on listening")}`, cxT("Hearing {0} was cut short: it goes on from there, nothing is lost.", h))
-    : !h ? btn(`▶ ${cxT("Start the recording")}`, cxT("Read the questions first. You can hear it twice; it starts when you press."))
-    : left > 0 ? btn(`▶ ${cxT(row.x3 && h >= CX_MOCK.hear ? "Start your third hearing" : "Start your second hearing")}`, cxT(left === 1 ? "1 hearing left" : "{0} hearings left", left))
-    : `<div class="cxr-plays cxl-none">${cxT(row.x3 ? "All three hearings used." : "Both hearings used.")}</div>`;
-  const pr = $("cxl-prog");
-  pr.hidden = !on;
+  $("cxl-off").innerHTML = sound ? "" : `<div class="gr-unote cxl-off">🔇 ${cxT(typeof mutedToday === "function" && mutedToday() ? "The app is muted until tomorrow. Your place is kept: turn the sound on to listen." : "The sound is off. Your place is kept: turn it on to listen.")}</div><button type="button" class="g-big-btn cxl-sound" onclick="cxlSound()">🔊 ${cxT("Turn the sound on")}</button>`;
+  const pl = document.querySelector('.rp[data-rp="mock"]');
+  if (pl) pl.hidden = !sound;
+  rpPaint();
   // the help: what each costs, before it's asked
   const p3 = cxlPrice("x3"), pt = cxlPrice("tx");
   $("cxl-help").innerHTML = `<div class="cxl-help"><div class="cxl-help-h">🆘 ${cxT("Stuck? Extra help costs points")}</div>
@@ -122,44 +130,39 @@ function cxlHelp(k) {
 function cxlSound() { if (typeof mutedToday === "function" && mutedToday() && typeof toggleQuiet === "function") toggleQuiet(); setSoundPref("sound", true); cxlDraw(); }
 
 // ── A HEARING ─────────────────────────────────
-// Counted when it starts. Cut, it goes on from the line it stopped at (row.cut).
+// Counted when it starts. Paused, it goes on from the same word; cut (the page left, the app
+// closed), from the line it stopped at (row.cut).
 function cxlPlay() {
   const row = cxlRow(), r = _cxl;
   if (!row || cxrPlaying()) return;
+  if (cxrUnder(r.t)) return cxrResume();
   const again = row.cut >= 0 && row.h > 0, max = CX_MOCK.hear + (row.x3 ? 1 : 0);
   if (!again) { if ((row.h || 0) >= max) return; row.h = (row.h || 0) + 1; row.cut = 0; }
-  const n = cxrLines(r.t).length, from = again ? row.cut : 0;
+  const from = again ? row.cut : 0;
   cxlSave();
   cxlLog(again ? "go" : "start", { h: row.h, at: from });
-  cxlWake(true);
-  cxrRun(r.t, { from, alive: () => _cxl === r && !!document.getElementById("cxl-page"),
-    onLine: i => {
-      const w = cxlRow();
-      if (!w) return;
-      w.cut = i;
-      cxlSave();
-      const box = document.getElementById("cxl-prog");
-      if (box) { box.hidden = false; box.querySelector("span").textContent = "🔊 " + cxT("Hearing {0} of {1}", w.h, max); box.querySelector("b").style.width = Math.round((i + 0.5) / n * 100) + "%"; }
-    },
-    onEnd: () => { const w = cxlRow(); if (w) delete w.cut; cxlSave(); cxlLog("end", { h: row.h }); cxlWake(false); cxlDraw(); },
-    onCut: i => { cxlSave(); cxlLog("cut", { h: row.h, at: i }); cxlWake(false); cxlDraw(); } });
+  rpStart(_rp.get("mock"), from);
   cxlDraw();
 }
-// Cut by me (leaving) or by the phone (the app hidden): its place is already saved.
+// What the player calls while it plays.
+function cxlHears(r) {
+  const h = () => (cxlRow() || {}).h || 0;
+  return {
+    alive: () => _cxl === r && !!document.getElementById("cxl-page"),
+    line: () => { const w = cxlRow() || {}; return w.cut >= 0 && w.h > 0 ? w.cut : (w.h || 0) >= CX_MOCK.hear + (w.x3 ? 1 : 0) ? 999 : 0; },
+    onLine: i => { const w = cxlRow(); if (w) { w.cut = i; cxlSave(); } },
+    onHold: held => { const w = cxlRow(); cxlSave(); cxlLog(held ? "pause" : "on", { h: h(), at: w ? w.cut : 0 }); cxlDraw(); },
+    onEnd: () => { const w = cxlRow(); if (w) delete w.cut; cxlSave(); cxlLog("end", { h: h() }); cxlDraw(); },
+    onCut: i => { cxlSave(); cxlLog("cut", { h: h(), at: i }); cxlDraw(); } };
+}
+// The page left (its place is already saved) — or the app hidden: it waits, paused.
 function cxlCut(why) {
-  if (!_cxl || !cxrPlaying() || cxrPlaying().t !== _cxl.t || !document.getElementById("cxl-page")) return;
+  if (!_cxl || !cxrUnder(_cxl.t) || !document.getElementById("cxl-page")) return;
+  if (why === "hidden") { if (cxrPlaying()) cxrPause(); return; }
   const row = cxlRow();
-  cxrStop(); cxlSave(); cxlWake(false);
+  cxrStop(); cxlSave();
   cxlLog("cut", { h: row ? row.h : 0, at: row ? row.cut : 0, why });
   cxlDraw();
-}
-// The screen stays on while it plays: a phone that locks would cut it.
-async function cxlWake(on) {
-  const r = _cxl;
-  try {
-    if (!on) { if (r && r.wake) { const w = r.wake; r.wake = null; await w.release(); } return; }
-    if (r && navigator.wakeLock) { const w = await navigator.wakeLock.request("screen"); if (_cxl === r && cxrPlaying()) r.wake = w; else await w.release(); }
-  } catch (e) {}
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden && _cxl && document.getElementById("cxl-page")) { cxlCut("hidden"); cxlSave(); } });
 
@@ -174,9 +177,9 @@ function cxlPick(i, oi) {
   cxlDraw();
 }
 // The recording was handed in on another device while this page was open.
-function cxlGone() { cxrStop(); cxlWake(false); _cxl = null; renderExam(); }
+function cxlGone() { cxrStop(); _cxl = null; renderExam(); }
 function cxlLeave() {
-  cxlCut("left"); cxlSave(); cxlWake(false); cxrStop();
+  cxlCut("left"); cxlSave(); cxrStop();
   _cxl = null;
   cxlSaved();
   renderExam();
@@ -189,7 +192,7 @@ function cxlSend() {
   const go = () => {
     const w = _cxl === r && cxlRow();
     if (!w) return;
-    cxrStop(); cxlWake(false);
+    cxrStop();
     cxlSave();
     if (typeof dayNoteStudy === "function") dayNoteStudy();
     w.done = 1;
@@ -247,6 +250,7 @@ function renderMockResult(m, fresh = false) {
     ${recs ? `<div class="gr-h">🎧 ${cxT("The listening, again")}</div>${recs}` : ""}
     ${missed ? `<div class="gr-h">📝 ${cxT("The questions to look at again")}</div><div class="ex-miss">${missed}</div>` : ""}
     <div class="cxr-act">${next}<button class="${next ? "g-sec-btn" : "g-big-btn"}" id="cx-done" onclick="cxlOut(renderExam)">${cxT(next ? "Later" : "Done ✓")}</button></div></div>`;
+  rpMount();
   scrollPageTop();
   if (fresh) { if (pct >= 60) { if (typeof playSuccess === "function") playSuccess(); } if (pct >= 80 && typeof rewardConfetti === "function") rewardConfetti(30); }
   if (typeof logScreen === "function") logScreen("mockresult");
@@ -269,15 +273,17 @@ function cxlRecHtml(l, i, n, fresh) {
   const ord = t.q.map(q => q.o.length === 2 ? cxrOrder(q.o) : q.o.map((_, j) => j).sort((a, b) => q.o[a] < q.o[b] ? -1 : 1));
   const on = typeof audioOk === "function" && audioOk();
   return `<details class="ex-rec" id="ex-rec-${i}" ${fresh && i === 0 ? "open" : ""}><summary><span>${n > 1 ? `${i + 1}. ` : ""}${escapeHtml(t.title)}<small>${t.lv} · ${escapeHtml(t.kind)} · ${cxT(l.h === 1 ? "heard once" : "heard {0} times", l.h || 0)}</small></span><b>${l.r}/${l.t}</b></summary>
-    ${on ? `<div class="cxr-play"><button type="button" class="g-big-btn" onclick="cxlAgain(${i})">▶ ${cxT("Listen again")}</button><button type="button" class="g-sec-btn" onclick="cxlAgain(${i}, 0.6)">🐢 ${cxT("Slower")}</button><button type="button" class="g-sec-btn" onclick="cxrStop();cxrMark(document.getElementById('ex-rec-${i}'), -1)" aria-label="${cxT("Stop")}">⏹</button></div><div class="cxr-plays">${cxT("Tap a line to hear it alone.")}</div>` : ""}
+    ${on ? cxlAgainHtml(i, t, l.id) : ""}
     ${cxrTextHtml(t, on)}${cxrGlossHtml(t)}
     ${cxrQsHtml(t, ord, l.sel, true, "")}
     ${l.nt ? `<div class="ex-nt"><b>📝 ${cxT("My notes")}</b><div>${escapeHtml(l.nt)}</div></div>` : ""}</details>`;
 }
-function cxlAgain(i, rate = 0.85) {
-  const res = _cxlRes && cxMockData().hist[_cxlRes.m], l = res && (res.ls || [])[i], t = l && CXR.byId[l.id], r = _cxlRes;
-  if (!t) return;
-  const box = () => document.getElementById("ex-rec-" + i);
-  if (typeof logEvent === "function") logEvent("cx_listen", { a: "again", id: l.id, m: r.m });
-  cxrRun(t, { rate, alive: () => _cxlRes === r && !!document.getElementById("cxl-res"), onLine: j => cxrMark(box(), j), onEnd: () => cxrMark(box(), -1) });
+// The player of a recording handed in: the text under it follows.
+function cxlAgainHtml(i, t, id) {
+  const r = _cxlRes, box = () => document.getElementById("ex-rec-" + i);
+  return rpHtml("rec" + i, t, "free", "cxl-again-" + i, { alive: () => _cxlRes === r && !!document.getElementById("cxl-res"),
+    onStart: () => { if (typeof logEvent === "function") logEvent("cx_listen", { a: "again", id, m: r.m }); },
+    onLine: j => cxrMark(box(), j), onEnd: () => cxrMark(box(), -1),
+    say: () => ({ sub: cxT("Tap a line to hear it alone.") }) }) + rpMiniHtml("rec" + i, true);
 }
+function cxlAgain(i) { rpGo("rec" + i); }

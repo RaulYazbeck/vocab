@@ -1565,24 +1565,26 @@ What's left of it:
 
 ---
 
+## ▶ The player of the recordings (1 Jan 2027)
+
+Asked for by the learner: play / pause, where it stands over how long it is, in the exercises and in the mock. `js/course-play.js` (README of the
+course, "The player"). Decisions, the learner's: −5 s is limited to **3 a listening** while the questions are open, no +5 s and no jump on the track
+(else one hunts the answers instead of listening); once handed in everything opens, with the sentence being said written under it. The mock: play and
+pause only. Proposed, not decided: no −5 s at all in the first listening.
+
 ## Voice: what's left
 
 **1 January 2027, after Google's month turned: every short sentence is recorded** (German 348, French 1,040: 53,744 characters, 0 refused), each
 heard by Whisper afterwards (`check.py`), the few with a swallowed word or a cut end made again. The three German recordings of voice log
 c7353dc0814f too (Kreditkarte, Religion, streng: said after a few German words that are cut off again, `"after"` in `overrides/de.json`).
 
-**Left: the long texts** (`_course:read`), waiting for the learner's yes to one German and one French sample (`ls.m.sleep`, `ls.someone`; page
-`tools/audio/work/listen-1-january.html`). New way of saying them (README, "The long texts"): a little slower, a real stop at every full stop
-and comma. The 119 German lines recorded earlier the old way are made again, so that a text has one pace. About 103,000 + 105,000 characters.
+**Then, with the learner's yes, every long text** (`_course:read`: German 717, French 796, the 119 older German lines made again so that a text
+has one pace). Woman: Aoede. Man: **Charon** in both, chosen by ear (men's German at normal speed — slowed down he sounds like a robot — everything
+else at 0.9). Pauses chosen by ear too: `GAP` 1.05 / 0.7 / 0.38 s, `CXR_GAP` 1.1 s between two lines. Each one heard by Whisper (`pace.py`).
+In the pack a text is whole in one of 8 files (`READ_SHARDS`), so that opening one reads one small file.
 
-1. The learner's answers so far: the woman's voice is good; pauses between A and B (done: `GAP` 1.05 / 0.7 / 0.38, `CXR_GAP` 1100); another man, Charon's
-   German sounds like a robot (slowed to 0.9 he goes flat: the men's German is now said at normal speed, `MAN_RATE`). Open: which man, in each language
-   (`tools/audio/work/listen-men.html`: Schedar, Algenib, Enceladus, Umbriel, Iapetus, Algieba). Then `--man`.
-2. `synth.py --lang de`, `--lang fr`; `pace.py`, `check.py` for both; `run_all.py pack`.
-3. `status.mjs --lang de --strict`, `--lang fr --strict`; empty `tools/audio/state/waiting.json`; `node tools/audio/tests/run.mjs`; commit `audio/`
-   and `tools/audio/state` together.
-
-Until then the phone's own voice says them, everywhere: the mock and Today work the same.
+**State, 1 Jan, 10:35 UTC:** all recorded (287,159 characters this January), **not in the packs yet**: Whisper is listening to them on the recording
+machine. Then `pack.mjs`, `waiting.json` emptied, the voice tests. Until then the phone's own voice says them.
 
 **26 Dec 2026 — five 💬 units, recorded** (asked for by the learner: German first, up to 985,000 for this December only). `s3.food`, `s3.health`, `s3.home`,
 `s3.work`, `s3.office` whole with their sheets, and the two sheets of `s2.conj4`: 942 clips, 34,767 characters, 0 refused. German **71,922 / 72,270**.

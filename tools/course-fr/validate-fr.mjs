@@ -37,7 +37,7 @@ checkTexts(C, "fr", ok);
 // ── files ──
 {
   const listed = courseFiles("fr"), de = courseFiles("de");
-  const onDisk = ["js/course-fr.js", "js/course-de.js", "js/course-read.js", "js/course-ui.js", "js/course-mock.js", ...fs.readdirSync(path.join(ROOT, "js/course/fr")).filter(f => f.endsWith(".js")).map(f => "js/course/fr/" + f)];
+  const onDisk = ["js/course-fr.js", "js/course-de.js", "js/course-read.js", "js/course-play.js", "js/course-ui.js", "js/course-mock.js", ...fs.readdirSync(path.join(ROOT, "js/course/fr")).filter(f => f.endsWith(".js")).map(f => "js/course/fr/" + f)];
   onDisk.forEach(f => ok(listed.includes(f), `fr/index.html loads ${f}`));
   ok(listed[0] === "js/course-fr.js" && listed[1] === "js/course-de.js" && listed[2] === "js/course/fr/plan.js" && listed[listed.length - 1] === "js/course-mock.js", "the French side first, then the engine and the skeleton, the screens last");
   ok(listed.indexOf("js/course/fr/es.js") === listed.length - 3 && listed[listed.length - 2] === "js/course-ui.js", "the Spanish (es.js) right before the screens");

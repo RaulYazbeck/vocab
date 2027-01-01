@@ -506,7 +506,7 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   if (audioBare(text) !== String(text) && !AUDIO.manifest.idx[audioKey(text)]) text = audioBare(text); // (a man's line in the usual voice)
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
   const then = opts && typeof opts.then === "function" ? opts.then : null;
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then);
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then, opts || {});
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }
@@ -515,7 +515,9 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
 // happens. onFail(reason) is called, once, if the clip can't be read or
 // played (reason = a DOMException name, e.g. NotAllowedError). onEnd, if
 // given, once the clip has played to its end (speakLines' next line).
-function _audioPlayEntry(e, rate, my, onFail, onEnd) {
+// x (the player of a long recording, course-play.js): at — the second to start
+// from; onPause — the sound stopped before its end (a call, the headphones).
+function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
   const m = AUDIO.manifest;
   const fail = why => { if (my === AUDIO.seq) onFail(why); };
   return _audioShardBytes(e[0]).then(buf => {
@@ -524,17 +526,51 @@ function _audioPlayEntry(e, rate, my, onFail, onEnd) {
     const url = URL.createObjectURL(blob);
     const el = _audioEl();
     const old = AUDIO.url; AUDIO.url = url;
-    el.onended = el.onerror = null;
+    el.onended = el.onerror = el.onpause = el.onloadedmetadata = null;
     el.src = url;
+    AUDIO.cur = my;                                    // (the clip in the player is this request's)
     if (old) URL.revokeObjectURL(old);
     el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true;
     el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE));
     el.onerror = () => fail(el.error && el.error.code === 4 ? "NotSupportedError" : "MediaError");
     el.onended = () => { _audioFlagHideSoon(); if (onEnd && my === AUDIO.seq) onEnd(); };
+    if (x.at > 0) { const go = () => { try { el.currentTime = x.at; } catch (err) {} }; if (el.readyState >= 1) go(); else el.onloadedmetadata = go; }
+    if (x.onPause) el.onpause = () => { if (!el.ended && my === AUDIO.seq) x.onPause(); };
     const p = el.play();
     if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText) _audioFlagShow(); }, () => {});
     if (p && p.catch) return p.catch(err => fail((err && err.name) || "PlayError"));
   }).catch(() => fail("ReadError"));
+}
+// ── A LONG RECORDING (course-play.js) ─────────
+// Its clip under way: where it stands, held, carried on, at another speed. my: the request
+// it was started with (AUDIO.seq) — anything else said since, and the clip isn't its any more.
+function audioAt(my) { const el = AUDIO.el; return my === AUDIO.seq && my === AUDIO.cur && el && el.src ? el.currentTime || 0 : null; }
+function audioHold() { try { if (AUDIO.el) AUDIO.el.pause(); } catch (e) {} }
+function audioGoOn(my, onFail) {
+  const el = AUDIO.el;
+  if (my !== AUDIO.seq || my !== AUDIO.cur || !el || !el.src || el.ended) return false;
+  const p = el.play();
+  if (p && p.catch) p.catch(() => { if (my === AUDIO.seq && onFail) onFail(); });
+  return true;
+}
+function audioRateNow(rate) { if (AUDIO.el) AUDIO.el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE)); }
+// How long each text's recording lasts, in seconds (null: none on this device). Read off the
+// clip itself: an Ogg file ends with its number of samples (48,000 a second), no need to decode it.
+function audioLens(texts) {
+  return Promise.all(texts.map(t => {
+    const e = audioReady() ? audioFind(t) : null;
+    if (!e || !AUDIO.have.has(e[0])) return null;
+    return _audioShardBytes(e[0]).then(buf => _audioLen(new DataView(buf, e[1], e[2]))).catch(() => null);
+  }));
+}
+function _audioLen(d) {
+  const is = (i, s) => { for (let k = 0; k < s.length; k++) if (d.getUint8(i + k) !== s.charCodeAt(k)) return false; return true; };
+  const n = d.byteLength;
+  if (n < 60 || !is(0, "OggS")) return AUDIO.manifest && AUDIO.manifest.bitrate ? n * 8 / (AUDIO.manifest.bitrate * 1000) : null;
+  let skip = 0;
+  for (let i = 27; i < 60 && i + 12 <= n; i++) if (is(i, "OpusHead")) { skip = d.getUint16(i + 10, true); break; }
+  for (let i = n - 14; i >= 0; i--) if (is(i, "OggS")) return Math.max(0, (d.getUint32(i + 6, true) + d.getUint32(i + 10, true) * 4294967296 - skip) / 48000);
+  return null;
 }
 // Settings → "Hear a sample": plays one recorded word and says plainly
 // whether the phone accepted it, so a new device can be checked in one tap.
