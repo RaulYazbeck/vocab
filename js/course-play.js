@@ -395,12 +395,16 @@ function rpPaint() {
 const RP_FLAG_LAG = 1.5;        // seconds from hearing it to touching ⚑
 async function rpFlag(key) {
   const u = _rp.get(key);
-  if (!u || document.getElementById("audio-flag-sheet")) return;
-  const was = rpOf(_cxp) === u && _cxp.on;
-  if (was) { rpKeep(_cxp); cxrPause(); u.holds--; }
+  if (!u || u.asking || document.getElementById("audio-flag-sheet")) return;
+  u.asking = true;                                     // (⚑ tapped twice: one sheet)
+  let was = false;
+  const hold = () => { if (rpOf(_cxp) === u && _cxp.on) { was = true; rpKeep(_cxp); cxrPause(); u.holds--; } };
+  hold();
   const far = Math.max(0, (u.far || 0) - RP_FLAG_LAG);
-  await rpSubTimes(u.t);
-  if (!rpEl(u)) return;
+  try { await rpSubTimes(u.t); } finally { u.asking = false; }
+  if (!rpEl(u) || document.getElementById("audio-flag-sheet")) return;
+  hold();                                              // (▶ tapped meanwhile)
+  if (AUDIO.el && !AUDIO.el.paused) speakStop();       // (a line being said alone: not behind the sheet)
   const L = cxrLines(u.t), all = rpSubs(u.t).map(x => ({ say: cxrSay(u.t, L[x.l]), w: x.w, x: x.x, l: x.l, at: x.a !== null ? x.a : null, sec: rpSubSec(u.t, x) }));
   all.forEach((x, i) => { const n = all[i + 1]; x.end = n && n.l === x.l ? n.at : null; });
   const heard = all.filter((x, i) => !i || x.sec <= (u.far || 0)), now = Math.max(0, heard.filter(x => x.sec <= far).length - 1);

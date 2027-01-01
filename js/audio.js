@@ -535,10 +535,11 @@ function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
     el.onerror = () => fail(el.error && el.error.code === 4 ? "NotSupportedError" : "MediaError");
     el.onended = () => { _audioFlagHideSoon(); if (onEnd && my === AUDIO.seq) onEnd(); };
     if (x.at > 0) { const go = () => { try { el.currentTime = x.at; } catch (err) {} }; if (el.readyState >= 1) go(); else el.onloadedmetadata = go; }
-    if (x.onPause) el.onpause = () => { if (!el.ended && my === AUDIO.seq) x.onPause(); };
+    if (x.onPause) el.onpause = () => { if (!el.ended && el.paused && my === AUDIO.seq) x.onPause(); };   // (the event comes late: ▶ again since, and it isn't one)
     const p = el.play();
     if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText && !x.onPause) _audioFlagShow(); }, () => {});
-    if (p && p.catch) return p.catch(err => fail((err && err.name) || "PlayError"));
+    // (paused before its first sound: "AbortError" — held, not broken, so not for the phone's voice)
+    if (p && p.catch) return p.catch(err => { if (!(err && err.name === "AbortError" && el.paused)) fail((err && err.name) || "PlayError"); });
   }).catch(() => fail("ReadError"));
 }
 // ── A LONG RECORDING (course-play.js) ─────────
@@ -550,7 +551,7 @@ function audioGoOn(my, onFail) {
   const el = AUDIO.el;
   if (my !== AUDIO.seq || my !== AUDIO.cur || !el || !el.src || el.ended) return false;
   const p = el.play();
-  if (p && p.catch) p.catch(() => { if (my === AUDIO.seq && onFail) onFail(); });
+  if (p && p.catch) p.catch(err => { if (my === AUDIO.seq && onFail && !(err && err.name === "AbortError")) onFail(); });
   return true;
 }
 function audioRateNow(rate) { if (AUDIO.el) AUDIO.el.playbackRate = Math.max(0.5, Math.min(1.25, rate / AUDIO_NATURAL_RATE)); }
