@@ -7,8 +7,8 @@ const app = process.argv.includes("fr") ? "fr" : "de", FR = app === "fr", arg = 
 let n = 0, bad = 0;
 const ok = (c, m, x) => { if (c) n++; else { bad++; console.log("✗ " + m + (x !== undefined ? "  " + JSON.stringify(x) : "")); } };
 const { browser, page, errors } = await openApp({ course: true, width: +arg("width", 360), height: 740, app });
-page.setDefaultTimeout(8000);
 const text = () => page.evaluate(() => document.getElementById("main-screen").innerText);
+page.setDefaultTimeout(25000);      // (a dialogue of 14 lines, 0.9 s between two: longer than the usual 8 s)
 const home = async () => { await page.evaluate(() => backToMenu()); await page.waitForTimeout(150); return page.evaluate(() => document.body.innerText); };
 const fits = async w => ok(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1), `${w}: fits the phone`);
 const shot = async x => { await fits(x); if (dir) await page.screenshot({ path: `${dir}/${app}-mock-${x}.png`, fullPage: true }); };

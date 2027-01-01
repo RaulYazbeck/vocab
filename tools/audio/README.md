@@ -159,6 +159,25 @@ already made (this re-made 343 German and 105 French clips in the first pass).
 Google's takes also vary from one request to the next, so asking again often
 gives a better clip.
 
+### The long texts: full stops and commas (automatic)
+
+The texts to read and listen to (deck `_course:read`, sentences only) are sent at 0.9 of the normal speed and as `markup`, with Google's
+`[pause]` after a full stop, `?`, `!`, `:` and `;`, and `[pause short]` after a comma (`pace.py`, `mark()`; not inside *4. Mai* or *St. Moritz*).
+The marks are counted in the characters. Then, before packing, `pace.py --lang de` gives at least 0.9 s / 0.6 s / 0.32 s where Google stopped
+for less, in the quietest spot between the two words: no word is ever split. The app leaves 0.9 s between two lines (`CXR_GAP`).
+
+### A word said with a foreign accent, cut, or with a breath
+
+Alone, a short word can come out in another language's accent («Religion» was heard as Russian, «streng» as English) and sound hints don't
+always cure it. In `overrides/<lang>.json`, `{"say": "Religion.", "after": "Das deutsche Wort heißt:"}` has Google say the word after a few
+German words and a long pause, and cuts those off again.
+
+### Listening to the new clips before packing
+
+`check.py --lang de` has every new clip heard by Whisper (on this machine, free) and lists those where a word is missing or wrong, where an
+end is cut, with a hole, too fast or too slow. `--no-ear` checks the sound only, in seconds. It and `pace.py` need `pip install faster-whisper`
+and `WHISPER_DIR`, the folder of a large-v3-turbo model in CTranslate2 format. `synth.py --skip-deck _course:read` leaves the long texts out.
+
 ### "…" in a text
 The typographic "…" made Google add a stray sound or clip the end, so it is
 always sent as three plain dots "...", which give a clean pause. "je … desto"

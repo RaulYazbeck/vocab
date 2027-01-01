@@ -151,10 +151,11 @@ function cxrMockDue(today = studyToday()) {
 // One text under way: { t, sel: [option index…], ord: [[…]…], done, m, plays, seen }
 let _cxr = null;
 // ── A RECORDING, LINE BY LINE ─────────────────
-// One at a time, 450 ms between two lines. o: from (the line to begin at), rate, alive()
+// One at a time, CXR_GAP ms between two lines: a breath longer than a full stop inside one. o: from (the line to begin at), rate, alive()
 // (false: the page is gone), onLine(i), onEnd(), onCut(i) — the sound stopped without a
 // word (a call, a blocked player): where it stood.
 let _cxp = null;
+const CXR_GAP = 900;
 function cxrRun(t, o = {}) {
   cxrStop();
   const L = cxrLines(t).map(l => cxrSay(t, l)), rate = o.rate || 0.85, p = _cxp = { t, o, i: 0, timer: 0 };
@@ -168,7 +169,7 @@ function cxrRun(t, o = {}) {
     let said = false;
     // (a line never takes this long: no end heard means the sound was cut)
     p.timer = setTimeout(() => { if (live() && !said) { cxrStop(); if (o.onCut) o.onCut(i); } }, 9000 + L[i].length * 140 / Math.min(1, rate / 0.85));
-    speak(L[i], rate, { then: () => { if (said) return; said = true; setTimeout(() => step(i + 1), 450); } });
+    speak(L[i], rate, { then: () => { if (said) return; said = true; setTimeout(() => step(i + 1), CXR_GAP); } });
   };
   step(Math.max(0, Math.min(o.from || 0, L.length - 1)));
 }

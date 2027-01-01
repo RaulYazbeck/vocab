@@ -1567,27 +1567,20 @@ What's left of it:
 
 ## Voice: what's left
 
-**1 January 2027 — everything waiting is ready to record: 200,806 characters** (German 82,349, French 118,457), of the 900,000 the scripts allow in a
-month. Nothing was sent since December closed at 983,198. In them: every new text, the men's lines of the dialogues in a second voice, and the lessons
-that waited (German `s2.conj4`, `s3.opinion`; French, the paragraph below). One French clip is made again: « Je mange. / Je suis en train de manger. »
-had a stray half second where the slash is; `overrides/fr.json` now sends it without.
+**1 January 2027, after Google's month turned: every short sentence is recorded** (German 348, French 1,040: 53,744 characters, 0 refused), each
+heard by Whisper afterwards (`check.py`), the few with a swallowed word or a cut end made again. The three German recordings of voice log
+c7353dc0814f too (Kreditkarte, Religion, streng: said after a few German words that are cut off again, `"after"` in `overrides/de.json`).
 
-1. **Not before 10:00 in Beirut on 1 January** (Google's month turns at midnight in California), and only once the learner says go.
-2. `python3 tools/audio/voices.py --go`: one dialogue, both languages, three men's voices (2,257 characters). The learner listens to
-   `tools/audio/work/voices.html` and picks one: it becomes the default of `--man` in `tools/audio/synth.py`.
-3. `python3 tools/audio/run_all.py full` (2,783 clips, German 946 and French 1,837: about 20 minutes; stopped, run it again, it goes on where it was), then the learner listens to `work/samples.html`.
-4. `status.mjs --lang de --strict`, `--lang fr --strict`; empty `tools/audio/state/waiting.json`; `node tools/audio/tests/run.mjs`; commit `audio/`
+**Left: the long texts** (`_course:read`), waiting for the learner's yes to one German and one French sample (`ls.m.sleep`, `ls.someone`; page
+`tools/audio/work/listen-1-january.html`). New way of saying them (README, "The long texts"): a little slower, a real stop at every full stop
+and comma. The 119 German lines recorded earlier the old way are made again, so that a text has one pace. About 103,000 + 105,000 characters.
+
+1. The learner's answer: version A or B (B: `GAP` in `pace.py` 1.2 / 0.8 / 0.45 and `CXR_GAP` 1300), and the man's voice (`--man`, Charon by default).
+2. `synth.py --lang de`, `--lang fr`; `pace.py`, `check.py` for both; `run_all.py pack`.
+3. `status.mjs --lang de --strict`, `--lang fr --strict`; empty `tools/audio/state/waiting.json`; `node tools/audio/tests/run.mjs`; commit `audio/`
    and `tools/audio/state` together.
 
-**Rehearsed on 30 December** in a throwaway copy, with a fake Google and the clock moved: on 30 December and at 09:59 in Beirut on 1 January the
-scripts refuse to send anything; at 10:05 the voices page, then the whole run, go through: 0 refused, German 72,853/72,853 and French 61,129/61,129
-recorded, `--strict` clean. The real key answers, and Google offers Aoede, Charon, Puck and Achird in both languages (the voice list: free).
-
 Until then the phone's own voice says them, everywhere: the mock and Today work the same.
-
-
-**Of the lessons, for January 2027:** 348 German texts (15,534 characters): `s2.conj4` (its two sheets are recorded) and the 💬 unit `s3.opinion` with its two sheets;
-until then the phone's own voice says them. And 1,244 French texts (55,499 characters).
 
 **26 Dec 2026 — five 💬 units, recorded** (asked for by the learner: German first, up to 985,000 for this December only). `s3.food`, `s3.health`, `s3.home`,
 `s3.work`, `s3.office` whole with their sheets, and the two sheets of `s2.conj4`: 942 clips, 34,767 characters, 0 refused. German **71,922 / 72,270**.

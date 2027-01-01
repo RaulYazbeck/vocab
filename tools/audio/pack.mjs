@@ -84,7 +84,8 @@ const TRIM = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=
 
 async function encode(wav, dest) {
   // Pass 1: how loud is the trimmed speech?
-  const log = await ffmpeg(["-i", wav, "-af", `${TRIM},volumedetect`, "-f", "null", "-"]);
+  // (without its pauses: a long text with many of them would come out louder than its neighbours)
+  const log = await ffmpeg(["-i", wav, "-af", `${TRIM},silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB,volumedetect`, "-f", "null", "-"]);
   const mean = parseFloat((log.match(/mean_volume:\s*(-?[\d.]+) dB/) || [])[1]);
   const peak = parseFloat((log.match(/max_volume:\s*(-?[\d.]+) dB/) || [])[1]);
   // Real speech peaks around -10..0 dB. Below -30 it is a near-silent clip (a

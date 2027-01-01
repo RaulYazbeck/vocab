@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""A second opinion on a recording: Whisper (speech recognition, on this machine, free) listens to it.
+
+    hear(x, lang)          what it understands
+    language(x)            {"de": 0.98, "en": 0.01, …}: how German / French it sounds
+    align(x, text, lang)   where each word of the text starts and ends
+
+It found by itself the words the learner flagged ("Religion": heard as Russian; "streng": half English).
+Needs  pip install faster-whisper  and a model folder in WHISPER_DIR (large-v3-turbo, int8).
+"""
+import os
+import re
+import wave
+
+SR = 16000
+
+
+def read(path):
+    import numpy as np
+    with wave.open(path) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768, w.getframerate()
+
+
+def write(path, x, sr):
+    import numpy as np
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def to16k(x, sr):
+    import numpy as np
+    if sr == SR:
+        return x
+    k = np.sinc(np.arange(-24, 25) * SR / sr) * np.hamming(49)      # low-pass, then pick
+    y = np.convolve(x, k / k.sum(), "same")
+    return np.interp(np.arange(0, len(y), sr / SR), np.arange(len(y)), y).astype(np.float32)
+
+
+class Ear:
+    def __init__(self, threads=4):
+        from faster_whisper import WhisperModel
+        self.m = WhisperModel(os.environ["WHISPER_DIR"], device="cpu", compute_type="int8", cpu_threads=threads)
+
+    def hear(self, x, lang, words=False):
+        seg, _ = self.m.transcribe(x, language=lang, beam_size=1, temperature=0, condition_on_previous_text=False,
+                                   without_timestamps=not words, word_timestamps=words)
+        seg = list(seg)
+        return ([w for s in seg for w in s.words] if words else " ".join(s.text.strip() for s in seg))
+
+    def language(self, x):
+        import numpy as np
+        from faster_whisper.audio import pad_or_trim
+        enc = self.m.encode(pad_or_trim(self.m.feature_extractor(np.pad(x, (0, SR))), 3000))
+        return {k.strip("<|>"): p for k, p in self.m.model.detect_language(enc)[0]}
+
+    def align(self, x, text, lang):
+        """[(start, end) or None] for each text.split() word (None: a sign on its own)."""
+        import numpy as np
+        from faster_whisper.tokenizer import Tokenizer
+        from faster_whisper.audio import pad_or_trim
+        tk = Tokenizer(self.m.hf_tokenizer, True, task="transcribe", language=lang)
+        ws = text.split()
+        toks, owner = [], []
+        for i, w in enumerate(ws):
+            if not re.search(r"\w", w):
+                continue
+            t = tk.encode(" " + w)
+            toks += t
+            owner += [i] * len(t)
+        f = self.m.feature_extractor(x)
+        frames = min(f.shape[-1], 3000)
+        enc = self.m.encode(pad_or_trim(f, 3000))
+        r = self.m.model.align(enc, tk.sot_sequence, [toks], frames, median_filter_width=7)[0]
+        first = {}
+        for ti, fi in r.alignments:
+            first.setdefault(ti, fi)
+        st = [first.get(k, None) for k in range(len(toks) + 1)]
+        end = len(x) / SR
+        t = lambda k: min(end, st[k] * 0.02) if k < len(st) and st[k] is not None else end
+        out = [None] * len(ws)
+        for i in sorted(set(owner)):
+            ks = [k for k, o in enumerate(owner) if o == i]
+            out[i] = (t(ks[0]), t(ks[-1] + 1))
+        return out
+
+
+def plain(s):
+    return re.sub(r"[^\w]+", " ", s.lower().replace("ß", "ss")).split()
