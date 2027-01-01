@@ -89,7 +89,8 @@ the exercise, `cx_listen` for the mock (start, pause, on, cut, end, help) and `a
     node tools/course/t-spam.mjs [--lang fr] [--mode free|work|mock] [--seed N] [--secs 50]   # every button of the player in any order, as fast as can be
 
 **The day's big exercise** (`cxBigDue`): writing, text, writing, text, writing over a week; the text (`cxrTodayPick`) in turn to read and
-to listen to, kept in `S.course.td[day] = "id|missed|heard"`.
+to listen to, kept in `S.course.td[day] = "id|missed|heard"`. Its line on the Today card is its own, below the
+lesson's if there is one (`cxTodayHtml`; `t-mock-ui.mjs` checks it).
 
 In French (Session 11) the same screen is 🎓 Examen: the DELF B1 (`CXF_EXAM`), every string through
 `cxT`. Its mock also has a **text** (`cxMockText…`, course-de.js; `renderMockText`, course-ui.js): one

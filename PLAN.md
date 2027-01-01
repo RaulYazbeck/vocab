@@ -1314,6 +1314,7 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - **One big exercise a day, five a week, in Today** (`cxBigDue`): writing, text, writing, text, writing. A day skipped moves the rest. The texts go
   read / listen in turn; the listening there is lenient (as many hearings as I like). The day needs it to close; Quick leaves it out
   while more is left (`pathTextWaits`). Not in Grandma mode.
+  The Today card names it on a line of its own, under the lesson's on a lesson day (`cxTodayHtml`, 1 Jan 2027: a lesson used to hide it).
 - **Texts:** 95 in German, 110 in French, each language written on its own, every one read again by a teacher of the language (wording, level, one
   right answer only). Played forward from the learner's backup to 15 Aug 2027: 66 days with a text, one of them a repeat (early March);
   15 mocks, no recording twice.
@@ -1523,6 +1524,7 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - 30 Dec 2026 (both apps, my wish) — **The mock's text is a recording and is part of the mark /20**, two hearings, notes above the questions, help that
   costs. It isn't the fide's own rule: the fide is a conversation, and following one is what this trains. Results of before are never recounted.
 - 30 Dec 2026 (both apps, my wish) — **Five big exercises a week in Today**: three texts to write, two to read or listen to, one a day. A day skipped moves the rest.
+- 1 Jan 2027 (both apps, my wish) — **The day's writing, reading or listening always has its line on the Today card**, a lesson that day or not.
 
 ## 15. Parked — for later
 

@@ -1000,14 +1000,15 @@ function cxTodayHtml() {
   const sec = c.lesson && cxSection(c.lesson.sec);
   const wait = typeof pathTextWaits === "function" && pathTextWaits(S.path.sessionLen) ? cxT(" · not in a Quick session") : "";
   // (its sheet passed — in Today or ☰ › Course — only the drill is left)
-  const what = sec ? cxT("📖 Grammar: <b>{0}</b> — {1}in your session", escapeHtml(sec.title), c.lesson.part === "drill" ? cxT("its drill, ") : "")
-    : c.write ? cxT("✍️ Writing: <b>{0}</b> — text {1} of {2} this week", escapeHtml((cxJournalPick(0) || { de: cxT("a few lines") }).de), Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK)
-      // (Quick picked: the text isn't in it while the day has more than a Quick one holds — path.js)
-      + wait
+  const lesson = sec ? cxT("📖 Grammar: <b>{0}</b> — {1}in your session", escapeHtml(sec.title), c.lesson.part === "drill" ? cxT("its drill, ") : "") : "";
+  // The day's big exercise has a line of its own, a lesson that day or not
+  // (1 Jan 2027: under a lesson it went unsaid, and the day looked without one).
+  const big = c.write ? cxT("✍️ Writing: <b>{0}</b> — text {1} of {2} this week", escapeHtml((cxJournalPick(0) || { de: cxT("a few lines") }).de), Math.min(CX_WRITE_WEEK, cxWriteWeek() + 1), CX_WRITE_WEEK)
     // (what kind of text, not its title: a recording's would say too much)
-    : c.text ? cxT(c.text.k === "listen" ? "🎧 Listening: <b>{0}</b> — text {1} of {2} this week" : "📖 Reading: <b>{0}</b> — text {1} of {2} this week", escapeHtml((CXR.byId[c.text.id] || {}).kind || ""), Math.min(CX_TEXT_WEEK, cxTextWeek() + 1), CX_TEXT_WEEK) + wait : "";
-  if (!what) return "";
-  return `<button class="tc-vx lesson cx-today" style="${sec ? cxSecStyle(sec.id) : cxStyle(0)}" onclick="showScreen('course')">${what}</button>`;
+    : c.text ? cxT(c.text.k === "listen" ? "🎧 Listening: <b>{0}</b> — text {1} of {2} this week" : "📖 Reading: <b>{0}</b> — text {1} of {2} this week", escapeHtml((CXR.byId[c.text.id] || {}).kind || ""), Math.min(CX_TEXT_WEEK, cxTextWeek() + 1), CX_TEXT_WEEK) : "";
+  const line = (what, style, cls = "") => what ? `<button class="tc-vx lesson cx-today${cls}" style="${style}" onclick="showScreen('course')">${what}</button>` : "";
+  // (Quick picked: the text isn't in it while the day has more than a Quick one holds — path.js)
+  return line(lesson, sec ? cxSecStyle(sec.id) : "") + line(big && big + wait, cxStyle(0), " cx-big");
 }
 
 // ── ☰ › 📖 COURSE ─────────────────────────────

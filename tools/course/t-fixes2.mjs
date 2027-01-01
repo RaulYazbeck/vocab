@@ -139,7 +139,7 @@ const HELP = () => {
     ok(cxTodayHtml() === "" || /📖/.test(cxTodayHtml()), `rules due, writing done: no line about them ("${cxTodayHtml().replace(/<[^>]+>/g, "")}")`);
     S.course.dd = {};
     const c2 = cxTodayCounts();
-    ok(!c2.write || /✍️ Writing/.test(cxTodayHtml()) || /📖/.test(cxTodayHtml()), "the writing line only when writing is part of today");
+    ok(!!c2.write === /✍️ Writing/.test(cxTodayHtml()), "the writing line when, and only when, writing is part of today");
     // 4 · Shift+Enter ×3: 15 a day
     const shift = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", shiftKey: true, bubbles: true }));
     const wrongTyped = () => {
