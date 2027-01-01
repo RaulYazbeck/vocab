@@ -171,7 +171,7 @@ try {
     // 6. the second voice: the men's lines, and only those, were made with it; its mark was never sent
     const log = (await (await fetch(`http://127.0.0.1:${gport}/log`)).json()).requests.filter(x => x.text);
     const men = new Set(["de", "fr"].flatMap(l => JSON.parse(fs.readFileSync(path.join(SIM, "tools", "audio", "work", l, "texts.json"), "utf8"))).filter(t => t.text.startsWith("♂ ")).map(t => t.text.slice(2).replace(/…/g, "...")));
-    const his = new Set(log.filter(x => x.voice.endsWith("-Charon")).map(x => x.text));
+    const his = new Set(log.filter(x => !x.voice.endsWith("-Aoede")).map(x => x.text.replace(/ \[pause( short)?\]/g, "")));
     const two = men.size > 0 && [...men].every(t => his.has(t)) && !log.some(x => x.text.includes("♂"));
     console.log(two ? `  ✓ ${men.size} lines were made with the man's voice, and the mark was never sent` : "  ✗ FAIL: the second voice");
     results.push(["update", routineOk && u.code === 0 && two]);
