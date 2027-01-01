@@ -1583,8 +1583,10 @@ has one pace). Woman: Aoede. Man: **Charon** in both, chosen by ear (men's Germa
 else at 0.9). Pauses chosen by ear too: `GAP` 1.05 / 0.7 / 0.38 s, `CXR_GAP` 1.1 s between two lines. Each one heard by Whisper (`pace.py`).
 In the pack a text is whole in one of 8 files (`READ_SHARDS`), so that opening one reads one small file.
 
-**State, 1 Jan, 10:35 UTC:** all recorded (287,159 characters this January), **not in the packs yet**: Whisper is listening to them on the recording
-machine. Then `pack.mjs`, `waiting.json` emptied, the voice tests. Until then the phone's own voice says them.
+**In the packs since 1 January; nothing waits any more** (`waiting.json` is empty). Whisper found what no measure of the sound had: in 8 of the 1,513
+lines Google had added words of its own («Embassy souverne hauks»), twice without Whisper writing them down — only the length told (23 s for a line
+of 7). It read a «…» between two sentences aloud, and said *Chur*, *Vitznau*, *CV* and *Bises* wrongly (now in `overrides/`; three *CV* cards of the word
+decks had it too). About 40 lines made again, each then heard right, of a normal length, with clean ends.
 
 **26 Dec 2026 — five 💬 units, recorded** (asked for by the learner: German first, up to 985,000 for this December only). `s3.food`, `s3.health`, `s3.home`,
 `s3.work`, `s3.office` whole with their sheets, and the two sheets of `s2.conj4`: 942 clips, 34,767 characters, 0 refused. German **71,922 / 72,270**.

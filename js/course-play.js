@@ -198,21 +198,30 @@ async function rpSubTimes(t) {
     if (!e || !AUDIO.have.has(e[0])) continue;
     try {
       const b = await _audioShardBytes(e[0]), buf = await new Promise((ok, no) => { const p = new AC(1, 16000, 16000).decodeAudioData(b.slice(e[1], e[1] + e[2]), ok, no); if (p && p.then) p.then(ok, no); });
-      const from = rpSilences(buf.getChannelData(0), buf.sampleRate, S.parts[l].length - 1);
+      const all = S.parts[l].reduce((n, x) => n + x.length, 0); let at = 0;
+      const from = rpSilences(buf.getChannelData(0), buf.sampleRate, S.parts[l].slice(0, -1).map(x => (at += x.length) / all * buf.duration));
       if (from) mine.forEach(x => { x.a = x.i ? from[x.i - 1] : 0; });
     } catch (err) {}
   }
 }
-// The n longest silences inside (not at its ends): the second each one stops at. null: no n of them stand out.
-function rpSilences(x, sr, n) {
+// The long silences inside (not at its ends) that fit the full stops: near: about where each one
+// is, by the letters. → the second each one ends at; null: they don't match.
+function rpSilences(x, sr, near) {
   const h = Math.round(sr / 100), k = Math.floor(x.length / h), db = new Float32Array(k);
   let top = 0;
   for (let i = 0; i < k; i++) { let s = 0; for (let j = i * h; j < (i + 1) * h; j++) s += x[j] * x[j]; db[i] = Math.sqrt(s / h); top = Math.max(top, db[i]); }
   const gaps = [];
   for (let i = 0, a = -1; i <= k; i++) { if (i < k && db[i] < top * 0.03) { if (a < 0) a = i; } else if (a >= 0) { if (a > 5 && i < k - 5) gaps.push([i - a, i]); a = -1; } }
-  const long = gaps.sort((p, q) => q[0] - p[0]).slice(0, n);
-  if (long.length < n || long[n - 1][0] < 70) return null;
-  return long.map(g => g[1] / 100).sort((p, q) => p - q);
+  // (in order, one each, as close as possible in all; a longer one is the likelier full stop)
+  const long = gaps.filter(g => g[0] >= 70);
+  let best = new Array(long.length + 1).fill(0).map(() => [0, []]);
+  for (const t of near) {
+    const next = [[Infinity, []]];
+    for (let i = 1; i <= long.length; i++) { const [c, got] = best[i - 1], g = long[i - 1], mine = c + Math.abs(g[1] / 100 - t) - g[0] / 50; next.push(mine < next[i - 1][0] ? [mine, [...got, g[1] / 100]] : next[i - 1]); }
+    best = next;
+  }
+  const got = best[best.length - 1];
+  return got[0] < Infinity && got[1].every((a, i) => Math.abs(a - near[i]) < 3.5) ? got[1] : null;
 }
 function rpSubAt(t, x) {
   const list = rpSubs(t), m = rpLength(t), [l, at] = rpWhere(t, x);

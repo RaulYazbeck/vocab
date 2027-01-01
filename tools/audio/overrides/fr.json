@@ -82,5 +82,14 @@
   "sounds": {
    "plus": "ply"
   }
- }
+ },
+ "Asseyez-vous, Kevin. Votre CV m'a surprise : vous avez travaillé cinq ans dans une banque.": "Asseyez-vous, Kevin. Votre C.V. m'a surprise : vous avez travaillé cinq ans dans une banque.",
+ "Venez nous voir avec votre CV, du mardi au jeudi, entre 14 et 17 heures. N'envoyez pas de mail : nous aimons voir les gens !": "Venez nous voir avec votre C.V., du mardi au jeudi, entre 14 et 17 heures. N'envoyez pas de mail : nous aimons voir les gens !",
+ "ces": "ces.",
+ "CV": "C.V.",
+ "le CV": "le C.V.",
+ "Envoyez votre CV et une lettre de motivation.": "Envoyez votre C.V. et une lettre de motivation.",
+ "Bises, Marisol": "Bise, Marisol",
+ "Réponds-moi avant samedi. Bises, Zoé": "Réponds-moi avant samedi. Bise, Zoé",
+ "Je rentre jeudi. Bises, Monique": "Je rentre jeudi. Bise, Monique"
 }

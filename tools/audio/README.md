@@ -167,6 +167,8 @@ The marks are counted in the characters. Then, before packing, `pace.py --lang d
 for less, in the quietest spot between the two words: no word is ever split. The app leaves 1.1 s between two lines (`CXR_GAP`).
 In the same listening it notes the words Whisper hears differently (`work/<lang>/odd.json`): numbers and silent letters mostly; the rest is to be
 listened to and, if it's wrong, made again (`synth.py --redo-file`, then `pace.py` once more).
+After that, always `check.py --lang de --all --no-ear --deck _course:read` too: now and then Google adds nonsense of its own to a line, and Whisper may
+leave it out of what it writes. A line far too slow for its letters is one of those.
 In the pack these texts have 8 files of their own, each text whole in one (`pack.mjs`, `READ_SHARDS`).
 
 ### A word said with a foreign accent, cut, or with a breath

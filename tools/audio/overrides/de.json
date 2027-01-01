@@ -181,5 +181,10 @@
  "die Kreditkarte": {
   "say": "die Kreditkarte.",
   "after": "Das deutsche Wort heißt:"
- }
+ },
+ "Unser nächster Hörer ist Herr Ammann aus Chur. Guten Abend, was möchten Sie wissen?": "Unser nächster Hörer ist Herr Ammann aus Kur. Guten Abend, was möchten Sie wissen?",
+ "Meine Damen und Herren, willkommen im Zug von Zürich nach Chur.": "Meine Damen und Herren, willkommen im Zug von Zürich nach Kur.",
+ "Wegen des Sturms können wir heute nicht bis Brunnen fahren. Der Wind ist auf dem oberen Teil des Sees zu stark. Wir halten stattdessen in Vitznau, und dort endet die Fahrt.": "Wegen des Sturms können wir heute nicht bis Brunnen fahren. Der Wind ist auf dem oberen Teil des Sees zu stark. Wir halten stattdessen in Fitznau, und dort endet die Fahrt.",
+ "Wir sind heute leider zu spät abgefahren, denn eine Tür war kaputt. In Chur kommen wir ungefähr zehn Minuten später an.": "Wir sind heute leider zu spät abgefahren, denn eine Tür war kaputt. In Kur kommen wir ungefähr zehn Minuten später an.",
+ "Das tut mir leid, Frau Marti. Darf ich kurz Ihre Buchung sehen? … Hier steht: Seeblick ohne Garantie.": "Das tut mir leid, Frau Marti. Darf ich kurz Ihre Buchung sehen? Hier steht: Seeblick ohne Garantie."
 }
