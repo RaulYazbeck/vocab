@@ -161,10 +161,10 @@ gives a better clip.
 
 ### The long texts: full stops and commas (automatic)
 
-The texts to read and listen to (deck `_course:read`, sentences only) are sent at 0.9 of the normal speed and as `markup`, with Google's
+The texts to read and listen to (deck `_course:read`, sentences only) are sent at 0.9 of the normal speed (the men's German at normal speed: slower, it sounds flat) and as `markup`, with Google's
 `[pause]` after a full stop, `?`, `!`, `:` and `;`, and `[pause short]` after a comma (`pace.py`, `mark()`; not inside *4. Mai* or *St. Moritz*).
-The marks are counted in the characters. Then, before packing, `pace.py --lang de` gives at least 0.9 s / 0.6 s / 0.32 s where Google stopped
-for less, in the quietest spot between the two words: no word is ever split. The app leaves 0.9 s between two lines (`CXR_GAP`).
+The marks are counted in the characters. Then, before packing, `pace.py --lang de` gives at least 1.05 s / 0.7 s / 0.38 s where Google stopped
+for less, in the quietest spot between the two words: no word is ever split. The app leaves 1.1 s between two lines (`CXR_GAP`).
 
 ### A word said with a foreign accent, cut, or with a breath
 

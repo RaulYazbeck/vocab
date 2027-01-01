@@ -586,7 +586,7 @@ def main():
                 ledger.take(len(text))
             if stop.is_set():
                 return
-            how = {"markup": bool(calm(t) or intro(t)), "rate": pace.RATE if calm(t) else None}
+            how = {"markup": bool(calm(t) or intro(t)), "rate": (pace.MAN_RATE[args.lang] if man(t) else pace.RATE) if calm(t) else None}
             tell = (lambda x: after_lead(engine.synth(x, None, man(t), **how))) if intro(t) and args.engine == "google" \
                 else (lambda x: engine.synth(x, hint(t), man(t), **how))
             audio, used = tell(text), None

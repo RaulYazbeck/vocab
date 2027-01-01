@@ -155,7 +155,7 @@ let _cxr = null;
 // (false: the page is gone), onLine(i), onEnd(), onCut(i) — the sound stopped without a
 // word (a call, a blocked player): where it stood.
 let _cxp = null;
-const CXR_GAP = 900;
+const CXR_GAP = 1100;
 function cxrRun(t, o = {}) {
   cxrStop();
   const L = cxrLines(t).map(l => cxrSay(t, l)), rate = o.rate || 0.85, p = _cxp = { t, o, i: 0, timer: 0 };

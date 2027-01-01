@@ -18,8 +18,9 @@ import re
 
 LONG = {"_course:read"}
 RATE = 0.9
+MAN_RATE = {"de": 1.0, "fr": 0.9}   # (slowed down, the men's German loses its melody: the learner heard a robot)
 # seconds between two words: full stop, colon or semicolon, comma
-GAP = {"stop": 0.9, "colon": 0.6, "comma": 0.32}
+GAP = {"stop": 1.05, "colon": 0.7, "comma": 0.38}      # (the learner, 1 Jan 2027: between 0.9 and 1.2)
 TAG = {"stop": "[pause]", "colon": "[pause]", "comma": "[pause short]"}
 
 MONTH = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"

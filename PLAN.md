@@ -1575,7 +1575,9 @@ c7353dc0814f too (Kreditkarte, Religion, streng: said after a few German words t
 `tools/audio/work/listen-1-january.html`). New way of saying them (README, "The long texts"): a little slower, a real stop at every full stop
 and comma. The 119 German lines recorded earlier the old way are made again, so that a text has one pace. About 103,000 + 105,000 characters.
 
-1. The learner's answer: version A or B (B: `GAP` in `pace.py` 1.2 / 0.8 / 0.45 and `CXR_GAP` 1300), and the man's voice (`--man`, Charon by default).
+1. The learner's answers so far: the woman's voice is good; pauses between A and B (done: `GAP` 1.05 / 0.7 / 0.38, `CXR_GAP` 1100); another man, Charon's
+   German sounds like a robot (slowed to 0.9 he goes flat: the men's German is now said at normal speed, `MAN_RATE`). Open: which man, in each language
+   (`tools/audio/work/listen-men.html`: Schedar, Algenib, Enceladus, Umbriel, Iapetus, Algieba). Then `--man`.
 2. `synth.py --lang de`, `--lang fr`; `pace.py`, `check.py` for both; `run_all.py pack`.
 3. `status.mjs --lang de --strict`, `--lang fr --strict`; empty `tools/audio/state/waiting.json`; `node tools/audio/tests/run.mjs`; commit `audio/`
    and `tools/audio/state` together.
