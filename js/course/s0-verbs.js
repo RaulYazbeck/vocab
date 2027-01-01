@@ -360,7 +360,7 @@ cxPack({
           { q: "Sie (they) haben den Film ___. (sehen)", a: ["gesehen"], r: ["gs:pf1.r2"] },
         ] },
         // ── our own: war and hatte (pt11, pt13) ──
-        { id: "dpt.11", t: "type", title: "war and hatte", how: "Write the past form: war, hatte or gab.", items: [
+        { id: "dpt.11", t: "type", title: "war and hatte", how: "Write the verb in brackets in the past.", items: [
           { q: "Gestern ___ ich krank. (sein)", a: ["war"], r: ["gs:pt11.r1"], vf: [["sein", "pt", "ich"]] },
           { q: "Wir ___ keine Zeit. (haben)", a: ["hatten"], r: ["gs:pt11.r2"], vf: [["haben", "pt", "wir"]] },
           { q: "___ du schon in Luzern? (sein)", a: ["Warst"], r: ["gs:pt11.r1"], vf: [["sein", "pt", "du"]] },

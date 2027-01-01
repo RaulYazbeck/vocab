@@ -202,6 +202,7 @@ for (const [W, H] of SIZES) {
     if (t === "end") break;
     if (t === "sheet") {
       for (let s = 0; s < 8; s++) { const r = await ev(() => _gs && !_gs.quiz); if (!r) break; await page.click("#gs-next"); await wait(100); }
+      await wait(600); // (a tap where "Quiz ▶" was: a stray one, for a moment)
       await answer(false); await click(".gs-qsee", "See it in the sheet (Today)"); await click("#gs-back-quiz", "Back to the quiz (Today)");
       ok(await ev(() => pathSession && pathSession.cur && pathSession.cur.t === "sheet" && _gs.quiz.answered), `${tag}: Today: back to the quiz, still in the session`);
       await next(); await finishQuiz();

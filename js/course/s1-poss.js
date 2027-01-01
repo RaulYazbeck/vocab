@@ -199,7 +199,7 @@ cxPack({
           { w: ["er", "wollen", "kaufen", "die Gitarre", "Frau Keller"], a: ["Er will Frau Kellers Gitarre kaufen.", "Er will die Gitarre von Frau Keller kaufen."], r: ["poss.name"], vf: [["wollen", "pr", "er"]] },
         ] },
         // ── our own: mine, yours ──
-        { id: "dposs.alone", t: "type", title: "meiner, meins, meine", how: "Write the possessive on its own: meiner for der, meine for die, meins for das.", items: [
+        { id: "dposs.alone", t: "type", title: "meiner, meins, meine", how: "Write the possessive on its own: der → meiner (object: meinen), die → meine, das → meins.", items: [
           { q: "Ist das dein Schirm? — Ja, das ist ___.", a: ["meiner"], r: ["poss.alone"] },
           { q: "Ist das deine Tasche? — Ja, das ist ___.", a: ["meine"], r: ["poss.alone"] },
           { q: "Ist das dein Handy? — Ja, das ist ___.", a: ["meins", "meines"], r: ["poss.alone"] },

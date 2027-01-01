@@ -157,7 +157,7 @@ cxPack({
           { q: "(die Kinder) Der Kuchen ist für ___.", a: ["die Kinder"], r: ["ap.list"] },
         ] },
         // ── Übung 13•9: with der-words, ein-words and an adjective ──
-        { id: "d13.9", ex: "13.9", t: "type", title: "With an adjective", how: "Put the words in brackets after the preposition, every word in the accusative.", items: [
+        { id: "d13.9", ex: "13.9", t: "type", title: "With an adjective", how: "Write the words in brackets in the accusative.", items: [
           { q: "(der lange Tunnel) Wir fahren durch ___.", a: ["den langen Tunnel"], r: ["ap.adj"] },
           { q: "(unser kleiner Garten) Die Katze läuft durch ___.", a: ["unseren kleinen Garten"], r: ["ap.adj"] },
           { q: "(die alte Stadt) Wir spazieren durch ___.", a: ["die alte Stadt"], r: ["ap.adj"], note: "Feminine: nothing changes." },
@@ -197,7 +197,7 @@ cxPack({
           { q: "(wir) Ohne ___ geht das nicht.", a: ["Ohne uns geht das nicht."], r: ["ap.pron"] },
         ] },
         // ── Übung 13•4: a person or a thing? ──
-        { id: "d13.4", ex: "13.4", t: "type", title: "für ihn or dafür?", how: "Replace the phrase: für ihn for a person, dafür for a thing.", items: [
+        { id: "d13.4", ex: "13.4", t: "type", title: "A person or a thing?", how: "Make it shorter. A person: the preposition + a pronoun (für ihn). A thing: one word with da (dafür).", items: [
           { q: "für den Chef → ___", a: ["für ihn"], r: ["ap.pron"] },
           { q: "durch das Fenster → ___", a: ["dadurch"], r: ["ap.da"] },
           { q: "um die Kinder → ___", a: ["um sie"], r: ["ap.pron"] },
@@ -212,7 +212,7 @@ cxPack({
           { q: "durch den Wald → ___", a: ["dadurch"], r: ["ap.da"] },
         ] },
         // ── Übung 13•8: ask about the phrase ──
-        { id: "d13.8", ex: "13.8", t: "transform", low: true, title: "Für wen? Wofür?", how: "Ask about the highlighted words: für wen? for a person, wofür? for a thing.", items: [
+        { id: "d13.8", ex: "13.8", t: "transform", low: true, title: "Für wen? Wofür?", how: "Ask about the highlighted words. A person: the preposition + wen (für wen?). A thing: one word with wo (wofür?).", items: [
           { q: "Lea kauft Blumen für ihre Mutter.", hl: "für ihre Mutter", a: ["Für wen kauft Lea Blumen?"], r: ["ap.da"] },
           { q: "Der Hauswart bittet um Ruhe.", hl: "um Ruhe", a: ["Worum bittet der Hauswart?"], r: ["ap.da"] },
           { q: "Tom spielt gegen seinen Bruder.", hl: "gegen seinen Bruder", a: ["Gegen wen spielt Tom?"], r: ["ap.da"] },
@@ -445,7 +445,7 @@ cxPack({
           { q: "(der Park) Das Hotel liegt ___.", a: ["gegenüber dem Park", "dem Park gegenüber"], r: ["dpr.gegen"] },
         ] },
         // ── Übung 15•5: the phrase with a pronoun ──
-        { id: "d15.5", ex: "15.5", t: "type", title: "mit ihm or damit?", how: "Replace the phrase: mit ihm for a person, damit for a thing.", items: [
+        { id: "d15.5", ex: "15.5", t: "type", title: "Pronoun or da-?", how: "Make it shorter. A person: the preposition + a pronoun (mit ihm). A thing: one word with da (damit).", items: [
           { q: "von einem Freund → ___", a: ["von ihm"], r: ["dpr.pron"] },
           { q: "mit diesem Buch → ___", a: ["damit"], r: ["dpr.da"] },
           { q: "bei deiner Freundin → ___", a: ["bei ihr"], r: ["dpr.pron"] },
@@ -459,7 +459,7 @@ cxPack({
           { q: "mit dem Velo → ___", a: ["damit"], r: ["dpr.da"] },
         ] },
         // ── Übung 15•16: a person or a thing — dative and accusative ──
-        { id: "d15.16", ex: "15.16", t: "type", title: "A person or a thing?", how: "For a person, use the preposition + a pronoun; for a thing, da(r)-. Two take the accusative.", items: [
+        { id: "d15.16", ex: "15.16", t: "type", title: "A person or a thing?", how: "For a person, use the preposition + a pronoun; for a thing, da(r)-. After für and durch: the accusative.", items: [
           { q: "mit dem Mann → ___", a: ["mit ihm"], r: ["dpr.da", "dpr.pron"] },
           { q: "mit dem Tram → ___", a: ["damit"], r: ["dpr.da"] },
           { q: "von meiner Mutter → ___", a: ["von ihr"], r: ["dpr.da", "dpr.pron"] },

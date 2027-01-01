@@ -71,6 +71,7 @@ Two more browser tests (served by `run-suite.mjs`, below):
     node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
     node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
     node run-suite.mjs t-also.mjs     # a card's other right answers (`also`), and the learning log's counts
+    node run-suite.mjs t-stray-tap.mjs  # a double tap on Next never answers the next card, in Today and the other screens with a Next (APP=fr too)
     node run-suite.mjs t-reverse.mjs  # both directions from 🌿 on (APP=fr too): about half each, never the same way three times,
                                       # no card more a session; a miss is repaired the way it was missed; what's accepted;
                                       # the logs, the reports, the Hub

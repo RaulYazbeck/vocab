@@ -126,7 +126,7 @@ cxPack({
           { q: "Alles ist in Ordnung.", hl: "Alles", a: ["Nichts ist in Ordnung."], r: ["neg2.who"] },
         ] },
         // ── our own: somebody, nobody, something, nothing, never ──
-        { id: "dneg2.t", t: "type", title: "jemand or niemand, etwas or nichts?", how: "Write the word the English asks for.", items: [
+        { id: "dneg2.t", t: "type", title: "Somebody, nothing, never", how: "Write the word the English asks for.", items: [
           { q: "Ist ___ hier? (somebody)", a: ["jemand"], r: ["neg2.who"] },
           { q: "Nein, hier ist ___. (nobody)", a: ["niemand"], r: ["neg2.who"] },
           { q: "Möchtest du ___ trinken? (something)", a: ["etwas", "was"], r: ["neg2.who"] },

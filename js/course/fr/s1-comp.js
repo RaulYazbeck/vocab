@@ -171,7 +171,7 @@ cxPack({
           { q: "Je comprends ___ maintenant.", o: ["mieux", "meilleur", "plus bien"], a: ["mieux"], r: ["cmp.mieux"] },
           { q: "C'est le ___ boulanger du quartier.", o: ["meilleur", "mieux", "plus bon"], a: ["meilleur"], r: ["cmp.meil", "cmp.de"] },
         ] },
-        { id: "fx.cmp.3", t: "type", title: "Mejor, en su forma", how: "Escribe *mejor* en francés: **mieux**, o **meilleur** con su concordancia.", items: [
+        { id: "fx.cmp.3", t: "type", title: "Mejor, en su forma", how: "Escribe en francés lo del paréntesis. *Mejor*: **mieux**, o **meilleur** con su concordancia.", items: [
           { q: "Ce fromage est ___ que l'autre. (mejor)", a: ["meilleur"], r: ["cmp.meil"] },
           { q: "Tu cuisines ___ que moi. (mejor)", a: ["mieux"], r: ["cmp.mieux"] },
           { q: "Ces chaussures sont de ___ qualité. (mejor)", a: ["meilleure"], r: ["cmp.meil"] },

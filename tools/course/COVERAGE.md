@@ -263,7 +263,7 @@ only the blueprint's numbers, types and item counts, and our own set titles.
 | 13.1 | fill · 20 | mirrored | `d13.1` Through, for, against… · 12 | A2 · Accusative prepositions |
 | 13.2 | fill · 15 | mirrored | `d7.4` mich, dich, ihn… (with 7.4) · 11 | A1 · Accusative pronouns and man |
 | 13.3 | fill · 25 | mirrored | `d13.3` Subject or object? · 10 | A2 · Accusative prepositions |
-| 13.4 | write-own · 15 | mirrored | `d13.4` für ihn or dafür? · 12 | A2 · Accusative prepositions |
+| 13.4 | write-own · 15 | mirrored | `d13.4` A person or a thing? · 12 | A2 · Accusative prepositions |
 | 13.5 | answer · 3 | mirrored | `d13.5` Why? Because… · 9 | A2 · und, aber, oder, denn, sondern |
 | 13.6 | answer · 20 | mirrored | `d13.6` Whose is it? · 10 | A2 · wer / wen / wem, welcher, was für |
 | 13.7 | fill · 5 | mirrored | `d28.17` How old, how big, how often? (with 28.17) · 10 | A1 · W-questions (basic) |
@@ -295,7 +295,7 @@ only the blueprint's numbers, types and item counts, and our own set titles.
 | 15.2 | fill · 15 | mirrored | `d15.2` Who gets it? · 10 | A2 · Dative: articles and the indirect object |
 | 15.3 | fill · 15 | mirrored | `d15.3` mir, dir, ihm… · 10 | A2 · Dative pronouns; the order of two objects |
 | 15.4 | fill · 15 | mirrored | `d15.4` With whom? At whose place? · 12 | A2 · Dative prepositions |
-| 15.5 | transform · 10 | mirrored | `d15.5` mit ihm or damit? · 11 | A2 · Dative prepositions |
+| 15.5 | transform · 10 | mirrored | `d15.5` Pronoun or da-? · 11 | A2 · Dative prepositions |
 | 15.6 | fill · 15 | mirrored | `d15.6` helfen, danken, antworten… · 11 | A2 · Dative verbs (helfen, gefallen, gehören…) |
 | 15.7 | fill · 10 | mirrored | `d15.7` Which one fits? · 11 | A2 · Contrast: accusative vs dative |
 | 15.8 | fill · 15 | mirrored | `d15.8` dem, der, diesem, jedem… · 11 | A2 · Dative: articles and the indirect object |
