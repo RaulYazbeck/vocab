@@ -121,6 +121,30 @@ if (!monday) {
 }
 ok(await page.evaluate(() => { const g = grandmaOn; grandmaOn = () => true; const cs = cxSimple; cxSimple = () => true; S.course.td = {}; delete S.course.dd.text; S.writing = {}; invalidatePathScan(); const n = cxTodayParts().filter(p => p.part === "write" || p.part === "text").length; grandmaOn = g; cxSimple = cs; return n; }) === 0, "Grandma mode: none of it");
 
+// The Today card's line of the day's exercise: on its own line, a lesson that day or not (1 Jan 2027).
+const lines = (part, lesson, len = "long") => page.evaluate(([part, lesson, len]) => {
+  const parts = cxTodayParts, waits = pathTextWaits, id = k => (CXR.texts.find(t => t.k === k && !t.mock) || {}).id;
+  cxTodayParts = () => [...(lesson ? [{ part: "sheet", sec: "s0.art", sheet: "cx.art1" }, { part: "drill", sec: "s0.art" }] : []), ...(part === "write" ? [{ part }] : part ? [{ part: "text", k: part, id: id(part) }] : [])];
+  pathTextWaits = l => l === "quick"; const len0 = S.path.sessionLen; S.path.sessionLen = len;
+  backToMenu(); renderHome();
+  const r = [...document.querySelectorAll("#today-card .cx-today")].map(b => ({ t: b.innerText.replace(/\s+/g, " "), big: b.classList.contains("cx-big"), to: b.getAttribute("onclick") }));
+  cxTodayParts = parts; pathTextWaits = waits; S.path.sessionLen = len0;
+  return r;
+}, [part, lesson, len]);
+const SAYS = FR ? { write: /^✍️ Escritura: .+ — texto 1 de 3/, read: /^📖 Para leer: .+ · texto 1 de 2/, listen: /^🎧 Para escuchar: .+ · texto 1 de 2/ } : { write: /^✍️ Writing: .+ — text 1 of 3/, read: /^📖 Reading: .+ — text 1 of 2/, listen: /^🎧 Listening: .+ — text 1 of 2/ };
+const GRAM = FR ? /^📖 Gramática:/ : /^📖 Grammar:/;
+await page.evaluate(() => { S.writing = {}; S.course.td = {}; invalidatePathScan(); });
+for (const k of ["write", "read", "listen"]) {
+  const both = await lines(k, true); await shot(`today-line-${k}`); await spanish(`the line, ${k}`);
+  ok(both.length === 2 && GRAM.test(both[0].t) && SAYS[k].test(both[1].t) && both[1].big && !/Quick/.test(both[1].t), `a lesson day, ${k}: the lesson's line, then the exercise's`, both);
+  const alone = await lines(k, false); ok(alone.length === 1 && alone[0].t === both[1].t && alone[0].to === both[1].to, `no lesson, ${k}: the same line, alone`, alone);
+  const quick = await lines(k, true, "quick"); ok(/Quick/.test(quick[1].t) && !/Quick/.test(quick[0].t), `Quick picked, ${k}: its line says it isn't in it, the lesson's doesn't`, quick);
+}
+t = await lines("", true); ok(t.length === 1 && GRAM.test(t[0].t), "the exercise done: the lesson's line alone", t);
+ok((await lines("", false)).length === 0, "nothing left of either: no line");
+await lines("listen", true); await page.click("#today-card .cx-big"); ok(await page.locator("#main-screen .course").count() > 0, "a tap opens the Course, as the writing's always did");
+await page.evaluate(() => backToMenu());
+
 // ── the logs ──
 const L = await page.evaluate(() => ({ u: buildUsageReport(), l: buildLearningReport(), h: typeof hubSummary === "function" ? hubSummary() : null }));
 ok(/mock 18\/20.*= 16\.6\/20 🎧4\/5 \(3 hearings/.test(L.u), "usage report: the mock's mark, its listening, the hearings", (L.u.match(/.*mock.*/g) || []).slice(0, 4));
