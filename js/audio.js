@@ -537,7 +537,7 @@ function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
     if (x.at > 0) { const go = () => { try { el.currentTime = x.at; } catch (err) {} }; if (el.readyState >= 1) go(); else el.onloadedmetadata = go; }
     if (x.onPause) el.onpause = () => { if (!el.ended && my === AUDIO.seq) x.onPause(); };
     const p = el.play();
-    if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText) _audioFlagShow(); }, () => {});
+    if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText && !x.onPause) _audioFlagShow(); }, () => {});
     if (p && p.catch) return p.catch(err => fail((err && err.name) || "PlayError"));
   }).catch(() => fail("ReadError"));
 }
@@ -604,7 +604,8 @@ function _audioFallback(text, rate, then) {
 //     system voice.
 //   • flags — recordings that sound off (accent, cut short, wrong word),
 //     flagged with an optional note: a small ⚑ at the right edge shows for
-//     a few seconds after a recording plays.
+//     a few seconds after a recording plays. In a long text the player has
+//     its own ⚑ (course-play.js, rpFlag): the sentence goes into the note.
 // Both live in S.voiceLog, so they sync like progress (its own cloud doc,
 // sync.js): flag on the phone, copy on the laptop — one list with every
 // device's entries and notes. Each flagging and noting gets its own id;
@@ -810,7 +811,7 @@ function audioQuietText() {
 // marked edited away, so a device that still has them doesn't bring them back.
 function audioFlag(text, note) {
   const t = String(text || "").replace(/\s+/g, " ").trim(); if (!t) return;
-  const n = String(note || "").replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 200);
+  const n = String(note || "").replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 2000);
   const v = AUDIO.manifest && AUDIO.manifest.v;
   _audioLogWrite(log => {
     const old = log.flags.find(f => f.t === t);
@@ -823,6 +824,11 @@ function audioFlag(text, note) {
     }
     log.flags = log.flags.filter(f => f !== old).concat([e]);
   });
+}
+// One more remark on the same recording (another sentence of a long line): added to the others.
+function audioFlagMore(text, note) {
+  const old = audioFlagNote(String(text || "").replace(/\s+/g, " ").trim());
+  audioFlag(text, old && !old.split(" / ").includes(note) ? old + " / " + note : note);
 }
 function audioFlagNote(text) { const f = _audioLogList("flags").find(x => x.t === text); return f ? _audioNotesText(f) : null; }
 function audioFlagCount() { return _audioLogList("flags").length; }
@@ -870,6 +876,7 @@ function _audioFlagHideSoon() {
 }
 function audioFlagSheet(text) {
   if (!text) return;
+  if (typeof rpFlagLine === "function" && rpFlagLine(text)) return;   // (a long one: which sentence? course-play.js)
   const b = document.getElementById("audio-flag"); if (b) b.classList.remove("on");
   const old = document.getElementById("audio-flag-sheet"); if (old) old.remove();
   const prevNote = audioFlagNote(text);
@@ -877,8 +884,8 @@ function audioFlagSheet(text) {
   m.className = "modal-overlay"; m.id = "audio-flag-sheet";
   m.innerHTML = `<div class="modal-sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="af-title">
       <div class="modal-title" id="af-title">Flag this recording?</div>
-      <div class="af-phrase"><button class="af-play" id="af-play" aria-label="Play it again">▶</button><span>${escapeHtml(text)}</span></div>
-      <input class="af-note" id="af-note" type="text" maxlength="200" placeholder="Note (optional): accent, cut off, wrong word…" value="${escapeHtml(prevNote || "")}">
+      <div class="af-phrase"><button class="af-play" id="af-play" aria-label="Play it again">▶</button><span>${escapeHtml(audioBare(text))}</span></div>
+      <input class="af-note" id="af-note" type="text" maxlength="2000" placeholder="Note (optional): accent, cut off, wrong word…" value="${escapeHtml(prevNote || "")}">
       <div class="modal-actions">
         <button class="modal-btn secondary" id="af-no">Cancel</button>
         <button class="modal-btn primary" id="af-yes">${prevNote !== null ? "Update" : "Flag"}</button>

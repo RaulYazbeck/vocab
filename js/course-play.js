@@ -12,6 +12,8 @@
 //      the track — and the sentence being said, written under it.
 //    · mode "exam" (a mock): ▶ and ⏸ only. A pause costs nothing and holds the exact
 //      place; going back would be one more hearing (course-mock.js counts them).
+//  ⚑ in every mode: the sentence that sounds wrong, not the whole text (while the text is
+//  still hidden, by its time only).
 //  Scrolled out of sight while it plays, a small one stays at the top.
 // ─────────────────────────────────────────────
 
@@ -120,7 +122,7 @@ function cxrSpeed(rate) {
 function cxrTick(p) {
   if (!cxrLive(p)) { if (_cxp === p) cxrDrop(p); return; }
   // another sound was asked for (a line tapped): this one waits where it was
-  if (p.on && !p.gap && _speakTok !== p.tok) cxrPause(); else if (p.on) { rpKeep(p); rpPaint(); }
+  if (p.on && _speakTok !== p.tok) cxrPause(); else if (p.on) { rpKeep(p); rpPaint(); }
 }
 // The screen stays on while it plays: a phone that locks would cut it.
 let _cxrLock = null, _cxrWant = false;
@@ -171,23 +173,30 @@ function rpSentences(s) {
   out.push(s.slice(from));
   return out.filter(x => x.trim());
 }
+// Sentences → parts of up to SUB_LEN letters: [{ x, i: its first sentence, at: the letters before it }]
+function rpCut(ps) {
+  const out = [];
+  let at = 0;
+  ps.forEach((x, i) => {
+    const now = out[out.length - 1];
+    if (now && now.x.length + x.length <= SUB_LEN) now.x += x; else out.push({ x, i, at });
+    at += x.length;
+  });
+  return out;
+}
 function rpSubs(t) {
   if (_rpSub.has(t.id)) return _rpSub.get(t.id).list;
   const list = [], parts = cxrLines(t).map(l => rpSentences(gsSayText(l[1])));
   parts.forEach((ps, l) => {
     const all = ps.reduce((n, x) => n + x.length, 0), w = String(cxrLines(t)[l][0] || "").replace(/\s*:$/, "");
-    let at = 0, now = null;
-    ps.forEach((x, i) => {
-      if (now && now.x.length + x.length <= SUB_LEN) now.x += x; else list.push(now = { l, w, x, i, f: at / all, a: null });
-      at += x.length;
-    });
+    rpCut(ps).forEach(c => list.push({ l, w, x: c.x.trim(), i: c.i, f: c.at / all, a: null }));
   });
-  list.forEach(x => { x.x = x.x.trim(); });
   _rpSub.set(t.id, { list, parts, got: "" });
   return list;
 }
 // When each sentence starts: after the long silences of the recording itself — as many as
 // there are full stops (the recordings leave a second there); else by the letters.
+function rpSubSec(t, x) { const m = rpLength(t); return m.s[x.l] + (x.a !== null ? x.a : x.f * m.d[x.l]); }
 async function rpSubTimes(t) {
   rpSubs(t);
   const S = _rpSub.get(t.id), v = typeof AUDIO !== "undefined" && AUDIO.manifest ? AUDIO.manifest.v : "", AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -253,14 +262,15 @@ function rpHtml(key, t, mode, id, o = {}) {
   const of = l => Math.max(0, who.indexOf(String(l[0] || "").replace(/\s*:$/, ""))) % 4;
   const btn = (cls, ico, label, go, txt = "") => `<button type="button" class="rp-b ${cls}" onclick="${go}" aria-label="${label}" title="${label}">${ico}${txt}</button>`;
   const go = `<button type="button" class="rp-go" id="${id}" onclick="rpGo('${key}')"></button>`;
+  const flag = `<button type="button" class="rp-flag" onclick="rpFlag('${key}')" aria-label="${cxT("Something sounds wrong: flag it")}" title="${cxT("Something sounds wrong: flag it")}" hidden>⚑</button>`;
   return `<div class="rp ${mode}" data-rp="${key}" role="group" aria-label="${cxT("Recording")}">
     ${named.length > 1 ? `<div class="rp-who" aria-label="${cxT("Speaking:")}">${who.map((w, i) => w ? `<span class="s${i % 4}" data-w="${i}"><i></i>${escapeHtml(w)}</span>` : "").join("")}</div>` : ""}
-    ${exam ? `<div class="rp-row">${go}<div class="rp-say"><b></b><small></small></div></div>` : ""}
+    ${exam ? `<div class="rp-row">${go}<div class="rp-say"><b></b><small></small></div>${flag}</div>` : ""}
     <div class="rp-track" ${free ? `role="slider" tabindex="0"` : `role="progressbar"`} aria-label="${cxT("Where it stands")}" aria-valuemin="0">${L.map((l, i) => `<i class="s${of(l)}" style="flex-grow:${m.d[i].toFixed(2)}"><b></b></i>`).join("")}${free ? `<span class="rp-knob"></span>` : ""}</div>
     <div class="rp-time"><span></span><span></span></div>
     ${exam ? "" : `<div class="rp-ctl">${btn("rp-first", RP_ICO.first, cxT("From the start"), `rpSeek('${key}', 0)`)}${btn("", RP_ICO.back, cxT("5 seconds back"), `rpSkip('${key}', -5)`, `<em>5</em>${free ? "" : `<span class="rp-dots">${"<i></i>".repeat(RP_BACKS)}</span>`}`).replace("rp-b ", "rp-b rp-back ")}${go}${free ? btn("rp-on", RP_ICO.on, cxT("5 seconds on"), `rpSkip('${key}', 5)`, "<em>5</em>") : ""}${btn("rp-slow", "🐢", cxT("Slower"), `rpSlow('${key}')`)}</div>
     ${free ? `<div class="rp-sub" aria-hidden="true">${rpSubs(t).map(x => `<p>${x.w ? `<b class="s${Math.max(0, who.indexOf(x.w)) % 4}">${escapeHtml(x.w)}</b> ` : ""}${escapeHtml(x.x)}</p>`).join("")}</div>` : ""}
-    <div class="rp-say"><b></b><small></small></div>`}</div>`;
+    <div class="rp-foot"><div class="rp-say"><b></b><small></small></div>${flag}</div>`}</div>`;
 }
 // The small one, for the top of the page. bare: no notes there to hang it under.
 function rpMiniHtml(key, bare = false) {
@@ -299,8 +309,9 @@ function rpPos(u) {
   if (!p) { const i = u.o.line ? u.o.line() : -1; return i >= 0 ? (i < m.s.length ? m.s[i] : m.all) : Math.min(u.pos, m.all); }
   return m.s[p.i] + (p.gap ? m.d[p.i] + Math.min(CXR_GAP, p.on ? Date.now() - p.gap : 0) / 1000 : Math.min(cxrSpot(p), m.d[p.i]));
 }
-function rpKeep(p) { const u = rpOf(p); if (u) u.pos = rpPos(u); }
-function rpDone(p) { const u = rpOf(p); if (u) u.pos = 0; }
+// far: the last second heard (the ⚑ asks about what was just said, also once it's over)
+function rpKeep(p) { const u = rpOf(p); if (u) { u.pos = rpPos(u); u.far = u.pos; } }
+function rpDone(p) { const u = rpOf(p); if (u) { u.pos = 0; u.far = rpLength(u.t).all; } }
 // second → [line, its second] (between two lines: the next one)
 function rpWhere(t, x) {
   const m = rpLength(t);
@@ -328,7 +339,7 @@ function rpSeek(key, x) {
   if (u.mode === "work" && x === 0 && rpPos(u) > 0 && rpOf(_cxp) === u && u.o.onStart) u.o.onStart();
   x = Math.max(0, Math.min(x, rpLength(u.t).all - 0.5));
   const [i, at] = rpWhere(u.t, x);
-  u.pos = x; u.back = (u.back || 0) + 1;
+  u.pos = u.far = x;
   if (rpOf(_cxp) === u) cxrJump(i, at);
   rpPaint();
 }
@@ -336,6 +347,7 @@ function rpSkip(key, by) {
   const u = _rp.get(key), at = u ? rpPos(u) : 0;
   if (!u) return;
   if (u.mode === "work") { if (by > 0 || at < 0.5 || !(u.o.left() > 0)) return; u.o.back(); }
+  if (by < 0) u.back = (u.back || 0) + 1;
   rpSeek(key, Math.max(u.mode === "work" ? 0.01 : 0, at + by));
 }
 function rpSlow(key) {
@@ -369,8 +381,82 @@ function rpPaint() {
     el.querySelectorAll(".rp-who span").forEach(w => w.classList.toggle("now", on && !p.gap && +w.dataset.w === wi));
     const sl = el.querySelector(".rp-slow"); if (sl) { sl.classList.toggle("sel", u.rate < 0.85); sl.setAttribute("aria-pressed", u.rate < 0.85); }
     const bk = u.mode === "work" && el.querySelector(".rp-back"); if (bk) { const left = u.o.left(); bk.disabled = !(left > 0) || x < 0.5; bk.querySelectorAll(".rp-dots i").forEach((d, i) => d.classList.toggle("off", i >= left)); const l = cxT(left === 1 ? "5 seconds back: 1 left" : "5 seconds back: {0} left", left); if (bk.title !== l) { bk.title = l; bk.setAttribute("aria-label", l); } }
+    const fl = el.querySelector(".rp-flag"); if (fl) { fl.hidden = !m.exact; fl.disabled = u.mode !== "free" && !(u.far > 0 || p && x > 0.5); }
     const sb = el.querySelector(".rp-sub"); if (sb) { const k = rpSubAt(u.t, x); if (sb._k !== k) { sb._k = k; [...sb.children].forEach((e, i) => e.classList.toggle("now", i === k)); } }
     const sy = el.querySelector(".rp-say"); if (sy) { put(sy.firstChild, say.label || ""); put(sy.lastChild, say.sub || ""); }
     if (mini) { mini.hidden = !(p && u.out); put(mini.querySelector(".rp-mt"), `${now} / ${rpTime(m.all)}`); mini.querySelector(".rp-bar b").style.width = (m.all ? x / m.all * 100 : 0) + "%"; }
   });
+}
+
+// ── ⚑ A SENTENCE THAT SOUNDS WRONG ────────────
+// The app's voice log (audio.js) keeps whole recordings — here, a line. A line can be five
+// sentences long, so the player asks which one: it goes into the note, with its second.
+// The questions still open: only times to choose from, no text, nothing said again.
+const RP_FLAG_LAG = 1.5;        // seconds from hearing it to touching ⚑
+async function rpFlag(key) {
+  const u = _rp.get(key);
+  if (!u || document.getElementById("audio-flag-sheet")) return;
+  const was = rpOf(_cxp) === u && _cxp.on;
+  if (was) { rpKeep(_cxp); cxrPause(); u.holds--; }
+  const far = Math.max(0, (u.far || 0) - RP_FLAG_LAG);
+  await rpSubTimes(u.t);
+  if (!rpEl(u)) return;
+  const L = cxrLines(u.t), all = rpSubs(u.t).map(x => ({ say: cxrSay(u.t, L[x.l]), w: x.w, x: x.x, l: x.l, at: x.a !== null ? x.a : null, sec: rpSubSec(u.t, x) }));
+  all.forEach((x, i) => { const n = all[i + 1]; x.end = n && n.l === x.l ? n.at : null; });
+  const heard = all.filter((x, i) => !i || x.sec <= (u.far || 0)), now = Math.max(0, heard.filter(x => x.sec <= far).length - 1);
+  const open = u.mode === "free", list = open ? all : heard.slice(-6);
+  rpFlagSheet(list, Math.max(0, list.indexOf(heard[now])), !open, () => { if (was && rpOf(_cxp) === u) cxrResume(); });
+}
+// A long line tapped alone in a text, then the ⚑ at the edge: the same question. false: a short one.
+function rpFlagLine(say) {
+  const parts = rpCut(rpSentences(audioBare(say)));
+  if (parts.length < 2) return false;
+  rpFlagSheet(parts.map(c => ({ say, w: "", x: c.x.trim(), at: null, sec: null })), 0, false, null);
+  return true;
+}
+function rpFlagSheet(list, sel, hidden, then) {
+  const b = document.getElementById("audio-flag"); if (b) b.classList.remove("on");
+  const m = document.createElement("div"), $ = s => m.querySelector(s);
+  const q = x => `«${x.x.length > 70 ? x.x.slice(0, 69) + "…" : x.x}»`;
+  m.className = "modal-overlay"; m.id = "audio-flag-sheet";
+  m.innerHTML = `<div class="modal-sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="af-title">
+      <div class="modal-title" id="af-title">${cxT(hidden ? "When did it sound wrong?" : "Which sentence sounds wrong?")}</div>
+      ${hidden ? `<div class="modal-sub">${cxT("Only the times: the text stays hidden until you hand in.")}</div>` : ""}
+      <div class="af-list ${hidden ? "times" : ""}" role="radiogroup" aria-labelledby="af-title">${list.map((x, i) => `<button type="button" role="radio" class="af-it" data-i="${i}">${x.sec !== null ? `<small>${rpTime(x.sec)}</small>` : ""}${(audioFlagNote(String(x.say).replace(/\s+/g, " ").trim()) || "").includes(q(x)) ? `<em aria-label="${cxT("Flagged")}">⚑</em>` : ""}${hidden ? "" : `<span>${x.w ? `<b>${escapeHtml(x.w)}</b> ` : ""}${escapeHtml(x.x)}</span>`}</button>`).join("")}</div>
+      <input class="af-note" id="af-note" type="text" maxlength="120" aria-label="${cxT("Note (optional)")}" placeholder="${cxT("Note (optional): accent, cut off…")}">
+      <div class="modal-actions">
+        <button class="modal-btn secondary" id="af-no">${cxT("Cancel")}</button>${hidden ? "" : `
+        <button class="modal-btn secondary" id="af-play">▶ ${cxT("Listen")}</button>`}
+        <button class="modal-btn primary" id="af-yes">⚑ ${cxT("Flag")}</button>
+      </div></div>`;
+  let tick = 0;
+  const hush = () => { clearInterval(tick); tick = 0; };
+  const pick = i => { sel = i; m.querySelectorAll(".af-it").forEach((e, j) => { e.classList.toggle("sel", j === i); e.setAttribute("aria-checked", j === i); }); };
+  const done = () => { if (tick) { hush(); speakStop(); } document.removeEventListener("keydown", key, true); m.remove(); if (then) then(); };
+  const save = () => {
+    const x = list[sel], note = $("#af-note").value.trim();
+    audioFlagMore(x.say, `${q(x)}${x.sec !== null ? ` (${rpTime(x.sec)})` : ""}${note ? " " + note : ""}`);
+    done();
+    if (typeof showCelebrateToast === "function") showCelebrateToast("⚑", cxT("Flagged"), cxT("It's in your voice log: Settings → Account"));
+  };
+  const key = e => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(); }
+    else if (e.key === "Enter" && e.target.id === "af-note") { e.preventDefault(); e.stopPropagation(); save(); }
+    else e.stopPropagation();                          // typing a note must not drive the page underneath
+  };
+  document.addEventListener("keydown", key, true);
+  m.onclick = e => { const it = e.target.closest && e.target.closest(".af-it"); if (it) { if (tick) { hush(); speakStop(); } pick(+it.dataset.i); } else if (e.target === m) done(); };
+  document.body.appendChild(m);
+  pick(sel);
+  const on = $(".af-it.sel"), box = $(".af-list"); if (on) box.scrollTop = on.offsetTop - box.offsetTop - box.clientHeight / 2 + on.offsetHeight / 2;
+  $("#af-no").onclick = done;
+  $("#af-yes").onclick = save;
+  // that sentence alone, when the recording's own silences say where it is
+  if (!hidden) $("#af-play").onclick = () => {
+    const x = list[sel];
+    hush();
+    speak(x.say, 0.85, { at: x.at || 0, then: hush, onPause: () => {} });
+    const my = AUDIO.seq;
+    tick = setInterval(() => { const a = audioAt(my); if (AUDIO.seq !== my) hush(); else if (x.end && a !== null && a >= x.end - 0.5) { hush(); speakStop(); } }, 80);
+  };
 }

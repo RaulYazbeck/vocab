@@ -226,9 +226,9 @@ function cxrPlayHtml(r) {
   return rpHtml("text", r.t, r.done || r.seen ? "free" : "work", "cxr-play", {
     left: () => RP_BACKS - (r.backs || 0), back: () => { r.backs = (r.backs || 0) + 1; },
     alive: () => _cxr === r && !!document.getElementById("cxr-play"),
-    onStart: () => { r.backs = 0; if (!r.done) r.plays++; },
+    onStart: () => { r.backs = 0; if (!r.done) r.plays++; else if (typeof logEvent === "function") logEvent("cx_listen", { a: "again", id: r.t.id, m: r.m || "" }); },
     onLine: i => cxrMark(box(), i), onEnd: () => cxrMark(box(), -1),
-    say: () => ({ sub: r.done ? "" : cxrPlaysText(r) + (r.backs ? " · " + cxT(RP_BACKS - r.backs === 1 ? "5 seconds back: 1 left" : "5 seconds back: {0} left", RP_BACKS - r.backs) : "") }) });
+    say: () => ({ sub: r.done ? cxT("Tap a line to hear it alone.") : cxrPlaysText(r) + (r.backs ? " · " + cxT("−5 s: {0} left", RP_BACKS - r.backs) : "") }) });
 }
 function cxrPlaysText(r) { return r.plays ? cxT(r.plays === 1 ? "Played once" : "Played {0} times", r.plays) : cxT("Read the questions first, then listen: twice, as in an exam."); }
 // The questions, a b c. pick: the function a tap calls.

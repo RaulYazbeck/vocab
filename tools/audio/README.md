@@ -287,6 +287,10 @@ rules it. One listener (`sayTapInstall`, feedback.js) handles every tap. The
 French app is unchanged. Tested by `tests/run.mjs say`.
 
 ### Fixing one clip or a pronunciation
+- **A long text:** its player has its own ⚑ (`course-play.js`, `rpFlag`): it pauses and asks which
+  sentence, the one just heard already chosen. The flag is the line (one clip), the sentence and its second go into the note:
+  `line | «sentence» (0:11) note`; two sentences of one line are two notes. While the text is still hidden
+  (an exercise's questions open, the mock) it shows times only, and the ⚑ at the edge stays away: its sheet shows the text.
 - **Flagging in the app:** after a recording plays, a small ⚑ shows at the
   right edge for a few seconds. Tap it, add a note if you like ("French
   accent", "cut off"). Settings → Account → For developers → "Copy voice log"

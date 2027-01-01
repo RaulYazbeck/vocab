@@ -1572,6 +1572,10 @@ course, "The player"). Decisions, the learner's: −5 s is limited to **3 a list
 (else one hunts the answers instead of listening); once handed in everything opens, with the sentence being said written under it. The mock: play and
 pause only. Proposed, not decided: no −5 s at all in the first listening.
 
+**⚑ one sentence, not the whole text** (1 Jan 2027, asked for): the player's own ⚑ pauses and asks which sentence; only times while the text is
+hidden. Found with it: the ⚑ at the edge showed the text during an exercise and the mock — gone there; a line tapped in the pause between
+two lines was cut off by the next one. The logs count pauses, 5 s back, slower and heard again after.
+
 ## Voice: what's left
 
 **1 January 2027, after Google's month turned: every short sentence is recorded** (German 348, French 1,040: 53,744 characters, 0 refused), each

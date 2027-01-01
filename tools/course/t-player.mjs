@@ -60,6 +60,15 @@ for (let k = 1; k <= 3; k++) { c = await st(); await page.click(".rp-back"); awa
 ok(await page.locator(".rp-back").isDisabled() && (await label(".rp-back")).includes("0"), "three used: no more", await label(".rp-back")); c = await st(); await page.evaluate(() => rpSkip("text", -5)); ok((await st()).pos >= c.pos, "…whoever asks");
 await page.click(".rp-first"); await wait(400); a = await st(); ok(a.on && a.pos < 1 && await off() === 0 && await page.evaluate(() => _cxr.plays) === 2, "from the start: one more listening, three again", a);
 await page.evaluate(() => { _cxr.plays = 1; });
+// ⚑ with the questions open: it waits, only times to choose from, not a word of the text; then it goes on
+const flags = () => page.evaluate(() => _audioLogList("flags").map(f => [f.t, _audioNotesText(f)])), lineTxt = i => page.evaluate(i => cxrSay(_cxr.t, cxrLines(_cxr.t)[i]).replace(/\s+/g, " ").trim(), i);
+ok(await page.locator("#audio-flag.on").count() === 0, "the player's own ⚑: not the one at the edge too (its sheet shows the text)");
+await page.evaluate(() => rpSeek("text", rpLength(_cxr.t).s[1] + 2.2)); await wait(400); ok(await page.locator(".rp-flag").isEnabled(), "⚑ while it plays"); await page.click(".rp-flag"); await page.waitForSelector("#audio-flag-sheet"); a = await st();
+ok(!a.on && a.still, "⚑: it waits", a); await shot("flag-open");
+const tx = await page.textContent("#audio-flag-sheet"); ok(!(await page.evaluate(tx => rpSubs(_cxr.t).some(x => x.x.length > 6 && tx.includes(x.x.slice(0, 12))), tx)) && await page.locator("#af-play").count() === 0, "nothing of the text in it", tx);
+ok(await page.locator(".af-it.sel").count() === 1 && await page.locator(".af-it").count() <= 6, "one chosen already, the last ones heard");
+await page.fill("#af-note", "odd"); await page.click("#af-yes"); await wait(300); b = await st(); let F = await flags();
+ok(b.on && b.pos >= a.pos - 0.1 && b.pos < a.pos + 1, "then it goes on from the same place", [a, b]); ok(F.length === 1 && F[0][0] === await lineTxt(1) && /^«.+» \(\d:\d\d\) odd$/.test(F[0][1]), "flagged: that line, its sentence, its second, the note", F);
 // across two lines: the pause between them, then the next one
 await page.evaluate(() => rpSeek("text", rpLength(_cxr.t).s[1] - CXR_GAP / 1000 - 0.5)); await wait(900); a = await st();
 await page.click("#cxr-play"); await wait(1500); b = await st(); ok(a.i === 0 && b.i === 0 && !b.on, "paused between two lines: the next one waits", [a, b]);
@@ -89,12 +98,24 @@ await page.click("#cxr-play"); await wait(700); b = await st(); ok(b.on && b.pos
 // …and the sentence being said, under it: one at a time, each at its own second
 const sub = () => page.evaluate(() => [...document.querySelectorAll(".rp-sub p.now")].map(x => x.textContent));
 await page.evaluate(() => rpSeek("text", rpLength(_cxr.t).s[2] + 0.3)); await wait(400); const s2 = await sub(), l2 = await page.evaluate(() => cxrLines(_cxr.t)[2].map(x => gsSayText(x))); ok(s2.length === 1 && s2[0].startsWith(l2[0]) && l2[1].startsWith(s2[0].slice(l2[0].length).trim().slice(0, 40)), "the line being said is written, with who says it", [s2, l2]); await shot("sub");
+// ⚑ handed in: the sentences themselves, the one just heard chosen; ▶ says that one alone
+await page.evaluate(() => rpSeek("text", rpLength(_cxr.t).s[2] + 2.4)); await wait(300); await page.click(".rp-flag"); await page.waitForSelector("#audio-flag-sheet"); await shot("flag-free");
+const all = await page.evaluate(() => [rpSubs(_cxr.t).length, [...document.querySelectorAll(".af-it")].findIndex(e => e.classList.contains("sel")), rpSubs(_cxr.t).findIndex(x => x.l === 2), document.querySelectorAll(".af-it em").length]);
+ok(await page.locator(".af-it").count() === all[0] && all[1] >= all[2] && all[3] === 1, "every sentence, the one just heard chosen, ⚑ on the one flagged before", all);
+await page.click("#af-play"); await wait(500); ok((await st()).still === false, "▶: it's said again"); await page.locator(".af-it").first().click(); await wait(200); ok((await st()).still, "another chosen: silent"); await page.keyboard.press("Escape"); await wait(200);
+ok(await page.locator("#audio-flag-sheet").count() === 0 && (await flags()).length === 1, "Esc: nothing flagged"); ok((await st()).on, "…and the recording goes on");
+await page.evaluate(() => audioFlagMore(cxrSay(_cxr.t, cxrLines(_cxr.t)[1]), "«another» (0:09)")); F = await flags(); ok(F.length === 1 && F[0][1].includes(" odd / «another»"), "a second sentence of the same line: both kept", F);
+ok((await page.evaluate(() => audioLogText())).includes(F[0][0] + " | " + F[0][1]), "both in the copy for Claude");
+// a long line tapped alone, then the ⚑ at the edge: which sentence?
+const lg = await page.evaluate(() => { const t = CXR.texts.filter(t => t.k === "listen"); for (const x of t) for (const l of cxrLines(x)) { const s = cxrSay(x, l); if (rpCut(rpSentences(audioBare(s))).length > 2) { audioFlagSheet(s); return document.querySelectorAll(".af-it").length; } } return 0; }); ok(lg > 2, "the ⚑ at the edge asks which sentence too", lg); await page.keyboard.press("Escape");
+await page.evaluate(() => audioFlagSheet("der Tisch")); ok(await page.locator(".af-it").count() === 0 && await page.locator("#af-play").count() === 1, "a word: the small one, as before"); await page.keyboard.press("Escape");
 const cut = await page.evaluate(() => { let n = 0, bad = []; CXR.texts.filter(t => t.k === "listen").forEach(t => { const j = rpSubs(t); cxrLines(t).forEach((l, i) => { n++; const m = j.filter(x => x.l === i); if (m.map(x => x.x).join(" ").replace(/\s+/g, "") !== gsSayText(l[1]).replace(/\s+/g, "")) bad.push(l[1]); }); }); return [n, bad.length, bad[0]]; }); ok(cut[0] > 200 && cut[1] === 0, "every recording's lines, cut into sentences: not a letter lost", cut);
 // a long one: every sentence found in its sound, after its silence
 const long = await page.evaluate(async () => { const t = CXR.texts.filter(t => t.k === "listen" && AUDIO.have.has((audioFind(cxrSay(t, cxrLines(t)[0])) || [])[0]) && cxrLines(t).every(l => (e => e && AUDIO.have.has(e[0]))(audioFind(cxrSay(t, l))))); let n = 0, none = []; for (const x of t) { await rpSubTimes(x); const L = rpLength(x), S = rpSubs(x); S.filter(s => s.i).forEach(s => { n++; const by = s.f * L.d[s.l]; if (s.a === null || Math.abs(s.a - by) > 3.5) none.push([x.id, s.x.slice(0, 40), s.a, by]); }); } return { texts: t.length, n, none }; });
 console.log("  sentences timed by their silence:", long.n - long.none.length, "of", long.n, "in", long.texts, "recordings", JSON.stringify(long.none.slice(0, 6))); ok(long.n > 5 && long.none.length <= long.n * 0.1, "each sentence starts after its own silence");
 await page.evaluate(() => showScreen("course")); await wait(500); ok(await page.evaluate(() => !_cxp && AUDIO.el.paused), "leaving stops it");
-const ev = await page.evaluate(() => { const L = typeof LOG !== "undefined" ? LOG : null; return L ? 1 : 0; });
+// the logs: how it was played, in the usage report's line of the day
+const row = await page.evaluate(() => { usageDay().min = Math.max(1, usageDay().min); return buildUsageReport().split("\n").filter(x => /^\d{4}-.*📄/.test(x))[0] || ""; }); ok(/▶\(paused ×[1-9]\d*, 5 s back ×3, .*heard again after ×1\)/.test(row), "the usage report: paused, 5 s back, heard again after", row);
 // the phone's own voice: an estimate, and it says so
 await page.evaluate(id => { window.__k = audioReady; audioReady = () => false; AUDIO.manifestKept = AUDIO.manifest; AUDIO.manifest = null; speechSynthesis.speak = u => { window.__u = u; }; renderText(id); }, T.id); await wait(300);
 ok((await times())[1].startsWith("≈"), "no recording on this phone: about how long", await times()); await page.click("#cxr-play"); await wait(1300); a = await st(); await page.click("#cxr-play"); b = await st();
@@ -110,6 +131,8 @@ const ms = () => page.evaluate(() => ({ h: cxlRow().h, cut: cxlRow().cut, ...__s
 await page.click("#cxl-go"); await wait(1500); a = await ms(); ok(a.on && a.h === 1 && a.pos > 0.8, "▶: the first hearing", a); await shot("mock-playing");
 await page.click("#cxl-go"); a = await ms(); await wait(500); await shot("mock-paused"); await page.click("#cxl-go"); await wait(500); b = await ms(); ok(b.on && b.h === 1 && b.i === a.i && b.pos > a.pos && b.pos < a.pos + 1, "⏸ then ▶: the same word, the same hearing", [a, b]);
 const r = await page.locator(".rp-track").boundingBox(); await page.mouse.click(r.x + r.width * 0.8, r.y + r.height / 2); await wait(300); c = await ms(); ok(c.pos < b.pos + 1.2, "a tap on the mock's track does nothing", [b, c]);
+await page.click(".rp-flag"); await page.waitForSelector("#audio-flag-sheet"); await shot("mock-flag"); const mt = await page.textContent("#audio-flag-sheet"); a = await ms(); ok(!a.on && !(await page.evaluate(tx => rpSubs(_cxl.t).some(x => x.x.length > 6 && tx.includes(x.x.slice(0, 12))), mt)), "⚑ in the mock: it waits; only times", mt);
+await page.click("#af-no"); await wait(300); b = await ms(); ok(b.on && b.h === 1 && b.pos >= a.pos - 0.1 && b.pos < a.pos + 1, "…and the same hearing goes on", [a, b]);
 await page.evaluate(() => { Object.defineProperty(document, "hidden", { configurable: true, get: () => true }); document.dispatchEvent(new Event("visibilitychange")); }); await wait(200); a = await ms(); ok(!a.on && a.still && a.h === 1, "the app left for another: it waits", a); await page.evaluate(() => { delete document.hidden; });
 await page.click("#cxl-go"); await page.evaluate(() => cxrJump(2, 0)); await wait(600); await page.evaluate(() => cxlLeave()); await wait(200); ok(await page.evaluate(() => !_cxp && AUDIO.el.paused), "left: silent"); await page.evaluate(() => renderMock(false)); await wait(300);
 a = await ms(); ok(a.h === 1 && a.cut === 2 && a.pos > 1, "back: the track shows where it waits", a); await shot("mock-back"); await page.click("#cxl-go"); await wait(600); b = await ms(); ok(b.on && b.i === 2 && b.h === 1, "▶: from that line, the same hearing", b);

@@ -82,6 +82,9 @@ stays at the top. Three modes: `exam` (a mock: ▶ and ⏸ only, `cxlHears` coun
 the start = one more listening, 5 s back `RP_BACKS` = 3 times a listening), `free` (handed in: a jump anywhere, ±5 s, and the sentence being said
 written under it — `rpSubs`, timed by the silences of the recording, `rpSubTimes`).
 
+**⚑** in the player: the sentence that sounds wrong (tools/audio/README.md, "A long text"). **Logged:** `cx_text` with the pauses, 5 s back and 🐢 of
+the exercise, `cx_listen` for the mock (start, pause, on, cut, end, help) and `again` for a recording heard once handed in; the usage report's day line: `▶(paused ×2, 5 s back ×3, slower ×1, heard again after ×1)`.
+
     node tools/course/t-player.mjs [--lang fr] [--shots DIR]       # with the published recordings and real sound
 
 **The day's big exercise** (`cxBigDue`): writing, text, writing, text, writing over a week; the text (`cxrTodayPick`) in turn to read and
