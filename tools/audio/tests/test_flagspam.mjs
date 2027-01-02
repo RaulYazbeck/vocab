@@ -33,13 +33,13 @@ await page.evaluate(() => {
     choice: i => { clean(); today("choice", i); pathAnswerChoice(pathSession.cur.opts.findIndex(o => o.correct)); },
     learn: i => { clean(); today("learn", i); },
     drill: i => { clean(); selectedIds.clear(); selectedIds.add(d.id); S.unlocked[d.id] = 40; activeMode = "drill"; voiceEnabled = false; startSession(); document.getElementById("german-input").value = "xq"; checkDrill(); },
-    course: i => { clean(); const L = Object.values(CX.sets).flatMap(s => (s.items || []).filter(it => cxItemKind(s, it) === "type" && cxSayAll(it, s).some(audioHasClip)).slice(0, 1).map(it => ({ set: s.id, item: it, first: true }))); document.getElementById("main-screen").innerHTML = '<div class="screen grammar course"><div id="host"></div></div>'; cxRun(document.getElementById("host"), [L[i % L.length], L[(i + 1) % L.length]], { kind: "drill", onDone() {} }); cxAnswered(false, "xq", { ok: false, right: _cx.list[0].item.a[0] }); },
+    course: i => { clean(); const L = Object.values(CX.sets).flatMap(s => (s.items || []).filter(it => cxItemKind(s, it) === "type" && cxSayAll(it, s).some(audioHas)).slice(0, 1).map(it => ({ set: s.id, item: it, first: true }))); document.getElementById("main-screen").innerHTML = '<div class="screen grammar course"><div id="host"></div></div>'; cxRun(document.getElementById("host"), [L[i % L.length], L[(i + 1) % L.length]], { kind: "drill", onDone() {} }); cxAnswered(false, "xq", { ok: false, right: _cx.list[0].item.a[0] }); },
     game: async i => { clean(); launchGame("typerush", { pool: window.__pool, size: "full" });
       for (let k = 0; k < 40 && !document.querySelector("#game-screen input:not([disabled])"); k++) { const go = [...document.querySelectorAll("#game-screen .g-big-btn")].find(x => /let.?s go|start|play/i.test(x.textContent)); if (go) go.click(); await new Promise(r => setTimeout(r, 120)); }
       const q = document.querySelector("#game-screen input"); q.value = "xq"; q.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); await new Promise(r => setTimeout(r, 150)); if (!document.querySelector(".g-teach-card .af-slot")) document.querySelector("#game-screen .g-big-btn").click(); },
   };
   window.ST = () => { const b = _audioSlot(), r = b && !b.hidden && b.getBoundingClientRect(), sh = document.querySelectorAll("#audio-flag-sheet"); return {
-    sheets: sh.length, overlays: document.querySelectorAll(".modal-overlay").length, ids: [...document.querySelectorAll(".modal-overlay")].map(m => (m.id || m.className) + ":" + m.innerText.slice(0, 30)), t: b && b.dataset.flag, hidden: !b || b.hidden, lit: !!b && b.classList.contains("on"), flagged: !!b && audioFlagNote(b.dataset.flag) !== null, clip: !!b && audioHasClip(b.dataset.flag),
+    sheets: sh.length, overlays: document.querySelectorAll(".modal-overlay").length, ids: [...document.querySelectorAll(".modal-overlay")].map(m => (m.id || m.className) + ":" + m.innerText.slice(0, 30)), t: b && b.dataset.flag, hidden: !b || b.hidden, lit: !!b && b.classList.contains("on"), flagged: !!b && audioFlagNote(b.dataset.flag) !== null, clip: !!b && audioHas(b.dataset.flag),
     box: r && r.width ? [r.x, r.y, r.width, r.height] : null, n: audioFlagCount(), keys: [...__keys].filter(f => String(f).includes("typing a note")).length, snd: !!AUDIO.el && !AUDIO.el.paused && !AUDIO.el.ended, edge: !!document.querySelector("#audio-flag.on"), wide: document.scrollingElement.scrollWidth <= innerWidth + 1, hold: !!document.querySelector(".af-slot.on") }; };
 });
 const st = () => page.evaluate(() => ST()), mid = b => [b[0] + b[2] / 2, b[1] + b[3] / 2];
@@ -92,7 +92,7 @@ said(a.sheets === 1 && a.n === 0, "Enter held down on it: open, not flagged by i
 await scene("typed", 8); await flag(); for (const k of ["1", "2", "3", "4", "ArrowLeft", "Tab", "Tab", "Tab", "x", "Backspace", " "]) await page.keyboard.press(k); a = await st(); said(a.sheets === 1 && await page.evaluate(() => !!pathSession && pathSession.i === 0), "any key with the sheet open: the card under it doesn't hear it", a); await closeAll();
 
 // the sheet of a long recording (which sentence?) and the tab at the edge: the same
-await scene("typed", 4); await page.evaluate(() => { audioClearFlags(); const t = Object.values(CX.sets).flatMap(x => (x.items || []).flatMap(i => cxSayAll(i, x))).find(t => audioHasClip(t) && rpCut(rpSentences(audioBare(t))).length > 1) || ""; window.LONG = t; if (t) { audioFlagSheet(t); audioFlagSheet(t); } });
+await scene("typed", 4); await page.evaluate(() => { audioClearFlags(); const t = Object.values(CX.sets).flatMap(x => (x.items || []).flatMap(i => cxSayAll(i, x))).find(t => audioHas(t) && rpCut(rpSentences(audioBare(t))).length > 1) || ""; window.LONG = t; if (t) { audioFlagSheet(t); audioFlagSheet(t); } });
 if (await page.evaluate(() => !!LONG)) {
   a = await st(); ok(a.sheets === 1 && await page.locator(".af-it").count() > 1, "a long one: which sentence", a); await page.evaluate(() => document.activeElement.blur()); for (let i = 0; i < 6; i++) await page.keyboard.down("Enter"); await page.keyboard.up("Enter");
   a = await st(); ok(a.n === 1 && !a.sheets && a.keys === 0, "Enter held: flagged once", a); await page.evaluate(() => { audioClearFlags(); audioFlagSheet(LONG); const b = document.getElementById("af-yes"); b.click(); b.click(); }); a = await st();
@@ -125,7 +125,7 @@ while (Date.now() < until) {
   await closeAll(); await wait(150); const b = await st();
   ok(!b.sheets && b.keys <= keys0, "closed: nothing of it left", [b, keys0]); ok(b.lit === b.flagged, "lit only when it is flagged", b); ok(b.hidden || b.clip, "it names a recording", b); ok(b.wide, "the screen hasn't moved sideways", b);
   flagged = Math.max(flagged, b.n);
-  ok(await page.evaluate(() => _audioLogList("flags").every(f => audioHasClip(f.t) && f.ns.length <= 1 && !/\||\n/.test(f.ns.map(x => x.n).join())) && new Set(_audioLogList("flags").map(f => f.t)).size === audioFlagCount()), "the log: one entry a recording, every note clean", await page.evaluate(() => S.voiceLog.flags.slice(-3)));
+  ok(await page.evaluate(() => _audioLogList("flags").every(f => audioHas(f.t) && f.ns.length <= 1 && !/\||\n/.test(f.ns.map(x => x.n).join())) && new Set(_audioLogList("flags").map(f => f.t)).size === audioFlagCount()), "the log: one entry a recording, every note clean", await page.evaluate(() => S.voiceLog.flags.slice(-3)));
 }
 ok(!errs.length, "no page errors", errs.slice(0, 4));
 console.log(`   ${bursts} bursts, ${taps} taps and keys (${opened} with the sheet open), ${flagged} recordings flagged on the way`);

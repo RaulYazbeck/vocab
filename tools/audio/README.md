@@ -124,7 +124,12 @@ which is any ordinary round of deck edits) it downloads quietly and shows
 "Voices updated". A bigger one waits for a tap: a small banner at the bottom
 ("New voice recordings · 25 MB", **Download**, ✕ hides it until the next pack),
 and Settings → Sound & voice → **Update**.
-Files the browser has dropped are restored the same way. Until a new text is
+Files the browser has dropped are restored the same way, and a file found missing
+or damaged when a recording won't play (`audioHeal`) is fetched again at once, in
+the background and without a toast: only after its size and checksum showed it
+broken (a phone that refuses the sound downloads nothing), up to 8 MB a visit, the
+banner beyond, the old copy kept until the new one is checked. Never in the voice
+log: the recording exists. Until a new text is
 recorded it simply uses the phone's voice.
 
 How the packs stay small to update: each deck's clips always live in the same
@@ -279,8 +284,10 @@ the course's miss card, "Also right", models and conversation lines, the
 sheet quiz's answer, a sheet's table sentences, the games' lesson card (word
 and example), the miss list after a game, Today's answer and the verb track's
 form. Selecting German text in a sheet or an answered question's feedback
-(`data-say-zone`) says the selection (a selection with no recording is not
-put in the voice log). Why never before the answer: only right German is
+(`data-say-zone`) plays the selection's recording; without one it stays silent:
+never the phone's robotic voice. The voice log notes it only when the selection
+takes in a phrase the app itself marks as playable and the pack lacks it
+(`sayGaps`), never an explanation, a translation or half an example. Why never before the answer: only right German is
 recorded, so hearing a candidate in the natural voice would give it away; a
 spelling exercise checks first and speaks after. No setting: the Sound switch
 rules it. One listener (`sayTapInstall`, feedback.js) handles every tap. The
@@ -418,7 +425,7 @@ change, and a browser that can't play it simply keeps the phone voice.
   who hasn't downloaded the pack the app never touches audio.
 - **Storage.** The home-screen app is exempt from Safari's rule that deletes a
   website's stored data after 7 days without a visit; a plain Safari tab is not.
-  The app notices missing files and offers "Repair". The home-screen app also
+  The app notices missing and damaged files, mends a few by itself and offers "Repair". The home-screen app also
   has its own storage, separate from Safari: a pack downloaded in a tab must
   be downloaded again inside the installed app.
 - **Download while locked/backgrounded.** iOS suspends a backgrounded page, so
@@ -439,7 +446,7 @@ change, and a browser that can't play it simply keeps the phone voice.
 
 ## Tests
 ```bash
-node tools/audio/tests/run.mjs          # all of them, about 10 minutes; or name some: pack games flag flagspam say logs runtime update
+node tools/audio/tests/run.mjs          # all of them, about 10 minutes; or name some: pack games flag flagspam say heal logs runtime update
 ```
 They run the app in a real browser (Chromium, through Playwright, installed in
 `tools/audio/tests/` on the first run) and never call the real Google: the
@@ -454,8 +461,11 @@ misbehaves on purpose (rate limits, errors, near-silence, cut-off clips).
 - **say:** hearing German in the exercises: nothing said or tappable while a
   question is asked; after it, the whole right sentence said once and tappable
   (course drill, sheet quiz, a sheet's tables, the games' lesson card); a
-  selection said without a voice-log entry; a tap never also moves a game on;
+  selection plays its recording or stays silent, never the phone's voice, and only a playable phrase without a recording is logged; a tap never also moves a game on;
   principal-part hints shortened while a card asks; the French app untouched.
+- **heal:** a recording's file missing, damaged or cut short in the middle of a lesson is
+  fetched again by itself; nothing is fetched when the file is whole, offline or past the
+  limit; a bad download never replaces what is there; removing the pack wins.
 - **runtime:** `runtime.tsv` is exactly what the app says now (`--check`), and
   the published pack has a recording for every text (`status --strict`).
 - **update:** adding decks later on a fresh copy with no work folder. The update

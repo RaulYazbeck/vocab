@@ -26,7 +26,8 @@ function sayTapOn() { return typeof WORD_KEY === "string" && (WORD_KEY === "de" 
 // A selection is said only when it is the app's language: in French the
 // sheets and feedback are in Spanish around the French, and Spanish read
 // by the French voice would teach nothing (CXF.frenchish, course-fr.js).
-// The German app says any selection, as it always has.
+// The German app tries any selection. Either way only a recording is played,
+// never the phone's voice (feedback.js, recordedOnly).
 function saySelectionOk(t) {
   if (typeof WORD_KEY !== "string" || WORD_KEY !== "fr") return /[A-Za-zÄÖÜäöüß]{2}/.test(t);
   if (!/[A-Za-zÀ-ÿŒœ]{2}/.test(t)) return false;

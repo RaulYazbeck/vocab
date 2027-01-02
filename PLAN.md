@@ -1531,6 +1531,9 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   the start returns, one with another meaning in that text always shows.
   Hammered the same day (`test_flagspam.mjs`): a sheet opened twice or Enter held down could flag by itself; a recording paused and on again before its first
   sound got the phone's voice over it. Words: "aquí: …" was hidden in French, a word in two decks is now learnt in either.
+- 2 Jan 2027 (both apps, my wish) — **Selecting text never brings up the phone's robotic voice**: a selection with a recording plays it, any other stays silent.
+  Only a phrase the app marks as playable goes to the voice log when its recording is missing; explanations never do.
+- 2 Jan 2027 (both apps, my wish) — **A recording whose file is missing or damaged on the phone is downloaded again by itself** (up to 8 MB a visit, a banner beyond), never flagged.
 
 ## 15. Parked — for later
 

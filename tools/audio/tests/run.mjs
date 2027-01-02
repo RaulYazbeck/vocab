@@ -14,6 +14,8 @@
 //   say     hearing German inside the exercises: said once answered, never
 //           before; revealed words and sentences play on a tap; selections
 //           in a sheet; principal-part hints shortened while asked; French untouched
+//   heal    a recording's file missing or damaged on the phone mends itself,
+//           within its limits, and never at the cost of what is there
 //   logs    usage and learning logs: day attribution, quits and abandoned runs,
 //           history kept through a cloud load, mistake types, report building
 //   runtime the phrases the app makes while it runs (verb forms, grammar
@@ -37,7 +39,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../..");
-const ALL = ["pack", "games", "flag", "flagspam", "say", "logs", "runtime", "update"];
+const ALL = ["pack", "games", "flag", "flagspam", "say", "heal", "logs", "runtime", "update"];
 const want = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 for (const w of want) if (!ALL.includes(w)) { console.error(`unknown test "${w}" (choose from ${ALL.join(", ")})`); process.exit(2); }
 
@@ -100,7 +102,7 @@ try {
     two.forEach(r => console.log(r.out));
     results.push(["flagspam", two.every(r => r.code === 0)]);
   }
-  for (const name of ["pack", "games", "flag", "say", "logs"].filter(n => want.includes(n))) {
+  for (const name of ["pack", "games", "flag", "say", "heal", "logs"].filter(n => want.includes(n))) {
     console.log(`\n━━ ${name} ━━`);
     const r = await run("node", [path.join(HERE, `test_${name}.mjs`)], { env });
     results.push([name, r.code === 0]);
