@@ -491,22 +491,25 @@ function audioFindKey(text) {
   return m.idx[k] ? k : null;
 }
 function audioFind(text) { const k = audioFindKey(text); return k ? AUDIO.manifest.idx[k] : null; }
+// Is its recording on this device?
+function audioHas(text) { const e = audioReady() ? audioFind(text) : null; return !!e && AUDIO.have.has(e[0]); }
 
 // Plays a recording of `text` if there is one on the device. Returns
 // true when it took the request (speak() must then stay silent), false
 // when the caller should use the system voice. `rate` is speak()'s rate:
 // 0.85 is normal speed, 0.55 is the "🐢 Slower" button.
-// opts.quiet: a miss isn't noted in the voice log (a selection the learner made).
+// opts.recordedOnly: a clip that can't be played stays silent, no system voice
+// (a selection the learner made; speak() asks only when there is a recording).
 function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   _audioFlagHide();                                    // the ⚑ only ever points at what was just heard
   if (!audioReady()) return false;
   const e = audioFind(text);
-  if (!e) { if (!(opts && opts.quiet)) audioNoteMiss(text); return false; }
+  if (!e) { audioNoteMiss(text); return false; }
   if (!AUDIO.have.has(e[0])) return false;             // that shard isn't downloaded
   if (audioBare(text) !== String(text) && !AUDIO.manifest.idx[audioKey(text)]) text = audioBare(text); // (a man's line in the usual voice)
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
   const then = opts && typeof opts.then === "function" ? opts.then : null;
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then, opts || {});
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => { if (!(opts && opts.recordedOnly)) _audioFallback(text, rate, then); }, then, opts || {});
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }

@@ -25,8 +25,9 @@ function ttsAvailable() {
 // Reads text aloud: the recorded natural voice when the pack has it,
 // otherwise the browser's own voice. rate: 0.85 is normal speed, 0.55
 // is the "🐢 Slower" button.
-// opts.quiet: a phrase picked by the learner (a selection) that has no
-// recording isn't noted in the voice log (it's no phrase the app says).
+// opts.recordedOnly: a recording or nothing — never the phone's robotic
+// voice (a selection). Without one, what is playing plays on, and nothing
+// is noted in the voice log (it's no phrase the app says).
 // opts.then: called once it has been said to the end — unless anything
 // else has been said (or stopped) meanwhile (speakLines' next line).
 let _speakTok = 0;
@@ -34,6 +35,7 @@ let _speakTok = 0;
 // chime has begun; its recording was read ahead while asked — audioWarm).
 const SAY_AFTER_MS = 100;
 function speak(text, rate = 0.85, opts = {}) {
+  if (opts && opts.recordedOnly && !(typeof audioHas === "function" && audioHas(text))) return;
   const tok = ++_speakTok;
   if (!ttsOn()) return;
   if (typeof audioSaid === "function") audioSaid();
@@ -74,8 +76,9 @@ function speakStop() {
 // card, a sheet's example, a game's lesson — carries data-tap-say (its
 // text, sayTapAttrs in ui-helpers.js): a tap plays its recording, the
 // phone's voice when there is none. Selecting German text inside a
-// data-say-zone (a sheet's reading, an answered question's feedback) says
-// the selection. Nothing is ever marked while a question is being asked:
+// data-say-zone (a sheet's reading, an answered question's feedback) plays
+// its recording; text without one stays silent, never the phone's voice.
+// Nothing is ever marked while a question is being asked:
 // only right German is recorded, so hearing a candidate in the natural
 // voice would give the answer away. No setting: the Sound switch rules.
 function sayTapInstall() {
@@ -91,10 +94,13 @@ function sayTapInstall() {
     e.stopPropagation();
     if (el.tagName !== "BUTTON") e.preventDefault();
     tappedAt = Date.now();
-    speak(el.dataset.tapSay);
+    // (a mouse that selected part of it ends in a click too: a selection, not a tap)
+    const sel = window.getSelection && window.getSelection();
+    const dragged = e.detail > 0 && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 8 && sel && !sel.isCollapsed;
+    speak(el.dataset.tapSay, 0.85, dragged ? { recordedOnly: true } : {});
     el.classList.remove("say-pop"); void el.offsetWidth; el.classList.add("say-pop");
   }, true);
-  let timer = 0, down = false, last = "", lastAt = 0, tappedAt = 0;
+  let timer = 0, down = false, downAt = null, last = "", lastAt = 0, tappedAt = 0;
   const check = () => {
     timer = 0;
     if (down) return;
@@ -110,10 +116,10 @@ function sayTapInstall() {
     if (t.length < 2 || t.length > 300 || !(typeof saySelectionOk === "function" ? saySelectionOk(t) : /[A-Za-zÄÖÜäöüß]{2}/.test(t))) return;
     if (t === last && Date.now() - lastAt < 4000) return;
     last = t; lastAt = Date.now();
-    speak(t, 0.85, { quiet: true });
+    speak(t, 0.85, { recordedOnly: true });
   };
   const soon = ms => { clearTimeout(timer); timer = setTimeout(check, ms); };
-  document.addEventListener("pointerdown", () => { down = true; }, true);
+  document.addEventListener("pointerdown", e => { down = true; downAt = { x: e.clientX, y: e.clientY }; }, true);
   document.addEventListener("pointerup", () => { down = false; soon(350); }, true);
   document.addEventListener("pointercancel", () => { down = false; soon(350); }, true);
   // (a phone's long-press selection, and its handles, end without a pointerup)

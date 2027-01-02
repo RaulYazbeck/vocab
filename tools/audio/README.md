@@ -279,8 +279,8 @@ the course's miss card, "Also right", models and conversation lines, the
 sheet quiz's answer, a sheet's table sentences, the games' lesson card (word
 and example), the miss list after a game, Today's answer and the verb track's
 form. Selecting German text in a sheet or an answered question's feedback
-(`data-say-zone`) says the selection (a selection with no recording is not
-put in the voice log). Why never before the answer: only right German is
+(`data-say-zone`) plays the selection's recording; without one it stays silent:
+never the phone's robotic voice, and nothing in the voice log. Why never before the answer: only right German is
 recorded, so hearing a candidate in the natural voice would give it away; a
 spelling exercise checks first and speaks after. No setting: the Sound switch
 rules it. One listener (`sayTapInstall`, feedback.js) handles every tap. The
@@ -446,7 +446,7 @@ misbehaves on purpose (rate limits, errors, near-silence, cut-off clips).
 - **say:** hearing German in the exercises: nothing said or tappable while a
   question is asked; after it, the whole right sentence said once and tappable
   (course drill, sheet quiz, a sheet's tables, the games' lesson card); a
-  selection said without a voice-log entry; a tap never also moves a game on;
+  selection plays its recording or stays silent, never the phone's voice; a tap never also moves a game on;
   principal-part hints shortened while a card asks; the French app untouched.
 - **runtime:** `runtime.tsv` is exactly what the app says now (`--check`), and
   the published pack has a recording for every text (`status --strict`).
