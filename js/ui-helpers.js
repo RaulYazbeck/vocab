@@ -292,7 +292,7 @@ function mistakeHeld(fbId) {
 // and the same button tapped again (Next while a mistake is held) too.
 const STRAY_TAP_MS = 600, STRAY_MAX_MS = 1500;
 const STRAY_FROM = ["p-go", "p-show", "p-repair-go", "cx-next", "cx-done", "gs-next", "gs-qnext", "gs-done", "drill-next", "vd-go", "vd-show", "g-continue", "cxs-next", "pl-go", "pl-ok", "pl-dk", "pl-ask-no", "pl-ask-yes"].map(id => "#" + id)
-  .concat(".say-show", "#pl-host .g-opt", `[onclick^="startPathSession"]`, `[onclick^="pathMinion"]`, `[onclick^="pathBonus"]`).join(", ");
+  .concat(".af-slot", ".say-show", "#pl-host .g-opt", `[onclick^="startPathSession"]`, `[onclick^="pathMinion"]`, `[onclick^="pathBonus"]`).join(", ");
 let _stray = null; // { btn, r, at: when it was tapped, last: the last tap there }
 window.addEventListener("click", e => {
   if (!e.isTrusted || !e.target || !e.target.closest) { _stray = null; return; } // (a click from code)

@@ -1525,6 +1525,12 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   costs. It isn't the fide's own rule: the fide is a conversation, and following one is what this trains. Results of before are never recounted.
 - 30 Dec 2026 (both apps, my wish) — **Five big exercises a week in Today**: three texts to write, two to read or listen to, one a day. A day skipped moves the rest.
 - 1 Jan 2027 (both apps, my wish) — **The day's writing, reading or listening always has its line on the Today card**, a lesson that day or not.
+- 2 Jan 2027 (both apps, my wish) — **⚑ next to ✏️, and it asks what's wrong.** The flag of a recording sits in the card's own buttons instead of the edge
+  of the screen; tapped, the recording is said again, with the usual reasons one tap away and a line to write. The edge keeps it only where there is no such row.
+- 2 Jan 2027 (both apps, my wish) — **"Words of the text" lists only what isn't learnt yet**: a word past its first day (stage 2 on) leaves it, one missed back to
+  the start returns, one with another meaning in that text always shows.
+  Hammered the same day (`test_flagspam.mjs`): a sheet opened twice or Enter held down could flag by itself; a recording paused and on again before its first
+  sound got the phone's voice over it. Words: "aquí: …" was hidden in French, a word in two decks is now learnt in either.
 - 2 Jan 2027 (both apps, my wish) — **Selecting text never brings up the phone's robotic voice**: a selection with a recording plays it, any other stays silent.
   Only a phrase the app marks as playable goes to the voice log when its recording is missing; explanations never do.
 - 2 Jan 2027 (both apps, my wish) — **A recording whose file is missing or damaged on the phone is downloaded again by itself** (up to 8 MB a visit, a banner beyond), never flagged.

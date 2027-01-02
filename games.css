@@ -687,6 +687,8 @@ body.g-drag-active { user-select:none; -webkit-user-select:none; cursor:grabbing
   background:rgba(255,255,255,0.04); font-size:14px; line-height:1.5; color:var(--text);
   animation:gTeachIn 0.22s var(--ease) both;
 }
+.g-teach-card:has(> .af-slot) { position:relative; }
+.g-teach-card:has(> .af-slot:not([hidden])) .g-teach-main { padding-right:32px; }
 .g-teach-card.ok   { border-color:rgba(0,216,150,0.45); background:var(--success-dim); }
 /* A typed miss's ✗ (tapped 3× fast: the private "my typo" override, ui-helpers.js) */
 .g-typo { float:left; color:var(--error, #ff6363); font-weight:700; margin-right:4px; }

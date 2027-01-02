@@ -268,7 +268,7 @@ function renderPathLearn(it) {
       ${w.pl ? `<div class="p-learn-hint">plural: ${escapeHtml(w.pl)}</div>` : ""}
       ${w.hint && !(grandmaOn() && !gmHintHtml(w)) ? `<div class="p-learn-hint">${escapeHtml(w.hint)}</div>` : ""}
       ${examplesHtml(w, "first")}
-      ${audioOk() ? `<button class="audio-btn" ${speakBtnAttrs(w[WORD_KEY])}>🔊 Listen</button>` : ""}
+      ${audioOk() ? `<div class="p-learn-say"><button class="audio-btn" ${speakBtnAttrs(w[WORD_KEY])}>🔊 Listen</button>${audioFlagBtnHtml(w[WORD_KEY])}</div>` : ""}
     </div>`;
   pathSetActions(`<button class="g-big-btn p-main" id="p-go" onclick="pathNext()">Got it →</button>`);
   setTimeout(() => { if (pathSession && pathSession.cur === it) speak(w[WORD_KEY]); }, 250);
@@ -351,7 +351,7 @@ function pathAnswerChoice(i) {
   const tapW = `<span${sayTapAttrs(gameForm(w))}>${colorArticleHtml(gameForm(w))}</span>`;
   if (fb) fb.innerHTML = ok ? `<div class="p-ok">✓ ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`
     : `<div class="p-bad">✗ Answer: ${tapW} — ${escapeHtml(gamePrompt(w))}</div>`;
-  pathSetActions(`<button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
+  pathSetActions(`${audioFlagBtnHtml(gameForm(w))}<button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
   if (!ok) holdAfterMistake("p-go");
   // Never auto-skip: you always move on yourself (Enter or Next).
   const go = document.getElementById("p-go"); if (go) try { go.focus({ preventScroll: true }); } catch (e) {}
@@ -890,6 +890,7 @@ function pathGradeTyped(val, ok, note = "", fromReverse = false) {
     ${examplesHtml(w, "first")}`;
   pathSetActions(`
     ${gm ? "" : `<button class="audio-btn" onclick="pathEditWord()" title="Edit this word">✏️</button>`}
+    ${audioFlagBtnHtml(sayText)}
     ${audioOk() ? `<button class="audio-btn" ${speakBtnAttrs(sayText)}>🔊</button>` : ""}
     <button class="g-big-btn p-main" id="p-go" onclick="pathGo()">Next →</button>`);
   pathPreventBlur();

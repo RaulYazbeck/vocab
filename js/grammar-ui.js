@@ -564,7 +564,7 @@ function gsQuizShowAnswered() {
   const en = fb && typeof cxQuizEn === "function" ? cxQuizEn(Q) : "";
   if (en) (fb.querySelector(".cx-heard") || fb.querySelector(".p-ok, .p-bad")).insertAdjacentHTML("afterend", cxEnHtml(en));
   const act = document.getElementById("gs-qact");
-  if (act) act.innerHTML = `<button class="g-big-btn" id="gs-qnext" onclick="gsQuizNext()">${q.i + 1 >= q.list.length ? vxT("See result") : vxT("Next ›")}</button>`;
+  if (act) act.innerHTML = `${say ? audioFlagBtnHtml(say) : ""}<button class="g-big-btn" id="gs-qnext" onclick="gsQuizNext()">${q.i + 1 >= q.list.length ? vxT("See result") : vxT("Next ›")}</button>`;
 }
 function gsQuizNext() {
   const q = _gs && _gs.quiz;
@@ -989,7 +989,7 @@ function renderPathVerbLearn(it) {
       ${body}
       ${ex.sheet ? `<button class="g-link-btn vx-sheet-btn" onclick="gsPeek('${ex.sheet}')">${vxT("📖 The sheet: {0}", escapeHtml(vxSheet(ex.sheet) ? vxSheet(ex.sheet).title : ""))}</button>` : ""}
     </div>`;
-  pathSetActions(`<button class="g-big-btn p-main" id="p-go" onclick="pathNext()">${vxT("Got it →")}</button>`);
+  pathSetActions(`${ex.form ? audioFlagBtnHtml(vxSayText(ex)) : ""}<button class="g-big-btn p-main" id="p-go" onclick="pathNext()">${vxT("Got it →")}</button>`);
   if (audioOk() && ex.form) setTimeout(() => { if (pathSession && pathSession.cur === it) speak(vxSayText(ex)); }, 250);
   saveState();
 }
@@ -1228,6 +1228,7 @@ function pathGradeVerb(val, ok, said = false) {
     ${why ? `<div class="vx-why">${why}</div>` : ""}${row}</div>`;
   pathSetActions(`
     ${ex.sheet ? `<button class="audio-btn" onclick="gsPeek('${ex.sheet}')" title="${vxT("Open the sheet")}">📖</button>` : ""}
+    ${audioFlagBtnHtml(vxSayText(ex))}
     ${audioOk() ? `<button class="audio-btn" onclick="vxSayCur()">🔊</button>` : ""}
     <button class="g-big-btn p-main" id="p-go" onclick="pathGo()">${vxT("Next →")}</button>`);
   pathPreventBlur();

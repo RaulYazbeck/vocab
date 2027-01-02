@@ -1,4 +1,5 @@
-// The ⚑ flag: appears after a recording, hides for the phone voice, note dialog, Settings copy/clear —
+// The ⚑ flag: beside the word on a card (section 7), at the right edge where a screen has no row of
+// buttons; hidden for the phone voice; the sheet (the usual reasons, a note), Settings copy/clear —
 // and the word edits copied along with the voice log. Copying changes nothing: what leaves the log is what
 // was fixed (a new recording: tools/sync/test-voice-log.mjs, and the real update in section 6).
 // (Syncing the log between devices: tools/sync/sim-two-devices.mjs voice.)
@@ -46,18 +47,25 @@ await page.click("#audio-flag");
 ok(await page.isVisible("#audio-flag-sheet"), "tap opens the small dialog");
 ok((await page.textContent("#audio-flag-sheet .af-phrase")).includes("je … desto"), "it shows the phrase");
 await page.screenshot({ path: `${S}/flag-sheet.png` });
+ok(await page.evaluate(() => !_audioEl().paused && document.getElementById("af-play").classList.contains("on")), "opening it plays the recording again");
+await page.waitForFunction(() => !document.getElementById("af-play").classList.contains("on"), null, { timeout: 8000 });
 await page.click("#af-play"); await page.waitForTimeout(200);
-ok(!(await on()), "▶ replays without the ⚑ popping up over the dialog");
+ok(!(await on()) && await page.evaluate(() => !_audioEl().paused), "▶ replays without the ⚑ popping up over the dialog");
+const chips = () => page.$$eval(".af-chip.sel", els => els.map(e => e.dataset.why).join("+")), noteOf = t => page.evaluate(t => audioFlagNote(t), t);
+ok((await page.$$eval(".af-chip", els => els.map(e => e.dataset.why).join("|"))) === "accent is wrong|voice cut off|wrong word|unclear" && await chips() === "", "the usual reasons, none chosen for me");
+await page.click('.af-chip[data-why="voice cut off"]'); await page.click('.af-chip[data-why="unclear"]'); await page.click('.af-chip[data-why="accent is wrong"]'); await page.click('.af-chip[data-why="unclear"]');
+ok(await chips() === "accent is wrong+voice cut off", "several can be true; a second tap takes one back");
 await page.fill("#af-note", "still a bit French");
 await page.click("#af-yes");
 ok(!(await page.isVisible("#audio-flag-sheet")), "dialog closes");
 ok((await page.evaluate(() => window.__toasts)).includes("Flagged"), "'Flagged' toast");
-ok(await page.evaluate(() => audioFlagCount()) === 1, "1 flag stored");
+ok(await page.evaluate(() => audioFlagCount()) === 1 && await noteOf("je … desto") === "accent is wrong · voice cut off · still a bit French", "1 flag stored: the reasons and the note", await noteOf("je … desto"));
 await playAndWait("der Vater"); await page.waitForTimeout(150); await page.click("#audio-flag");
 await page.click("#af-yes");                                         // no note: optional
 await playAndWait("je … desto"); await page.waitForTimeout(150); await page.click("#audio-flag");
-ok(await page.inputValue("#af-note") === "still a bit French" && (await page.textContent("#af-yes")) === "Update", "flagging again shows the old note (Update)");
-await page.fill("#af-note", "French je | and cut");
+ok(await page.inputValue("#af-note") === "still a bit French" && await chips() === "accent is wrong+voice cut off" && (await page.textContent("#af-yes")) === "Update", "flagging again shows the old reasons and note (Update)");
+await page.click('.af-chip[data-why="accent is wrong"]');
+await page.fill("#af-note", "French je | and cut"); await page.focus("#af-note");
 await page.keyboard.press("Enter");
 ok(await page.evaluate(() => audioFlagCount()) === 2, "Enter saves; same phrase is updated, not duplicated (2 flags)");
 await playAndWait("die Straße"); await page.waitForTimeout(150); await page.click("#audio-flag");
@@ -77,7 +85,7 @@ await page.click("text=Copy voice log · 3"); await page.waitForTimeout(300);
 const clip = await page.evaluate(() => navigator.clipboard.readText());
 console.log("   copied:\n" + clip.split("\n").map(l => "     " + l).join("\n"));
 // (flags in the order last flagged: je … desto was flagged again after der Vater)
-ok(/^Voice log \(German, pack [0-9a-f]+\):\nFlagged recordings:\nder Vater\nje … desto \| French je \/ and cut\nPhrases without a recording:\nEin Satz, den es im Paket nicht gibt, zum Testen\.$/.test(clip), "both lists in one copy");
+ok(/^Voice log \(German, pack [0-9a-f]+\):\nFlagged recordings:\nder Vater\nje … desto \| voice cut off · French je \/ and cut\nPhrases without a recording:\nEin Satz, den es im Paket nicht gibt, zum Testen\.$/.test(clip), "both lists in one copy");
 ok(await page.evaluate(() => audioFlagCount() === 2 && audioMissCount() === 1), "copying changes nothing: all three stay in the log");
 const rowsAfter = (await page.$$eval(".settings-item .set-label", els => els.map(e => e.textContent))).filter(t => /voice log/i.test(t));
 ok(rowsAfter.length === 1 && rowsAfter[0] === "Copy voice log · 3", "the row still says 3", JSON.stringify(rowsAfter));
@@ -255,6 +263,74 @@ console.log("6. a pack with replaced recordings: their flags leave, the others s
     ok(r.out === "done" && r.after === "die Straße | other", "after it, only the one not recorded again", JSON.stringify(r));
     ok(r.again === `die Straße | other\n${r.t} | the new one too`, "flagging the new recording lists it again", JSON.stringify(r));
   }
+}
+console.log("7. the ⚑ beside the word, on the cards");
+{
+  await page.evaluate(() => { S.voiceLog = undefined; window.__toasts = []; try { closeSettings(); } catch (e) {} });
+  const W = t => page.waitForTimeout(t), slot = () => page.evaluate(() => { const b = _audioSlot(); return b && { t: b.dataset.flag, hidden: b.hidden, on: b.classList.contains("on"), before: (b.previousElementSibling || {}).textContent || "", after: (b.nextElementSibling || {}).textContent || "", n: b.getAttribute("aria-label"), w: b.getBoundingClientRect().width }; });
+  const card = (i, typed = "xq") => page.evaluate(([i, typed]) => { const d = vocabGroups()[0].decks[0]; startPathSession("long"); const s = pathSession; s.items = [{ t: "typed", w: pathWord(d.id, i) }]; s.i = -1; s.repairOffered = true; pathNext(); document.getElementById("p-input").value = typed; pathCheckTyped(); return gameForm(d.words[i]); }, [i, typed]);
+  const word = await card(3); await W(1100);
+  let b = await slot();
+  ok(b && b.t === word && !b.hidden && !b.on && /✏️/.test(b.before) && /🔊/.test(b.after), "Today: next to ✏️, naming the word", JSON.stringify(b));
+  ok(!(await on()), "…and nothing at the edge of the screen");
+  ok(b.w >= 40 && await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1), "big enough for a finger, the row fits");
+  await page.screenshot({ path: `${S}/flag-today.png` });
+  await page.locator("#p-actions .af-slot").dblclick(); await W(300);
+  ok(await page.isVisible("#audio-flag-sheet"), "a double tap opens it, and never lands on Cancel");
+  ok(await page.evaluate(() => document.activeElement.tagName !== "INPUT"), "no keyboard over the reasons");
+  await page.screenshot({ path: `${S}/flag-today-sheet.png` });
+  await page.click('.af-chip[data-why="accent is wrong"]'); await page.click("#af-yes"); await W(150); b = await slot();
+  ok(b.on && /Flagged/.test(b.n) && await noteOf(word) === "accent is wrong", "flagged: the ⚑ is lit", JSON.stringify(b));
+  ok((await page.evaluate(() => window.__toasts)).includes("Flagged"), "said at once, in the middle of a session too");
+  ok(await page.evaluate(() => document.activeElement.id === "p-input"), "the answer field has the focus back (Enter is Next)");
+  // its example, tapped: the ⚑ is that recording's; the word's again after 🔊
+  const ex = await page.evaluate(() => { const e = [...document.querySelectorAll("#main-screen [data-say], #main-screen .ex-de, #main-screen .example-de")].find(x => x.offsetParent); return e ? 1 : 0; });
+  const line = await page.evaluate(() => { const w = vocabGroups()[0].decks[0].words[3], e = (w.ex || [])[0]; const t = e && (e[WORD_KEY] || e[0]); return t || ""; });
+  const other = line || await page.evaluate(() => "die Straße"); await playAndWait(other); await W(150); b = await slot();
+  ok(b.t === await page.evaluate(() => AUDIO.lastText) && b.t !== word && !b.on && !(await on()), "something else on the card is heard: the ⚑ names that one", JSON.stringify([ex, b]));
+  await playAndWait(word); await W(150); b = await slot(); ok(b.t === word && b.on, "the word again: lit again", JSON.stringify(b));
+  // opened again: clear it, take it away
+  await page.click("#p-actions .af-slot"); ok(await chips() === "accent is wrong" && await page.isVisible("#af-off"), "opened again: what I said, and a way to take it back");
+  await W(650);   // (sooner, a tap where the ⚑ was is the double tap's second)
+  await page.click('.af-chip[data-why="accent is wrong"]'); await page.click("#af-yes"); ok(await noteOf(word) === "" && await page.evaluate(() => audioFlagCount()) === 1, "no reason left: still flagged, without a note");
+  await W(500); await page.click("#p-actions .af-slot"); await page.click("#af-off"); await W(100); b = await slot();
+  ok(await noteOf(word) === null && await page.evaluate(() => audioFlagCount()) === 0 && !b.on, "it sounds fine: the flag is gone", JSON.stringify(b));
+  await W(500); await page.click("#p-actions .af-slot"); await page.keyboard.press("Escape"); await W(100);
+  ok(!(await page.isVisible("#audio-flag-sheet")) && await page.evaluate(() => audioFlagCount() === 0 && !!pathSession && _audioEl().paused), "Esc: closed, silent, nothing flagged, still on the card");
+  await W(500); await page.click("#p-actions .af-slot"); await page.fill("#af-note", '<b>"odd"</b>'); await page.keyboard.press("Enter"); await W(500);
+  ok(await page.evaluate(() => !!document.getElementById("p-input") && !document.getElementById("audio-flag-sheet")) && await noteOf(word) === '<b>"odd"</b>', "Enter in the note flags it and doesn't go to the next card");
+  await page.click("#p-actions .af-slot"); ok(await page.inputValue("#af-note") === '<b>"odd"</b>', "any character survives"); await page.keyboard.press("Escape");
+  // no recording: no ⚑ (the phone's own voice can't be made again); Sound off; 👵
+  await page.evaluate(() => { const d = vocabGroups()[0].decks[0]; window.__w = d.words[4][WORD_KEY]; d.words[4][WORD_KEY] = "das Nirgendwowort"; }); await card(4); await W(1000); b = await slot();
+  ok(b && b.hidden && !(await on()), "a word without a recording: no ⚑", JSON.stringify(b));
+  await page.evaluate(() => { vocabGroups()[0].decks[0].words[4][WORD_KEY] = window.__w; window.__ok = window.audioOk; window.audioOk = () => false; }); await card(5); ok(await page.locator(".af-slot").count() === 0, "Sound off: no ⚑");
+  await page.evaluate(() => { window.audioOk = window.__ok; }); await page.evaluate(() => { window.__g = window.grandmaOn; window.grandmaOn = () => true; }); ok(await page.evaluate(() => audioFlagBtnHtml("der Vater")) === "", "👵 Grandma mode: no ⚑, as there is no ✏️"); await page.evaluate(() => { window.grandmaOn = window.__g; });
+  // the deck drill: the answer isn't squeezed by it
+  await page.evaluate(() => { pathSession = null; const d = vocabGroups()[0].decks[2]; selectedIds.clear(); selectedIds.add(d.id); d.words.slice(0, 12).forEach((w, i) => { getWS(d.id, i).st = 3; }); S.unlocked[d.id] = 20; activeMode = "drill"; voiceEnabled = false; startSession(); });
+  await page.setViewportSize({ width: 320, height: 640 }); await page.fill("#german-input", "xq"); await page.keyboard.press("Enter"); await W(1000); b = await slot();
+  ok(b && !b.hidden && /✏️/.test(b.before) && b.t === await page.evaluate(() => gameForm(currentWord)), "the deck drill: next to ✏️ too", JSON.stringify(b));
+  ok(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1 && document.querySelector("#feedback .feedback-left").getBoundingClientRect().width >= 180), "…the answer has its room on the smallest phone");
+  await page.screenshot({ path: `${S}/flag-drill.png` });
+  await page.click("#feedback .af-slot"); await W(300);
+  ok(await page.evaluate(() => { const r = document.querySelector(".af-sheet").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && document.querySelector(".af-sheet").scrollWidth <= Math.ceil(r.width); }), "the sheet fits it"); await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 390, height: 844 });
+}
+ok(await page.evaluate(async () => { const n = window.__tts.length, el = _audioEl(), P = el.play; for (let i = 0; i < 6; i++) { let once = true; el.play = function () { const p = P.call(this); if (once) { once = false; this.pause(); P.call(this).catch(() => {}); } return p; }; speak(vocabGroups()[0].decks[0].words[i % 3][WORD_KEY]); await new Promise(r => setTimeout(r, 150)); } delete el.play; speakStop(); return window.__tts.length === n; }), "paused and on again before its first sound: the recording, never the phone's voice over it");
+ok(await page.evaluate(async () => { const n = window.__tts.length, B = _audioShardBytes, m = S.voiceLog ? S.voiceLog.misses.length : 0; _audioShardBytes = () => Promise.reject(new Error("no")); audioFlagSheet("der Vater"); await new Promise(r => setTimeout(r, 250)); const still = document.getElementById("af-play").classList.contains("on"); _audioShardBytes = B; document.getElementById("af-no").click(); return window.__tts.length === n && !still && (S.voiceLog ? S.voiceLog.misses.length : 0) === m; }), "a recording that can't be played: its sheet stays silent, no robotic voice, nothing noted as missing");
+console.log("8. the French app: the same, in Spanish");
+{
+  const fr = await ctx.newPage(); fr.on("pageerror", e => errs.push("fr: " + e.message));
+  await fr.addInitScript(() => { speechSynthesis.speak = () => {}; });
+  await fr.goto(`${B}/fr/index.html`); await fr.waitForFunction(() => typeof AUDIO !== "undefined" && AUDIO.ready && AUDIO.remote, null, { timeout: 20000 });
+  await fr.evaluate(() => { const o = document.getElementById("audio-offer"); if (o) o.remove(); return audioDownload(["w", "s"]); });
+  await fr.evaluate(() => { const d = vocabGroups()[0].decks[0]; startPathSession("long"); const s = pathSession; s.items = [{ t: "typed", w: pathWord(d.id, 3) }]; s.i = -1; s.repairOffered = true; pathNext(); document.getElementById("p-input").value = "xq"; pathCheckTyped(); });
+  await fr.waitForTimeout(1100); await fr.click("#p-actions .af-slot"); await fr.waitForTimeout(200);
+  const tx = await fr.textContent(".af-sheet");
+  ok(/El acento está mal/.test(tx) && /La voz se corta/.test(tx) && !/Accent|Voice|Wrong|Unclear|Cancel\b|Flag\b/.test(tx), "the sheet in Spanish", tx);
+  await fr.screenshot({ path: `${S}/flag-fr.png` });
+  await fr.click('.af-chip[data-why="accent is wrong"]'); await fr.click("#af-yes");
+  ok(/\| accent is wrong$/.test(await fr.evaluate(() => audioFlagText())), "its reason in English in the log: Claude reads it");
+  await fr.close();
 }
 ok(errs.length === 0, "no page errors", errs.join(" | "));
 fs.writeFileSync(`${S}/flag-clip.txt`, clip);

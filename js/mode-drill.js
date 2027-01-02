@@ -335,6 +335,7 @@ function showDrillFeedback(correct, ws) {
     </div>
     <div class="feedback-right">
       <button class="audio-btn" onclick="editCurrentDrillWord()" title="Edit this word">✏️</button>
+      ${audioFlagBtnHtml(currentWord[WORD_KEY])}
       <button class="audio-btn" ${speakBtnAttrs(currentWord[WORD_KEY])}>🔊</button>
       <button class="next-btn" id="drill-next" onclick="drillGo()">Next →</button>
     </div>`;

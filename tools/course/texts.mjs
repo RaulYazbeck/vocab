@@ -33,7 +33,7 @@ export function checkTexts(C, lang, ok) {
       // what a why quotes («…») stands in the text, word for word (… = a gap)
       [...q.why.matchAll(/«([^»]+)»/g)].forEach(m => plain(m[1]).split("…").map(x => x.trim().replace(/[.,;:!?]+$/, "")).filter(Boolean).forEach(x => ok(all.includes(x), `${w}: «${x}» is in the text`)));
     });
-    (t.gloss || []).forEach(([a, b]) => ok(a && b, `${t.id}: a word and its meaning`));
+    (t.gloss || []).forEach(g => ok(g[0] && g[1] && (g.length === 2 || (g.length === 3 && g[2] === "other")), `${t.id}: a word and its meaning (and "other" when its card means something else)`));
     if (lang === "fr") ok(!/[^\s\u00a0][?!;:](\s|$)/.test(C.cxrLines(t).map(l => l[1]).join(" ") + " " + t.q.map(q => q.q).join(" ")), `${t.id}: a space before ? ! ; :`);
     else ok(!/\b(gross|strasse|heiss|weiss|süss|schliess|dreissig|ausser|fuss)/i.test(all), `${t.id}: ß as in the rest of the app`);
   });

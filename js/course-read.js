@@ -23,7 +23,9 @@
 //      (the others: the app's usual voice, a woman's)
 //      lines: ["…"] or [["Anna", "…"]] — a paragraph or a turn each
 //      q: [{ q, o: [right first], why }] — shown in another order
-//      gloss: [["Wort", "word"]]
+//      gloss: [["Wort", "word"]] — left out once I've learnt its card (cxrGlossLeft). A word
+//      that means something else here than on its card: "(here) …" / "aquí: …", or a third
+//      "other" (["der Pass", "mountain pass", "other"]) — it always shows
 //    cxSoundPairs([{ id, title, how, pairs: [["Wien", "Wein"]] }])
 // ─────────────────────────────────────────────
 const CXR = { texts: [], byId: {}, sounds: [], sndId: {}, dups: [] };
@@ -238,7 +240,41 @@ function cxrQsHtml(t, ord, sel, done, pick) {
     return `<button type="button" class="g-opt gs-opt ${cls}" ${done ? "disabled" : ""} aria-pressed="${sel[i] === oi}" onclick="${pick}(${i}, ${oi})"><span class="g-key">${"abc"[j]}</span><span class="g-opt-text">${escapeHtml(q.o[oi])}</span></button>`;
   }).join("")}</div>${done ? `<div class="cxr-why ${sel[i] === 0 ? "ok" : "bad"}">${sel[i] === 0 ? "✓" : "✗"} ${gsMd(q.why)}</div>` : ""}</div>`).join("");
 }
-function cxrGlossHtml(t) { return t.gloss && t.gloss.length ? `<details class="gr-how cxr-gloss"><summary>💡 ${cxT("Words of the text")}</summary><p>${t.gloss.map(([a, b]) => `<b>${escapeHtml(a)}</b> ${escapeHtml(b)}`).join(" · ")}</p></details>` : ""; }
+// ── 💡 WORDS OF THE TEXT ──────────────────────
+// Only the ones I haven't learnt: a word whose card is past its first day (stage 2 on,
+// as the verb track counts a word met; an Anki card out of its learning steps) is no
+// longer new. One without a card, not met yet, met today or missed back to the start: shown.
+function cxrWordLearnt(w) {
+  const ws = S.words[w.deckId + "_" + w.idx];
+  return !!ws && (isAnkiDeck(w.deckId) ? !!ws.anki && /^(review|relearning)$/.test(ws.anki.phase) : stageOf(ws) >= 2);
+}
+// The cards, by how they're written — accents count (le mur, mûr) — and by the bare word.
+let _cxrCards = null;
+const cxrWordKey = s => normalizeChars(String(s).toLowerCase().replace(/[!?.…]+(?=\s|$)/g, ""));
+const cxrBareKey = s => cxrWordKey(s).replace(/^(der|die|das|ein|eine|etwas|sich|le|la|les|l|un|une|se|s) (?=\S)/, "");
+function cxrCards() {
+  if (_cxrCards) return _cxrCards;
+  const by = new Map(), bare = new Map(), put = (m, k, c) => { if (!k) return; const l = m.get(k); if (!l) m.set(k, [c]); else if (!l.includes(c)) l.push(c); };
+  ALL_GROUPS.forEach(g => g.decks.forEach(d => d.words.forEach((w, idx) => {
+    const f = gameForm(w), c = { deckId: d.id, idx };
+    put(by, cxrWordKey(f), c); put(bare, cxrBareKey(f), c);
+  })));
+  return _cxrCards = { by, bare };
+}
+// Is it learnt? Written just the same, any card of it counts, whatever its English says (die
+// Pflicht: "the duty" in one deck, "obligation" in another — learnt in either). A card of the
+// verb's forms (compris, of comprendre) not where the word has its own (compris: included).
+// Written otherwise (sich leisten, leisten): only a card with this meaning.
+const cxrFormCard = id => [typeof VX_RETIRE_DECKS !== "undefined" && VX_RETIRE_DECKS, typeof VX_CONJ_DECKS !== "undefined" && VX_CONJ_DECKS].some(x => x && x.has(id));
+function cxrGlossLearnt([a, b, other]) {
+  if (other || /^\(?(here|aquí)[):]/i.test(b)) return false;
+  const { by, bare } = cxrCards(), f = formOf(a), same = by.get(cxrWordKey(f)) || [];
+  const means = c => { const w = getDeck(c.deckId).words[c.idx]; return b.split(/[,;]/).some(x => reverseOk(x, w)); };
+  const own = same.filter(c => !cxrFormCard(c.deckId) || means(c));
+  return (own.length ? own : same.length ? same : (bare.get(cxrBareKey(f)) || []).filter(means)).some(cxrWordLearnt);
+}
+function cxrGlossLeft(t) { return (t.gloss || []).filter(g => !cxrGlossLearnt(g)); }
+function cxrGlossHtml(t) { const left = cxrGlossLeft(t); return left.length ? `<details class="gr-how cxr-gloss"><summary>💡 ${cxT("Words of the text")}</summary><p>${left.map(([a, b]) => `<b>${escapeHtml(a)}</b> ${escapeHtml(b)}`).join(" · ")}</p></details>` : ""; }
 function cxrLeftText(left) { return cxT(left === 1 ? "1 question left" : "{0} questions left", left); }
 // A question answered: its buttons only — the page stays where it is.
 function cxrPicked(ord, i, oi) {

@@ -554,7 +554,8 @@ function audioHas(text) { const e = audioReady() ? audioFind(text) : null; retur
 // when the caller should use the system voice. `rate` is speak()'s rate:
 // 0.85 is normal speed, 0.55 is the "🐢 Slower" button.
 // opts.recordedOnly: a clip that can't be played stays silent, no system voice
-// (a selection the learner made; speak() asks only when there is a recording).
+// (a selection the learner made; speak() asks only when there is a recording; the ⚑
+// sheet, which is about the recording) — opts.then is called all the same.
 function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   _audioFlagHide();                                    // the ⚑ only ever points at what was just heard
   if (!audioReady()) return false;
@@ -567,7 +568,7 @@ function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   if (audioBare(text) !== String(text) && !AUDIO.manifest.idx[audioKey(text)]) text = audioBare(text); // (a man's line in the usual voice)
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
   const then = opts && typeof opts.then === "function" ? opts.then : null;
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => { if (!(opts && opts.recordedOnly)) _audioFallback(text, rate, then); }, then, opts || {});
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => { if (!(opts && opts.recordedOnly)) _audioFallback(text, rate, then); else if (then) then(); }, then, opts || {});
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }
@@ -604,8 +605,8 @@ function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
     if (x.onPause) el.onpause = () => { if (!el.ended && el.paused && my === AUDIO.seq) x.onPause(); };   // (the event comes late: ▶ again since, and it isn't one)
     const p = el.play();
     if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText && !x.onPause) _audioFlagShow(); }, () => {});
-    // (paused before its first sound: "AbortError" — held, not broken, so not for the phone's voice)
-    if (p && p.catch) return p.catch(err => { if (!(err && err.name === "AbortError" && el.paused)) fail((err && err.name) || "PlayError"); });
+    // (paused before its first sound: "AbortError" — held, or already on again, not broken: not for the phone's voice)
+    if (p && p.catch) return p.catch(err => { if (!(err && err.name === "AbortError")) fail((err && err.name) || "PlayError"); });
   }).catch(() => fail("ReadError"));
 }
 // ── A LONG RECORDING (course-play.js) ─────────
@@ -670,8 +671,9 @@ function _audioFallback(text, rate, then) {
 //     for (a verb form the games made up, say). They fall back to the
 //     system voice.
 //   • flags — recordings that sound off (accent, cut short, wrong word),
-//     flagged with an optional note: a small ⚑ at the right edge shows for
-//     a few seconds after a recording plays. In a long text the player has
+//     flagged with what is wrong (one tap, or in your words): a small ⚑ in the
+//     card's row of buttons, next to ✏️ (audioFlagBtnHtml) — at the right edge
+//     for a few seconds where a screen has no such row. In a long text the player has
 //     its own ⚑ (course-play.js, rpFlag): the sentence goes into the note.
 // Both live in S.voiceLog, so they sync like progress (its own cloud doc,
 // sync.js): flag on the phone, copy on the laptop — one list with every
@@ -879,7 +881,9 @@ function audioQuietText() {
 // has (every device's, " / " between them): left as it is, or left empty,
 // they stay; changed, the new text replaces them — and the old ones are
 // marked edited away, so a device that still has them doesn't bring them back.
-function audioFlag(text, note) {
+// exact (the sheet of one already flagged, which shows all of it): what it says
+// now is the whole note, an empty one too.
+function audioFlag(text, note, exact = false) {
   const t = String(text || "").replace(/\s+/g, " ").trim(); if (!t) return;
   const n = String(note || "").replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 2000);
   const v = AUDIO.manifest && AUDIO.manifest.v;
@@ -888,9 +892,9 @@ function audioFlag(text, note) {
     const at = _audioLogStamp(old && old.at), id = _audioLogId(at) + (v ? "@" + v : "");  // (the recording heard: audioLogTidy)
     const e = { t, at, ids: (old ? old.ids : []).concat([id]), ns: old ? old.ns.slice() : [], ov: old && old.ov ? old.ov.slice() : [] };
     if (v) e.v = v;
-    if (n && (!old || n !== _audioNotesText(old))) {
+    if ((n || exact) && (!old || n !== _audioNotesText(old))) {
       e.ov = e.ov.concat(e.ns.map(x => x.id));   // the notes this device had, replaced
-      e.ns = [{ n, id }];
+      e.ns = n ? [{ n, id }] : [];
     }
     log.flags = log.flags.filter(f => f !== old).concat([e]);
   });
@@ -900,6 +904,8 @@ function audioFlagMore(text, note) {
   const old = audioFlagNote(String(text || "").replace(/\s+/g, " ").trim());
   audioFlag(text, old && !old.split(" / ").includes(note) ? old + " / " + note : note);
 }
+// Flagged by mistake: its flag leaves the log, here and on the other devices.
+function audioUnflag(text) { const t = String(text || "").replace(/\s+/g, " ").trim(); _audioLogDone(_audioLogList("flags").filter(f => f.t === t), []); }
 function audioFlagNote(text) { const f = _audioLogList("flags").find(x => x.t === text); return f ? _audioNotesText(f) : null; }
 function audioFlagCount() { return _audioLogList("flags").length; }
 function audioFlagText() { return _audioLogList("flags").map(f => { const n = _audioNotesText(f); return f.t + (n ? " | " + n : ""); }).join("\n"); }
@@ -915,9 +921,40 @@ function _audioLogDone(flags, misses, quiet = []) {
 function audioClearFlags() { _audioLogDone(_audioLogList("flags").slice(), []); }
 function audioClearMisses() { _audioLogDone([], _audioLogList("misses").slice()); }
 
+// ── ⚑ BESIDE THE WORD ─────────────────────────
+// A card that has just said something has its own small ⚑ in its row of buttons
+// (next to ✏️, where there is one): audioFlagBtnHtml. It names what was heard last
+// — the word, then the example you tapped. Shown only when that is a recording: the
+// phone's own voice can't be made again. A screen without one (a game's quick
+// rounds, a sheet's sentences) keeps the small tab at the right edge, for a few seconds.
+const _aT = (s, ...a) => typeof cxT === "function" ? cxT(s, ...a) : s;
+const AF_ICO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="af-cloth" d="M6 4.5c4-2 7 2 12 0v9c-5 2-8-2-12 0z"/><path d="M6 3.5v17"/></svg>`;
+const AF_PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg>`;
+const _audioOneLine = t => String(t == null ? "" : t).replace(/\s+/g, " ").trim();
+function audioFlagBtnHtml(text, cls = "") {
+  if (typeof audioOk === "function" && !audioOk()) return "";
+  if (typeof grandmaOn === "function" && grandmaOn()) return "";   // (👵 no ✏️ there either)
+  const t = _audioOneLine(text), on = audioFlagNote(t) !== null, l = _audioSlotName(on);
+  return `<button type="button" class="audio-btn af-slot ${cls}${on ? " on" : ""}" data-flag="${escapeHtml(t)}" onclick="event.stopPropagation();audioFlagSheet(this.dataset.flag)" aria-label="${l}" title="${l}"${audioHas(t) ? "" : " hidden"}>${AF_ICO}</button>`;
+}
+function _audioSlotName(on) { return _aT(on ? "Flagged: change or remove" : "Recording sounds wrong? Flag it"); }
+function _audioSlotPaint(b) {
+  const t = b.dataset.flag, on = !!t && audioFlagNote(t) !== null, l = _audioSlotName(on);
+  b.hidden = !audioHas(t);
+  b.classList.toggle("on", on);
+  b.title = l; b.setAttribute("aria-label", l);
+}
+// The ⚑ of the card in front of me (the last one drawn that is really there).
+function _audioSlot() {
+  const there = b => { for (let p = b.parentElement; p; p = p.parentElement) if (getComputedStyle(p).display === "none") return false; return b.isConnected; };
+  return [...document.querySelectorAll(".af-slot")].filter(there).pop() || null;
+}
+
 let _aFlagTimer = 0;
 function _audioFlagShow() {
   if (document.getElementById("audio-flag-sheet")) return;
+  const slot = _audioSlot();
+  if (slot) { slot.dataset.flag = AUDIO.lastText; _audioSlotPaint(slot); return; }
   let b = document.getElementById("audio-flag");
   if (!b) {
     b = document.createElement("button");
@@ -944,38 +981,95 @@ function _audioFlagHideSoon() {
   clearTimeout(_aFlagTimer);
   _aFlagTimer = setTimeout(() => b.classList.remove("on"), 5000);
 }
-function audioFlagSheet(text) {
-  if (!text) return;
-  if (typeof rpFlagLine === "function" && rpFlagLine(text)) return;   // (a long one: which sentence? course-play.js)
-  const b = document.getElementById("audio-flag"); if (b) b.classList.remove("on");
-  const old = document.getElementById("audio-flag-sheet"); if (old) old.remove();
-  const prevNote = audioFlagNote(text);
-  const m = document.createElement("div");
-  m.className = "modal-overlay"; m.id = "audio-flag-sheet";
-  m.innerHTML = `<div class="modal-sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="af-title">
-      <div class="modal-title" id="af-title">Flag this recording?</div>
-      <div class="af-phrase"><button class="af-play" id="af-play" aria-label="Play it again">▶</button><span>${escapeHtml(audioBare(text))}</span></div>
-      <input class="af-note" id="af-note" type="text" maxlength="2000" placeholder="Note (optional): accent, cut off, wrong word…" value="${escapeHtml(prevNote || "")}">
-      <div class="modal-actions">
-        <button class="modal-btn secondary" id="af-no">Cancel</button>
-        <button class="modal-btn primary" id="af-yes">${prevNote !== null ? "Update" : "Flag"}</button>
-      </div></div>`;
-  const done = () => { document.removeEventListener("keydown", key, true); m.remove(); };
-  const save = () => {
-    audioFlag(text, m.querySelector("#af-note").value); done();
-    if (typeof showCelebrateToast === "function") showCelebrateToast("⚑", "Flagged", audioLogNearlyFull() ? "The log is nearly full: copy it (Settings → Account)" : "Copy the list on any device: Settings → Account");
-  };
+
+// ── WHAT IS WRONG WITH IT ─────────────────────
+// The usual reasons, one tap each (several can be true), and a line for anything
+// else. All of it is the flag's note, in English (the copy is for Claude):
+// "accent is wrong · voice cut off · the end is swallowed".
+const AUDIO_WHY = [["🗣️", "Accent is wrong"], ["✂️", "Voice cut off"], ["🔀", "Wrong word"], ["🤔", "Unclear"]].map(([ico, label]) => ({ ico, label, n: label.toLowerCase() }));
+function audioWhySplit(note) {
+  const on = [], rest = [];
+  String(note || "").split(/ \/ | · /).map(x => x.trim()).filter(Boolean).forEach(x => {
+    const w = AUDIO_WHY.find(w => w.n === x.toLowerCase());
+    if (!w) rest.push(x); else if (!on.includes(w.n)) on.push(w.n);
+  });
+  return { on, text: rest.join(" / ") };
+}
+function audioWhyHtml(note = "", max = 2000) {
+  const { on, text } = audioWhySplit(note), ph = _aT("Something else? Write it here…");
+  return `<div class="af-why" role="group" aria-label="${_aT("What's wrong with it?")}">${AUDIO_WHY.map(w => `<button type="button" class="af-chip ${on.includes(w.n) ? "sel" : ""}" data-why="${w.n}" aria-pressed="${on.includes(w.n)}"><i aria-hidden="true">${w.ico}</i>${_aT(w.label)}</button>`).join("")}</div>
+      <input class="af-note" id="af-note" type="text" maxlength="${max}" autocomplete="off" enterkeyhint="done" aria-label="${ph}" placeholder="${ph}" value="${escapeHtml(text)}">`;
+}
+// Its buttons, and what they say together.
+function audioWhyOn(m) {
+  m.querySelectorAll(".af-chip").forEach(b => { b.onclick = () => b.setAttribute("aria-pressed", b.classList.toggle("sel")); });
+  return () => [...m.querySelectorAll(".af-chip.sel")].map(b => b.dataset.why).concat(m.querySelector("#af-note").value.trim()).filter(Boolean).join(" · ");
+}
+// The sheet takes the focus while it is open: the typing field lets go (on a phone its
+// keyboard would cover it), and Space doesn't press the ⚑ behind it again. What had it —
+// the field, or the ⚑ reached with the keyboard — has it back after: Enter still means Next.
+function audioSheetFocus(m) {
+  const el = document.activeElement, was = el && (/^(INPUT|TEXTAREA)$/.test(el.tagName) || (el.matches("button") && el.matches(":focus-visible"))) ? el : null;
+  if (el && el !== document.body) el.blur();
+  const s = m.firstElementChild; s.tabIndex = -1; s.focus({ preventScroll: true });
+  return () => { if (was && was.isConnected && !was.disabled) try { was.focus({ preventScroll: true }); } catch (e) {} };
+}
+// The keys of an open sheet: Tab goes round inside it, Enter saves (unless a button in
+// it has the focus: its own tap) — not one held down since the ⚑ — and Esc closes. None
+// of them reaches the card underneath. A sheet taken away some other way hears nothing more.
+function audioSheetKeys(m, save, done) {
   const key = e => {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(); }
-    else if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); save(); }
-    else e.stopPropagation();                          // typing a note must not drive the game underneath
+    if (!m.isConnected) { off(); return; }
+    e.stopPropagation();                               // typing a note must not drive the game underneath
+    if (e.key === "Escape") { e.preventDefault(); done(); }
+    else if (e.key === "Enter" && e.repeat) e.preventDefault();
+    else if (e.key === "Enter" && !(m.contains(e.target) && e.target.tagName === "BUTTON")) { e.preventDefault(); save(); }
+    else if (e.key === "Tab") {
+      const all = [...m.querySelectorAll("button, input")].filter(b => !b.disabled && b.offsetParent), i = all.indexOf(document.activeElement);
+      if (all.length && (e.shiftKey ? i <= 0 : i === all.length - 1)) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); }
+    }
   };
+  const off = () => document.removeEventListener("keydown", key, true);
   document.addEventListener("keydown", key, true);
+  return off;
+}
+// Said at once, in the middle of a session too: it answers my own tap (a celebration
+// waits for the end there — games-core.js, where it used to turn up out of the blue).
+function audioFlagToast(title, sub = "") {
+  const show = typeof _toastNow === "function" ? _toastNow : typeof showCelebrateToast === "function" ? showCelebrateToast : null;
+  if (show) show("⚑", title, sub);
+}
+function audioFlagSheet(text) {
+  if (!text || document.getElementById("audio-flag-sheet")) return;  // (tapped again and again: the one that is open)
+  if (typeof rpFlagLine === "function" && rpFlagLine(text)) return;   // (a long one: which sentence? course-play.js)
+  _audioFlagHide();
+  const prev = audioFlagNote(text), m = document.createElement("div"), $ = s => m.querySelector(s);
+  m.className = "modal-overlay"; m.id = "audio-flag-sheet";
+  m.innerHTML = `<div class="modal-sheet confirm-sheet af-sheet" role="dialog" aria-modal="true" aria-labelledby="af-title">
+      <div class="modal-title" id="af-title">${_aT("What's wrong with this recording?")}</div>
+      <div class="af-phrase"><button type="button" class="af-play" id="af-play" aria-label="${_aT("Play it again")}">${AF_PLAY}</button><span>${escapeHtml(audioBare(text))}</span></div>
+      ${audioWhyHtml(prev || "")}
+      ${prev !== null ? `<button type="button" class="tc-link af-off" id="af-off">${_aT("It sounds fine: remove the flag")}</button>` : ""}
+      <div class="modal-actions">
+        <button class="modal-btn secondary" id="af-no">${_aT("Cancel")}</button>
+        <button class="modal-btn primary" id="af-yes">${_aT(prev !== null ? "Update" : "Flag")}</button>
+      </div></div>`;
+  const done = () => { off(); m.remove(); audioStop(); document.querySelectorAll(".af-slot").forEach(_audioSlotPaint); back(); };
+  const save = () => {
+    if (!m.isConnected) return;                        // (tapped twice: flagged once)
+    audioFlag(text, why(), prev !== null); done();
+    audioFlagToast(_aT("Flagged"), _aT(audioLogNearlyFull() ? "The log is nearly full: copy it (Settings → Account)" : "Copy the list on any device: Settings → Account"));
+  };
   m.onclick = e => { if (e.target === m) done(); };
   document.body.appendChild(m);
-  m.querySelector("#af-no").onclick = done;
-  m.querySelector("#af-yes").onclick = save;
-  m.querySelector("#af-play").onclick = () => { _audioUnlockNow(); audioSpeak(text); };
+  const back = audioSheetFocus(m), off = audioSheetKeys(m, save, done), why = audioWhyOn(m);
+  $("#af-no").onclick = done;
+  $("#af-yes").onclick = save;
+  if (prev !== null) $("#af-off").onclick = () => { if (!m.isConnected) return; audioUnflag(text); done(); audioFlagToast(_aT("Flag removed")); };
+  // heard again at once: that is what the question is about
+  const play = () => { _audioUnlockNow(); const b = $("#af-play"); b.classList.add("on"); if (!audioFind(text) || !audioSpeak(text, AUDIO_NATURAL_RATE, { recordedOnly: true, then: () => b.classList.remove("on") })) b.classList.remove("on"); };
+  $("#af-play").onclick = play;
+  play();
 }
 
 // ── THE FIRST-LAUNCH OFFER ────────────────────

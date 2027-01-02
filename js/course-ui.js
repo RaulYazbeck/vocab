@@ -511,7 +511,8 @@ function cxShowAnswered() {
   if (fb) { fb.innerHTML = html; if (typeof sayZoneAttr === "function" && sayZoneAttr()) fb.setAttribute("data-say-zone", ""); }
   cxSayAfter(cur);
   const act = document.getElementById("cx-act");
-  if (act) act.innerHTML = `<button class="g-big-btn" id="cx-next" onclick="cxNext()">${cxT(r.i + 1 >= r.list.length ? r.opts.last || "See result" : "Next ›")}</button>`;
+  // (its ⚑: what is said now — a conversation, its line)
+  if (act) act.innerHTML = `${audioFlagBtnHtml(self ? cxSayText(item, set) : k === "order" ? cxSayAll(item, set)[0] : cxSayFor(cur))}<button class="g-big-btn" id="cx-next" onclick="cxNext()">${cxT(r.i + 1 >= r.list.length ? r.opts.last || "See result" : "Next ›")}</button>`;
   if (r.opts.mode !== "path") setTimeout(() => { const b = document.getElementById("cx-next"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 30);
   cxShowNext();
 }

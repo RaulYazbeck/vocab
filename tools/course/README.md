@@ -406,6 +406,11 @@ no text cut (`de.t-width`, `fr.t-width`).
 A text (`cxTexts`, format at the top of `js/course-read.js`): the right option first; whatever a *why*
 quotes in «…» must stand in the text word for word; `mock: true` (id `rd.m.…` / `ls.m.…`) keeps it for the mocks.
 A man's lines: `voices: { Name: "m" }` in a dialogue, `voice: "m"` when he speaks alone. They're said by the second voice (`AUDIO_MAN`).
+**💡 Words of the text** lists only the `gloss` words not learnt yet (`cxrGlossLeft`): one whose card is past its first day
+(stage 2 on) is left out; without a card, not met, met today or missed back to the start, it shows; none left, no such line.
+A word in several decks is learnt in any of them; `t-read` checks every word of every text.
+A word that means something else there than on its card must say so — `(here) …` / `aquí: …`, or a third `"other"`
+(`["der Pass", "mountain pass", "other"]`) — and always shows.
 `t-read` also checks that nothing outside what it should touch moves.
 
     node tools/course/t-mock.mjs [--lang fr]                        # the mock's marks, help, stop and resume, two devices; the week; the texts to 15 August

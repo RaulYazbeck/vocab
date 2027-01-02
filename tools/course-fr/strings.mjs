@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/course-mock.js", "js/course-read.js", "js/course-play.js", "js/screens.js", "js/grammar-ui.js", "js/placement-ui.js", "js/mode-path.js"];
+export const CXT_FILES = ["js/course-de.js", "js/course-ui.js", "js/course-mock.js", "js/course-read.js", "js/course-play.js", "js/screens.js", "js/grammar-ui.js", "js/placement-ui.js", "js/mode-path.js", "js/audio.js"];
 
 // The first argument of every cxT( … ) in a source text.
 function firstArgs(src, fn = "cxT") {
@@ -51,6 +51,11 @@ export function cxtKeys(files = CXT_FILES) {
     const src = fs.readFileSync(path.join(ROOT, f), "utf8");
     // (the placement test's own short name for cxT)
     if (/placement/.test(f)) for (const a of firstArgs(src, "plT")) for (const k of literals(a)) if (!keys.has(k)) keys.set(k, f);
+    // (the ⚑'s own, and the reasons its sheet offers)
+    if (f === "js/audio.js") {
+      for (const a of firstArgs(src, "_aT")) for (const k of literals(a)) if (!keys.has(k)) keys.set(k, f);
+      for (const m of src.match(/const AUDIO_WHY = (\[\[.*?\]\])/)[1].matchAll(/, "([^"]+)"\]/g)) if (!keys.has(m[1])) keys.set(m[1], f);
+    }
     for (const a of firstArgs(src)) for (const k of literals(a)) if (!keys.has(k)) keys.set(k, f);
     // the runner's placeholders: input("…") → cxT(ph); its default
     if (f === "js/course-ui.js") {

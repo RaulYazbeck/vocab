@@ -416,10 +416,11 @@ function rpFlagLine(say) {
   const parts = rpCut(rpSentences(audioBare(say)));
   if (parts.length < 2) return false;
   rpFlagSheet(parts.map(c => ({ say, w: "", x: c.x.trim(), at: null, sec: null })), 0, false, null);
+  document.getElementById("af-play").click();          // (heard again at once, as a short one is)
   return true;
 }
 function rpFlagSheet(list, sel, hidden, then) {
-  const b = document.getElementById("audio-flag"); if (b) b.classList.remove("on");
+  _audioFlagHide();
   const m = document.createElement("div"), $ = s => m.querySelector(s);
   const q = x => `«${x.x.length > 70 ? x.x.slice(0, 69) + "…" : x.x}»`;
   m.className = "modal-overlay"; m.id = "audio-flag-sheet";
@@ -427,7 +428,7 @@ function rpFlagSheet(list, sel, hidden, then) {
       <div class="modal-title" id="af-title">${cxT(hidden ? "When did it sound wrong?" : "Which sentence sounds wrong?")}</div>
       ${hidden ? `<div class="modal-sub">${cxT("Only the times: the text stays hidden until you hand in.")}</div>` : ""}
       <div class="af-list ${hidden ? "times" : ""}" role="radiogroup" aria-labelledby="af-title">${list.map((x, i) => `<button type="button" role="radio" class="af-it" data-i="${i}">${x.sec !== null ? `<small>${rpTime(x.sec)}</small>` : ""}${(audioFlagNote(String(x.say).replace(/\s+/g, " ").trim()) || "").includes(q(x)) ? `<em aria-label="${cxT("Flagged")}">⚑</em>` : ""}${hidden ? "" : `<span>${x.w ? `<b>${escapeHtml(x.w)}</b> ` : ""}${escapeHtml(x.x)}</span>`}</button>`).join("")}</div>
-      <input class="af-note" id="af-note" type="text" maxlength="120" aria-label="${cxT("Note (optional)")}" placeholder="${cxT("Note (optional): accent, cut off…")}">
+      ${audioWhyHtml("", 120)}
       <div class="modal-actions">
         <button class="modal-btn secondary" id="af-no">${cxT("Cancel")}</button>${hidden ? "" : `
         <button class="modal-btn secondary" id="af-play">▶ ${cxT("Listen")}</button>`}
@@ -436,21 +437,17 @@ function rpFlagSheet(list, sel, hidden, then) {
   let tick = 0;
   const hush = () => { clearInterval(tick); tick = 0; };
   const pick = i => { sel = i; m.querySelectorAll(".af-it").forEach((e, j) => { e.classList.toggle("sel", j === i); e.setAttribute("aria-checked", j === i); }); };
-  const done = () => { if (tick) { hush(); speakStop(); } document.removeEventListener("keydown", key, true); m.remove(); if (then) then(); };
+  const done = () => { if (!m.isConnected) return; if (tick) { hush(); speakStop(); } off(); m.remove(); document.querySelectorAll(".af-slot").forEach(_audioSlotPaint); back(); if (then) then(); };
   const save = () => {
-    const x = list[sel], note = $("#af-note").value.trim();
+    if (!m.isConnected) return;
+    const x = list[sel], note = why();
     audioFlagMore(x.say, `${q(x)}${x.sec !== null ? ` (${rpTime(x.sec)})` : ""}${note ? " " + note : ""}`);
     done();
-    if (typeof showCelebrateToast === "function") showCelebrateToast("⚑", cxT("Flagged"), cxT("It's in your voice log: Settings → Account"));
+    audioFlagToast(cxT("Flagged"), cxT("It's in your voice log: Settings → Account"));
   };
-  const key = e => {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(); }
-    else if (e.key === "Enter" && e.target.id === "af-note") { e.preventDefault(); e.stopPropagation(); save(); }
-    else e.stopPropagation();                          // typing a note must not drive the page underneath
-  };
-  document.addEventListener("keydown", key, true);
   m.onclick = e => { const it = e.target.closest && e.target.closest(".af-it"); if (it) { if (tick) { hush(); speakStop(); } pick(+it.dataset.i); } else if (e.target === m) done(); };
   document.body.appendChild(m);
+  const back = audioSheetFocus(m), off = audioSheetKeys(m, save, done), why = audioWhyOn(m);
   pick(sel);
   const on = $(".af-it.sel"), box = $(".af-list"); if (on) box.scrollTop = on.offsetTop - box.offsetTop - box.clientHeight / 2 + on.offsetHeight / 2;
   $("#af-no").onclick = done;

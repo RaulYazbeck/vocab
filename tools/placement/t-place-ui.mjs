@@ -36,7 +36,9 @@ ok(await page.locator("#pl-go").count() === 1 && await wide() <= 0, "how it work
 await page.click("#pl-go"); await pause(60);
 ok(await page.locator("#pl-host .g-opt").count() === 4 && await page.locator("#pl-dk").count() === 1 && await page.evaluate(() => navWhere() === null), "a word, four meanings, “I don't know”, no tabs"); await shot("3-word");
 // (knows level 1, half of level 2; grammar half-way)
-const playWord = async right => { const i = await page.evaluate(() => _pl.cur.opts.findIndex(o => o.ok)); if (right) await page.locator("#pl-host .g-opt").nth(i).click(); else await page.click("#pl-dk"); await pause(200); };
+// (each tap here is one meant: the guard against a double tap — ui-helpers.js, 0.6 s on the same spot; t-stray-tap.mjs —
+// would drop the next word's answer whenever it happened to stand where the last one was)
+const playWord = async right => { await page.evaluate(() => { _stray = null; }); const i = await page.evaluate(() => _pl.cur.opts.findIndex(o => o.ok)); if (right) await page.locator("#pl-host .g-opt").nth(i).click(); else await page.click("#pl-dk"); await pause(200); };
 await playWord(true);
 const one = await page.evaluate(() => _pl.T.w.length);
 await page.click(".pl-undo"); await pause(60);
