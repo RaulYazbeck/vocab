@@ -1,7 +1,8 @@
 // Hearing German inside the exercises (German app): the whole right
 // sentence plays once a question is answered — never before — and every
 // revealed word or sentence plays again on a tap (data-tap-say); a
-// selection inside a sheet or an answered question's feedback is said too.
+// selection inside a sheet or an answered question's feedback plays its
+// recording, or nothing: never the phone's robotic voice.
 // The course drill, the sheet quiz, the games' lesson card, Today; the
 // principal-part hints shortened while a card asks; the French app the same
 // (its Spanish never said).
@@ -119,14 +120,77 @@ ok(cells.includes("Heute arbeite ich nicht."), "a German sentence in a table cel
 ok(await page.evaluate(() => document.getElementById("gs-step").hasAttribute("data-say-zone")), "a sheet's reading is a selection zone");
 const misses0 = await page.evaluate(() => audioMissCount());
 await page.evaluate(() => {
-  const el = [...document.querySelectorAll("#gs-step th[scope=row]")][0];
-  const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  window.__tts = []; window.__clips = [];
+  const o = _audioPlayEntry; window._audioPlayEntry = (...a) => { __clips.push(AUDIO.lastText); return o(...a); };
+  document.getElementById("gs-step").insertAdjacentHTML("beforeend", '<p id="sel-en">Every regular verb works the same way here.</p><p id="sel-de">Heute arbeite ich nicht.</p>');
 });
-await page.waitForTimeout(1100);
-const sel = await said();
-ok(sel.length === 1, `a selection is said once (${JSON.stringify(sel)})`);
-ok(await page.evaluate(() => audioMissCount()) === misses0, "a selection without a recording isn't noted in the voice log");
-await page.evaluate(() => getSelection().removeAllRanges());
+const heard = (p = page) => p.evaluate(() => ({ tts: __tts.slice(), clips: __clips.slice() }));
+const select = async (id, p = page) => {
+  await p.evaluate(id => { __tts = []; __clips = []; const r = document.createRange(); r.selectNodeContents(document.getElementById(id)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }, id);
+  await p.waitForTimeout(1100);
+  const h = await heard(p);
+  await p.evaluate(() => getSelection().removeAllRanges());
+  return h;
+};
+await clear();
+let h = await select("sel-en");
+ok((await said()).length === 1 && !h.tts.length && !h.clips.length, "random text selected: silent, no robotic voice", JSON.stringify(h));
+ok(await page.evaluate(() => audioMissCount()) === misses0, "and isn't noted in the voice log");
+h = await select("sel-de");
+ok(!h.tts.length && h.clips.length === 1 && h.clips[0] === "Heute arbeite ich nicht.", "a selection with a recording plays it, once", JSON.stringify(h));
+const before = await page.evaluate(() => { speak("Heute arbeite ich nicht."); return [AUDIO.seq, _speakTok]; });
+await select("sel-en");
+ok(JSON.stringify(await page.evaluate(() => [AUDIO.seq, _speakTok])) === JSON.stringify(before), "random text selected: what is playing plays on");
+// The voice log: a phrase the app marks as playable, with no recording, is a gap; nothing else is.
+const gapsOf = () => page.evaluate(() => _audioOpenMisses().map(e => e.t).filter(t => /Zebra/.test(t)));
+await page.evaluate(() => document.getElementById("gs-step").insertAdjacentHTML("beforeend",
+  `<p id="g-plain">Das Zebra steht einfach so im Text.</p><p id="g-en">The Zebra rule: the verb comes second.</p>
+   <p id="g-tap"><span${sayTapAttrs("Das Zebra lacht heute.")}>Das <b id="g-part">Zebra</b> lacht heute.</span></p>
+   <div id="g-ex"><button data-say="Ein Zebra kauft Brot.">🔊</button><span id="g-exde">Ein <b id="g-expart">Zebra</b> kauft Brot.</span><i>A Zebra buys bread.</i></div>`));
+for (const id of ["g-plain", "g-en", "g-expart"]) { h = await select(id); ok(!h.tts.length && (await gapsOf()).length === 0, `${id}: silent, and not logged`, JSON.stringify(await gapsOf())); }
+h = await select("g-part");
+ok(!h.tts.length && JSON.stringify(await gapsOf()) === '["Das Zebra lacht heute."]', "a tap-to-hear sentence without a recording: silent, and logged whole", JSON.stringify(await gapsOf()));
+await page.waitForTimeout(3000);                       // (the same words again are ignored for 4 s)
+await select("g-part");
+ok((await gapsOf()).length === 1, "selected again: still one entry");
+await page.evaluate(() => { SOUND.tts = false; });
+await select("g-exde");
+ok((await gapsOf()).length === 1, "reading aloud switched off: nothing logged");
+await page.evaluate(() => { SOUND.tts = true; });
+await page.waitForTimeout(3000);
+h = await select("g-ex");
+ok(!h.tts.length && (await gapsOf()).includes("Ein Zebra kauft Brot.") && (await gapsOf()).length === 2, "a 🔊 example selected with its translation: silent, only its German logged", JSON.stringify(await gapsOf()));
+ok(await page.evaluate(() => audioMissCount()) === misses0 + 2, "nothing else went into the log");
+// The clip can't be played: a selection stays silent, anything else has the phone's voice.
+await page.evaluate(() => { window.__bytes = _audioShardBytes; window._audioShardBytes = () => Promise.reject(new Error("gone")); });
+h = await select("sel-de");
+ok(h.clips.length === 1 && !h.tts.length, "its recording fails: still no robotic voice", JSON.stringify(h));
+await page.evaluate(() => { __tts = []; speak("Heute arbeite ich nicht."); });
+await page.waitForTimeout(200);
+ok((await heard()).tts.length === 1, "(an answer whose recording fails still has the phone's voice)");
+await page.evaluate(() => { window._audioShardBytes = window.__bytes; });
+
+console.log("4b. no voice pack on the device: a real mouse, both apps");
+for (const [app, text] of [["de", "Heute arbeite ich nicht."], ["fr", "Je mange du pain."]]) {
+  const np = await ctx.browser().newContext({ viewport: { width: 700, height: 844 }, serviceWorkers: "block" });
+  const p = await np.newPage(); p.on("pageerror", e => errs.push(e.message));
+  await p.addInitScript(() => { window.__tts = []; window.__clips = []; speechSynthesis.speak = u => window.__tts.push(u.text); });
+  await p.goto(`${B}/${app}/index.html`);
+  await p.waitForFunction(() => typeof AUDIO !== "undefined" && AUDIO.ready && window._sayTapOn, null, { timeout: 20000 });
+  await p.evaluate(t => { document.body.insertAdjacentHTML("beforeend", `<div style="position:fixed;inset:0;z-index:99999;background:#fff;color:#000;padding:40px;font-size:24px"${sayZoneAttr()}><p><span id="plain">${t}</span></p><p><span id="tap"${sayTapAttrs(t)}>${t}</span></p></div>`); }, text);
+  const drag = async id => {
+    const b = await p.locator("#" + id).boundingBox(), y = b.y + b.height / 2;
+    await p.evaluate(() => { __tts = []; });
+    await p.mouse.move(b.x + 2, y); await p.mouse.down(); await p.mouse.move(b.x + b.width * 0.7, y, { steps: 8 }); await p.mouse.up();
+    await p.waitForTimeout(1100);
+    return { sel: await p.evaluate(() => String(getSelection())), tts: (await heard(p)).tts };
+  };
+  for (const id of ["plain", "tap"]) { const d = await drag(id); ok(d.sel.length > 5 && !d.tts.length && await p.evaluate(() => audioMissCount()) === 0, `${app}: dragging over ${id === "tap" ? "a tap-to-hear sentence" : "a sentence"} is silent, nothing logged (no pack: nothing to compare with)`, JSON.stringify(d)); }
+  await p.mouse.click(690, 800); await p.evaluate(() => { __tts = []; });
+  await p.click("#tap"); await p.waitForTimeout(200);
+  ok((await heard(p)).tts.length === 1, `${app}: a plain tap still says it`);
+  await np.close();
+}
 
 console.log("5. the games' lesson card, Today's hint");
 const lesson = await page.evaluate(() => { const w = ALL_GROUPS[0].decks[0].words.find(x => (x.examples || []).length); return { html: wordLessonHtml(w), form: gameForm(w), ex: w.examples[0].de }; });

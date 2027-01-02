@@ -83,6 +83,7 @@ const AUDIO = {
   manifest: null,      // the manifest whose shards are on the device (null = nothing usable)
   remote: null,        // the manifest currently published (null = unknown / offline / none)
   have: new Set(),     // shard indexes of AUDIO.manifest that are in the cache
+  bad: new Set(),      // files of shards that are in the cache but damaged (audioHeal)
   mem: new Map(),      // shard index → Promise<ArrayBuffer> (small LRU)
   dl: null,            // { kinds, total, done, label, cancel } while downloading
   error: "",           // last download problem, shown in Settings
@@ -189,17 +190,19 @@ async function audioRefreshRemote() {
 window.addEventListener("online", audioRefreshRemote);
 
 // Bytes still to fetch for manifest M and these kinds (also counts files the
-// browser has dropped, so a small repair is quiet too).
+// browser has dropped or damaged, so a small repair is quiet too).
 async function _audioMissingBytes(M, kinds) {
   const cache = await _audioCache();
   let n = 0;
-  for (const s of M.shards) if (kinds.includes(s.k) && !(await cache.match(_audioUrl(s.f)))) n += s.n;
+  for (const s of M.shards) if (kinds.includes(s.k) && (AUDIO.bad.has(s.f) || !(await cache.match(_audioUrl(s.f))))) n += s.n;
   return n;
 }
 // Installed, and either a different pack is published or files the browser
 // dropped need restoring: if what's missing is small, fetch it now. Never
 // starts a big download by itself: a big one gets a small banner instead.
-async function audioMaybeAutoUpdate() {
+// heal: a repair in the middle of a lesson (audioHeal) — no toast for a file
+// put back, and all of a visit's repairs together stay under the limit.
+async function audioMaybeAutoUpdate(heal = false) {
   try {
     const M = AUDIO.remote;
     if (AUDIO.dl || !AUDIO.manifest || !M || navigator.onLine === false) return;
@@ -207,11 +210,64 @@ async function audioMaybeAutoUpdate() {
     const kinds = audioPrefs().want.length ? audioPrefs().want : audioInstalledKinds();
     if (!kinds.length) return;
     const need = await _audioMissingBytes(M, kinds);
-    if (need > AUDIO_AUTO_UPDATE_BYTES) return audioUpdateBanner(kinds, need);
+    if (AUDIO.dl || !AUDIO.manifest) return;                               // (removed, or another download, meanwhile)
+    if (need + (heal ? _aHealBytes : 0) > AUDIO_AUTO_UPDATE_BYTES) { _aHealAsked = true; return audioUpdateBanner(kinds, need); }
+    if (heal) _aHealBytes += need;                                         // (counted before: a download that fails has cost its data too)
     const before = AUDIO.manifest.v;
     const out = await audioDownload(kinds);
-    if (out === "done" && typeof rewardToast === "function") rewardToast("🔊", "Voices updated", M.v === before ? "A missing file was restored" : "New words now have recordings");
+    if (out === "done" && !(heal && M.v === before) && typeof rewardToast === "function") rewardToast("🔊", "Voices updated", M.v === before ? "A missing file was restored" : "New words now have recordings");
   } catch (e) {}
+}
+
+// ── A BROKEN FILE MENDS ITSELF ────────────────
+// A recording that is in the pack but can't be read or played: its file was
+// dropped by the browser since start-up, or is damaged. It is looked at first —
+// a file that is whole (size and checksum) is left alone: the phone refused the
+// sound, and a download wouldn't help. A broken one is fetched again in the
+// background by audioMaybeAutoUpdate: up to AUDIO_AUTO_UPDATE_BYTES a visit, the
+// banner beyond. The old copy stays until the new one is here and checked, and
+// nothing goes into the voice log (the recording exists).
+let AUDIO_HEAL_WAIT_MS = 1500, AUDIO_HEAL_GAP_MS = 30000;   // (let: tests lower them)
+const _aHealing = new Set();
+let _aHealTimer = 0, _aHealAt = 0, _aHealBytes = 0, _aHealAsked = false;   // (asked: the banner was offered)
+async function audioHeal(i) {
+  const m = AUDIO.manifest, s = m && m.shards[i];
+  if (!s || AUDIO.dl || AUDIO.bad.has(s.f) && _aHealTimer || _aHealing.has(s.f)) return;
+  _aHealing.add(s.f);
+  try {
+    const hit = await (await _audioCache()).match(_audioUrl(s.f));   // (storage that can't be opened at all throws: nothing to mend)
+    let buf = null;
+    if (hit) try { buf = new Uint8Array(await hit.arrayBuffer()); } catch (e) {}
+    if (buf && await _audioWhole(buf, s)) return;
+    if (AUDIO.manifest !== m || AUDIO.dl) return;
+    if (hit) AUDIO.bad.add(s.f); else AUDIO.have.delete(i);
+    _audioEmit();
+    _audioHealSoon();
+  } catch (e) {
+  } finally { _aHealing.delete(s.f); }
+}
+function _audioHealSoon() {
+  if (_aHealTimer) return;
+  _aHealTimer = setTimeout(async () => {
+    _aHealTimer = 0;
+    if (AUDIO.dl) return _audioHealSoon();
+    if (!audioNeedsRepair() || navigator.onLine === false) return;   // (offline: "online" below, or the next failure)
+    _aHealAt = Date.now();
+    try {
+      const M = await _audioFetchManifest();                         // (a newer pack may have replaced the file)
+      if (!AUDIO.manifest || !_audioCanPlay(M)) return;
+      AUDIO.remote = M;
+      await audioMaybeAutoUpdate(true);
+    } catch (e) {}
+  }, Math.max(AUDIO_HEAL_WAIT_MS, AUDIO_HEAL_GAP_MS - (Date.now() - _aHealAt)));
+}
+window.addEventListener("online", () => { if (audioNeedsRepair()) _audioHealSoon(); });
+// The whole file, as it was published?
+async function _audioWhole(buf, s) {
+  if (buf.length !== s.n) return false;
+  if (!s.h || !window.crypto || !crypto.subtle) return true;
+  const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", buf))).map(b => b.toString(16).padStart(2, "0")).join("");
+  return h.startsWith(s.h);
 }
 
 // ── SIZES + STATUS (for the UI) ───────────────
@@ -240,9 +296,10 @@ function audioOffered() { return !!(AUDIO.remote || AUDIO.manifest); }
 // Recordings will actually be used right now.
 function audioReady() { return !!AUDIO.manifest && AUDIO.have.size > 0; }
 // "w"/"s" the user asked for but whose shards are not all on the device
-// (storage got cleared, or an update is waiting).
+// (storage got cleared, or an update is waiting), or are there but damaged.
 function audioNeedsRepair() {
   if (!AUDIO.manifest || AUDIO.dl) return false;
+  if (AUDIO.bad.size) return true;
   const got = audioInstalledKinds();
   return audioPrefs().want.some(k => !got.includes(k) && audioCount(AUDIO.manifest, k) > 0);
 }
@@ -286,7 +343,7 @@ async function audioDownload(kinds) {
     for (let i = 0; i < M.shards.length; i++) {
       const s = M.shards[i];
       if (!want.includes(s.k)) continue;
-      if (!(await cache.match(_audioUrl(s.f)))) todo.push(s);
+      if (AUDIO.bad.has(s.f) || !(await cache.match(_audioUrl(s.f)))) todo.push(s);
     }
     job.total = todo.reduce((n, s) => n + s.n, 0);
     // Room? (Cache Storage counts against the browser's quota.)
@@ -309,6 +366,7 @@ async function audioDownload(kinds) {
         const bytes = await _audioFetchShard(s, job, n => { job.done += n - last; last = n; _audioEmit("progress"); });
         if (job.cancelled) return;
         await cache.put(_audioUrl(s.f), new Response(bytes, { headers: { "Content-Type": "application/octet-stream" } }));
+        AUDIO.bad.delete(s.f);
         _audioForgetInSw();
       }
     };
@@ -323,6 +381,7 @@ async function audioDownload(kinds) {
     AUDIO.manifest = M;
     AUDIO.have = await _audioScanHave(M);
     AUDIO.mem.clear();
+    AUDIO.bad.forEach(f => { if (!keep.has(_audioUrl(f))) AUDIO.bad.delete(f); });
     audioLogTidy();
     const p = audioPrefs();
     p.want = want; p.asked = true;
@@ -369,11 +428,7 @@ async function _audioFetchShard(s, job, onBytes) {
     buf = new Uint8Array(await res.arrayBuffer());
     onBytes(buf.length);
   }
-  if (buf.length !== s.n) throw new Error("A voice file arrived damaged. Try again.");
-  if (s.h && window.crypto && crypto.subtle) {
-    const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", buf))).map(b => b.toString(16).padStart(2, "0")).join("");
-    if (!h.startsWith(s.h)) throw new Error("A voice file arrived damaged. Try again.");
-  }
+  if (!(await _audioWhole(buf, s))) throw new Error("A voice file arrived damaged. Try again.");
   return buf;
 }
 // An already-installed older service worker caches every same-origin
@@ -396,7 +451,7 @@ function audioCancelDownload() { if (AUDIO.dl) AUDIO.dl.cancel(); }
 async function audioRemove() {
   audioCancelDownload();
   try { await caches.delete(AUDIO_CACHE); } catch (e) {}
-  AUDIO.manifest = null; AUDIO.have = new Set(); AUDIO.mem.clear();
+  AUDIO.manifest = null; AUDIO.have = new Set(); AUDIO.mem.clear(); AUDIO.bad.clear();
   const p = audioPrefs(); p.want = []; audioSavePrefs();
   audioStop();
   _audioApplySession();
@@ -477,7 +532,7 @@ function audioWarm(texts) {
   (Array.isArray(texts) ? texts : [texts]).forEach(t => {
     if (!t || seen.size >= 2) return;
     const e = audioFind(t);
-    if (e && AUDIO.have.has(e[0]) && !seen.has(e[0])) { seen.add(e[0]); _audioShardBytes(e[0]).catch(() => {}); }
+    if (e && AUDIO.have.has(e[0]) && !seen.has(e[0])) { seen.add(e[0]); _audioShardBytes(e[0]).catch(() => audioHeal(e[0])); }
   });
 }
 // Where a text is in the pack: tries the text as given, then its clean
@@ -491,36 +546,47 @@ function audioFindKey(text) {
   return m.idx[k] ? k : null;
 }
 function audioFind(text) { const k = audioFindKey(text); return k ? AUDIO.manifest.idx[k] : null; }
+// Is its recording on this device?
+function audioHas(text) { const e = audioReady() ? audioFind(text) : null; return !!e && AUDIO.have.has(e[0]); }
 
 // Plays a recording of `text` if there is one on the device. Returns
 // true when it took the request (speak() must then stay silent), false
 // when the caller should use the system voice. `rate` is speak()'s rate:
 // 0.85 is normal speed, 0.55 is the "🐢 Slower" button.
-// opts.quiet: a miss isn't noted in the voice log (a selection the learner made).
+// opts.recordedOnly: a clip that can't be played stays silent, no system voice
+// (a selection the learner made; speak() asks only when there is a recording).
 function audioSpeak(text, rate = AUDIO_NATURAL_RATE, opts = {}) {
   _audioFlagHide();                                    // the ⚑ only ever points at what was just heard
   if (!audioReady()) return false;
   const e = audioFind(text);
-  if (!e) { if (!(opts && opts.quiet)) audioNoteMiss(text); return false; }
-  if (!AUDIO.have.has(e[0])) return false;             // that shard isn't downloaded
+  if (!e) { audioNoteMiss(text); return false; }
+  if (!AUDIO.have.has(e[0])) {                         // that shard isn't downloaded
+    if (!_aHealAsked && audioNeedsRepair()) _audioHealSoon();   // (it should be: a repair that failed is tried again)
+    return false;
+  }
   if (audioBare(text) !== String(text) && !AUDIO.manifest.idx[audioKey(text)]) text = audioBare(text); // (a man's line in the usual voice)
   AUDIO.lastText = String(text).replace(/\s+/g, " ").trim();
   const then = opts && typeof opts.then === "function" ? opts.then : null;
-  _audioPlayEntry(e, rate, ++AUDIO.seq, () => _audioFallback(text, rate, then), then, opts || {});
+  _audioPlayEntry(e, rate, ++AUDIO.seq, () => { if (!(opts && opts.recordedOnly)) _audioFallback(text, rate, then); }, then, opts || {});
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
   return true;
 }
 // Plays one clip on the shared element. `my` is the request number: if a
 // newer request has replaced it by the time the bytes are read, nothing
 // happens. onFail(reason) is called, once, if the clip can't be read or
-// played (reason = a DOMException name, e.g. NotAllowedError). onEnd, if
+// played (reason = a DOMException name, e.g. NotAllowedError); a reason that
+// can be the file's fault has it looked at (audioHeal). onEnd, if
 // given, once the clip has played to its end (speakLines' next line).
 // x (the player of a long recording, course-play.js): at — the second to start
 // from; onPause — the sound stopped before its end (a call, the headphones).
 function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
   const m = AUDIO.manifest;
-  const fail = why => { if (my === AUDIO.seq) onFail(why); };
+  const fail = why => {
+    if (m === AUDIO.manifest && /^(ReadError|NotSupportedError|MediaError)$/.test(why)) audioHeal(e[0]);
+    if (my === AUDIO.seq) onFail(why);
+  };
   return _audioShardBytes(e[0]).then(buf => {
+    if (m === AUDIO.manifest && buf.byteLength !== m.shards[e[0]].n) audioHeal(e[0]);   // (cut short: this clip may still be in it)
     if (my !== AUDIO.seq) return;                      // a newer request replaced this one
     const blob = new Blob([buf.slice(e[1], e[1] + e[2])], { type: _audioMime(m) });
     const url = URL.createObjectURL(blob);
@@ -725,6 +791,9 @@ function audioNoteMiss(text) {
   const at = _audioLogStamp();
   _audioLogWrite(log => { log.misses.push({ t, at, ids: [_audioLogId(at)] }); });
 }
+// A phrase the app itself marks as playable was selected (feedback.js): without a
+// recording in the pack it is a real gap, noted though the selection stays silent.
+function audioNoteGap(text) { if (audioReady() && !audioFind(text)) audioNoteMiss(text); }
 function audioMissCount() { return _audioOpenMisses().length; }
 function audioMissText() { return _audioOpenMisses().map(e => e.t).join("\n"); }
 
@@ -966,7 +1035,7 @@ function audioUpdateBanner(kinds, bytes) {
   el.id = "audio-update"; el.className = "audio-pill audio-update";
   el.setAttribute("role", "status");
   const fresh = AUDIO.manifest && AUDIO.manifest.v !== v;
-  el.innerHTML = `<span>🔊 ${fresh ? "New voice recordings" : "Voice files missing"} · ${audioFmtMB(bytes)}</span>` +
+  el.innerHTML = `<span>🔊 ${fresh ? "New voice recordings" : "Voice files to repair"} · ${audioFmtMB(bytes)}</span>` +
     `<button class="audio-update-go">${fresh ? "Download" : "Repair"}</button>` +
     `<button class="audio-pill-x" aria-label="Later">✕</button>`;
   el.querySelector(".audio-update-go").onclick = () => { el.remove(); audioDownloadWithPill(kinds); };
@@ -1031,7 +1100,7 @@ function audioSettingsHtml() {
   } else {
     const have = kinds.includes("s") ? "words and sentences" : "words only";
     status = `On this device — ${have}, works offline.`;
-    if (audioNeedsRepair()) status = `Some files are missing from this device (the browser cleared them?).`;
+    if (audioNeedsRepair()) status = `Some files are missing or damaged on this device.`;
     if (audioUpdateAvailable()) status = `A newer recording is available.`;
     const fix = audioNeedsRepair() ? `<button class="set-seg-btn on" onclick="audioDownloadWithPill(${_audioKindsJs(p.want)})">Repair</button>` : "";
     const upd = audioUpdateAvailable() ? `<button class="set-seg-btn on" onclick="audioDownloadWithPill(${_audioKindsJs(p.want.length ? p.want : kinds)})">Update</button>` : "";
