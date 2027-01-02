@@ -30,7 +30,7 @@ function vxTestProfile(seed = 7) {
   ["fahren", "gehen", "haben", "sein", "machen", "kommen", "lesen", "spielen", "wohnen", "arbeiten"].forEach(v => { learnVerbs[v] = { t: { pr: [4, 1], pf: [2, 1] }, pe: {}, mx: {}, mh: [] }; });
   return {
     words, exp: 52000, badges: [], unlocked, loginDates: Array.from({ length: 14 }, (_, k) => iso(13 - k)), totalCorrect: 2600, lastLoginDate: iso(0), savedAt: now,
-    path: { newPerDay: 10, deadline: "2027-08-15", sessionLen: "regular", lastActiveDay: iso(1), welcomed: true, migrated: { done: true }, skipFixed: true },
+    path: { newPerDay: 10, deadline: iso(-214) /* seven months away, whatever day the run believes it is: 15 Aug 2027 on the usual one */, sessionLen: "regular", lastActiveDay: iso(1), welcomed: true, migrated: { done: true }, skipFixed: true },
     learn: { verbs: learnVerbs, since: iso(13) },
     games: { vf: { fahren: { l: "2200000", d: iso(2), b: 0 } } },
   };

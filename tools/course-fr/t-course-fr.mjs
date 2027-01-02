@@ -1,4 +1,4 @@
-// The French course in the real app (Chromium; serve the repo root on :8765,
+// The French course in the real app (Chromium;
 // as for tools/course/t-course.mjs). Run through `node tools/course/t-course.mjs --lang fr`.
 //
 //   • progress intact: the French test profile loads with every word record,

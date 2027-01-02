@@ -6,7 +6,7 @@
 //   • its checks: right, a slip, wrong, a choice; days missed; a finish date
 //   • a lesson that wasn't known comes back; unsure lessons open with a test
 //   • taking it back, and two devices
-// Serve the repo (node tools/day/run-suite.mjs tools/placement/t-place.mjs).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.env.APP || "de";
 let pass = 0, fail = 0;

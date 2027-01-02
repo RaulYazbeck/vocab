@@ -256,8 +256,7 @@ a later session that uploads its chapter.
                                       #   chapters — never in the repo)
     node t-unit.mjs                   # sync merge, planner, the day's parts, answers, word orders
     node t-writing.mjs                # the writing plan: 3 a week, never 2 days running, 130 topics never twice, the +5 ramp
-    node t-course.mjs                 # the real app (serve the repo root on :8765 first, and
-                                      # npm install once in tools/audio/tests): progress intact,
+    node t-course.mjs                 # the real app: progress intact,
                                       # Today with the course (test-out → sheet → drill, the count),
                                       # a test-out passed, every format and screen on phone + desktop
                                       # (from Session 4 on, every sheet's table fits the phone whole),
@@ -416,27 +415,5 @@ A word that means something else there than on its card must say so — `(here) 
     node tools/course/t-mock.mjs [--lang fr]                        # the mock's marks, help, stop and resume, two devices; the week; the texts to 15 August
     node tools/course/t-mock-ui.mjs [--lang fr] [--shots DIR]       # the same on the screen, Today's texts, the logs
 
-## Everything at once — `tools/check-all.mjs`
-
-One command runs every check of both apps and sums them up (pass / FAILED,
-seconds, the last line of each); each check's whole output goes to the log folder.
-
-    node tools/check-all.mjs                  # everything (over an hour; browser checks need :8765)
-    node tools/check-all.mjs --fast           # without the long sims
-    node tools/check-all.mjs --only de|fr     # one app's checks (and those of both)
-    node tools/check-all.mjs --list           # what it runs, with each command
-    node tools/check-all.mjs de.t-unit fr.validate   # only these (names as --list gives them)
-    node tools/check-all.mjs --log DIR --compare OLD_DIR   # compare pass / fail with an earlier run
-
-It runs: the German course (validate, t-unit, t-course, t-ux, t-edge, t-fixes ×3,
-t-stage1, t-writing, sim, sim-app 45), the French course (the same with
-`--lang fr`, once `js/course-fr.js` exists), the verb track, the study day,
-quests (both apps), sync (merge, two devices — and in French) and the audio
-tests. Since 22 Dec 2026 also every other `t-*` / `test-*` script of
-`tools/day`, `tools/quests`, `tools/sync` and `tools/verb-track` (slow ones: left
-out by `--fast`): a new test script goes on its list, or nobody will see it break.
-A script that opens page after page closes them with `tools/day/close-page.mjs`. Every session runs it before pushing; the German part must match the
-last run.
-
-The older browser scripts (`tools/verb-track`, `tools/quests`) count Today's cards
-without the course: `openApp()` loads it off unless `COURSE=1` or `{ course: true }`.
+## Everything at once
+`node tools/check-all.mjs` runs every check of both apps: see `tools/TESTS.md`.

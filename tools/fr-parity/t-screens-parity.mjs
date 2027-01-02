@@ -5,7 +5,7 @@
 // and its building blocks, by class) or a difference named in ONLY below;
 // no page error, "undefined", sideways scroll; no word of the other app
 // («German», «Hub», «fide», «der · die · das» in French, and the reverse).
-//   node t-screens-parity.mjs [--show]   (the repo served on :8765)
+//   node t-screens-parity.mjs [--show]
 import { openApp } from "../verb-track/browser.mjs";
 const show = process.argv.includes("--show");
 let pass = 0, fail = 0;
@@ -43,6 +43,9 @@ async function walk(app, width, height) {
       res[name] = { parts: [...parts], text, wide: document.documentElement.scrollWidth > innerWidth + 1, n: vis.length };
     };
     const main = () => document.getElementById("main-screen"), home = () => document.getElementById("home");
+    // (the same four quests too, one to swap 🎲 and one of sound 🔇: the day draws its own in each app)
+    questEnsureToday(); S.quests.tokens = 1;
+    ["a_plan", "b_meet", "c_rainclean", "d_ear"].forEach((id, i) => { S.quests.list[i] = makeQuest(byId(id), questContext(), seededRandom(7), byId(id).slot); });
     backToMenu(); await wait(60); look("today", document.querySelector(".app"));
     for (const p of ["menu", "main", "plan", "sound", "modes", "anki", "account"]) { openSettings(p); await wait(30); document.querySelectorAll("#settings-panel details").forEach(d => { d.open = true; }); look("settings:" + p, document.getElementById("settings-panel")); }
     closeSettings(); await wait(350);

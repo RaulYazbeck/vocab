@@ -17,7 +17,7 @@ const APP = process.env.APP || "de";
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) pass++; else { fail++; console.log("  ✗", m, x); } };
 
-const { browser, page, errors } = await openApp({ app: APP });
+const { browser, page, errors } = await openApp({ app: APP, clock: "virtual" });
 const r = await page.evaluate(() => {
   window.showCelebrateToast = () => {}; window.confettiBurst = () => {}; window.speak = () => {}; window.playSuccess = () => {}; window.playFailure = () => {};
   const out = {};

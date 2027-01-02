@@ -2,7 +2,7 @@
 // in the same place, so a double tap marked the new card wrong with nothing
 // chosen (ui-helpers.js, STRAY TAPS). Real taps, in Today and the other
 // screens with a Next. APP=fr for the French app.
-//   node tools/day/run-suite.mjs tools/day/t-stray-tap.mjs
+//   node tools/day/t-stray-tap.mjs
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp({ course: true });
 let pass = 0, fail = 0;

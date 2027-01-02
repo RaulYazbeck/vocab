@@ -5,8 +5,8 @@
 //   • a lesson: its page, its questions, its practice, done
 //   • Settings as a screen; the full app and back, nothing lost
 //   • rewards are recorded but nothing pops up; the phone's back works
-// Serve the repo (node run-suite.mjs t-grandma.mjs).
-import { openApp } from "../verb-track/browser.mjs";
+//
+import { openApp, BASE } from "../verb-track/browser.mjs";
 const app = process.env.APP || "de", fr = app === "fr";
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
@@ -161,7 +161,7 @@ await browser.close();
 {
   const { browser, page, errors } = await openApp({ course: true });
   await page.evaluate(() => { S.prefs.grandma = true; localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(S)); });
-  const old = (await (await fetch(`${process.env.BASE || "http://localhost:8765"}/${app}/index.html`)).text()).replace(/.*js\/grandma\.js.*\n|.*grandma\.css.*\n/g, "");
+  const old = (await (await fetch(`${BASE}/${app}/index.html`)).text()).replace(/.*js\/grandma\.js.*\n|.*grandma\.css.*\n/g, "");
   const p2 = await (await browser.newContext({ serviceWorkers: "block", storageState: await page.context().storageState(), viewport: { width: 390, height: 844 } })).newPage();
   p2.on("pageerror", e => errors.push(String(e)));
   await p2.route(/gstatic\.com|googleapis\.com|firebaseio|google\.com/, r => r.abort());

@@ -26,59 +26,25 @@
 //   node t-trips.mjs [scenario…]   (needs `npm install` in ../audio/tests)
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { serveRepo } from "./serve.mjs";
+import { BASE, launch } from "../lib/browser.mjs";
+import { joinCloud } from "../lib/cloud.mjs";
 import { closePage } from "./close-page.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(here, "../audio/tests/package.json"));
-const { chromium } = require("playwright-core");
-const PORT = +(process.env.PORT || 8783);
-const BASE = `http://127.0.0.1:${PORT}`;
 const ONLY = process.argv.slice(2);
-const server = await serveRepo(PORT);
-function chrome() {
-  const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
-  for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
-    const p = path.join(root, d, "chrome-linux", "chrome");
-    if (fs.existsSync(p)) return p;
-  }
-}
-const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
+const browser = await launch();
 const profileSrc = fs.readFileSync(path.join(here, "../verb-track/profile.js"), "utf8");
 let pass = 0, fail = 0;
 const ok = (c, m, x) => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x === undefined ? "" : JSON.stringify(x)); } };
 const Z = s => Date.parse(s);
 const iso = t => new Date(t).toISOString().slice(0, 16) + "Z";
 
-// The Firebase SDK, faked (as in ../sync/sim-two-devices.mjs): reads and
-// batch writes go to the test's cloud.
-const STUB = `(function(){
-  const user = { uid: "u1", displayName: "Test", getIdToken: async () => "t" };
-  const auth = { currentUser: user, onAuthStateChanged(cb){ setTimeout(() => cb(user), 30); }, signOut(){}, signInWithPopup(){} };
-  const snapOf = (id, d) => ({ id, exists: d != null, data: () => d == null ? undefined : JSON.parse(JSON.stringify(d)) });
-  const apps = {
-    doc: id => ({ id, get: async () => snapOf(id, await window.__fs("get", id)) }),
-    get: async () => { const all = await window.__fs("all"); return { forEach(fn){ Object.entries(all).forEach(([id, d]) => fn(snapOf(id, d))); } }; },
-  };
-  const db = { collection: () => ({ doc: () => ({ collection: () => apps }) }),
-    batch(){ const ops = []; return { set(ref, data){ ops.push([ref.id, JSON.parse(JSON.stringify(data))]); }, commit: () => window.__fs("commit", ops) }; } };
-  window.firebase = { initializeApp(){}, firestore: () => db, auth: () => auth };
-  window.firebase.auth.GoogleAuthProvider = function(){};
-})();`;
 
 // A device: its own storage, clock, time zone and network.
 async function device(cloud, name, tz) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: tz });
   const dev = { name, ctx, page: null, tz, offline: false, t: 0, errors: [] };
-  await ctx.exposeFunction("__fs", async (op, arg) => {
-    if (dev.offline) throw new Error("offline");
-    if (op === "get") return cloud[arg] ? JSON.parse(cloud[arg]) : null;
-    if (op === "all") return Object.fromEntries(Object.entries(cloud).map(([k, v]) => [k, JSON.parse(v)]));
-    if (op === "commit") { arg.forEach(([id, d]) => { cloud[id] = JSON.stringify(d); }); return true; }
-  });
-  await ctx.route(/gstatic\.com|googleapis\.com|google\.com/, r => r.abort());
-  await ctx.route(/firebase-app-compat/, r => r.fulfill({ contentType: "text/javascript", body: STUB }));
+  await joinCloud(ctx, cloud, dev);
   await ctx.addInitScript(() => { window.CX_TEST_OFF = true; });
   return dev;
 }
@@ -364,6 +330,5 @@ for (const [name, fn] of Object.entries(scenarios)) {
   console.log(`${fail > f0 ? "✗" : "✓"} ${name}: ${pass - p0} passed${fail > f0 ? `, ${fail - f0} failed` : ""}`);
 }
 await browser.close();
-server.close();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

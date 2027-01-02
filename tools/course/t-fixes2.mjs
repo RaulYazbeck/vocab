@@ -9,7 +9,7 @@
 //   5 · no "rules to review" line on the Today card
 //   6 · undo a "+5" — and the undo survives a sync
 //
-//   node t-fixes2.mjs   (serve the repo root on :8765; npm install once in tools/audio/tests)
+//   node t-fixes2.mjs
 import fs from "node:fs"; import vm from "node:vm";
 import { openApp } from "../verb-track/browser.mjs";
 

@@ -13,9 +13,7 @@ merge and write). These scripts check them.
                                # (SEED=13 TRACE="Satz 3" node test-voice-log.mjs follows one run and one phrase)
 
 In the real app (Chromium via playwright-core from `../audio/tests`; run
-`npm install` there once, and serve the repo root: `python3 -m http.server 8765`
-— or skip the server: `BASE=disk node test-hub.mjs` loads the app straight
-from this checkout, see `serve-disk.mjs`):
+`npm install` there once):
 
     node sim-two-devices.mjs   # web + phone on one fake Firestore, every scenario
     node sim-two-devices.mjs tap timeout   # just some

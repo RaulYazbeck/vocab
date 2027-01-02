@@ -10,7 +10,7 @@
 // reversed, a typed one typed; a fast reversed answer doesn't stretch the
 // gaps; which cards are never reversed; which meanings are accepted; the
 // logs, the reports and the Hub's summary. APP=fr for the French app.
-// Serve the repo (node run-suite.mjs t-reverse.mjs).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const FR = process.env.APP === "fr";
 const { browser, page, errors } = await openApp();

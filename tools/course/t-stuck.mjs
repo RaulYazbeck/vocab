@@ -2,7 +2,7 @@
 // choice), then answered right each day it's due, every rule climbs to the
 // last stage — and one question doesn't come back time after time.
 // (rules whose easy questions are all choices were asked for ever.)
-//   node tools/day/run-suite.mjs tools/course/t-stuck.mjs      (APP=fr: the French app)
+//   node tools/course/t-stuck.mjs      (APP=fr: the French app)
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp({ course: true });
 const r = await page.evaluate(() => {

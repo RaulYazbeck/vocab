@@ -11,8 +11,8 @@
 //   • the end of a session lists open focus / verb quests with a Go button;
 //   • whole days played (seeds × accuracy × hints): after the daily and at
 //     most two quick extra rounds every such quest is done — measured.
-//   node t-quests.mjs        (SEEDS=n, EXTRA_ROUNDS=n, APP=fr; serve the repo
-//                             root on :8765, `npm install` once in tools/audio/tests)
+//   node t-quests.mjs        (SEEDS=n, EXTRA_ROUNDS=n, APP=fr;
+//                             `npm install` once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
 const APP = process.env.APP || "de";
 const SEEDS = +(process.env.SEEDS || 3);

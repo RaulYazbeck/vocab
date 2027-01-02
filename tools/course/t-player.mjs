@@ -1,7 +1,7 @@
 // ▶ The player of the long recordings (js/course-play.js), with the real recordings of the
 // published pack and real sound: its length, pause and go on from the same word, a jump, slower,
 // another sound in between, the small one at the top, the mock's own (no way back), the phone's voice.
-//   node t-player.mjs [--lang fr] [--shots dir] [--width 360]      (serve the repo root on :8765 first)
+//   node t-player.mjs [--lang fr] [--shots dir] [--width 360]
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.argv.includes("fr") ? "fr" : "de", FR = app === "fr", arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; }, dir = arg("shots", "");
 let n = 0, bad = 0;

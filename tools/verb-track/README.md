@@ -16,7 +16,7 @@ Content (no browser):
                                # against the deck cards, every Spanish screen string present
 
 In the real app (Chromium via playwright-core from `../audio/tests`; run
-`npm install` there once, and serve the repo root: `python3 -m http.server 8765`):
+`npm install` there once; `../TESTS.md` says how all of them run):
 
     node t-alwayson.mjs     # on for everyone: a profile without it gets it at load (the same state the switch
                             # made), no switch anywhere, a reload changes nothing; moved cards keep their record  (APP=fr)
@@ -46,13 +46,7 @@ In the real app (Chromium via playwright-core from `../audio/tests`; run
                             # gets one more try (right then = right); ich hätte for ich hatte  (APP=fr)
     node t-gameverbs.mjs    # verb items in the games (bonus rounds): the prompt names verb, tense and person,
                             # typed forms graded like Today (pronoun, umlaut), the lesson shows the whole form  (APP=fr)
-    node t-gamesweep.mjs    # every Today bonus game with verb items in its pool, played by random taps and typed
-                            # answers, phone + desktop: no errors, nothing cut off, no verb without its person  (APP=fr)
-    node t-gamematrix.mjs   # every minigame × every difficulty, played to its results: from the games menu and the
-                            # real rank card (intros seen), every rank 🥉→💎, every twist, every game as a Today bonus
-                            # (Easy / Rank up), Daily Challenge and Arcade Mix round by round, a perfect round ranking
-                            # up, the menu's tiles and ▶ Play for today — no errors, stalls, NaN, cut text; each rank's
-                            # handling (memory mode, decoys, no hints, sudden death…)  (APP=fr, W=1280 H=900, PART=, ONLY=)
+    node ../games/t-games.mjs   # every game played to its end, each answer watched (what it checks: its first lines)  (APP=fr)
     node t-sentences.mjs    # the old verb cards' sentences: every taken-over card's sentence can be asked by its verb's
                             # exercise (any tense opening later included), the gap is the form, graded and shown right
     node t-umlaut.mjs       # the umlaut choice (untimed): fahrt / fährt → 1 or 2 in Today, sheet quizzes and untimed
@@ -68,8 +62,11 @@ In the real app (Chromium via playwright-core from `../audio/tests`; run
     node t-strays.mjs       # the B1 verbs that came in before their word (streiten, unterhalten, sich verhalten,
                             # 14 Dec 2026): their items and drill marks taken back at load and after a sync merge
                             # while the word is unmet; the sich verbs, a met word, a met form card: kept
-    node t-switch.mjs       # what switching on does to the test profile (numbers, first session)
-    OUT=/tmp/shots node t-ui.mjs   # walks every new screen, phone + desktop screenshots
+    node t-switch.mjs       # the day the track switches itself on: nothing learned lost, the cards taken over leave
+                            # the words, what you knew is credited, the next Today has verbs  (APP=fr)
+    node t-ui.mjs           # the grammar page, a unit, a sheet to its quiz's result, Today's first verbs, phone + desktop:
+                            # each screen whole, each answer counted  (OUT=/tmp/shots: a picture of each)
+    node t-ladders.mjs      # the achievements' counts = a slow recount, after every step of a long history  (APP=fr)
     node sim.mjs            # the whole journey to the finish date, verb track on vs off
     node sim.mjs --app fr --on   # the same journey in the French app
     node sim.mjs --on --typed 0.85 --cloze 0.80 --vx 0.60 --vxgrow 0.30 --skip 0.08

@@ -11,7 +11,7 @@ let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) pass++; else { fail++; console.log("  ✗", m, x); } };
 const OUT = process.env.OUT || "";
 for (const [W, H] of SIZES) {
-  const { browser, page, errors } = await openApp({ width: W, height: H });
+  const { browser, page, errors } = await openApp({ width: W, height: H, clock: "virtual" });
   const tag = `${W}px`;
   const shot = async n => { if (OUT) { await page.waitForTimeout(250); await page.screenshot({ path: `${OUT}/${W}-${n}.png` }); } };
   const ev = (f, a) => page.evaluate(f, a);
@@ -22,6 +22,8 @@ for (const [W, H] of SIZES) {
     if (!el) return false;
     const box = await el.boundingBox();
     ok(box && box.width >= 24 && box.height >= 24, `${tag}: ${what} is big enough to tap`, JSON.stringify(box));
+    // (the app drops a second tap within a moment of the first — a finger's double tap; this one is meant)
+    await ev(() => { _stray = null; });
     await el.click();
     await wait(120);
     return true;

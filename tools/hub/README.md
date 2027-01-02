@@ -68,7 +68,6 @@ meaning as `w` and the German word as `en`. (In the Hub: `GermanLastMiss` in `sh
 
 ## Tests
 ```bash
-python3 -m http.server 8765 &          # the repo root
 node tools/sync/test-hub.mjs           # the app writes the summary, quietly, survives a broken summary, applies ticks once (+ on a 2nd device), French app untouched
 python3 tools/hub/test_bridge.py       # the bridge against a fake Hub: pushes, change-only, heartbeat, ticks, dry run
 DUMP=/tmp/appdocs node tools/sync/test-hub.mjs summary   # the app's real docs → /tmp/appdocs, for bridge.py --from-dir against a local Hub

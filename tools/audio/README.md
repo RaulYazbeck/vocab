@@ -446,7 +446,7 @@ change, and a browser that can't play it simply keeps the phone voice.
 
 ## Tests
 ```bash
-node tools/audio/tests/run.mjs          # all of them, about 10 minutes; or name some: pack games flag flagspam say heal logs runtime update
+node tools/audio/tests/run.mjs          # all of them, about 10 minutes; or name some: pack flag flagspam say heal logs runtime update
 ```
 They run the app in a real browser (Chromium, through Playwright, installed in
 `tools/audio/tests/` on the first run) and never call the real Google: the
@@ -454,7 +454,6 @@ update test uses `tests/fake_google.py`, a fake Google server that also
 misbehaves on purpose (rate limits, errors, near-silence, cut-off clips).
 - **pack:** the published packs in the app: download, every deck text finds its
   recording, every clip decodes, sound starts fast, no page errors.
-- **games:** every game in both languages, no page errors.
 - **flag:** the ⚑ beside the word and at the edge, its sheet, and the "Copy voice log" row, with the word edits it copies along.
 - **flagspam:** the ⚑ hammered: taps, clicks and keys on it, in its sheet and all around it, on every kind of
   card, both apps. One sheet at most, flagged once, nothing graded by it, no listener left behind.

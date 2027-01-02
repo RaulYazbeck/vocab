@@ -2,7 +2,7 @@
 // Bushaltestelle for "the bus stop" is right, everywhere a card is typed,
 // and the feedback names the word the card teaches; the wrong ones stay
 // wrong; nothing is noted as a mistake. And the learning log's profile counts
-// what the Journey counts. APP=fr for the French decks. Serve the repo (node run-suite.mjs t-also.mjs).
+// what the Journey counts. APP=fr for the French decks.
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;
@@ -27,10 +27,15 @@ const r = await page.evaluate(() => {
   out.abbr = FR ? [] : ["zB", "z.B.", "z. B."].filter(t => !isCorrect(t, "z.B."));
   // A word that is another card's `also` is never one of the wrong choices
   // for it (a second right answer), nor on the same match board.
-  const own2 = new Map(all.map(w => [gameForm(w), w])), twins = all.flatMap(w => (w.also || []).filter(a => own2.has(a)).map(a => [w, own2.get(a)]));
+  // (also the cards that differ by punctuation or capitals only: comment / comment ?)
+  const bare = w => gameForm(w).toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "").trim(), by = f => { const m = new Map(); all.forEach(w => m.set(f(w), [...(m.get(f(w)) || []), w])); return m; };
+  const own2 = by(gameForm), same = by(bare);
+  const twins = all.flatMap(w => [...(w.also || []).flatMap(a => own2.get(a) || []), ...same.get(bare(w))].filter(t => t !== w && normKey(gameForm(t)) !== normKey(gameForm(w)) && typedCorrect(gameForm(t), w)).map(t => [w, t]));
+  const met = new Set();
   out.twins = twins.length; out.second = [];
-  twins.filter((x, i) => i % Math.ceil(twins.length / 60) === 0).forEach(([w, t]) => {
+  twins.forEach(([w, t]) => {
     for (const [a, pool] of [[w, [t]], [t, [w]], [w, null]]) {
+      if (!pool && (met.has(a) || !met.add(a))) continue; // (among all the words: once a word)
       const got = pickDistractors(a, pool ? pool.concat(all.slice(0, 40)) : all, 3, gameForm, null, { hard: !pool });
       if (got.length < 3) out.second.push("too few for " + gameForm(a));
       got.forEach(d => { if (typedCorrect(gameForm(d), a)) out.second.push(gameForm(d) + " beside " + gameForm(a)); });

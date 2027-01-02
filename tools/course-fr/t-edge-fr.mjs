@@ -1,5 +1,4 @@
-// Edge cases of the French course in the real app (serve the repo root on
-// :8765, as for t-course-fr.mjs) — the German t-edge.mjs, on the French
+// Edge cases of the French course in the real app (as t-course-fr.mjs) — the German t-edge.mjs, on the French
 // course's first lesson and its Spanish screens:
 //   • the real keyboard: type + Enter checks, Enter goes on, Enter mashed
 //     after a miss never skips its feedback, digits pick an option

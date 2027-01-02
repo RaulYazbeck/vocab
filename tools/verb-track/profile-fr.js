@@ -20,6 +20,6 @@ function vxTestProfile(seed = 11) {
   groups.forEach(g => g.decks.forEach(d => { let n = 0; d.words.forEach((_, k) => { if (words[d.id + "_" + k]) n = k + 1; }); if (n) unlocked[d.id] = n; }));
   return {
     words, exp: 30000, badges: [], unlocked, loginDates: Array.from({ length: 14 }, (_, k) => iso(13 - k)), totalCorrect: 1800, lastLoginDate: iso(0), savedAt: now,
-    path: { newPerDay: 10, deadline: "2027-08-15", sessionLen: "regular", lastActiveDay: iso(1), welcomed: true, migrated: { done: true }, skipFixed: true },
+    path: { newPerDay: 10, deadline: iso(-214) /* seven months away, whatever day the run believes it is: 15 Aug 2027 on the usual one */, sessionLen: "regular", lastActiveDay: iso(1), welcomed: true, migrated: { done: true }, skipFixed: true },
   };
 }

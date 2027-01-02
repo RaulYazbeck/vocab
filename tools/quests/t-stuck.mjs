@@ -9,7 +9,7 @@
 //     an open quest from before gets the smaller target;
 //   • "Rank up X" never comes for a game already at the last rank;
 //   • the usage log keeps every event's time.
-//   node tools/day/run-suite.mjs tools/quests/t-stuck.mjs      (APP=fr: the French app)
+//   node tools/quests/t-stuck.mjs      (APP=fr: the French app)
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 const out = await page.evaluate(() => {

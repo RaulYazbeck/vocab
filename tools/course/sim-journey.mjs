@@ -21,8 +21,7 @@
 //     [--days 300] [--seed 7] [--skip 0] [--breaks 60:5,150:7] [--accScale 1]
 //     [--typed 0.86] [--choice 0.97] [--verb 0.8] [--course 0.88] [--sheetq 0.94]
 //     [--len long] [--minpace 15] [--out file.json]
-//   (serve the repo root on :8765 — BASE= for another — npm install once in
-//   tools/audio/tests)
+//
 import fs from "node:fs";
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };

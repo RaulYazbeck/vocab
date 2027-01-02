@@ -31,78 +31,45 @@
 // Every scenario also checks the web's other changes (a setting, the
 // daily goal, game data) survive the phone's old copy.
 //
-// Serve the repo root (python3 -m http.server 8765), run `npm install`
+// Run `npm install`
 // once in ../audio/tests (playwright-core), then: node sim-two-devices.mjs [scenario…]
 // APP=fr: the French app (its test profile, its key gv5_fr) — plain and
 // course by default: its course's pilot (ne … pas) and two French texts.
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(here, "../audio/tests/package.json"));
-const { chromium } = require("playwright-core");
-import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
+import { BASE, launch } from "../lib/browser.mjs";
+import { joinCloud } from "../lib/cloud.mjs";
 import { closePage } from "../day/close-page.mjs";
-const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const APP = process.env.APP === "fr" ? "fr" : "de", KEY = "gv5_" + APP;
 const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : APP === "fr" ? ["plain", "course", "damaged"] : ["plain", "damaged", "tap", "timeout", "offline", "repair", "outdated", "course", "voice", "resume", "resume-touched"];
 const DAY = 864e5;
-function chrome() {
-  const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
-  for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
-    const p = path.join(root, d, "chrome-linux", "chrome");
-    if (fs.existsSync(p)) return p;
-  }
-}
-// The Firebase SDK, faked: one signed-in user, Firestore reads and batch
-// writes go to the test (window.__fs), which can slow them or hang them.
-const STUB = `(function(){
-  const user = { uid: "u1", displayName: "Test", getIdToken: async () => "t" };
-  const auth = { currentUser: user, onAuthStateChanged(cb){ setTimeout(() => cb(user), 30); }, signOut(){}, signInWithPopup(){} };
-  const snapOf = (id, d) => ({ id, exists: d != null, data: () => d == null ? undefined : JSON.parse(JSON.stringify(d)) });
-  const apps = {
-    doc: id => ({ id, get: async () => snapOf(id, await window.__fs("get", id)) }),
-    get: async () => { const all = await window.__fs("all"); return { forEach(fn){ Object.entries(all).forEach(([id, d]) => fn(snapOf(id, d))); } }; },
-  };
-  const db = { collection: () => ({ doc: () => ({ collection: () => apps }) }),
-    batch(){ const ops = []; return { set(ref, data){ ops.push([ref.id, JSON.parse(JSON.stringify(data))]); }, commit: () => window.__fs("commit", ops) }; } };
-  window.firebase = { initializeApp(){}, firestore: () => db, auth: () => auth };
-  window.firebase.auth.GoogleAuthProvider = function(){};
-})();`;
 
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
-const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
+const browser = await launch();
 const profileSrc = fs.readFileSync(path.join(here, APP === "fr" ? "../verb-track/profile-fr.js" : "../verb-track/profile.js"), "utf8");
 const today10 = new Date(new Date().toDateString()).getTime() + 10 * 3600e3;
 
-async function device(cloud, name) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await serveFromDisk(ctx);
+async function device(cloud, name, storageState) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState });
   const dev = { name, ctx, page: null, delay: 0, failReads: false, hang: 0 };
-  await ctx.exposeFunction("__fs", async (op, arg) => {
-    if (op !== "commit") {
-      if (dev.hang > 0) { dev.hang--; await new Promise(() => {}); }
-      if (dev.failReads) throw new Error("offline");
-    }
-    if (dev.delay) await new Promise(r => setTimeout(r, dev.delay));
-    if (op === "get") return cloud[arg] ? JSON.parse(cloud[arg]) : null;
-    if (op === "all") return Object.fromEntries(Object.entries(cloud).map(([k, v]) => [k, JSON.parse(v)]));
-    if (op === "commit") { arg.forEach(([id, d]) => { cloud[id] = JSON.stringify(d); }); return true; }
-  });
-  await ctx.route(/gstatic\.com|googleapis\.com/, r => r.abort());
-  await ctx.route(/firebase-app-compat/, r => r.fulfill({ contentType: "text/javascript", body: STUB }));
+  await joinCloud(ctx, cloud, dev);
   return dev;
 }
 // Opens the app at time t. seed: run once on the origin first (localStorage);
 // during: right after the page starts, before the first load finishes.
-async function open(dev, t, { seed, during, waitLoad = true } = {}) {
+// late: the files from path.js on arrive that late, and the cloud answers long before.
+async function open(dev, t, { seed, during, waitLoad = true, late = 0 } = {}) {
   if (dev.page) await closePage(dev.page);
   const page = await dev.ctx.newPage();
   await page.clock.install({ time: t });
   await page.clock.resume();
   page.on("pageerror", e => { fail++; console.log(`  ✗ [${dev.name}] page error`, String(e).slice(0, 200)); });
+  // (a sync that stops on an error of the code is tried again later: it would pass unseen)
+  page.on("console", m => { if (/ReferenceError|TypeError|is not defined/.test(m.text())) { fail++; console.log(`  ✗ [${dev.name}] the code broke`, m.text().slice(0, 200)); } });
+  if (late) await page.route("**/js/path.js", async r => { await new Promise(res => setTimeout(res, late)); await r.continue(); });
   await page.goto(BASE + `/${APP}/index.html`);
   if (seed) { await page.evaluate(seed); await page.goto(BASE + `/${APP}/index.html`); }
   if (during) await during(page);
@@ -155,17 +122,24 @@ const setHidden = (p, h) => p.evaluate(h => {
 // Day −2: web + phone in sync. Days −2 and −1: the web studies. Returns
 // the web's state before the phone opens and the two devices.
 // keepPhone: the phone isn't closed but sent to the background.
+// The two days are played once; the stories after the first start from a copy.
+let played = null;
 async function setup({ keepPhone = false } = {}) {
+  if (played && !keepPhone) {
+    const cloud = { ...played.cloud };
+    return { cloud, web: await device(cloud, "web", played.web), phone: await device(cloud, "phone", played.phone), before: structuredClone(played.before) };
+  }
   const cloud = {};
   const web = await device(cloud, "web"), phone = await device(cloud, "phone");
   const T0 = today10 - 2 * DAY;
   await open(web, T0, { seed: new Function(`${profileSrc}; const st = vxTestProfile(); st.lvCurve = 2;
     localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(st)); localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] }));`) });
   await settle(web.page);
-  await open(phone, T0 + 3600e3, { seed: () => localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })) });
+  await open(phone, T0 + 3600e3, { late: 1500, seed: () => localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })) });
   await settle(phone.page);
   if (keepPhone) await setHidden(phone.page, true);
   else { await phone.page.close(); phone.page = null; }
+  const phoneHas = keepPhone ? null : await phone.ctx.storageState();
   for (const d of [2, 1]) {
     await open(web, today10 - d * DAY + 7200e3);
     await study(web.page);
@@ -175,6 +149,7 @@ async function setup({ keepPhone = false } = {}) {
   }
   const before = await snap(web.page);
   await web.page.close(); web.page = null;
+  if (!keepPhone) played = { cloud: { ...cloud }, web: await web.ctx.storageState(), phone: phoneHas, before: structuredClone(before) };
   return { cloud, web, phone, before };
 }
 // What a plain sync gives today (the reference for the other scenarios).

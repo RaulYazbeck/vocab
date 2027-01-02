@@ -11,7 +11,7 @@
 //   • the saga's full days are the week's;
 //   • Start opens what is left (chain, twin decks); a verb form missed in a
 //     bonus round doesn't stop the session; a meaning typed as shown is right.
-//   node tools/day/run-suite.mjs tools/quests/t-rules.mjs      (APP=fr: the French app)
+//   node tools/quests/t-rules.mjs      (APP=fr: the French app)
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 const out = await page.evaluate(() => {

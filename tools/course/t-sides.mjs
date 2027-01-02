@@ -1,7 +1,7 @@
 // The side sentence in front or last, on the real screen: an exercise takes
 // both orders, a drill that says which part comes first gives one more try,
 // and the Sentence Builder game takes the other order too.
-//   node tools/day/run-suite.mjs tools/course/t-sides.mjs      (APP=fr: the French app)
+//   node tools/course/t-sides.mjs      (APP=fr: the French app)
 import { openApp } from "../verb-track/browser.mjs";
 const FR = process.env.APP === "fr", { browser, page, errors } = await openApp({ course: true });
 if (process.env.SHOT) await page.setViewportSize({ width: 390, height: 844 });

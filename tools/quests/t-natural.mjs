@@ -8,44 +8,34 @@
 //   node t-natural.mjs [--save state.json] [--only b_up,c_best] [--part 1/4] [--when morning|evening]
 //     [--acc 0.9] [--rounds 8] [--len quick] [--day-file f]  (APP=fr: the French app)
 //   --save: a real saved state (private, never in git), else the test profile.
-//   (serve the repo root on :8765)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
+import { BASE, launch } from "../lib/browser.mjs";
+import { testProfile, storageWith } from "../lib/profile.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const { chromium } = createRequire(path.join(here, "../audio/tests/package.json"))("playwright-core");
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
-const APP = process.env.APP || "de", BASE = process.env.BASE || "http://localhost:8765";
+const APP = process.env.APP || "de";
 const ACC = +arg("acc", 0.9), ROUNDS = +arg("rounds", 8), LEN = arg("len", "quick"), SAVE = arg("save", ""), WHEN = arg("when", "morning");
 const ONLY = arg("only", "").split(",").filter(Boolean), [PI, PN] = arg("part", "1/1").split("/").map(Number);
-const DAY = arg("day", SAVE ? "2026-12-29" : ""); // (the profile's own "today": the real one)
+const DAY = arg("day", SAVE ? "2026-12-29" : ""); // (the test profile's: the run's own, tools/lib/time.mjs)
 const VERBOSE = process.argv.includes("--v");
-const player = fs.readFileSync(path.join(here, "natural-player.js"), "utf8");
-const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
-const exe = fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse().map(d => path.join(root, d, "chrome-linux", "chrome")).find(p => fs.existsSync(p));
-const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
+const player = ["../lib/game-player.js", "natural-player.js"].map(f => fs.readFileSync(path.join(here, f), "utf8")).join("\n");
+const browser = await launch();
 const TZ = process.env.TZID || "Europe/Athens";
 
 let raw = SAVE ? fs.readFileSync(SAVE, "utf8") : "";
 async function open(hour) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: TZ, reducedMotion: "reduce" });
-  const page = await ctx.newPage(), errs = [];
-  page.on("pageerror", e => errs.push(String(e.stack || e).slice(0, 700)));
-  await page.route(/gstatic\.com|googleapis\.com|firebaseio|google\.com/, r => r.abort());
   const day = DAY || new Date().toISOString().slice(0, 10);
   // (Athens: 2 h ahead of UTC in winter, 3 in summer)
   const off = new Date(day + "T12:00Z").toLocaleString("en-GB", { timeZone: TZ, hour: "2-digit", hour12: false }) - 12;
-  const [h, m] = hour.split(":").map(Number);
-  await page.clock.install({ time: new Date(Date.parse(day + "T00:00Z") + ((h - off) * 60 + m) * 60000) });
+  const [h, m] = hour.split(":").map(Number), at = Date.parse(day + "T00:00Z") + ((h - off) * 60 + m) * 60000;
+  if (!raw) raw = JSON.stringify(testProfile(APP, { at, tz: TZ }));
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: TZ, reducedMotion: "reduce", storageState: storageWith(BASE, APP, raw) });
+  const page = await ctx.newPage(), errs = [];
+  page.on("pageerror", e => errs.push(String(e.stack || e).slice(0, 700)));
+  await page.clock.install({ time: new Date(at) });
   await page.goto(`${BASE}/${APP}/index.html`);
-  await page.waitForFunction(() => typeof S !== "undefined" && typeof ALL_GROUPS !== "undefined");
-  if (!raw) {
-    raw = await page.evaluate(src => { eval(src + "\nwindow.vxTestProfile = vxTestProfile;"); const st = window.vxTestProfile(); st.lvCurve = 2; return JSON.stringify(st); },
-      fs.readFileSync(path.join(here, "../verb-track", APP === "fr" ? "profile-fr.js" : "profile.js"), "utf8"));
-  }
-  await page.evaluate(raw => { localStorage.setItem(APP_CONFIG.storageKey, raw); localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })); }, raw);
-  await page.reload();
   await page.waitForFunction(() => typeof S !== "undefined" && S.words && Object.keys(S.words).length > 500);
   await page.clock.runFor(1500);
   await page.evaluate(player);
@@ -58,10 +48,10 @@ async function open(hour) {
   return { page, errs, close: () => ctx.close() };
 }
 // Whatever is on screen, to its end. → seconds it took a person
-async function play(page) {
+async function play(page, acc = ACC) {
   let secs = 0;
   for (let i = 0; i < 2500; i++) {
-    const r = await page.evaluate(acc => { try { return NP.step(acc); } catch (e) { return { err: String(e.stack || e).slice(0, 300) }; } }, ACC);
+    const r = await page.evaluate(acc => { try { return NP.step(acc); } catch (e) { return { err: String(e.stack || e).slice(0, 300) }; } }, acc);
     if (r.err) return { secs, err: r.err };
     if (r.idle) return { secs };
     // (outside a game no clock runs: straight to the moment)
@@ -86,7 +76,7 @@ if (WHEN === "evening") {
     raw = await page.evaluate(() => { saveState(); return JSON.stringify(S); });
     console.log(`  the day's work: ${await page.evaluate(() => S.quests.m.ok + " right answers, still owed " + pathOwed(true).total)}`);
     await close();
-    if (f) fs.writeFileSync(f, raw);
+    if (f) { fs.writeFileSync(f + process.pid, raw); fs.renameSync(f + process.pid, f); } // (whole or not at all: parts run side by side)
   }
 }
 // Quests of a situation the state may not be in: the situation made first,
@@ -129,7 +119,8 @@ for (const id of ids) {
       if (id === "a_twosess" && k) await page.clock.runFor(3 * 3600e3);
       const what = await page.evaluate(([i, k]) => { const Q = S.quests, q = Q.list[i], t = byId(q.tpl), go = typeof t.go === "function" ? t.go(q) : t.go; if (go === "hub") return "hub:" + NP.hub(q, k); questGo(i); return go; }, [q.i, k]);
       await page.clock.runFor(700);
-      const r = await play(page);
+      // (the same words again: fewer mistakes each time, as a person who wants the quest)
+      const r = await play(page, 1 - (1 - ACC) * 0.8 ** k);
       if (r.err) { err = r.err; steps.push(`${what} ERR`); break; }
       await home(page); await page.clock.runFor(30000);
       st = await page.evaluate(i => { questEnsureToday(); const q = S.quests.list[i]; return { done: q.done, prog: q.prog, target: q.target, tpl: q.tpl, same: q === window._q || q.tpl === window._q.tpl, extra: NP.noAns || 0, odd: NP.odd, confirm: NP.confirm || "" }; }, q.i);

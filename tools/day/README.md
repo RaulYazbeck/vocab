@@ -53,37 +53,37 @@ Each one serves the repo itself, so there's no server to start.
   goes back, the quests are on the day, freezes stay within 0–2, and no counted
   day is in the future
 
-At home nothing changes — the state after 12 simulated days (fixed clock,
-seeded randomness) is byte-for-byte the same as before this change:
+- `twelve` — twelve ordinary days at home, in three time zones: nothing of the
+  travel rules shows
 
-    OUT=/tmp/new.json node t-home-ab.mjs     # TZ_ID=America/Mexico_City …
-    # then the same on the previous version → OUT=/tmp/old.json, and cmp
+All of these run the app without a browser (`../lib/app.mjs`, ten times
+quicker); `BROWSER=1` runs the same in Chromium, as GitHub does every Sunday.
 
-Two more browser tests (served by `run-suite.mjs`, below):
+More tests of the day:
 
-    node run-suite.mjs t-report.mjs   # the usage report's game times and quest counts
-    node run-suite.mjs t-freeze-sync.mjs  # a 🧊 freeze a stale device spent on a day another device studied comes back, once; chests on two devices both count
+    node t-report.mjs   # the usage report's game times and quest counts
+    node t-freeze-sync.mjs  # a 🧊 freeze a stale device spent on a day another device studied comes back, once; chests on two devices both count
     node t-freeze-fuzz.mjs            # 🧊 two devices at random (opens, study, offline days; EARN=1 chests too, LONG=1 ~5 months) vs one device that saw everything
-    node run-suite.mjs t-leave.mjs    # leaving a Today session: asked, Keep going by default
-    node run-suite.mjs t-unfinished.mjs  # a session left at any card: its new words still get both typed checks that day (--part quick | regular | long | mess | rest | dues | reload)
-    node run-suite.mjs t-quick.mjs    # a Quick session leaves the text to write out until the rest of the day fits beside it; build-it
+    node t-leave.mjs    # leaving a Today session: asked, Keep going by default
+    node t-unfinished.mjs  # a session left at any card: its new words still get both typed checks that day (--part quick | regular | long | mess | rest | dues | reload)
+    node t-quick.mjs    # a Quick session leaves the text to write out until the rest of the day fits beside it; build-it
                                       # exercises show their words once, as tiles (every item); APP=fr for the French app
-    node run-suite.mjs t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
-    node run-suite.mjs t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
-    node run-suite.mjs t-also.mjs     # a card's other right answers (`also`), and the learning log's counts
-    node run-suite.mjs t-stray-tap.mjs  # a double tap on Next never answers the next card, in Today and the other screens with a Next (APP=fr too)
-    node run-suite.mjs t-reverse.mjs  # both directions from 🌿 on (APP=fr too): about half each, never the same way three times,
+    node t-bonus.mjs    # bonus rounds by the session's real questions (40+ → 2, 12–39 → 1, fewer → 0)
+    node t-mixup.mjs    # mix-up pairs: noted, side by side, partner in the repair round and later sessions, sorted
+    node t-also.mjs     # a card's other right answers (`also`), and the learning log's counts
+    node t-stray-tap.mjs  # a double tap on Next never answers the next card, in Today and the other screens with a Next (APP=fr too)
+    node t-reverse.mjs  # both directions from 🌿 on (APP=fr too): about half each, never the same way three times,
                                       # no card more a session; a miss is repaired the way it was missed; what's accepted;
                                       # the logs, the reports, the Hub
-    node run-suite.mjs t-sounds.mjs   # every game's answers have a sound a phone plays; the sound wakes after an iOS interruption
-    node run-suite.mjs t-scroll.mjs   # the page springs at its ends (overscroll contain), sheets inside themselves
-    node run-suite.mjs t-nav.mjs      # the tabs, the phone's back, the resets' question (js/nav.js); APP=fr for the French app
-    node run-suite.mjs t-grandma.mjs  # 👵 Grandma mode, every tab of it (js/grandma.js); APP=fr for the French app
-    node run-suite.mjs t-dayend.mjs   # a slip missed again in its repair round waits for the next day (no count, session,
+    node t-sounds.mjs   # every game's answers have a sound a phone plays; the sound wakes after an iOS interruption
+    node t-scroll.mjs   # the page springs at its ends (overscroll contain), sheets inside themselves
+    node t-nav.mjs      # the tabs, the phone's back, the resets' question (js/nav.js); APP=fr for the French app
+    node t-grandma.mjs  # 👵 Grandma mode, every tab of it (js/grandma.js); APP=fr for the French app
+    node t-dayend.mjs   # a slip missed again in its repair round waits for the next day (no count, session,
                                       # practice or partner today; first after the repairs tomorrow); the card's 📚 is today's
                                       # share; a session over its length loses padding, then plain reviews — nothing else
-    node run-suite.mjs ../quests/t-lucky.mjs        # 🍀 lucky drops by the work: a roll per 40 right answers, 2 a day at most
-    node run-suite.mjs "../course/sim-app.mjs --days 12 --mix 0.4"   # the day's end: no session over its length,
+    node ../quests/t-lucky.mjs        # 🍀 lucky drops by the work: a roll per 40 right answers, 2 a day at most
+    node ../course/sim-app.mjs --days 12 --mix 0.4   # the day's end: no session over its length,
                                       # Regular = Long when the day fits, 🩹 0 · 📚 0 once nothing is left, slips missed
                                       # again in a repair round asked the next day
 
@@ -121,7 +121,3 @@ gone from the phone, and pushed over in the cloud); and once merged,
 Sunday's start went after the laptop's 6 AM reviews (the rollover read
 the synced words, not this device's own answers).
 
-The older browser suites expect the repo served on :8765; `run-suite.mjs` serves
-it and runs them in turn:
-
-    node run-suite.mjs ../sync/sim-two-devices.mjs ../quests/t-quests.mjs ../verb-track/t-drill.mjs …

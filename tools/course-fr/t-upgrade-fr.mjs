@@ -7,7 +7,7 @@
 // right sentence, the verb log, the usage log. Last, the state goes back to
 // the older app (a phone that hasn't updated) and forward again: nothing lost.
 //
-//   node t-upgrade-fr.mjs          (serve the repo root on :8765, or BASE=)
+//   node t-upgrade-fr.mjs
 //   OLD_BASE=http://… node …       the older app from another server, whole
 //
 // It reads the session from plan.js, so Sessions 7–11 need no change here.

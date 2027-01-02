@@ -1,6 +1,6 @@
 // The usage report's game times and quest counts (js/usage-log.js), on
 // days shaped like a real history, and live through the app's own quest
-// functions. Serve the repo (node run-suite.mjs t-report.mjs does).
+// functions.
 //
 // - game times: a game left open before the 10-minute cap (Thread, 26 min
 //   on 2026-10-08) counts 10 min; days before game times were logged don't

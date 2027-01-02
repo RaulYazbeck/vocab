@@ -12,7 +12,7 @@
 // form wrong; the feedback shows the whole sentence; Today asks some
 // exercises in sentences, never a new item's first check; the usage log
 // counts them.
-//   node t-sentences.mjs   (serve the repo root on :8765; npm install once in ../audio/tests)
+//   node t-sentences.mjs
 import { openApp } from "./browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;

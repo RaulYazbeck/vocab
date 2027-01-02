@@ -7,8 +7,8 @@
 //   • worth winning: a chest shows the thing itself, "Use it now" wears it;
 //     new ones are marked until looked at; the ones to win can be looked at
 //   • the Collection: a tap wears it and you stay where you were
-//   node t-cosmetics.mjs   (APP=fr; serve the repo root on :8765,
-//                           or: node ../day/run-suite.mjs ../quests/t-cosmetics.mjs)
+//   node t-cosmetics.mjs   (APP=fr;
+//
 import { openApp } from "../verb-track/browser.mjs";
 const APP = process.env.APP || "de";
 const { browser, page, errors } = await openApp({ width: 360, height: 740, app: APP, course: true });

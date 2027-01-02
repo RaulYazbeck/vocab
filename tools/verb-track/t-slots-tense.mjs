@@ -5,7 +5,7 @@
 //   node t-slots-tense.mjs [games=6]
 import { openApp } from "./browser.mjs";
 const GAMES = +(process.argv[2] || 6);
-const { browser, page, errors } = await openApp({ width: 390, height: 844, app: "de", umlautAuto: true });
+const { browser, page, errors } = await openApp({ width: 390, height: 844, app: "de", umlautAuto: true, clock: "virtual" });
 const r = await page.evaluate(async (GAMES) => {
   window.saveState = () => {}; window.speak = () => {};
   const out = [], ok = (c, m) => out.push([!!c, m]);

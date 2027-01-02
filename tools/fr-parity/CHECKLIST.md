@@ -48,7 +48,7 @@ desktop, and compares their parts, so most rows have it besides the one named.
 ## Games — every rank 🥉→💎, every twist, bonus rounds, 🎯 Daily, 🕹️ Mix
 
 Every game is played to its end at every rank and with every twist it offers in
-`vt.t-gamematrix-…-fr`, and swept again in `vt.t-gamesweep-fr`.
+`games.fr-…`.
 
 | Game | German | French | Status | Also covered by |
 |---|---|---|---|---|

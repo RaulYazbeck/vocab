@@ -7,7 +7,7 @@
 // how many you hold are replayed from the ledger and the studied days, so
 // the merged copy works them out again. Also: chests on both devices
 // before they sync, the cap, and the 2026-11-30 freeze given back once.
-// Serve the repo (node run-suite.mjs t-freeze-sync.mjs does).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;
@@ -62,6 +62,8 @@ ok(r.capped === r.cap && r.full === false, "never past the cap; a chest at the c
 // ── the freeze lost on 2026-11-30, given back once (quests.js questFreezeGift) ──
 const g = await page.evaluate(() => {
   const C = o => JSON.parse(JSON.stringify(o));
+  // (the gift ends on 31 Jan 2027: these copies live on the 13th)
+  const day = window.todayISO; window.todayISO = () => "2027-01-13";
   // this learner's copy as it is (no ledger yet): no freeze left, the 29th
   // (or another day) frozen by the laptop
   const mine = (frozen, extra = {}) => { const st = C(S); st.loginDates = ["2026-09-27", "2026-11-30"];
@@ -78,6 +80,7 @@ const g = await page.evaluate(() => {
   const both = S.quests.freezes;
   // someone else (no 2026-09-27): nothing
   const other = run(Object.assign(mine(["2026-11-25"]), { loginDates: ["2026-11-30"] }));
+  window.todayISO = day;
   return { a, b, bAgain, both, other };
 });
 ok(g.a.f === 1 && g.a.frozen.includes("2026-11-25"), "lost freeze: given back (the days covered before stay covered)", g.a);

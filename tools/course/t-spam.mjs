@@ -1,6 +1,6 @@
 // The player under spam: every button in any order, as fast as a finger and faster, with real sound.
 // After each burst the sound, ▶/⏸, the time, the track, the subtitle and the counters must still agree.
-//   node t-spam.mjs [--lang fr] [--mode work|free|mock] [--secs 50] [--seed 1]      (serve the repo root on :8765 first)
+//   node t-spam.mjs [--lang fr] [--mode work|free|mock] [--secs 50] [--seed 1]
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const app = arg("lang", "de"), mode = arg("mode", "free"), secs = +arg("secs", 50), seed = +arg("seed", 1);

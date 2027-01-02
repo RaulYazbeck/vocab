@@ -18,56 +18,26 @@
 //
 // DUMP=<dir> node test-hub.mjs summary  also writes the cloud's Hub + writing docs to <dir>, so
 // tools/hub/bridge.py --from-dir <dir> can push the app's real output to a local Hub.
-// Serve the repo root (python3 -m http.server 8765), `npm install` once in
+// `npm install` once in
 // ../audio/tests (playwright-core), then: node test-hub.mjs [scenario…]
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(here, "../audio/tests/package.json"));
-const { chromium } = require("playwright-core");
-import { baseUrl, serveFromDisk } from "./serve-disk.mjs";
+import { BASE, launch } from "../lib/browser.mjs";
+import { joinCloud } from "../lib/cloud.mjs";
 import { closePage } from "../day/close-page.mjs";
-const BASE = baseUrl(); // BASE=disk: no web server needed (serve-disk.mjs)
 const SCENARIOS = process.argv.slice(2).length ? process.argv.slice(2) : ["summary", "quiet", "broken", "marks", "deletes", "french"];
-function chrome() {
-  const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
-  for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
-    const p = path.join(root, d, "chrome-linux", "chrome");
-    if (fs.existsSync(p)) return p;
-  }
-}
-const STUB = `(function(){
-  const user = { uid: "u1", displayName: "Test", getIdToken: async () => "t" };
-  const auth = { currentUser: user, onAuthStateChanged(cb){ setTimeout(() => cb(user), 30); }, signOut(){}, signInWithPopup(){} };
-  const snapOf = (id, d) => ({ id, exists: d != null, data: () => d == null ? undefined : JSON.parse(JSON.stringify(d)) });
-  const apps = {
-    doc: id => ({ id, get: async () => snapOf(id, await window.__fs("get", id)) }),
-    get: async () => { const all = await window.__fs("all"); return { forEach(fn){ Object.entries(all).forEach(([id, d]) => fn(snapOf(id, d))); } }; },
-  };
-  const db = { collection: () => ({ doc: () => ({ collection: () => apps }) }),
-    batch(){ const ops = []; return { set(ref, data){ ops.push([ref.id, JSON.parse(JSON.stringify(data))]); }, commit: () => window.__fs("commit", ops) }; } };
-  window.firebase = { initializeApp(){}, firestore: () => db, auth: () => auth };
-  window.firebase.auth.GoogleAuthProvider = function(){};
-})();`;
 
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };
-const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
+const browser = await launch();
 const profileSrc = fs.readFileSync(path.join(here, "../verb-track/profile.js"), "utf8");
 
 async function device(cloud, name) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await serveFromDisk(ctx);
   const dev = { name, ctx, page: null, writes: [] };
-  await ctx.exposeFunction("__fs", async (op, arg) => {
-    if (op === "get") return cloud[arg] ? JSON.parse(cloud[arg]) : null;
-    if (op === "all") return Object.fromEntries(Object.entries(cloud).map(([k, v]) => [k, JSON.parse(v)]));
-    if (op === "commit") { arg.forEach(([id, d]) => { cloud[id] = JSON.stringify(d); dev.writes.push(id); }); return true; }
-  });
-  await ctx.route(/gstatic\.com|googleapis\.com/, r => r.abort());
-  await ctx.route(/firebase-app-compat/, r => r.fulfill({ contentType: "text/javascript", body: STUB }));
+  await joinCloud(ctx, cloud, dev);
   return dev;
 }
 async function open(dev, { seed, app = "de" } = {}) {
@@ -230,7 +200,8 @@ for (const sc of SCENARIOS) {
       const pr = j.writing && j.writing.prompts["w.me"];
       ok(pr && pr.title && pr.task && pr.lv && pr.kind, `writing: what the text was about (${pr && pr.title} · ${pr && pr.lv} · ${pr && pr.kind})`, JSON.stringify(pr));
       ok(Array.isArray(j.days) && j.days.length === 14 && j.days[13].d === j.day, "days: the last 14, today last");
-      ok(j.exam && j.exam.date === "2027-08-15" && typeof j.exam.days === "number", `exam: ${j.exam && j.exam.date}, ${j.exam && j.exam.days} days`, JSON.stringify(j.exam));
+      const deadline = await p.evaluate(() => S.path.deadline);
+      ok(j.exam && j.exam.date === deadline && typeof j.exam.days === "number", `exam: ${j.exam && j.exam.date}, ${j.exam && j.exam.days} days`, JSON.stringify(j.exam));
       ok(h.doc.j.length < 90000, `small (${h.doc.j.length} characters)`);
       ok(!/Hub|hub/.test(Object.keys(JSON.parse(cloud.gv5_de)).join()), "the main doc doesn't mention it");
       const cache = await p.evaluate(() => Object.keys(syncedDocCache));

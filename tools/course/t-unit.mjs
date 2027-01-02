@@ -131,6 +131,22 @@ ok(B.review === 24 && B.write, `20 word reviews: ${B.review} grammar reviews and
 B = C.cxBudget(null, false);
 ok(B.review === 30, `no new sheet today: its minutes go to reviews (${B.review}, the most a day)`, J(B));
 
+// behind by a hair: the second lesson the morning's plan counts stays, though the first one puts the course on time
+{
+  fresh(); C.cxTodayParts(); C.S.course.since = "2026-10-18";
+  const late = () => { for (let d = "2027-08-15"; C.S.path.deadline = d, C.cxStatusOf(C.cxClock()) !== "red"; ) d = C.addDays(d, -1); };
+  // (the lesson under way has one sheet left: the next lesson may start the same day)
+  late(); const s0 = C.cxDayLessons()[0].s;
+  for (const id of s0.sheets.slice(0, -1)) C.cxSheetResult(id, 1, true, "path");
+  C.__today = "2026-10-20"; late();
+  const sheets = () => C.cxTodayParts().filter(p => p.part === "sheet").map(p => p.sheet);
+  const cx = C.cxPlanNumbers(), before = sheets();
+  C.S.path.plan = { day: "2026-10-20", reviews: 60, pace: 10, cx };
+  ok(before.length === 2 && cx.parts.filter(p => p === "sheet").length === 2, `just behind: two sheets in the day's plan (${before.join(", ")})`);
+  const sec = C.cxSheet(before[0]).sec;
+  C.cxSheetResult(before[0], 1, true, "path"); C.cxDrillDone(sec, 10, 12); C.cxPartDone({ part: "drill", sec });
+  ok(C.cxStatusOf(C.cxClock()) !== "red" && J(sheets()) === J([before[1]]), `the first one passed puts the course on time: the second still comes, as planned (${sheets().join(", ") || "gone"})`);
+}
 // the finish date sets the pace: new sheets spread evenly to the target
 {
   fresh();

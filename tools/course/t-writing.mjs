@@ -13,7 +13,7 @@
 // (topic n of N, the words, text k of 3, "another topic" never brings back
 // a written one, Save, "next one comes …"); ☰ › Writing's plan line; the
 // Journey's forecast keeps the rule.
-//   node t-writing.mjs   (serve the repo root on :8765; tools/day/run-suite.mjs does)
+//   node t-writing.mjs
 import fs from "node:fs";
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp({ course: true });

@@ -7,7 +7,7 @@
 //     plan spreads over the next days; Start turns calm at 0 even with one
 //   • a session over its length loses the padding first, then plain reviews —
 //     never a fix, a new word or a mix-up partner while a plain review is left
-// Serve the repo (node run-suite.mjs t-dayend.mjs).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;

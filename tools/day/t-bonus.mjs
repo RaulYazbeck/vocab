@@ -4,7 +4,7 @@
 // of the day brings none (it brought three). A course card counts its
 // questions; a bonus is never the last card, never two in a row; a minion
 // takes a slot, not one more; a last card that crosses a mark (a big drill)
-// takes the round before it. Serve the repo (node run-suite.mjs t-bonus.mjs).
+// takes the round before it.
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;

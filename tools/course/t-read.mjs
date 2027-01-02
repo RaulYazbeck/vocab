@@ -1,7 +1,7 @@
 // 📖 Read and listen (js/course-read.js) in the real app: the list, a text and
 // its questions, a recording, the sound pairs, the mock's texts — and that
 // nothing else of the learner's state moves.
-//   node t-read.mjs [--lang fr] [--shots dir]      (serve the repo root on :8765 first)
+//   node t-read.mjs [--lang fr] [--shots dir]
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.argv.includes("fr") ? "fr" : "de", FR = app === "fr", si = process.argv.indexOf("--shots"), dir = si > 0 ? process.argv[si + 1] : "";
 let n = 0, bad = 0;

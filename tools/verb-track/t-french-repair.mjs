@@ -12,7 +12,7 @@
 //     and never a wrong option;
 //   • the Concordancia and Artículos games, played: a miss records the
 //     right kind (agreement / plural), the learning log names it.
-//   node t-french-repair.mjs   (serve the repo root on :8765)
+//   node t-french-repair.mjs
 import { openApp } from "./browser.mjs";
 const { browser, page, errors } = await openApp({ app: "fr", width: 390, height: 844 });
 const r = await page.evaluate(() => {

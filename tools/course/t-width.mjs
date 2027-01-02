@@ -1,6 +1,6 @@
 // Nothing wider than the phone, no text cut or too small: every main screen and
 // every grammar and course sheet, at 360 px, in one app (24 Dec 2026).
-//   node t-width.mjs [--lang fr] [--shots dir]      (serve the repo root on :8765 first)
+//   node t-width.mjs [--lang fr] [--shots dir]
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.argv.includes("fr") ? "fr" : "de", si = process.argv.indexOf("--shots"), dir = si > 0 ? process.argv[si + 1] : "";
 const { browser, page, errors } = await openApp({ course: true, width: 360, height: 740, app });

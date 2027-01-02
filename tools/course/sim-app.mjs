@@ -42,7 +42,7 @@
 //   really are; of the new ones asked first --ask 0.4. --deadline 300: a finish date that many days away. Checked every
 //   day: no more checks than its share, no pile of reviews, nobody taught a word they typed right.
 //   --len long: the length of the sessions played (regular)
-//   (serve the repo root on :8765; npm install once in tools/audio/tests)
+//   (npm install once in tools/audio/tests)
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? +process.argv[i + 1] : d; };
 const DAYS = arg("days", 45), ACC = arg("acc", 0.85), SEED = arg("seed", 3), SKIP = arg("skip", 0), MIX = arg("mix", 0);
@@ -58,9 +58,13 @@ page.setDefaultTimeout(0);
 const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAVE, LEN, PLACE, GRAM, KNOW, ASK, DEADLINE]) => {
   const FR = APP === "fr";
   // ── the fake clock, quiet effects, a seeded dice ──
-  const real = Date.now.bind(Date), RD = Date; let off = 0;
+  // (the clock stands still while a card is played and moves on a second after
+  // it: the same seed and day always give the same run, however fast the machine)
+  const start = Date.now(), real = () => start, RD = Date; let off = 0;
   Date.now = () => real() + off;
-  window.Date = class extends RD { constructor(...a) { if (a.length) super(...a); else super(RD.now() + off); } static now() { return real() + off; } };
+  window.Date = class extends RD { constructor(...a) { if (a.length) super(...a); else super(real() + off); } static now() { return real() + off; } };
+  // (nobody looks: nothing is laid out or painted — the same run, a third quicker)
+  document.documentElement.style.display = "none";
   window.saveState = () => {}; window.saveToCloud = () => {}; window.saveLocalOnly = () => {};
   window.showCelebrateToast = () => {}; window.confettiBurst = () => {}; window.playSuccess = () => {}; window.playFailure = () => {}; window.haptic = () => {}; window.speak = () => {};
   window.mistakeHeld = () => false;
@@ -135,6 +139,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     gsQuizFinish();
   };
   const cxAnswer = ok => {
+    off += 1000;
     const r = _cx, cur = r.list[r.i], set = cxSet(cur.set), item = cur.item, k = cxItemKind(set, item);
     if (cur.first) stats.cxAnswers++; // (a miss comes back once at the end: logged once)
     if (k === "pick" || k === "respond") { const opts = item.o || set.o, want = ok ? item.a[0] : opts.find(o => o !== item.a[0]); return cxPick(opts.indexOf(want)); }
@@ -173,6 +178,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   const mixEv = { new: 0, again: 0, sorted: 0 }, _log = logEvent;
   window.logEvent = (type, data) => { if (type === "mix" && data && data.ev in mixEv) mixEv[data.ev]++; return _log(type, data); };
   const playWord = (it, ok) => {
+    off += 1000;
     if (it.mix) mixStats.partners++;
     if (it.w && it.w.vx && it.w.vx.sent) { mixStats.sentence++; if (vxGrade(it.w.vx.form.ans, it.w.vx) === true) mixStats.sentenceOk++; else fail(`${studyToday()}: a verb card in a sentence doesn't take its own form: ${it.w.vx.form.ans} · ${it.w.vx.sent.q}`); }
     if (!ok && MIX && !(it.w && it.w.vx) && ["typed", "cloze", "spot"].includes(it.t) && rnd() < MIX) {
@@ -290,7 +296,13 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
   };
 
   // ── the days ──
-  let ruleDue = 0, ruleWait = 0, ruleWho = ""; // the most grammar rules due in one morning · the longest one waited past its date (days)
+  // A grammar rule whose review date has come is asked soon: a pile is cleared
+  // over about three days, the longest waiting first (cxTodayParts), and a day
+  // never asks more than CX_REVIEW[1]. So however many come due on one morning,
+  // none may wait on and on (RULE_WAIT study days). A bonus lesson's rule gives
+  // way to the exam's: it may wait longer.
+  const RULE_WAIT = 4, waits = {};
+  let ruleDue = 0, ruleWait = 0, ruleWho = "", bonusWait = 0; // the most rules due in one morning · the longest one waited past its first morning (study days)
   const days = [], day0 = studyToday();
   for (let day = 0; day < DAYS; day++) {
     if (day > 0) { off += 864e5; to8pm(); }
@@ -299,13 +311,24 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     pathRollDay(); pathMarkActive(); trace = [];
     const plan = pathEnsurePlan(pathScan(true));
     const target = plan ? plan.target : 0;
-    ruleDue = Math.max(ruleDue, Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= Date.now()).length);
-    Object.keys(S.words).forEach(k => { const w = S.words[k], d = /^cx_/.test(k) && w.st && w.dueAt ? Math.floor((Date.now() - w.dueAt) / 864e5) : 0; if (d > ruleWait) { ruleWait = d; ruleWho = `(${k.slice(3)}, ${today})`; } });
+    const rulesDue = Object.keys(S.words).filter(k => { const w = S.words[k]; return /^cx_/.test(k) && w.st && w.dueAt && w.dueAt <= Date.now() && !(w.rp || w.fl || w.lrn); });
+    ruleDue = Math.max(ruleDue, rulesDue.length);
+    Object.keys(waits).forEach(k => { if (!rulesDue.includes(k)) delete waits[k]; });
+    rulesDue.forEach(k => {
+      // (asked since: it may be due again the next morning, a new wait)
+      const asked = S.words[k].lastAnsweredAt || 0, w = waits[k] && waits[k].asked === asked ? waits[k] : waits[k] = { asked, n: -1 }, n = ++w.n;
+      if (cxRuleBonus(k.slice(3))) { bonusWait = Math.max(bonusWait, n); return; }
+      if (n > ruleWait) { ruleWait = n; ruleWho = ` (${k.slice(3)}, ${today})`; }
+      if (n === RULE_WAIT + 1) fail(`${today}: the grammar rule ${k.slice(3)} has been due for ${n} study days and wasn't asked (${rulesDue.length} due)`);
+    });
     if (PLACE > 0) {
       const now = Date.now(), c = placeCheckKeys().filter(k => S.words[k].dueAt <= now).length, all = pathScan(true).due, rd = Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= now).length;
       plStat.maxDue = Math.max(plStat.maxDue, all); plStat.days.push([c, all, rd]);
       if (c > (S.placement.per || 15) + 1) fail(`${today}: ${c} words of the placement test to check in one day (${S.placement.per} a day)`);
-      if (rd > 60) { const by = {}; Object.keys(S.words).filter(k => /^cx_/.test(k) && S.words[k].st && S.words[k].dueAt <= now).forEach(k => { const w = S.words[k], x = (w.pl ? "P" : "") + w.st; by[x] = (by[x] || 0) + 1; }); fail(`${today}: ${rd} grammar rules due in one day (by stage, P: from the test: ${JSON.stringify(by)})`); }
+// (the rules the test took as known come in a few a day: placeRuleDays)
+      const taken = Object.keys(S.words).filter(k => S.words[k].pl && S.words[k].st && S.words[k].dueAt <= now).length;
+      plStat.maxTaken = Math.max(plStat.maxTaken || 0, taken);
+      if (taken > 2 * PL.RULES_A_DAY) fail(`${today}: ${taken} rules of the placement test to check in one day (${PL.RULES_A_DAY} a day)`);
     }
     const P = cxPlanner(), parts0 = cxTodayParts();
     const sizes0 = parts0.map(p => p.part + (p.sec ? ":" + p.sec.slice(3) : "") + "=" + cxPartSize(p)).join(" ");
@@ -384,7 +407,7 @@ const r = await page.evaluate(async ([DAYS, ACC, SEED, SKIP, MIX, APP, MUST, SAV
     days.push({ d: today, target: targetNow, ok: S.quests.m.ok || 0, sessions: n, parts: parts0.map(p => p.part[0] + (p.sec ? ":" + p.sec.slice(3) : "")).join(" "), cx: stats.cxAnswers - cx0, text: texts, gap: cxGap(), status: P.status });
     if (day % 10 === 9) roundTrips(today);
   }
-  roundTrips("the end"); log.push(sizes); log.push(`grammar rules due in one morning: ${ruleDue} at most · the longest wait past the date: ${ruleWait} days ${ruleWho}`);
+  roundTrips("the end"); log.push(sizes); log.push(`grammar rules due in one morning: ${ruleDue} at most · the longest one waited: ${ruleWait} study days${ruleWho} · a bonus lesson's ${bonusWait}`);
 
   const scan1 = pathScan(true);
   log.push(`cards by stage 0-7: ${stages0} → ${stagesNow()} · met/known ${level0} → ${scan1.met}/${scan1.known}`);

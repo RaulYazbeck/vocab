@@ -8,7 +8,7 @@
 // cards after its word (not in a focus session, never twice); a pair is
 // sorted once both were right on 2 separate days (and says so); a word not
 // met yet makes no pair; a word keeps 3 pairs at most; the usage report
-// and the learning log show them. Serve the repo (node run-suite.mjs t-mixup.mjs).
+// and the learning log show them.
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;
@@ -66,7 +66,7 @@ const r = await page.evaluate(() => {
   invalidatePathScan();
   const q = buildPathQueue("regular").items;
   const iA = q.findIndex(x => x.w && wordKey(x.w) === kE), iB = q.findIndex(x => x.w && wordKey(x.w) === kF);
-  out.next = { iA, iB, mix: iB >= 0 ? q[iB].mix : "", twice: q.filter(x => x.w && wordKey(x.w) === kF).length, n: q.length };
+  out.next = { iA, iB, mix: iB >= 0 ? q[iB].mix : "", twice: q.filter(x => x.w && wordKey(x.w) === kF).length, gap: q.slice(iA + 1, iB + 1).filter(x => !x.warm).length, n: q.length }; // (a warm-up choice belongs to the card after it)
   const rc = pathReviewCandidates(Date.now());
   out.dbg = { kE, due: isDue(S.words[kE]), inFix: rc.fix.some(o => o.d.id + "_" + o.i === kE), inDue: rc.due.some(o => o.d.id + "_" + o.i === kE), nDue: rc.due.length, nFix: rc.fix.length, types: [...new Set(q.map(x => x.t))].join(","), words: q.filter(x => x.w && !x.w.vx).length };
   const qf = buildPathQueue("regular", { focus: "dues" }).items;
@@ -133,7 +133,7 @@ ok(r.usage && r.usage[0] === 1, "the usage log counts a new pair", JSON.stringif
 const ia = r.repair.findIndex(x => x.mix === ""), ib = r.repair.findIndex(x => x.mix !== "");
 ok(ia >= 0 && ib > ia && r.repair[ib].practice, "the repair round: the missed word, then the other one (practice)", JSON.stringify(r.repair));
 ok(r.before && !r.typo.c && !r.typo.d && r.typo.q === 0, "\"my typo\": the pair taken back on both words, nothing for the repair round", JSON.stringify(r.typo));
-ok(r.next.iA >= 0 && r.next.iB > r.next.iA && r.next.iB - r.next.iA <= 6 && r.next.mix, `the next session: the partner a few cards after its word (${r.next.iA} → ${r.next.iB})`, JSON.stringify(r.next));
+ok(r.next.iA >= 0 && r.next.iB > r.next.iA && r.next.gap <= 6 && r.next.mix, `the next session: the partner a few cards after its word (${r.next.iA} → ${r.next.iB})`, JSON.stringify(r.next));
 ok(r.next.twice === 1, "…once", JSON.stringify(r.dbg));
 ok(r.focus === 0, "…not in a focus session");
 ok(r.halfway === true, "one side right today: the pair stays open");

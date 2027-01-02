@@ -1,5 +1,4 @@
-// The fixes of 25 Oct 2026, in the real app (serve the repo root on :8765;
-// npm install once in tools/audio/tests):
+// The fixes of 25 Oct 2026, in the real app:
 //   1 · "🩹 to fix" doesn't grow when a sheet is passed with nothing
 //       missed: rules (and verb items) met today aren't "to fix" — nor in
 //       the warm-up — until a later day; a miss still is, at once

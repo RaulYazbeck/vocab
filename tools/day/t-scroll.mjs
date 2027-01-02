@@ -2,7 +2,7 @@
 // overscroll is "contain" — iPhone's bounce, Android's stretch — never
 // "none" (rigid), and never chains into a pull-to-refresh; sheets and
 // pop-ups spring inside themselves; behind the spring, the app's colour.
-// Phone and desktop sizes. Serve the repo (node run-suite.mjs t-scroll.mjs).
+// Phone and desktop sizes.
 import { openApp } from "../verb-track/browser.mjs";
 let pass = 0, fail = 0;
 const ok = (c, m, x = "") => { if (c) { pass++; console.log("  ✓", m); } else { fail++; console.log("  ✗", m, x); } };

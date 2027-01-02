@@ -1,117 +1,11 @@
 // The player for t-natural.mjs, inside the page: one step at a time on
 // whatever is on screen — a Today card, a grammar sheet, a course part, a
-// game — answered through the app's own handlers. window.NP.step(acc)
-// returns { ms: how long a person takes for it } or { idle: true } when
-// nothing is left to answer (home, a results screen).
-// Right answers are read where the app makes them: a few global functions
-// the games share are listened to (mcOptionsHtml, clozeInfo, conjSpinFor…),
-// nothing of the app is changed.
+// game (tools/lib/game-player.js, loaded before this one) — answered through
+// the app's own handlers. window.NP.step(acc) returns { ms: how long a person
+// takes for it } or { idle: true } when nothing is left to answer (home, a
+// results screen).
 (() => {
-  const NP = window.NP = { opts: [], tiles: new Map(), acts: 0, odd: [] };
-  const hook = (name, after) => { const f = window[name]; if (typeof f !== "function") return; window[name] = function (...a) { const r = f.apply(this, a); try { after(r, a); } catch (e) {} return r; }; };
-  hook("mcOptionsHtml", (r, [o]) => { NP.opts = o; });
-  hook("clozeInfo", (r, [w]) => { if (r) NP.cz = { w, info: r }; });
-  hook("clozeFormStep", (r, [w, info]) => { NP.czStep = { w, info, step: r }; });
-  hook("caseItem", r => { if (r) NP.ci = r; });
-  hook("conjItem", r => { if (r) NP.cj = { card: r }; });
-  hook("conjSpinFor", r => { if (r) NP.cj = { gen: r }; });
-  hook("vlSets", r => { NP.sets = r; });
-  hook("builderItem", r => { if (r && r.ex) NP.tiles.set(r.ex.en, r.tiles); });
-  hook("speak", (r, [t]) => { NP.said = String(t || ""); });
-  const vis = el => !!(el && el.offsetParent && !el.disabled);
-  const text = el => (el ? el.textContent : "").replace(/🌟×3|🌱|\s+/g, m => /\s/.test(m) ? " " : "").trim();
-  const type = (input, val) => { input.value = val; input.dispatchEvent(new Event("input", { bubbles: true })); input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); };
-  const T = { typed: 2600, pick: 1300, tap: 500, read: 1200 }; // a practised learner's pace (ms)
-  const ask = ms => ({ ms });
-
-  // ── games ──
-  const game = right => {
-    const g = activeGame, id = g.def.id, st = document.getElementById("g-stage");
-    const cont = document.getElementById("g-continue");
-    if (vis(cont)) { NP.wait = (NP.wait || 0) + 1; if (NP.wait > 1) { NP.wait = 0; cont.click(); } return ask(900); }
-    const go = document.getElementById("g-go");
-    if (vis(go)) { // the start card: the rank and the twist a quest asks for
-      const P = NP.plan || {}, rk = P.rank !== undefined && document.querySelector(`#g-overlay .g-rank[data-r="${P.rank}"]`);
-      if (rk && !rk.classList.contains("on")) { rk.click(); return ask(500); }
-      if (P.twist && (!g.ctx.twist || P.twist !== true && g.ctx.twist !== P.twist)) { const x = document.getElementById(g.ctx.twist ? "g-twist-x" : "g-twist-add"); if (x) { x.click(); return ask(500); } }
-      go.click(); return ask(600);
-    }
-    if (!g.ctx.started || g.ctx.busy || g.ctx.paused) return ask(150);
-    const pool = g.ctx.pool, by = (f, t) => pool.find(w => f(w) === t);
-    const some = (list, ok) => { const c = list.filter(ok), o = list.filter(x => !ok(x)); const L = right ? (c.length ? c : o) : (o.length ? o : c); return L[Math.floor(Math.random() * L.length)]; };
-    if (id === "match") {
-      const L = [...st.querySelectorAll('.m-tile[data-side="L"]:not(.done)')], R = [...st.querySelectorAll('.m-tile[data-side="R"]:not(.done)')];
-      if (!L.length) return ask(200);
-      const b = right ? R.find(t => t.dataset.k === L[0].dataset.k) : (R.find(t => t.dataset.k !== L[0].dataset.k) || R[0]);
-      L[0].click(); if (b) b.click(); return ask(T.pick);
-    }
-    if (id === "rain") {
-      const p = text(document.getElementById("r-prompt")), w = by(gamePrompt, p) || by(gameForm, p), drops = [...st.querySelectorAll(".r-drop")];
-      if (!drops.length) return ask(200);
-      const hit = d => !!w && (text(d) === gameForm(w) || text(d) === gamePrompt(w));
-      if (right && !drops.some(hit)) return ask(200);
-      some(drops, hit).dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); return ask(1100);
-    }
-    if (id === "gender") {
-      const noun = text(document.getElementById("gd-noun")), w = pool.find(x => { const np = nounParts(x); return np && np.noun === noun; });
-      some([...st.querySelectorAll(".gd-bucket")], b => !!w && GENDER_BUCKETS[+b.dataset.i].a === nounParts(w).answer).click(); return ask(1100);
-    }
-    if (id === "truefalse") {
-      const top = text(document.getElementById("tf-top")), bot = text(document.getElementById("tf-bot")), m = g.ctx.mirror;
-      const w = by(gamePrompt, m ? bot : top), truth = !!w && (m ? top : bot) === gameForm(w);
-      const b = document.getElementById((right ? truth : !truth) ? "tf-yes" : "tf-no"); if (b) b.click(); return ask(T.pick);
-    }
-    if (id === "builder") {
-      const tiles = NP.tiles.get(text(st.querySelector(".sb-trans"))) || [], line = [...st.querySelectorAll("#sb-line .sb-tile[data-l]")].map(b => b.textContent);
-      const chk = document.getElementById("sb-check"), bank = [...st.querySelectorAll("#sb-bank .sb-tile:not(:disabled)")];
-      if (vis(chk)) { chk.click(); return ask(1200); }
-      if (line.some((t, i) => t !== tiles[i])) { document.getElementById("sb-clear").click(); return ask(500); }
-      const want = right || line.length ? tiles[line.length] : null, b = bank.find(x => x.textContent === want) || bank[0];
-      if (b) b.click(); return ask(800);
-    }
-    if (id === "thread") {
-      const row = st.querySelector(".vt-row.on"), chk = document.getElementById("vt-check");
-      if (!row) return ask(400);
-      const chips = [...row.querySelectorAll(".vt-chip:not(:disabled)")], want = chips.filter(c => NP.sets[c.dataset.row].has(c.dataset.v));
-      if (right) want.forEach(c => { if (!c.classList.contains("sel")) c.click(); }); else some(chips, () => true).click();
-      if (vis(chk)) chk.click(); return ask(1500 + 400 * want.length);
-    }
-    if (id === "timeline") {
-      const r = vlSentence((st.querySelector("#tl-sent") || {}).textContent || ""), chips = [...st.querySelectorAll(".tl-chip:not(:disabled)")];
-      if (!chips.length) return ask(400);
-      some(chips, c => !!r && c.dataset.t === r.t).click(); return ask(3000);
-    }
-    if (id === "scramble") {
-      const tiles = [...st.querySelectorAll(".sc-tile:not(:disabled)")], slots = [...st.querySelectorAll("button.sc-slot")];
-      const w = by(gamePrompt, text(st.querySelector(".g-q-word")));
-      if (!right && !slots.some(s => s.classList.contains("filled"))) { const b = document.getElementById("sc-give"); if (vis(b)) { b.click(); return ask(1500); } }
-      const typed = [...st.querySelectorAll("input.german-input")].find(vis);
-      if (typed && w) { type(typed, right ? gameForm(w) : "qqq"); return ask(T.typed); }
-      if (!w || !tiles.length) return ask(300);
-      const pre = text(st.querySelector(".sc-prefix")), word = gameForm(w).replace(new RegExp("^" + (pre ? pre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*" : "")), "").toLowerCase();
-      const at = slots.findIndex(s => !s.classList.contains("filled")), t = tiles.find(t => text(t).toLowerCase() === word[at < 0 ? 0 : at]) || tiles[0];
-      t.click(); return ask(450);
-    }
-    const opts = [...st.querySelectorAll(".g-opt")].filter(vis);
-    if (opts.length) { some(opts, b => { const o = NP.opts[+b.dataset.i]; return !!(o && o.correct); }).click(); return ask(id === "cloze" || id === "cases" ? 3200 : T.pick + (id === "listen" ? 900 : 0)); }
-    const input = [...st.querySelectorAll("input.german-input")].find(vis);
-    if (input) {
-      let ans = "";
-      const w = by(gamePrompt, text(st.querySelector("#tr-prompt, #tm-prompt, .english-word, .g-q-word")));
-      if (id === "listen") ans = NP.said;
-      else if (id === "cases") ans = (NP.ci || {}).answer;
-      else if (id === "cloze") { const s = (NP.czStep || {}).step; ans = s && s.kind === "case" ? `${s.ci.det} ${s.ci.noun}` : NP.cz.info.answer; }
-      else if (id === "conj") {
-        const c = NP.cj || {};
-        if (c.card) ans = c.card.ans;
-        else if (c.gen) { const x = !IS_FRENCH_APP && ["pr", "pt", "im"].includes(c.gen.tense) ? vxVerb(c.gen.v.inf) : null, f = x && vxForm(x, c.gen.tense, c.gen.person); ans = f && f.acc && f.acc.length ? f.acc[0] : c.gen.cell.ans; }
-      } else if (w) ans = id === "boss" ? w[WORD_KEY] : gameForm(w);
-      if (right && !ans) NP.noAns = (NP.noAns || 0) + 1;
-      type(input, right && ans ? ans : "qqq"); return ask(T.typed);
-    }
-    const b = [...st.querySelectorAll("button")].filter(vis)[0]; if (b) b.click();
-    return ask(400);
-  };
+  const NP = window.NP, { vis, text, T, ask } = NP;
 
   // ── sheets, the course ──
   const sheet = right => {
@@ -176,7 +70,7 @@
     const right = Math.random() < acc;
     const am = document.querySelector("#app-confirm, .confirm-overlay");
     if (am && vis(am.querySelector("button"))) { /* never expected */ NP.confirm = text(am); }
-    if (typeof activeGame !== "undefined" && activeGame && !activeGame.ctx.finished) return { ...game(right), game: true };
+    if (typeof activeGame !== "undefined" && activeGame && !activeGame.ctx.finished) return { ...NP.game(right), game: true, idle: false }; // (a game between two questions is not over)
     const hearts = document.getElementById("hc-yes"); if (vis(hearts)) { hearts.click(); return ask(700); }
     const more = [...document.querySelectorAll(".g-results button, .g-interlude button, #game-screen .g-big-btn")].filter(vis);
     if (typeof gameRun !== "undefined" && gameRun) { // the next round of a run, or back into the session

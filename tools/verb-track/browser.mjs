@@ -1,20 +1,10 @@
-// Drives the real app in Chromium: loads the test profile, and returns
-// a page ready for page.evaluate(). BASE defaults to a local server.
+// Drives the real app in Chromium: opens it with the test profile, and
+// returns a page ready for page.evaluate(). The browser, the address, the
+// run's day and dice: tools/lib/browser.mjs.
 import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-const here = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(here, "../audio/tests/package.json"));
-const { chromium } = require("playwright-core");
-export const BASE = process.env.BASE || "http://localhost:8765";
-function chrome() {
-  const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
-  for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
-    const p = path.join(root, d, "chrome-linux", "chrome");
-    if (fs.existsSync(p)) return p;
-  }
-}
+import { BASE, launch, virtualTime, watchErrors } from "../lib/browser.mjs";
+import { testProfile, storageWith } from "../lib/profile.mjs";
+export { BASE };
 // state: a file with a real saved state (the "gv5_de" value of a backup)
 // to load instead of the test profile. Also REAL_STATE in the environment.
 // app: "de" or "fr" (the French app gets profile-fr.js).
@@ -26,40 +16,20 @@ function chrome() {
 // course: the grammar course (js/course-de.js) in Today and ☰ — off for
 // the scripts written before it (they count Today's cards without it),
 // on with COURSE=1 or { course: true } (tools/course).
-export async function openApp({ width = 390, height = 844, profile = true, extra = null, state = process.env.REAL_STATE || "", app = process.env.APP || "de", umlautAuto = true, vxOff = false, course = process.env.COURSE === "1" } = {}) {
-  const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
+// clock: "virtual" — no waiting: sleeps, countdowns and animations run on a
+// pretend clock (tools/lib/browser.mjs). For the scripts that mostly wait.
+export async function openApp({ width = 390, height = 844, profile = true, extra = null, state = process.env.REAL_STATE || "", app = process.env.APP || "de", umlautAuto = true, vxOff = false, course = process.env.COURSE === "1", clock = "real", args = [] } = {}) {
+  const browser = await launch({ args });
   // TZID: the learner's time zone (a real profile's days roll over at its 4 AM)
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, ...(process.env.TZID ? { timezoneId: process.env.TZID } : {}) });
-  const page = await ctx.newPage();
+  const tz = process.env.TZID || "";
+  const saved = state ? fs.readFileSync(state, "utf8") : profile ? testProfile(app, { tz, extra }) : null;
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, ...(tz ? { timezoneId: tz } : {}), ...(saved ? { storageState: storageWith(BASE, app, saved) } : {}) });
+  const page = await ctx.newPage(), errors = watchErrors(page);
+  if (clock === "virtual") await virtualTime(page);
   if (vxOff) await page.addInitScript(() => { window.VX_TEST_OFF = true; });
   if (!course) await page.addInitScript(() => { window.CX_TEST_OFF = true; });
-  const errors = [];
-  page.on("pageerror", e => errors.push(String(e.stack || e)));
-  page.on("console", m => { if (m.type() === "error" && !/firebase|gstatic|Failed to load resource|net::ERR/i.test(m.text())) errors.push(m.text()); });
-  await page.route(/gstatic\.com|googleapis\.com|firebaseio|google\.com/, r => r.abort());
   await page.goto(BASE + `/${app}/index.html`);
-  await page.waitForFunction(() => typeof S !== "undefined" && typeof ALL_GROUPS !== "undefined");
-  if (state) {
-    const raw = fs.readFileSync(state, "utf8");
-    await page.evaluate(raw => {
-      localStorage.setItem(APP_CONFIG.storageKey, raw);
-      localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] }));
-    }, raw);
-    await page.reload();
-    await page.waitForFunction(() => typeof S !== "undefined" && S.words && Object.keys(S.words).length > 500);
-  } else if (profile) {
-    const src = fs.readFileSync(path.join(here, app === "fr" ? "profile-fr.js" : "profile.js"), "utf8");
-    await page.evaluate(([src, extra]) => {
-      eval(src + "\nwindow.vxTestProfile = vxTestProfile;");
-      const st = window.vxTestProfile();
-      if (extra) Object.assign(st, extra);
-      st.lvCurve = 2; // the one-time "levels follow your journey" note: already seen
-      localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(st));
-      localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] })); // the voice-pack offer: already answered
-    }, [src, extra]);
-    await page.reload();
-    await page.waitForFunction(() => typeof S !== "undefined" && S.words && Object.keys(S.words).length > 500);
-  }
+  await page.waitForFunction(saved => typeof S !== "undefined" && typeof ALL_GROUPS !== "undefined" && (!saved || S.words && Object.keys(S.words).length > 500), !!saved);
   await page.waitForTimeout(400);
   if (umlautAuto) await page.evaluate(() => { if (typeof vxUmlautAsk === "function") window.vxUmlautAsk = (host, ch, onPick) => { onPick(true, ch.right); return true; }; });
   return { browser, page, errors };

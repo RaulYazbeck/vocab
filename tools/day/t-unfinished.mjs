@@ -5,7 +5,7 @@
 // answered, in every length, a "+5" and an Explorer session too. Before
 // 29 Dec 2026 the checks were only in the open session's queue: a word left
 // after its choice was typed once, after its first typed check not at all.
-//   --part quick | regular | long | mess | rest | dues | reload: one part of it (all, without).  APP=fr: the French app. Serve the repo (node run-suite.mjs t-unfinished.mjs does).
+//   --part quick | regular | long | mess | rest | dues | reload: one part of it (all, without).  APP=fr: the French app.
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 const _p = process.argv.indexOf("--part"), PART = _p > 0 ? process.argv[_p + 1] : "", part = p => !PART || PART === p;

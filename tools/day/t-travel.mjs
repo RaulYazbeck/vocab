@@ -1,69 +1,16 @@
 // The study day when travelling (js/config.js, THE STUDY DAY): the real
-// app in Chromium with a fake clock and the time zone switched mid-run.
+// app with a fake clock and the time zone switched mid-run.
 //   node t-travel.mjs            (all)    node t-travel.mjs mexico plane …
-// Needs playwright-core: `npm install` once in tools/audio/tests.
-import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import { serveRepo } from "./serve.mjs";
-const here = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(here, "../audio/tests/package.json"));
-const { chromium } = require("playwright-core");
-const PORT = +(process.env.PORT || 8781);
-const BASE = `http://127.0.0.1:${PORT}`;
+// Without a browser; BROWSER=1: the same in Chromium (device.mjs).
+import { openDevice, closeAll, where } from "./device.mjs";
 const ONLY = process.argv.slice(2);
-const server = await serveRepo(PORT);
-function chrome() {
-  const root = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
-  for (const d of fs.readdirSync(root).filter(d => d.startsWith("chromium-")).sort().reverse()) {
-    const p = path.join(root, d, "chrome-linux", "chrome");
-    if (fs.existsSync(p)) return p;
-  }
-}
-const browser = await chromium.launch({ executablePath: chrome(), args: ["--no-sandbox"] });
 const APP = process.env.APP || "de";
-const profileSrc = fs.readFileSync(path.join(here, APP === "fr" ? "../verb-track/profile-fr.js" : "../verb-track/profile.js"), "utf8");
 
 let pass = 0, fail = 0;
 const ok = (c, m, x) => { if (c) pass++; else { fail++; console.log("  ✗", m, x === undefined ? "" : JSON.stringify(x)); } };
 const Z = s => Date.parse(s); // "2026-11-24T08:00:00Z"
 
-// A device: one page, its clock and time zone under the test's control.
-async function device({ tz, at, app = APP, setup = null }) {
-  const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 } });
-  const page = await ctx.newPage();
-  const cdp = await ctx.newCDPSession(page);
-  const errors = [];
-  page.on("pageerror", e => errors.push(String(e.stack || e)));
-  page.on("console", m => { if (m.type() === "error" && !/firebase|gstatic|Failed to load resource|net::ERR/i.test(m.text())) errors.push(m.text()); });
-  await page.route(/gstatic\.com|googleapis\.com|firebaseio|google\.com/, r => r.abort());
-  await page.addInitScript(() => { window.CX_TEST_OFF = true; });
-  const d = {
-    page, errors, tz,
-    async setTz(id) { d.tz = id; await cdp.send("Emulation.setTimezoneOverride", { timezoneId: id }); },
-    async setTime(t) { d.now = t; await page.clock.setFixedTime(t); },
-    // the app comes back into view (the laptop opened)
-    async wake() { await page.evaluate(() => { window.dispatchEvent(new Event("focus")); }); await page.waitForTimeout(30); },
-    ev: (fn, arg) => page.evaluate(fn, arg),
-    async reload() { await page.reload(); await page.waitForFunction(() => typeof S !== "undefined" && S.words && Object.keys(S.words).length > 500); await page.waitForTimeout(150); },
-    close: () => ctx.close(),
-  };
-  await d.setTz(tz);
-  await d.setTime(at);
-  await page.goto(BASE + `/${app}/index.html`);
-  await page.waitForFunction(() => typeof S !== "undefined" && typeof ALL_GROUPS !== "undefined");
-  await page.evaluate(([src, setup]) => {
-    eval(src + "\nwindow.vxTestProfile = vxTestProfile;");
-    const st = window.vxTestProfile();
-    st.lvCurve = 2;
-    if (setup) Object.assign(st, JSON.parse(setup));
-    localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(st));
-    localStorage.setItem(AUDIO_PREF, JSON.stringify({ asked: true, want: [] }));
-  }, [profileSrc, setup ? JSON.stringify(setup) : null]);
-  await d.reload();
-  return d;
-}
+const device = o => openDevice({ app: APP, ...o });
 // In the page: answer `n` words right (or wrong), the way Drill does.
 const ANSWER = ({ n = 3, right = true }) => {
   window.showCelebrateToast = () => {}; window.confettiBurst = () => {};
@@ -119,6 +66,41 @@ const scenarios = {
     }
   },
 
+  // ── Twelve days at home, studied most days, two skipped: each day is the
+  // one on the wall, starts at 4 AM there and holds its own answers; the two
+  // skipped days take the two freezes and the streak goes on.
+  async twelve() {
+    for (const tz of ["Europe/Zurich", "America/Mexico_City", "Asia/Kathmandu"]) {
+      const part = (t, k) => new Intl.DateTimeFormat("en-CA", { timeZone: tz, ...k }).format(t), dateAt = t => part(t, { year: "numeric", month: "2-digit", day: "2-digit" });
+      const addDay = (d, n) => new Date(Date.parse(d + "T12:00Z") + n * 864e5).toISOString().slice(0, 10);
+      // 8:00 on the first day there
+      let t0 = Z("2026-11-20T00:00:00Z"); while (!(dateAt(t0) === "2026-11-20" && part(t0, { hour: "2-digit", minute: "2-digit", hour12: false }) === "08:00")) t0 += 15 * 60e3;
+      const d = await device({ tz, at: t0, setup: { quests: { qdays: ["2026-11-18", "2026-11-19"], kept: [], frozen: [], freezes: 2, list: [], day: "" } } });
+      const bad = []; let freezes = 2;
+      for (let day = 0; day < 12; day++) {
+        const today = addDay("2026-11-20", day), skip = day % 5 === 3;
+        if (skip) continue;
+        let given = 0;
+        if (day && (day - 1) % 5 === 3) freezes--; // (yesterday was skipped)
+        for (const [h, n] of [[8, 30], [14, 15], [22, 40], [27, 5]]) { // (27: 3 AM, still the same day)
+          const t = t0 + day * 864e5 + (h - 8) * 36e5;
+          await d.setTime(t);
+          if (h === 14 && day % 3 === 0) await d.reload(); else await d.wake();
+          await d.ev(ANSWER, { n });
+          given += n;
+          const s = await d.ev(() => { const Q = S.quests; if (!Q.kept.includes(todayISO())) Q.kept.push(todayISO()); saveLocalOnly();
+            return { today: todayISO(), q: Q.day, ok: Q.m.ok || 0, streak: questStreak(), fr: Q.freezes, s0: studyDayStart(0), s1: studyDayStart(1), back: _usageLog().some(e => e.e === "day_back") }; });
+          const start = t0 + day * 864e5 - 4 * 36e5;
+          if (s.today !== today || s.q !== today || s.ok !== given || s.streak !== day + 3 || s.fr !== freezes || s.s0 !== start || s.s1 !== start + 864e5 || s.back) bad.push([today, h, { given, streak: day + 3, freezes, start }, s]);
+        }
+      }
+      ok(!bad.length, `twelve days in ${tz}: the day, its answers, the streak and the freezes at all 40 moments`, bad.slice(0, 2));
+      ok(freezes === 0, "…and both freezes were needed");
+      ok(!d.errors.length, `twelve days in ${tz}: no errors`, d.errors.slice(0, 3));
+      await d.close();
+    }
+  },
+
   // ── The Mexico flight: Tuesday studied a little in Zurich; the laptop is
   // opened on the plane still on Zurich time after 4 AM (Wednesday starts,
   // Tuesday's missed → a freeze); landing at 11 PM in Mexico, Tuesday is
@@ -136,8 +118,7 @@ const scenarios = {
     ok(!!wed.stash && JSON.parse(wed.stash).from === "2026-11-24", "…Tuesday is kept on this device, one step back");
     ok(wed.saved === "2026-11-25", "…and the new day is saved");
     // Landing: 11 PM in Mexico City (= Wed 06:00 Zurich); the laptop's time zone switches
-    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake();
-    await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(80);
     const back = await d.ev(SNAP);
     ok(back.today === "2026-11-24" && back.qday === "2026-11-24", "landed (11 PM Tue in Mexico): it's Tuesday again", back);
     ok(back.ok === 3 && back.list === tue.list, "…with Tuesday's quests and their progress", [back.list, tue.list]);
@@ -171,7 +152,7 @@ const scenarios = {
   async untouched() {
     const d = await device({ tz: "Europe/Zurich", at: Z("2026-11-24T08:00:00Z"), setup: STREAK });
     await d.setTime(Z("2026-11-25T04:00:00Z")); await d.wake();
-    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(80);
     const s = await d.ev(SNAP);
     ok(s.today === "2026-11-24" && s.freezes === 1 && !s.frozen.includes("2026-11-24"), "untouched Tuesday: back, freeze back", s);
     ok(!d.errors.length, "untouched: no errors", d.errors);
@@ -188,7 +169,7 @@ const scenarios = {
     await d.ev(ANSWER, { n: 2 });
     const wed = await d.ev(SNAP);
     ok(wed.today === "2026-11-25" && wed.ok === 2, "on the plane: Wednesday, 2 answers", wed);
-    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(80);
     const held = await d.ev(SNAP);
     ok(held.today === "2026-11-25" && held.qday === "2026-11-25" && held.ok === 2, "landed: still Wednesday (studied on)", held);
     ok(held.start0 === Z("2026-11-25T03:00:00Z"), "…which began at 4 AM Zurich", held.start0);
@@ -244,7 +225,7 @@ const scenarios = {
     const lateKeys = Object.keys(zh.out).filter(k => zh.out[k] < "2026-11-25");
     ok(wedKeys.length > 5, "some words are due on Wednesday", wedKeys.length);
     // Landing at 11 PM Tuesday in Mexico City (= 6 AM Wednesday in Zurich)
-    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-25T05:00:00Z")); await d.setTz("America/Mexico_City"); await d.wake(80);
     const mx = await d.ev(DATES);
     const tue = await d.ev(() => ({ today: todayISO(), sc: (invalidatePathScan(), pathScan(true)) }));
     ok(tue.today === "2026-11-24", "landed: still Tuesday", tue.today);
@@ -254,7 +235,7 @@ const scenarios = {
     ok(wedDue === 0, "Wednesday's words are not due on Tuesday evening", wedDue);
     ok((await d.ev(() => S.words[window._lrnKey].dueAt)) === lrn0, "a relearning step keeps its moment");
     // Wednesday 8 AM in Mexico: today's plan sees Wednesday's words as today's, not as a backlog
-    await d.setTime(Z("2026-11-25T14:00:00Z")); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-25T14:00:00Z")); await d.wake(80);
     const wed = await d.ev(keys => {
       const sc = (invalidatePathScan(), pathScan(true)), start = studyDayStart(0);
       return { today: todayISO(), overdue: sc.overdue, wedDue: keys.filter(k => isDue(S.words[k])).length,
@@ -265,7 +246,7 @@ const scenarios = {
     ok(wed.wedDue === wedKeys.length && wed.wedLate === 0, "Wednesday's words are due today, none of them late", wed);
     ok(wed.overdue <= lateNow, "the backlog is only what was late already in Zurich", [wed.overdue, lateNow]);
     // Home again: Friday 9 AM in Zurich — back to 4 AM Zurich, still the same days
-    await d.setTime(Z("2026-11-27T08:00:00Z")); await d.setTz("Europe/Zurich"); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-27T08:00:00Z")); await d.setTz("Europe/Zurich"); await d.wake(80);
     const home = await d.ev(DATES);
     ok(!home.off.length, "home: every review date at 4 AM Zurich again", home.off.slice(0, 3));
     ok(Object.keys(mx.out).filter(k => home.out[k]).every(k => home.out[k] === mx.out[k] || home.out[k] > "2026-11-25"), "…on the same days (or rescheduled since)");
@@ -336,12 +317,12 @@ const scenarios = {
     await d.ev(ANSWER, { n: 3 });
     const tue = await d.ev(SNAP);
     await d.setTime(Z("2031-01-01T12:00:00Z")); await d.wake();
-    await d.setTime(Z("2026-11-24T09:00:00Z")); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-24T09:00:00Z")); await d.wake(80);
     const s = await d.ev(SNAP);
     ok(s.today === "2026-11-24" && s.ok === 3 && s.list === tue.list && s.freezes === 1, "untouched: Tuesday back as it was", s);
     await d.setTime(Z("2031-01-01T12:00:00Z")); await d.wake();
     await d.ev(ANSWER, { n: 1 });
-    await d.setTime(Z("2026-11-24T10:00:00Z")); await d.wake(); await d.page.waitForTimeout(50);
+    await d.setTime(Z("2026-11-24T10:00:00Z")); await d.wake(80);
     const s2 = await d.ev(SNAP);
     ok(s2.today === "2026-11-24" && s2.qday === "2026-11-24" && s2.freezes === 1 && !s2.frozen.some(x => x >= "2026-11-24"), "studied in 2031: back to today anyway, freezes back", s2);
     ok(!d.errors.length, "wrongclock: no errors", d.errors);
@@ -450,7 +431,6 @@ for (const [name, fn] of Object.entries(scenarios)) {
   try { await fn(); } catch (e) { fail++; console.log("  ✗", name, "threw", e.stack || e); }
   console.log(`${fail > f0 ? "✗" : "✓"} ${name}: ${pass - p0} passed${fail > f0 ? `, ${fail - f0} failed` : ""}`);
 }
-await browser.close();
-server.close();
+await closeAll();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

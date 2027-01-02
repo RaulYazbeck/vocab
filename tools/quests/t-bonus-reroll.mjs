@@ -1,5 +1,5 @@
 // Stars from Today's bonus rounds, and the 🎲 reroll that may arrive done.
-//   node t-bonus-reroll.mjs     (serve the repo root on :8765 first)
+//   node t-bonus-reroll.mjs
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp({});
 const out = await page.evaluate(async () => {

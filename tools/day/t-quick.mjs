@@ -6,7 +6,7 @@
 //   • a build-it question shows its words once, as tiles: no cue above them but what no tile says,
 //     and the sentence box shows how it ends; typed instead, the cue is back; tapped or dragged,
 //     the right tiles are right — every item of the course; a decoy never makes another right one
-// APP=fr: the French app. Serve the repo (node run-suite.mjs t-quick.mjs does).
+// APP=fr: the French app.
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp({ course: true });
 page.setDefaultTimeout(0);

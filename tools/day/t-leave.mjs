@@ -5,7 +5,7 @@
 // question's default is "Keep going" (an Enter meant for an answer keeps
 // the session), an Escape that closes the accent picker isn't a Leave, and
 // the usage log says how each session was left.
-// Serve the repo (node run-suite.mjs t-leave.mjs does).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;

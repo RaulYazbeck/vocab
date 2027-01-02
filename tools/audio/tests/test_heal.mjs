@@ -32,7 +32,7 @@ await Promise.all((process.env.LANGS || "de,fr").split(",").map(async lang => {
     window.fresh = () => { _aHealBytes = 0; _aHealAsked = false; __tts = []; __toasts = []; };
     // speak it, and say how: a recording or the phone's voice
     window.hear = (t, o) => new Promise(res => { const el = _audioEl(), n = __tts.length; const h = () => end("recording"); const end = r => { el.removeEventListener("playing", h); clearInterval(k); clearTimeout(z); res(r); };
-      el.addEventListener("playing", h); const k = setInterval(() => { if (__tts.length > n) end("robot"); }, 20), z = setTimeout(() => end("silent"), 1200); speak(t, 0.85, o || {}); });
+      el.addEventListener("playing", h); const k = setInterval(() => { if (__tts.length > n) end("robot"); }, 20), z = setTimeout(() => end("silent"), o && o.recordedOnly ? 1200 : 8000); speak(t, 0.85, o || {}); });
   });
   const W = await page.evaluate(() => W);
   const start = async () => { bins = []; manifests = 0; serve = null; await page.evaluate(() => fresh()); };
@@ -44,6 +44,8 @@ await Promise.all((process.env.LANGS || "de,fr").split(",").map(async lang => {
   };
   const hear = (x, o) => page.evaluate(([t, o]) => hear(t, o), [x.t, o]);
   const wait = ms => page.waitForTimeout(ms);
+  // (until the n-th download has been asked for and has ended, however busy the machine; then a moment more: no other follows)
+  const tries = async n => { for (const t = Date.now(); Date.now() - t < 10000; await wait(30)) if (bins.length >= n && !(await page.evaluate(() => AUDIO.dl))) break; await wait(150); };
   say(W.length >= 8, `words pack on the device (${W.length} files)`);
   const misses0 = await page.evaluate(() => audioMissCount());
 
@@ -87,10 +89,10 @@ await Promise.all((process.env.LANGS || "de,fr").split(",").map(async lang => {
   // 6. the download fails or is damaged itself: what is there stays, tried again later, within the limit
   await start(); await page.evaluate(async x => { const b = await bytes(x.f); b.fill(7, Math.floor(b.length / 2)); await put(x.f, b); }, W[2]);
   serve = r => r.fulfill({ status: 200, body: Buffer.alloc(W[2].n, 1) });
-  await page.evaluate(x => audioHeal(x.i), W[2]); await wait(700);
+  await page.evaluate(x => audioHeal(x.i), W[2]); await tries(1);
   const left = await page.evaluate(async x => { const b = await bytes(x.f); return { n: b.length, last: b[b.length - 1], have: AUDIO.have.has(x.i), dl: !!AUDIO.dl }; }, W[2]);
   say(bins.length === 1 && left.n === W[2].n && left.last === 7 && left.have && !left.dl, "a damaged download is thrown away: the file there stays as it was", left);
-  for (let i = 0; i < 4; i++) { await page.evaluate(x => { AUDIO_AUTO_UPDATE_BYTES = x.n * 3; return audioHeal(x.i); }, W[2]); await wait(450); }
+  for (let i = 0; i < 4; i++) { await page.evaluate(x => { AUDIO_AUTO_UPDATE_BYTES = x.n * 3; return audioHeal(x.i); }, W[2]); await (i < 2 ? tries(i + 2) : wait(450)); }
   say(bins.length === 3 && await page.evaluate(() => !!document.getElementById("audio-update")), "it keeps failing: three times the file's size at most, then the banner asks", { n: bins.length });
   serve = null;
   await page.click("#audio-update .audio-update-go").catch(() => {});
@@ -98,7 +100,7 @@ await Promise.all((process.env.LANGS || "de,fr").split(",").map(async lang => {
   await page.evaluate(() => { AUDIO_AUTO_UPDATE_BYTES = 8 * 1048576; });
   // 7. missing, the first try fails: the next word from it tries again
   await start(); await ways.missing(W[3]); serve = r => r.abort();
-  await hear(W[3]); await wait(600); serve = null;
+  await hear(W[3]); await tries(1); serve = null;
   const tried = bins.length, robot = await hear(W[3]);
   say(tried === 1 && robot === "robot" && await healed(W[3]) && await hear(W[3]) === "recording", "a try that failed is made again with the next word", { tried, robot });
   // 8. Settings says it, and its Repair works

@@ -1,6 +1,6 @@
 // Exercise comfort (13 Nov 2026): more typed than was asked is right; a word
 // to put into a sentence is placed, not the sentence written again.
-//   node t-ux.mjs      (serve the repo root on :8765 first)
+//   node t-ux.mjs
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp({ course: true, width: 390, height: 844 });
 const res = []; const ok = (c, m, x) => res.push([!!c, m + (c ? "" : " — " + JSON.stringify(x === undefined ? "" : x))]);

@@ -1,4 +1,4 @@
-// The course in the real app (Chromium; serve the repo root on :8765 and
+// The course in the real app (Chromium;
 // `npm install` once in tools/audio/tests, as for tools/verb-track):
 //
 //   • progress intact: the profile loads with every word record, verb

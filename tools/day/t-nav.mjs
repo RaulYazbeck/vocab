@@ -7,7 +7,7 @@
 //     page, a sheet, a screen, a session (asked first) — and on Today with
 //     nothing open it leaves the app, however long you wandered
 //   • resets ask in the app's own dialog, Cancel in focus
-// Serve the repo (node run-suite.mjs t-nav.mjs).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.env.APP || "de";
 const { browser, page, errors } = await openApp({ course: true });

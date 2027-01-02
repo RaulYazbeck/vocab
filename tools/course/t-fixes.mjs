@@ -13,7 +13,7 @@
 //   6 · the lesson clock on the screens: the verb lesson under way in
 //       Today, the Course's pace line, the Journey's days
 //
-//   node t-fixes.mjs   (serve the repo root on :8765; npm install once in tools/audio/tests)
+//   node t-fixes.mjs
 import { openApp } from "../verb-track/browser.mjs";
 
 let fails = 0;
@@ -265,7 +265,7 @@ const HELP = () => {
       JSON.stringify(f.days.slice(1).map(d => [d.target, planTarget(d.total, d.newWords, vxExtra + d.cx, 0, planRate("w"))])));
     renderJourney();
     ok(/grammar/.test(document.querySelector(".jf-legend").innerText) && document.querySelector(".jf-g"), "the bars show the grammar's share");
-    ok(pathDeadlineStatus().ok, "15 Aug 2027: in reach");
+    ok(pathDeadlineStatus().ok, "the finish date, seven months away: in reach");
     const keep = S.path.deadline; S.path.deadline = addDays(studyToday(), 45); S.path.plan = null; invalidatePathScan();
     const st = pathDeadlineStatus();
     ok(!st.ok && cxFastestEta() > S.path.deadline, `a date 45 days away: out of reach — the course alone needs until ${cxFastestEta()}`);

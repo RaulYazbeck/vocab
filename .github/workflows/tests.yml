@@ -1,0 +1,73 @@
+# The tests, run by GitHub (free: the repository is public).
+#   every push           to any branch but main: everything, on six machines at once (a pull request shows the result)
+#   by hand              Actions → Tests → Run workflow: some checks or all, another day, other dice
+#   every night          everything again with other dice, on a day that has caused trouble before
+#   every Sunday         really waiting, and the day tests in a real browser — to see that the quick way still says the same
+# The same run on a computer: node tools/check-all.mjs
+name: Tests
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+    inputs:
+      checks: { description: "Which checks (day.* fr.t-unit); empty = all", default: "" }
+      date: { description: "As if on this day (2027-03-28, or real); empty = the usual one", default: "" }
+      dice: { description: "Dice (a number, or random); empty = the usual ones", default: "" }
+  schedule:
+    - cron: "23 2 * * 1-6"
+    - cron: "23 2 * * 0"
+permissions:
+  contents: read
+# (a newer push to the same branch stops the older run)
+concurrency:
+  group: tests-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The browser and the sound tools
+        run: |
+          (cd tools/audio/tests && npm ci --no-audit --no-fund)
+          (cd tools/audio/tests && npx playwright-core install --with-deps chromium)
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          echo "PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright" >> "$GITHUB_ENV"
+      - name: The day and the dice
+        env:
+          DATE: ${{ inputs.date }}
+          DICE: ${{ inputs.dice }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # a Sunday, a Monday, the ends of months and years, both clock changes, a leap day, just before 4 AM — and today itself
+            days=(real 2027-01-17 2027-01-18 2027-01-31 2027-03-01 2027-03-28 2027-06-15 2027-10-31 2027-12-31 2028-01-01 2028-02-29 2027-05-20T03:50)
+            n=$(( $(date +%s) / 86400 )); DATE=${days[$(( n % ${#days[@]} ))]}; DICE=$n
+            if [ "$(date +%u)" = 7 ]; then { echo REALTIME=1; echo BROWSER=1; } >> "$GITHUB_ENV"; fi
+          fi
+          if [ -n "$DATE" ]; then echo "TEST_DATE=$DATE" >> "$GITHUB_ENV"; fi
+          if [ -n "$DICE" ]; then echo "TEST_SEED=$DICE" >> "$GITHUB_ENV"; fi
+      - name: The checks
+        env:
+          CHECKS: ${{ inputs.checks }}
+        run: |
+          set -f
+          node tools/check-all.mjs --shard ${{ matrix.part }}/6 --log out $CHECKS
+      - name: What each check said
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: out, retention-days: 14 }
+  # one green light for all six
+  all:
+    name: All checks
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.part.result }}" = success

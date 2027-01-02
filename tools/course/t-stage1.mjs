@@ -4,7 +4,7 @@
 //   node t-stage1.mjs [--days 70 --acc 0.9 --seed 5 --partial]
 // (--partial: a slow learner — the invariants only, not that Session 3's
 // lessons are all done by the end)
-// (serve the repo root on :8765 first, as for t-course.mjs)
+//
 //
 // Checked every day: no test-out after Stage 0 · a lesson's sheets on study
 // days in a row, no other lesson's sheet in between · each day's drill keeps

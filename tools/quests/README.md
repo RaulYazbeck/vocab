@@ -1,7 +1,7 @@
 # Quests — tests
 
-`t-quests.mjs` drives the real app in Chromium (same setup as `tools/verb-track`: serve the
-repo root with `python3 -m http.server 8765`, `npm install` once in `tools/audio/tests`).
+`t-quests.mjs` drives the real app in Chromium (`npm install` once in
+`tools/audio/tests`; how the tests run: `tools/TESTS.md`).
 
     node t-quests.mjs                 # SEEDS=n (default 3), EXTRA_ROUNDS=n (default 2), APP=fr
     NOPRACTICE=1 node t-quests.mjs    # control run: no verb practice — the late-deficit days must fail
@@ -29,7 +29,7 @@ The rule: a quest is finished by your effort — the daily plus a little extra �
 
 ## Extra practice, and quests that could never be finished
 
-    node t-stuck.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-stuck.mjs)
+    node t-stuck.mjs   # APP=fr
 
 - **nothing owed**: every plain start is a whole session and the words take turns (28 Dec 2026: one card, the same
   word every time — the lowest of a deck quest's deck, which could not move up that day);
@@ -47,14 +47,14 @@ person's pace with one answer in ten wrong (`natural-player.js`) until it pays. 
 finishable the same day — in the morning, and in the evening with the day's work done. `--save`: a real saved
 state (private: never in git).
 
-    node t-rules.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-rules.mjs)
+    node t-rules.mjs   # APP=fr
 
 The rules behind the quests that failed it (29 Dec 2026): collections count a day's step; bests that can be beaten;
 the world boss's health; runs counted twice; hits on a deck boss add up; a quest whose hour has passed is swapped.
 
 ## Day complete and the shield
 
-    node t-daycomplete-shield.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-daycomplete-shield.mjs)
+    node t-daycomplete-shield.mjs   # APP=fr
 
 - **🏁 Day complete**: "All 4 quests done — continue" only while today's four quests are all done. The
   moment lives in memory, stamped with its day — never saved or synced — so a day finished but not
@@ -66,7 +66,7 @@ the world boss's health; runs counted twice; hits on a deck boss add up; a quest
 
 🎨 The cosmetics and the Collection (`js/cosmetics.js`, `cosmetics.css`):
 
-    node t-cosmetics.mjs   # APP=fr (or: node ../day/run-suite.mjs ../quests/t-cosmetics.mjs)
+    node t-cosmetics.mjs   # APP=fr
 
 - **unique**: themes measured against each other (CIE Lab), every pattern its own drawing, names and icons once;
 - **readable**: every theme's accent as text and the text on its buttons, 4.5:1 or more;

@@ -1,9 +1,9 @@
 // The ⚑ beside the word, under spam: real taps, clicks and keys on it, in its sheet and all around it, in
 // any order, as fast as a finger and faster, on every kind of card. After each burst the app must still agree
 // with itself: one sheet at most, the ⚑ lit only when flagged, no answer graded twice, nothing left behind.
-//   node tools/audio/tests/run.mjs flagspam      (LANG_APP=fr: the French app · SEED=2 · SECS=60)
+//   node tools/audio/tests/run.mjs flagspam      (LANG_APP=fr: the French app · SEED=2 · ROUNDS=24)
 import { launch, BASE as B, OUT } from "./common.mjs";
-const app = process.env.LANG_APP || "de", secs = +(process.env.SECS || 60), seed = +(process.env.SEED || 1);
+const app = process.env.LANG_APP || "de", rounds = +(process.env.ROUNDS || 24), seed = +(process.env.SEED || 1);
 let s0 = seed * 7919 + 13; const rnd = () => (s0 = (s0 * 1103515245 + 12345) % 2147483648) / 2147483648, pick = a => a[Math.floor(rnd() * a.length)];
 let pass = 0, fail = 0; const trail = [], seen = new Set();
 const ok = (c, m, x = "") => { if (c) pass++; else if (fail++, !seen.has(m) && seen.add(m) && seen.size <= 25) console.log("  ✗ FAIL:", m, JSON.stringify(x), "\n      after:", trail.slice(-22).join(" ")); };
@@ -106,10 +106,10 @@ for (const k of ["typed", "course", "drill"]) { await scene(k, 2); await flag();
 await scene("typed", 1); await page.evaluate(() => { const b = _audioSlot(); b.click(); pathNext(); b.click(); }); await wait(300); a = await st(); said(a.sheets <= 1 && a.keys <= keys0 + 1, "tapped as the next card comes: one sheet at most", a); await closeAll();
 for (let i = 0; i < 12; i++) await page.evaluate(i => { SCENES[["typed", "choice", "learn"][i % 3]](i); const b = _audioSlot(); if (b) b.click(); const n = document.getElementById("af-no"); if (n && i % 2) n.click(); }, i); await closeAll(); await wait(300); a = await st(); said(!a.sheets && a.keys === keys0, "twelve cards, a ⚑ on each, no pause at all: nothing left behind", [a, keys0]);
 
-console.log(`5. anything, anywhere around it, for ${secs} s`);
+console.log(`5. anything, anywhere around it, ${rounds} rounds`);
 await page.evaluate(() => audioClearFlags());
-const until = Date.now() + secs * 1000, kinds = ["typed", "typed", "right", "choice", "learn", "drill", "course", "game"]; let bursts = 0, taps = 0, flagged = 0, opened = 0;
-while (Date.now() < until) {
+const kinds = ["typed", "typed", "right", "choice", "learn", "drill", "course", "game"]; let bursts = 0, taps = 0, flagged = 0, opened = 0;
+while (bursts < rounds) { // (so many rounds, not so many seconds: the same on a slow machine)
   bursts++; await scene(pick(kinds), Math.floor(rnd() * 30)); let a = await st(); ok(a.box && a.clip, "the card has its ⚑", a); if (!a.box) continue;
   const [x0, y0] = mid(a.box), pace = pick([0, 0, 20, 70, 200]), k = 5 + Math.floor(rnd() * 22); trail.push("|" + pace + "ms:");
   for (let i = 0; i < k; i++) {

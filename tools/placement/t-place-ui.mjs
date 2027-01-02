@@ -5,7 +5,7 @@
 //   • new words asked first: known → skipped and replaced, unknown → taught
 //   • a check in a session; taken back; 👵 Grandma mode; 🗣️ say it, don't type it
 //   • a learner with progress never sees the welcome; one with a few words gets a card on Today
-// SHOTS=dir: screenshots. Serve the repo (node tools/day/run-suite.mjs tools/placement/t-place-ui.mjs).
+// SHOTS=dir: screenshots.
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.env.APP || "de", fr = app === "fr", shots = process.env.SHOTS || "";
 let pass = 0, fail = 0;

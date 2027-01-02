@@ -7,10 +7,9 @@
 //
 //   pack    the published packs in the app: download, every deck text finds its
 //           recording, every clip decodes, sound starts fast, no page errors
-//   games   every game in both languages runs with the packs, no page errors
 //   flag    the ⚑ flag and the "Copy voice log" row
 //   flagspam  the ⚑ hammered: taps, clicks and keys on it, in its sheet and all around it, on every
-//           kind of card, both apps (SECS=60 SEED=1: how long, which order)
+//           kind of card, both apps (ROUNDS=24 SEED=1: how long, which order)
 //   say     hearing German inside the exercises: said once answered, never
 //           before; revealed words and sentences play on a tap; selections
 //           in a sheet; principal-part hints shortened while asked; French untouched
@@ -39,7 +38,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../..");
-const ALL = ["pack", "games", "flag", "flagspam", "say", "heal", "logs", "runtime", "update"];
+const ALL = ["pack", "flag", "flagspam", "say", "heal", "logs", "runtime", "update"];
 const want = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 for (const w of want) if (!ALL.includes(w)) { console.error(`unknown test "${w}" (choose from ${ALL.join(", ")})`); process.exit(2); }
 
@@ -102,7 +101,7 @@ try {
     two.forEach(r => console.log(r.out));
     results.push(["flagspam", two.every(r => r.code === 0)]);
   }
-  for (const name of ["pack", "games", "flag", "say", "heal", "logs"].filter(n => want.includes(n))) {
+  for (const name of ["pack", "flag", "say", "heal", "logs"].filter(n => want.includes(n))) {
     console.log(`\n━━ ${name} ━━`);
     const r = await run("node", [path.join(HERE, `test_${name}.mjs`)], { env });
     results.push([name, r.code === 0]);

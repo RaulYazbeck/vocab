@@ -2,7 +2,7 @@
 // right answers, made when a session or game round ends — 10 %, sure by
 // the 7th roll, 2 a day at most. Entering a session, answering twice and
 // leaving, again and again, earns nothing; a mock's answers neither.
-// Serve the repo (node ../day/run-suite.mjs ../quests/t-lucky.mjs).
+//
 import { openApp } from "../verb-track/browser.mjs";
 const { browser, page, errors } = await openApp();
 let pass = 0, fail = 0;

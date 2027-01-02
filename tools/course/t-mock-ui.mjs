@@ -1,12 +1,12 @@
 // 🎓 The mock exam and Today's texts, in the real app: a mock stopped and carried on through a
 // reload, its recording (two hearings, one cut short, the help and what it costs), my notes,
 // the mark, the result seen again; Today's reading and listening; the logs that keep it all.
-//   node t-mock-ui.mjs [--lang fr] [--shots dir] [--width 360]      (serve the repo root on :8765 first)
+//   node t-mock-ui.mjs [--lang fr] [--shots dir] [--width 360]
 import { openApp } from "../verb-track/browser.mjs";
 const app = process.argv.includes("fr") ? "fr" : "de", FR = app === "fr", arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; }, dir = arg("shots", "");
 let n = 0, bad = 0;
 const ok = (c, m, x) => { if (c) n++; else { bad++; console.log("✗ " + m + (x !== undefined ? "  " + JSON.stringify(x) : "")); } };
-const { browser, page, errors } = await openApp({ course: true, width: +arg("width", 360), height: 740, app });
+const { browser, page, errors } = await openApp({ course: true, width: +arg("width", 360), height: 740, app, clock: "virtual" });
 const text = () => page.evaluate(() => document.getElementById("main-screen").innerText);
 page.setDefaultTimeout(25000);      // (a dialogue of 14 lines, 0.9 s between two: longer than the usual 8 s)
 const home = async () => { await page.evaluate(() => backToMenu()); await page.waitForTimeout(150); return page.evaluate(() => document.body.innerText); };
