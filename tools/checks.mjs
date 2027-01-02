@@ -129,6 +129,7 @@ export const CHECKS = [
   // both apps side by side: every screen has the same parts, and none speaks of the other's language
   C("parity.screens", "both", "tools/fr-parity/t-screens-parity.mjs", []),
   // voice (both apps)
-  ...["pack", "flag", "flagspam", "say", "heal", "logs", "runtime", "update"].map(n => C("audio." + n, "both", "tools/audio/tests/run.mjs", [n], { slow: true })),
+  ...["de", "fr"].map(app => C(`audio.pack-${app}`, app, "tools/audio/tests/run.mjs", ["pack"], { slow: true, env: { LANGS: app } })),
+  ...["flag", "flagspam", "say", "heal", "logs", "runtime", "update"].map(n => C("audio." + n, "both", "tools/audio/tests/run.mjs", [n], { slow: true })),
 ];
 

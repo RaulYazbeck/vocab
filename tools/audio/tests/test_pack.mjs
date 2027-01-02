@@ -45,11 +45,13 @@ for (const lang of (process.env.LANGS || "de,fr").split(",")) {
     const m = AUDIO.manifest, ac = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 24000);
     let good = 0, bad = [], total = 0, shortest = 1e9;
     const entries = Object.entries(m.idx);
-    for (let i = 0; i < entries.length; i += 25) {
-      await Promise.all(entries.slice(i, i + 25).map(async ([key, e]) => {
+    // (file by file, each read once as the app reads it; every clip cut out and decoded on its own)
+    const files = new Map(); for (const x of entries) files.set(x[1][0], [...(files.get(x[1][0]) || []), x]);
+    for (const [shard, list] of files) {
+      const buf = await _audioShardBytes(shard).catch(() => null);
+      for (let i = 0; i < list.length; i += 25) await Promise.all(list.slice(i, i + 25).map(async ([key, e]) => {
         total++;
         try {
-          const buf = await _audioShardBytes(e[0]);
           const a = await ac.decodeAudioData(buf.slice(e[1], e[1] + e[2]));
           if (a.duration > 0.1) { good++; shortest = Math.min(shortest, a.duration); } else bad.push(key);
         } catch (err) { bad.push(key); }

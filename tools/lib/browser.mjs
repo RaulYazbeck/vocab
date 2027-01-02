@@ -51,7 +51,10 @@ function leaveMark(path) {
   window.__mark = () => { let h = 5381; for (const k of Object.keys(localStorage).sort()) for (const s of [k, localStorage.getItem(k)]) for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) | 0; return String(h); };
   if (window !== window.top || !/^http/.test(location.origin) || location.pathname === path) return;
   // (added while the event is on its way: runs after the app's own)
-  for (const e of ["pagehide", "visibilitychange"]) addEventListener(e, () => addEventListener(e, () => { document.cookie = "kept=" + __mark() + "; path=/"; }, { once: true }), true);
+  const mark = () => { document.cookie = "kept=" + __mark() + "; path=/"; };
+  for (const e of ["pagehide", "visibilitychange"]) addEventListener(e, () => addEventListener(e, mark, { once: true }), true);
+  // (the cloud's answer to the last save can still come in while the page goes: what it notes counts too)
+  addEventListener("pagehide", () => { for (const f of ["setItem", "removeItem"]) { const was = Storage.prototype[f]; Storage.prototype[f] = function (...a) { was.apply(this, a); mark(); }; } }, { once: true });
 }
 async function keepStorage(ctx) {
   const newPage = ctx.newPage.bind(ctx), storageState = ctx.storageState.bind(ctx);
