@@ -31,7 +31,7 @@ export function loadCourse({ state = null, real = false, extra = "", lang = LANG
     var S = { words: {}, verb: {}, path: {} }; var __saved = 0;
     function saveState(){ __saved++ }`;
   src += real ? `var window = { matchMedia: () => ({ matches: false }) }; var navigator = {}; Date.now = () => globalThis.__now || new Date().getTime();`
-    : `function shuffle(a){return a} function studyToday(){ return globalThis.__today || "2026-10-18" }
+    : `function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a } function studyToday(){ return globalThis.__today || "2026-10-18" }
     function addDays(d,n){ const x=new Date(String(d).slice(0,10)+"T00:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10) }
     function daysBetween(a,b){ return Math.round((Date.parse(String(b).slice(0,10))-Date.parse(String(a).slice(0,10)))/864e5) }`;
   src += files.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n") + "\n;\n" + extra;
@@ -57,7 +57,7 @@ function loadCourseFr({ state = null, real = false, extra = "" } = {}) {
     var S = { words: {}, verb: {}, path: {} }; var __saved = 0;
     function saveState(){ __saved++ }`;
   src += real ? `var window = { matchMedia: () => ({ matches: false }) }; var navigator = {}; Date.now = () => globalThis.__now || new Date().getTime();`
-    : `function shuffle(a){return a} function studyToday(){ return globalThis.__today || "2026-10-18" }
+    : `function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a } function studyToday(){ return globalThis.__today || "2026-10-18" }
     function addDays(d,n){ const x=new Date(String(d).slice(0,10)+"T00:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10) }
     function daysBetween(a,b){ return Math.round((Date.parse(String(b).slice(0,10))-Date.parse(String(a).slice(0,10)))/864e5) }`;
   src += files.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n") + "\n;\n" + extra;

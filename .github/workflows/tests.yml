@@ -34,11 +34,32 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
+      # (kept from one run to the next: Ubuntu's server once took 19 minutes to hand them over)
+      - name: Which machine this is
+        id: machine
+        run: echo "key=tools-$ImageOS-$ImageVersion-${{ hashFiles('tools/audio/tests/package-lock.json') }}" >> "$GITHUB_OUTPUT"
+      - name: The browser and the sound tools, if kept
+        id: kept
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/debs
+          key: ${{ steps.machine.outputs.key }}
       - name: The browser and the sound tools
+        env:
+          KEPT: ${{ steps.kept.outputs.cache-hit }}
         run: |
-          (cd tools/audio/tests && npm ci --no-audit --no-fund)
-          (cd tools/audio/tests && npx playwright-core install --with-deps chromium)
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          cd tools/audio/tests
+          npm ci --no-audit --no-fund
+          if [ "$KEPT" != true ] || ! sudo dpkg -i ~/debs/*.deb > /dev/null; then
+            echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99keep
+            sudo rm -f /var/cache/apt/archives/*.deb
+            npx playwright-core install --with-deps chromium
+            sudo apt-get install -y --no-install-recommends ffmpeg
+            mkdir -p ~/debs && cp /var/cache/apt/archives/*.deb ~/debs/
+          fi
+          ffmpeg -version | head -1
           echo "PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright" >> "$GITHUB_ENV"
       - name: The day and the dice
         env:

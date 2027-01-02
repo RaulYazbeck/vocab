@@ -12,6 +12,7 @@
 // from there. A script that sets its own clock (page.clock…) or its own dice
 // keeps them. import "../lib/time.mjs" is enough; check-all gives it to every
 // check (also those without a browser).
+import vm from "node:vm";
 const DAY = "2027-01-13"; // (an ordinary Wednesday; the nightly run on GitHub goes through the other days)
 export const TEST_DATE = process.env.TEST_DATE || DAY;
 export const TEST_SEED = process.env.TEST_SEED === "random" ? Math.floor(Math.random() * 1e6) : +(process.env.TEST_SEED || 1);
@@ -29,7 +30,19 @@ export function setDayAndDice([off, seed]) {
   let a = seed >>> 0;
   Math.random = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-if (globalThis.__testOffset === undefined) { globalThis.__testOffset = OFFSET; setDayAndDice([OFFSET, TEST_SEED]); }
+if (globalThis.__testOffset === undefined) {
+  globalThis.__testOffset = OFFSET; setDayAndDice([OFFSET, TEST_SEED]);
+  // The app's files loaded without a browser run in a world of their own (node:vm), with
+  // its own Date and dice: the same day and the same dice there, unless the test gives it others.
+  const own = (c, k) => Object.prototype.hasOwnProperty.call(c, k);
+  const was = vm.createContext;
+  vm.createContext = (c = {}, ...a) => {
+    const date = !own(c, "Date"), dice = !own(c, "Math"), ctx = was(c, ...a);
+    if (dice) vm.runInContext("(r => { Math.random = r; })", ctx)(() => Math.random());
+    if (date && OFFSET) vm.runInContext("(off => { const R = Date; globalThis.Date = class Date extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + off); } static now() { return R.now() + off; } }; })", ctx)(OFFSET);
+    return ctx;
+  };
+}
 
 // check-all --map: the app's functions this process itself ran (the checks without a browser).
 if (process.env.COVER && !globalThis.__cover) {

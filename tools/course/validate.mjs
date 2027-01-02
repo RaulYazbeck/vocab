@@ -128,6 +128,14 @@ Object.values(CX.sets).forEach(set => {
   if (set.gen) {
     const items = C.cxGenItems(set, set.n || 10);
     ok(items.length >= 8, `${tag}: the generator gives 8+ items (${items.length})`);
+    // (whatever the dice, loaded ones too — a high or a low throw nearly every time:
+    // as long as it says, no question twice. Fair dice show a short drill once in hundreds)
+    const fair = Math.random; let k = 0;
+    Math.random = () => { k++; const r = fair(); return k % 3 ? r ** 6 : 1 - r ** 6 * 0.999 - 1e-9; };
+    const many = Array.from({ length: 40 }, () => C.cxGenItems(set, set.n || 10)); Math.random = fair;
+    const sizes = [...new Set(many.map(l => l.length))];
+    ok(sizes.length === 1 && sizes[0] >= 8, `${tag}: 40 draws, always as many items (${sizes.join(", ")})`);
+    ok(many.every(l => new Set(l.map(it => it.q)).size === l.length), `${tag}: no question twice in a drill`);
     (set.r || []).forEach(r => ok(ruleOk(r), `${tag}: rule ${r}`));
     const tense = set.gen.tense || "pr";
     ok(["pr", "pt", "im", "pf", "pq", "k2"].includes(tense), `${tag}: tense ${tense}`);

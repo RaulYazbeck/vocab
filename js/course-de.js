@@ -1324,10 +1324,16 @@ function cxGenItems(set, n = 10) {
   const out = [], persons = g.persons || (CX_FR ? CXF.genPersons(t) : t === "im" ? ["du", "ihr", "Sie"] : ["ich", "du", "er", "wir", "ihr", "sie"]);
   const verbs = g.verbs.map(vxVerb).filter(Boolean);
   const q = (x, p) => CX_FR ? CXF.genQ(x, t, p) : t === "im" ? `${label[p] || p} ___! (${x.inf})` : `${label[p] || p} ___ (${x.inf})`;
-  for (let i = 0; i < n * 3 && out.length < n && verbs.length; i++) {
-    const x = verbs[i % verbs.length], p = persons[Math.floor(Math.random() * persons.length)];
-    const f = cxGenForm(x, t, p);
-    if (!f || out.some(o => o.q === q(x, p))) continue;
+  // (each verb goes through its persons in its own order: no question twice, and
+  // the drill is always as long as it says — drawn blindly, haben and sein gave 7 of 8)
+  const left = new Map();
+  for (let i = 0, none = 0; out.length < n && none < verbs.length; i++) {
+    const x = verbs[i % verbs.length];
+    if (!left.has(x)) left.set(x, shuffle(persons.slice()));
+    let f = null, p;
+    while (!f && left.get(x).length) { p = left.get(x).pop(); f = out.some(o => o.q === q(x, p)) ? null : cxGenForm(x, t, p); }
+    if (!f) { none++; continue; }
+    none = 0;
     out.push({ k: "type", q: q(x, p), a: f.acc || [f.ans], r: set.r || [], gen: true, inf: x.inf, p, t });
   }
   return out;
@@ -1345,7 +1351,7 @@ function cxTiles(set, item) {
   const tiles = src.map((w, i) => i === 0 && !item.cap && (set.low || cxSmallStart(w)) ? w.toLowerCase() : w);
   const have = new Set(tiles.map(w => w.toLowerCase()));
   const given = (item.d || set.d || []).filter(w => !have.has(String(w).toLowerCase()));
-  const extra = shuffle([...given, ...cxDecoys(set, item, have).filter(w => !given.some(g => String(g).toLowerCase() === w.toLowerCase()))].slice()).slice(0, given.length ? 3 : 2);
+  const extra = shuffle(cxSameFew(item, [...given, ...cxDecoys(set, item, have).filter(w => !given.some(g => String(g).toLowerCase() === w.toLowerCase()))], given.length ? 3 : 2));
   return { tiles, extra };
 }
 // Decoys for a build-it item (13 Nov 2026): the cue's words that the answer
@@ -1361,9 +1367,13 @@ function cxDecoys(set, item, have) {
     if (!w || !new RegExp(`^[${CX_LET}]+$`).test(w) || have.has(w.toLowerCase()) || used.has(cxLoose(w)) || out.some(x => x.toLowerCase() === w.toLowerCase())) return;
     out.push(w);
   }));
-  // (the same few every time for an item: by its text, not at random)
-  const h = [...String(item.q || item.w.join(" "))].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  return out.map((w, i) => ({ w, k: (h + i * 2654435761) >>> 0 })).sort((a, b) => a.k - b.k).slice(0, 2).map(x => x.w);
+  return cxSameFew(item, out, 2);
+}
+// The same few of these words every time for an item: by its text, not at random
+// (wrong words that change from one time to the next show which ones are right).
+function cxSameFew(item, words, n) {
+  const h = [...String(item.q || (item.w || []).join(" "))].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  return words.map((w, i) => ({ w, k: (h + i * 2654435761) >>> 0 })).sort((a, b) => a.k - b.k).slice(0, n).map(x => x.w);
 }
 // A compose item built from tiles shows no cue: its words are the tiles. What
 // of the cue no tile says stays, as one quiet line (30 Dec 2026):
