@@ -94,7 +94,7 @@ cxTexts([
       { q: "Où sont les voitures de première classe ?", o: ["à l'avant du train", "au milieu du train", "à l'arrière du train"], why: "«Les voitures de première classe sont **en tête du train**.»" },
       { q: "On peut manger au restaurant du train.", o: ["Faux", "Vrai"], why: "«**Il n'y a pas de restaurant** dans ce train.»" },
     ],
-    gloss: [["la voie", "la vía"], ["en tête", "al frente"], ["le hall", "el vestíbulo"]] },
+    gloss: [["la voie", "la vía", "other"], ["en tête", "al frente"], ["le hall", "el vestíbulo"]] },
 
   { id: "ls.m.party", k: "listen", lv: "A2", mock: true, sec: "s1.time", kind: "Mensaje de voz de una amiga", title: "L'anniversaire de Samir",
     lines: ["Coucou, c'est Julie !", "Je t'appelle pour l'anniversaire de Samir. Il va avoir trente ans samedi, mais il ne sait pas qu'on prépare une fête.", "On se retrouve chez moi à dix-neuf heures. Lui, il arrive à vingt heures, il croit qu'on dîne à deux.", "Pour le cadeau, on lui offre une guitare. Chacun donne quinze euros.", "Tu peux apporter un dessert ? Pas de gâteau, ma mère en fait un. Une salade de fruits, par exemple.", "Et surtout, ne lui dis rien ! Bisous."],
@@ -202,7 +202,7 @@ cxTexts([
       { q: "C'est normal de rater la première crêpe.", o: ["Vrai", "Faux"], why: "«La première crêpe est **toujours ratée**, c'est normal.»" },
       { q: "Comment est-ce que son mari mange les crêpes ?", o: ["avec du fromage", "avec du citron", "avec du beurre"], why: "«Mon mari, lui, **préfère le fromage**.»" },
     ],
-    gloss: [["le saladier", "el tazón grande"], ["la farine", "la harina"], ["la pâte", "la masa"], ["mélanger", "mezclar"], ["la poêle", "la sartén"], ["raté", "fallido, que salió mal"]] },
+    gloss: [["le saladier", "el tazón grande"], ["la farine", "la harina"], ["la pâte", "la masa"], ["mélanger", "mezclar"], ["la poêle", "la sartén"], ["raté", "fallido, que salió mal", "other"]] },
 
   { id: "ls.parking", k: "listen", lv: "A2", sec: "s1.prep", kind: "Conversación por teléfono", title: "Je suis devant chez toi", voices: { "Simon": "m" },
     lines: [["Simon", "Allô, Jeanne ? Je suis en bas de chez toi, mais je ne trouve pas la porte."], ["Jeanne", "Tu es de quel côté ? Devant la pharmacie ?"], ["Simon", "Non, à côté d'une école, avec un grand arbre."], ["Jeanne", "Alors, tu es derrière l'immeuble. Fais le tour, passe entre l'école et le garage."], ["Simon", "D'accord, je marche… Je vois une porte verte."], ["Jeanne", "Ce n'est pas la bonne, c'est la cave. Continue jusqu'à la porte bleue, en face de l'arrêt de bus."], ["Simon", "Ça y est. Il y a un code ?"], ["Jeanne", "Oui, 47 B 12. Ensuite, monte au quatrième, c'est la porte de gauche. L'ascenseur est au fond, derrière l'escalier."], ["Simon", "Le quatrième ? Avec ta machine à coudre dans les bras, heureusement, il y a un ascenseur !"], ["Jeanne", "Ah… Il est en panne depuis hier. Attends-moi, je descends !"]],
@@ -268,7 +268,7 @@ cxTexts([
       { q: "Elle peut attendre la voiture jusqu'à vendredi.", o: ["Vrai", "Faux"], why: "«**Je n'en ai pas besoin avant vendredi.**»" },
       { q: "Quand est-ce qu'on peut la rappeler ?", o: ["le soir aussi", "le matin seulement", "vendredi seulement"], why: "«Merci de me rappeler, **même tard**.»" },
     ],
-    gloss: [["les freins", "los frenos"], ["joindre", "localizar, contactar"], ["récupérer", "recuperar, recoger"], ["le siège", "el asiento"], ["ce n'est pas grave", "no hay problema"]] },
+    gloss: [["les freins", "los frenos"], ["joindre", "localizar, contactar"], ["récupérer", "recuperar, recoger"], ["le siège", "el asiento", "other"], ["ce n'est pas grave", "no hay problema"]] },
 
   { id: "ls.waiter", k: "listen", lv: "A2", sec: "s1.tout", kind: "Conversación en un restaurante", title: "Une table pour huit", voices: { "Le serveur": "m" },
     lines: [["Le serveur", "Bonsoir, madame. Vous avez réservé ?"], ["La cliente", "Oui, au nom de Benali, pour huit personnes. On a un petit problème : on est dix."], ["Le serveur", "Dix… Toutes les grandes tables sont prises. Je peux vous donner deux tables de cinq, l'une à côté de l'autre."], ["La cliente", "C'est parfait. Dites-moi, plusieurs personnes ne mangent pas de viande. Qu'est-ce que vous avez pour elles ?"], ["Le serveur", "Chaque jour, nous avons deux plats végétariens. Ce soir, c'est un gratin de légumes ou des lasagnes aux champignons."], ["La cliente", "Très bien. Et est-ce qu'on peut payer séparément ?"], ["Le serveur", "Dix additions, c'est difficile. Mais chacun peut payer sa part par carte, si vous me dites les montants."], ["La cliente", "D'accord. Une dernière chose : c'est l'anniversaire de mon père. Vous avez quelques bougies ?"], ["Le serveur", "Bien sûr. Il a quel âge ?"], ["La cliente", "Soixante-dix-huit ans. Mais une seule bougie, ça suffit !"]],
@@ -335,7 +335,7 @@ cxTexts([
       { q: "D'autres personnes ont donné la même réponse.", o: ["Vrai", "Faux"], why: "«Vous êtes **la onzième personne** à me le dire ce matin.»" },
       { q: "Pourquoi est-ce qu'elle vient plus souvent qu'avant ?", o: ["C'est moins bruyant.", "Les magasins sont plus beaux.", "Le bus est plus rapide."], why: "«Avant, **je ne m'entendais pas parler**»: los coches hacían mucho ruido." },
     ],
-    gloss: [["l'enquête", "la encuesta"], ["d'ailleurs", "por cierto"], ["l'opticien", "el óptico (chez l'opticien: en la óptica)"], ["la vitrine", "el aparador"], ["interdire", "prohibir"]] },
+    gloss: [["l'enquête", "la encuesta", "other"], ["d'ailleurs", "por cierto"], ["l'opticien", "el óptico (chez l'opticien: en la óptica)"], ["la vitrine", "el aparador"], ["interdire", "prohibir"]] },
 
   { id: "ls.bankcard", k: "listen", lv: "B1", sec: "s3.office", kind: "Llamada al banco", title: "Carte perdue", voices: { "M. Diallo": "m" },
     lines: [["La conseillère", "Service des cartes perdues, bonjour. Puis-je avoir votre nom et votre date de naissance ?"], ["M. Diallo", "Ibrahim Diallo, 4 mai 1988. Je ne trouve plus ma carte depuis hier soir."], ["La conseillère", "Vous l'avez utilisée où pour la dernière fois ?"], ["M. Diallo", "Dans une station-service, vers vingt heures. J'ai téléphoné là-bas, ils ne l'ont pas."], ["La conseillère", "Je vois ici un paiement de quarante-six euros à 20 h 05, et un autre de douze euros ce matin, dans une boulangerie de Rouen."], ["M. Diallo", "Ce matin ? J'étais chez moi, au Havre !"], ["La conseillère", "Dans ce cas, je bloque la carte tout de suite. Vous recevrez la nouvelle carte dans cinq jours ouvrables. Elle aura un autre code, qui arrivera dans une lettre séparée."], ["M. Diallo", "Et les douze euros ?"], ["La conseillère", "La banque vous remboursera. Remplissez le formulaire sur notre site et déclarez le vol à la police. Gardez bien le papier qu'on vous donnera."], ["M. Diallo", "Comment est-ce que je paie en attendant ?"], ["La conseillère", "Vous pouvez retirer de l'argent dans votre agence, avec votre passeport."]],
@@ -401,7 +401,7 @@ cxTexts([
       { q: "De quoi est-ce que Manon a peur ?", o: ["que les gens les croient malhonnêtes", "que le chien mange les œufs", "que la tente soit trop petite"], why: "«Ils vont **nous prendre pour des voleurs**.»" },
       { q: "Manon a réussi à acheter du pain.", o: ["Faux", "Vrai"], why: "«Non, j'ai voulu, mais **le magasin fermait à dix-neuf heures**.»" },
     ],
-    gloss: [["le réseau", "la señal"], ["la ferme", "la granja"], ["le panneau", "el letrero"], ["le champ", "el campo"], ["le voleur", "el ladrón"], ["malhonnête", "deshonesto"]] },
+    gloss: [["le réseau", "la señal", "other"], ["la ferme", "la granja"], ["le panneau", "el letrero"], ["le champ", "el campo"], ["le voleur", "el ladrón"], ["malhonnête", "deshonesto"]] },
 
   { id: "ls.spokenfr", k: "listen", lv: "B1", sec: "s2.oral", kind: "Mensaje de voz de una amiga", title: "Du coup, t'es libre samedi ?",
     lines: ["Coucou, c'est Lou ! Bon, je t'appelle parce que j'ai un petit souci. En fait, samedi, je déménage, et mon frère, qui devait conduire le camion, s'est cassé le poignet au handball.", "Du coup, je me demandais si t'étais libre. T'as le permis, non ? Le camion, il est pas énorme, c'est comme une grosse voiture. Enfin, une très grosse voiture.", "Y a pas grand-chose à porter, les copains s'occupent des meubles. Toi, tu conduis, tu mets de la musique, et voilà.", "Je sais que t'aimes pas conduire dans Paris, mais on part à sept heures du mat', y aura personne. Et puis, le nouvel appart est à Montreuil, c'est vraiment à côté.", "Le soir, je paie les pizzas pour tout le monde. J'ai pas encore de table, donc on mangera par terre, ça fera pique-nique.", "Si tu peux pas, c'est pas grave, mais dis-le-moi avant demain midi, hein, parce que je dois donner un nom à l'agence. Allez, bisous !"],
@@ -412,7 +412,7 @@ cxTexts([
       { q: "Le soir, ils mangeront au restaurant.", o: ["Faux", "Vrai"], why: "«J'ai pas encore de table, donc **on mangera par terre**.»" },
       { q: "Pourquoi est-ce qu'il doit répondre vite ?", o: ["Lou doit dire qui conduira.", "Lou part demain midi.", "Les pizzas doivent être commandées."], why: "«… parce que **je dois donner un nom à l'agence**.»" },
     ],
-    gloss: [["sept heures du mat'", "las siete de la mañana"], ["le souci", "el problema"], ["du coup", "entonces, por eso"], ["le poignet", "la muñeca (de la mano)"], ["le permis", "la licencia (de manejo)"], ["par terre", "en el piso"], ["l'agence", "(aquí) la agencia de renta"]] },
+    gloss: [["sept heures du mat'", "las siete de la mañana"], ["le souci", "el problema", "other"], ["du coup", "entonces, por eso"], ["le poignet", "la muñeca (de la mano)"], ["le permis", "la licencia (de manejo)"], ["par terre", "en el piso"], ["l'agence", "(aquí) la agencia de renta"]] },
 
   { id: "ls.someone", k: "listen", lv: "B1", sec: "s2.indef", kind: "Entrevista en la radio", title: "Le pianiste de la gare", voices: { "Gaspard": "m" },
     lines: [["La journaliste", "Dans le hall de la gare de Nantes, il y a un piano. N'importe qui peut s'y asseoir. Gaspard, vous êtes agent de nettoyage ici, et vous en jouez tous les matins."], ["Gaspard", "De cinq heures à cinq heures et quart, avant que le travail commence. À ce moment-là, il n'y a presque personne."], ["La journaliste", "Quelqu'un vous a appris ?"], ["Gaspard", "Personne. J'ai regardé des vidéos et j'ai posé mes doigts n'importe où, jusqu'à ce que ça ressemble à quelque chose. Il m'a fallu deux ans."], ["La journaliste", "Et puis, il y a eu cette vidéo."], ["Gaspard", "Oui. Une voyageuse m'a filmé sans rien dire. En une semaine, quatre millions de personnes l'ont vue ! Une école de musique m'a proposé des cours gratuits."], ["La journaliste", "Vous allez changer de métier ?"], ["Gaspard", "On me le demande partout. Non, j'aime la gare. Quand quelqu'un rate son train, il s'assoit, il écoute, et il oublie un peu. Dans une salle de concert, les gens ont payé, ils attendent quelque chose. Ici, ils n'attendent rien. C'est plus beau."], ["La journaliste", "Vous nous jouez un morceau ?"], ["Gaspard", "Volontiers. Mais vite, mon chef arrive dans cinq minutes."]],
@@ -423,5 +423,5 @@ cxTexts([
       { q: "Qu'est-ce qui a changé après la vidéo ?", o: ["On lui a offert des cours.", "Il a donné des concerts.", "Il a eu un nouveau chef."], why: "«Une école de musique **m'a proposé des cours gratuits**.»" },
       { q: "Pourquoi préfère-t-il jouer à la gare ?", o: ["Les gens n'y attendent rien de lui.", "Il y gagne plus d'argent.", "Il y a plus de monde."], why: "«Ici, **ils n'attendent rien**. C'est plus beau.»" },
     ],
-    gloss: [["n'importe qui", "cualquiera"], ["l'agent de nettoyage", "el empleado de limpieza"], ["le doigt", "el dedo"], ["rater", "perder (el tren)"], ["le morceau", "la pieza (de música)"]] },
+    gloss: [["n'importe qui", "cualquiera"], ["l'agent de nettoyage", "el empleado de limpieza"], ["le doigt", "el dedo"], ["rater", "perder (el tren)"], ["le morceau", "la pieza (de música)", "other"]] },
 ]);

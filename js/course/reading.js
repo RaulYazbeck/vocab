@@ -65,7 +65,7 @@ cxTexts([
       { q: "Das Zweifrankenstück bekommt man am Schluss zurück.", o: ["Richtig", "Falsch"], why: "The locker needs the coin, but «Sie bekommen es **zurück**»." },
       { q: "Das Bad schließt um 20 Uhr. Wann muss man aus dem Wasser?", o: ["um 19.30 Uhr", "um 20 Uhr", "um 20.30 Uhr"], why: "«**Eine halbe Stunde bevor** wir schließen.»" },
     ],
-    gloss: [["das Becken", "pool"], ["die Garderobe", "changing room"], ["die Wiese", "lawn"], ["die Wertsachen", "valuables"]] },
+    gloss: [["das Becken", "pool"], ["die Garderobe", "changing room", "other"], ["die Wiese", "lawn"], ["die Wertsachen", "valuables"]] },
 
   { id: "rd.repair", k: "read", lv: "A2", sec: "s1.comp", kind: "Short article", title: "Reparieren statt wegwerfen",
     lines: ["Am ersten Samstag im Monat ist im Quartierzentrum viel los: Auf den Tischen liegen Lampen, Radios und Hosen, und überall wird geschraubt und genäht. Im «Repair-Café» helfen Freiwillige den Besuchern, ihre kaputten Sachen zu reparieren.", "«Die meisten Geräte sind gar nicht richtig kaputt», sagt Heinz Brunner. Der pensionierte Elektriker ist von Anfang an dabei. «Oft ist nur ein Kabel locker. Das dauert fünf Minuten.» Schwieriger sind neue Geräte: Viele kann man gar nicht mehr öffnen.", "Die Hilfe ist gratis, nur neue Teile muss man selbst bezahlen. Wer will, wirft etwas in die Kaffeekasse. Und während man wartet, gibt es Kuchen. Für einige ist das sogar der wichtigste Grund, zu kommen."],
@@ -265,7 +265,7 @@ cxTexts([
       { q: "Warum war die Großmutter 1964 enttäuscht?", o: ["Sie erfuhr weniger von den anderen.", "Das neue Telefon war zu teuer.", "Sie konnte es nicht bedienen."], why: "«**Jetzt weiß man ja gar nichts mehr**»: before, the whole village shared the news." },
       { q: "Was macht Hans heute oft, wenn jemand anruft?", o: ["Er geht nicht ans Telefon.", "Er geht nach draußen.", "Er ruft sofort zurück."], why: "«Wenn es klingelt, **nehme ich meistens nicht ab**.»" },
     ],
-    gloss: [["die Wirtin", "landlady (of a restaurant)"], ["das Nachthemd", "nightshirt"], ["die Verbindung", "connection, line"], ["klatschen", "to clap"], ["abnehmen", "to answer (the phone)"]] },
+    gloss: [["die Wirtin", "landlady (of a restaurant)"], ["das Nachthemd", "nightshirt"], ["die Verbindung", "connection, line"], ["klatschen", "to clap"], ["abnehmen", "to answer (the phone)", "other"]] },
 
   { id: "rd.lamp", k: "read", lv: "B1", sec: "s2.k2", kind: "Email to an online shop", title: "Die falsche Lampe",
     lines: ["Guten Tag", "Am 2. November habe ich bei Ihnen eine grüne Stehlampe bestellt (Bestellnummer 48 213). Gestern ist das Paket endlich angekommen, zehn Tage später als versprochen. Leider ist die Lampe nicht grün, sondern orange, und der Schirm hat auf einer Seite ein kleines Loch.", "Ich hätte gern die Lampe, die ich bestellt habe. Könnten Sie mir bitte sagen, wie lange das dauern würde? Ich bräuchte sie spätestens am 20. Dezember, denn sie ist ein Geschenk. Wenn das nicht möglich ist, möchte ich mein Geld zurück.", "Außerdem wäre ich froh, wenn Sie die falsche Lampe bei mir abholen würden. Das Paket ist sehr groß, und ich habe kein Auto.", "Ich bestelle seit Jahren bei Ihnen und war immer zufrieden. Deshalb hoffe ich, dass wir auch dieses Mal eine gute Lösung finden.", "Freundliche Grüße, Katrin Wyss", "PS: Ein Foto vom Loch hänge ich an."],

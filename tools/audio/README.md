@@ -291,9 +291,15 @@ French app is unchanged. Tested by `tests/run.mjs say`.
   sentence, the one just heard already chosen. The flag is the line (one clip), the sentence and its second go into the note:
   `line | «sentence» (0:11) note`; two sentences of one line are two notes. While the text is still hidden
   (an exercise's questions open, the mock) it shows times only, and the ⚑ at the edge stays away: its sheet shows the text.
-- **Flagging in the app:** after a recording plays, a small ⚑ shows at the
-  right edge for a few seconds. Tap it, add a note if you like ("French
-  accent", "cut off"). Settings → Account → For developers → "Copy voice log"
+- **Flagging in the app:** a card that has just said a recording has a small ⚑ in its row of
+  buttons, next to ✏️ (`audioFlagBtnHtml`, audio.js). It names the last thing heard — the word, or the
+  example you tapped — and isn't there when that was the phone's own voice, with Sound off or in 👵 Grandma
+  mode; amber once flagged. Where a screen has no such row (a game's quick rounds, a sentence tapped in a
+  sheet) it is a small tab at the right edge for a few seconds. Tapped, it says the recording again and asks
+  what is wrong: one tap for the usual reasons (`AUDIO_WHY`: accent is wrong, voice cut off, wrong word,
+  unclear), a line for anything else, all optional. They are the flag's note, in English in both apps:
+  `text | accent is wrong · voice cut off · the end is swallowed`. Tapped again on one already flagged: change it,
+  or "It sounds fine: remove the flag". Settings → Account → For developers → "Copy voice log"
   copies the flagged recordings together with the phrases that had no
   recording. **Copying changes nothing: an entry leaves by itself once it is
   fixed** — a flag when this device's pack has a newer recording than the one
@@ -442,7 +448,7 @@ misbehaves on purpose (rate limits, errors, near-silence, cut-off clips).
 - **pack:** the published packs in the app: download, every deck text finds its
   recording, every clip decodes, sound starts fast, no page errors.
 - **games:** every game in both languages, no page errors.
-- **flag:** the ⚑ flag and the "Copy voice log" row, with the word edits it copies along.
+- **flag:** the ⚑ beside the word and at the edge, its sheet, and the "Copy voice log" row, with the word edits it copies along.
 - **say:** hearing German in the exercises: nothing said or tappable while a
   question is asked; after it, the whole right sentence said once and tappable
   (course drill, sheet quiz, a sheet's tables, the games' lesson card); a

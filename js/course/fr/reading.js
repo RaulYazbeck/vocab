@@ -119,7 +119,7 @@ cxTexts([
       { q: "Et s'il pleut mardi ?", o: ["Ils partent deux jours plus tard.", "Ils restent à l'école toute l'année.", "Ils partent quand même."], why: "«S'il pleut, nous y allons **jeudi**.»" },
       { q: "Que doivent faire les parents libres ce jour-là ?", o: ["écrire à madame Garnier", "préparer un repas pour la classe", "attendre un message mardi"], why: "«Si vous êtes libre, **écrivez-moi** avant vendredi.»" },
     ],
-    gloss: [["la sortie", "la excursión"], ["le parc animalier", "parque de animales"], ["accompagner", "acompañar"]] },
+    gloss: [["la sortie", "la excursión", "other"], ["le parc animalier", "parque de animales"], ["accompagner", "acompañar"]] },
 
   { id: "rd.m.parcel", k: "read", lv: "A2", mock: true, sec: "s1.modal", kind: "Aviso en tu puerta", title: "Avis de passage",
     lines: ["Bonjour madame Rivas,", "Nous sommes passés aujourd'hui à 10 h 40 pour vous donner un colis, mais il n'y avait personne. Il est trop grand pour votre boîte aux lettres.", "Vous pouvez le retirer dès demain, à partir de 14 heures, au bureau de poste de la place du Marché. Apportez cet avis et une pièce d'identité. Nous gardons le colis quinze jours ; après, il repart chez l'expéditeur.", "Vous ne pouvez pas venir ? Signez au dos, et une autre personne peut le prendre pour vous.", "Vous préférez une deuxième livraison ? C'est gratuit : choisissez le jour sur notre site."],
@@ -152,7 +152,7 @@ cxTexts([
       { q: "De quoi ont peur certains commerçants ?", o: ["de ne plus avoir assez de places pour les voitures", "du bruit des voisins", "de vendre moins de légumes"], why: "«craignent qu'on **manque bientôt de places de parking**»" },
       { q: "Selma pense que le jardin va continuer.", o: ["Vrai", "Faux"], why: "Pidió manzanos «qui ne donneront des fruits **que dans trois ans**»." },
     ],
-    gloss: [["pousser", "crecer (una planta)"], ["le toit", "el techo"], ["craindre", "temer"], ["ravi", "encantado"]] },
+    gloss: [["pousser", "crecer (una planta)", "other"], ["le toit", "el techo"], ["craindre", "temer"], ["ravi", "encantado"]] },
 
   { id: "rd.m.letter", k: "read", lv: "B1", mock: true, sec: "s2.disc", kind: "Carta de la universidad", title: "Votre inscription",
     lines: ["Monsieur Navarro,", "Nous avons bien reçu votre demande d'inscription au cours de français du soir et nous vous en remercions. Pour que votre dossier soit complet, il nous manque encore deux documents : une copie de votre titre de séjour et le résultat de votre test de niveau.", "Vous pouvez nous les envoyer par mail ou les déposer à l'accueil, au plus tard le 30 septembre. Passé ce délai, votre place sera donnée à une autre personne : la liste d'attente est longue.", "Si vous n'avez pas encore passé le test, ne vous inquiétez pas. Il aura lieu dans nos locaux le 20 septembre à 18 heures et dure une quarantaine de minutes. Il est gratuit, mais il faut s'inscrire.", "Enfin, le paiement ne se fait qu'au premier cours. N'envoyez donc pas de chèque.", "Cordialement, le service des inscriptions"],
@@ -392,7 +392,7 @@ cxTexts([
       { q: "Si on ne dort pas, il faut rester au lit.", o: ["Faux", "Vrai"], why: "«… après vingt minutes ? **Levez-vous**, lisez quelques pages.»" },
       { q: "Qu'est-ce qu'il faut faire avant de voir le médecin ?", o: ["écrire ses heures de sommeil", "prendre un médicament", "attendre une semaine sans café"], why: "«Avant le rendez-vous, **notez** pendant une semaine **à quelles heures vous dormez**.»" },
     ],
-    gloss: [["le sommeil", "el sueño (de dormir)"], ["frais, fraîche", "fresco, fresca"], ["la pièce", "el cuarto"], ["l'oreiller", "la almohada"], ["hors de", "fuera de"]] },
+    gloss: [["le sommeil", "el sueño (de dormir)"], ["frais, fraîche", "fresco, fresca"], ["la pièce", "el cuarto", "other"], ["l'oreiller", "la almohada"], ["hors de", "fuera de"]] },
 
   // ── más para leer, B1 ──
   { id: "rd.m.bikes", k: "read", lv: "B1", mock: true, sec: "s2.rel", kind: "Condiciones de renta", title: "Louer un vélo : ce qu'il faut savoir",
@@ -404,7 +404,7 @@ cxTexts([
       { q: "Que faut-il montrer si le vélo est volé ?", o: ["les deux clés", "les deux cadenas", "une photo du vélo"], why: "«… si vous ne pouvez pas **nous montrer les deux clés**, vous devrez le payer.»" },
       { q: "Vous arrivez à 21 heures. Où laissez-vous le vélo ?", o: ["à l'hôtel", "devant le magasin", "chez vous"], why: "«Ceux qui rentrent plus tard peuvent laisser leur vélo **à l'hôtel d'en face**.»" },
     ],
-    gloss: [["la caution", "el depósito"], ["le pneu crevé", "la llanta ponchada"], ["le cadenas", "el candado"], ["le vol", "el robo"], ["prévenir", "avisar"]] },
+    gloss: [["la caution", "el depósito"], ["le pneu crevé", "la llanta ponchada"], ["le cadenas", "el candado"], ["le vol", "el robo", "other"], ["prévenir", "avisar"]] },
 
   { id: "rd.m.choir", k: "read", lv: "B1", mock: true, sec: "s2.sjuse", kind: "Correo de un coro", title: "Je veux que nous chantions encore",
     lines: ["Chers choristes,", "Notre concert de juin a été magnifique, et vous êtes tous venus malgré la grève des trains. Merci ! Je pense que c'était notre plus beau concert.", "Malheureusement, j'ai aussi une mauvaise nouvelle : la salle où nous répétons depuis douze ans est à vendre, et nous devrons partir en décembre. Il faut donc que nous trouvions une autre solution avant l'hiver.", "La mairie nous propose la salle des fêtes, mais seulement le lundi. Je ne crois pas que ce soit possible pour tout le monde. L'église Saint-Paul nous accueillerait le jeudi, comme maintenant, mais elle n'est pas chauffée.", "J'aimerais que chacun me dise ce qu'il préfère. Il est important que vous répondiez avant le 10 septembre, même si vous n'avez pas d'avis.", "Et si quelqu'un connaît une école, un garage ou un cinéma vide, qu'il m'appelle !", "Amicalement, Hélène Faure, cheffe de chœur"],
@@ -415,7 +415,7 @@ cxTexts([
       { q: "En ce moment, la chorale répète le lundi.", o: ["Faux", "Vrai"], why: "«L'église Saint-Paul nous accueillerait **le jeudi, comme maintenant**.»" },
       { q: "Qui doit répondre à Hélène ?", o: ["tous les membres", "ceux qui préfèrent l'église", "ceux qui connaissent une école"], why: "«Il est important que vous répondiez …, **même si vous n'avez pas d'avis**.»" },
     ],
-    gloss: [["la chorale", "el coro"], ["répéter", "ensayar"], ["la grève", "la huelga"], ["chauffé", "con calefacción"], ["l'avis", "la opinión"]] },
+    gloss: [["la chorale", "el coro"], ["répéter", "ensayar", "other"], ["la grève", "la huelga"], ["chauffé", "con calefacción"], ["l'avis", "la opinión"]] },
 
   { id: "rd.m.nap", k: "read", lv: "B1", mock: true, sec: "s3.opinion", kind: "Artículo de opinión", title: "Laissez-nous dormir au travail !",
     lines: ["Au Japon, un employé qui s'endort à son bureau n'est pas forcément mal vu : on pense qu'il a beaucoup travaillé. En France, on le réveille, et il s'excuse. Pourtant, à mon avis, c'est nous qui avons tort.", "D'abord, la fatigue coûte cher. Après le déjeuner, on lit trois fois la même phrase et on fait des erreurs qu'il faut corriger le lendemain. Une sieste de vingt minutes suffit pour retrouver son attention. Si elle dure plus longtemps, en revanche, on se réveille de mauvaise humeur.", "Certes, toutes les entreprises n'ont pas la place d'installer des lits. Mais il n'en faut pas : une pièce calme et trois fauteuils font l'affaire. Une imprimerie de Nantes a essayé. Au début, personne n'osait entrer dans la pièce, jusqu'au jour où la directrice y a été vue, en chaussettes. Depuis, il faut réserver.", "On me répondra que les gens n'ont qu'à dormir la nuit. C'est oublier ceux qui ont un bébé, un voisin bruyant ou deux heures de train. Je ne demande pas qu'on travaille moins, je demande qu'on travaille bien réveillé."],

@@ -67,8 +67,8 @@ await page.evaluate(() => rpSeek("text", rpLength(_cxr.t).s[1] + 2.2)); await wa
 ok(!a.on && a.still, "⚑: it waits", a); await shot("flag-open");
 const tx = await page.textContent("#audio-flag-sheet"); ok(!(await page.evaluate(tx => rpSubs(_cxr.t).some(x => x.x.length > 6 && tx.includes(x.x.slice(0, 12))), tx)) && await page.locator("#af-play").count() === 0, "nothing of the text in it", tx);
 ok(await page.locator(".af-it.sel").count() === 1 && await page.locator(".af-it").count() <= 6, "one chosen already, the last ones heard");
-await page.fill("#af-note", "odd"); await page.click("#af-yes"); await wait(300); b = await st(); let F = await flags();
-ok(b.on && b.pos >= a.pos - 0.1 && b.pos < a.pos + 1, "then it goes on from the same place", [a, b]); ok(F.length === 1 && F[0][0] === await lineTxt(1) && /^«.+» \(\d:\d\d\) odd$/.test(F[0][1]), "flagged: that line, its sentence, its second, the note", F);
+await page.click('.af-chip[data-why="voice cut off"]'); await page.fill("#af-note", "odd"); await page.click("#af-yes"); await wait(300); b = await st(); let F = await flags();
+ok(b.on && b.pos >= a.pos - 0.1 && b.pos < a.pos + 1, "then it goes on from the same place", [a, b]); ok(F.length === 1 && F[0][0] === await lineTxt(1) && /^«.+» \(\d:\d\d\) voice cut off · odd$/.test(F[0][1]), "flagged: that line, its sentence, its second, the reason and the note", F);
 // across two lines: the pause between them, then the next one
 await page.evaluate(() => rpSeek("text", rpLength(_cxr.t).s[1] - CXR_GAP / 1000 - 0.5)); await wait(900); a = await st();
 await page.click("#cxr-play"); await wait(1500); b = await st(); ok(a.i === 0 && b.i === 0 && !b.on, "paused between two lines: the next one waits", [a, b]);

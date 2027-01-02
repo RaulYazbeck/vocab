@@ -1202,7 +1202,8 @@ function makeCtx(def, pool, size, opts) {
     // ── Teaching panel (under the stage): the why behind an answer.
     teach(html, cls = "") {
       const e = $("g-teach"); if (!e) return;
-      e.innerHTML = html ? `<div class="g-teach-card ${cls}">${html}</div>` : "";
+      // (its ⚑ shows once the word has been said)
+      e.innerHTML = html ? `<div class="g-teach-card ${cls}">${html}${cls ? audioFlagBtnHtml("", "corner") : ""}</div>` : "";
       e.classList.toggle("on", !!html);
     },
     // After a miss: wait for Continue (Enter / tap), held for a moment so

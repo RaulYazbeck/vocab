@@ -221,6 +221,7 @@ function vdGrade(val, ok, said = false) {
     ${why ? `<div class="vx-why">${why}</div>` : ""}${row}</div>`;
   vdActions(`
     ${ex.sheet ? `<button class="audio-btn" onclick="gsPeek('${ex.sheet}')" title="${vxT("Open the sheet")}">📖</button>` : ""}
+    ${audioFlagBtnHtml(vxSayText(ex))}
     ${audioOk() ? `<button class="audio-btn" onclick="speak(vxSayText(_vd.ex))">🔊</button>` : ""}
     <button class="g-big-btn p-main" id="vd-go" onclick="vdGo()">${vxT("Next →")}</button>`);
   if (!right) holdAfterMistake("vd-go");

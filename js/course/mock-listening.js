@@ -67,7 +67,7 @@ cxTexts([
       { q: "Tobias arbeitet jeden Tag im Büro.", o: ["Falsch", "Richtig"], why: "«Du arbeitest doch **zwei Tage in der Woche zu Hause**.»" },
       { q: "Was möchten sie jetzt machen?", o: ["die zweite Wohnung noch einmal ansehen", "den Vertrag unterschreiben", "noch eine dritte Wohnung suchen"], why: "«Aber ich möchte sie **noch einmal am Tag sehen**.»" },
     ],
-    gloss: [["dafür", "on the other hand, to make up for it"], ["die Verwaltung", "property management"], ["wahrscheinlich", "probably"]] },
+    gloss: [["dafür", "on the other hand, to make up for it", "other"], ["die Verwaltung", "property management"], ["wahrscheinlich", "probably"]] },
 
   // ── B1 ── (two a mock; the later the lesson, the longer and the denser)
   { id: "ls.m.shift", k: "listen", lv: "B1", mock: true, sec: "s1.recap", kind: "Voicemail from the boss", title: "Neue Aufgaben für nächste Woche", voice: "m",
@@ -112,7 +112,7 @@ cxTexts([
       { q: "Welchen Vorteil hat der Weg über den San Bernardino?", o: ["Es gibt keinen Stau.", "Er ist kürzer.", "Das Wetter ist dort besser."], why: "«Er ist zwar etwas länger, aber dort gibt es im Moment **keine Probleme**.»" },
       { q: "In den Zügen nach Süden soll man einen Platz reservieren.", o: ["Richtig", "Falsch"], why: "«**Reservieren Sie aber unbedingt einen Platz!**»" },
     ],
-    gloss: [["der Stau", "traffic jam"], ["die Geduld", "patience"], ["der Pass", "mountain pass"], ["kaum noch", "hardly any more"], ["zwar …, aber", "admittedly …, but"]] },
+    gloss: [["der Stau", "traffic jam"], ["die Geduld", "patience"], ["der Pass", "mountain pass", "other"], ["kaum noch", "hardly any more"], ["zwar …, aber", "admittedly …, but"]] },
 
   { id: "ls.m.interview", k: "listen", lv: "B1", mock: true, sec: "s3.work", kind: "Job interview", title: "Eine Stelle an der Rezeption", voices: { "Herr Costa": "m" },
     lines: [["Frau Imhof", "Herr Costa, Sie möchten bei uns an der Rezeption arbeiten. Warum wollen Sie Ihre jetzige Stelle aufgeben?"], ["Herr Costa", "Ich arbeite seit vier Jahren in einem Restaurant am See. Die Arbeit gefällt mir, aber im Winter ist es geschlossen, und ich bin jedes Jahr vier Monate ohne Stelle."], ["Frau Imhof", "Das verstehe ich. Haben Sie schon einmal in einem Hotel gearbeitet?"], ["Herr Costa", "Ja, als ich in Lissabon studiert habe. Damals habe ich am Wochenende immer die Nachtschicht gemacht."], ["Frau Imhof", "Und wie ist es mit den Sprachen?"], ["Herr Costa", "Portugiesisch und Englisch spreche ich sehr gut, Deutsch jeden Tag bei der Arbeit. Französisch verstehe ich, aber beim Sprechen fehlt mir die Übung."], ["Frau Imhof", "Wir haben viele Gäste aus der Westschweiz. Wären Sie bereit, einen Kurs zu machen? Das Hotel würde die Hälfte bezahlen."], ["Herr Costa", "Sehr gern, das hatte ich sowieso vor."], ["Frau Imhof", "Sie würden auch an Feiertagen arbeiten. Dafür hätten Sie jedes zweite Wochenende frei."], ["Herr Costa", "Das wäre für mich sogar besser als jetzt. Im Restaurant habe ich im Sommer nie ein freies Wochenende."], ["Frau Imhof", "Haben Sie noch eine Frage an mich?"], ["Herr Costa", "Ja. Könnte ich einmal einen Tag lang mitarbeiten, bevor ich mich entscheide?"], ["Frau Imhof", "Eine gute Idee. Wie wäre es am nächsten Donnerstag?"]],

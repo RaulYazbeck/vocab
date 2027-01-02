@@ -43,7 +43,7 @@ function renderLearnCard() {
       <div class="learn-hint">${w.hint}</div>
       ${examplesHtml(w, "all")}
     </div>
-    <button class="audio-btn" style="display:block;margin:0 auto 1rem;" ${speakBtnAttrs(w[WORD_KEY])}>🔊 Listen</button>
+    <div class="learn-say"><button class="audio-btn" ${speakBtnAttrs(w[WORD_KEY])}>🔊 Listen</button>${audioFlagBtnHtml(w[WORD_KEY])}</div>
     <div class="learn-actions">
       <button class="learn-btn not-yet" onclick="learnNotYet()">Not yet</button>
       <button class="learn-btn got-it"  onclick="learnGotIt()">Got it ✓</button>

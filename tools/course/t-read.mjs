@@ -84,6 +84,36 @@ ok(await page.evaluate(id => { const T = S.course.td || {}, k = Object.keys(T); 
 ok(await page.evaluate(id => { const u = buildUsageReport(), l = buildLearningReport(); return u.includes(`${id} 7/10`) && l.includes(`${CXR.sndId[id].title} 7/10`) && /Texts with questions, best score — /.test(l); }, sp), "the usage report and the learning log both have the round");
 ok(await page.evaluate(() => { const k = S.course.rd; delete S.course.rd; const l = buildLearningReport(); S.course.rd = k; return !/Texts with questions/.test(l); }), "nothing done: no line about it");
 
+// ── 💡 Words of the text: only the ones not learnt yet ──
+const G = await page.evaluate(() => {
+  const keep = JSON.stringify(S.words), t0 = CXR.texts.filter(t => !t.mock && t.gloss), words = () => { const d = document.querySelector(".cxr-gloss"); return d ? [...d.querySelectorAll("b")].map(b => b.textContent) : null; };
+  const { by } = cxrCards(), cardOf = g => (by.get(cxrWordKey(formOf(g[0]))) || []).filter(c => !isAnkiDeck(c.deckId));
+  const sure = g => cardOf(g).length === 1 && !g[2] && !/^\(?(here|aquí)\b/i.test(g[1]);
+  const t = t0.find(t => t.k === "read" && t.gloss.filter(sure).length >= 2 && t.gloss.some(g => !sure(g) && !cardOf(g).length)), out = { all: t.gloss.map(g => g[0]), none: t.gloss.filter(g => !cardOf(g).length).map(g => g[0]) };
+  S.words = {}; const see = () => { renderText(t.id); return words(); };
+  out.fresh = see();
+  const g = t.gloss.find(sure), c = cardOf(g)[0], st = n => { const ws = getWS(c.deckId, c.idx); ws.st = n; return see(); };
+  out.word = g[0]; out.st = [0, 1, 2, 7].map(st); out.back = st(1);
+  // every card of it learnt: only what has no card is left; a text whose words are all learnt has no such line
+  t.gloss.forEach(g => cardOf(g).forEach(c => { getWS(c.deckId, c.idx).st = 4; })); out.left = see();
+  const real = t.gloss; t.gloss = real.filter(sure); out.gone = see(); t.gloss = real;
+  // a word that means something else here than on its card always shows
+  const o = t0.concat(CXR.texts.filter(t => t.mock && t.gloss)).flatMap(t => t.gloss).filter(g => g[2] === "other"); out.other = o.length;
+  o.forEach(g => (by.get(cxrWordKey(formOf(g[0]))) || []).forEach(c => { getWS(c.deckId, c.idx).st = 7; })); out.hid = o.filter(cxrGlossLearnt).map(g => g[0]);
+  // looking a text up writes nothing
+  S.words = {}; t0.forEach(t => cxrGlossHtml(t)); out.wrote = Object.keys(S.words).length;
+  S.words = JSON.parse(keep); return out;
+});
+const Gs = JSON.stringify(G), without = G.all.filter(x => x !== G.word).join();
+ok(G.fresh.join() === G.all.join(), "nothing learnt: every word of the text is explained " + Gs);
+ok(G.st[0].join() === G.all.join() && G.st[1].join() === G.all.join(), "met today: still explained " + Gs);
+ok(G.st[2].join() === without && G.st[3].join() === without, "past its first day: no longer listed, the others stay " + Gs);
+ok(G.back.join() === G.all.join(), "missed back to the start: explained again " + Gs);
+ok(G.none.every(x => G.left.includes(x)) && G.left.length < G.all.length, "a word without a card stays " + Gs);
+ok(G.gone === null, "all learnt: no “Words of the text” at all " + Gs);
+ok(G.other >= 5 && !G.hid.length, "a word with another meaning here than on its card always shows " + Gs);
+ok(G.wrote === 0, "looking writes nothing into the words " + Gs);
+
 // ── the mocks ──
 const M = await page.evaluate(() => {
   const today = studyToday(), out = {};
