@@ -119,8 +119,9 @@ for (const id of ids) {
       if (id === "a_twosess" && k) await page.clock.runFor(3 * 3600e3);
       const what = await page.evaluate(([i, k]) => { const Q = S.quests, q = Q.list[i], t = byId(q.tpl), go = typeof t.go === "function" ? t.go(q) : t.go; if (go === "hub") return "hub:" + NP.hub(q, k); questGo(i); return go; }, [q.i, k]);
       await page.clock.runFor(700);
-      // (the same words again: fewer mistakes each time, as a person who wants the quest)
-      const r = await play(page, 1 - (1 - ACC) * 0.8 ** k);
+      // (the same words again: fewer mistakes each time, as a person who wants the quest —
+      // but the quest of mistakes to fix is sized by the usual number of them)
+      const r = await play(page, id === "a_fix" ? ACC : 1 - (1 - ACC) * 0.8 ** k);
       if (r.err) { err = r.err; steps.push(`${what} ERR`); break; }
       await home(page); await page.clock.runFor(30000);
       st = await page.evaluate(i => { questEnsureToday(); const q = S.quests.list[i]; return { done: q.done, prog: q.prog, target: q.target, tpl: q.tpl, same: q === window._q || q.tpl === window._q.tpl, extra: NP.noAns || 0, odd: NP.odd, confirm: NP.confirm || "" }; }, q.i);
