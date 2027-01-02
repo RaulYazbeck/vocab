@@ -1526,6 +1526,7 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
 - 30 Dec 2026 (both apps, my wish) — **Five big exercises a week in Today**: three texts to write, two to read or listen to, one a day. A day skipped moves the rest.
 - 1 Jan 2027 (both apps, my wish) — **The day's writing, reading or listening always has its line on the Today card**, a lesson that day or not.
 - 2 Jan 2027 (both apps, my wish) — **Selecting text never brings up the phone's robotic voice**: a selection with a recording plays it, any other stays silent.
+  Only a phrase the app marks as playable goes to the voice log when its recording is missing; explanations never do.
 
 ## 15. Parked — for later
 

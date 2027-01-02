@@ -728,6 +728,9 @@ function audioNoteMiss(text) {
   const at = _audioLogStamp();
   _audioLogWrite(log => { log.misses.push({ t, at, ids: [_audioLogId(at)] }); });
 }
+// A phrase the app itself marks as playable was selected (feedback.js): without a
+// recording in the pack it is a real gap, noted though the selection stays silent.
+function audioNoteGap(text) { if (audioReady() && !audioFind(text)) audioNoteMiss(text); }
 function audioMissCount() { return _audioOpenMisses().length; }
 function audioMissText() { return _audioOpenMisses().map(e => e.t).join("\n"); }
 

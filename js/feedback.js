@@ -26,8 +26,8 @@ function ttsAvailable() {
 // otherwise the browser's own voice. rate: 0.85 is normal speed, 0.55
 // is the "🐢 Slower" button.
 // opts.recordedOnly: a recording or nothing — never the phone's robotic
-// voice (a selection). Without one, what is playing plays on, and nothing
-// is noted in the voice log (it's no phrase the app says).
+// voice (a selection). Without one, what is playing plays on, and the
+// words aren't noted in the voice log (but see sayGaps, below).
 // opts.then: called once it has been said to the end — unless anything
 // else has been said (or stopped) meanwhile (speakLines' next line).
 let _speakTok = 0;
@@ -81,6 +81,17 @@ function speakStop() {
 // Nothing is ever marked while a question is being asked:
 // only right German is recorded, so hearing a candidate in the natural
 // voice would give the answer away. No setting: the Sound switch rules.
+// A selection that stays silent is noted in the voice log only for a phrase the
+// app itself marks as playable (data-tap-say, a 🔊's data-say): touched on the
+// page, or its words selected whole. Any other text — an explanation, a
+// translation, half an example — was never to be recorded: nothing is noted.
+function sayGaps(zone, sel, t) {
+  if (!ttsOn() || typeof audioNoteGap !== "function") return;
+  zone.querySelectorAll("[data-tap-say], [data-say]").forEach(el => {
+    const p = el.dataset.tapSay || el.dataset.say || "";
+    if (p && ((el.dataset.tapSay && sel.containsNode(el, true)) || t.includes(p))) audioNoteGap(p);
+  });
+}
 function sayTapInstall() {
   if (typeof sayTapOn !== "function" || !sayTapOn() || window._sayTapOn) return;
   window._sayTapOn = true;
@@ -97,6 +108,7 @@ function sayTapInstall() {
     // (a mouse that selected part of it ends in a click too: a selection, not a tap)
     const sel = window.getSelection && window.getSelection();
     const dragged = e.detail > 0 && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 8 && sel && !sel.isCollapsed;
+    if (dragged && ttsOn() && typeof audioNoteGap === "function") audioNoteGap(el.dataset.tapSay);
     speak(el.dataset.tapSay, 0.85, dragged ? { recordedOnly: true } : {});
     el.classList.remove("say-pop"); void el.offsetWidth; el.classList.add("say-pop");
   }, true);
@@ -113,6 +125,7 @@ function sayTapInstall() {
     if (!z || z !== zone(sel.focusNode)) return;
     if (sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement).closest("input, textarea")) return;
     const t = String(sel.toString()).replace(/[🔊⚑]/gu, " ").replace(/\s+/g, " ").trim();
+    if (t.length >= 2) sayGaps(z, sel, t);
     if (t.length < 2 || t.length > 300 || !(typeof saySelectionOk === "function" ? saySelectionOk(t) : /[A-Za-zÄÖÜäöüß]{2}/.test(t))) return;
     if (t === last && Date.now() - lastAt < 4000) return;
     last = t; lastAt = Date.now();
