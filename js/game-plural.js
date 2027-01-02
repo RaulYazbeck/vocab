@@ -148,7 +148,7 @@ if (!IS_FRENCH_APP) registerGame({
       speak("die " + q.item.pl);
       const sub = ctx.stage.querySelector(".pl-arrow");
       if (res === true) { typedOk++; if (input) input.classList.add("correct"); if (sub) sub.textContent = `✓ die ${q.item.pl}`; good(input); }
-      else if (res === "near") { if (input) input.classList.add("near"); if (sub) sub.innerHTML = `≈ die ${diffHtml(v.replace(/^\s*die\s+/i, ""), q.item.pl)}`; ctx.say("Almost — check the spelling"); ctx.teach("≈ Almost — check the spelling.", "near"); ctx.waitContinue(round); }
+      else if (res === "near") { if (input) input.classList.add("near"); playNear(); if (sub) sub.innerHTML = `≈ die ${diffHtml(v.replace(/^\s*die\s+/i, ""), q.item.pl)}`; ctx.say("Almost — check the spelling"); ctx.teach("≈ Almost — check the spelling.", "near"); ctx.waitContinue(round); }
       else { if (input) input.classList.add("wrong"); if (sub) sub.textContent = `die ${q.item.pl}`; bad(input); }
       ctx.setScore(score); ctx.setCombo(combo);
     };

@@ -101,7 +101,7 @@ const ACHIEVEMENTS = [
   { id:"comeback", icon:"🎢", name:"Comeback Kid", category:"Vocabulary",
     desc:t => `Get ${t} ${plural(t, "word", "words")} you missed 3+ times to 🌳 Known`,
     top:() => vocabWordCount() * 0.05, // simulated: ~200 at 92% right
-    value:() => { let n = 0; forEachVocabWord(ws => { if (ws && (ws.wrong || 0) >= 3 && isMastered(ws) && !skipUnearned(ws)) n++; }); return n; } },
+    value:() => wordCounts().comeback },
   { id:"healer", icon:"🩹", name:"Healer", category:"Vocabulary",
     desc:t => `Repair ${t} slipped ${plural(t, "word", "words")}`,
     top:() => vocabWordCount() * 0.2, // simulated: ~800 repairs at 92% right
@@ -271,40 +271,50 @@ const SECRET_ACHIEVEMENTS = [
 // word that was already Known (sk 3) keeps counting as Known, but its
 // ⭐ from the skip isn't earned.
 function skipUnearned(ws) { return !!(ws && (ws.sk === 1 || ws.sk === 2)); }
-function groupMasteredCount(group) {
-  let n = 0;
-  group.decks.forEach(d => d.words.forEach((_, i) => { const ws = S.words[d.id + "_" + i]; if (isMastered(ws) && !skipUnearned(ws)) n++; }));
-  return n;
+// The ladders' word counts, all from one walk through the deck words.
+// While checkAchievements runs — after every right answer — that one walk
+// serves every ladder (_achCounts); everywhere else each call walks afresh.
+let _achCounts = null;
+// The vocab words' keys in S.words, one list per group (made again when a deck gets words).
+let _vocabKeys = null;
+function vocabKeys() {
+  const groups = vocabGroupsOnly();
+  const size = groups.map(g => g.decks.reduce((t, d) => t + d.words.length, 0)).join();
+  if (!_vocabKeys || _vocabKeys.size !== size) _vocabKeys = { size, lists: groups.map(g => ({ group: g, keys: g.decks.flatMap(d => d.words.map((_, i) => d.id + "_" + i)) })) };
+  return _vocabKeys.lists;
 }
-// Word ladders count the vocab decks only — never Anki cards.
-function forEachVocabWord(fn) {
-  ALL_GROUPS.forEach(g => { if (g.type !== "anki") g.decks.forEach(d => d.words.forEach((_, i) => fn(S.words[d.id + "_" + i]))); });
+function wordCounts() {
+  if (_achCounts) return _achCounts;
+  const c = { mastered: 0, strong: 0, locked: 0, met: 0, comeback: 0, groups: new Map() };
+  for (const { group, keys } of vocabKeys()) {
+    let known = 0;
+    for (let i = 0; i < keys.length; i++) {
+      const ws = S.words[keys[i]];
+      if (!ws) continue;
+      if (isMastered(ws) && !skipUnearned(ws)) { known++; if ((ws.wrong || 0) >= 3) c.comeback++; }
+      if (isMasteryPlus(ws) && !ws.sk) c.strong++;
+      if (ws.st >= STAGE_LOCKED) c.locked++;
+      if ((ws.st > 0 || ws.mastered) && ws.sk !== 2) c.met++;
+    }
+    c.mastered += known;
+    c.groups.set(group, known);
+  }
+  return c;
 }
-function countLockedIn() {
-  let n = 0;
-  forEachVocabWord(ws => { if (ws && ws.st >= STAGE_LOCKED) n++; });
-  return n;
-}
-// forAch: leave out words lifted by Skip a level that were never answered.
+function groupMasteredCount(group) { return wordCounts().groups.get(group) || 0; }
+function countLockedIn() { return wordCounts().locked; }
+// forAch: the vocab decks only — never Anki cards — and without the words
+// lifted by Skip a level that were never answered.
 function countMastered(forAch = false) {
+  if (forAch) return wordCounts().mastered;
   let n = 0;
-  const count = ws => { if (isMastered(ws) && !(forAch && skipUnearned(ws))) n++; };
-  if (forAch) forEachVocabWord(count);
-  else ALL_GROUPS.forEach(g => g.decks.forEach(d => d.words.forEach((_, i) => count(S.words[d.id + "_" + i]))));
+  ALL_GROUPS.forEach(g => g.decks.forEach(d => d.words.forEach((_, i) => { if (isMastered(S.words[d.id + "_" + i])) n++; })));
   return n;
 }
-function countMasteryPlus() {
-  let n = 0;
-  forEachVocabWord(ws => { if (ws && isMasteryPlus(ws) && !ws.sk) n++; });
-  return n;
-}
+function countMasteryPlus() { return wordCounts().strong; }
 // 🧭 Explorer counts words met on the Path (stage 1 or more), minus the
 // ones Skip a level lifted without you ever meeting them (sk 2).
-function countMet() {
-  let n = 0;
-  forEachVocabWord(ws => { if (ws && (ws.st > 0 || ws.mastered) && ws.sk !== 2) n++; });
-  return n;
-}
+function countMet() { return wordCounts().met; }
 // Longest run of the 🔥 streak (quest days, kept and frozen days).
 function maxStreak() {
   const dates = typeof questStreakDays === "function" && S.quests ? [...questStreakDays()].sort() : [];
@@ -346,6 +356,7 @@ function checkAchievements(ev = {}) {
   _checkingAchievements = true;
   try {
     migrateAch();
+    _achCounts = wordCounts();
     const unlocked = [];
     let xpGain = 0;
 
@@ -367,6 +378,8 @@ function checkAchievements(ev = {}) {
           : `Level ${lvl}/${max}`) + ` · +${xp} XP` });
       }
     });
+
+    _achCounts = null;
 
     SECRET_ACHIEVEMENTS.forEach(s => {
       if (S.badges.includes(s.id)) return;
@@ -397,6 +410,7 @@ function checkAchievements(ev = {}) {
     }, i * 1600));
     addExp(xpGain); // also saves state
   } finally {
+    _achCounts = null;
     _checkingAchievements = false;
   }
 }

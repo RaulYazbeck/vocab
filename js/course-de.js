@@ -1752,7 +1752,19 @@ function cxNextLessonDay(today = studyToday()) {
 function cxStatusOf(K) { return !K.target ? "none" : !K.L ? "green" : K.days <= 0 ? "red" : K.D >= K.S + K.L ? "green" : K.D >= K.S ? "amber" : "red"; }
 // Behind: a second sheet today (every other day, or on an easy day) —
 // never while rules are failing or the reviews pile up.
+// Decided once a day, with the plan (cxPlanNumbers), and kept: the first sheet
+// passed can put the course back on time — asked again then, the second lesson
+// went, its answers stayed in the plan, and the day could not be finished.
+// The plan's `second`: the second lesson's id, 1 (a second sheet, no second lesson), 0.
+function cxSecondPlanned() {
+  const P = S.path && S.path.plan;
+  return P && P.day === studyToday() && P.cx ? P.cx.second : undefined;
+}
 function cxSecondToday(scan) {
+  const x = cxSecondPlanned();
+  return x !== undefined ? !!x : cxSecondNow(scan);
+}
+function cxSecondNow(scan) {
   if (cxStatusOf(cxClock()) !== "red") return false;
   const { fix, due } = cxDueRules(), C = S.course;
   return fix.length <= CX_WARM_MAX && due.length <= 3 * CX_REVIEW[1]
@@ -1765,14 +1777,18 @@ function cxSecondToday(scan) {
 function cxDayLessons(scan) {
   if (!cxOn()) return [];
   const today = studyToday();
-  if (cxNextLessonDay(today) > today) return [];
   const allow = cxSecondToday(scan) ? CX_SECOND_MAX : 1;
+  // (the break after a lesson learned today waits for the day's second one)
+  if (cxNextLessonDay(today) > today && !(allow > 1 && cxLearnedToday())) return [];
   let room = Math.max(0, allow - cxSheetsToday());
   const out = [], cur = cxCurrentLesson();
   // A lesson finished today (its break starts) brings no other one today
   // unless behind.
   if (!cur && cxLearnedToday() && allow < 2) return [];
   const list = cur ? [cur, ...cxReadyInOrder().filter(s => s !== cur)] : cxReadyInOrder();
+  // (the second one the plan named, whatever the order says now)
+  const at = cur ? 1 : 0, k2 = cur || cxLearnedToday() ? list.findIndex((s, i) => i > at && s.id === cxSecondPlanned()) : -1;
+  if (k2 > 0) list.splice(at, 0, ...list.splice(k2, 1));
   for (const s of list) {
     const left = cxLessonLeft(s), k = Math.min(left, room);
     out.push({ s, sheets: k });
@@ -2229,7 +2245,7 @@ function cxPlanNumbers(scan) {
   // (half of each test-out's sheet and drill: taken off again if it's passed — cxPlanTrim)
   const cut = {};
   parts.forEach(p => { if (to.has(p.sec) && p.part !== "testout") cut[p.sec] = (cut[p.sec] || 0) + cxPartSize(p) * 0.5; });
-  return { parts: parts.map(p => p.part), q, ...(Object.keys(cut).length ? { cut } : {}) };
+  return { parts: parts.map(p => p.part), q, second: (L => L[1] ? L[1].s.id : cxSecondToday(scan) ? 1 : 0)(cxDayLessons(scan)), ...(Object.keys(cut).length ? { cut } : {}) };
 }
 // (one right answer a question: a miss is asked again in the same run, course-ui.js)
 function cxPlanTarget(cx) { return cx ? Math.round((cx.q || 0) * (typeof PLAN_K === "object" ? PLAN_K.CX : 1)) : 0; }

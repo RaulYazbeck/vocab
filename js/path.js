@@ -1131,7 +1131,9 @@ function mixInsertPartners(out) {
 // A warm-up choice goes with its word. → how many came off.
 const PATH_NUDGE_MAX = 10; // quest words a session brings at most (with a finish date)
 function pathCapToBudget(out, budget) {
-  const qOf = x => x.t === "cx" ? x.qn || 1 : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
+  // (a verb sheet's own questions too, with the course on: pathGrammarFit)
+  const course = typeof cxOn === "function" && cxOn();
+  const qOf = x => x.t === "cx" ? x.qn || 1 : x.t === "sheet" && course ? pathSheetQ(x.sheet) : x.t !== "learn" && x.t !== "bonus" && x.t !== "sheet" && !x.warm ? 1 : 0;
   let over = out.reduce((n, x) => n + qOf(x), 0) - budget, cut = 0;
   const plain = x => x.w && !x.w.vx && !x.fresh && !x.fix && !x.wotd && !x.mix && !x.nudge && !x.practice && !x.repair && !x.drillCheck && !["learn", "spot", "cx", "sheet", "bonus"].includes(x.t) && !x.warm
     && !(S.words[wordKey(x.w)] && (S.words[wordKey(x.w)].rp || S.words[wordKey(x.w)].fl || S.words[wordKey(x.w)].lrn));

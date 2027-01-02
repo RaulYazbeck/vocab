@@ -57,8 +57,8 @@ registerGame({
         </div>
         ${mcOptionsHtml(opts, opts.length > 4 ? "six" : "")}`;
       if (hideText) {
-        speak(gameForm(w));
-        const b = document.getElementById("bz-say"); if (b) b.onclick = () => speak(gameForm(w));
+        speak(gameSayText(w));
+        const b = document.getElementById("bz-say"); if (b) b.onclick = () => speak(gameSayText(w));
       }
     };
 

@@ -2126,22 +2126,34 @@ function vxSwitchOff() {
 }
 
 // ── THE LEDGER ────────────────────────────────
-// Per level: verbs complete (meaning Known · its items Known · its core
-// cells done), cells done, items Known.
+// Each verb with its core cells and its items' keys in S.words (made again
+// when the catalog or the cells are).
+let _vxLedgerRows = null;
+function vxLedgerRows() {
+  const cat = vxCatalog(), req = vxRequiredCells();
+  if (_vxLedgerRows && _vxLedgerRows.cat === cat && _vxLedgerRows.req === req) return _vxLedgerRows.rows;
+  const by = new Map(vxVerbs().map(x => [x, { x, cells: [], items: [] }]));
+  req.forEach(c => { const r = by.get(c.x); if (r) r.cells.push(c.t); });
+  cat.forEach(it => { const r = it.x && by.get(it.x); if (r) r.items.push(vxKey(it.id)); });
+  _vxLedgerRows = { cat, req, rows: [...by.values()] };
+  return _vxLedgerRows.rows;
+}
+const vxItemKnown = k => { const ws = S.words[k]; return !!ws && ws.st >= STAGE_KNOWN; };
+// A verb is complete: its core cells done · its items Known · its meaning Known.
+function vxVerbComplete({ x, cells, items }) {
+  return cells.every(t => vxCovHas(x.inf, t)) && items.every(vxItemKnown) && vxLemma(x).st >= STAGE_KNOWN;
+}
+// How many verbs are complete (the 📒 ladder asks after every right answer).
+function vxVerbsComplete() { return vxLedgerRows().filter(vxVerbComplete).length; }
+// Per level: verbs complete, cells done, items Known.
 function vxLedger() {
   const lv = VX_LEVELS.map(id => ({ id, verbs: 0, done: 0, cells: 0, cellsDone: 0, items: 0, itemsKnown: 0 }));
-  const cellsBy = new Map();
-  vxRequiredCells().forEach(c => { if (!cellsBy.has(c.x)) cellsBy.set(c.x, []); cellsBy.get(c.x).push(c.t); });
-  const itemsBy = new Map();
-  vxCatalog().forEach(it => { if (it.x) { if (!itemsBy.has(it.x)) itemsBy.set(it.x, []); itemsBy.get(it.x).push(it.id); } });
-  vxVerbs().forEach(x => {
-    const L = lv[x.lv];
+  vxLedgerRows().forEach(r => {
+    const L = lv[r.x.lv];
     L.verbs++;
-    const cells = cellsBy.get(x) || [], items = itemsBy.get(x) || [];
-    const cd = cells.filter(t => vxCovHas(x.inf, t)).length;
-    const ik = items.filter(id => { const ws = S.words[vxKey(id)]; return ws && ws.st >= STAGE_KNOWN; }).length;
-    L.cells += cells.length; L.cellsDone += cd; L.items += items.length; L.itemsKnown += ik;
-    if (vxLemma(x).st >= STAGE_KNOWN && cd === cells.length && ik === items.length) L.done++;
+    L.cells += r.cells.length; L.cellsDone += r.cells.filter(t => vxCovHas(r.x.inf, t)).length;
+    L.items += r.items.length; L.itemsKnown += r.items.filter(vxItemKnown).length;
+    if (vxVerbComplete(r)) L.done++;
   });
   const all = lv.reduce((a, L) => { Object.keys(a).forEach(k => { if (k !== "id") a[k] += L[k]; }); return a; },
     { id: "all", verbs: 0, done: 0, cells: 0, cellsDone: 0, items: 0, itemsKnown: 0 });
@@ -2214,7 +2226,7 @@ if (typeof ACHIEVEMENTS !== "undefined" && (VX_FR ? typeof GR_FR !== "undefined"
     { id: "vx_ledger", exact: true, icon: "📒", name: "Verb Ledger", category: "Grammar",
       desc: t => `Complete ${t.toLocaleString()} verbs: meaning Known, irregular forms Known, ${VX_CORE_LABEL} produced`,
       top: () => vxAvailable() ? vxVerbs().length : 1,
-      value: () => vxOn() ? vxLedger().all.done : 0 },
+      value: () => vxOn() ? vxVerbsComplete() : 0 },
     { id: "vx_mastery", icon: "🏆", name: "Tense Master", category: "Grammar",
       desc: t => `Pass the mastery quiz of ${t} tense${t > 1 ? "s" : ""} at 100% (optional quizzes in 📐 Grammar)`,
       tiers: VX_FR ? [1, 3, 6, 9, 12] : [1, 3, 5, 8, 10],

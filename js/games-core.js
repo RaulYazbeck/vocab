@@ -307,6 +307,7 @@ function pickDistractors(word, pool, n, formFn = gameForm, filterFn = null, opts
       .sort((a, b) => b.s - a.s);
     for (const { w } of scored) {
       if (out.length >= n) break;
+      if (typedCorrect(gameForm(w), word)) continue; // (typed, it would be right: "comment" for "comment ?")
       const f = normKey(formFn(w)), p = normKey(gamePrompt(w));
       if (!f || bad.has(f) || badP.has(p)) continue;
       if (sharesPromptAlt(w, word) || out.some(o => sharesPromptAlt(o, w))) continue;

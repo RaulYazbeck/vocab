@@ -52,7 +52,7 @@ registerGame({
     let ringT = 0;
     const say = () => {
       if (!q) return;
-      speak(gameForm(q.w));
+      speak(gameSayText(q.w));
       const b = document.getElementById("l-play"), wrap = b && b.parentNode;
       if (!wrap || REDUCED_MOTION || !ttsOn()) return; // no rings for a word that isn't said
       wrap.classList.remove("talking"); void wrap.offsetWidth; wrap.classList.add("talking");
@@ -106,7 +106,7 @@ registerGame({
       floatScore(btn, "+" + pts, ctx.isGolden(w) ? "gold" : "");
       playRight(); haptic("select");
       ctx.say("Correct!");
-      speak(gameForm(w));
+      speak(gameSayText(w));
       gTimeout(round, 1000);
     };
     const bad = (w, btn, picked) => {
@@ -118,7 +118,7 @@ registerGame({
       playMiss(); haptic("miss");
       ctx.missed(w, picked && picked.text ? { type: "listening", given: picked.text } : {});
       ctx.say(`It was: ${gamePrompt(w)}`);
-      speak(gameForm(w));
+      speak(gameSayText(w));
       noteWrongPick(w, picked);
       ctx.teach(wordLessonHtml(w, picked, `<button class="g-link-btn" ${speakBtnAttrs(gameForm(w))}>🔊 Hear it again</button>`), "bad");
       ctx.waitContinue(ctx.sudden ? () => ctx.finish({ score, correct, wrong, maxCombo, typedCorrect: typedOk, stats: { noReplay } }) : round);
@@ -147,7 +147,7 @@ registerGame({
       const rev = document.getElementById("l-reveal");
       if (rev) rev.innerHTML = res === true ? escapeHtml(gameForm(q.w)) : diffHtml(v, gameForm(q.w));
       if (res === true) { typedOk++; ctx.hit(q.w, "recall"); if (input) input.classList.add("correct"); good(q.w, input, 15); }
-      else if (res === "near") { if (input) input.classList.add("near"); ctx.say("Almost — check the spelling"); ctx.teach(`≈ Almost — ${diffHtml(v, gameForm(q.w))}`, "near"); ctx.waitContinue(round); }
+      else if (res === "near") { if (input) input.classList.add("near"); playNear(); ctx.say("Almost — check the spelling"); ctx.teach(`≈ Almost — ${diffHtml(v, gameForm(q.w))}`, "near"); ctx.waitContinue(round); }
       else { if (input) input.classList.add("wrong"); bad(q.w, input); }
       ctx.setScore(score); ctx.setCombo(combo);
     };

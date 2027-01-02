@@ -166,7 +166,11 @@ function watchAuth() { auth.onAuthStateChanged(user => {
   const sp = document.getElementById("settings-panel");
   if ((sp && sp.style.display === "block" || typeof gmSettingsLive === "function" && gmSettingsLive()) && typeof renderSettingsPanel === "function") renderSettingsPanel();
 }); }
-try { watchAuth(); } catch (e) { console.warn("[sync] Firebase unavailable — saving on this device only", e); }
+// Only once every file of the app is in: a cloud that answered sooner (a fast
+// line, the app opened a second time) found half of it — "renderGroups is not
+// defined" — and the sync stopped until its retry, 10 s later (found 2 Jan 2027).
+function startAuth() { try { watchAuth(); } catch (e) { console.warn("[sync] Firebase unavailable — saving on this device only", e); } }
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", startAuth, { once: true }); else startAuth();
 
 function resetSyncSession(uid) {
   syncUid = uid;

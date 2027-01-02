@@ -182,7 +182,7 @@ if (IS_FRENCH_APP) registerGame({
       const gap = ctx.stage.querySelector(".g-q-word .hint-redacted"), sub = ctx.stage.querySelector(".pl-arrow");
       if (gap) gap.outerHTML = `<mark class="hint-reveal">${escapeHtml(q.answer)}</mark>`;
       if (res === true) { typedOk++; if (input) input.classList.add("correct"); if (sub) sub.textContent = `✓ les ${q.answer}`; good(input); }
-      else if (res === "near") { if (input) input.classList.add("near"); ctx.say("Almost — check the spelling"); ctx.teach(`≈ Almost — ${diffHtml(bare, q.answer)}`, "near"); ctx.waitContinue(round); }
+      else if (res === "near") { if (input) input.classList.add("near"); playNear(); ctx.say("Almost — check the spelling"); ctx.teach(`≈ Almost — ${diffHtml(bare, q.answer)}`, "near"); ctx.waitContinue(round); }
       else { if (input) input.classList.add("wrong"); if (sub) sub.textContent = `les ${q.answer}`; bad(input, bare); }
       ctx.setScore(score); ctx.setCombo(combo);
     };

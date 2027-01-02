@@ -152,7 +152,7 @@ registerGame({
         [...t.word].map(ch => `<span class="sc-slot filled shown">${escapeHtml(lowerCh(ch))}</span>`).join("");
       const bank = document.getElementById("sc-bank");
       if (bank) bank.innerHTML = `<div class="sc-answer">${escapeHtml(gameForm(cur.w))}</div>`;
-      speak(gameForm(cur.w));
+      speak(gameSayText(cur.w));
       playMiss(); haptic("miss");
       ctx.say(`${why}: ${gameForm(cur.w)}`);
       ctx.teach(wordLessonHtml(cur.w), "bad");
@@ -167,7 +167,7 @@ registerGame({
       ctx.setScore(score); ctx.setCombo(combo);
       if (el) el.classList.add("ok");
       floatScore(el || ctx.stage, "+" + pts, ctx.isGolden(cur.w) ? "gold" : "");
-      speak(gameForm(cur.w));
+      speak(gameSayText(cur.w));
       if (combo >= 3) playCombo(combo); else playSuccess();
       haptic("correct");
       ctx.say(`Correct — ${gameForm(cur.w)}`);
@@ -210,7 +210,7 @@ registerGame({
       if (res === true) { typedOk++; ctx.hit(cur.w, "recall"); if (input) input.classList.add("correct"); win(document.getElementById("sc-slots"), 25); return; }
       ctx.busy = true;
       if (res === "near") {
-        if (input) input.classList.add("near");
+        if (input) input.classList.add("near"); playNear();
         document.getElementById("sc-slots").innerHTML = `<span class="g-near">≈ ${diffHtml(v, cur.t.word)}</span>`;
         ctx.say("Almost — check the spelling");
         ctx.teach(`≈ Almost — ${diffHtml(v, cur.t.word)}`, "near");
@@ -221,7 +221,7 @@ registerGame({
       document.getElementById("sc-slots").innerHTML = `<span class="sc-answer">${escapeHtml(gameForm(cur.w))}</span>`;
       wrong++; combo = ctx.comboAfterMiss(combo, cur.w); ctx.setCombo(combo);
       ctx.missed(cur.w);
-      speak(gameForm(cur.w)); playMiss(); haptic("miss");
+      speak(gameSayText(cur.w)); playMiss(); haptic("miss");
       ctx.teach(wordLessonHtml(cur.w), "bad");
       ctx.waitContinue(ctx.sudden ? done : round);
     };

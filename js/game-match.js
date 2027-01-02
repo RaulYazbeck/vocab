@@ -124,7 +124,7 @@ registerGame({
         floatScore(t, "+" + got, ctx.isGolden(w) ? "gold" : "");
         if (combo >= 3) playCombo(combo); else playSuccess();
         haptic("select");
-        speak(gameForm(w));
+        speak(gameSayText(w));
         ctx.say(`Matched: ${gamePrompt(w)} — ${gameForm(w)}`);
         if (!limit) ctx.setBar(pairs / realTotal);
         if (!ctx.stage.querySelector(".m-tile:not(.done)")) {
