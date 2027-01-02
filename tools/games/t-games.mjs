@@ -66,7 +66,7 @@ await page.evaluate(() => {
   NP.tap = el => {
     const at = () => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
     let [x, y] = at();
-    if (y < 0 || y > innerHeight) { el.scrollIntoView({ block: "center", behavior: "instant" }); [x, y] = at(); }
+    if (y < 10 || y > innerHeight - 10) { el.scrollIntoView({ block: "center", behavior: "instant" }); [x, y] = at(); }
     const top = document.elementFromPoint(x, y);
     if (!top || !(el.contains(top) || top.contains(el) && !el.disabled && getComputedStyle(el).pointerEvents === "none")) bad(`"${text(el).slice(0, 30)}" can't be tapped: ${top ? `under .${String(top.className).slice(0, 40)}` : "off the screen"}`);
     el.click();
