@@ -113,6 +113,23 @@ ok(G.none.every(x => G.left.includes(x)) && G.left.length < G.all.length, "a wor
 ok(G.gone === null, "all learnt: no “Words of the text” at all " + Gs);
 ok(G.other >= 5 && !G.hid.length, "a word with another meaning here than on its card always shows " + Gs);
 ok(G.wrote === 0, "looking writes nothing into the words " + Gs);
+// …and every word of every text, against its cards found the plain way (written the same, capitals and "!" apart)
+const A = await page.evaluate(() => {
+  const keep = JSON.stringify(S.words), out = { words: 0, cards: 0, always: 0, hidFresh: [], hidToday: [], kept: [], hidAlways: [] }, flat = s => s.toLowerCase().replace(/[!?.…]/g, "").trim(), of = new Map();
+  ALL_GROUPS.forEach(g => g.decks.forEach(d => d.words.forEach((w, i) => { const k = flat(gameForm(w)); if (!of.has(k)) of.set(k, []); of.get(k).push({ k: d.id + "_" + i, id: d.id, anki: isAnkiDeck(d.id), form: cxrFormCard(d.id) }); })));
+  const learn = (c, on) => { S.words[c.k] = c.anki ? { st: 0, anki: { phase: on ? "review" : "learning" } } : { st: on ? 2 : 1 }; };
+  CXR.texts.flatMap(t => t.gloss || []).forEach(g => {
+    out.words++; const mine = of.get(flat(g[0])) || [], name = g[0] + " = " + g[1]; S.words = {}; if (cxrGlossLearnt(g)) out.hidFresh.push(name);
+    mine.forEach(c => learn(c, false)); if (cxrGlossLearnt(g)) out.hidToday.push(name);
+    if (g[2] || /^\(?(here|aquí)[^\w]/i.test(g[1])) { out.always++; mine.forEach(c => learn(c, true)); if (cxrGlossLearnt(g)) out.hidAlways.push(name); return; }
+    const own = mine.filter(c => !c.form); if (mine.length) out.cards++;
+    (own.length ? own : mine).forEach(c => { S.words = {}; learn(c, true); if (!cxrGlossLearnt(g)) out.kept.push(name + " (" + c.k + ")"); });   // any one of its cards, alone
+  });
+  S.words = JSON.parse(keep); return out;
+});
+ok(A.words > 400 && A.cards > 150 && !A.hidFresh.length && !A.hidToday.length, "every text: nothing hidden that isn't learnt " + JSON.stringify(A));
+ok(!A.kept.length, "every text: a learnt word is gone, whichever deck taught it " + JSON.stringify(A.kept));
+ok(A.always > 8 && !A.hidAlways.length, "every text: (here) …, aquí: … and “other” always show " + JSON.stringify(A.hidAlways));
 
 // ── the mocks ──
 const M = await page.evaluate(() => {

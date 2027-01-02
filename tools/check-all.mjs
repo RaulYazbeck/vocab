@@ -159,7 +159,7 @@ const CHECKS = [
   // both apps side by side: every screen has the same parts, and none speaks of the other's language
   C("parity.screens", "both", "tools/fr-parity/t-screens-parity.mjs", [], { browser: true }),
   // voice (both apps)
-  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "say", "logs", "runtime"], { slow: true }),
+  C("audio.tests", "both", "tools/audio/tests/run.mjs", ["pack", "games", "flag", "flagspam", "say", "logs", "runtime"], { slow: true }),
   C("audio.update", "both", "tools/audio/tests/run.mjs", ["update"], { slow: true }),
 ];
 

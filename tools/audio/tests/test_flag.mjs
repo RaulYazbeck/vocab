@@ -315,6 +315,7 @@ console.log("7. the ⚑ beside the word, on the cards");
   ok(await page.evaluate(() => { const r = document.querySelector(".af-sheet").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && document.querySelector(".af-sheet").scrollWidth <= Math.ceil(r.width); }), "the sheet fits it"); await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });
 }
+ok(await page.evaluate(async () => { const n = window.__tts.length, el = _audioEl(), P = el.play; for (let i = 0; i < 6; i++) { let once = true; el.play = function () { const p = P.call(this); if (once) { once = false; this.pause(); P.call(this).catch(() => {}); } return p; }; speak(vocabGroups()[0].decks[0].words[i % 3][WORD_KEY]); await new Promise(r => setTimeout(r, 150)); } delete el.play; speakStop(); return window.__tts.length === n; }), "paused and on again before its first sound: the recording, never the phone's voice over it");
 console.log("8. the French app: the same, in Spanish");
 {
   const fr = await ctx.newPage(); fr.on("pageerror", e => errs.push("fr: " + e.message));

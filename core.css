@@ -1153,6 +1153,7 @@ tr:hover td { background:rgba(255,255,255,0.03); }
 .af-play.on { animation:afPlay 1s ease-in-out infinite; }
 @keyframes afPlay { 0%, 100% { box-shadow:0 0 0 0 rgba(var(--accent-rgb),0.45); } 60% { box-shadow:0 0 0 7px rgba(var(--accent-rgb),0); } }
 @media (prefers-reduced-motion: reduce) { .af-play.on { animation:none; box-shadow:0 0 0 2px var(--accent); } }
+#audio-flag-sheet .modal-sheet:focus { outline:none; }  /* (it holds the focus, it isn't a button) */
 .af-sheet .af-phrase { margin:10px 0 14px; font-size:18px; }
 .af-why { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px; }
 .af-chip {

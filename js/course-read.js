@@ -250,7 +250,7 @@ function cxrWordLearnt(w) {
 }
 // The cards, by how they're written — accents count (le mur, mûr) — and by the bare word.
 let _cxrCards = null;
-const cxrWordKey = s => normalizeChars(String(s).toLowerCase());
+const cxrWordKey = s => normalizeChars(String(s).toLowerCase().replace(/[!?.…]+(?=\s|$)/g, ""));
 const cxrBareKey = s => cxrWordKey(s).replace(/^(der|die|das|ein|eine|etwas|sich|le|la|les|l|un|une|se|s) (?=\S)/, "");
 function cxrCards() {
   if (_cxrCards) return _cxrCards;
@@ -261,15 +261,17 @@ function cxrCards() {
   })));
   return _cxrCards = { by, bare };
 }
-// Is it learnt? Written just the same, its card counts whatever its English says (lawn, the
-// meadow) — the card with this very meaning first, when there are several (das Gericht: a
-// dish, a court). Written otherwise (sich leisten, leisten): only a card with this meaning.
+// Is it learnt? Written just the same, any card of it counts, whatever its English says (die
+// Pflicht: "the duty" in one deck, "obligation" in another — learnt in either). A card of the
+// verb's forms (compris, of comprendre) not where the word has its own (compris: included).
+// Written otherwise (sich leisten, leisten): only a card with this meaning.
+const cxrFormCard = id => [typeof VX_RETIRE_DECKS !== "undefined" && VX_RETIRE_DECKS, typeof VX_CONJ_DECKS !== "undefined" && VX_CONJ_DECKS].some(x => x && x.has(id));
 function cxrGlossLearnt([a, b, other]) {
-  if (other || /^\(?(here|aquí)\b/i.test(b)) return false;
+  if (other || /^\(?(here|aquí)[):]/i.test(b)) return false;
   const { by, bare } = cxrCards(), f = formOf(a), same = by.get(cxrWordKey(f)) || [];
   const means = c => { const w = getDeck(c.deckId).words[c.idx]; return b.split(/[,;]/).some(x => reverseOk(x, w)); };
-  const hit = same.filter(means);
-  return (hit.length ? hit : same.length ? same : (bare.get(cxrBareKey(f)) || []).filter(means)).some(cxrWordLearnt);
+  const own = same.filter(c => !cxrFormCard(c.deckId) || means(c));
+  return (own.length ? own : same.length ? same : (bare.get(cxrBareKey(f)) || []).filter(means)).some(cxrWordLearnt);
 }
 function cxrGlossLeft(t) { return (t.gloss || []).filter(g => !cxrGlossLearnt(g)); }
 function cxrGlossHtml(t) { const left = cxrGlossLeft(t); return left.length ? `<details class="gr-how cxr-gloss"><summary>💡 ${cxT("Words of the text")}</summary><p>${left.map(([a, b]) => `<b>${escapeHtml(a)}</b> ${escapeHtml(b)}`).join(" · ")}</p></details>` : ""; }

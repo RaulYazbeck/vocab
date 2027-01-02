@@ -1529,6 +1529,8 @@ learner's current one, or optional; no lesson, sheet, rule, word or drill that e
   of the screen; tapped, the recording is said again, with the usual reasons one tap away and a line to write. The edge keeps it only where there is no such row.
 - 2 Jan 2027 (both apps, my wish) — **"Words of the text" lists only what isn't learnt yet**: a word past its first day (stage 2 on) leaves it, one missed back to
   the start returns, one with another meaning in that text always shows.
+  Hammered the same day (`test_flagspam.mjs`): a sheet opened twice or Enter held down could flag by itself; a recording paused and on again before its first
+  sound got the phone's voice over it. Words: "aquí: …" was hidden in French, a word in two decks is now learnt in either.
 
 ## 15. Parked — for later
 

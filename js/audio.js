@@ -538,8 +538,8 @@ function _audioPlayEntry(e, rate, my, onFail, onEnd, x = {}) {
     if (x.onPause) el.onpause = () => { if (!el.ended && el.paused && my === AUDIO.seq) x.onPause(); };   // (the event comes late: ▶ again since, and it isn't one)
     const p = el.play();
     if (p && p.then) p.then(() => { if (my === AUDIO.seq && AUDIO.lastText && !x.onPause) _audioFlagShow(); }, () => {});
-    // (paused before its first sound: "AbortError" — held, not broken, so not for the phone's voice)
-    if (p && p.catch) return p.catch(err => { if (!(err && err.name === "AbortError" && el.paused)) fail((err && err.name) || "PlayError"); });
+    // (paused before its first sound: "AbortError" — held, or already on again, not broken: not for the phone's voice)
+    if (p && p.catch) return p.catch(err => { if (!(err && err.name === "AbortError")) fail((err && err.name) || "PlayError"); });
   }).catch(() => fail("ReadError"));
 }
 // ── A LONG RECORDING (course-play.js) ─────────
@@ -936,12 +936,33 @@ function audioWhyOn(m) {
   m.querySelectorAll(".af-chip").forEach(b => { b.onclick = () => b.setAttribute("aria-pressed", b.classList.toggle("sel")); });
   return () => [...m.querySelectorAll(".af-chip.sel")].map(b => b.dataset.why).concat(m.querySelector("#af-note").value.trim()).filter(Boolean).join(" · ");
 }
-// The typing field lets go while a sheet is open (on a phone its keyboard would
-// cover it) and has the focus back after: Enter still means Next.
-function audioSheetFocus() {
-  const el = document.activeElement, was = el && /^(INPUT|TEXTAREA)$/.test(el.tagName) ? el : null;
-  if (was) was.blur();
+// The sheet takes the focus while it is open: the typing field lets go (on a phone its
+// keyboard would cover it), and Space doesn't press the ⚑ behind it again. What had it —
+// the field, or the ⚑ reached with the keyboard — has it back after: Enter still means Next.
+function audioSheetFocus(m) {
+  const el = document.activeElement, was = el && (/^(INPUT|TEXTAREA)$/.test(el.tagName) || (el.matches("button") && el.matches(":focus-visible"))) ? el : null;
+  if (el && el !== document.body) el.blur();
+  const s = m.firstElementChild; s.tabIndex = -1; s.focus({ preventScroll: true });
   return () => { if (was && was.isConnected && !was.disabled) try { was.focus({ preventScroll: true }); } catch (e) {} };
+}
+// The keys of an open sheet: Tab goes round inside it, Enter saves (unless a button in
+// it has the focus: its own tap) — not one held down since the ⚑ — and Esc closes. None
+// of them reaches the card underneath. A sheet taken away some other way hears nothing more.
+function audioSheetKeys(m, save, done) {
+  const key = e => {
+    if (!m.isConnected) { off(); return; }
+    e.stopPropagation();                               // typing a note must not drive the game underneath
+    if (e.key === "Escape") { e.preventDefault(); done(); }
+    else if (e.key === "Enter" && e.repeat) e.preventDefault();
+    else if (e.key === "Enter" && !(m.contains(e.target) && e.target.tagName === "BUTTON")) { e.preventDefault(); save(); }
+    else if (e.key === "Tab") {
+      const all = [...m.querySelectorAll("button, input")].filter(b => !b.disabled && b.offsetParent), i = all.indexOf(document.activeElement);
+      if (all.length && (e.shiftKey ? i <= 0 : i === all.length - 1)) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); }
+    }
+  };
+  const off = () => document.removeEventListener("keydown", key, true);
+  document.addEventListener("keydown", key, true);
+  return off;
 }
 // Said at once, in the middle of a session too: it answers my own tap (a celebration
 // waits for the end there — games-core.js, where it used to turn up out of the blue).
@@ -950,11 +971,10 @@ function audioFlagToast(title, sub = "") {
   if (show) show("⚑", title, sub);
 }
 function audioFlagSheet(text) {
-  if (!text) return;
+  if (!text || document.getElementById("audio-flag-sheet")) return;  // (tapped again and again: the one that is open)
   if (typeof rpFlagLine === "function" && rpFlagLine(text)) return;   // (a long one: which sentence? course-play.js)
   _audioFlagHide();
-  const old = document.getElementById("audio-flag-sheet"); if (old) old.remove();
-  const back = audioSheetFocus(), prev = audioFlagNote(text), m = document.createElement("div"), $ = s => m.querySelector(s);
+  const prev = audioFlagNote(text), m = document.createElement("div"), $ = s => m.querySelector(s);
   m.className = "modal-overlay"; m.id = "audio-flag-sheet";
   m.innerHTML = `<div class="modal-sheet confirm-sheet af-sheet" role="dialog" aria-modal="true" aria-labelledby="af-title">
       <div class="modal-title" id="af-title">${_aT("What's wrong with this recording?")}</div>
@@ -965,24 +985,18 @@ function audioFlagSheet(text) {
         <button class="modal-btn secondary" id="af-no">${_aT("Cancel")}</button>
         <button class="modal-btn primary" id="af-yes">${_aT(prev !== null ? "Update" : "Flag")}</button>
       </div></div>`;
-  const done = () => { document.removeEventListener("keydown", key, true); m.remove(); audioStop(); document.querySelectorAll(".af-slot").forEach(_audioSlotPaint); back(); };
+  const done = () => { off(); m.remove(); audioStop(); document.querySelectorAll(".af-slot").forEach(_audioSlotPaint); back(); };
   const save = () => {
+    if (!m.isConnected) return;                        // (tapped twice: flagged once)
     audioFlag(text, why(), prev !== null); done();
     audioFlagToast(_aT("Flagged"), _aT(audioLogNearlyFull() ? "The log is nearly full: copy it (Settings → Account)" : "Copy the list on any device: Settings → Account"));
   };
-  const key = e => {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(); }
-    // (a reason, ▶ or Cancel with the focus: Enter is its own tap)
-    else if (e.key === "Enter" && !(m.contains(e.target) && e.target.tagName === "BUTTON")) { e.preventDefault(); e.stopPropagation(); save(); }
-    else e.stopPropagation();                          // typing a note must not drive the game underneath
-  };
-  document.addEventListener("keydown", key, true);
   m.onclick = e => { if (e.target === m) done(); };
   document.body.appendChild(m);
-  const why = audioWhyOn(m);
+  const back = audioSheetFocus(m), off = audioSheetKeys(m, save, done), why = audioWhyOn(m);
   $("#af-no").onclick = done;
   $("#af-yes").onclick = save;
-  if (prev !== null) $("#af-off").onclick = () => { audioUnflag(text); done(); audioFlagToast(_aT("Flag removed")); };
+  if (prev !== null) $("#af-off").onclick = () => { if (!m.isConnected) return; audioUnflag(text); done(); audioFlagToast(_aT("Flag removed")); };
   // heard again at once: that is what the question is about
   const play = () => { _audioUnlockNow(); const b = $("#af-play"); b.classList.add("on"); if (!audioSpeak(text, AUDIO_NATURAL_RATE, { quiet: true, then: () => b.classList.remove("on") })) b.classList.remove("on"); };
   $("#af-play").onclick = play;
