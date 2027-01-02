@@ -181,6 +181,9 @@ function planNewWords(max, rng = Math.random, onlyDeck = null) {
     // clusters: 6 or 7 new words came in a Quick session of 5 — 18 questions, not 15)
     let part = false;
     if (n + size > max && deckLeft >= PATH.CLUSTER_MIN * 2) { size = Math.min(max - n, deckLeft - PATH.CLUSTER_MIN); part = true; if (size < Math.min(PATH.CLUSTER_MIN, max - n)) break; }
+    // (a deck with less than that left, words already chosen: another deck — 3 words
+    // and then a deck's last 4 made 7, a Quick session of 21 questions)
+    if (!part && n > 0 && n + size > max) { if (onlyDeck) break; continue; }
     const idx = unmetIndices(deck, size + 8).filter(i => !taken.has(deck.id + "_" + i)).slice(0, size);
     if (!idx.length) continue;
     const cluster = idx.map(i => { taken.add(deck.id + "_" + i); return pathWord(deck.id, i); });

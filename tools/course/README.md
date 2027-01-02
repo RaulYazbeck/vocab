@@ -86,7 +86,7 @@ written under it — `rpSubs`, timed by the silences of the recording, `rpSubTim
 the exercise, `cx_listen` for the mock (start, pause, on, cut, end, help) and `again` for a recording heard once handed in; the usage report's day line: `▶(paused ×2, 5 s back ×3, slower ×1, heard again after ×1)`.
 
     node tools/course/t-player.mjs [--lang fr] [--shots DIR]       # with the published recordings and real sound
-    node tools/course/t-spam.mjs [--lang fr] [--mode free|work|mock] [--seed N] [--secs 50]   # every button of the player in any order, as fast as can be
+    node tools/course/t-spam.mjs [--lang fr] [--mode free|work|mock] [--seed N] [--bursts 20]   # every button of the player in any order, as fast as can be
 
 **The day's big exercise** (`cxBigDue`): writing, text, writing, text, writing over a week; the text (`cxrTodayPick`) in turn to read and
 to listen to, kept in `S.course.td[day] = "id|missed|heard"`. Its line on the Today card is its own, below the

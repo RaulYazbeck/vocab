@@ -41,8 +41,8 @@ const iso = t => new Date(t).toISOString().slice(0, 16) + "Z";
 
 
 // A device: its own storage, clock, time zone and network.
-async function device(cloud, name, tz) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: tz });
+async function device(cloud, name, tz, storageState) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: tz, storageState });
   const dev = { name, ctx, page: null, tz, offline: false, t: 0, errors: [] };
   await joinCloud(ctx, cloud, dev);
   await ctx.addInitScript(() => { window.CX_TEST_OFF = true; });
@@ -77,17 +77,10 @@ async function open(dev, t, tz = dev.tz, { seed } = {}) {
 // The device travels: a new time zone means a new browser context holding
 // the same storage (the phone's clock switches zone; its data stays).
 async function move(dev, cloud, tz) {
-  const st = dev.page ? await dev.page.context().storageState() : await dev.ctx.storageState();
   if (dev.page) { await closePage(dev.page); dev.page = null; }
+  const st = await dev.ctx.storageState(); // (with what it saved while closing)
   await dev.ctx.close();
-  const nd = await device(cloud, dev.name, tz);
-  // storage carried over: localStorage of the app's origin
-  const origin = (st.origins || []).find(o => o.origin === BASE);
-  if (origin) await nd.ctx.addInitScript(items => {
-    if (sessionStorage.getItem("__moved")) return;
-    sessionStorage.setItem("__moved", "1");
-    for (const { name, value } of items) localStorage.setItem(name, value);
-  }, origin.localStorage);
+  const nd = await device(cloud, dev.name, tz, st); // (its storage carried over, once)
   nd.offline = dev.offline;
   Object.assign(dev, { ctx: nd.ctx, tz, errors: dev.errors });
   dev.__fsBound = nd;

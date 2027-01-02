@@ -24,6 +24,28 @@ const HELP = () => {
   window.learnCards = () => pathSession.items.filter(x => x.t === "learn" && !(x.w && x.w.vx));
 };
 
+// ── new words, the decks nearly finished: never more than asked for, unless a deck's very last ones ──
+{
+  const { browser, page } = await openApp({ course: true });
+  await page.evaluate(HELP);
+  const r = await page.evaluate(() => {
+    const over = []; let n = 0, two = 0;
+    for (let k = 0; k < 24; k++) {
+      // (each round other ends: 1 to 8 words left in every deck of the level)
+      if (k % 6 === 0) pathFrontier(pathScan(true)).decks.forEach((d, j) => { unmetIndices(getDeck(d.id), 999).slice(8 - (j + k / 6) % 8).forEach(i => pathMeetWord(pathWord(d.id, i))); });
+      for (let max = 1; max <= 8; max++) {
+        invalidatePathScan();
+        const got = planNewWords(max, seededRandom(k * 10 + max)), all = got.flat(); n++; if (got.length > 1) two++;
+        if (new Set(all.map(wordKey)).size !== all.length) over.push("a word twice");
+        if (all.length > max && got.length > 1) over.push(`${all.length} for ${max}: ${got.map(c => c.length + " of " + c[0].deckId).join(" + ")}`);
+      }
+    }
+    ok(n > 150 && two > 20 && !over.length, `${n} batches from nearly finished decks (${two} from several decks): none bigger than asked for ${over.slice(0, 4).join(" · ")}`);
+    return { log: __log, fails: __fails };
+  });
+  say(r, "new words from nearly finished decks");
+  await browser.close();
+}
 // ── 1 + 6 · new words, "+5" and its undo ──
 {
   const { browser, page, errors } = await openApp({ course: true });

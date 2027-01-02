@@ -1,9 +1,9 @@
 // The player under spam: every button in any order, as fast as a finger and faster, with real sound.
 // After each burst the sound, ▶/⏸, the time, the track, the subtitle and the counters must still agree.
-//   node t-spam.mjs [--lang fr] [--mode work|free|mock] [--secs 50] [--seed 1]
+//   node t-spam.mjs [--lang fr] [--mode work|free|mock] [--bursts 20] [--seed 1]
 import { openApp } from "../verb-track/browser.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
-const app = arg("lang", "de"), mode = arg("mode", "free"), secs = +arg("secs", 50), seed = +arg("seed", 1);
+const app = arg("lang", "de"), mode = arg("mode", "free"), most0 = +arg("bursts", 20), seed = +arg("seed", 1);
 let s0 = seed * 7919 + 13; const rnd = () => (s0 = (s0 * 1103515245 + 12345) % 2147483648) / 2147483648, pick = a => a[Math.floor(rnd() * a.length)];
 let n = 0, bad = 0; const trail = [];
 const ok = (c, m, x) => { if (c) n++; else if (++bad <= 12) console.log("✗ " + m + "  " + JSON.stringify(x) + "\n    after: " + trail.slice(-26).join(" ")); };
@@ -50,8 +50,8 @@ const OPS = {
   scroll: () => page.evaluate(y => scrollTo(0, y), pick([0, 0, 900])), mini: () => js(".rp-mini:not([hidden]) .rp-go"),
 };
 const names = { work: ["go", "go", "back", "back", "first", "slow", "tap", "slide", "flag", "flag2", "hide", "call", "other", "scroll", "mini"], free: ["go", "go", "go", "back", "back", "on", "on", "first", "slow", "slow", "tap", "tap", "slide", "end", "zero", "line", "key", "flag", "flag2", "hide", "call", "other", "scroll", "mini"], mock: ["go", "go", "go", "tap", "slide", "flag", "flag2", "hide", "call", "other", "scroll", "mini"] }[mode];
-const until = Date.now() + secs * 1000; let solo = 0, bursts = 0, clicks = 0, most = 0, far = 0;
-while (Date.now() < until) {
+let solo = 0, bursts = 0, clicks = 0, most = 0, far = 0;
+while (bursts < most0) { // (so many bursts, not so many seconds: the same on a slow machine)
   bursts++;
   const pace = pick([0, 0, 15, 60, 180]), k = 3 + Math.floor(rnd() * 16), one = rnd() < 0.3 ? pick(names) : null, before = await st();
   trail.push("|" + pace + "ms:");

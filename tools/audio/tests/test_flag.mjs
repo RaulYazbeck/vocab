@@ -43,14 +43,17 @@ ok(!(await on()), "fades away ~5 s after the recording ends");
 
 console.log("2. flagging with a note");
 await playAndWait("je … desto"); await page.waitForTimeout(150);
+// (noted as it starts: the recording is short, a slow machine looks when it is over)
+await page.evaluate(() => { window.__started = []; _audioEl().addEventListener("playing", () => { const b = document.getElementById("af-play"); __started.push(!!b && b.classList.contains("on")); }); });
+const started = async n => { await page.waitForFunction(n => __started.length >= n, n, { timeout: 5000 }).catch(() => {}); return page.evaluate(n => __started.length === n && __started.every(Boolean), n); };
 await page.click("#audio-flag");
 ok(await page.isVisible("#audio-flag-sheet"), "tap opens the small dialog");
 ok((await page.textContent("#audio-flag-sheet .af-phrase")).includes("je … desto"), "it shows the phrase");
 await page.screenshot({ path: `${S}/flag-sheet.png` });
-ok(await page.evaluate(() => !_audioEl().paused && document.getElementById("af-play").classList.contains("on")), "opening it plays the recording again");
+ok(await started(1), "opening it plays the recording again");
 await page.waitForFunction(() => !document.getElementById("af-play").classList.contains("on"), null, { timeout: 8000 });
 await page.click("#af-play"); await page.waitForTimeout(200);
-ok(!(await on()) && await page.evaluate(() => !_audioEl().paused), "▶ replays without the ⚑ popping up over the dialog");
+ok(await started(2) && !(await on()), "▶ replays without the ⚑ popping up over the dialog");
 const chips = () => page.$$eval(".af-chip.sel", els => els.map(e => e.dataset.why).join("+")), noteOf = t => page.evaluate(t => audioFlagNote(t), t);
 ok((await page.$$eval(".af-chip", els => els.map(e => e.dataset.why).join("|"))) === "accent is wrong|voice cut off|wrong word|unclear" && await chips() === "", "the usual reasons, none chosen for me");
 await page.click('.af-chip[data-why="voice cut off"]'); await page.click('.af-chip[data-why="unclear"]'); await page.click('.af-chip[data-why="accent is wrong"]'); await page.click('.af-chip[data-why="unclear"]');
